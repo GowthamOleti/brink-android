@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s जी महफूज़ कयल फेहरिस्त में हर हलायल क़िस्सो आर्काइव कयो। ऑफलाइन कापियूं ऐं बाक़ी क़तार जूं दाखिलूं हटाइजंदियूं। मौजूदा क़िस्सो, पसंदीदगियूं, बुक मार्क ऐं बुधण जी तारीख़ रहंदी।</string>
     <string name="brink_ui_archive_selected_d70bea">चूंडियल आर्काइव कयो</string>
     <string name="brink_ui_archived_eddc81">आर्काइव थियल</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">हद ते, Play Next उहोई रिफ्रेश जी Play Later रिलीज़ खे बदलाए सघे थो। Up Next में अगां ई मौजूद क़िस्सा क़तार में रहंदा।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">हद पूरी थियण ते, हिन खां पोइ हलायो उन ई रिफ़्रेश जे कंहिं आख़िर में हलायो रिलीज़ जी जगह वठी सघे थो। जेके एपिसोड अगु ई ईंदड़ कतार में आहिनि, से कतार में रहंदा।</string>
     <string name="brink_ui_audio_and_video_0b7345">आडियो ऐं वीडियो</string>
     <string name="brink_ui_audio_only_bdba76">सिर्फ आडियो</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">आटोमैटिक डाउनलोड सेटिंग → डाउनलोड में बंद आहिनि; इन लाइ चालू कयो।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">लोड या बहाल थियण दौरान आटोमैटिक क़तार सेटिंग उपलब्ध कोन आहिनि।</string>
     <string name="brink_ui_available_offline_3e5798">ऑफलाइन उपलब्ध</string>
-    <string name="brink_ui_best_day_16161d">बेहतरीन डींहुं %1$s</string>
     <string name="brink_ui_black_b406fb">कारो</string>
     <string name="brink_ui_bookmark_441da1">बुक मार्क</string>
     <string name="brink_ui_bookmark_current_position_1a8553">मौजूदा जाइ बुक मार्क कयो</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">संस्कृति ऐं कला</string>
     <string name="brink_ui_current_folder_5aeab2">मौजूदा फोल्डर</string>
     <string name="brink_ui_cycle_playback_speed_0405db">हलाइण जी रफ्तार बदलायो</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">गुज़रियल 30 डींहनि जो रोज़ानो बुधणु</string>
     <string name="brink_ui_dark_ae1ef0">डार्क</string>
     <string name="brink_ui_date_followed_462d1d">फॉलो करण जी तारीख़</string>
     <string name="brink_ui_days_listened_817604">बुधण वारा डींहं</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">लिकल शो</string>
     <string name="brink_ui_hide_transcript_53025e">ट्रांसक्रिप्ट लिकायो</string>
     <string name="brink_ui_ideas_interviews_6a9add">ख़यालात ऐं इंटरव्यू</string>
-    <string name="brink_ui_in_total_9fdc22">कुल %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next में</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next में. Up Next मां हटायो</string>
-    <string name="brink_ui_inactive_episodes_010081">ग़ैर फ़आल क़िस्सा</string>
     <string name="brink_ui_inbox_options_2cfaa5">इनबॉक्स जा विकल्प</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">सभ फॉलो कयल शो शामिल आहिनि</string>
     <string name="brink_ui_intro_and_outro_32444e">तआरुफ़ ऐं आख़िर</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">प्ले बैक बंद थियो · फिरी कोशिश लाइ प्ले दबायो</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">हलायल क़िस्सा मुकमल में आहिनि.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">हलायल क़िस्सा मुकमल में आहिनि, आर्काइव थियल आर्काइव थियल में.</string>
-    <string name="brink_ui_played_episodes_fcf595">हलायल क़िस्सा</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">प्लेयर ऐं मिनी प्लेयर</string>
     <string name="brink_ui_playing_298c39">हलंदो आहे</string>
     <string name="brink_ui_playing_now_885700">हाणे हलंदो आहे</string>
@@ -355,10 +350,6 @@
         <item quantity="one">बाब 1 खां अगु · %1$d बाब</item>
         <item quantity="other">बाब 1 खां अगु · %1$d बाब</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d डींहुं बुधो · बेहतरीन डींहुं %2$s</item>
-        <item quantity="other">%1$d डींहुं बुधो · बेहतरीन डींहुं %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d डाउनलोड डिलीट कयो · %2$s</item>
         <item quantity="other">%1$d डाउनलोड डिलीट कयो · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s जा ताज़ा ते ताज़ा %1$d न हलायल क़िस्सा ऑफलाइन बुधण लाइ महफूज़ कयो. डाउनलोड तव्हां जी मोबाइल डेटा सेटिंग मुजब थींदा.</item>
         <item quantity="other">%2$s जा ताज़ा ते ताज़ा %1$d न हलायल क़िस्सा ऑफलाइन बुधण लाइ महफूज़ कयो. डाउनलोड तव्हां जी मोबाइल डेटा सेटिंग मुजब थींदा.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">पहिरीं %1$d चूंडियो</item>
-        <item quantity="other">पहिरीं %1$d चूंडियो</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d मां पहिरीं %1$d क़िस्सो डेखारे रहियो आहे.</item>

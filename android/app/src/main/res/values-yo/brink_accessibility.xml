@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Ìrọ̀rùn lílò</string>
+    <string name="brink_a11y_high_contrast">Mu itansan pọ si</string>
+    <string name="brink_a11y_high_contrast_help">Jẹ ki ọrọ ati awọn aala ko o. Lo iyatọ ti o pọju fun awọn iwe afọwọkọ.</string>
+    <string name="brink_a11y_bold_text">Lẹ́tà tó nípọn</string>
+    <string name="brink_a11y_bold_text_help">Lo awọn lẹta ti o nipọn fun awọn akọle, awọn akole ati ọrọ.</string>
+    <string name="brink_a11y_manual_transcript">Yi lọ awọn iwe afọwọkọ pẹlu ọwọ</string>
+    <string name="brink_a11y_manual_transcript_help">Yan “Tẹle ṣiṣiṣẹsẹhin” kí ó tún máa yí fúnra rẹ̀.</string>
+    <string name="brink_a11y_extended_undo">Akoko diẹ sii lati yi pada</string>
+    <string name="brink_a11y_extended_undo_help">Fi “Padasẹhin” hàn fún ó kéré tán ìṣẹ́jú-àáyá 30.</string>
+    <string name="brink_a11y_system">Android · Ìrọ̀rùn lílò · Eto</string>
+    <string name="brink_a11y_system_help">Ṣatunṣe iwọn ọrọ, titobi, awọn oluka iboju ati awọn eto miiran.</string>
+    <string name="brink_a11y_time">%1$s ninu %2$s</string>
+</resources>

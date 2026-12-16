@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_accessibility">सुलभता</string>
+    <string name="brink_a11y_high_contrast">कंट्रास्ट बढ़ाएँ</string>
+    <string name="brink_a11y_high_contrast_help">सादे बैकग्राउंड पर टेक्स्ट और बॉर्डर ज़्यादा स्पष्ट दिखाएँ। ट्रांसक्रिप्ट में पूरा कंट्रास्ट इस्तेमाल करें।</string>
+    <string name="brink_a11y_bold_text">बोल्ड टेक्स्ट</string>
+    <string name="brink_a11y_bold_text_help">शीर्षक, लेबल और बाकी टेक्स्ट मोटे अक्षरों में दिखाएँ।</string>
+    <string name="brink_a11y_manual_transcript">ट्रांसक्रिप्ट खुद स्क्रोल करें</string>
+    <string name="brink_a11y_manual_transcript_help">सुनते समय पेज अपनी जगह पर रहेगा। अपने आप स्क्रोल करने के लिए ट्रांसक्रिप्ट में प्लेबैक के साथ चलने का विकल्प चुनें।</string>
+    <string name="brink_a11y_extended_undo">पहले जैसा करने के लिए ज़्यादा समय</string>
+    <string name="brink_a11y_extended_undo_help">पहले जैसा करने का विकल्प कम से कम 30 सेकंड तक दिखाएँ।</string>
+    <string name="brink_a11y_system">Android की सुलभता सेटिंग</string>
+    <string name="brink_a11y_system_help">टेक्स्ट का आकार, आवर्धन, स्क्रीन रीडर और डिवाइस की अन्य सेटिंग बदलें।</string>
+    <string name="brink_a11y_time">%2$s में से %1$s</string>
+</resources>

@@ -8,6 +8,7 @@ internal object BrinkShowEpisodeFilter {
         "Archived" -> id in archived
         "In progress" -> id !in archived && id !in completed && resumePositionMs > 0
         "Liked" -> id !in archived && id in liked
+        "All episodes" -> true
         else -> id !in completed && id !in archived
     }
 }

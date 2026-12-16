@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Жаңы эпизод эскертүүлөрү</string>
+    <string name="brink_p15_au_alerts">Жаңы эпизод эскертүүлөрү</string>
+    <string name="brink_p15_au_links_title">Эпизод чектери жана шилтемелер</string>
+    <string name="brink_p15_au_bedtime_not_now">Азыр эмес</string>
+    <string name="brink_p15_au_folder_restore">Калыбына келтирүү</string>
+    <string name="brink_p15_ex_walk_1_title">Кош келиңиз Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Бөлүмдөр</string>
+    <string name="brink_p15_ex_walk_next">Кийинки бет</string>
+    <string name="brink_p15_ex_walk_done">Угуп баштаңыз</string>
+    <string name="brink_p15_ex_walk_skip">Өткөрүп жиберүү</string>
+    <string name="brink_p15_ex_walk_page">%2$d ичинен %1$d-бет</string>
+    <string name="brink_p15_ex_tap_details">Эпизоддун чоо-жайы</string>
+    <string name="brink_p15_ex_tap_play">Ойнотуу</string>
+    <string name="brink_p15_ex_tap_download">Жүктөп алуу</string>
+    <string name="brink_p15_ex_compact">Чакан эпизод карталары</string>
+    <string name="brink_p15_ex_preview">Алдын ала көрүү</string>
+    <string name="brink_p15_ex_whats_new_unread">Жаңы</string>
+    <string name="brink_p15_ex_topic_home">Башкы бет</string>
+    <string name="brink_p15_ex_topic_up_next">Кийинки</string>
+    <string name="brink_p15_ex_topic_library">Китепкана</string>
+    <string name="brink_p15_ex_topic_search">Издөө</string>
+    <string name="brink_p15_ex_search_settings">Орнотуулар</string>
+    <string name="brink_p15_un_expanded">Жайылган</string>
+    <string name="brink_p15_un_collapsed">Жыйылган</string>
+    <string name="brink_p15_un_like">Жактыруу</string>
+    <string name="brink_settings_reminders">Эстеткичтерди угуу</string>
+</resources>

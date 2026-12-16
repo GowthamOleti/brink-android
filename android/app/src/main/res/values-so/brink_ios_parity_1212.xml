@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Had iyo jeer isku qas Safka Dhageysiga waa shidan yahay. Qaybta xigta si aan kala sooc lahayn ayaa loo doortaa.</string>
+    <string name="brink_p12_after_up_next_list">Ka dib Safka Dhageysiga: sii wad liiska aad bilowday</string>
+    <string name="brink_p12_after_up_next_show">Ka dib Safka Dhageysiga: si toos ah uga ciyaar bandhiggan haddii la heli karo</string>
+    <string name="brink_p12_after_up_next_stops">Ka dib Safka Dhageysiga: ciyaaristu way joogsanaysaa</string>
+    <string name="brink_p12_up_next_settings">Dejinta Safka Dhageysiga</string>
+    <string name="brink_p12_shuffle_order_once">Isku qas habka hal mar</string>
+    <string name="brink_p12_auto_added">Si toos ah loogu daray</string>
+    <string name="brink_p12_manually_queued">Gacanta lagu safay</string>
+    <string name="brink_p12_not_downloaded">Lama soo dejin</string>
+    <string name="brink_p12_playlist_save_limit">Kaydi ilaa 1,000 qaybood liiska ciyaarista.</string>
+    <string name="brink_p12_unliked">Jeclaanshaha waa laga saaray</string>
+    <string name="brink_p12_manage_playlists">Maamul liisaska ciyaarta</string>
+    <string name="brink_p12_manage_playlists_hint">Taabo liiska ciyaarista si aad qaybtan ugu darto. Taabo liis calaamadaysan si aad uga saarto.</string>
+    <string name="brink_p12_removed_from_playlist">Waa laga saaray %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Wax isbeddel ah lama kaydin. Hubi in qaybta la heli karo iyo in liiska ciyaaristu meel bannaan leeyahay.</string>
+    <string name="brink_p12_playlist_play_title">Sidee buu liiskan ciyaaristu u ciyaarayaa?</string>
+    <string name="brink_p12_playlist_play_body">Ciyaar ku xigta iyo Ciyaar ugu dambeysa waxay ku daraan oo keliya qaybaha maqan, waxayna ilaaliyaan safkaaga hadda. Beddelidda hadda ayay bilaabaysaa ciyaarista waxayna saaraysaa %1$s. Safkaagii hore waxa lagu kaydiyaa Taariikhda Safka Dhageysiga.</string>
+    <string name="brink_p12_replace_and_play">Beddel Safka Dhageysiga oo ciyaar</string>
+    <string name="brink_p12_playlist_type">Nooca liiska ciyaarista</string>
+    <string name="brink_p12_playlist_type_manual">Gacan</string>
+    <string name="brink_p12_playlist_type_smart">Caqli</string>
+    <string name="brink_p12_smart_rule_guide">Dooro xeer si qaybaha ku habboon si toos ah loogu daro.</string>
+    <string name="brink_p12_smart_footer">Qaybaha ku habboon si toos ah ayay u soo baxaan.</string>
+    <string name="brink_p12_manual_footer">Adigu qaybaha ka dooro liiska qayb kasta.</string>
+    <string name="brink_p12_create_smart_playlist">Samee liis ciyaareed caqli leh</string>
+    <string name="brink_p12_filters_daily_limit">Shaandhooyin iyo xad maalinle ah</string>
+    <string name="brink_p12_custom_filters_daily_limit">Shaandhooyin gaar ah iyo xad maalinle ah</string>
+    <string name="brink_p12_auto_add_front">Qaybaha cusub waxay aadaan bilowga Safka Dhageysiga.</string>
+    <string name="brink_p12_auto_add_end">Qaybaha cusub waxay aadaan dhammaadka Safka Dhageysiga.</string>
+    <string name="brink_p12_auto_add_starts_newest">Shididdan waxay ka bilaabataa qaybta ugu cusub ee la heli karo, kadibna waxay ku daraysaa sii-deynta mustaqbalka.</string>
+    <string name="brink_p12_episode_filters">Shaandhooyinka qaybaha</string>
+    <string name="brink_p12_any_length">Dherer kasta</string>
+    <string name="brink_p12_unknown_length_passes">Qaybaha dhererkoodu aan la garanayn waxay dhaafaan shaandhooyinka dhererka.</string>
+    <string name="brink_p12_minimum_length">Dhererka ugu yar</string>
+    <string name="brink_p12_maximum_length">Dhererka ugu badan</string>
+    <string name="brink_p12_episode_title">Cinwaanka qaybta</string>
+    <string name="brink_p12_title_includes">Cinwaanku wuxuu ka kooban yahay</string>
+    <string name="brink_p12_title_excludes">Cinwaanku kama koobna</string>
+    <string name="brink_p12_any_of_these_words">Mid kasta oo erayadan ka mid ah</string>
+    <string name="brink_p12_none_of_these_words">Midna erayadan kama mid aha</string>
+    <string name="brink_p12_daily_queue_limit">Xadka safka maalinlaha ah</string>
+    <string name="brink_p12_daily_limit_footer">Waxay tirisaa ku-darista tooska ah ee bandhiggan ee qalabkan. Ciyaarista ama ka saarista qayb meel ma banneeyso. Waxay dib u bilaabataa saqda dhexe.</string>
+    <string name="brink_p12_filters_future_only">Isbeddelladu waxay khuseeyaan sii-deynta mustaqbalka. Qaybaha horay loo booday dib looma dari doono.</string>
+    <string name="brink_p12_reset_filters">Dib u deji shaandhooyinka</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d daq</item>
+        <item quantity="other">%d daq</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d maalintii</item>
+        <item quantity="other">%d maalintii</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Si toos ah loo soo dejiyay</string>
+    <string name="brink_p12_download_settings">Dejinta soo dejinta</string>
+    <string name="brink_p12_library_search_catalog">Ka raadi buugga podcast-yada isla erayadan.</string>
+    <string name="brink_p12_search_all_podcasts">Raadi dhammaan podcast-yada</string>
+    <string name="brink_p12_search_your_library">Raadi maktabaddaada</string>
+    <string name="brink_p12_following_status">La raacay. %1$s</string>
+    <string name="brink_p12_alerts_on">Ogeysiisyada qaybaha cusub waa shidan yihiin.</string>
+    <string name="brink_p12_alerts_off">Ogeysiisyada qaybaha cusub waa dansan yihiin.</string>
+    <string name="brink_p12_alerts_allow">Oggolow ogeysiisyada si aad u hesho digniinaha qaybaha cusub.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Saacadda hurdada waxa loo dejiyay %d daqiiqo</item>
+        <item quantity="other">Saacadda hurdada waxa loo dejiyay %d daqiiqo</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Saacadda hurdada waxa loo dejiyay dhammaadka qaybtan</item>
+        <item quantity="other">Saacadda hurdada waxa loo dejiyay dhammaadka %d qaybood</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Saacadda hurdada waxa loo dejiyay dhammaadka cutubkan</item>
+        <item quantity="other">Saacadda hurdada waxa loo dejiyay dhammaadka %d cutub</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Saacadda hurdada waxa lagu kordhiyay %d daqiiqo</item>
+        <item quantity="other">Saacadda hurdada waxa lagu kordhiyay %d daqiiqo</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Saacadda hurdada waa dansan tahay</string>
+    <string name="brink_p12_now_playing_label">Hadda waxa ciyaaraya: %1$s, laga bilaabo %2$s</string>
+    <string name="brink_p12_open_full_player">fur ciyaaryahanka buuxa</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Loo raray booska %1$d ee %2$d</item>
+        <item quantity="other">Loo raray booska %1$d ee %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">laga soo qaaday YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Tirada ugu badan ee qaybaha Safka Dhageysiga</string>
+    <string name="brink_podcast_settings_archive_help">Kaydi kuwa aan firfircoonayn waxay tirisaa waqtiga ilaa qayb markii ugu dambaysay la ciyaaray, la soo dejiyay ama la iskaanay. Hay kuwa ugu dambeeyay waxay kaydka gelisaa qaybaha duugga ah ee ka badan tiradaas, iyadoo ilaalinaysa qaybta hadda, Safka Dhageysiga iyo calaamadaha.</string>
+    <string name="brink_p12_sleep_set_this_episode">Saacadda hurdada waxa loo dejiyay dhammaadka qaybtan</string>
+    <string name="brink_p12_sleep_set_this_chapter">Saacadda hurdada waxa loo dejiyay dhammaadka cutubkan</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google\'i teegi sünkroonimine pole selles järgus saadaval.</string>
+    <string name="brink_car_sync_description">Kasutage taskuhäälingusaadete, esitusloendite ja kuulamise edenemise sünkroonimiseks sama Google\'i kontot, mida oma telefonis.</string>
+    <string name="brink_car_opml_link">HTTPS-i link OPML-failile</string>
+    <string name="brink_car_section_sync">Raamatukogu sünkroonimine</string>
+    <string name="brink_car_library_load_failed">Teie raamatukogu ei saanud avada. Sulgege seaded ja proovige uuesti.</string>
+    <string name="brink_car_search_no_results">Ükski podcast ei vasta \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Otsige jälgitavat podcasti.</string>
+    <string name="brink_car_refresh_episodes">Värskenda episoode</string>
+    <string name="brink_car_library_empty">Te ei jälgi veel ühtegi podcasti. Lisage mõned ja sirvige neid meediumiekraanilt.</string>
+    <string name="brink_car_speed">Kiirus</string>
+    <string name="brink_car_trim_silence_detail">Lühendab kõnepause</string>
+    <string name="brink_car_volume_boost">Helitugevuse suurendamine</string>
+    <string name="brink_car_volume_boost_detail">Kõvemad hääled üle teemüra</string>
+    <string name="brink_car_show_played">Näita mängitud episoode</string>
+    <string name="brink_car_show_played_detail">Kaasake podcasti sirvimisel esitatavad jaod</string>
+    <string name="brink_car_metered_downloads">Laadige alla mobiilse andmeside kaudu</string>
+    <string name="brink_car_metered_downloads_detail">Väljas hoiab jagu allalaadimise WiFi-võrgus</string>
+    <string name="brink_car_downloads_note">Allalaaditud episoodid kuvatakse meediumiekraanil jaotises Teek → Allalaadimised ja esitatakse ilma ühenduseta.</string>
+    <string name="brink_car_notices">Märkused</string>
+    <string name="brink_car_library_notices">%1$s märkused</string>
+    <string name="brink_car_document_load_failed">Seda dokumenti ei saanud laadida.</string>
+    <string name="brink_car_about_version">Autode ääreala %1$s</string>
+    <string name="brink_car_about_guest">Kuulake külalisena või ühendage oma Google\'i konto raamatukogu sünkroonimises.</string>
+    <string name="brink_car_open_source_licences">Avatud lähtekoodiga litsentsid</string>
+</resources>

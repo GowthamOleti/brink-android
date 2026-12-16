@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ئاگادارکردنەوەی ئەڵقەی نوێ</string>
+    <string name="brink_p15_au_alerts">ئاگادارکردنەوەی ئەڵقەی نوێ</string>
+    <string name="brink_p15_au_links_title">سنوور و بەستەرەکانی ئەڵقە</string>
+    <string name="brink_p15_au_bedtime_not_now">ئێستا نا</string>
+    <string name="brink_p15_au_folder_restore">گەڕاندنەوە</string>
+    <string name="brink_p15_ex_walk_1_title">بەخێربێن بۆ Brink</string>
+    <string name="brink_p15_ex_walk_3_title">بابەتەکان</string>
+    <string name="brink_p15_ex_walk_next">دواتر</string>
+    <string name="brink_p15_ex_walk_done">دەست بکە بە گوێگرتن</string>
+    <string name="brink_p15_ex_walk_skip">تێپەڕاندن</string>
+    <string name="brink_p15_ex_walk_page">پەڕەی %1$d لە %2$d</string>
+    <string name="brink_p15_ex_tap_details">وردەکاری ئەڵقەکە</string>
+    <string name="brink_p15_ex_tap_play">لێدان</string>
+    <string name="brink_p15_ex_tap_download">دابەزاندن</string>
+    <string name="brink_p15_ex_compact">کارتی ئەڵقەی چڕ</string>
+    <string name="brink_p15_ex_preview">پێشبینی</string>
+    <string name="brink_p15_ex_whats_new_unread">نوێ</string>
+    <string name="brink_p15_ex_topic_home">ماڵەوە</string>
+    <string name="brink_p15_ex_topic_up_next">داهاتوو</string>
+    <string name="brink_p15_ex_topic_library">کتێبخانە</string>
+    <string name="brink_p15_ex_topic_search">گەڕان</string>
+    <string name="brink_p15_ex_search_settings">ڕێکخستنەکان</string>
+    <string name="brink_p15_un_expanded">کراوەتەوە</string>
+    <string name="brink_p15_un_collapsed">داخراوە</string>
+    <string name="brink_p15_un_like">بەدڵبوون</string>
+    <string name="brink_settings_reminders">بیرخستنەوەی گوێگرتن</string>
+</resources>

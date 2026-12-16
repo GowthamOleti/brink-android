@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Ajiye kowane kashi da aka kunna a kundin %1$s da aka adana a taska. Za a cire kwafin kashe-layi da abubuwan da ke jira a Jerin Na Gaba. Kashi na yanzu, abubuwan da aka so, alamomi da tarihin sauraro za su ci gaba da kasancewa.</string>
     <string name="brink_ui_archive_selected_d70bea">Ajiye zaɓaɓɓu a taska</string>
     <string name="brink_ui_archived_eddc81">An ajiye a taska</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Idan an kai iyaka, Kunna Na Gaba na iya maye gurbin Kunna Daga Baya daga sabuntawa ɗaya. Kashi-kashi da ke Jerin Na Gaba suna nan.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">A kan iyaka, Kunna na gaba zai iya maye gurbin fitowar Kunna na ƙarshe daga sabuntawa ɗaya. Shirye-shiryen da suke cikin Jerin Na Gaba za su ci gaba da kasancewa a layi.</string>
     <string name="brink_ui_audio_and_video_0b7345">Sauti da bidiyo</string>
     <string name="brink_ui_audio_only_bdba76">Sauti kawai</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Zazzagewa ta atomatik a kashe take a Saituna → Zazzagewa; kunna ta don wannan ya yi aiki.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Saitunan jerin atomatik ba sa samuwa yayin da ake loda ko mayar da laburarenka.</string>
     <string name="brink_ui_available_offline_3e5798">Ana samu a kashe-layi</string>
-    <string name="brink_ui_best_day_16161d">Rana mafi kyau %1$s</string>
     <string name="brink_ui_black_b406fb">Baƙi</string>
     <string name="brink_ui_bookmark_441da1">Alama</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Saka alama a wurin yanzu</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Al’adu da Fasaha</string>
     <string name="brink_ui_current_folder_5aeab2">Babban fayil na yanzu</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Canja gudun kunnawa</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Sauraron yau da kullum na kwana 30 da suka wuce</string>
     <string name="brink_ui_dark_ae1ef0">Duhu</string>
     <string name="brink_ui_date_followed_462d1d">Ranar bi</string>
     <string name="brink_ui_days_listened_817604">Kwanakin sauraro</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Shirye-shiryen da aka ɓoye</string>
     <string name="brink_ui_hide_transcript_53025e">Ɓoye rubutun magana</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ra’ayoyi da Tattaunawa</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s gaba ɗaya</string>
     <string name="brink_ui_in_up_next_102205">A Jerin Na Gaba</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">A Jerin Na Gaba. Cire daga Jerin Na Gaba</string>
-    <string name="brink_ui_inactive_episodes_010081">Kashi marasa aiki</string>
     <string name="brink_ui_inbox_options_2cfaa5">Zaɓuɓɓukan Akwati</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ya haɗa da dukkan shirye-shiryen da ake bi</string>
     <string name="brink_ui_intro_and_outro_32444e">Gabatarwa da kammalawa</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Kunnawa ta tsaya · taɓa kunna don sake gwadawa</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Kashi da aka kunna suna ƙarƙashin An kammala.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Kashi da aka kunna suna ƙarƙashin An kammala, waɗanda aka ajiye a taska suna ƙarƙashin An ajiye a taska.</string>
-    <string name="brink_ui_played_episodes_fcf595">Kashi da aka kunna</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Mai kunnawa da ƙaramin mai kunnawa</string>
     <string name="brink_ui_playing_298c39">Ana kunnawa</string>
     <string name="brink_ui_playing_now_885700">Ana kunnawa yanzu</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Kafin babi na 1 · babi %1$d</item>
         <item quantity="other">Kafin babi na 1 · babuka %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Rana %1$d ta sauraro · rana mafi kyau %2$s</item>
-        <item quantity="other">Kwanaki %1$d na sauraro · rana mafi kyau %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Share zazzagewa %1$d · %2$s</item>
         <item quantity="other">Share zazzagewa %1$d · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Ajiye sabon kashi %1$d da ba a kunna ba na %2$s don sauraron kashe-layi. Zazzagewa tana bin saitin bayanan wayarka.</item>
         <item quantity="other">Ajiye sabbin kashi %1$d da ba a kunna ba na %2$s don sauraron kashe-layi. Zazzagewa tana bin saitin bayanan wayarka.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Zaɓi na farko %1$d</item>
-        <item quantity="other">Zaɓi na farko %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Ana nuna kashi %1$d na farko cikin %2$d.</item>

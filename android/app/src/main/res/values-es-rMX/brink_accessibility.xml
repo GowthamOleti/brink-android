@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accesibilidad</string>
+    <string name="brink_a11y_high_contrast">Aumentar el contraste</string>
+    <string name="brink_a11y_high_contrast_help">Hacer que el texto y los bordes sean más claros. Usar el contraste máximo para los transcripciones.</string>
+    <string name="brink_a11y_bold_text">Texto en negrita</string>
+    <string name="brink_a11y_bold_text_help">Usar letras más gruesas para los encabezados, etiquetas y texto.</string>
+    <string name="brink_a11y_manual_transcript">Desplazar los transcripciones manualmente</string>
+    <string name="brink_a11y_manual_transcript_help">Mantener su lugar mientras escucha. Seleccione \"Seguir la reproducción\" para volver a desplazarse automáticamente.</string>
+    <string name="brink_a11y_extended_undo">Más tiempo para deshacer</string>
+    <string name="brink_a11y_extended_undo_help">Mantener la opción deshacer disponible durante al menos 30 segundos.</string>
+    <string name="brink_a11y_system">Configuraciones de accesibilidad de Android</string>
+    <string name="brink_a11y_system_help">Ajustar el tamaño de texto, el aumento, los lectores de pantalla y otros ajustes.</string>
+    <string name="brink_a11y_time">%1$s de %2$s</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ཡི་ཉར་ཚགས་ཐོ་ཡིག་ནང་གི་གཏོང་ཟིན་པའི་ཚན་པ་ཡོངས་ཡིག་མཛོད་དུ་འཇོག། དྲ་མེད་འདྲ་བཤུས་དང་སྒུག་ཐོ་ནང་གི་རྣམས་སྤོ་འདོར་བྱེད། ད་ལྟའི་ཚན་པ། དགའ་པོ། དེབ་རྟགས། ཉན་ལོ་རྒྱུས་རྣམས་ཉར་འཇོག་བྱེད།</string>
     <string name="brink_ui_archive_selected_d70bea">འདེམས་པ་ཡིག་མཛོད་དུ་འཇོག</string>
     <string name="brink_ui_archived_eddc81">ཡིག་མཛོད་དུ་བཞག་པ།</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ཚད་བཀག་ལ་སླེབས་དུས། Play Next གིས་བསྐྱར་གསོ་དེའི་ Play Later ཁྱབ་བསྒྲགས་བརྗེ་ཐུབ། Up Next ནང་ཡོད་པའི་ཚན་པ་རྣམས་ཡོད་ཚོད་འཇོག</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ཚད་བཀག་ལ་སླེབས་དུས་ \"འདིའི་རྗེས་སུ་གཏོང་།\" ཡིས་གསར་སྒྲིག་དེ་ཉིད་ནས་ \"མཇུག་ཏུ་གཏོང་།\" ཡི་ལེ་ཚན་ཚབ་བཙུགས་ཆོག རྗེས་མ་ནང་ཡོད་ཟིན་པའི་ལེ་ཚན་རྣམས་གྲལ་རིམ་ནང་སྡོད་ངེས།</string>
     <string name="brink_ui_audio_and_video_0b7345">སྒྲ་དང་བརྙན།</string>
     <string name="brink_ui_audio_only_bdba76">སྒྲ་ཁོ་ན།</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">སྒྲིག་སྟངས། → ཕབ་ལེན་ནང་རང་འགུལ་ཕབ་ལེན་ཁ་བསྒྱུར་ཡོད། འདི་ལས་ཀ་བྱེད་པར་ཁ་ཕྱེ།</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">དཔེ་མཛོད་ཁུར་བཞིན་པའམ་སླར་གསོ་བྱེད་བཞིན་པའི་སྐབས་རང་འགུལ་སྒུག་ཐོའི་སྒྲིག་སྟངས་མི་འདུག</string>
     <string name="brink_ui_available_offline_3e5798">དྲ་མེད་དུ་ཡོད།</string>
-    <string name="brink_ui_best_day_16161d">ཉིན་ཁྱད་འཕགས་ %1$s</string>
     <string name="brink_ui_black_b406fb">ནག་པོ།</string>
     <string name="brink_ui_bookmark_441da1">དེབ་རྟགས།</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ད་ལྟའི་གནས་ཡུལ་དེབ་རྟགས་བཞག</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">རིག་གཞུང་དང་ཞིབ་རྩལ།</string>
     <string name="brink_ui_current_folder_5aeab2">ད་ལྟའི་ཡིག་སྣོད།</string>
     <string name="brink_ui_cycle_playback_speed_0405db">བསྐྱར་གཏོང་མགྱོགས་ཚད་བརྗེ།</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ཉིན་༣༠ སྔོན་མའི་ཉིན་རེའི་ཉན་ཚད།</string>
     <string name="brink_ui_dark_ae1ef0">ནག་ཚོས།</string>
     <string name="brink_ui_date_followed_462d1d">རྗེས་འབྲང་བྱས་པའི་ཉིན།</string>
     <string name="brink_ui_days_listened_817604">ཉན་པའི་ཉིན།</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">སྦས་པའི་ལས་རིམ།</string>
     <string name="brink_ui_hide_transcript_53025e">ཡིག་བསྒྱུར་སྦས།</string>
     <string name="brink_ui_ideas_interviews_6a9add">བསམ་ཚུལ་དང་ཁ་བརྡ།</string>
-    <string name="brink_ui_in_total_9fdc22">བསྡོམས་ %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next ནང་།</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next ནང་ཡོད། Up Next ནས་སྤོ་འདོར།</string>
-    <string name="brink_ui_inactive_episodes_010081">མི་ཕན་པའི་ཚན་པ།</string>
     <string name="brink_ui_inbox_options_2cfaa5">ཡིག་སྒམ་འདེམས་ཀ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">རྗེས་འབྲང་བྱས་པའི་ལས་རིམ་ཡོངས་ཚུད།</string>
     <string name="brink_ui_intro_and_outro_32444e">སྔོན་བརྗོད་དང་མཇུག་བརྗོད།</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">བསྐྱར་གཏོང་མཚམས་ཆད། · ཡང་བསྐྱར་ཚོད་ལྟ་ཆེད་གཏོང་ལ་མནན།</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">གཏོང་ཟིན་པའི་ཚན་པ་རྣམས་ཚར་བའི་ནང་ཡོད།</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">གཏོང་ཟིན་པའི་ཚན་པ་རྣམས་ཚར་བའི་ནང་། ཡིག་མཛོད་དུ་བཞག་པ་རྣམས་ཡིག་མཛོད་ནང་ཡོད།</string>
-    <string name="brink_ui_played_episodes_fcf595">གཏོང་ཟིན་པའི་ཚན་པ།</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">སྒྲ་གཏོང་ཆས་དང་སྒྲ་གཏོང་ཆས་ཆུང་།</string>
     <string name="brink_ui_playing_298c39">གཏོང་བཞིན་པ།</string>
     <string name="brink_ui_playing_now_885700">ད་ལྟ་གཏོང་བཞིན་པ།</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">ལེའུ་༡ སྔོན། · ལེའུ་ %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">ཉིན་ %1$d ཉན་ཟིན། · ཉིན་ཁྱད་འཕགས་ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">ཕབ་ལེན་ %1$d སུབ། · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">དྲ་མེད་ཉན་ཆེད་ %2$s ཡི་མ་གཏོང་བའི་ཚན་པ་གསར་ཤོས་ %1$d ཉར། ཕབ་ལེན་གྱིས་ཁ་པར་གཞི་གྲངས་སྒྲིག་སྟངས་ལ་བརྟེན།</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">ཐོག་མ་ %1$d འདེམས།</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">ཚན་པ་ %2$d ནང་ནས་ཐོག་མ་ %1$d སྟོན་བཞིན་པ།</item>

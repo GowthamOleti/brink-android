@@ -5,7 +5,6 @@ import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
-import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.tasks.await
 
@@ -23,7 +22,10 @@ internal val brinkPushTransport: BrinkPushTransport? = object : BrinkPushTranspo
     }
 }
 
-class BrinkFirebaseMessagingService : FirebaseMessagingService() {
-    override fun onNewToken(token: String) { BrinkPushAlerts.requestSync(applicationContext) }
-    override fun onMessageReceived(message: RemoteMessage) { BrinkPushAlerts.onMessage(applicationContext, message.data) }
+class BrinkFirebaseMessagingService : BrinkWakeMessaging() {
+    override fun onNewToken(token: String) { super.onNewToken(token); BrinkPushAlerts.requestSync(applicationContext) }
+    override fun onMessageReceived(message: RemoteMessage) {
+        if (message.data["kind"] == "brink-wake-v1") super.onMessageReceived(message)
+        else BrinkPushAlerts.onMessage(applicationContext, message.data)
+    }
 }

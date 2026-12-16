@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Zarchiwizuj wszystkie odtworzone odcinki w zapisanym katalogu „%1$s”. Kopie offline i oczekujące pozycje kolejki zostaną usunięte. Bieżący odcinek, polubienia, zakładki i historia odsłuchów pozostaną.</string>
     <string name="brink_ui_archive_selected_d70bea">Zarchiwizuj zaznaczone</string>
     <string name="brink_ui_archived_eddc81">Zarchiwizowane</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Po osiągnięciu limitu „Odtwórz jako następny” może zastąpić odcinek z „Odtwórz później” z tego samego odświeżenia. Odcinki już w kolejce Następne pozostają w niej.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Po osiągnięciu limitu „Odtwórz jako następne” może zastąpić premierę „Odtwórz jako ostatnie” z tego samego odświeżenia. Odcinki już w Następnych pozostają w kolejce.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio i wideo</string>
     <string name="brink_ui_audio_only_bdba76">Tylko audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatyczne pobieranie jest wyłączone w Ustawieniach → Pobrane; włącz je, aby to działało.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Ustawienia automatycznej kolejki są niedostępne, gdy biblioteka się wczytuje lub jest przywracana.</string>
     <string name="brink_ui_available_offline_3e5798">Dostępne offline</string>
-    <string name="brink_ui_best_day_16161d">Najlepszy dzień: %1$s</string>
     <string name="brink_ui_black_b406fb">Czarny</string>
     <string name="brink_ui_bookmark_441da1">Zakładka</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Dodaj zakładkę w bieżącym miejscu</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura i sztuka</string>
     <string name="brink_ui_current_folder_5aeab2">Bieżący folder</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Zmień prędkość odtwarzania</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Codzienne słuchanie z ostatnich 30 dni</string>
     <string name="brink_ui_dark_ae1ef0">Ciemny</string>
     <string name="brink_ui_date_followed_462d1d">Data rozpoczęcia obserwowania</string>
     <string name="brink_ui_days_listened_817604">Dni słuchania</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Ukryte programy</string>
     <string name="brink_ui_hide_transcript_53025e">Ukryj transkrypcję</string>
     <string name="brink_ui_ideas_interviews_6a9add">Pomysły i wywiady</string>
-    <string name="brink_ui_in_total_9fdc22">Łącznie: %1$s</string>
     <string name="brink_ui_in_up_next_102205">W kolejce Następne</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">W kolejce Następne. Usuń z kolejki Następne</string>
-    <string name="brink_ui_inactive_episodes_010081">Nieaktywne odcinki</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opcje Skrzynki</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Obejmuje wszystkie obserwowane programy</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro i outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Odtwarzanie zatrzymane · dotknij odtwarzania, aby ponowić</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Odtworzone odcinki są w sekcji Ukończone.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Odtworzone odcinki są w sekcji Ukończone, a zarchiwizowane w sekcji Zarchiwizowane.</string>
-    <string name="brink_ui_played_episodes_fcf595">Odtworzone odcinki</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Odtwarzacz i miniodtwarzacz</string>
     <string name="brink_ui_playing_298c39">Odtwarzanie</string>
     <string name="brink_ui_playing_now_885700">Teraz odtwarzane</string>
@@ -359,12 +354,6 @@
         <item quantity="many">Przed rozdziałem 1 · %1$d rozdziałów</item>
         <item quantity="other">Przed rozdziałem 1 · %1$d rozdziału</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Dni słuchania: %1$d · najlepszy dzień: %2$s</item>
-        <item quantity="few">Dni słuchania: %1$d · najlepszy dzień: %2$s</item>
-        <item quantity="many">Dni słuchania: %1$d · najlepszy dzień: %2$s</item>
-        <item quantity="other">Dni słuchania: %1$d · najlepszy dzień: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Usuń %1$d pobrany plik · %2$s</item>
         <item quantity="few">Usuń %1$d pobrane pliki · %2$s</item>
@@ -424,12 +413,6 @@
         <item quantity="few">Zapisz %1$d najnowsze nieodtworzone odcinki programu %2$s do słuchania offline. Pobieranie zależy od ustawienia danych mobilnych.</item>
         <item quantity="many">Zapisz %1$d najnowszych nieodtworzonych odcinków programu %2$s do słuchania offline. Pobieranie zależy od ustawienia danych mobilnych.</item>
         <item quantity="other">Zapisz %1$d najnowszego nieodtworzonego odcinka programu %2$s do słuchania offline. Pobieranie zależy od ustawienia danych mobilnych.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Zaznacz pierwsze: %1$d</item>
-        <item quantity="few">Zaznacz pierwsze: %1$d</item>
-        <item quantity="many">Zaznacz pierwsze: %1$d</item>
-        <item quantity="other">Zaznacz pierwsze: %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Wyświetlono pierwsze %1$d z %2$d odcinka.</item>

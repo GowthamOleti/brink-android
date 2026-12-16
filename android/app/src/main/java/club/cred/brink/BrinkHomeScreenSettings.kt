@@ -6,6 +6,10 @@ import androidx.compose.ui.res.stringResource
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
@@ -22,7 +26,13 @@ internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (Int) -
         result(runCatching { manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(
             ComponentName(context, if (compact) BrinkCompactPlayerWidgetProvider::class.java else BrinkWidePlayerWidgetProvider::class.java), null, null) }.getOrDefault(false))
     }
-    BrinkSettingsSection(stringResource(R.string.brink_ui_home_screen_fd0aed), stringResource(R.string.brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603)) {
+    BrinkSettingsSection(stringResource(R.string.brink_ui_home_screen_fd0aed), stringResource(R.string.brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603), icon = BrinkSymbols.Widgets) {
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            var widgetColors by remember { mutableStateOf(BrinkWidgetColors.enabled(context)) }
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_wallpaper_colours_for_widgets_585c30), stringResource(R.string.brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97), widgetColors, enabled) { value ->
+                widgetColors = value; BrinkWidgetColors.set(context, value); BrinkPlayerWidgets.refresh(context)
+            }
+        }
         BrinkSettingsAction(stringResource(R.string.brink_ui_compact_player_widget_e7253b), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698), BrinkSymbols.Widgets, enabled) { widget(true) }
         BrinkSettingsAction(stringResource(R.string.brink_ui_wide_player_widget_78fe71), stringResource(R.string.brink_ui_more_room_for_episode_information_c51291), BrinkSymbols.ViewAgenda, enabled) { widget(false) }
         BrinkSettingsAction(stringResource(R.string.brink_ui_resume_listening_shortcut_b66613), stringResource(R.string.brink_ui_continue_your_current_episode_203667), BrinkSymbols.PlayArrow,

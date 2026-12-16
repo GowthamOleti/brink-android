@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s şowunyň saklanan katalogyndaky oýnadylan ähli bölümleri arhiwle. Oflaýn nusgalar we nobatdaky garaşylýan ýazgylar pozular. Häzirki bölüm, haladyklaryňyz, bellikler we diňleme taryhy saklanar.</string>
     <string name="brink_ui_archive_selected_d70bea">Saýlananlary arhiwle</string>
     <string name="brink_ui_archived_eddc81">Arhiwlenen</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Çäge ýetilende «Indiki oýnat» şol bir täzelenmedäki «Soň oýnat» çykarylyşyny çalşyp biler. Indiki-de bar bölümler nobatda galýar.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Çäge ýetilende “Indiki bolup oýnat” şol bir täzelenmedäki “Soňky bolup oýnat” çykarylyşynyň ornuny tutup biler. Indikide eýýäm bar bölümler nobatda galýar.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio we wideo</string>
     <string name="brink_ui_audio_only_bdba76">Diňe audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Awtomatik ýüklemeler Sazlamalar → Ýüklemeler bölüminde ýapyk; işlemegi üçin ony açyň.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Kitaphana ýüklenýän ýa-da dikeldilýän wagty awtomatik nobat sazlamalary elýeterli däl.</string>
     <string name="brink_ui_available_offline_3e5798">Oflaýn elýeterli</string>
-    <string name="brink_ui_best_day_16161d">Iň gowy gün: %1$s</string>
     <string name="brink_ui_black_b406fb">Gara</string>
     <string name="brink_ui_bookmark_441da1">Bellik</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Häzirki ýeri belle</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Medeniýet we sungat</string>
     <string name="brink_ui_current_folder_5aeab2">Häzirki papka</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Oýnatma tizligini çalyş</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Soňky 30 günüň gündelik diňlemesi</string>
     <string name="brink_ui_dark_ae1ef0">Garaňky</string>
     <string name="brink_ui_date_followed_462d1d">Yzarlan senesi</string>
     <string name="brink_ui_days_listened_817604">Diňlenen günler</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Gizlenen şowlar</string>
     <string name="brink_ui_hide_transcript_53025e">Transkripsiýany gizle</string>
     <string name="brink_ui_ideas_interviews_6a9add">Pikirler we söhbetdeşlikler</string>
-    <string name="brink_ui_in_total_9fdc22">Jemi %1$s</string>
     <string name="brink_ui_in_up_next_102205">Indiki-de</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Indiki-de. Indiki-den aýyr</string>
-    <string name="brink_ui_inactive_episodes_010081">Işjeň däl bölümler</string>
     <string name="brink_ui_inbox_options_2cfaa5">Gelýän bukja saýlawlary</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ähli yzarlanýan şowlary öz içine alýar</string>
     <string name="brink_ui_intro_and_outro_32444e">Giriş we jemleme</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Oýnatma durdy · gaýtadan synanyşmak üçin oýnat düwmesine basyň</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Oýnadylan bölümler «Tamamlanan» bölümindedir.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Oýnadylan bölümler «Tamamlanan» bölümindedir, arhiwlenenler «Arhiwlenen» bölümindedir.</string>
-    <string name="brink_ui_played_episodes_fcf595">Oýnadylan bölümler</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Pleýer we mini-pleýer</string>
     <string name="brink_ui_playing_298c39">Oýnaýar</string>
     <string name="brink_ui_playing_now_885700">Häzir oýnaýar</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Birinji bapdan öň · %1$d bap</item>
         <item quantity="other">Birinji bapdan öň · %1$d bap</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d gün diňlenildi · iň gowy gün: %2$s</item>
-        <item quantity="other">%1$d gün diňlenildi · iň gowy gün: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ýüklemäni poz · %2$s</item>
         <item quantity="other">%1$d ýüklemäni poz · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s şowunyň iň täze %1$d oýnadylmadyk bölümini oflaýn diňlemek üçin sakla. Ýüklemeler mobil data sazlamasyna eýerýär.</item>
         <item quantity="other">%2$s şowunyň iň täze %1$d oýnadylmadyk bölümini oflaýn diňlemek üçin sakla. Ýüklemeler mobil data sazlamasyna eýerýär.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Ilkinji %1$d saýla</item>
-        <item quantity="other">Ilkinji %1$d saýla</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d bölümiň ilkinji %1$d görkezilýär.</item>

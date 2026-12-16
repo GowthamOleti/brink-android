@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">အသုံးပြုနိုင်မှု</string>
+    <string name="brink_a11y_high_contrast">ခြားနားမှုကို တိုးစေသည်။</string>
+    <string name="brink_a11y_high_contrast_help">စာသားနှင့် ဘောင်များကို ပိုမိုရှင်းလင်းစေသည်။ စာသားမှတ်တမ်းများအတွက် အမြင့်ဆုံးခြားနားချက်ကို သုံးပါ။</string>
+    <string name="brink_a11y_bold_text">စာလုံးအထူ</string>
+    <string name="brink_a11y_bold_text_help">ခေါင်းစီးများ၊ အညွှန်းများနှင့် စာသားများအတွက် ပိုထူသောစာလုံးများကို အသုံးပြုပါ။</string>
+    <string name="brink_a11y_manual_transcript">စာသားမှတ်တမ်းများကို ကိုယ်တိုင်ဆွဲချပါ။</string>
+    <string name="brink_a11y_manual_transcript_help">အလိုအလျောက် ပြန်ရွှေ့ရန် “ပြန်ဖွင့်ခြင်းကို လိုက်နာပါ။” ကို ရွေးပါ။</string>
+    <string name="brink_a11y_extended_undo">ပြန်ဖျက်ရန် အချိန်ပိုကြာသည်။</string>
+    <string name="brink_a11y_extended_undo_help">“ပြန်ဖျက်ပါ” ကို အနည်းဆုံး စက္ကန့် 30 ကြာ ပြပါ။</string>
+    <string name="brink_a11y_system">Android · အသုံးပြုနိုင်မှု · ဆက်တင်များ</string>
+    <string name="brink_a11y_system_help">စာသားအရွယ်အစား၊ ချဲ့ထွင်မှု၊ မျက်နှာပြင်ဖတ်ကိရိယာများနှင့် အခြားဆက်တင်များကို ချိန်ညှိပါ။</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

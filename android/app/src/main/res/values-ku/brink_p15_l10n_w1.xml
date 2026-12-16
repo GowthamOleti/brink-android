@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Destpêkirin</string>
+    <string name="brink_p15_open_brink_to">Brink veke li</string>
+    <string name="brink_p15_open_brink_to_help">Rûpela yekem a ku dema Brink vedibe tu dibînî hilbijêre.</string>
+    <string name="brink_p15_page_inbox">Qutiya hatiyan</string>
+    <string name="brink_p15_page_library">Pirtûkxane</string>
+    <string name="brink_p15_page_search">Lêgerîn</string>
+    <string name="brink_p15_inbox_search">Di beşên nû de bigere</string>
+    <string name="brink_p15_inbox_no_matches">Encam tune</string>
+    <string name="brink_p15_inbox_no_matches_body">Sernavekî, bernameyekê an hevokeke din ji danasîna beşekê biceribîne.</string>
+    <string name="brink_p15_inbox_caught_up">Te hemû dîtin</string>
+    <string name="brink_p15_inbox_caught_up_body">Beşên ku tu dixî rêzê, diqedînî an arşîv dikî ji Qutiya hatiyan derdikevin. Li Rêza Lêdanê, Dîroka guhdarkirinê an Arşîvê binêre.</string>
+    <string name="brink_p15_inbox_check_new">Beşên nû kontrol bike</string>
+    <string name="brink_p15_inbox_heading_tip">Li sernavekê bitikîne da ku beşên wê bigire an veke.</string>
+    <string name="brink_p15_pill_show_first">Bibe pêşiyê</string>
+    <string name="brink_p15_pill_open_here">Qutiya hatiyan bi vê parzûnê dest pê bike</string>
+    <string name="brink_p15_pill_hide">Parzûnê veşêre</string>
+    <string name="brink_p15_group_collapsed">Girtî</string>
+    <string name="brink_p15_group_expanded">Vekirî</string>
+    <string name="brink_p15_group_by_genre">Li gorî cureyê</string>
+    <string name="brink_p15_group_other">Yên din</string>
+    <string name="brink_p15_episodes_per_show">Beş ji bo her bernameyê</string>
+    <string name="brink_p15_home_layout">Rêkxistina Destpêkê</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Sade</string>
+    <string name="brink_p15_home_standard_help">Bi karûselê û beşên Destpêkê yên ku te hilbijartine dest pê bike.</string>
+    <string name="brink_p15_home_simple_help">Bi Guhdarkirinê bidomîne û Qutiya hatiyan dest pê bike.</string>
+    <string name="brink_p15_home_simple_inbox_help">Rasterast li Qutiya hatiyan veke.</string>
+    <string name="brink_p15_expected_card">Belavokên hêvîkirî</string>
+    <string name="brink_p15_expected_card_help">Karta ku nîşan dide kîjan bername îro tên hêvîkirin. Bernameya tevahî di menûya Qutiya hatiyan de dimîne.</string>
+    <string name="brink_p15_carousel_source">Di karûselê de nîşan bide</string>
+    <string name="brink_p15_carousel_cards">Kart</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kart</item>
+        <item quantity="other">%d kart</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Beşên nû</string>
+    <string name="brink_p15_carousel_starred">Ji bernameyên te yên bi stêrk</string>
+    <string name="brink_p15_carousel_new_help">Her tiştê nû ji bernameyên ku tu dişopînî.</string>
+    <string name="brink_p15_carousel_up_next_help">Beşên ku te xistine rêzê, bi rêza lêdanê.</string>
+    <string name="brink_p15_carousel_starred_help">Beşên nû ji bernameyên ku tu herî zêde guhdarî dikî.</string>
+    <string name="brink_p15_carousel_empty_new">Niha tiştekî nû tune</string>
+    <string name="brink_p15_carousel_empty_new_body">Bernameyekê bişopîne û beşên wê yên nû dê li vir xuya bibin, amade ji bo lêdanê.</string>
+    <string name="brink_p15_carousel_empty_up_next">Hîn tiştek di rêzê de tune</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Beşekê têxe rêza xwe û ew ê li vir rêz bibe.</string>
+    <string name="brink_p15_carousel_empty_starred">Hîn bijare tune</string>
+    <string name="brink_p15_carousel_empty_starred_body">Demekê guhdariya bernameyekê bike û beşên wê yên nû dê vê karûselê bi rê ve bibin.</string>
+    <string name="brink_p15_carousel_show_new">Beşên nû nîşan bide</string>
+    <string name="brink_p15_auto_added_up_next">Bixweber li Rêza Lêdanê hate zêdekirin</string>
+    <string name="brink_p15_releases_stale">Dibe ku belavok ne nûkirî bin</string>
+    <string name="brink_p15_releases_stale_body">Nûkirina dawî: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Kişandina tevahî ber bi çepê</string>
+    <string name="brink_p15_show_limits">Sînorên bernameyan</string>
+    <string name="brink_p15_show_limits_help">Ji bernameyekê re hejmara beşan a rojane ya taybet bide.</string>
+    <string name="brink_p15_search_followed_shows">Di bernameyên şopandî de bigere</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d bername sînorê xwe heye</item>
+        <item quantity="other">%d bername sînorê xwe hene</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Kişandina tevahî çalakiya herî derve dixebitîne. Kişandina ber bi rastê beşê dixe rêzê; kişandina ber bi çepê wê arşîv dike an wek lêdayî nîşan dike.</string>
+    <string name="brink_p15_your_schedule">Bernameya te</string>
+    <string name="brink_p15_good_morning">Beyanî baş</string>
+    <string name="brink_p15_good_afternoon">Nîvro baş</string>
+    <string name="brink_p15_good_evening">Êvar baş</string>
+    <string name="brink_p15_tomorrow">Sibê</string>
+    <string name="brink_p15_next_hour">saeta pêş</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">%d saetên pêş</item>
+        <item quantity="other">%d saetên pêş</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Îro %1$d beşa te derdikeve — %2$d jixwe derketiye û %3$d di %4$s de tê hêvîkirin.</item>
+        <item quantity="other">Îro %1$d beşên te derdikevin — %2$d jixwe derketine û %3$d di %4$s de tên hêvîkirin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Îro %1$d beşa te derdikeve — %2$d jixwe derketiye û %3$d hîn tê hêvîkirin.</item>
+        <item quantity="other">Îro %1$d beşên te derdikevin — %2$d jixwe derketine û %3$d hîn tên hêvîkirin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Îro %1$d beşa te tê hêvîkirin — hîn derneketiye, di %2$s de tê hêvîkirin.</item>
+        <item quantity="other">Îro %1$d beşên te tên hêvîkirin — hîn yek jî derneketiye, hemû di %2$s de tên hêvîkirin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Îro %1$d beşa te tê hêvîkirin — hîn derneketiye.</item>
+        <item quantity="other">Îro %1$d beşên te tên hêvîkirin — hîn yek jî derneketiye.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">%1$d beşa te ya îro hêvîkirî jixwe derketiye.</item>
+        <item quantity="other">Hemû %1$d beşên îro hêvîkirî jixwe derketine.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Sibê %1$d beşa te tê hêvîkirin, nêzîkî %2$s.</item>
+        <item quantity="other">Sibê %1$d beşên te tên hêvîkirin, ji nêzîkî %2$s dest pê dikin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Sibê %1$d beşa te tê hêvîkirin.</item>
+        <item quantity="other">Sibê %1$d beşên te tên hêvîkirin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Roja %2$s %1$d beşa te tê hêvîkirin, nêzîkî %3$s.</item>
+        <item quantity="other">Roja %2$s %1$d beşên te tên hêvîkirin, ji nêzîkî %3$s dest pê dikin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Roja %2$s %1$d beşa te tê hêvîkirin.</item>
+        <item quantity="other">Roja %2$s %1$d beşên te tên hêvîkirin.</item>
+    </plurals>
+    <string name="brink_p15_now">Niha · %1$s</string>
+    <string name="brink_p15_delayed">Dereng</string>
+    <string name="brink_p15_new_daily">Her roj beşên nû</string>
+    <string name="brink_p15_usually_drops">Bi gelemperî roja %1$s derdikeve</string>
+    <string name="brink_p15_surprise_drop">Belavoka surprîz</string>
+    <string name="brink_p15_back_after">Piştî %1$s vegeriya</string>
+    <string name="brink_p15_span_pair">%1$s û %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d roj</item>
+        <item quantity="other">%d roj</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d meh</item>
+        <item quantity="other">%d meh</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d sal</item>
+        <item quantity="other">%d sal</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Tiştek nayê hêvîkirin</string>
+    <string name="brink_p15_nothing_expected_on">Tu bernameyên ku tu dişopînî bi gelemperî roja %1$s dernakevin.</string>
+    <string name="brink_p15_cadence_daily">Rojane</string>
+    <string name="brink_p15_cadence_every">Her %1$s</string>
+    <string name="brink_p15_cadence_weekly">Heftane</string>
+    <string name="brink_p15_cadence_biweekly">Du hefteyan carekê</string>
+    <string name="brink_p15_cadence_monthly">Mehane</string>
+    <string name="brink_p15_cadence_occasional">Carinan</string>
+    <string name="brink_p15_mark_as_played">Wek lêdayî nîşan bike</string>
+    <string name="brink_p15_mark_at_the_end">Di dawiyê de</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d xulek mane</item>
+        <item quantity="other">%d xulek mane</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Dema %d xulek mabin temam dibe, da ku beşên dawiyê wê nîvco nehêlin. Rawestandin qet nayê hesibandin. Di beşên ji 10 xulekan kurttir de, lêdana %%90 tê hesibandin.</item>
+        <item quantity="other">Dema %d xulek mabin temam dibe, da ku beşên dawiyê wê nîvco nehêlin. Rawestandin qet nayê hesibandin. Di beşên ji 10 xulekan kurttir de, lêdana %%90 tê hesibandin.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Tenê di dawiya dawî de temam bibe.</string>
+    <string name="brink_p15_rewind_on_resume">Dema berdewamkirinê paşve bibe</string>
+    <string name="brink_p15_rewind_on_resume_help">Piştî ku tu demekê dûr bûyî, hinek deng dîsa lê dide da ku tu mijarê bi bîr bînî.</string>
+    <string name="brink_p15_rewind_amounts_footer">Mîqdara ku dîsa tê lêdan bi dirêjiya rawestandinê ve girêdayî ye.</string>
+    <string name="brink_p15_rewind_right_away">Yekser</string>
+    <string name="brink_p15_rewind_after_30_minutes">Piştî 30 xulekan</string>
+    <string name="brink_p15_rewind_more_than_a_day">Zêdetirî 24 saetan</string>
+    <string name="brink_p15_rewind_none">Tune</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d çirke</item>
+        <item quantity="other">%d çirke</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d xulek</item>
+        <item quantity="other">%d xulek</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Dema tu di Brink de beşeke nû dest pê dikî, lêdêrê tevahî nîşan bide.</string>
+    <string name="brink_p15_bookmarks">Nîşangir</string>
+    <string name="brink_p15_one_tap_bookmark">Nîşangir bi yek tikandinê</string>
+    <string name="brink_p15_one_tap_bookmark_help">Dema tu di lêdêrê de li Nîşangirê ditikînî, nîşangirê yekser tomar bike. Ji bo têbîniyekê zêde bikî, bişkokê bitikîne û bigire.</string>
+    <string name="brink_p15_bookmark_chime">Dengê nîşangirê</string>
+    <string name="brink_p15_bookmark_chime_help">Her car ku nîşangirek tê tomarkirin, dengekî kurt lê bide.</string>
+    <string name="brink_p15_bookmark_saved">Nîşangir hate tomarkirin</string>
+    <string name="brink_p15_bookmark_with_note">Nîşangirekê bi têbînî zêde bike</string>
+    <string name="brink_p15_download_upcoming">Beşên bê dakêşe</string>
+    <string name="brink_p15_no_upcoming_downloads">Tu beşên bê hewceyê daxistinê nînin.</string>
+    <string name="brink_p15_mark_up_next_played">Rêza Lêdanê wek lêdayî nîşan bike</string>
+    <string name="brink_p15_mark_up_next_played_title">Rêza Lêdanê wek lêdayî were nîşankirin?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d beşên li bendê dê wek lêdayî werin nîşankirin û ji Rêza Lêdanê derkevin. Tu dikarî rêzê ji Dîroka Rêza Lêdanê vegerînî.</item>
+        <item quantity="other">%d beşên li bendê dê wek lêdayî werin nîşankirin û ji Rêza Lêdanê derkevin. Tu dikarî rêzê ji Dîroka Rêza Lêdanê vegerînî.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Hemûyan wek lêdayî nîşan bike</string>
+    <string name="brink_p15_queue_at_speed">%1$s · bi leza %2$s</string>
+    <string name="brink_p15_history_search">Di beş û bernameyan de bigere</string>
+    <string name="brink_p15_history_all">Gişt</string>
+    <string name="brink_p15_history_in_progress">Didome</string>
+    <string name="brink_p15_history_played">Lêdayî</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Rêz bike</string>
+    <string name="brink_p15_history_sort_recent">Pêşî yên nû</string>
+    <string name="brink_p15_history_sort_oldest">Pêşî yên kevn</string>
+    <string name="brink_p15_history_sort_show">Navê bernameyê</string>
+    <string name="brink_p15_history_sort_length">Dirêjiya beşê</string>
+    <string name="brink_p15_history_this_week">Berê vê hefteyê</string>
+    <string name="brink_p15_history_this_month">Vê mehê</string>
+    <string name="brink_p15_history_percent_listened">%%%1$d hate guhdarîkirin</string>
+    <string name="brink_p15_history_none_in_progress">Tu beşên didomin nînin</string>
+    <string name="brink_p15_history_none_played">Tu beşên lêdayî nînin</string>
+    <string name="brink_p15_history_show_all">Hemûyan nîşan bide</string>
+    <string name="brink_p15_history_remove_selected">Ji dîrokê rake</string>
+    <string name="brink_p15_history_remove_detail">Cihên tomarkirî, nîşanên lêdanê û statîstîkên guhdarkirinê dimînin.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d beş ji dîrokê werin rakirin?</item>
+        <item quantity="other">%d beş ji dîrokê werin rakirin?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d beşan rake</item>
+        <item quantity="other">%d beşan rake</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Çalakiya dawî</string>
+    <string name="brink_p15_stats_share">Statîstîkan parve bike</string>
+    <string name="brink_p15_privacy_permissions">Destûrên Brink di mîhengên Android de</string>
+    <string name="brink_p15_privacy_permissions_detail">Agahdarî, bîrgeh û gihîştinên din</string>
+    <string name="brink_p15_privacy_how_title">Brink çawa bi daneyan re dike</string>
+    <string name="brink_p15_privacy_no_tracking">Şopandina di navbera sepanan de tune</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink te di sepan an malperên şirketên din de naşopîne.</string>
+</resources>

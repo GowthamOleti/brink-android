@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Arifa za kipindi kipya</string>
+    <string name="brink_p15_au_alerts">Arifa za kipindi kipya</string>
+    <string name="brink_p15_au_links_title">Vikomo vya vipindi na viungo</string>
+    <string name="brink_p15_au_bedtime_not_now">Si sasa</string>
+    <string name="brink_p15_au_folder_restore">Rejesha</string>
+    <string name="brink_p15_ex_walk_1_title">Karibu kwa Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Sura</string>
+    <string name="brink_p15_ex_walk_next">Inayofuata</string>
+    <string name="brink_p15_ex_walk_done">Anza kusikiliza</string>
+    <string name="brink_p15_ex_walk_skip">Ruka</string>
+    <string name="brink_p15_ex_walk_page">Ukurasa %1$d kati ya %2$d</string>
+    <string name="brink_p15_ex_tap_details">Maelezo ya kipindi</string>
+    <string name="brink_p15_ex_tap_play">Cheza</string>
+    <string name="brink_p15_ex_tap_download">Pakua</string>
+    <string name="brink_p15_ex_compact">Kadi fupi za vipindi</string>
+    <string name="brink_p15_ex_preview">Hakiki</string>
+    <string name="brink_p15_ex_whats_new_unread">Mpya</string>
+    <string name="brink_p15_ex_topic_home">Nyumbani</string>
+    <string name="brink_p15_ex_topic_up_next">Foleni ya Kucheza</string>
+    <string name="brink_p15_ex_topic_library">Maktaba</string>
+    <string name="brink_p15_ex_topic_search">Tafuta</string>
+    <string name="brink_p15_ex_search_settings">Mipangilio</string>
+    <string name="brink_p15_un_expanded">Imepanuliwa</string>
+    <string name="brink_p15_un_collapsed">Imekunjwa</string>
+    <string name="brink_p15_un_like">Penda</string>
+    <string name="brink_settings_reminders">Vikumbusho vya kusikiliza</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_sort_serial">Season and episode</string>
+    <string name="brink_p15_show_sort_title_az">Title A to Z</string>
+    <string name="brink_p15_show_sort_title_za">Title Z to A</string>
+    <string name="brink_p15_show_sort_shortest">Shortest to longest</string>
+    <string name="brink_p15_show_sort_longest">Longest to shortest</string>
+    <string name="brink_p15_all_episodes">All episodes</string>
+    <string name="brink_p15_current_episodes">Current episodes</string>
+    <string name="brink_p15_seasons_all">All seasons</string>
+    <string name="brink_p15_season_number">Season %1$d</string>
+    <plurals name="brink_p15_season_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
+    <string name="brink_p15_hosted_by">Hosted by %1$s</string>
+    <string name="brink_p15_people_two">%1$s and %2$s</string>
+    <plurals name="brink_p15_people_more">
+        <item quantity="one">%1$s and %2$d other</item>
+        <item quantity="other">%1$s and %2$d others</item>
+    </plurals>
+    <string name="brink_p15_credits">Credits</string>
+    <string name="brink_p15_recorded_at">Recorded in %1$s</string>
+    <string name="brink_p15_role_host">Host</string>
+    <string name="brink_p15_role_cohost">Co-host</string>
+    <string name="brink_p15_role_guest">Guest</string>
+    <string name="brink_p15_support_show">Support this show</string>
+    <string name="brink_p15_support_choose">Choose a creator support option</string>
+    <string name="brink_p15_details_hosts">Hosts</string>
+    <string name="brink_p15_details_language">Language</string>
+    <string name="brink_p15_details_category">Category</string>
+    <string name="brink_p15_details_rating">Rating</string>
+    <string name="brink_p15_rating_explicit">Explicit</string>
+    <string name="brink_p15_rating_clean">Clean</string>
+    <string name="brink_p15_details_support">Creator support</string>
+    <string name="brink_p15_play_trailer">Play trailer</string>
+    <string name="brink_p15_trailer">Trailer</string>
+    <string name="brink_p15_bonus">Bonus</string>
+    <string name="brink_p15_transcript">Transcript</string>
+    <string name="brink_p15_read_full_transcript">Read full transcript</string>
+    <string name="brink_p15_show_transcript">Show transcript</string>
+    <string name="brink_p15_transcript_failed">The transcript could not load. Try again later.</string>
+    <string name="brink_p15_transcript_empty">This transcript is empty.</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Naka-on ang Kanunay i-shuffle ang Sunod. Ang sunod nga episode pilion nga random.</string>
+    <string name="brink_p12_after_up_next_list">Human sa Sunod: ipadayon ang listahan nga imong gisugdan</string>
+    <string name="brink_p12_after_up_next_show">Human sa Sunod: awtomatikong i-play gikan niini nga show kung anaa</string>
+    <string name="brink_p12_after_up_next_stops">Human sa Sunod: mohunong ang playback</string>
+    <string name="brink_p12_up_next_settings">Mga setting sa Sunod</string>
+    <string name="brink_p12_shuffle_order_once">I-shuffle ang han-ay kausa</string>
+    <string name="brink_p12_auto_added">Awtomatikong gidugang</string>
+    <string name="brink_p12_manually_queued">Mano-manong gidugang</string>
+    <string name="brink_p12_not_downloaded">Wala ma-download</string>
+    <string name="brink_p12_playlist_save_limit">Makatipig hangtod 1,000 ka episode sa usa ka playlist.</string>
+    <string name="brink_p12_unliked">Gikuha ang gusto</string>
+    <string name="brink_p12_manage_playlists">Dumalaha ang mga playlist</string>
+    <string name="brink_p12_manage_playlists_hint">I-tap ang playlist aron idugang kini nga episode. I-tap ang playlist nga naay check aron kuhaon kini.</string>
+    <string name="brink_p12_removed_from_playlist">Gikuha gikan sa %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Walay nausab nga natipig. Susiha kung anaa ba ang episode ug kung naa pay luna ang playlist.</string>
+    <string name="brink_p12_playlist_play_title">Unsaon pag-play kini nga playlist?</string>
+    <string name="brink_p12_playlist_play_body">Ang I-play sunod ug I-play katapusan modugang lang sa mga episode nga wala pa ug magpabilin sa imong kasamtangang queue. Ang pag-ilis mosugod dayon sa playback ug mokuha sa %1$s. Ang imong miaging queue natipig sa History sa Sunod.</string>
+    <string name="brink_p12_replace_and_play">Ilisi ang Sunod ug i-play</string>
+    <string name="brink_p12_playlist_type">Klase sa playlist</string>
+    <string name="brink_p12_playlist_type_manual">Mano-mano</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Pagpili og lagda aron awtomatikong madugang ang mga katugbang nga episode.</string>
+    <string name="brink_p12_smart_footer">Awtomatikong mogawas ang mga katugbang nga episode.</string>
+    <string name="brink_p12_manual_footer">Ikaw mismo ang mopili og mga episode gikan sa menu sa bisan unsang episode.</string>
+    <string name="brink_p12_create_smart_playlist">Paghimo og smart playlist</string>
+    <string name="brink_p12_filters_daily_limit">Mga filter ug adlaw-adlaw nga limit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Custom nga mga filter ug adlaw-adlaw nga limit</string>
+    <string name="brink_p12_auto_add_front">Ang bag-ong mga episode moadto sa unahan sa Sunod.</string>
+    <string name="brink_p12_auto_add_end">Ang bag-ong mga episode moadto sa katapusan sa Sunod.</string>
+    <string name="brink_p12_auto_add_starts_newest">Kung i-on kini, magsugod kini sa pinakabag-ong anaa nga episode, unya idugang ang mga umaabot nga release.</string>
+    <string name="brink_p12_episode_filters">Mga filter sa episode</string>
+    <string name="brink_p12_any_length">Bisan unsang gitas-on</string>
+    <string name="brink_p12_unknown_length_passes">Ang mga episode nga wala mahibaw-i ang gitas-on molusot sa mga filter sa gitas-on.</string>
+    <string name="brink_p12_minimum_length">Pinakamubo nga gitas-on</string>
+    <string name="brink_p12_maximum_length">Pinakataas nga gitas-on</string>
+    <string name="brink_p12_episode_title">Titulo sa episode</string>
+    <string name="brink_p12_title_includes">Naay sulod ang titulo</string>
+    <string name="brink_p12_title_excludes">Walay sulod ang titulo</string>
+    <string name="brink_p12_any_of_these_words">Bisan asa niini nga mga pulong</string>
+    <string name="brink_p12_none_of_these_words">Wala niini nga mga pulong</string>
+    <string name="brink_p12_daily_queue_limit">Adlaw-adlaw nga limit sa queue</string>
+    <string name="brink_p12_daily_limit_footer">Ihap sa awtomatikong pagdugang gikan niini nga show niini nga device. Ang pag-play o pagkuha og episode dili makahatag og bakanteng slot. Ma-reset sa tungang gabii.</string>
+    <string name="brink_p12_filters_future_only">Ang mga kausaban magamit sa umaabot nga mga release. Ang mga episode nga na-skip na dili na idugang pag-usab.</string>
+    <string name="brink_p12_reset_filters">I-reset ang mga filter</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d kada adlaw</item>
+        <item quantity="other">%d kada adlaw</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Awtomatikong na-download</string>
+    <string name="brink_p12_download_settings">Mga setting sa pag-download</string>
+    <string name="brink_p12_library_search_catalog">Pangitaa ang katalogo sa podcast gamit ang samang mga pulong.</string>
+    <string name="brink_p12_search_all_podcasts">Pangitaa ang tanang podcast</string>
+    <string name="brink_p12_search_your_library">Pangitaa ang imong library</string>
+    <string name="brink_p12_following_status">Nagsunod. %1$s</string>
+    <string name="brink_p12_alerts_on">Naka-on ang mga alerto sa bag-ong episode.</string>
+    <string name="brink_p12_alerts_off">Naka-off ang mga alerto sa bag-ong episode.</string>
+    <string name="brink_p12_alerts_allow">Tugoti ang mga notification aron makadawat og mga alerto sa bag-ong episode.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Gi-set ang sleep timer sa %d ka minuto</item>
+        <item quantity="other">Gi-set ang sleep timer sa %d ka minuto</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Gi-set ang sleep timer sa katapusan niini nga episode</item>
+        <item quantity="other">Gi-set ang sleep timer sa katapusan sa %d ka episode</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Gi-set ang sleep timer sa katapusan niini nga kapitulo</item>
+        <item quantity="other">Gi-set ang sleep timer sa katapusan sa %d ka kapitulo</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Gidugangan ang sleep timer og %d ka minuto</item>
+        <item quantity="other">Gidugangan ang sleep timer og %d ka minuto</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Naka-off ang sleep timer</string>
+    <string name="brink_p12_now_playing_label">Nagpatugtog karon: %1$s, gikan sa %2$s</string>
+    <string name="brink_p12_open_full_player">ablihi ang tibuok player</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Gibalhin sa posisyon %1$d sa %2$d</item>
+        <item quantity="other">Gibalhin sa posisyon %1$d sa %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">gikan sa YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Max nga episode sa Sunod</string>
+    <string name="brink_podcast_settings_archive_help">Ang “I-archive ang dili aktibo” moihap sa oras sukad ang episode katapusang gi-play, gi-download, o gi-scan. Ang “Ipabilin ang pinakabag-o” mo-archive sa mas karaang mga episode labaw sa maong ihap samtang magpabilin ang kasamtangang episode, Sunod ug mga bookmark.</string>
+    <string name="brink_p12_sleep_set_this_episode">Gi-set ang sleep timer sa katapusan niini nga episode</string>
+    <string name="brink_p12_sleep_set_this_chapter">Gi-set ang sleep timer sa katapusan niini nga kapitulo</string>
+</resources>

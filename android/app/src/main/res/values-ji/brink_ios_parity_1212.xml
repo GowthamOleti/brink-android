@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">„שטענדיק מישן הער־ריי“ איז אָן. דער ווייטערדיקער עפּיזאָד ווערט אויסגעקליבן צופֿעליק.</string>
+    <string name="brink_p12_after_up_next_list">נאָך הער־ריי: פֿאָרזעצן די ליסטע וואָס דו האָסט אָנגעהויבן</string>
+    <string name="brink_p12_after_up_next_show">נאָך הער־ריי: אויטאָמאַטיש שפּילן פֿון דעם פּראָגראַם, אויב פֿאַראַן</string>
+    <string name="brink_p12_after_up_next_stops">נאָך הער־ריי: שפּילן הערט אויף</string>
+    <string name="brink_p12_up_next_settings">הער־ריי סעטטינגס</string>
+    <string name="brink_p12_shuffle_order_once">מיש די סדר איין מאָל</string>
+    <string name="brink_p12_auto_added">אויטאָמאַטיש צוגעגעבן</string>
+    <string name="brink_p12_manually_queued">מיט דער האַנט אין ריי</string>
+    <string name="brink_p12_not_downloaded">נישט דאַונלאָודעד</string>
+    <string name="brink_p12_playlist_save_limit">היט אָפּ ביז 1,000 עפּיזאָדן אין אַ פּלייליסט.</string>
+    <string name="brink_p12_unliked">ליבע אַוועקגענומען</string>
+    <string name="brink_p12_manage_playlists">פֿירן פּלייליסטן</string>
+    <string name="brink_p12_manage_playlists_hint">דריק אויף אַ פּלייליסט צו צוגעבן דעם עפּיזאָד. דריק אויף אַ באַצייכנטן פּלייליסט צו אים אַוועקנעמען.</string>
+    <string name="brink_p12_removed_from_playlist">אַוועקגענומען פֿון %1$s</string>
+    <string name="brink_p12_playlist_no_changes">קיין ענדערונגען נישט אָפּגעהיט. קוק אַז דער עפּיזאָד איז צוטריטלעך און דער פּלייליסט האָט אָרט.</string>
+    <string name="brink_p12_playlist_play_title">ווי זאָל דער פּלייליסט שפּילן?</string>
+    <string name="brink_p12_playlist_play_body">„שפּיל ווי נעקסטער“ און „שפּיל ווי לעצטער“ גיבן צו בלויז פֿעלנדיקע עפּיזאָדן און האַלטן דיין איצטיקע ריי. פֿאַרבייטן הייבט אָן שפּילן איצט און נעמט אַוועק %1$s. דיין פֿריִערדיקע ריי ווערט אָפּגעהיט אין הער־ריי היסטאָריע.</string>
+    <string name="brink_p12_replace_and_play">פֿאַרבייט הער־ריי און שפּיל</string>
+    <string name="brink_p12_playlist_type">פּלייליסט טיפּ</string>
+    <string name="brink_p12_playlist_type_manual">מאַנועל</string>
+    <string name="brink_p12_playlist_type_smart">קלוג</string>
+    <string name="brink_p12_smart_rule_guide">קלייב אַ כּלל צו צוגעבן פּאַסנדיקע עפּיזאָדן אויטאָמאַטיש.</string>
+    <string name="brink_p12_smart_footer">פּאַסנדיקע עפּיזאָדן באַווייזן זיך אויטאָמאַטיש.</string>
+    <string name="brink_p12_manual_footer">קלייב אויס עפּיזאָדן אַליין פֿונעם מעניו פֿון יעדן עפּיזאָד.</string>
+    <string name="brink_p12_create_smart_playlist">שאַפֿן אַ קלוגן פּלייליסט</string>
+    <string name="brink_p12_filters_daily_limit">פֿילטערס און טעגלעכער גרענעץ</string>
+    <string name="brink_p12_custom_filters_daily_limit">אייגענע פֿילטערס און טעגלעכער גרענעץ</string>
+    <string name="brink_p12_auto_add_front">נייע עפּיזאָדן גייען צום אָנהייב פֿון הער־ריי.</string>
+    <string name="brink_p12_auto_add_end">נייע עפּיזאָדן גייען צום סוף פֿון הער־ריי.</string>
+    <string name="brink_p12_auto_add_starts_newest">אָנצינדן דאָס הייבט אָן מיטן נייסטן צוטריטלעכן עפּיזאָד, דערנאָך גיט צו קומענדיקע אַרויסגאַבעס.</string>
+    <string name="brink_p12_episode_filters">עפּיזאָד פֿילטערס</string>
+    <string name="brink_p12_any_length">יעדע לענג</string>
+    <string name="brink_p12_unknown_length_passes">עפּיזאָדן מיט אומבאַקאַנטער לענג גייען דורך די לענג־פֿילטערס.</string>
+    <string name="brink_p12_minimum_length">מינימום לענג</string>
+    <string name="brink_p12_maximum_length">מאַקסימום לענג</string>
+    <string name="brink_p12_episode_title">עפּיזאָד טיטל</string>
+    <string name="brink_p12_title_includes">טיטל אַנטהאַלט</string>
+    <string name="brink_p12_title_excludes">טיטל אַנטהאַלט נישט</string>
+    <string name="brink_p12_any_of_these_words">אַבי וועלכע פֿון די ווערטער</string>
+    <string name="brink_p12_none_of_these_words">קיינס פֿון די ווערטער</string>
+    <string name="brink_p12_daily_queue_limit">טעגלעכער ריי־גרענעץ</string>
+    <string name="brink_p12_daily_limit_footer">ציילט אויטאָמאַטישע צוגאָבן פֿון דעם פּראָגראַם אויף דעם מכשיר. שפּילן אָדער אַוועקנעמען אַן עפּיזאָד באַפֿרייט נישט קיין אָרט. ווערט צוריקגעשטעלט צו האַלבער נאַכט.</string>
+    <string name="brink_p12_filters_future_only">ענדערונגען גילטן פֿאַר קומענדיקע אַרויסגאַבעס. עפּיזאָדן וואָס זענען שוין איבערגעהיפּערט וועלן נישט ווערן צוגעגעבן נאָכאַמאָל.</string>
+    <string name="brink_p12_reset_filters">צוריקשטעלן פֿילטערס</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d מינ׳</item>
+        <item quantity="other">%d מינ׳</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d אַ טאָג</item>
+        <item quantity="other">%d אַ טאָג</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">אויטאָמאַטיש דאַונלאָודעד</string>
+    <string name="brink_p12_download_settings">דאַונלאָוד סעטטינגס</string>
+    <string name="brink_p12_library_search_catalog">זוך אינעם פּאָדקאַסט־קאַטאַלאָג מיט די זעלבע ווערטער.</string>
+    <string name="brink_p12_search_all_podcasts">זוך אַלע פּאָדקאַסטן</string>
+    <string name="brink_p12_search_your_library">זוך דיין ביבליאָטעק</string>
+    <string name="brink_p12_following_status">נאָכגעפאָלגט. %1$s</string>
+    <string name="brink_p12_alerts_on">מעלדונגען וועגן נייע עפּיזאָדן זענען אָן.</string>
+    <string name="brink_p12_alerts_off">מעלדונגען וועגן נייע עפּיזאָדן זענען אויס.</string>
+    <string name="brink_p12_alerts_allow">דערלויב נאָטיפֿיקאַציעס צו באַקומען מעלדונגען וועגן נייע עפּיזאָדן.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">שלאָף־טיימער געשטעלט אויף %d מינוט</item>
+        <item quantity="other">שלאָף־טיימער געשטעלט אויף %d מינוט</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">שלאָף־טיימער געשטעלט ביזן סוף פֿון דעם עפּיזאָד</item>
+        <item quantity="other">שלאָף־טיימער געשטעלט ביזן סוף פֿון %d עפּיזאָדן</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">שלאָף־טיימער געשטעלט ביזן סוף פֿון דעם קאַפּיטל</item>
+        <item quantity="other">שלאָף־טיימער געשטעלט ביזן סוף פֿון %d קאַפּיטלען</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">שלאָף־טיימער פֿאַרלענגערט מיט %d מינוט</item>
+        <item quantity="other">שלאָף־טיימער פֿאַרלענגערט מיט %d מינוט</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">שלאָף־טיימער אויס</string>
+    <string name="brink_p12_now_playing_label">שפּילט איצט: %1$s, פֿון %2$s</string>
+    <string name="brink_p12_open_full_player">עפֿן דעם פֿולן שפּילער</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">אַריבערגערוקט צו פּאָזיציע %1$d פֿון %2$d</item>
+        <item quantity="other">אַריבערגערוקט צו פּאָזיציע %1$d פֿון %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">פֿון YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">מאַקסימום עפּיזאָדן אין הער־ריי</string>
+    <string name="brink_podcast_settings_archive_help">„אַרכיווירן אומטעטיקע“ ציילט די צייט זינט אַן עפּיזאָד איז לעצט געשפּילט, דאַונלאָודעד אָדער געסקאַנט געוואָרן. „האַלטן נייסטע“ אַרכיווירט עלטערע עפּיזאָדן איבער דער צאָל, און האַלט דעם איצטיקן עפּיזאָד, הער־ריי און בוקמאַרקס.</string>
+    <string name="brink_p12_sleep_set_this_episode">שלאָף־טיימער געשטעלט ביזן סוף פֿון דעם עפּיזאָד</string>
+    <string name="brink_p12_sleep_set_this_chapter">שלאָף־טיימער געשטעלט ביזן סוף פֿון דעם קאַפּיטל</string>
+</resources>

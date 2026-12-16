@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Το Brink δεν μπόρεσε να ελέγξει τη σύνδεση της βιβλιοθήκης σας. Δοκιμάστε ξανά όταν συνδεθείτε στο διαδίκτυο.</string>
     <string name="brink_link_disconnect">Κατάργηση σύνδεσης βιβλιοθήκης</string>
     <string name="brink_link_disconnect_detail">Το Android και το iPhone θα σταματήσουν να μοιράζονται αλλαγές. Οι αποθηκευμένες βιβλιοθήκες και τα αντίγραφα ασφαλείας σας θα παραμείνουν διαθέσιμα.</string>
-    <string name="brink_link_apple_account">Λογαριασμός Apple</string>
     <string name="brink_link_apple_signed_in">Έχετε συνδεθεί με Apple</string>
-    <string name="brink_link_checking_apple">Έλεγχος σύνδεσης με Apple…</string>
     <string name="brink_link_verify_apple">Έλεγχος σύνδεσης με Apple</string>
 </resources>

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">आरम्भः</string>
+    <string name="brink_p15_open_brink_to">Brink उद्घाटने दर्शयन्तु</string>
+    <string name="brink_p15_open_brink_to_help">Brink उद्घाट्यमाने यत् पृष्ठं प्रथमं दृश्यते तत् चिन्वन्तु।</string>
+    <string name="brink_p15_page_inbox">इनबॉक्स</string>
+    <string name="brink_p15_page_library">पुस्तकालय</string>
+    <string name="brink_p15_page_search">अन्वेषणम्</string>
+    <string name="brink_p15_inbox_search">नूतनान् एपिसोड् अन्विष्यन्तु</string>
+    <string name="brink_p15_inbox_no_matches">किमपि न मिलितम्</string>
+    <string name="brink_p15_inbox_no_matches_body">अन्यं शीर्षकं, कार्यक्रमं, एपिसोड्-विवरणात् वाक्यांशं वा प्रयतन्ताम्।</string>
+    <string name="brink_p15_inbox_caught_up">सर्वं दृष्टम्</string>
+    <string name="brink_p15_inbox_caught_up_body">ये एपिसोड् भवन्तः पङ्क्तौ योजयन्ति, समापयन्ति, अभिलेखागारे स्थापयन्ति वा, ते इनबॉक्सतः अपगच्छन्ति। आगामिसूच्यां, श्रवणेतिहासे अभिलेखागारे वा पश्यन्तु।</string>
+    <string name="brink_p15_inbox_check_new">नूतनान् एपिसोड् परीक्षन्ताम्</string>
+    <string name="brink_p15_inbox_heading_tip">शीर्षकं स्पृष्ट्वा तस्य एपिसोड् संकोचयन्तु विस्तारयन्तु वा।</string>
+    <string name="brink_p15_pill_show_first">प्रथमं स्थापयन्तु</string>
+    <string name="brink_p15_pill_open_here">इनबॉक्स अनेन फ़िल्टरेण आरभन्ताम्</string>
+    <string name="brink_p15_pill_hide">फ़िल्टरं गोपयन्तु</string>
+    <string name="brink_p15_group_collapsed">संकुचितम्</string>
+    <string name="brink_p15_group_expanded">विस्तारितम्</string>
+    <string name="brink_p15_group_by_genre">विधानुसारम्</string>
+    <string name="brink_p15_group_other">अन्यत्</string>
+    <string name="brink_p15_episodes_per_show">प्रतिकार्यक्रमं एपिसोड्</string>
+    <string name="brink_p15_home_layout">गृहविन्यासः</string>
+    <string name="brink_p15_home_standard">मानकम्</string>
+    <string name="brink_p15_home_simple">सरलम्</string>
+    <string name="brink_p15_home_standard_help">चक्रदर्शिकया भवद्भिः चितैः गृहविभागैः च आरभन्ताम्।</string>
+    <string name="brink_p15_home_simple_help">श्रवणं प्रचालयन्तु इत्यनेन भवतां इनबॉक्स इत्यनेन च आरभन्ताम्।</string>
+    <string name="brink_p15_home_simple_inbox_help">साक्षात् भवतां इनबॉक्स उद्घाटयन्तु।</string>
+    <string name="brink_p15_expected_card">अपेक्षितानि विमोचनानि</string>
+    <string name="brink_p15_expected_card_help">अद्य केषां कार्यक्रमाणां एपिसोड् अपेक्षिताः इति दर्शयत् पत्रम्। पूर्णा समयसारणी इनबॉक्स-मेनौ तिष्ठति।</string>
+    <string name="brink_p15_carousel_source">चक्रदर्शिकायां दर्शयन्तु</string>
+    <string name="brink_p15_carousel_cards">पत्राणि</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d पत्राणि</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">नूतनाः एपिसोड्</string>
+    <string name="brink_p15_carousel_starred">भवतां प्रियकार्यक्रमेभ्यः</string>
+    <string name="brink_p15_carousel_new_help">भवद्भिः अनुसृतेभ्यः कार्यक्रमेभ्यः सर्वं नूतनम्।</string>
+    <string name="brink_p15_carousel_up_next_help">भवद्भिः पङ्क्तौ योजिताः एपिसोड्, वादनक्रमेण।</string>
+    <string name="brink_p15_carousel_starred_help">येषां कार्यक्रमाणां श्रवणं भवन्तः अधिकं कुर्वन्ति, तेषां नूतनाः एपिसोड्।</string>
+    <string name="brink_p15_carousel_empty_new">इदानीं किमपि नूतनं नास्ति</string>
+    <string name="brink_p15_carousel_empty_new_body">कञ्चित् कार्यक्रमम् अनुसरन्तु, तस्य नूतनाः एपिसोड् अत्र वादनाय सज्जाः दृश्यन्ते।</string>
+    <string name="brink_p15_carousel_empty_up_next">पङ्क्तौ अद्यापि किमपि नास्ति</string>
+    <string name="brink_p15_carousel_empty_up_next_body">पङ्क्तौ एपिसोड् योजयन्तु, सः अत्र क्रमेण दृश्यते।</string>
+    <string name="brink_p15_carousel_empty_starred">अद्यापि प्रियाः न सन्ति</string>
+    <string name="brink_p15_carousel_empty_starred_body">कञ्चित् कार्यक्रमं किञ्चित्कालं शृण्वन्तु, तदा तस्य नूतनाः एपिसोड् अस्यां चक्रदर्शिकायां प्रथमं दृश्यन्ते।</string>
+    <string name="brink_p15_carousel_show_new">नूतनान् एपिसोड् दर्शयन्तु</string>
+    <string name="brink_p15_auto_added_up_next">आगामिसूच्यां स्वतः योजितम्</string>
+    <string name="brink_p15_releases_stale">विमोचनसूचना पुरातनी स्यात्</string>
+    <string name="brink_p15_releases_stale_body">अन्तिमं नवीकरणम् %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">वामतः पूर्णं स्वाइप</string>
+    <string name="brink_p15_show_limits">कार्यक्रम-सीमाः</string>
+    <string name="brink_p15_show_limits_help">कार्यक्रमाय प्रतिदिनं स्वकीयां एपिसोड्-सङ्ख्यां ददतु।</string>
+    <string name="brink_p15_search_followed_shows">अनुसृतान् कार्यक्रमान् अन्विष्यन्तु</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d कार्यक्रमाणां स्वकीया सीमा अस्ति</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">पूर्णं स्वाइप बहिःस्थां क्रियां करोति। दक्षिणतः स्वाइप एपिसोड् पङ्क्तौ योजयति; वामतः स्वाइप तम् अभिलेखागारे स्थापयति श्रुतम् इति चिह्नयति वा।</string>
+    <string name="brink_p15_your_schedule">भवतां समयसारणी</string>
+    <string name="brink_p15_good_morning">सुप्रभातम्</string>
+    <string name="brink_p15_good_afternoon">शुभमध्याह्नम्</string>
+    <string name="brink_p15_good_evening">शुभसन्ध्या</string>
+    <string name="brink_p15_tomorrow">श्वः</string>
+    <string name="brink_p15_next_hour">आगामिनि होरायाम्</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">आगामिषु %d होरासु</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">अद्य भवतां %1$d एपिसोड् विमुच्यन्ते — %2$d पूर्वमेव आगताः, %3$d च %4$s अपेक्षिताः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">अद्य भवतां %1$d एपिसोड् विमुच्यन्ते — %2$d पूर्वमेव आगताः, %3$d अद्यापि अपेक्षिताः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">अद्य भवतां %1$d एपिसोड् अपेक्षिताः — अद्यापि कोऽपि न आगतः, सर्वे %2$s अपेक्षिताः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">अद्य भवतां %1$d एपिसोड् अपेक्षिताः — अद्यापि कोऽपि न आगतः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">अद्य अपेक्षिताः सर्वे %1$d एपिसोड् पूर्वमेव आगताः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">श्वः भवतां %1$d एपिसोड् अपेक्षिताः, प्रायः %2$s तः आरभ्य।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">श्वः भवतां %1$d एपिसोड् अपेक्षिताः।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s: भवतां %1$d एपिसोड् अपेक्षिताः, प्रायः %3$s तः आरभ्य।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s: भवतां %1$d एपिसोड् अपेक्षिताः।</item>
+    </plurals>
+    <string name="brink_p15_now">इदानीम् · %1$s</string>
+    <string name="brink_p15_delayed">विलम्बितम्</string>
+    <string name="brink_p15_new_daily">प्रतिदिनं नूतनाः एपिसोड्</string>
+    <string name="brink_p15_usually_drops">प्रायः आगमनवासरः: %1$s</string>
+    <string name="brink_p15_surprise_drop">अप्रत्याशितं विमोचनम्</string>
+    <string name="brink_p15_back_after">%1$s अनन्तरं पुनरागतम्</string>
+    <string name="brink_p15_span_pair">%1$s %2$s च</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d दिनानि</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d मासाः</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d वर्षाणि</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">किमपि न अपेक्षितम्</string>
+    <string name="brink_p15_nothing_expected_on">%1$s — भवद्भिः अनुसृतः कोऽपि कार्यक्रमः अस्मिन् वासरे प्रायः न आगच्छति।</string>
+    <string name="brink_p15_cadence_daily">प्रतिदिनम्</string>
+    <string name="brink_p15_cadence_every">प्रतिसप्ताहम्: %1$s</string>
+    <string name="brink_p15_cadence_weekly">साप्ताहिकम्</string>
+    <string name="brink_p15_cadence_biweekly">पाक्षिकम्</string>
+    <string name="brink_p15_cadence_monthly">मासिकम्</string>
+    <string name="brink_p15_cadence_occasional">कदाचित्</string>
+    <string name="brink_p15_mark_as_played">श्रुतम् इति चिह्नयन्तु</string>
+    <string name="brink_p15_mark_at_the_end">अन्ते</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d निमेषाः अवशिष्टाः</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">%d निमेषेषु अवशिष्टेषु समाप्तम् इति गण्यताम्, येन उपसंहारः एपिसोड् अपूर्णं न करोति। विरामः कदापि न गण्यते। 10 निमेषेभ्यः न्यूने 90%% श्रवणं गण्यते।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">केवलं सर्वथा अन्ते समाप्तम् इति गण्यताम्।</string>
+    <string name="brink_p15_rewind_on_resume">पुनरारम्भे पश्चात् गच्छन्तु</string>
+    <string name="brink_p15_rewind_on_resume_help">किञ्चित्कालं दूरे स्थित्वा अल्पं ध्वनिं पुनः वादयन्तु, येन सन्दर्भः स्मर्यते।</string>
+    <string name="brink_p15_rewind_amounts_footer">कियत् पुनः वाद्यते इति भवन्तः कियत्कालं विरामं कृतवन्तः इति आश्रयते।</string>
+    <string name="brink_p15_rewind_right_away">तत्क्षणम्</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 निमेषानन्तरम्</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 होराभ्यः अधिकम्</string>
+    <string name="brink_p15_rewind_none">किमपि न</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d क्षणाः</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d निमेषाः</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink मध्ये नूतनं एपिसोड् आरभ्यमाणे पूर्णं प्लेयर दर्शयन्तु।</string>
+    <string name="brink_p15_bookmarks">बुकमार्क्स</string>
+    <string name="brink_p15_one_tap_bookmark">एकस्पर्श-पुस्तकचिह्नम्</string>
+    <string name="brink_p15_one_tap_bookmark_help">प्लेयर मध्ये पुस्तकचिह्नं स्पृष्टमात्रे तत् रक्षन्तु। टिप्पणीं योजयितुं गण्डं स्पृष्ट्वा धारयन्तु।</string>
+    <string name="brink_p15_bookmark_chime">पुस्तकचिह्न-ध्वनिः</string>
+    <string name="brink_p15_bookmark_chime_help">पुस्तकचिह्ने रक्षिते प्रतिवारं लघुध्वनिं वादयन्तु।</string>
+    <string name="brink_p15_bookmark_saved">पुस्तकचिह्नं रक्षितम्</string>
+    <string name="brink_p15_bookmark_with_note">टिप्पण्या सह पुस्तकचिह्नं योजयन्तु</string>
+    <string name="brink_p15_download_upcoming">आगामिनः एपिसोड् डाउनलोड् कुर्वन्तु</string>
+    <string name="brink_p15_no_upcoming_downloads">कस्यापि आगामिनः एपिसोड् डाउनलोड् आवश्यकं नास्ति।</string>
+    <string name="brink_p15_mark_up_next_played">आगामिसूचीं श्रुतम् इति चिह्नयन्तु</string>
+    <string name="brink_p15_mark_up_next_played_title">आगामिसूचीं श्रुतम् इति चिह्नयन्तु?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">प्रतीक्षमाणाः %d एपिसोड् श्रुताः इति चिह्निताः भूत्वा आगामिसूचीतः अपगमिष्यन्ति। आगामिसूच्याः इतिहासात् क्रमं पुनः स्थापयितुं शक्नुवन्ति।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">सर्वं श्रुतम् इति चिह्नयन्तु</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s वेगे</string>
+    <string name="brink_p15_history_search">एपिसोड् कार्यक्रमान् च अन्विष्यन्तु</string>
+    <string name="brink_p15_history_all">सर्वम्</string>
+    <string name="brink_p15_history_in_progress">प्रचलति</string>
+    <string name="brink_p15_history_played">श्रुतम्</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">क्रमः</string>
+    <string name="brink_p15_history_sort_recent">नूतनं प्रथमम्</string>
+    <string name="brink_p15_history_sort_oldest">पुरातनं प्रथमम्</string>
+    <string name="brink_p15_history_sort_show">कार्यक्रमनाम</string>
+    <string name="brink_p15_history_sort_length">एपिसोड्-दैर्घ्यम्</string>
+    <string name="brink_p15_history_this_week">अस्मिन् सप्ताहे पूर्वम्</string>
+    <string name="brink_p15_history_this_month">अस्मिन् मासे</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% श्रुतम्</string>
+    <string name="brink_p15_history_none_in_progress">कोऽपि एपिसोड् न प्रचलति</string>
+    <string name="brink_p15_history_none_played">कोऽपि श्रुतः एपिसोड् नास्ति</string>
+    <string name="brink_p15_history_show_all">सर्वं दर्शयन्तु</string>
+    <string name="brink_p15_history_remove_selected">इतिहासात् निष्कासयन्तु</string>
+    <string name="brink_p15_history_remove_detail">रक्षितानि स्थानानि, श्रुत-चिह्नानि श्रवण-साङ्ख्यिकी च तिष्ठन्ति।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">%d एपिसोड् इतिहासात् निष्कासयन्तु?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">%d एपिसोड् निष्कासयन्तु</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">नूतना गतिविधिः</string>
+    <string name="brink_p15_stats_share">साङ्ख्यिकीं साझां कुर्वन्तु</string>
+    <string name="brink_p15_privacy_permissions">Android-सेटिंग्स् मध्ये Brink-अनुमतयः</string>
+    <string name="brink_p15_privacy_permissions_detail">अधिसूचनाः, संग्रहणम् अन्याः अभिगमाः च</string>
+    <string name="brink_p15_privacy_how_title">Brink दत्तांशं कथं व्यवहरति</string>
+    <string name="brink_p15_privacy_no_tracking">अन्य-एप्स् मध्ये अनुसरणं नास्ति</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink अन्यासां संस्थानाम् एप्स् जालस्थानेषु वा भवतः अनुसरणं न करोति।</string>
+</resources>

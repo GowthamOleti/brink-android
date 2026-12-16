@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Totjorn mesclar Seguent es activat. L’episòdi seguent es causit a l’azard.</string>
+    <string name="brink_p12_after_up_next_list">Aprèp Seguent : contunhar la lista qu’avètz començada</string>
+    <string name="brink_p12_after_up_next_show">Aprèp Seguent : lectura automatica d’aquesta emission se es disponibla</string>
+    <string name="brink_p12_after_up_next_stops">Aprèp Seguent : la lectura s’arrèsta</string>
+    <string name="brink_p12_up_next_settings">Paramètres de Seguent</string>
+    <string name="brink_p12_shuffle_order_once">Mesclar l’òrdre un còp</string>
+    <string name="brink_p12_auto_added">Apondut automaticament</string>
+    <string name="brink_p12_manually_queued">Apondut manualament</string>
+    <string name="brink_p12_not_downloaded">Pas telecargat</string>
+    <string name="brink_p12_playlist_save_limit">Enregistratz fins a 1000 episòdis dins una lista de lectura.</string>
+    <string name="brink_p12_unliked">M’agrada pas pus</string>
+    <string name="brink_p12_manage_playlists">Gerir las listas de lectura</string>
+    <string name="brink_p12_manage_playlists_hint">Tocatz una lista de lectura per i apondre aqueste episòdi. Tocatz una lista marcada per lo levar.</string>
+    <string name="brink_p12_removed_from_playlist">Levat de %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Cap de modificacion pas enregistrada. Verificatz que l’episòdi es disponible e que la lista de lectura a de plaça.</string>
+    <string name="brink_p12_playlist_play_title">Cossí cal legir aquesta lista ?</string>
+    <string name="brink_p12_playlist_play_body">Legir après e Legir a la fin apondon sonque los episòdis que mancan e gardan vòstra coa actuala. Remplaçar comença la lectura ara e leva %1$s. Vòstra coa precedenta es enregistrada dins l’istoric de Seguent.</string>
+    <string name="brink_p12_replace_and_play">Remplaçar Seguent e legir</string>
+    <string name="brink_p12_playlist_type">Tipe de lista de lectura</string>
+    <string name="brink_p12_playlist_type_manual">Manuala</string>
+    <string name="brink_p12_playlist_type_smart">Intelligenta</string>
+    <string name="brink_p12_smart_rule_guide">Causissètz una règla per apondre automaticament los episòdis correspondents.</string>
+    <string name="brink_p12_smart_footer">Los episòdis correspondents apareisson automaticament.</string>
+    <string name="brink_p12_manual_footer">Causissètz vos-meteis los episòdis dins lo menú de qual que siá episòdi.</string>
+    <string name="brink_p12_create_smart_playlist">Crear una lista intelligenta</string>
+    <string name="brink_p12_filters_daily_limit">Filtres e limit quotidian</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtres personalizats e limit quotidian</string>
+    <string name="brink_p12_auto_add_front">Los episòdis novèls van al començament de Seguent.</string>
+    <string name="brink_p12_auto_add_end">Los episòdis novèls van a la fin de Seguent.</string>
+    <string name="brink_p12_auto_add_starts_newest">En l’activant, se comença per l’episòdi disponible mai recent, puèi s’apondon las sortidas futuras.</string>
+    <string name="brink_p12_episode_filters">Filtres d’episòdis</string>
+    <string name="brink_p12_any_length">Quina durada que siá</string>
+    <string name="brink_p12_unknown_length_passes">Los episòdis de durada desconeguda passan los filtres de durada.</string>
+    <string name="brink_p12_minimum_length">Durada minimala</string>
+    <string name="brink_p12_maximum_length">Durada maximala</string>
+    <string name="brink_p12_episode_title">Títol de l’episòdi</string>
+    <string name="brink_p12_title_includes">Lo títol conten</string>
+    <string name="brink_p12_title_excludes">Lo títol exclutz</string>
+    <string name="brink_p12_any_of_these_words">Un d’aqueles mots</string>
+    <string name="brink_p12_none_of_these_words">Cap d’aqueles mots</string>
+    <string name="brink_p12_daily_queue_limit">Limit quotidian de la coa</string>
+    <string name="brink_p12_daily_limit_footer">Compta los apondons automatics d’aquesta emission sus aqueste aparelh. Legir o levar un episòdi libèra pas cap de plaça. Se reïnicializa a mièjanuèch.</string>
+    <string name="brink_p12_filters_future_only">Las modificacions s’aplican a las sortidas futuras. Los episòdis ja ignorats seràn pas apondus tornarmai.</string>
+    <string name="brink_p12_reset_filters">Reïnicializar los filtres</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d per jorn</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Telecargat automaticament</string>
+    <string name="brink_p12_download_settings">Paramètres de telecargament</string>
+    <string name="brink_p12_library_search_catalog">Cercatz los meteisses mots dins lo catalòg de podcasts.</string>
+    <string name="brink_p12_search_all_podcasts">Cercar dins totes los podcasts</string>
+    <string name="brink_p12_search_your_library">Cercar dins vòstra bibliotèca</string>
+    <string name="brink_p12_following_status">Seguit. %1$s</string>
+    <string name="brink_p12_alerts_on">Las alèrtas de novèls episòdis son activadas.</string>
+    <string name="brink_p12_alerts_off">Las alèrtas de novèls episòdis son desactivadas.</string>
+    <string name="brink_p12_alerts_allow">Autorizatz las notificacions per recebre las alèrtas de novèls episòdis.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Minutador de sòm reglat per %d minutas</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Minutador de sòm reglat per la fin de %d episòdis</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Minutador de sòm reglat per la fin de %d capítols</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Minutador de sòm perlongat de %d minutas</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Minutador de sòm desactivat</string>
+    <string name="brink_p12_now_playing_label">Lectura en cors : %1$s, de %2$s</string>
+    <string name="brink_p12_open_full_player">dobrir lo lector complet</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Desplaçat a la posicion %1$d sus %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">de YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maximum d’episòdis dins Seguent</string>
+    <string name="brink_podcast_settings_archive_help">Archivar los inactius compta lo temps dempuèi la darrièra lectura, lo darrièr telecargament o la darrièra analisi d’un episòdi. Gardar los darrièrs archiva los episòdis mai ancians al delà d’aqueste nombre, en gardant l’episòdi actual, Seguent e los marcapaginas.</string>
+    <string name="brink_p12_sleep_set_this_episode">Minutador de sòm reglat per la fin de 1 episòdis</string>
+    <string name="brink_p12_sleep_set_this_chapter">Minutador de sòm reglat per la fin de 1 capítols</string>
+</resources>

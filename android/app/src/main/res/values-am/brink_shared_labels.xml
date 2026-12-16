@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">አዲስ የትዕይንት ክፍል ማንቂያዎች</string>
+    <string name="brink_p15_au_alerts">አዲስ የትዕይንት ክፍል ማንቂያዎች</string>
+    <string name="brink_p15_au_links_title">የክፍል ገደቦች እና አገናኞች</string>
+    <string name="brink_p15_au_bedtime_not_now">አሁን አይደለም</string>
+    <string name="brink_p15_au_folder_restore">እነበረበት መልስ</string>
+    <string name="brink_p15_ex_walk_1_title">እንኳን ወደ Brink በደህና መጡ</string>
+    <string name="brink_p15_ex_walk_3_title">ምዕራፎች</string>
+    <string name="brink_p15_ex_walk_next">ቀጣይ</string>
+    <string name="brink_p15_ex_walk_done">ማዳመጥ ጀምር</string>
+    <string name="brink_p15_ex_walk_skip">ዝለል</string>
+    <string name="brink_p15_ex_walk_page">ገጽ %1$d ከ%2$d</string>
+    <string name="brink_p15_ex_tap_details">የትዕይንት ክፍል ዝርዝሮች</string>
+    <string name="brink_p15_ex_tap_play">አጫውት</string>
+    <string name="brink_p15_ex_tap_download">አውርድ</string>
+    <string name="brink_p15_ex_compact">የታመቁ የክፍል ካርዶች</string>
+    <string name="brink_p15_ex_preview">ቅድመ እይታ</string>
+    <string name="brink_p15_ex_whats_new_unread">አዲስ</string>
+    <string name="brink_p15_ex_topic_home">መነሻ</string>
+    <string name="brink_p15_ex_topic_up_next">ቀጣይ</string>
+    <string name="brink_p15_ex_topic_library">ቤተ መፃህፍት</string>
+    <string name="brink_p15_ex_topic_search">ፈልግ</string>
+    <string name="brink_p15_ex_search_settings">ቅንብሮች</string>
+    <string name="brink_p15_un_expanded">ተዘርግቷል</string>
+    <string name="brink_p15_un_collapsed">ተሰብስቧል</string>
+    <string name="brink_p15_un_like">ውደድ</string>
+    <string name="brink_settings_reminders">የማዳመጥ አስታዋሾች</string>
+</resources>

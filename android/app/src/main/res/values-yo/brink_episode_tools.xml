@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Yan aye tiransikiripiti</string>
+    <string name="brink_use_passage">Lo yiyan</string>
+    <string name="brink_passage_missing">Ko si iwe afọwọkọ akoko nitosi bukumaaki yii. Ṣii iwe afọwọkọ isele tabi tẹ agbasọ ọrọ sii pẹlu ọwọ.</string>
+    <string name="brink_metered_paused">Sisisẹsẹhin da duro lori data mita</string>
+    <string name="brink_play_linked_clip">Mú agekuru ṣiṣẹ́ · %1$s–%2$s</string>
+</resources>

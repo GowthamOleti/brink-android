@@ -76,8 +76,8 @@ internal object BrinkShowUpdates {
         BrinkReleaseLedger(json.optLong("watermark"), List(minOf(32, seen.length())) { at -> seen.getString(at) }, json.optBoolean("saturated"))
     }
     private fun saveLedger(context: Context, id: String, value: BrinkReleaseLedger) {
-        check(ledgers(context).edit().putString(key(id), JSONObject().put("watermark", value.watermark)
-            .put("seen", JSONArray(value.seen.take(32))).put("saturated", value.saturated).toString()).commit())
+        check(ledgers(context).commitChanges { putString(key(id), JSONObject().put("watermark", value.watermark)
+            .put("seen", JSONArray(value.seen.take(32))).put("saturated", value.saturated).toString()) })
     }
     private fun active(context: Context): List<String> {
         val followed = native(context).getStringSet("followed", emptySet()).orEmpty()
@@ -105,9 +105,9 @@ internal object BrinkShowUpdates {
         if (BrinkStorage.restoring) return
         val ids = active(context)
         val validKeys = ids.map(::key).toSet()
-        val editor = ledgers(context).edit()
-        ledgers(context).all.keys.filter { it.startsWith("show:") && it !in validKeys }.forEach(editor::remove)
-        check(editor.commit())
+        check(ledgers(context).commitChanges {
+            ledgers(context).all.keys.filter { it.startsWith("show:") && it !in validKeys }.forEach(this::remove)
+        })
         // Every followed show needs a baseline, which reads its episode index. This queue also serves
         // playback, so a large library is baselined a few shows at a time. A show checked before its turn
         // is baselined by that check, without alerting.
@@ -124,6 +124,8 @@ internal object BrinkShowUpdates {
     }
     private fun notificationsAllowed(context: Context): Boolean {
         if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)) return false
+        // iPhone New Episode Alerts: pauses release alerts on this device and keeps each show's bell.
+        if (!BrinkPlaybackSettingsStore(context).snapshot().releaseAlerts) return false
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.brink_ui2_new_episodes_channel), NotificationManager.IMPORTANCE_DEFAULT))
@@ -167,7 +169,9 @@ internal object BrinkShowUpdates {
                 val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
                     .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
                     .setContentIntent(intent).setAutoCancel(true)
-                BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,
+                val playback = BrinkPlaybackSettingsStore(context).snapshot()
+                BrinkReleaseBadgePolicy.apply(builder, playback, release.second.size)
+                BrinkEpisodeNotificationActions.add(builder, context, playback.newEpisodeActions,
                     release.second.first(), tag)
                 context.getSystemService(NotificationManager::class.java).notify(tag, 0, builder.build())
                 true
@@ -183,7 +187,7 @@ internal object BrinkShowUpdates {
                 val ids = active(context)
                 val cursor = ledgers(context).getInt("cursor", 0)
                 val batch = BrinkShowReleasePolicy.batch(ids, cursor)
-                check(ledgers(context).edit().putInt("cursor", if (ids.isEmpty()) 0 else (cursor.mod(ids.size) + batch.size) % ids.size).commit())
+                check(ledgers(context).commitChanges { putInt("cursor", if (ids.isEmpty()) 0 else (cursor.mod(ids.size) + batch.size) % ids.size) })
                 batch
             }
         }.get()
@@ -204,4 +208,20 @@ internal object BrinkShowUpdates {
 class BrinkShowUpdatesWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result =
         if (!BrinkRefreshPolicy.backgroundAllowed(applicationContext)) Result.success() else BrinkShowUpdates.run(applicationContext)
+}
+
+/**
+ * iPhone New Episode Badge. Android launchers draw the dot from the alert itself; this sets what a
+ * launcher may show with it: no badge icon when off, a dot (count 1) or the number of new episodes.
+ */
+internal object BrinkReleaseBadgePolicy {
+    fun number(settings: BrinkPlaybackSettings, episodes: Int): Int = when {
+        !settings.releaseBadge -> 0
+        settings.releaseBadgeCount -> episodes.coerceAtLeast(1)
+        else -> 1
+    }
+    fun apply(builder: NotificationCompat.Builder, settings: BrinkPlaybackSettings, episodes: Int) {
+        builder.setBadgeIconType(if (settings.releaseBadge) NotificationCompat.BADGE_ICON_SMALL else NotificationCompat.BADGE_ICON_NONE)
+        builder.setNumber(number(settings, episodes))
+    }
 }

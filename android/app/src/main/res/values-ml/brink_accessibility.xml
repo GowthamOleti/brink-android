@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">പ്രവേശനക്ഷമത</string>
+    <string name="brink_a11y_high_contrast">കോൺട്രാസ്റ്റ് കൂട്ടുക</string>
+    <string name="brink_a11y_high_contrast_help">അക്ഷരങ്ങളും അതിരുകളും കൂടുതൽ വ്യക്തമാക്കുക. ട്രാൻസ്ക്രിപ്റ്റിന് പരമാവധി കോൺട്രാസ്റ്റ് ഉപയോഗിക്കുക.</string>
+    <string name="brink_a11y_bold_text">കട്ടിയുള്ള അക്ഷരങ്ങൾ</string>
+    <string name="brink_a11y_bold_text_help">തലക്കെട്ടുകൾക്കും ലേബലുകൾക്കും എഴുത്തിനും കട്ടിയുള്ള അക്ഷരങ്ങൾ ഉപയോഗിക്കുക.</string>
+    <string name="brink_a11y_manual_transcript">ട്രാൻസ്ക്രിപ്റ്റ് കൈകൊണ്ട് സ്ക്രോൾ ചെയ്യുക</string>
+    <string name="brink_a11y_manual_transcript_help">കേൾക്കുമ്പോൾ വായിക്കുന്ന ഭാഗം അതേപടി തുടരും. വീണ്ടും സ്വയം സ്ക്രോൾ ചെയ്യാൻ “പ്ലേബാക്ക് പിന്തുടരുക” തിരഞ്ഞെടുക്കുക.</string>
+    <string name="brink_a11y_extended_undo">പഴയപടിയാക്കാൻ കൂടുതൽ സമയം</string>
+    <string name="brink_a11y_extended_undo_help">കുറഞ്ഞത് 30 സെക്കൻഡ് നേരത്തേക്ക് പഴയപടിയാക്കാം.</string>
+    <string name="brink_a11y_system">Android പ്രവേശനക്ഷമതാ ക്രമീകരണങ്ങൾ</string>
+    <string name="brink_a11y_system_help">അക്ഷര വലുപ്പം, മാഗ്നിഫിക്കേഷൻ, സ്ക്രീൻ റീഡറുകൾ എന്നിവയും മറ്റ് ക്രമീകരണങ്ങളും മാറ്റുക.</string>
+    <string name="brink_a11y_time">%2$s-ൽ %1$s</string>
+</resources>

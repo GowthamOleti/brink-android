@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Indikini hemişe garyşdyr” açyk. Indiki bölüm tötänleýin saýlanýar.</string>
+    <string name="brink_p12_after_up_next_list">Indikiden soň: başlan sanawyňy dowam et</string>
+    <string name="brink_p12_after_up_next_show">Indikiden soň: bar bolsa, şu podkastdan awtomatik oýnat</string>
+    <string name="brink_p12_after_up_next_stops">Indikiden soň: oýnatmak togtaýar</string>
+    <string name="brink_p12_up_next_settings">Indiki sazlamalary</string>
+    <string name="brink_p12_shuffle_order_once">Tertibi bir gezek garyşdyr</string>
+    <string name="brink_p12_auto_added">Awtomatik goşuldy</string>
+    <string name="brink_p12_manually_queued">El bilen nobata goşuldy</string>
+    <string name="brink_p12_not_downloaded">Ýüklenmedik</string>
+    <string name="brink_p12_playlist_save_limit">Pleýlistde 1 000 bölüme çenli sakla.</string>
+    <string name="brink_p12_unliked">Halamak aýryldy</string>
+    <string name="brink_p12_manage_playlists">Pleýlistleri dolandyr</string>
+    <string name="brink_p12_manage_playlists_hint">Bu bölümi goşmak üçin pleýliste basyň. Aýyrmak üçin bellenen pleýliste basyň.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s sanawyndan aýryldy</string>
+    <string name="brink_p12_playlist_no_changes">Hiç hili üýtgeşme saklanmady. Bölümiň elýeterlidigini we pleýlistde ýer bardygyny barlaň.</string>
+    <string name="brink_p12_playlist_play_title">Bu pleýlist nähili oýnadylsyn?</string>
+    <string name="brink_p12_playlist_play_body">“Indiki bolup oýnat” we “Soňky bolup oýnat” diňe ýetmeýän bölümleri goşýar we häzirki nobatyňy saklaýar. Çalyşmak oýnatmagy häzir başlaýar we %1$s aýyrýar. Öňki nobatyň Indiki taryhynda saklanýar.</string>
+    <string name="brink_p12_replace_and_play">Indikini çalyş we oýnat</string>
+    <string name="brink_p12_playlist_type">Pleýlist görnüşi</string>
+    <string name="brink_p12_playlist_type_manual">El bilen</string>
+    <string name="brink_p12_playlist_type_smart">Akylly</string>
+    <string name="brink_p12_smart_rule_guide">Gabat gelýän bölümleri awtomatik goşmak üçin düzgün saýlaň.</string>
+    <string name="brink_p12_smart_footer">Gabat gelýän bölümler awtomatik peýda bolýar.</string>
+    <string name="brink_p12_manual_footer">Bölümleri islendik bölümiň menýusyndan özüňiz saýlaň.</string>
+    <string name="brink_p12_create_smart_playlist">Akylly pleýlist döret</string>
+    <string name="brink_p12_filters_daily_limit">Süzgüçler we gündelik çäk</string>
+    <string name="brink_p12_custom_filters_daily_limit">Ýörite süzgüçler we gündelik çäk</string>
+    <string name="brink_p12_auto_add_front">Täze bölümler Indikiniň başyna goşulýar.</string>
+    <string name="brink_p12_auto_add_end">Täze bölümler Indikiniň ahyryna goşulýar.</string>
+    <string name="brink_p12_auto_add_starts_newest">Açylanda iň täze elýeterli bölümden başlaýar, soňra geljekki çykarylyşlary goşýar.</string>
+    <string name="brink_p12_episode_filters">Bölüm süzgüçleri</string>
+    <string name="brink_p12_any_length">Islendik dowamlylyk</string>
+    <string name="brink_p12_unknown_length_passes">Dowamlylygy näbelli bölümler dowamlylyk süzgüçlerinden geçýär.</string>
+    <string name="brink_p12_minimum_length">Iň az dowamlylyk</string>
+    <string name="brink_p12_maximum_length">Iň köp dowamlylyk</string>
+    <string name="brink_p12_episode_title">Bölümiň ady</string>
+    <string name="brink_p12_title_includes">Adynda bar</string>
+    <string name="brink_p12_title_excludes">Adynda ýok</string>
+    <string name="brink_p12_any_of_these_words">Bu sözleriň islendigi</string>
+    <string name="brink_p12_none_of_these_words">Bu sözleriň hiç biri</string>
+    <string name="brink_p12_daily_queue_limit">Gündelik nobat çägi</string>
+    <string name="brink_p12_daily_limit_footer">Bu enjamda şu podkastdan awtomatik goşulanlary sanaýar. Bölümi oýnatmak ýa-da aýyrmak ýer boşatmaýar. Ýary gijede täzeden başlaýar.</string>
+    <string name="brink_p12_filters_future_only">Üýtgeşmeler geljekki çykarylyşlara degişli. Öň geçilen bölümler gaýtadan goşulmaz.</string>
+    <string name="brink_p12_reset_filters">Süzgüçleri täzeden düz</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Günde %d</item>
+        <item quantity="other">Günde %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Awtomatik ýüklendi</string>
+    <string name="brink_p12_download_settings">Ýükleme sazlamalary</string>
+    <string name="brink_p12_library_search_catalog">Podkast katalogynda şol sözler bilen gözle.</string>
+    <string name="brink_p12_search_all_podcasts">Ähli podkastlarda gözle</string>
+    <string name="brink_p12_search_your_library">Kitaphanaňda gözle</string>
+    <string name="brink_p12_following_status">Yzarlanýar. %1$s</string>
+    <string name="brink_p12_alerts_on">Täze bölüm duýduryşlary açyk.</string>
+    <string name="brink_p12_alerts_off">Täze bölüm duýduryşlary ýapyk.</string>
+    <string name="brink_p12_alerts_allow">Täze bölüm duýduryşlaryny almak üçin bildirişlere rugsat beriň.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Uky taýmeri %d minuda goýuldy</item>
+        <item quantity="other">Uky taýmeri %d minuda goýuldy</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Uky taýmeri şu bölümiň ahyryna goýuldy</item>
+        <item quantity="other">Uky taýmeri %d bölümiň ahyryna goýuldy</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Uky taýmeri şu babyň ahyryna goýuldy</item>
+        <item quantity="other">Uky taýmeri %d babyň ahyryna goýuldy</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Uky taýmeri %d minut uzaldyldy</item>
+        <item quantity="other">Uky taýmeri %d minut uzaldyldy</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Uky taýmeri ýapyk</string>
+    <string name="brink_p12_now_playing_label">Häzir oýnaýar: %1$s, %2$s</string>
+    <string name="brink_p12_open_full_player">doly pleýeri aç</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d-den %1$d-nji orna geçirildi</item>
+        <item quantity="other">%2$d-den %1$d-nji orna geçirildi</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube-dan</string>
+    <string name="brink_podcast_settings_queue_limit">Indikidäki iň köp bölüm</string>
+    <string name="brink_podcast_settings_archive_help">“Işjeň däl bölümleri arhiwle” bölümiň soňky gezek oýnadylan, ýüklenen ýa-da barlanan wagtyndan bäri geçen wagty sanaýar. “Iň täzeleri sakla” şol sandan artyk köne bölümleri arhiwleýär, häzirki bölümi, Indikini we bellikleri saklaýar.</string>
+    <string name="brink_p12_sleep_set_this_episode">Uky taýmeri şu bölümiň ahyryna goýuldy</string>
+    <string name="brink_p12_sleep_set_this_chapter">Uky taýmeri şu babyň ahyryna goýuldy</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">ตอนถัดไปที่จะเผยแพร่</string>
+    <string name="brink_inbox_release_time_unconfirmed">วันนี้ · ยังไม่ยืนยันเวลา</string>
+    <string name="brink_inbox_release_today_around">คาดว่าประมาณ %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">ปกติภายใน %1$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">सुलभता</string>
+    <string name="brink_a11y_high_contrast">कॉन्ट्रास्ट वाढवा</string>
+    <string name="brink_a11y_high_contrast_help">मजकूर आणि सीमा अधिक स्पष्ट करा. प्रतिलेखांसाठी जास्तीत जास्त कॉन्ट्रास्ट वापरा.</string>
+    <string name="brink_a11y_bold_text">ठळक मजकूर</string>
+    <string name="brink_a11y_bold_text_help">शीर्षके, लेबले आणि मजकूरासाठी जाड अक्षरे वापरा.</string>
+    <string name="brink_a11y_manual_transcript">प्रतिलेख स्वहस्ते स्क्रोल करा</string>
+    <string name="brink_a11y_manual_transcript_help">बोलताना तुमचे स्थान राखण्यासाठी निवडा. पुन्हा स्वयंचलित स्क्रॉलिंगसाठी \'प्लेबॅकचे अनुसरण करा\' निवडा.</string>
+    <string name="brink_a11y_extended_undo">पूर्ववत करण्यासाठी अधिक वेळ</string>
+    <string name="brink_a11y_extended_undo_help">किमान 30 सेकंदांसाठी पूर्ववत उपलब्ध ठेवा.</string>
+    <string name="brink_a11y_system">Android सक्षमतेचे सेटिंग्ज</string>
+    <string name="brink_a11y_system_help">मजकूर आकार, विस्तार, स्क्रीन वाचक आणि इतर सेटिंग्ज समायोजित करा.</string>
+    <string name="brink_a11y_time">%2$s पैकी %1$s</string>
+</resources>

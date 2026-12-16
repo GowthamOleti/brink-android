@@ -3,6 +3,16 @@
 package club.cred.brink
 
 import android.graphics.Rect
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.ui.window.PopupProperties
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -56,6 +66,7 @@ internal class BrinkMenuEntry(
     val label: String,
     val enabled: Boolean = true,
     val content: (@Composable () -> Unit)? = null,
+    val icon: ImageVector? = null,
     val onClick: () -> Unit,
 )
 
@@ -71,8 +82,10 @@ internal fun BrinkGroupedMenu(
     groups: List<List<BrinkMenuEntry>>,
     header: (@Composable () -> Unit)? = null,
 ) {
+    if (!expanded) return
     val shown = groups.filter { it.isNotEmpty() }
     val count = shown.size + if (header != null) 1 else 0
+    if (count == 0) return
     val titleBottom = LocalBrinkGroupedMenuTitleBottom.current
     val defaultPosition = MenuDefaults.rememberDropdownMenuPopupPositionProvider(MenuAnchorPosition.Below)
     val density = LocalDensity.current
@@ -88,7 +101,9 @@ internal fun BrinkGroupedMenu(
         val available = with(density) { (frame.height() - titleBottom).toDp() - BrinkSpacing.space200 }
         minOf(480.dp, available.coerceAtLeast(0.dp))
     }
-    DropdownMenuPopup(expanded && count > 0, onDismissRequest, popupPositionProvider = position) {
+    BrinkMenuBackdrop()
+    DropdownMenuPopup(true, onDismissRequest, popupPositionProvider = position,
+        properties = PopupProperties(focusable = true)) {
         Column(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState()).padding(shadowPadding)) {
             if (header != null) {
                 DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, count)) { header() }
@@ -98,21 +113,74 @@ internal fun BrinkGroupedMenu(
             shown.forEachIndexed { groupIndex, entries ->
                 if (groupIndex > 0) Spacer(Modifier.height(groupSpacing))
                 DropdownMenuGroup(shapes = MenuDefaults.groupShape(groupIndex + offset, count)) {
-                    entries.forEachIndexed { index, entry ->
-                        DropdownMenuItem(
-                            text = { entry.content?.invoke() ?: Text(entry.label) },
-                            shape = when {
-                                entries.size == 1 -> MenuDefaults.standaloneItemShape
-                                index == 0 -> MenuDefaults.leadingItemShape
-                                index == entries.lastIndex -> MenuDefaults.trailingItemShape
-                                else -> MenuDefaults.middleItemShape
-                            },
-                            enabled = entry.enabled,
-                            onClick = entry.onClick,
-                        )
-                    }
+                    BrinkMenuRows(entries)
                 }
             }
         }
+    }
+}
+
+// Apply the effect to the anchor's Compose view before the popup attaches. Android can
+// ramp up window blur after the popup is visible. The popup has its own view and stays sharp.
+@Composable
+private fun BrinkMenuBackdrop() {
+    if (Build.VERSION.SDK_INT < 31 || !LocalBrinkBackdropBlur.current.enabled) return
+    val host = LocalView.current
+    if (!host.isHardwareAccelerated) return
+    val radius = with(LocalDensity.current) { 10.dp.toPx() }
+    DisposableEffect(host, radius) {
+        host.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
+        onDispose { host.setRenderEffect(null) }
+    }
+}
+
+@Composable
+internal fun BrinkMoreMenu(expanded: Boolean, onDismissRequest: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    if (!expanded) return
+    BrinkMenuBackdrop()
+    DropdownMenuPopup(true, onDismissRequest, properties = PopupProperties(focusable = true)) {
+        Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState())) {
+            DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) { content() }
+        }
+    }
+}
+
+@Composable
+internal fun BrinkEpisodePopup(expanded: Boolean, close: () -> Unit, entries: @Composable () -> List<BrinkMenuEntry>) {
+    BrinkMoreMenu(expanded, close) { BrinkMenuRows(entries()) }
+}
+
+@Composable
+internal fun BrinkMoreItem(
+    text: @Composable () -> Unit,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    shape: androidx.compose.ui.graphics.Shape = MenuDefaults.middleItemShape,
+) {
+    DropdownMenuItem(
+        text = { ProvideTextStyle(MaterialTheme.typography.titleMediumEmphasized, text) },
+        onClick = onClick, enabled = enabled, leadingIcon = leadingIcon, trailingContent = trailingIcon,
+        shape = shape, modifier = Modifier.heightIn(min = 52.dp),
+    )
+}
+
+@Composable
+private fun BrinkMenuRows(entries: List<BrinkMenuEntry>) {
+    entries.forEachIndexed { index, entry ->
+        val icon = entry.icon
+        BrinkMoreItem(
+            text = { entry.content?.invoke() ?: Text(entry.label) },
+            shape = when {
+                entries.size == 1 -> MenuDefaults.standaloneItemShape
+                index == 0 -> MenuDefaults.leadingItemShape
+                index == entries.lastIndex -> MenuDefaults.trailingItemShape
+                else -> MenuDefaults.middleItemShape
+            },
+            leadingIcon = if (icon != null) ({ Icon(icon, null) }) else null,
+            enabled = entry.enabled,
+            onClick = entry.onClick,
+        )
     }
 }

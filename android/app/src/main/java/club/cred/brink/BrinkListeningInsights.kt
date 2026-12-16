@@ -42,7 +42,20 @@ internal object BrinkListeningInsights {
         return rows.sumOf { it.second } / elapsed
     }
 
-    /** Streaks over measured playback days only, as "Days listened" counts them; today may still be pending. */
+    /**
+     * The last seven days ending today, oldest first, for "Recent activity" (iPhone ListeningStatsView recentActivity).
+     * In a year view, days before January 1 are left out. Quiet days read as zero.
+     */
+    fun recentActivity(stats: BrinkListeningStats, today: LocalDate, year: Int?): List<Pair<LocalDate, Long>> =
+        (6 downTo 0).mapNotNull { back ->
+            val day = today.minusDays(back.toLong())
+            if (year != null && day.year != year) null else day to (stats.daily[day.toString()] ?: 0L).coerceAtLeast(0L)
+        }
+
+    /** The average over the days the chart shows, quiet days included. */
+    fun recentAverageMs(days: List<Pair<LocalDate, Long>>): Long = if (days.isEmpty()) 0 else days.sumOf { it.second } / days.size
+
+        /** Streaks over measured playback days only, as "Days listened" counts them; today may still be pending. */
     fun streaks(stats: BrinkListeningStats, today: LocalDate): Streaks {
         val lit = stats.playedDays.asSequence().filter { (stats.daily[it] ?: 0) >= STREAK_MIN_MS }
             .mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.filter { !it.isAfter(today) }.toSortedSet()

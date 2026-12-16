@@ -2,6 +2,12 @@
 
 package club.cred.brink
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -31,6 +37,53 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+
+@Composable
+internal fun rememberBrinkScreenshotPicker(model: BrinkViewModel, language: BrinkOnboardingLanguage): () -> Unit {
+    val screenshotPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickMultipleVisualMedia(BrinkOnboardingScreenshots.ImageLimit),
+    ) { images ->
+        val selection = images.distinct().take(BrinkOnboardingScreenshots.ImageLimit)
+        if (selection.isNotEmpty()) model.readOnboardingScreenshots(selection, language)
+    }
+    return { screenshotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+}
+
+/** Reuse the scan and review without advancing onboarding or changing personalization. */
+@Composable
+internal fun BrinkScreenshotImportSheet(model: BrinkViewModel, enabled: Boolean, onDismiss: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val choose = rememberBrinkScreenshotPicker(model, remember(locale) { BrinkOnboardingLanguage.from(locale) })
+    val stage by model.onboardingImport.collectAsStateWithLifecycle()
+    val close = {
+        model.cancelOnboardingImport()
+        onDismiss()
+    }
+    BrinkSheet(onDismiss = close) { dismiss ->
+        Column(Modifier.fillMaxWidth().fillMaxHeight(if (brinkWindowSizeDp().height < 480) 1f else .88f)) {
+            BrinkSheetHeader(stringResource(R.string.brink_ui_import_podcasts_1449e5), dismiss, headerIcon = BrinkSymbols.ImportExport)
+            when (val scan = stage) {
+                BrinkOnboardingImport.ReadingScreenshots -> OnboardingImportProgress(
+                    stringResource(R.string.brink_onboarding_screenshot_scanning), null, close)
+                is BrinkOnboardingImport.ReviewScreenshots -> OnboardingScreenshotReview(
+                    scan.result, enabled, chooseAgain = choose,
+                ) { selected ->
+                    // The normal library importer owns progress, duplicate detection and cancellation.
+                    model.importSubscriptionList(selected)
+                    close()
+                }
+                else -> {
+                    if (scan is BrinkOnboardingImport.Failed) {
+                        Text(scan.notice?.resolve(LocalContext.current) ?: stringResource(R.string.brink_onboarding_error),
+                            Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    }
+                    OnboardingScreenshotInstructions(enabled, choose)
+                }
+            }
+        }
+    }
+}
 
 @Composable
 internal fun BrinkOnboardingImportScreen(
@@ -262,7 +315,7 @@ private fun OnboardingOpmlReview(stage: BrinkOnboardingImport.Review, ready: Boo
 private fun OnboardingScreenshotReview(
     review: BrinkScreenshotReview, ready: Boolean, chooseAgain: () -> Unit, apply: (List<String>) -> Unit,
 ) {
-    var selected by rememberSaveable(review.matches) { mutableStateOf(ArrayList<String>()) }
+    var selected by rememberSaveable(review.matches) { mutableStateOf<List<String>>(emptyList()) }
     Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(BrinkSpacing.space200),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {

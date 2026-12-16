@@ -19,12 +19,10 @@
     <string name="brink_stats_rhythm_months">Months</string>
     <string name="brink_stats_rhythm_weekdays">Weekdays</string>
     <string name="brink_stats_by_month">Listening by month</string>
-    <string name="brink_stats_busiest_month">Busiest month: %1$s, %2$s</string>
     <string name="brink_stats_last_12_months">Last 12 months</string>
     <string name="brink_stats_rhythm_top_month">Busiest month</string>
     <string name="brink_stats_rhythm_top_day">Busiest day</string>
     <string name="brink_stats_by_weekday">Listening by weekday</string>
-    <string name="brink_stats_top_weekday">Most listening on %1$s</string>
     <string name="brink_stats_genres">What you listen to</string>
     <string name="brink_stats_genres_description">Listening by genre</string>
     <string name="brink_stats_genre_other">Other</string>

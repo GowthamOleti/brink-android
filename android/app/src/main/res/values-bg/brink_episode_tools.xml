@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Изберете откъс от препис</string>
+    <string name="brink_use_passage">Използвайте селекция</string>
+    <string name="brink_passage_missing">Няма времеви препис близо до тази отметка. Отворете преписа на епизода или въведете цитата ръчно.</string>
+    <string name="brink_metered_paused">Възпроизвеждането е поставено на пауза при измерени данни</string>
+    <string name="brink_play_linked_clip">Пусни клипа · %1$s–%2$s</string>
+</resources>

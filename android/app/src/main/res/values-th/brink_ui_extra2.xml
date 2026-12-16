@@ -13,7 +13,6 @@
     <string name="brink_ui2_topic_entertainment">บันเทิง</string>
     <string name="brink_shortcut_no_downloads">ยังไม่ได้ดาวน์โหลดอะไรไว้</string>
     <string name="brink_search_liked">ค้นหาตอนที่ถูกใจ</string>
-    <string name="brink_bookmark_note_unsaved">บันทึกการเปลี่ยนแปลงของคุณไหม</string>
     <string name="brink_bookmark_note_play_clip">เล่นคลิป</string>
     <string name="brink_collection_cleanup">ล้างข้อมูล</string>
     <string name="brink_collection_play_all">เล่นทั้งหมด</string>

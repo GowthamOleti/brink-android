@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.content.Context
 import android.os.SystemClock
 import org.json.JSONArray
@@ -28,18 +30,40 @@ class BrinkProgress(context: Context) {
 
     internal fun completedIds(): Set<String> = BrinkStorage.stringSet(app, "brink-progress", "completed")
 
+    /** Played episodes being listened to again. They stay played, and resume from the replay's own playhead. */
+    internal fun replayingIds(): Set<String> = BrinkStorage.stringSet(app, "brink-progress", REPLAYING)
+
+    /** The current episode marked played from elsewhere keeps resuming from its place until it finishes or is unmarked. */
+    internal fun keepPlaceWhilePlayed(id: String) { if (id.isNotBlank()) setReplaying(id, true) }
+
+    /** After a caller applied [BrinkProgressPolicy.replay] in its own write: the played episode resumes its replay. */
+    internal fun markReplaying(id: String) { if (id.isNotBlank() && id in completedIds()) setReplaying(id, true) }
+
+    private fun startsFromZero(id: String) = id in completedIds() && id !in replayingIds()
+
+    private fun setReplaying(id: String, replaying: Boolean) {
+        val current = replayingIds()
+        if ((id in current) == replaying) return
+        val next = if (replaying) (current + id).toList().takeLast(REPLAYING_LIMIT).toSet() else current - id
+        prefs.edit { putStringSet(REPLAYING, next) }
+    }
+
+    /** Widgets must not trigger legacy document migration on a cold launcher refresh. */
+    internal fun widgetPosition(id: String): Long =
+        if (tablesAuthoritative()) BrinkStorage.readCommittedResume(id) ?: 0L else 0L
+
     fun position(id: String): Long = BrinkStorage.transaction(app) {
         currentMeta()
-        if (id in completedIds()) 0L
+        if (startsFromZero(id)) 0L
         else BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.resume(it, id)?.positionMs ?: 0 }
     }
 
     /** Playback startup adopts legacy rows before an automatic transition needs a WAL read. */
     internal fun committedPosition(id: String): Long {
         if (!tablesAuthoritative()) return position(id)
-        if (id in completedIds()) return 0L
+        if (startsFromZero(id)) return 0L
         val saved = BrinkStorage.readCommittedResume(id) ?: return position(id)
-        return if (id in completedIds()) 0L else saved
+        return if (startsFromZero(id)) 0L else saved
     }
 
     /** [checkpoint] marks the playback service's periodic position save: rows only, no document rewrite. */
@@ -61,7 +85,8 @@ class BrinkProgress(context: Context) {
                 BrinkProgressTable.record(db, entry, first)
                 BrinkProgressTable.setMeta(db, next)
             }
-            if (statusChanged) check(prefs.edit().putStringSet("completed", completedIds() + id).commit()) { "Listening completion could not be saved" }
+            if (statusChanged) check(prefs.commitChanges { putStringSet("completed", completedIds() + id) }) { "Listening completion could not be saved" }
+            if (completed) setReplaying(id, false)
             if (!checkpoint || statusChanged || !first || SystemClock.elapsedRealtime() - lastMirrorAt >= MIRROR_INTERVAL_MS) {
                 writeDocument(current().snapshot, next.revision)
             }
@@ -70,6 +95,10 @@ class BrinkProgress(context: Context) {
 
     fun markCompleted(id: String, completed: Boolean) {
         if (id.isBlank()) return
+        // Unmarking during a replay keeps the replay's newer place (iPhone 12-12); otherwise the old playhead goes.
+        val keepPlace = !completed && id in replayingIds()
+        setReplaying(id, false)
+        if (keepPlace) { update { it.copy(completed = it.completed - id) }; return }
         // Unmarking is a status edit, like the bulk one: it clears played and the playhead without moving the episode to
         // the top of History as if it had just been played (replay() is for actually starting it again).
         update { if (completed) it.copy(completed = it.completed + id)
@@ -79,6 +108,10 @@ class BrinkProgress(context: Context) {
     fun markManyCompleted(ids: Collection<String>, completed: Boolean) {
         val selected = ids.asSequence().filter { it.isNotBlank() }.distinct().take(100).toSet()
         if (selected.isEmpty()) return
+        if (!completed) {
+            val replaying = replayingIds()
+            if (replaying.any { it in selected }) prefs.edit { putStringSet(REPLAYING, replaying - selected) }
+        }
         update { BrinkProgressPolicy.markManyCompleted(it, selected, completed) }
     }
 
@@ -93,10 +126,25 @@ class BrinkProgress(context: Context) {
         added
     }
 
+    /** iPhone "Unmark show as listened": clears the show's played marks in one revision, streaming its IDs. */
+    fun unmarkAllCompleted(ids: Sequence<String>): Int = BrinkStorage.transaction(app) {
+        val previous = snapshot()
+        val removing = ids.filterTo(HashSet()) { it.isNotBlank() && it in previous.completed }
+        if (removing.isNotEmpty()) {
+            val replaying = replayingIds()
+            if (replaying.any { it in removing }) prefs.edit { putStringSet(REPLAYING, replaying - removing) }
+            write(BrinkProgressPolicy.markManyCompleted(previous, removing, completed = false), checkpoint = false)
+        }
+        removing.size
+    }
+
     /** A new play of a finished item starts from zero and becomes eligible for future resume. */
     fun replay(id: String) {
         if (id.isBlank()) return
+        // A second start of an unfinished replay resumes it rather than restarting from zero again.
+        if (id in replayingIds()) return
         update { BrinkProgressPolicy.replay(it, id, System.currentTimeMillis()) }
+        if (id in completedIds()) setReplaying(id, true)
     }
 
     /** Deleted imported files leave History, resume points and played marks. */
@@ -129,8 +177,26 @@ class BrinkProgress(context: Context) {
                 BrinkProgressTable.setMeta(db, meta.copy(revision = nextRevision))
                 // Keep the bounded downgrade mirror consistent without reading/serializing resume rows.
                 val history = BrinkProgressPolicy.entries(BrinkProgressTable.history(db)).toString()
-                check(prefs.edit().putString("history", history).putLong("revision", nextRevision)
-                    .putLong("tables", nextRevision).commit()) { "Listening history could not be saved" }
+                check(prefs.commitChanges { putString("history", history).putLong("revision", nextRevision)
+                    .putLong("tables", nextRevision) }) { "Listening history could not be saved" }
+                cached = null
+            }
+        }
+    }
+
+    /** Removes several History rows in one transaction and one mirror write; positions and played marks stay. */
+    internal fun removeFromHistory(ids: Set<String>) = BrinkStorage.transaction(app) {
+        if (ids.isEmpty()) return@transaction
+        val meta = currentMeta()
+        val nextRevision = meta.revision + 1
+        BrinkStorage.progressTables(app, write = true) { db ->
+            var removed = false
+            for (id in ids) if (BrinkProgressTable.removeHistory(db, id)) removed = true
+            if (removed) {
+                BrinkProgressTable.setMeta(db, meta.copy(revision = nextRevision))
+                val history = BrinkProgressPolicy.entries(BrinkProgressTable.history(db)).toString()
+                check(prefs.commitChanges { putString("history", history).putLong("revision", nextRevision)
+                    .putLong("tables", nextRevision) }) { "Listening history could not be saved" }
                 cached = null
             }
         }
@@ -165,13 +231,16 @@ class BrinkProgress(context: Context) {
             checkpoint = true, mirrorDocument = false)
     }
 
-    internal fun forEachLinkedResume(includeCompleted: Boolean, action: (ListeningEntry, Boolean) -> Unit) = BrinkStorage.transaction(app) {
+    internal fun forEachLinkedResume(positionId: String? = null, action: (ListeningEntry, Boolean) -> Unit) = BrinkStorage.transaction(app) {
         currentMeta()
         val completed = completedIds()
+        val replaying = replayingIds()
         BrinkStorage.progressTables(app, write = false) { db ->
-            BrinkProgressTable.forEachResume(db) {
-                val played = it.episodeId in completed
-                if (!played || includeCompleted) action(it, played)
+            if (positionId != null) {
+                BrinkProgressTable.resume(db, positionId)?.let { action(it, positionId in completed && positionId !in replaying) }
+            } else BrinkProgressTable.forEachResume(db) {
+                // The played badge survives a replay. Other players still need its live resume point.
+                action(it, it.episodeId in completed && it.episodeId !in replaying)
             }
         }
     }
@@ -189,7 +258,17 @@ class BrinkProgress(context: Context) {
             BrinkProgressTable.setMeta(db, meta.copy(revision = meta.revision + 1))
         }
         if (completed != null && completed != (id in before)) {
-            check(prefs.edit().putStringSet("completed", if (completed) before + id else before - id).commit())
+            check(prefs.commitChanges { putStringSet("completed", if (completed) before + id else before - id) })
+        }
+        if (completed != null) setReplaying(id, false)
+        // A cold resume reads the playback record, not history. Update just the matching position
+        // generation. Preserve another selection, its pending tail and any newer explicit seek.
+        BrinkStorage.linkedLibrary(app) { db ->
+            if (playedAt > (BrinkStorage.editTime(db, BrinkSyncEditTimes.PLAYHEAD) ?: 0L) &&
+                BrinkPlaybackStore(app).acceptHandoff(id, if (completed == true) 0L else position)) {
+                BrinkStorage.appliedEdit(app, BrinkSyncEditTimes.PLAYHEAD, playedAt)
+                BrinkStorage.markHandoff()
+            }
         }
     }
 
@@ -251,7 +330,7 @@ class BrinkProgress(context: Context) {
             now - lastMirrorAt >= MIRROR_INTERVAL_MS
         if (mirrorDocument && mirror) writeDocument(next, revision)
         else if (next.completed != old.snapshot.completed) {
-            check(prefs.edit().putStringSet("completed", next.completed).commit()) { "Listening completion could not be saved" }
+            check(prefs.commitChanges { putStringSet("completed", next.completed) }) { "Listening completion could not be saved" }
         }
         remember(next, revision)
     }
@@ -259,10 +338,10 @@ class BrinkProgress(context: Context) {
     /** Old-layout mirror plus `completed`; `tables` records that rows and document agree here. */
     private fun writeDocument(snapshot: ListeningSnapshot, revision: Long) {
         val document = BrinkProgressPolicy.encode(snapshot.copy(history = snapshot.history.take(BrinkProgressPolicy.HISTORY_LIMIT)))
-        check(prefs.edit().putString("history", document.getJSONArray("history").toString())
+        check(prefs.commitChanges { putString("history", document.getJSONArray("history").toString())
             .putString("resumes", document.getJSONArray("resumes").toString())
             .putStringSet("completed", snapshot.completed).putLong("total", snapshot.totalMs)
-            .putLong("revision", revision).putLong("tables", revision).commit()) { "Listening progress could not be saved" }
+            .putLong("revision", revision).putLong("tables", revision) }) { "Listening progress could not be saved" }
         lastMirrorAt = SystemClock.elapsedRealtime()
     }
 
@@ -272,6 +351,8 @@ class BrinkProgress(context: Context) {
             snapshot.copy(history = snapshot.history.take(BrinkProgressPolicy.HISTORY_LIMIT))).also { cached = it }
 
     internal companion object {
+        private const val REPLAYING = "replaying"
+        private const val REPLAYING_LIMIT = 50
         // Each mirror rebuilds and re-encodes every history and resume row under the storage lock, and
         // it only serves a downgrade to an older build. Every five minutes of continuous play is enough.
         const val MIRROR_INTERVAL_MS = 5 * 60_000L
@@ -280,4 +361,5 @@ class BrinkProgress(context: Context) {
         @Volatile private var lastMirrorAt = Long.MIN_VALUE / 2
         internal fun clearMemory() { cached = null; lastMirrorAt = Long.MIN_VALUE / 2 }
     }
+
 }

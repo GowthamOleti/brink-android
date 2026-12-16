@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilità</string>
+    <string name="brink_a11y_high_contrast">Aumentâ il contrast</string>
+    <string name="brink_a11y_high_contrast_help">Rindi il test e i confins plui clârs. Utilizâ il contrast massim pes trascrizions.</string>
+    <string name="brink_a11y_bold_text">Testo in grassetto</string>
+    <string name="brink_a11y_bold_text_help">Utilizâ letaris plui grosis pai titui, lis etichetis e il test.</string>
+    <string name="brink_a11y_manual_transcript">Scrolâ lis trascrizions in mût manuâl</string>
+    <string name="brink_a11y_manual_transcript_help">Mantieni il tuo posto mentre ascolti. Seleziona \"Segui la riproduzione\" per scorrere automaticamente di nuovo.</string>
+    <string name="brink_a11y_extended_undo">Plui timp par disfâ</string>
+    <string name="brink_a11y_extended_undo_help">Mantieni l\'opzione Annulla disponibile per almeno 30 secondi.</string>
+    <string name="brink_a11y_system">Impostazioni di accessibilità di Android</string>
+    <string name="brink_a11y_system_help">Regolâ la dimension dal test, la ingrandiment, i letôrs dal schermi e altris impostazions.</string>
+    <string name="brink_a11y_time">%1$s di %2$s</string>
+</resources>

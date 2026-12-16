@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ఎల్లప్పుడూ తదుపరి జాబితాను షఫుల్ చేయి ఆన్‌లో ఉంది. తదుపరి ఎపిసోడ్ యాదృచ్ఛికంగా ఎంచుకోబడుతుంది.</string>
+    <string name="brink_p12_after_up_next_list">తదుపరి జాబితా తర్వాత: మీరు ప్రారంభించిన జాబితా కొనసాగుతుంది</string>
+    <string name="brink_p12_after_up_next_show">తదుపరి జాబితా తర్వాత: అందుబాటులో ఉంటే ఈ షో నుండి ఆటోప్లే అవుతుంది</string>
+    <string name="brink_p12_after_up_next_stops">తదుపరి జాబితా తర్వాత: ప్లేబ్యాక్ ఆగిపోతుంది</string>
+    <string name="brink_p12_up_next_settings">తదుపరి సెట్టింగ్‌లు</string>
+    <string name="brink_p12_shuffle_order_once">క్రమాన్ని ఒకసారి షఫుల్ చేయండి</string>
+    <string name="brink_p12_auto_added">ఆటోమేటిక్‌గా జోడించబడింది</string>
+    <string name="brink_p12_manually_queued">మీరే క్యూలో జోడించారు</string>
+    <string name="brink_p12_not_downloaded">డౌన్‌లోడ్ చేయలేదు</string>
+    <string name="brink_p12_playlist_save_limit">ఒక ప్లేలిస్ట్‌లో 1,000 ఎపిసోడ్‌ల వరకు సేవ్ చేయండి.</string>
+    <string name="brink_p12_unliked">ఇష్టం తీసివేయబడింది</string>
+    <string name="brink_p12_manage_playlists">ప్లేలిస్ట్‌లను నిర్వహించండి</string>
+    <string name="brink_p12_manage_playlists_hint">ఈ ఎపిసోడ్‌ను జోడించడానికి ప్లేలిస్ట్‌ను ట్యాప్ చేయండి. తీసివేయడానికి చెక్ చేసిన ప్లేలిస్ట్‌ను ట్యాప్ చేయండి.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s నుండి తీసివేయబడింది</string>
+    <string name="brink_p12_playlist_no_changes">మార్పులు ఏవీ సేవ్ కాలేదు. ఎపిసోడ్ అందుబాటులో ఉందో, ప్లేలిస్ట్‌లో స్థలం ఉందో చెక్ చేయండి.</string>
+    <string name="brink_p12_playlist_play_title">ఈ ప్లేలిస్ట్ ఎలా ప్లే కావాలి?</string>
+    <string name="brink_p12_playlist_play_body">తదుపరి ప్లే చేయండి, చివరగా ప్లే చేయండి తప్పిపోయిన ఎపిసోడ్‌లను మాత్రమే జోడిస్తాయి, మీ ప్రస్తుత క్యూను అలాగే ఉంచుతాయి. భర్తీ చేస్తే ఇప్పుడే ప్లేబ్యాక్ మొదలై %1$s తీసివేయబడతాయి. మీ మునుపటి క్యూ తదుపరి చరిత్రలో సేవ్ అవుతుంది.</string>
+    <string name="brink_p12_replace_and_play">తదుపరి జాబితాను భర్తీ చేసి ప్లే చేయండి</string>
+    <string name="brink_p12_playlist_type">ప్లేలిస్ట్ రకం</string>
+    <string name="brink_p12_playlist_type_manual">మాన్యువల్</string>
+    <string name="brink_p12_playlist_type_smart">స్మార్ట్</string>
+    <string name="brink_p12_smart_rule_guide">సరిపోలే ఎపిసోడ్‌లను ఆటోమేటిక్‌గా జోడించడానికి ఒక నియమాన్ని ఎంచుకోండి.</string>
+    <string name="brink_p12_smart_footer">సరిపోలే ఎపిసోడ్‌లు ఆటోమేటిక్‌గా కనిపిస్తాయి.</string>
+    <string name="brink_p12_manual_footer">ఏ ఎపిసోడ్ మెనూ నుండైనా మీరే ఎపిసోడ్‌లను ఎంచుకోండి.</string>
+    <string name="brink_p12_create_smart_playlist">స్మార్ట్ ప్లేలిస్ట్‌ను క్రియేట్ చేయండి</string>
+    <string name="brink_p12_filters_daily_limit">ఫిల్టర్‌లు, రోజువారీ పరిమితి</string>
+    <string name="brink_p12_custom_filters_daily_limit">అనుకూల ఫిల్టర్‌లు, రోజువారీ పరిమితి</string>
+    <string name="brink_p12_auto_add_front">కొత్త ఎపిసోడ్‌లు తదుపరి జాబితా ప్రారంభంలోకి వెళ్తాయి.</string>
+    <string name="brink_p12_auto_add_end">కొత్త ఎపిసోడ్‌లు తదుపరి జాబితా చివరకు వెళ్తాయి.</string>
+    <string name="brink_p12_auto_add_starts_newest">దీన్ని ఆన్ చేస్తే అందుబాటులో ఉన్న సరికొత్త ఎపిసోడ్‌తో మొదలై, తర్వాత రాబోయే విడుదలలను జోడిస్తుంది.</string>
+    <string name="brink_p12_episode_filters">ఎపిసోడ్ ఫిల్టర్‌లు</string>
+    <string name="brink_p12_any_length">ఏ నిడివి అయినా</string>
+    <string name="brink_p12_unknown_length_passes">నిడివి తెలియని ఎపిసోడ్‌లు నిడివి ఫిల్టర్‌లను దాటుతాయి.</string>
+    <string name="brink_p12_minimum_length">కనిష్ఠ నిడివి</string>
+    <string name="brink_p12_maximum_length">గరిష్ఠ నిడివి</string>
+    <string name="brink_p12_episode_title">ఎపిసోడ్ టైటిల్</string>
+    <string name="brink_p12_title_includes">టైటిల్‌లో ఉండేవి</string>
+    <string name="brink_p12_title_excludes">టైటిల్‌లో లేనివి</string>
+    <string name="brink_p12_any_of_these_words">ఈ పదాలలో ఏదైనా</string>
+    <string name="brink_p12_none_of_these_words">ఈ పదాలలో ఏదీ కాదు</string>
+    <string name="brink_p12_daily_queue_limit">రోజువారీ క్యూ పరిమితి</string>
+    <string name="brink_p12_daily_limit_footer">ఈ పరికరంలో ఈ షో నుండి ఆటోమేటిక్‌గా జోడించినవాటిని లెక్కిస్తుంది. ఎపిసోడ్‌ను ప్లే చేసినా, తీసివేసినా స్థలం ఖాళీ అవ్వదు. అర్ధరాత్రి రీసెట్ అవుతుంది.</string>
+    <string name="brink_p12_filters_future_only">మార్పులు రాబోయే విడుదలలకు వర్తిస్తాయి. ఇప్పటికే స్కిప్ చేసిన ఎపిసోడ్‌లు మళ్లీ జోడించబడవు.</string>
+    <string name="brink_p12_reset_filters">ఫిల్టర్‌లను రీసెట్ చేయండి</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d నిమి</item>
+        <item quantity="other">%d నిమి</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">రోజుకు %d</item>
+        <item quantity="other">రోజుకు %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ఆటోమేటిక్‌గా డౌన్‌లోడ్ అయింది</string>
+    <string name="brink_p12_download_settings">డౌన్‌లోడ్ సెట్టింగ్‌లు</string>
+    <string name="brink_p12_library_search_catalog">అవే పదాలతో పాడ్‌కాస్ట్ కేటలాగ్‌లో సెర్చ్ చేయండి.</string>
+    <string name="brink_p12_search_all_podcasts">అన్ని పాడ్‌కాస్ట్‌లలో సెర్చ్ చేయండి</string>
+    <string name="brink_p12_search_your_library">మీ లైబ్రరీలో సెర్చ్ చేయండి</string>
+    <string name="brink_p12_following_status">ఫాలో అవుతున్నారు. %1$s</string>
+    <string name="brink_p12_alerts_on">కొత్త ఎపిసోడ్ అలర్ట్‌లు ఆన్‌లో ఉన్నాయి.</string>
+    <string name="brink_p12_alerts_off">కొత్త ఎపిసోడ్ అలర్ట్‌లు ఆఫ్‌లో ఉన్నాయి.</string>
+    <string name="brink_p12_alerts_allow">కొత్త ఎపిసోడ్ అలర్ట్‌లు పొందడానికి నోటిఫికేషన్‌లను అనుమతించండి.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">స్లీప్ టైమర్ %d నిమిషానికి సెట్ చేయబడింది</item>
+        <item quantity="other">స్లీప్ టైమర్ %d నిమిషాలకు సెట్ చేయబడింది</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">స్లీప్ టైమర్ ఈ ఎపిసోడ్ ముగింపుకు సెట్ చేయబడింది</item>
+        <item quantity="other">స్లీప్ టైమర్ %d ఎపిసోడ్‌ల ముగింపుకు సెట్ చేయబడింది</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">స్లీప్ టైమర్ ఈ చాప్టర్ ముగింపుకు సెట్ చేయబడింది</item>
+        <item quantity="other">స్లీప్ టైమర్ %d చాప్టర్‌ల ముగింపుకు సెట్ చేయబడింది</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">స్లీప్ టైమర్ %d నిమిషం పొడిగించబడింది</item>
+        <item quantity="other">స్లీప్ టైమర్ %d నిమిషాలు పొడిగించబడింది</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">స్లీప్ టైమర్ ఆఫ్</string>
+    <string name="brink_p12_now_playing_label">ఇప్పుడు ప్లే అవుతోంది: %1$s, %2$s నుండి</string>
+    <string name="brink_p12_open_full_player">పూర్తి ప్లేయర్‌ను తెరవండి</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$dలో %1$dవ స్థానానికి తరలించబడింది</item>
+        <item quantity="other">%2$dలో %1$dవ స్థానానికి తరలించబడింది</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube నుండి</string>
+    <string name="brink_podcast_settings_queue_limit">తదుపరి జాబితాలో గరిష్ఠ ఎపిసోడ్‌లు</string>
+    <string name="brink_podcast_settings_archive_help">నిష్క్రియంగా ఉన్నవాటిని ఆర్కైవ్ చేయి అనేది ఎపిసోడ్‌ను చివరిసారి ప్లే, డౌన్‌లోడ్ లేదా స్కాన్ చేసినప్పటి నుండి గడిచిన సమయాన్ని లెక్కిస్తుంది. తాజావాటిని ఉంచు అనేది ఆ సంఖ్యకు మించిన పాత ఎపిసోడ్‌లను ఆర్కైవ్ చేస్తుంది, ప్రస్తుత ఎపిసోడ్, తదుపరి జాబితా, బుక్‌మార్క్‌లను ఉంచుతుంది.</string>
+    <string name="brink_p12_sleep_set_this_episode">స్లీప్ టైమర్ ఈ ఎపిసోడ్ ముగింపుకు సెట్ చేయబడింది</string>
+    <string name="brink_p12_sleep_set_this_chapter">స్లీప్ టైమర్ ఈ చాప్టర్ ముగింపుకు సెట్ చేయబడింది</string>
+</resources>

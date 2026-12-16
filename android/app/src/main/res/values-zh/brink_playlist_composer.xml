@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">类型</string>
+    <string name="brink_composer_any_genre">所有类型</string>
+    <string name="brink_composer_search_genres">搜索类型</string>
+    <string name="brink_composer_edit">编辑播放列表</string>
+    <string name="brink_composer_on">开启</string>
+    <string name="brink_playlist_under_an_hour">1 小时以内</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Cartlannaigh gach eipeasóid a seinneadh i gcatalóg shábháilte %1$s. Bainfear cóipeanna as líne agus iontrálacha ciú atá ar feitheamh. Coimeádfar an eipeasóid reatha, na heipeasóidí is maith leat, leabharmharcanna agus stair éisteachta.</string>
     <string name="brink_ui_archive_selected_d70bea">Cartlannaigh an rogha</string>
     <string name="brink_ui_archived_eddc81">Cartlannaithe</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Nuair a shroichtear an teorainn, féadann Seinn seo chugainn iontráil Seinn níos déanaí ón athnuachan chéanna a chur ina ionad. Fanann eipeasóidí atá i Seo chugainn cheana sa chiú.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ag an teorainn, is féidir le Seinn seo chugainn eisiúint Seinn ar deireadh ón athnuachan céanna a ionadú. Fanann eipeasóidí atá in Seo chugainn cheana sa scuaine.</string>
     <string name="brink_ui_audio_and_video_0b7345">Fuaim agus físeán</string>
     <string name="brink_ui_audio_only_bdba76">Fuaim amháin</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Tá íoslódálacha uathoibríocha múchta in Socruithe → Íoslódálacha; cuir air iad chun go n-oibreoidh sé seo.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Níl socruithe an chiú uathoibríoch ar fáil agus an leabharlann á luchtú nó á hathchóiriú.</string>
     <string name="brink_ui_available_offline_3e5798">Ar fáil as líne</string>
-    <string name="brink_ui_best_day_16161d">An lá is fearr %1$s</string>
     <string name="brink_ui_black_b406fb">Dubh</string>
     <string name="brink_ui_bookmark_441da1">Leabharmharc</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Cuir leabharmharc ar an suíomh reatha</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultúr agus Ealaíona</string>
     <string name="brink_ui_current_folder_5aeab2">An fillteán reatha</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Athraigh luas na seinnte</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Éisteacht laethúil le 30 lá anuas</string>
     <string name="brink_ui_dark_ae1ef0">Dorcha</string>
     <string name="brink_ui_date_followed_462d1d">Dáta leanta</string>
     <string name="brink_ui_days_listened_817604">Laethanta éisteachta</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Seónna folaithe</string>
     <string name="brink_ui_hide_transcript_53025e">Folaigh an athscríbhinn</string>
     <string name="brink_ui_ideas_interviews_6a9add">Smaointe agus Agallaimh</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s san iomlán</string>
     <string name="brink_ui_in_up_next_102205">I Seo chugainn</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">I Seo chugainn. Bain de Seo chugainn</string>
-    <string name="brink_ui_inactive_episodes_010081">Eipeasóidí neamhghníomhacha</string>
     <string name="brink_ui_inbox_options_2cfaa5">Roghanna an Bhosca Isteach</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Folaíonn sé gach seó a leantar</string>
     <string name="brink_ui_intro_and_outro_32444e">Réamhrá agus deireadh</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Stop an seinm · tapáil seinn chun triail eile a bhaint as</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Tá eipeasóidí seinnte faoi Críochnaithe.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Tá eipeasóidí seinnte faoi Críochnaithe, cinn chartlannaithe faoi Cartlannaithe.</string>
-    <string name="brink_ui_played_episodes_fcf595">Eipeasóidí seinnte</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Seinnteoir agus mionseinnteoir</string>
     <string name="brink_ui_playing_298c39">Ag seinm</string>
     <string name="brink_ui_playing_now_885700">Ag seinm anois</string>
@@ -361,13 +356,6 @@
         <item quantity="many">Roimh chaibidil 1 · %1$d gcaibidlí</item>
         <item quantity="other">Roimh chaibidil 1 · %1$d chaibidil</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d lá éisteachta · an lá is fearr %2$s</item>
-        <item quantity="two">%1$d lá éisteachta · an lá is fearr %2$s</item>
-        <item quantity="few">%1$d lá éisteachta · an lá is fearr %2$s</item>
-        <item quantity="many">%1$d lá éisteachta · an lá is fearr %2$s</item>
-        <item quantity="other">%1$d lá éisteachta · an lá is fearr %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Scrios %1$d íoslódáil · %2$s</item>
         <item quantity="two">Scrios %1$d íoslódáil · %2$s</item>
@@ -437,13 +425,6 @@
         <item quantity="few">Sábháil an %1$d eipeasóid is nuaí nár seinneadh de %2$s le haghaidh éisteachta as líne. Leanann íoslódálacha do shocrú sonraí soghluaiste.</item>
         <item quantity="many">Sábháil an %1$d eipeasóid is nuaí nár seinneadh de %2$s le haghaidh éisteachta as líne. Leanann íoslódálacha do shocrú sonraí soghluaiste.</item>
         <item quantity="other">Sábháil an %1$d eipeasóid is nuaí nár seinneadh de %2$s le haghaidh éisteachta as líne. Leanann íoslódálacha do shocrú sonraí soghluaiste.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Roghnaigh an chéad %1$d</item>
-        <item quantity="two">Roghnaigh an chéad %1$d</item>
-        <item quantity="few">Roghnaigh an chéad %1$d</item>
-        <item quantity="many">Roghnaigh an chéad %1$d</item>
-        <item quantity="other">Roghnaigh an chéad %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Ag taispeáint an chéad %1$d de %2$d eipeasóid.</item>

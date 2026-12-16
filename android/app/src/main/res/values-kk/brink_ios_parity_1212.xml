@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«Келесіні әрдайым араластыру» қосулы. Келесі эпизод кездейсоқ таңдалады.</string>
+    <string name="brink_p12_after_up_next_list">Келесіден кейін: бастаған тізімді жалғастыру</string>
+    <string name="brink_p12_after_up_next_show">Келесіден кейін: бар болса, осы подкасттан автоматты ойнату</string>
+    <string name="brink_p12_after_up_next_stops">Келесіден кейін: ойнату тоқтайды</string>
+    <string name="brink_p12_up_next_settings">Келесі параметрлері</string>
+    <string name="brink_p12_shuffle_order_once">Ретті бір рет араластыру</string>
+    <string name="brink_p12_auto_added">Автоматты қосылған</string>
+    <string name="brink_p12_manually_queued">Қолмен кезекке қосылған</string>
+    <string name="brink_p12_not_downloaded">Жүктелмеген</string>
+    <string name="brink_p12_playlist_save_limit">Плейлистке 1 000 эпизодқа дейін сақтаңыз.</string>
+    <string name="brink_p12_unliked">Ұнату алынды</string>
+    <string name="brink_p12_manage_playlists">Плейлистерді басқару</string>
+    <string name="brink_p12_manage_playlists_hint">Осы эпизодты қосу үшін плейлистті түртіңіз. Алып тастау үшін белгіленген плейлистті түртіңіз.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s ішінен алынды</string>
+    <string name="brink_p12_playlist_no_changes">Ешқандай өзгеріс сақталмады. Эпизодтың қолжетімді екенін және плейлистте орын бар екенін тексеріңіз.</string>
+    <string name="brink_p12_playlist_play_title">Бұл плейлист қалай ойнатылсын?</string>
+    <string name="brink_p12_playlist_play_body">«Келесі болып ойнату» және «Соңғы болып ойнату» тек жетіспейтін эпизодтарды қосады және ағымдағы кезекті сақтайды. Ауыстыру ойнатуды қазір бастайды және %1$s алып тастайды. Алдыңғы кезегіңіз Келесі тарихында сақталады.</string>
+    <string name="brink_p12_replace_and_play">Келесіні ауыстырып ойнату</string>
+    <string name="brink_p12_playlist_type">Плейлист түрі</string>
+    <string name="brink_p12_playlist_type_manual">Қолмен</string>
+    <string name="brink_p12_playlist_type_smart">Смарт</string>
+    <string name="brink_p12_smart_rule_guide">Сәйкес эпизодтарды автоматты қосу үшін ереже таңдаңыз.</string>
+    <string name="brink_p12_smart_footer">Сәйкес эпизодтар автоматты түрде пайда болады.</string>
+    <string name="brink_p12_manual_footer">Эпизодтарды кез келген эпизод мәзірінен өзіңіз таңдаңыз.</string>
+    <string name="brink_p12_create_smart_playlist">Смарт плейлист жасау</string>
+    <string name="brink_p12_filters_daily_limit">Сүзгілер және күндік шек</string>
+    <string name="brink_p12_custom_filters_daily_limit">Арнаулы сүзгілер және күндік шек</string>
+    <string name="brink_p12_auto_add_front">Жаңа эпизодтар Келесінің басына қосылады.</string>
+    <string name="brink_p12_auto_add_end">Жаңа эпизодтар Келесінің соңына қосылады.</string>
+    <string name="brink_p12_auto_add_starts_newest">Қосқанда ең жаңа қолжетімді эпизодтан бастайды, содан кейін болашақ шығарылымдарды қосады.</string>
+    <string name="brink_p12_episode_filters">Эпизод сүзгілері</string>
+    <string name="brink_p12_any_length">Кез келген ұзақтық</string>
+    <string name="brink_p12_unknown_length_passes">Ұзақтығы белгісіз эпизодтар ұзақтық сүзгілерінен өтеді.</string>
+    <string name="brink_p12_minimum_length">Ең аз ұзақтық</string>
+    <string name="brink_p12_maximum_length">Ең көп ұзақтық</string>
+    <string name="brink_p12_episode_title">Эпизод атауы</string>
+    <string name="brink_p12_title_includes">Атауда бар</string>
+    <string name="brink_p12_title_excludes">Атауда жоқ</string>
+    <string name="brink_p12_any_of_these_words">Осы сөздердің кез келгені</string>
+    <string name="brink_p12_none_of_these_words">Осы сөздердің ешқайсысы</string>
+    <string name="brink_p12_daily_queue_limit">Кезектің күндік шегі</string>
+    <string name="brink_p12_daily_limit_footer">Осы құрылғыдағы осы подкасттан автоматты қосуларды санайды. Эпизодты ойнату не алып тастау орын босатпайды. Түн ортасында қалпына келеді.</string>
+    <string name="brink_p12_filters_future_only">Өзгерістер болашақ шығарылымдарға қолданылады. Бұрын өткізілген эпизодтар қайта қосылмайды.</string>
+    <string name="brink_p12_reset_filters">Сүзгілерді қалпына келтіру</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d мин</item>
+        <item quantity="other">%d мин</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Күніне %d</item>
+        <item quantity="other">Күніне %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Автоматты түрде жүктелді</string>
+    <string name="brink_p12_download_settings">Жүктеу параметрлері</string>
+    <string name="brink_p12_library_search_catalog">Подкаст каталогынан сол сөздермен іздеңіз.</string>
+    <string name="brink_p12_search_all_podcasts">Барлық подкасттардан іздеу</string>
+    <string name="brink_p12_search_your_library">Кітапханаңыздан іздеу</string>
+    <string name="brink_p12_following_status">Бақылауда. %1$s</string>
+    <string name="brink_p12_alerts_on">Жаңа эпизод хабарландырулары қосулы.</string>
+    <string name="brink_p12_alerts_off">Жаңа эпизод хабарландырулары өшірулі.</string>
+    <string name="brink_p12_alerts_allow">Жаңа эпизод хабарландыруларын алу үшін хабарландыруларға рұқсат беріңіз.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Ұйқы таймері %d минутқа орнатылды</item>
+        <item quantity="other">Ұйқы таймері %d минутқа орнатылды</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Ұйқы таймері осы эпизодтың соңына орнатылды</item>
+        <item quantity="other">Ұйқы таймері %d эпизодтың соңына орнатылды</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Ұйқы таймері осы тараудың соңына орнатылды</item>
+        <item quantity="other">Ұйқы таймері %d тараудың соңына орнатылды</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Ұйқы таймері %d минутқа ұзартылды</item>
+        <item quantity="other">Ұйқы таймері %d минутқа ұзартылды</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Ұйқы таймері өшірулі</string>
+    <string name="brink_p12_now_playing_label">Қазір ойнатылуда: %1$s, %2$s</string>
+    <string name="brink_p12_open_full_player">толық ойнатқышты ашу</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d ішінен %1$d-орынға жылжытылды</item>
+        <item quantity="other">%2$d ішінен %1$d-орынға жылжытылды</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube-тан</string>
+    <string name="brink_podcast_settings_queue_limit">Келесідегі ең көп эпизод</string>
+    <string name="brink_podcast_settings_archive_help">«Белсенді еместерді мұрағаттау» эпизод соңғы рет ойнатылған, жүктелген не тексерілген уақыттан бергі мерзімді санайды. «Соңғыларын сақтау» осы саннан асқан ескі эпизодтарды мұрағаттайды, ал ағымдағы эпизод, Келесі және бетбелгілер сақталады.</string>
+    <string name="brink_p12_sleep_set_this_episode">Ұйқы таймері осы эпизодтың соңына орнатылды</string>
+    <string name="brink_p12_sleep_set_this_chapter">Ұйқы таймері осы тараудың соңына орнатылды</string>
+</resources>

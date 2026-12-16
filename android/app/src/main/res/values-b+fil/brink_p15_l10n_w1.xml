@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Pagbukas</string>
+    <string name="brink_p15_open_brink_to">Buksan ang Brink sa</string>
+    <string name="brink_p15_open_brink_to_help">Piliin ang unang page na makikita mo kapag binuksan ang Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Library</string>
+    <string name="brink_p15_page_search">Maghanap</string>
+    <string name="brink_p15_inbox_search">Maghanap ng mga bagong episode</string>
+    <string name="brink_p15_inbox_no_matches">Walang tugma</string>
+    <string name="brink_p15_inbox_no_matches_body">Subukan ang ibang pamagat, palabas, o parirala mula sa paglalarawan ng episode.</string>
+    <string name="brink_p15_inbox_caught_up">Nahabol mo na lahat</string>
+    <string name="brink_p15_inbox_caught_up_body">Umaalis sa Inbox ang mga episode na inilagay mo sa pila, tinapos, o in-archive. Tingnan sa Susunod, Kasaysayan ng pakikinig, o Archive.</string>
+    <string name="brink_p15_inbox_check_new">Tingnan kung may bagong episode</string>
+    <string name="brink_p15_inbox_heading_tip">I-tap ang heading para i-collapse o i-expand ang mga episode nito.</string>
+    <string name="brink_p15_pill_show_first">Ilagay sa unahan</string>
+    <string name="brink_p15_pill_open_here">Simulan ang Inbox sa filter na ito</string>
+    <string name="brink_p15_pill_hide">Itago ang filter</string>
+    <string name="brink_p15_group_collapsed">Naka-collapse</string>
+    <string name="brink_p15_group_expanded">Naka-expand</string>
+    <string name="brink_p15_group_by_genre">Ayon sa genre</string>
+    <string name="brink_p15_group_other">Iba pa</string>
+    <string name="brink_p15_episodes_per_show">Mga episode bawat palabas</string>
+    <string name="brink_p15_home_layout">Layout ng Home</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Simple</string>
+    <string name="brink_p15_home_standard_help">Magsimula sa carousel at sa mga napili mong seksyon ng Home.</string>
+    <string name="brink_p15_home_simple_help">Magsimula sa Ipagpatuloy ang Pakikinig at sa iyong Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Direktang buksan ang iyong Inbox.</string>
+    <string name="brink_p15_expected_card">Mga inaasahang release</string>
+    <string name="brink_p15_expected_card_help">Ang card na nagpapakita kung aling mga palabas ang inaasahan ngayong araw. Nasa menu ng Inbox pa rin ang buong iskedyul.</string>
+    <string name="brink_p15_carousel_source">Ipakita sa carousel</string>
+    <string name="brink_p15_carousel_cards">Mga card</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d na card</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Mga bagong episode</string>
+    <string name="brink_p15_carousel_starred">Mula sa mga palabas na nilagyan mo ng star</string>
+    <string name="brink_p15_carousel_new_help">Lahat ng bago mula sa mga palabas na sinusundan mo.</string>
+    <string name="brink_p15_carousel_up_next_help">Ang mga episode na inilagay mo sa pila, ayon sa pagkakasunod ng pag-play.</string>
+    <string name="brink_p15_carousel_starred_help">Mga bagong episode mula sa mga palabas na pinakamadalas mong pakinggan.</string>
+    <string name="brink_p15_carousel_empty_new">Wala pang bago ngayon</string>
+    <string name="brink_p15_carousel_empty_new_body">Sundan ang isang palabas at lalabas dito ang mga bagong episode nito, handa nang i-play.</string>
+    <string name="brink_p15_carousel_empty_up_next">Wala pang nasa pila</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Magdagdag ng episode sa iyong pila at pipila ito rito.</string>
+    <string name="brink_p15_carousel_empty_starred">Wala pang paborito</string>
+    <string name="brink_p15_carousel_empty_starred_body">Makinig sa isang palabas nang ilang panahon at mangunguna sa carousel na ito ang mga bagong episode nito.</string>
+    <string name="brink_p15_carousel_show_new">Ipakita ang mga bagong episode</string>
+    <string name="brink_p15_auto_added_up_next">Awtomatikong idinagdag sa Susunod</string>
+    <string name="brink_p15_releases_stale">Maaaring luma na ang mga release</string>
+    <string name="brink_p15_releases_stale_body">Huling na-update %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Buong pag-swipe pakaliwa</string>
+    <string name="brink_p15_show_limits">Mga limit bawat palabas</string>
+    <string name="brink_p15_show_limits_help">Bigyan ang isang palabas ng sarili nitong bilang ng episode bawat araw.</string>
+    <string name="brink_p15_search_followed_shows">Maghanap sa mga sinusundang palabas</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d palabas ang may sariling limit</item>
+        <item quantity="other">%d palabas ang may sariling limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Pinapatakbo ng buong pag-swipe ang pinakalabas na aksyon. Ang pag-swipe pakanan ay naglalagay ng episode sa pila; ang pag-swipe pakaliwa ay nag-a-archive nito o minamarkahan itong na-play.</string>
+    <string name="brink_p15_your_schedule">Ang iskedyul mo</string>
+    <string name="brink_p15_good_morning">Magandang umaga</string>
+    <string name="brink_p15_good_afternoon">Magandang hapon</string>
+    <string name="brink_p15_good_evening">Magandang gabi</string>
+    <string name="brink_p15_tomorrow">Bukas</string>
+    <string name="brink_p15_next_hour">susunod na oras</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">susunod na %d oras</item>
+        <item quantity="other">susunod na %d oras</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">May %1$d episode kang lalabas ngayong araw — %2$d ang lumabas na at %3$d ang inaasahan sa %4$s.</item>
+        <item quantity="other">May %1$d episode kang lalabas ngayong araw — %2$d ang lumabas na at %3$d ang inaasahan sa %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">May %1$d episode kang lalabas ngayong araw — %2$d ang lumabas na at %3$d ang hinihintay pa.</item>
+        <item quantity="other">May %1$d episode kang lalabas ngayong araw — %2$d ang lumabas na at %3$d ang hinihintay pa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">May %1$d episode kang inaasahan ngayong araw — wala pang lumalabas, inaasahan sa %2$s.</item>
+        <item quantity="other">May %1$d episode kang inaasahan ngayong araw — wala pang lumalabas, lahat inaasahan sa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">May %1$d episode kang inaasahan ngayong araw — wala pang lumalabas.</item>
+        <item quantity="other">May %1$d episode kang inaasahan ngayong araw — wala pang lumalabas.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Lumabas na ang %1$d episode mo na inaasahan ngayong araw.</item>
+        <item quantity="other">Lumabas na ang lahat ng %1$d episode na inaasahan ngayong araw.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">May %1$d episode kang inaasahan bukas, bandang %2$s.</item>
+        <item quantity="other">May %1$d episode kang inaasahan bukas, simula bandang %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">May %1$d episode kang inaasahan bukas.</item>
+        <item quantity="other">May %1$d episode kang inaasahan bukas.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">May %1$d episode kang inaasahan sa %2$s, bandang %3$s.</item>
+        <item quantity="other">May %1$d episode kang inaasahan sa %2$s, simula bandang %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">May %1$d episode kang inaasahan sa %2$s.</item>
+        <item quantity="other">May %1$d episode kang inaasahan sa %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Ngayon · %1$s</string>
+    <string name="brink_p15_delayed">Naantala</string>
+    <string name="brink_p15_new_daily">Bagong episode araw-araw</string>
+    <string name="brink_p15_usually_drops">Karaniwang lumalabas tuwing %1$s</string>
+    <string name="brink_p15_surprise_drop">Biglaang release</string>
+    <string name="brink_p15_back_after">Bumalik pagkalipas ng %1$s</string>
+    <string name="brink_p15_span_pair">%1$s at %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d araw</item>
+        <item quantity="other">%d araw</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d buwan</item>
+        <item quantity="other">%d buwan</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d taon</item>
+        <item quantity="other">%d taon</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Walang inaasahan</string>
+    <string name="brink_p15_nothing_expected_on">Walang palabas na sinusundan mo ang karaniwang lumalabas tuwing %1$s.</string>
+    <string name="brink_p15_cadence_daily">Araw-araw</string>
+    <string name="brink_p15_cadence_every">Tuwing %1$s</string>
+    <string name="brink_p15_cadence_weekly">Lingguhan</string>
+    <string name="brink_p15_cadence_biweekly">Tuwing ikalawang linggo</string>
+    <string name="brink_p15_cadence_monthly">Buwanan</string>
+    <string name="brink_p15_cadence_occasional">Paminsan-minsan</string>
+    <string name="brink_p15_mark_as_played">Markahan bilang na-play</string>
+    <string name="brink_p15_mark_at_the_end">Sa dulo</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min ang natitira</item>
+        <item quantity="other">%d min ang natitira</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Tapos na kapag %d minuto na lang ang natitira, para hindi ito maiwang hindi tapos dahil sa outro. Hindi kailanman binibilang ang pag-pause. Kapag wala pang 10 minuto, binibilang ang 90%% na na-play.</item>
+        <item quantity="other">Tapos na kapag %d minuto na lang ang natitira, para hindi ito maiwang hindi tapos dahil sa outro. Hindi kailanman binibilang ang pag-pause. Kapag wala pang 10 minuto, binibilang ang 90%% na na-play.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Tapos lang kapag nasa pinakadulo na.</string>
+    <string name="brink_p15_rewind_on_resume">I-rewind sa pagpapatuloy</string>
+    <string name="brink_p15_rewind_on_resume_help">Ulitin nang kaunti ang audio pagkatapos mong mawala nang ilang sandali, para maalala mo ang konteksto.</string>
+    <string name="brink_p15_rewind_amounts_footer">Nakadepende ang haba ng inuulit sa tagal ng pag-pause mo.</string>
+    <string name="brink_p15_rewind_right_away">Kaagad</string>
+    <string name="brink_p15_rewind_after_30_minutes">Pagkalipas ng 30 minuto</string>
+    <string name="brink_p15_rewind_more_than_a_day">Higit sa 24 na oras</string>
+    <string name="brink_p15_rewind_none">Wala</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundo</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minuto</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Ipakita ang buong player kapag nagsimula ka ng bagong episode sa Brink.</string>
+    <string name="brink_p15_bookmarks">Mga bookmark</string>
+    <string name="brink_p15_one_tap_bookmark">Bookmark sa isang tap</string>
+    <string name="brink_p15_one_tap_bookmark_help">Agad na mag-save ng bookmark kapag na-tap mo ang Bookmark sa player. Pindutin nang matagal ang button para magdagdag ng tala.</string>
+    <string name="brink_p15_bookmark_chime">Tunog ng bookmark</string>
+    <string name="brink_p15_bookmark_chime_help">Magpatugtog ng maikling tunog tuwing may nase-save na bookmark.</string>
+    <string name="brink_p15_bookmark_saved">Na-save ang bookmark</string>
+    <string name="brink_p15_bookmark_with_note">Magdagdag ng bookmark na may tala</string>
+    <string name="brink_p15_download_upcoming">I-download ang mga paparating na episode</string>
+    <string name="brink_p15_no_upcoming_downloads">Walang paparating na episode na kailangang i-download.</string>
+    <string name="brink_p15_mark_up_next_played">Markahan ang Susunod bilang na-play</string>
+    <string name="brink_p15_mark_up_next_played_title">Markahan ang Susunod bilang na-play?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Mamarkahang na-play ang %d naghihintay na episode at aalis ito sa Susunod. Maibabalik mo ang pagkakasunod mula sa kasaysayan ng Susunod.</item>
+        <item quantity="other">Mamarkahang na-play ang %d naghihintay na episode at aalis ang mga ito sa Susunod. Maibabalik mo ang pagkakasunod mula sa kasaysayan ng Susunod.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Markahan lahat bilang na-play</string>
+    <string name="brink_p15_queue_at_speed">%1$s · sa %2$s</string>
+    <string name="brink_p15_history_search">Maghanap ng mga episode at palabas</string>
+    <string name="brink_p15_history_all">Lahat</string>
+    <string name="brink_p15_history_in_progress">Pinapakinggan</string>
+    <string name="brink_p15_history_played">Na-play</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Pagbukud-bukurin</string>
+    <string name="brink_p15_history_sort_recent">Pinakabago muna</string>
+    <string name="brink_p15_history_sort_oldest">Pinakaluma muna</string>
+    <string name="brink_p15_history_sort_show">Pangalan ng palabas</string>
+    <string name="brink_p15_history_sort_length">Haba ng episode</string>
+    <string name="brink_p15_history_this_week">Mas maaga ngayong linggo</string>
+    <string name="brink_p15_history_this_month">Ngayong buwan</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% napakinggan</string>
+    <string name="brink_p15_history_none_in_progress">Walang pinapakinggang episode</string>
+    <string name="brink_p15_history_none_played">Walang na-play na episode</string>
+    <string name="brink_p15_history_show_all">Ipakita lahat</string>
+    <string name="brink_p15_history_remove_selected">Alisin sa kasaysayan</string>
+    <string name="brink_p15_history_remove_detail">Mananatili ang mga naka-save na posisyon, marka ng na-play, at istatistika ng pakikinig.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Alisin ang %d episode sa kasaysayan?</item>
+        <item quantity="other">Alisin ang %d episode sa kasaysayan?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Alisin ang %d episode</item>
+        <item quantity="other">Alisin ang %d episode</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Kamakailang aktibidad</string>
+    <string name="brink_p15_stats_share">Ibahagi ang istatistika</string>
+    <string name="brink_p15_privacy_permissions">Mga pahintulot ng Brink sa mga setting ng Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Mga abiso, storage at iba pang access</string>
+    <string name="brink_p15_privacy_how_title">Paano pinangangasiwaan ng Brink ang data</string>
+    <string name="brink_p15_privacy_no_tracking">Walang pagsubaybay sa iba\'t ibang app</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Hindi ka sinusubaybayan ng Brink sa mga app o website ng ibang kumpanya.</string>
+</resources>

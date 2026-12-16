@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">新單集提醒</string>
+    <string name="brink_p15_au_alerts">新單集提醒</string>
+    <string name="brink_p15_au_links_title">單集上限和連結</string>
+    <string name="brink_p15_au_bedtime_not_now">以後再說</string>
+    <string name="brink_p15_au_folder_restore">恢復</string>
+    <string name="brink_p15_ex_walk_1_title">歡迎使用 Brink</string>
+    <string name="brink_p15_ex_walk_3_title">章節</string>
+    <string name="brink_p15_ex_walk_next">下一頁</string>
+    <string name="brink_p15_ex_walk_done">開始聆聽</string>
+    <string name="brink_p15_ex_walk_skip">跳過</string>
+    <string name="brink_p15_ex_walk_page">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="brink_p15_ex_tap_details">劇集詳情</string>
+    <string name="brink_p15_ex_tap_play">播放</string>
+    <string name="brink_p15_ex_tap_download">下載</string>
+    <string name="brink_p15_ex_compact">精簡單集卡片</string>
+    <string name="brink_p15_ex_preview">預覽</string>
+    <string name="brink_p15_ex_whats_new_unread">新</string>
+    <string name="brink_p15_ex_topic_home">首頁</string>
+    <string name="brink_p15_ex_topic_up_next">待播清單</string>
+    <string name="brink_p15_ex_topic_library">媒體庫</string>
+    <string name="brink_p15_ex_topic_search">搜尋</string>
+    <string name="brink_p15_ex_search_settings">設定</string>
+    <string name="brink_p15_un_expanded">已展開</string>
+    <string name="brink_p15_un_collapsed">已收合</string>
+    <string name="brink_p15_un_like">喜歡</string>
+    <string name="brink_settings_reminders">收聽提醒</string>
+</resources>

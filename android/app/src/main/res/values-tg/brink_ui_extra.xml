@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Ҳамаи эпизодҳои пахшшудаи феҳристи захирашудаи %1$s ба бойгонӣ гузошта мешаванд. Нусхаҳои офлайн ва сабтҳои интизории навбат нест карда мешаванд. Эпизоди ҷорӣ, писандидаҳо, хатчӯбҳо ва таърихи шунавоӣ боқӣ мемонанд.</string>
     <string name="brink_ui_archive_selected_d70bea">Интихобшударо ба бойгонӣ гузоштан</string>
     <string name="brink_ui_archived_eddc81">Дар бойгонӣ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ҳангоми расидан ба ҳад «Навбатӣ пахш кардан» метавонад нашри «Баъдтар пахш кардан»-и ҳамон навсозиро иваз кунад. Эпизодҳои аллакай дар «Навбатӣ» дар навбат мемонанд.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ҳангоми расидан ба ҳад, «Навбатӣ пахш кардан» метавонад нашри «Охирин пахш кардан»-ро аз ҳамон навсозӣ иваз кунад. Қисмҳое, ки аллакай дар Навбатӣ ҳастанд, дар навбат мемонанд.</string>
     <string name="brink_ui_audio_and_video_0b7345">Аудио ва видео</string>
     <string name="brink_ui_audio_only_bdba76">Танҳо аудио</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Боргириҳои худкор дар Танзимот → Боргириҳо хомӯшанд; барои кор кардани ин онҳоро фаъол кунед.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Ҳангоми боркунӣ ё барқароркунии китобхона танзимоти навбати худкор дастрас нест.</string>
     <string name="brink_ui_available_offline_3e5798">Дар офлайн дастрас аст</string>
-    <string name="brink_ui_best_day_16161d">Беҳтарин рӯз: %1$s</string>
     <string name="brink_ui_black_b406fb">Сиёҳ</string>
     <string name="brink_ui_bookmark_441da1">Хатчӯб</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Хатчӯб кардани мавқеи ҷорӣ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Фарҳанг ва санъат</string>
     <string name="brink_ui_current_folder_5aeab2">Ҷузвдони ҷорӣ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Иваз кардани суръати пахш</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Шунавоии рӯзона дар 30 рӯзи охир</string>
     <string name="brink_ui_dark_ae1ef0">Торик</string>
     <string name="brink_ui_date_followed_462d1d">Санаи пайгирӣ</string>
     <string name="brink_ui_days_listened_817604">Рӯзҳои шунидан</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Шоуҳои пинҳоншуда</string>
     <string name="brink_ui_hide_transcript_53025e">Пинҳон кардани транскрипт</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ғояҳо ва мусоҳибаҳо</string>
-    <string name="brink_ui_in_total_9fdc22">Дар маҷмӯъ %1$s</string>
     <string name="brink_ui_in_up_next_102205">Дар «Навбатӣ»</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Дар «Навбатӣ». Хориҷ кардан аз «Навбатӣ»</string>
-    <string name="brink_ui_inactive_episodes_010081">Эпизодҳои ғайрифаъол</string>
     <string name="brink_ui_inbox_options_2cfaa5">Имконоти паёмдон</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ҳамаи шоуҳои пайгиришавандаро дар бар мегирад</string>
     <string name="brink_ui_intro_and_outro_32444e">Муқаддима ва хотима</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Пахш қатъ шуд · барои такроран кӯшиш кардан пахшро пахш кунед</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Эпизодҳои пахшшуда дар «Анҷомёфта» мебошанд.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Эпизодҳои пахшшуда дар «Анҷомёфта», бойгонӣшуда дар «Дар бойгонӣ» мебошанд.</string>
-    <string name="brink_ui_played_episodes_fcf595">Эпизодҳои пахшшуда</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Плеер ва мини-плеер</string>
     <string name="brink_ui_playing_298c39">Пахш мешавад</string>
     <string name="brink_ui_playing_now_885700">Ҳоло пахш мешавад</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Пеш аз боби 1 · %1$d боб</item>
         <item quantity="other">Пеш аз боби 1 · %1$d боб</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d рӯз шунида шуд · беҳтарин рӯз: %2$s</item>
-        <item quantity="other">%1$d рӯз шунида шуд · беҳтарин рӯз: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Нест кардани %1$d боргирӣ · %2$s</item>
         <item quantity="other">Нест кардани %1$d боргирӣ · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Навтарин %1$d эпизоди пахшнашудаи %2$s-ро барои шунидани офлайн захира кунед. Боргириҳо аз танзимоти дастаи мобилӣ пайравӣ мекунанд.</item>
         <item quantity="other">Навтарин %1$d эпизоди пахшнашудаи %2$s-ро барои шунидани офлайн захира кунед. Боргириҳо аз танзимоти дастаи мобилӣ пайравӣ мекунанд.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Интихоби %1$d-и аввал</item>
-        <item quantity="other">Интихоби %1$d-и аввал</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%1$d-и аввал аз %2$d эпизод нишон дода мешавад.</item>

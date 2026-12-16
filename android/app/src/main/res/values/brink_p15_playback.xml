@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mark as Played window -->
+    <string name="brink_p15_mark_as_played">Mark as played</string>
+    <string name="brink_p15_mark_at_the_end">At the end</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min left</item>
+        <item quantity="other">%d min left</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Complete with %d minute left, so outros don\'t leave it unfinished. Pausing never counts. Under 10 minutes, 90%% played counts.</item>
+        <item quantity="other">Complete with %d minutes left, so outros don\'t leave it unfinished. Pausing never counts. Under 10 minutes, 90%% played counts.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Complete only at the very end.</string>
+    <!-- Rewind on Resume -->
+    <string name="brink_p15_rewind_on_resume">Rewind on resume</string>
+    <string name="brink_p15_rewind_on_resume_help">Replay a little audio after you have been away, so you can recover the context.</string>
+    <string name="brink_p15_rewind_amounts_footer">The amount replayed depends on how long you paused.</string>
+    <string name="brink_p15_rewind_right_away">Right away</string>
+    <string name="brink_p15_rewind_after_30_minutes">After 30 minutes</string>
+    <string name="brink_p15_rewind_more_than_a_day">More than 24 hours</string>
+    <string name="brink_p15_rewind_none">None</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <!-- Player display -->
+    <string name="brink_p15_open_player_help">Show the full player when you start a new episode in Brink.</string>
+    <!-- Bookmarks -->
+    <string name="brink_p15_bookmarks">Bookmarks</string>
+    <string name="brink_p15_one_tap_bookmark">One-tap bookmark</string>
+    <string name="brink_p15_one_tap_bookmark_help">Save a bookmark immediately when you tap Bookmark in the player. Touch and hold the button to add a note.</string>
+    <string name="brink_p15_bookmark_chime">Bookmark chime</string>
+    <string name="brink_p15_bookmark_chime_help">Play a short sound whenever a bookmark is saved.</string>
+    <string name="brink_p15_bookmark_saved">Bookmark saved</string>
+    <string name="brink_p15_bookmark_with_note">Add a bookmark with a note</string>
+    <!-- Up Next menu -->
+    <string name="brink_p15_download_upcoming">Download upcoming episodes</string>
+    <string name="brink_p15_no_upcoming_downloads">No upcoming episodes need downloading.</string>
+    <string name="brink_p15_mark_up_next_played">Mark Up Next as played</string>
+    <string name="brink_p15_mark_up_next_played_title">Mark Up Next as played?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d waiting episode will be marked played and leave Up Next. You can restore the order from Up Next history.</item>
+        <item quantity="other">%d waiting episodes will be marked played and leave Up Next. You can restore the order from Up Next history.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Mark all as played</string>
+    <string name="brink_p15_queue_at_speed">%1$s · at %2$s</string>
+</resources>

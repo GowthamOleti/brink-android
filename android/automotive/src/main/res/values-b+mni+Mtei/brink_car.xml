@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ꯒꯨꯒꯜ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯁꯤꯉ꯭ꯛ ꯑꯁꯤ ꯕꯤꯜꯗ ꯑꯁꯤꯗꯥ ꯐꯪꯗꯦ꯫</string>
+    <string name="brink_car_sync_description">ꯅꯍꯥꯛꯀꯤ ꯄꯣꯗꯀꯥꯁ꯭ꯇꯁꯤꯡ, ꯄ꯭ꯂꯦꯂꯤꯁ꯭ꯇꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯥꯕꯒꯤ ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ ꯁꯤꯉ꯭ꯛ ꯇꯧꯅꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯅꯗꯥ ꯂꯩꯔꯤꯕꯥ ꯑꯗꯨꯒꯨꯝꯕꯥ ꯒꯨꯒꯜ ꯑꯦꯀꯥꯎꯟꯇ ꯑꯗꯨ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
+    <string name="brink_car_opml_link">HTTPS ꯂꯤꯉ꯭ꯛ ꯑꯁꯤ OPML ꯐꯥꯏꯜ ꯑꯃꯗꯥ ꯂꯩ꯫</string>
+    <string name="brink_car_section_sync">ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯁꯤꯉ꯭ꯛ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_car_library_load_failed">ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯑꯗꯨ ꯍꯥꯡꯗꯣꯀꯄꯥ ꯉꯃꯈꯤꯗꯦ꯫ ꯁꯦꯇꯤꯡꯁꯤꯡ ꯊꯤꯡꯖꯤꯜꯂꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫</string>
+    <string name="brink_car_search_no_results">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯠꯇꯥ \"%1$s\"ꯒꯥ ꯃꯥꯟꯅꯗꯦ꯫</string>
+    <string name="brink_car_search_prompt">ꯐꯣꯂꯣ ꯇꯧꯅꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯥ ꯊꯤꯕꯤꯌꯨ꯫</string>
+    <string name="brink_car_refresh_episodes">ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧꯕꯥ꯫</string>
+    <string name="brink_car_library_empty">ꯑꯗꯣꯝꯅꯥ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕꯥ ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯠꯇꯥ ꯐꯣꯂꯣ ꯇꯧꯗ꯭ꯔꯤ꯫ ꯈꯔꯗꯤ ꯍꯥꯄꯆꯤꯜꯂꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗꯥ ꯃꯈꯣꯌꯗꯨ ꯃꯤꯗꯤꯌꯥ ꯁ꯭ꯛꯔꯤꯅꯗꯒꯤ ꯕ꯭ꯔꯣꯎꯖ ꯇꯧ꯫</string>
+    <string name="brink_car_speed">ꯈꯣꯡꯖꯦꯜ ꯌꯥꯡꯅꯥ ꯆꯠꯄꯥ꯫</string>
+    <string name="brink_car_trim_silence_detail">ꯋꯥ ꯉꯥꯡꯕꯗꯥ ꯄꯣꯖꯁꯤꯡ ꯁꯣꯟꯊꯍꯜꯂꯤ꯫</string>
+    <string name="brink_car_volume_boost">ꯚꯣꯜꯌꯨꯝ ꯍꯦꯅꯒꯠꯍꯅꯕꯥ꯫</string>
+    <string name="brink_car_volume_boost_detail">ꯂꯝꯕꯤꯒꯤ ꯈꯣꯟꯖꯦꯂꯒꯤ ꯃꯊꯛꯇꯥ ꯍꯦꯟꯅꯥ ꯋꯥꯡꯕꯥ ꯈꯣꯟꯖꯦꯂꯁꯤꯡ꯫</string>
+    <string name="brink_car_show_played">ꯁꯣ ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ꯫</string>
+    <string name="brink_car_show_played_detail">ꯄꯣꯗꯀꯥꯁ꯭ꯠ ꯑꯃꯥ ꯕ꯭ꯔꯣꯗ ꯇꯧꯕꯥ ꯃꯇꯃꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯌꯥꯎꯍꯅꯒꯗꯕꯅꯤ꯫</string>
+    <string name="brink_car_metered_downloads">ꯃꯣꯕꯥꯏꯜ ꯗꯦꯇꯥꯗꯥ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕꯥ ꯌꯥꯏ꯫</string>
+    <string name="brink_car_metered_downloads_detail">ꯑꯣꯐꯅꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡ ꯋꯥꯏ-ꯐꯥꯏꯗꯥ ꯊꯝꯃꯤ꯫</string>
+    <string name="brink_car_downloads_note">ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯕꯥ ꯑꯦꯄꯤꯁꯣꯗꯁꯤꯡ ꯑꯁꯤ ꯃꯤꯗꯤꯌꯥ ꯁ꯭ꯛꯔꯤꯟꯗꯥ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ → ꯗꯥꯎꯅꯂꯣꯗꯁꯤꯡꯒꯤ ꯃꯈꯥꯗꯥ ꯊꯣꯀꯏ ꯑꯃꯁꯨꯡ ꯀꯅꯦꯛꯁꯟ ꯑꯃꯠꯇꯥ ꯌꯥꯑꯣꯗꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧꯏ꯫</string>
+    <string name="brink_car_notices">ꯅꯣꯇꯤꯁꯁꯤꯡ ꯄꯤꯕꯥ꯫</string>
+    <string name="brink_car_library_notices">%1$s ꯅꯣꯇꯤꯁꯁꯤꯡ ꯄꯤꯔꯤ꯫</string>
+    <string name="brink_car_document_load_failed">ꯗꯣꯛꯌꯨꯃꯦꯟꯇ ꯑꯁꯤ ꯂꯣꯗ ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ꯫</string>
+    <string name="brink_car_about_version">ꯒꯥꯔꯤꯁꯤꯡꯒꯤꯗꯃꯛ ꯕ꯭ꯔꯤꯉ꯭ꯛ %1$s</string>
+    <string name="brink_car_about_guest">ꯒꯦꯁ꯭ꯠ ꯑꯃꯥ ꯑꯣꯏꯅꯥ ꯇꯥꯕꯤꯌꯨ ꯅꯠꯠꯔꯒꯥ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤ ꯁꯤꯉ꯭ꯀꯇꯥ ꯅꯍꯥꯛꯀꯤ ꯒꯨꯒꯜ ꯑꯦꯀꯥꯎꯟꯇ ꯀꯅꯦꯛꯇ ꯇꯧꯕꯤꯌꯨ꯫</string>
+    <string name="brink_car_open_source_licences">ꯑꯣꯄꯟ ꯁꯣꯔꯁ ꯂꯥꯏꯁꯦꯟꯁꯁꯤꯡ꯫</string>
+</resources>

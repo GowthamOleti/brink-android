@@ -3,18 +3,18 @@
     <string name="brink_msg_your_launcher_may_take_a_moment_to_show_52eec9">런처에 새 아이콘이 표시되기까지 잠시 걸릴 수 있습니다</string>
     <string name="brink_msg_the_file_picker_could_not_open_please_tr_317e9b">파일 선택기를 열 수 없습니다. 내보내기를 다시 시도하세요.</string>
     <string name="brink_msg_unhide_a_show_before_hiding_another_e05ccd">다른 프로그램을 숨기기 전에 숨긴 프로그램을 먼저 표시하세요.</string>
-    <string name="brink_msg_marked_as_played_1ee7bc">재생 완료로 표시됨</string>
+    <string name="brink_msg_marked_as_played_1ee7bc">재생함으로 표시됨</string>
     <string name="brink_msg_the_playlist_changed_try_again_b5bb2d">재생목록이 변경되었습니다. 다시 시도하세요.</string>
     <string name="brink_msg_the_latest_episode_could_not_be_loaded_802bd8">최신 에피소드를 불러올 수 없습니다.</string>
     <string name="brink_msg_this_playback_request_couldn_t_be_comple_22c445">이 재생 요청을 완료할 수 없습니다. 검색을 사용하거나 에피소드를 선택하세요.</string>
-    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">재생에 연결할 수 없습니다. Brink를 다시 열어 재시도하세요.</string>
+    <string name="brink_msg_playback_could_not_connect_reopen_brink_265066">재생에 연결하지 못했습니다. Brink를 다시 열고 다시 시도하세요.</string>
     <string name="brink_msg_your_change_could_not_be_saved_please_tr_8c667e">변경 사항을 저장할 수 없습니다. 다시 시도하세요.</string>
     <string name="brink_msg_listening_progress_could_not_be_saved_pl_2e7d95">청취 진행 상황을 저장할 수 없습니다. 다시 시도하세요.</string>
-    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">저장된 청취 진행 상황을 읽을 수 없습니다. 복구를 위해 보관되었습니다.</string>
-    <string name="brink_msg_no_episodes_could_be_archived_5d2869">아카이빙할 수 있는 에피소드가 없습니다.</string>
-    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">수신함 아카이빙 작업을 완료할 수 없습니다.</string>
+    <string name="brink_msg_your_saved_listening_progress_could_not_35666f">저장된 청취 진행 상황을 읽을 수 없습니다. 복구할 수 있도록 보존해 두었습니다.</string>
+    <string name="brink_msg_no_episodes_could_be_archived_5d2869">보관할 수 있는 에피소드가 없습니다.</string>
+    <string name="brink_msg_the_inbox_archive_action_could_not_finis_037153">수신함 보관 작업을 완료하지 못했습니다.</string>
     <string name="brink_msg_inbox_changes_were_saved_the_list_will_r_7a1f47">수신함 변경 사항이 저장되었습니다. 목록이 곧 새로고침됩니다.</string>
-    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">이 아카이빙 작업을 완료할 수 없습니다. 완료된 변경 사항은 유지되었습니다.</string>
+    <string name="brink_msg_this_archive_action_could_not_finish_com_331841">이 보관 작업을 완료하지 못했습니다. 완료된 변경사항은 유지되었습니다.</string>
     <string name="brink_msg_download_management_could_not_finish_com_e1dedf">다운로드 관리를 완료할 수 없습니다. 완료된 변경 사항은 유지되었습니다.</string>
     <string name="brink_msg_moving_downloads_could_not_finish_downlo_1a502a">다운로드 이동을 완료할 수 없습니다. 이미 이동된 다운로드는 유지되었습니다.</string>
     <string name="brink_msg_no_app_can_share_this_f61c5a">이 항목을 공유할 수 있는 앱이 없습니다.</string>
@@ -30,15 +30,15 @@
     <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">아트워크는 표시되는 대로 새로고침됩니다</string>
     <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">아트워크를 새로고침할 수 없습니다. 다시 시도하세요.</string>
     <string name="brink_msg_playback_changed_try_again_a708ed">재생 상태가 변경되었습니다. 다시 시도하세요.</string>
-    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">다음 차례를 비웠습니다. 대기열 기록에서 복원할 수 있습니다.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">다음 차례를 비웠습니다. 다음 차례 기록에서 복원하세요.</string>
     <string name="brink_msg_playback_could_not_end_try_again_8adbc4">재생을 종료할 수 없습니다. 다시 시도하세요.</string>
     <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">이 광고 챕터를 안전하게 건너뛸 수 없습니다.</string>
-    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">재생 상태가 변경되었습니다. 에피소드 동작을 다시 여세요.</string>
-    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">에피소드 동작을 완료할 수 없습니다. 다시 시도하세요.</string>
+    <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">재생 상태가 변경되었습니다. 에피소드 작업 메뉴를 다시 여세요.</string>
+    <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">에피소드 작업을 완료하지 못했습니다. 다시 시도하세요.</string>
     <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">대기열이 변경되었지만 실행 취소 기록을 저장할 수 없습니다.</string>
     <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">다음 차례를 정렬할 수 없습니다. 다시 시도하세요.</string>
-    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">이 대기열 기록은 이전 라이브러리의 것입니다.</string>
-    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">대기열 기록을 복원할 수 없습니다. 다시 시도하세요.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">이 다음 차례 기록은 이전 라이브러리의 기록입니다.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">다음 차례 기록을 복원하지 못했습니다. 다시 시도하세요.</string>
     <string name="brink_msg_removed_from_up_next_410e02">다음 차례에서 제거됨</string>
     <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">대기열을 편집하기 전에 재생 상태가 변경되었습니다. 다시 시도하세요.</string>
     <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">해당 구간을 북마크할 수 없습니다.</string>
@@ -51,7 +51,7 @@
     <string name="brink_msg_choose_a_valid_name_and_shows_for_this_c_5cc152">이 컬렉션에 사용할 올바른 이름과 프로그램을 선택하세요.</string>
     <string name="brink_msg_edit_the_smart_playlists_using_this_fold_1ca2e1">이 폴더를 사용하는 스마트 재생목록을 먼저 편집한 후 삭제하세요.</string>
     <string name="brink_msg_the_selected_episodes_could_not_be_loade_0aef49">선택한 에피소드를 불러올 수 없습니다.</string>
-    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">이 라이브러리에서 사용할 수 있는 에피소드를 선택하세요.</string>
+    <string name="brink_msg_choose_episodes_available_in_this_librar_be53eb">이 라이브러리에 있는 에피소드를 선택하세요.</string>
     <string name="brink_msg_the_bulk_action_could_not_finish_your_co_d7e00d">일괄 작업을 완료할 수 없습니다. 완료된 변경 사항은 유지되었습니다.</string>
     <string name="brink_msg_up_next_is_empty_7507b7">다음 차례가 비어 있습니다.</string>
     <string name="brink_msg_playlist_order_couldn_t_be_saved_try_aga_0ff267">재생목록 순서를 저장할 수 없습니다. 다시 시도하세요.</string>
@@ -61,7 +61,7 @@
     <string name="brink_msg_artwork_updated_42b4cb">아트워크가 업데이트됨</string>
     <string name="brink_msg_audio_imported_d1d5e5">오디오를 가져옴</string>
     <string name="brink_msg_nothing_to_change_b0929a">변경할 항목이 없습니다</string>
-    <string name="brink_msg_none_of_these_were_archived_8c757a">아카이빙된 항목이 없습니다</string>
+    <string name="brink_msg_none_of_these_were_archived_8c757a">보관된 항목이 없습니다</string>
     <string name="brink_msg_none_of_these_were_in_up_next_35de40">다음 차례에 있던 항목이 없습니다</string>
     <string name="brink_msg_these_were_already_played_de8420">이미 재생한 항목입니다</string>
     <string name="brink_msg_none_of_these_were_played_aa3656">재생한 항목이 없습니다</string>
@@ -69,11 +69,11 @@
     <string name="brink_msg_none_of_these_were_liked_b6e44f">좋아요를 누른 항목이 없습니다</string>
     <string name="brink_msg_these_were_already_downloaded_56f310">이미 다운로드된 항목입니다</string>
     <string name="brink_msg_none_of_these_had_a_download_to_remove_39536b">제거할 다운로드가 있는 항목이 없습니다</string>
-    <string name="brink_msg_episode_archived_e0ad04">에피소드가 아카이빙됨</string>
-    <string name="brink_msg_episode_unarchived_62130a">에피소드 아카이빙이 해제됨</string>
-    <string name="brink_msg_no_episodes_to_archive_55bff0">아카이빙할 에피소드가 없습니다</string>
-    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">이 프로그램에 아카이빙된 에피소드가 없습니다</string>
-    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">보호되었거나 사용할 수 없는 다운로드는 유지됨</string>
+    <string name="brink_msg_episode_archived_e0ad04">에피소드 보관됨</string>
+    <string name="brink_msg_episode_unarchived_62130a">에피소드 보관 취소됨</string>
+    <string name="brink_msg_no_episodes_to_archive_55bff0">보관할 에피소드가 없습니다</string>
+    <string name="brink_msg_no_archived_episodes_in_this_show_ff5ad1">이 프로그램에 보관된 에피소드가 없습니다</string>
+    <string name="brink_msg_protected_or_unavailable_downloads_kept_14ee8d">보호되었거나 이용할 수 없는 다운로드는 유지됨</string>
     <string name="brink_msg_all_downloads_are_already_there_42fa27">모든 다운로드가 이미 있습니다</string>
     <string name="brink_msg_new_downloads_will_save_to_the_sd_card_e5ccbf">새 다운로드는 SD 카드에 저장됩니다</string>
     <string name="brink_msg_new_downloads_will_save_to_phone_storage_bedaf8">새 다운로드는 휴대전화 저장 공간에 저장됩니다</string>
@@ -88,14 +88,14 @@
     <string name="brink_msg_some_cached_audio_is_in_use_and_was_kept_079984">사용 중인 캐시된 오디오 일부는 유지되었습니다</string>
     <string name="brink_msg_download_added_using_mobile_data_if_need_2da577">필요한 경우 모바일 데이터를 사용해 다운로드를 추가함</string>
     <string name="brink_msg_couldn_t_start_this_download_now_check_w_dd21ac">지금은 이 다운로드를 시작할 수 없습니다. Wi-Fi 및 Android 데이터 절약 모드 설정을 확인하세요.</string>
-    <string name="brink_msg_playing_next_b23445">다음에 재생</string>
+    <string name="brink_msg_playing_next_b23445">다음에 재생됨</string>
     <string name="brink_msg_moved_to_the_end_of_up_next_f23155">다음 차례의 맨 끝으로 이동됨</string>
     <string name="brink_msg_added_to_up_next_a2f639">다음 차례에 추가됨</string>
     <string name="brink_msg_up_next_is_already_in_this_order_574c59">다음 차례가 이미 이 순서입니다</string>
     <string name="brink_msg_queue_sorted_saving_will_retry_747997">대기열이 정렬되었습니다. 저장을 다시 시도합니다.</string>
     <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">대기열이 정렬되었습니다. 실행 취소 기록을 저장할 수 없습니다.</string>
-    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">대기열이 정렬됨 · 대기열 기록에서 실행 취소 가능</string>
-    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">대기열이 변경되었습니다. 대기열 기록을 다시 열어 다시 시도하세요.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">대기열 정렬됨 · 다음 차례 기록에서 실행 취소</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">대기열이 변경되었습니다. 다음 차례 기록을 다시 열고 다시 시도하세요.</string>
     <string name="brink_msg_up_next_restored_4bc669">다음 차례가 복원됨</string>
     <string name="brink_msg_no_episodes_to_add_46f603">추가할 에피소드가 없습니다</string>
     <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">실행 취소 기록을 저장할 수 없습니다</string>
@@ -119,9 +119,9 @@
     <string name="brink_msg_file_deleted_80bb63">파일이 삭제됨</string>
     <string name="brink_msg_follow_shows_to_build_your_feed_f59dce">프로그램을 팔로우해 피드를 채워 보세요</string>
     <string name="brink_msg_your_shows_are_up_to_date_e308cb">모든 프로그램이 최신 상태입니다</string>
-    <string name="brink_msg_retry_unavailable_shows_4d0fb5">사용할 수 없는 프로그램 재시도</string>
+    <string name="brink_msg_retry_unavailable_shows_4d0fb5">이용할 수 없는 프로그램 다시 시도</string>
     <string name="brink_msg_subscriptions_could_not_be_exported_try_34ff38">구독 목록을 내보낼 수 없습니다. 파일을 다시 저장해 보세요.</string>
-    <string name="brink_msg_unfollowed_ca1081">%1$s 팔로우 해제됨</string>
+    <string name="brink_msg_unfollowed_ca1081">%1$s 팔로우 취소됨</string>
     <string name="brink_msg_an_earlier_brink_version_b60485">이전 Brink 버전</string>
     <string name="brink_msg_recover_previous_library_c1b200">이전 라이브러리를 복구할까요?</string>
     <string name="brink_msg_replace_this_library_cf0d81">이 라이브러리를 교체할까요?</string>
@@ -130,13 +130,13 @@
     <string name="brink_msg_recover_4addbf">복구</string>
     <string name="brink_msg_replace_library_d569e7">라이브러리 교체</string>
     <plurals name="brink_msg_episodes_archived_5adcaf">
-        <item quantity="other">에피소드 %1$d개 아카이빙됨</item>
+        <item quantity="other">에피소드 %1$d개 보관됨</item>
     </plurals>
     <plurals name="brink_msg_episodes_unarchived_887c5d">
-        <item quantity="other">에피소드 %1$d개 아카이빙 해제됨</item>
+        <item quantity="other">에피소드 %1$d개 보관 취소됨</item>
     </plurals>
     <plurals name="brink_msg_episodes_playing_next_0b2a36">
-        <item quantity="other">에피소드 %1$d개를 이어서 재생</item>
+        <item quantity="other">에피소드 %1$d개가 다음에 재생됨</item>
     </plurals>
     <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
         <item quantity="other">에피소드 %1$d개를 다음 차례에 추가함</item>
@@ -145,10 +145,10 @@
         <item quantity="other">에피소드 %1$d개를 다음 차례에서 제거함</item>
     </plurals>
     <plurals name="brink_msg_episodes_marked_as_played_af217e">
-        <item quantity="other">에피소드 %1$d개를 재생 완료로 표시함</item>
+        <item quantity="other">에피소드 %1$d개를 재생함으로 표시함</item>
     </plurals>
     <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
-        <item quantity="other">에피소드 %1$d개를 미재생으로 표시함</item>
+        <item quantity="other">에피소드 %1$d개를 재생 안 함으로 표시함</item>
     </plurals>
     <plurals name="brink_msg_episodes_liked_a2d6c5">
         <item quantity="other">에피소드 %1$d개에 좋아요를 누름</item>
@@ -178,19 +178,19 @@
         <item quantity="other">%1$d개를 다음 차례에 추가함</item>
     </plurals>
     <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
-        <item quantity="other">사용할 수 없는 에피소드 %1$d개 건너뜀</item>
+        <item quantity="other">이용할 수 없는 에피소드 %1$d개 건너뜀</item>
     </plurals>
     <plurals name="brink_msg_new_episodes_aec25b">
         <item quantity="other">새 에피소드 %1$d개</item>
     </plurals>
     <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
-        <item quantity="other">%1$d개 건너뜀 또는 사용 불가</item>
+        <item quantity="other">%1$d개는 건너뛰었거나 이용할 수 없음</item>
     </plurals>
     <plurals name="brink_msg_added_episodes_to_e4e149">
         <item quantity="other">에피소드 %1$d개를 %2$s에 추가함</item>
     </plurals>
     <plurals name="brink_msg_saved_episodes_to_31dd81">
-        <item quantity="other">에피소드 %1$d개를 \'%2$s\'에 저장함</item>
+        <item quantity="other">에피소드 %1$d개를 ‘%2$s’에 저장함</item>
     </plurals>
     <plurals name="brink_msg_shows_6d8dbb">
         <item quantity="other">프로그램 %1$d개</item>
@@ -208,7 +208,7 @@
         <item quantity="other">%1$d개는 이미 팔로우 중</item>
     </plurals>
     <plurals name="brink_msg_unavailable_4680f3">
-        <item quantity="other">%1$d개 사용 불가</item>
+        <item quantity="other">%1$d개 이용 불가</item>
     </plurals>
     <plurals name="brink_msg_files_deleted_7011d7">
         <item quantity="other">파일 %1$d개 삭제됨</item>
@@ -217,7 +217,7 @@
         <item quantity="other">프로그램 %2$d개 중 %1$d개 업데이트됨</item>
     </plurals>
     <plurals name="brink_msg_already_refreshing_38aeb4">
-        <item quantity="other">%1$d개 새로고침 중</item>
+        <item quantity="other">%1$d개는 이미 새로고침 중</item>
     </plurals>
     <plurals name="brink_msg_have_no_publisher_feed_8523c7">
         <item quantity="other">%1$d개는 게시자 피드가 없음</item>

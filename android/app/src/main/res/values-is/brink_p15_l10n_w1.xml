@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Ræsing</string>
+    <string name="brink_p15_open_brink_to">Opna Brink á</string>
+    <string name="brink_p15_open_brink_to_help">Veldu fyrstu síðuna sem þú sérð þegar Brink opnast.</string>
+    <string name="brink_p15_page_inbox">Innhólf</string>
+    <string name="brink_p15_page_library">Bókasafn</string>
+    <string name="brink_p15_page_search">Leita</string>
+    <string name="brink_p15_inbox_search">Leita í nýjum þáttum</string>
+    <string name="brink_p15_inbox_no_matches">Engar niðurstöður</string>
+    <string name="brink_p15_inbox_no_matches_body">Prófaðu annan titil, hlaðvarp eða orðasamband úr lýsingu þáttar.</string>
+    <string name="brink_p15_inbox_caught_up">Allt klárt</string>
+    <string name="brink_p15_inbox_caught_up_body">Þættir sem þú setur í biðröð, klárar eða setur í geymslu fara úr Innhólfi. Skoðaðu Biðröð, Hlustunarferil eða Geymslu.</string>
+    <string name="brink_p15_inbox_check_new">Leita að nýjum þáttum</string>
+    <string name="brink_p15_inbox_heading_tip">Ýttu á fyrirsögn til að fella saman eða opna þætti hennar.</string>
+    <string name="brink_p15_pill_show_first">Færa fremst</string>
+    <string name="brink_p15_pill_open_here">Gera að sjálfgefnu í Innhólfi</string>
+    <string name="brink_p15_pill_hide">Fela síu</string>
+    <string name="brink_p15_group_collapsed">Fellt saman</string>
+    <string name="brink_p15_group_expanded">Opnað</string>
+    <string name="brink_p15_group_by_genre">Eftir tegund</string>
+    <string name="brink_p15_group_other">Annað</string>
+    <string name="brink_p15_episodes_per_show">Þættir á hvert hlaðvarp</string>
+    <string name="brink_p15_home_layout">Útlit Heim</string>
+    <string name="brink_p15_home_standard">Staðlað</string>
+    <string name="brink_p15_home_simple">Einfalt</string>
+    <string name="brink_p15_home_standard_help">Byrjaðu á hringekjunni og völdum hlutum Heim.</string>
+    <string name="brink_p15_home_simple_help">Byrjaðu á Halda áfram að hlusta og Innhólfinu.</string>
+    <string name="brink_p15_home_simple_inbox_help">Opnaðu beint í Innhólfið.</string>
+    <string name="brink_p15_expected_card">Væntanlegar útgáfur</string>
+    <string name="brink_p15_expected_card_help">Spjaldið sem sýnir hvaða hlaðvörp eiga von á þætti í dag. Öll dagskráin er áfram í valmynd Innhólfsins.</string>
+    <string name="brink_p15_carousel_source">Sýna í hringekjunni</string>
+    <string name="brink_p15_carousel_cards">Spjöld</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d spjald</item>
+        <item quantity="other">%d spjöld</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nýir þættir</string>
+    <string name="brink_p15_carousel_starred">Úr stjörnumerktum hlaðvörpum</string>
+    <string name="brink_p15_carousel_new_help">Allt nýtt frá hlaðvörpum sem þú fylgist með.</string>
+    <string name="brink_p15_carousel_up_next_help">Þættirnir sem þú settir í biðröð, í spilunarröð.</string>
+    <string name="brink_p15_carousel_starred_help">Nýir þættir frá hlaðvörpunum sem þú hlustar mest á.</string>
+    <string name="brink_p15_carousel_empty_new">Ekkert nýtt í augnablikinu</string>
+    <string name="brink_p15_carousel_empty_new_body">Fylgstu með hlaðvarpi og nýir þættir þess birtast hér, tilbúnir til spilunar.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ekkert í biðröð enn</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Bættu þætti í biðröðina og hann raðast hér upp.</string>
+    <string name="brink_p15_carousel_empty_starred">Engin eftirlæti enn</string>
+    <string name="brink_p15_carousel_empty_starred_body">Hlustaðu á hlaðvarp um tíma og nýir þættir þess leiða þessa hringekju.</string>
+    <string name="brink_p15_carousel_show_new">Sýna nýja þætti</string>
+    <string name="brink_p15_auto_added_up_next">Bætt sjálfkrafa í Biðröð</string>
+    <string name="brink_p15_releases_stale">Útgáfur gætu verið úreltar</string>
+    <string name="brink_p15_releases_stale_body">Síðast uppfært %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Full stroka til vinstri</string>
+    <string name="brink_p15_show_limits">Mörk fyrir hvert hlaðvarp</string>
+    <string name="brink_p15_show_limits_help">Gefðu hlaðvarpi eigin fjölda þátta á dag.</string>
+    <string name="brink_p15_search_followed_shows">Leita í hlaðvörpum sem þú fylgist með</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d hlaðvarp er með eigin mörk</item>
+        <item quantity="other">%d hlaðvörp eru með eigin mörk</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Full stroka framkvæmir ystu aðgerðina. Stroka til hægri setur þáttinn í biðröð; stroka til vinstri setur hann í geymslu eða merkir hann sem spilaðan.</string>
+    <string name="brink_p15_your_schedule">Dagskráin þín</string>
+    <string name="brink_p15_good_morning">Góðan daginn</string>
+    <string name="brink_p15_good_afternoon">Góðan dag</string>
+    <string name="brink_p15_good_evening">Gott kvöld</string>
+    <string name="brink_p15_tomorrow">Á morgun</string>
+    <string name="brink_p15_next_hour">á næstu klukkustund</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">á næstu %d klukkustund</item>
+        <item quantity="other">á næstu %d klukkustundum</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Í dag kemur út %1$d þáttur – %2$d þegar kominn út og %3$d væntanlegur %4$s.</item>
+        <item quantity="other">Í dag koma út %1$d þættir – %2$d þegar komnir út og %3$d væntanlegir %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Í dag kemur út %1$d þáttur – %2$d þegar kominn út og %3$d enn væntanlegur.</item>
+        <item quantity="other">Í dag koma út %1$d þættir – %2$d þegar komnir út og %3$d enn væntanlegir.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Í dag er von á %1$d þætti – enginn kominn út enn, hann er væntanlegur %2$s.</item>
+        <item quantity="other">Í dag er von á %1$d þáttum – enginn kominn út enn, allir væntanlegir %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Í dag er von á %1$d þætti – enginn kominn út enn.</item>
+        <item quantity="other">Í dag er von á %1$d þáttum – enginn kominn út enn.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">%1$d þátturinn sem var væntanlegur í dag er þegar kominn út.</item>
+        <item quantity="other">Allir %1$d þættirnir sem voru væntanlegir í dag eru þegar komnir út.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Á morgun er von á %1$d þætti, um %2$s.</item>
+        <item quantity="other">Á morgun er von á %1$d þáttum, frá um %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Á morgun er von á %1$d þætti.</item>
+        <item quantity="other">Á morgun er von á %1$d þáttum.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: von á %1$d þætti, um %3$s.</item>
+        <item quantity="other">%2$s: von á %1$d þáttum, frá um %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: von á %1$d þætti.</item>
+        <item quantity="other">%2$s: von á %1$d þáttum.</item>
+    </plurals>
+    <string name="brink_p15_now">Núna · %1$s</string>
+    <string name="brink_p15_delayed">Seinkað</string>
+    <string name="brink_p15_new_daily">Nýir þættir daglega</string>
+    <string name="brink_p15_usually_drops">Kemur yfirleitt út: %1$s</string>
+    <string name="brink_p15_surprise_drop">Óvænt útgáfa</string>
+    <string name="brink_p15_back_after">Aftur eftir hlé: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s og %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d dagur</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mánuður</item>
+        <item quantity="other">%d mánuðir</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ár</item>
+        <item quantity="other">%d ár</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ekkert væntanlegt</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: ekkert hlaðvarp sem þú fylgist með kemur yfirleitt út þá.</string>
+    <string name="brink_p15_cadence_daily">Daglega</string>
+    <string name="brink_p15_cadence_every">Vikulega: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Vikulega</string>
+    <string name="brink_p15_cadence_biweekly">Aðra hverja viku</string>
+    <string name="brink_p15_cadence_monthly">Mánaðarlega</string>
+    <string name="brink_p15_cadence_occasional">Stöku sinnum</string>
+    <string name="brink_p15_mark_as_played">Merkja sem spilað</string>
+    <string name="brink_p15_mark_at_the_end">Í lokin</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d mín. eftir</item>
+        <item quantity="other">%d mín. eftir</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Ljúka þegar %d mínúta er eftir, svo lokakaflar skilji þáttinn ekki eftir ókláraðan. Hlé telst aldrei með. Undir 10 mínútum telst 90 %% spilun.</item>
+        <item quantity="other">Ljúka þegar %d mínútur eru eftir, svo lokakaflar skilji þáttinn ekki eftir ókláraðan. Hlé telst aldrei með. Undir 10 mínútum telst 90 %% spilun.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Ljúka aðeins alveg í lokin.</string>
+    <string name="brink_p15_rewind_on_resume">Spóla til baka við framhald</string>
+    <string name="brink_p15_rewind_on_resume_help">Spila smá hljóð aftur eftir að þú hefur verið í burtu, svo þú náir samhenginu.</string>
+    <string name="brink_p15_rewind_amounts_footer">Hversu mikið er spilað aftur fer eftir því hve lengi þú gerðir hlé.</string>
+    <string name="brink_p15_rewind_right_away">Strax</string>
+    <string name="brink_p15_rewind_after_30_minutes">Eftir 30 mínútur</string>
+    <string name="brink_p15_rewind_more_than_a_day">Meira en 24 klukkustundir</string>
+    <string name="brink_p15_rewind_none">Ekkert</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekúnda</item>
+        <item quantity="other">%d sekúndur</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d mínúta</item>
+        <item quantity="other">%d mínútur</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Sýna spilarann í fullri stærð þegar þú byrjar nýjan þátt í Brink.</string>
+    <string name="brink_p15_bookmarks">Bókamerki</string>
+    <string name="brink_p15_one_tap_bookmark">Bókamerki með einni snertingu</string>
+    <string name="brink_p15_one_tap_bookmark_help">Vista bókamerki strax þegar þú ýtir á Bókamerki í spilaranum. Haltu fingri á hnappnum til að bæta við athugasemd.</string>
+    <string name="brink_p15_bookmark_chime">Bókamerkjahljóð</string>
+    <string name="brink_p15_bookmark_chime_help">Spila stutt hljóð í hvert sinn sem bókamerki er vistað.</string>
+    <string name="brink_p15_bookmark_saved">Bókamerki vistað</string>
+    <string name="brink_p15_bookmark_with_note">Bæta við bókamerki með athugasemd</string>
+    <string name="brink_p15_download_upcoming">Sækja væntanlega þætti</string>
+    <string name="brink_p15_no_upcoming_downloads">Engir væntanlegir þættir þurfa niðurhal.</string>
+    <string name="brink_p15_mark_up_next_played">Merkja Biðröð sem spilaða</string>
+    <string name="brink_p15_mark_up_next_played_title">Merkja Biðröð sem spilaða?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d þáttur sem bíður verður merktur sem spilaður og fer úr Biðröð. Þú getur endurheimt röðina úr Ferli biðraðar.</item>
+        <item quantity="other">%d þættir sem bíða verða merktir sem spilaðir og fara úr Biðröð. Þú getur endurheimt röðina úr Ferli biðraðar.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Merkja allt sem spilað</string>
+    <string name="brink_p15_queue_at_speed">%1$s · á %2$s</string>
+    <string name="brink_p15_history_search">Leita í þáttum og hlaðvörpum</string>
+    <string name="brink_p15_history_all">Allt</string>
+    <string name="brink_p15_history_in_progress">Í spilun</string>
+    <string name="brink_p15_history_played">Spilað</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Raða</string>
+    <string name="brink_p15_history_sort_recent">Nýjast fyrst</string>
+    <string name="brink_p15_history_sort_oldest">Elst fyrst</string>
+    <string name="brink_p15_history_sort_show">Heiti hlaðvarps</string>
+    <string name="brink_p15_history_sort_length">Lengd þáttar</string>
+    <string name="brink_p15_history_this_week">Fyrr í vikunni</string>
+    <string name="brink_p15_history_this_month">Í þessum mánuði</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% hlustað</string>
+    <string name="brink_p15_history_none_in_progress">Engir þættir í spilun</string>
+    <string name="brink_p15_history_none_played">Engir spilaðir þættir</string>
+    <string name="brink_p15_history_show_all">Sýna allt</string>
+    <string name="brink_p15_history_remove_selected">Fjarlægja úr ferli</string>
+    <string name="brink_p15_history_remove_detail">Vistaðar staðsetningar, spilunarmerkingar og hlustunartölfræði haldast.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Fjarlægja %d þátt úr ferli?</item>
+        <item quantity="other">Fjarlægja %d þætti úr ferli?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Fjarlægja %d þátt</item>
+        <item quantity="other">Fjarlægja %d þætti</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nýleg virkni</string>
+    <string name="brink_p15_stats_share">Deila tölfræði</string>
+    <string name="brink_p15_privacy_permissions">Heimildir Brink í Android-stillingum</string>
+    <string name="brink_p15_privacy_permissions_detail">Tilkynningar, geymsla og annar aðgangur</string>
+    <string name="brink_p15_privacy_how_title">Hvernig Brink fer með gögn</string>
+    <string name="brink_p15_privacy_no_tracking">Engin rakning milli forrita</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink rekur þig ekki í forritum eða á vefsvæðum annarra fyrirtækja.</string>
+</resources>

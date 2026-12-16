@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arquiva todos os episodios reproducidos do catálogo gardado de %1$s. Elimínanse as copias sen conexión e as entradas pendentes de A continuación. Consérvanse o episodio actual, os Gústame, os marcadores e o historial de escoita.</string>
     <string name="brink_ui_archive_selected_d70bea">Arquivar selección</string>
     <string name="brink_ui_archived_eddc81">Arquivado</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">No límite, Reproducir a continuación pode substituír unha novidade de Reproducir máis tarde da mesma actualización. Os episodios que xa están en A continuación quedan na cola.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ao chegar ao límite, Reproducir a continuación pode substituír unha estrea de Reproducir ao final da mesma actualización. Os episodios que xa están en A continuación seguen na cola.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio e vídeo</string>
     <string name="brink_ui_audio_only_bdba76">Só audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">As descargas automáticas están desactivadas en Configuración → Descargas; actívaas para que isto funcione.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">A configuración da cola automática non está dispoñible mentres a biblioteca se carga ou se restaura.</string>
     <string name="brink_ui_available_offline_3e5798">Dispoñible sen conexión</string>
-    <string name="brink_ui_best_day_16161d">Mellor día: %1$s</string>
     <string name="brink_ui_black_b406fb">Negro</string>
     <string name="brink_ui_bookmark_441da1">Marcador</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Engadir marcador na posición actual</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultura e artes</string>
     <string name="brink_ui_current_folder_5aeab2">Cartafol actual</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cambiar a velocidade de reprodución</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Escoita diaria dos últimos 30 días</string>
     <string name="brink_ui_dark_ae1ef0">Escuro</string>
     <string name="brink_ui_date_followed_462d1d">Data de seguimento</string>
     <string name="brink_ui_days_listened_817604">Días de escoita</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podcasts ocultos</string>
     <string name="brink_ui_hide_transcript_53025e">Ocultar transcrición</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideas e entrevistas</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s en total</string>
     <string name="brink_ui_in_up_next_102205">En A continuación</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">En A continuación. Quitar de A continuación</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodios inactivos</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opcións da caixa de entrada</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Inclúe todos os podcasts que segues</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro e outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Reprodución detida · toca reproducir para tentar de novo</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Os episodios reproducidos están en Completados.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Os episodios reproducidos están en Completados e os arquivados en Arquivados.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodios reproducidos</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Reprodutor e minirreprodutor</string>
     <string name="brink_ui_playing_298c39">Reproducindo</string>
     <string name="brink_ui_playing_now_885700">Reproducindo agora</string>
@@ -349,92 +344,66 @@
     <string name="brink_ui_your_year_b1a186">O teu ano</string>
     <plurals name="brink_ui_add_episodes_to_playlist_28f29c">
         <item quantity="one">Engadir %1$d episodio á lista de reprodución</item>
-        <item quantity="many">Engadir %1$d de episodios á lista de reprodución</item>
         <item quantity="other">Engadir %1$d episodios á lista de reprodución</item>
     </plurals>
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="one">Antes do capítulo 1 · %1$d capítulo</item>
-        <item quantity="many">Antes do capítulo 1 · %1$d de capítulos</item>
         <item quantity="other">Antes do capítulo 1 · %1$d capítulos</item>
-    </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d día de escoita · mellor día: %2$s</item>
-        <item quantity="many">%1$d de días de escoita · mellor día: %2$s</item>
-        <item quantity="other">%1$d días de escoita · mellor día: %2$s</item>
     </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Eliminar %1$d descarga · %2$s</item>
-        <item quantity="many">Eliminar %1$d de descargas · %2$s</item>
         <item quantity="other">Eliminar %1$d descargas · %2$s</item>
     </plurals>
     <plurals name="brink_ui_download_episodes_627193">
         <item quantity="one">Descargar %1$d episodio?</item>
-        <item quantity="many">Descargar %1$d de episodios?</item>
         <item quantity="other">Descargar %1$d episodios?</item>
     </plurals>
     <plurals name="brink_ui_downloads_recorded_on_this_device_516752">
         <item quantity="one">%1$d descarga · %2$s rexistrados neste dispositivo.</item>
-        <item quantity="many">%1$d de descargas · %2$s rexistrados neste dispositivo.</item>
         <item quantity="other">%1$d descargas · %2$s rexistrados neste dispositivo.</item>
     </plurals>
     <plurals name="brink_ui_first_episodes_7dc4c5">
         <item quantity="one">%1$d primeiro episodio</item>
-        <item quantity="many">%1$d primeiros episodios</item>
         <item quantity="other">%1$d primeiros episodios</item>
     </plurals>
     <plurals name="brink_ui_follow_podcasts_from_this_file_your_exis_13566b">
         <item quantity="one">Seguir %1$d podcast deste ficheiro? Consérvanse a biblioteca e o historial de escoita actuais.</item>
-        <item quantity="many">Seguir %1$d de podcasts deste ficheiro? Consérvanse a biblioteca e o historial de escoita actuais.</item>
         <item quantity="other">Seguir %1$d podcasts deste ficheiro? Consérvanse a biblioteca e o historial de escoita actuais.</item>
     </plurals>
     <plurals name="brink_ui_last_days_ecb83f">
         <item quantity="one">%1$d último día</item>
-        <item quantity="many">%1$d últimos días</item>
         <item quantity="other">%1$d últimos días</item>
     </plurals>
     <plurals name="brink_ui_of_podcasts_enabled_e055c9">
         <item quantity="one">%1$d de %2$d podcast activado</item>
-        <item quantity="many">%1$d de %2$d podcasts activados</item>
         <item quantity="other">%1$d de %2$d podcasts activados</item>
     </plurals>
     <plurals name="brink_ui_pending_episodes_8716ee">
         <item quantity="one">%1$d episodio pendente</item>
-        <item quantity="many">%1$d de episodios pendentes</item>
         <item quantity="other">%1$d episodios pendentes</item>
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_14a6fc">
         <item quantity="one">Garda o último episodio sen reproducir de %2$s (%1$d) para escoitalo sen conexión, o máximo de descargas de Brink á vez. As descargas seguen o teu axuste de datos móbiles.</item>
-        <item quantity="many">Garda os %1$d últimos episodios sen reproducir de %2$s para escoitalos sen conexión, o máximo de descargas de Brink á vez. As descargas seguen o teu axuste de datos móbiles.</item>
         <item quantity="other">Garda os %1$d últimos episodios sen reproducir de %2$s para escoitalos sen conexión, o máximo de descargas de Brink á vez. As descargas seguen o teu axuste de datos móbiles.</item>
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Garda o último episodio sen reproducir de %2$s (%1$d) para escoitalo sen conexión. As descargas seguen o teu axuste de datos móbiles.</item>
-        <item quantity="many">Garda os %1$d últimos episodios sen reproducir de %2$s para escoitalos sen conexión. As descargas seguen o teu axuste de datos móbiles.</item>
         <item quantity="other">Garda os %1$d últimos episodios sen reproducir de %2$s para escoitalos sen conexión. As descargas seguen o teu axuste de datos móbiles.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Seleccionar os %1$d primeiros</item>
-        <item quantity="many">Seleccionar os %1$d primeiros</item>
-        <item quantity="other">Seleccionar os %1$d primeiros</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Amosando os primeiros %1$d de %2$d episodios.</item>
-        <item quantity="many">Amosando os primeiros %1$d de %2$d episodios.</item>
         <item quantity="other">Amosando os primeiros %1$d de %2$d episodios.</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_narrow_the_fbbf5f">
         <item quantity="one">Amosando os primeiros %1$d de %2$d episodios. Restrinxe as regras para atopar outras coincidencias.</item>
-        <item quantity="many">Amosando os primeiros %1$d de %2$d episodios. Restrinxe as regras para atopar outras coincidencias.</item>
         <item quantity="other">Amosando os primeiros %1$d de %2$d episodios. Restrinxe as regras para atopar outras coincidencias.</item>
     </plurals>
     <plurals name="brink_ui_start_with_from_its_matches_and_replace_c1adb3">
         <item quantity="one">Iniciar %1$s con %2$s desde a súa coincidencia (%3$d) e substituír a cola actual?</item>
-        <item quantity="many">Iniciar %1$s con %2$s desde as súas %3$d coincidencias e substituír a cola actual?</item>
         <item quantity="other">Iniciar %1$s con %2$s desde as súas %3$d coincidencias e substituír a cola actual?</item>
     </plurals>
     <plurals name="brink_ui_waiting_episodes_58d030">
         <item quantity="one">%1$d episodio en espera</item>
-        <item quantity="many">%1$d de episodios en espera</item>
         <item quantity="other">%1$d episodios en espera</item>
     </plurals>
 </resources>

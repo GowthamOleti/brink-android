@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">„Винаги разбърквай Следващи“ е включено. Следващият епизод се избира произволно.</string>
+    <string name="brink_p12_after_up_next_list">След Следващи: продължи започнатия списък</string>
+    <string name="brink_p12_after_up_next_show">След Следващи: автоматично пускане от това предаване, ако е налично</string>
+    <string name="brink_p12_after_up_next_stops">След Следващи: възпроизвеждането спира</string>
+    <string name="brink_p12_up_next_settings">Настройки на Следващи</string>
+    <string name="brink_p12_shuffle_order_once">Разбъркай реда веднъж</string>
+    <string name="brink_p12_auto_added">Добавен автоматично</string>
+    <string name="brink_p12_manually_queued">Добавен ръчно</string>
+    <string name="brink_p12_not_downloaded">Не е изтеглен</string>
+    <string name="brink_p12_playlist_save_limit">Запази до 1000 епизода в плейлист.</string>
+    <string name="brink_p12_unliked">Харесването е премахнато</string>
+    <string name="brink_p12_manage_playlists">Управлявай плейлистите</string>
+    <string name="brink_p12_manage_playlists_hint">Докосни плейлист, за да добавиш този епизод. Докосни отметнат плейлист, за да го премахнеш от него.</string>
+    <string name="brink_p12_removed_from_playlist">Премахнат от %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Промените не са запазени. Провери дали епизодът е наличен и дали в плейлиста има място.</string>
+    <string name="brink_p12_playlist_play_title">Как да се възпроизвежда този плейлист?</string>
+    <string name="brink_p12_playlist_play_body">„Пусни като следващ“ и „Пусни като последен“ добавят само липсващите епизоди и запазват текущата опашка. Замяната започва възпроизвеждането веднага и премахва %1$s. Предишната опашка се запазва в историята на Следващи.</string>
+    <string name="brink_p12_replace_and_play">Замени Следващи и пусни</string>
+    <string name="brink_p12_playlist_type">Тип плейлист</string>
+    <string name="brink_p12_playlist_type_manual">Ръчен</string>
+    <string name="brink_p12_playlist_type_smart">Интелигентен</string>
+    <string name="brink_p12_smart_rule_guide">Избери правило, за да се добавят съвпадащите епизоди автоматично.</string>
+    <string name="brink_p12_smart_footer">Съвпадащите епизоди се появяват автоматично.</string>
+    <string name="brink_p12_manual_footer">Избирай епизоди сам от менюто на всеки епизод.</string>
+    <string name="brink_p12_create_smart_playlist">Създай интелигентен плейлист</string>
+    <string name="brink_p12_filters_daily_limit">Филтри и дневен лимит</string>
+    <string name="brink_p12_custom_filters_daily_limit">Персонални филтри и дневен лимит</string>
+    <string name="brink_p12_auto_add_front">Новите епизоди отиват в началото на Следващи.</string>
+    <string name="brink_p12_auto_add_end">Новите епизоди отиват в края на Следващи.</string>
+    <string name="brink_p12_auto_add_starts_newest">При включване се започва с най-новия наличен епизод, а после се добавят бъдещите издания.</string>
+    <string name="brink_p12_episode_filters">Филтри за епизоди</string>
+    <string name="brink_p12_any_length">Всякаква продължителност</string>
+    <string name="brink_p12_unknown_length_passes">Епизодите с неизвестна продължителност минават филтрите за продължителност.</string>
+    <string name="brink_p12_minimum_length">Минимална продължителност</string>
+    <string name="brink_p12_maximum_length">Максимална продължителност</string>
+    <string name="brink_p12_episode_title">Заглавие на епизода</string>
+    <string name="brink_p12_title_includes">Заглавието съдържа</string>
+    <string name="brink_p12_title_excludes">Заглавието не съдържа</string>
+    <string name="brink_p12_any_of_these_words">Някоя от тези думи</string>
+    <string name="brink_p12_none_of_these_words">Никоя от тези думи</string>
+    <string name="brink_p12_daily_queue_limit">Дневен лимит на опашката</string>
+    <string name="brink_p12_daily_limit_footer">Брои автоматичните добавяния от това предаване на това устройство. Пускането или премахването на епизод не освобождава място. Нулира се в полунощ.</string>
+    <string name="brink_p12_filters_future_only">Промените важат за бъдещите издания. Вече пропуснатите епизоди няма да бъдат добавени отново.</string>
+    <string name="brink_p12_reset_filters">Нулирай филтрите</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d мин</item>
+        <item quantity="other">%d мин</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d на ден</item>
+        <item quantity="other">%d на ден</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Изтеглен автоматично</string>
+    <string name="brink_p12_download_settings">Настройки за изтегляне</string>
+    <string name="brink_p12_library_search_catalog">Търси в каталога с подкасти със същите думи.</string>
+    <string name="brink_p12_search_all_podcasts">Търси във всички подкасти</string>
+    <string name="brink_p12_search_your_library">Търси в библиотеката</string>
+    <string name="brink_p12_following_status">Следваш. %1$s</string>
+    <string name="brink_p12_alerts_on">Известията за нови епизоди са включени.</string>
+    <string name="brink_p12_alerts_off">Известията за нови епизоди са изключени.</string>
+    <string name="brink_p12_alerts_allow">Разреши известията, за да получаваш сигнали за нови епизоди.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Таймерът за сън е настроен за %d минута</item>
+        <item quantity="other">Таймерът за сън е настроен за %d минути</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Таймерът за сън е настроен за края на този епизод</item>
+        <item quantity="other">Таймерът за сън е настроен за края на %d епизода</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Таймерът за сън е настроен за края на тази глава</item>
+        <item quantity="other">Таймерът за сън е настроен за края на %d глави</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Таймерът за сън е удължен с %d минута</item>
+        <item quantity="other">Таймерът за сън е удължен с %d минути</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Таймерът за сън е изключен</string>
+    <string name="brink_p12_now_playing_label">Сега се възпроизвежда: %1$s, от %2$s</string>
+    <string name="brink_p12_open_full_player">отвори пълния плейър</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Преместен на позиция %1$d от %2$d</item>
+        <item quantity="other">Преместен на позиция %1$d от %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">от YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Макс. епизоди в Следващи</string>
+    <string name="brink_podcast_settings_archive_help">„Архивирай неактивните“ брои времето от последното пускане, изтегляне или сканиране на епизода. „Запази последните“ архивира по-старите епизоди над този брой, като запазва текущия епизод, Следващи и отметките.</string>
+    <string name="brink_p12_sleep_set_this_episode">Таймерът за сън е настроен за края на този епизод</string>
+    <string name="brink_p12_sleep_set_this_chapter">Таймерът за сън е настроен за края на тази глава</string>
+</resources>

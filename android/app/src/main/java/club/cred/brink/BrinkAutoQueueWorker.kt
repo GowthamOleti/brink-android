@@ -140,8 +140,10 @@ internal object BrinkAutoQueueAutomation {
         }
     }
 
+    /** [onlyShow]: the show page's "Check for new episodes" checks that one show and leaves the rotation as it was. */
     suspend fun run(context: Context,
         refreshPublisher: suspend (BrinkRepository, Show) -> Show = { repository, show -> repository.refreshSavedShow(show.id) },
+        onlyShow: String? = null,
     ): BrinkAutoQueueRunResult = withContext(Dispatchers.IO) {
         val app = context.applicationContext
         val repository = BrinkRepository(app)
@@ -153,8 +155,11 @@ internal object BrinkAutoQueueAutomation {
                 if (!BrinkAutoQueueStore.reconcileFollowed(app, followed, epoch)) return@ordered null
                 val state = BrinkAutoQueueStore.state(app)
                 val active = state.modes.filter { (id, mode) -> id in followed && mode != BrinkAutoQueueMode.Off }.keys
-                val (selected, next) = BrinkAutoQueueWorkPolicy.select(active, scheduler(app).getInt("cursor", 0))
-                check(scheduler(app).edit().putInt("cursor", next).commit())
+                val selected = if (onlyShow != null) listOf(onlyShow).filter { it in active } else {
+                    val (rotation, next) = BrinkAutoQueueWorkPolicy.select(active, scheduler(app).getInt("cursor", 0))
+                    check(scheduler(app).commitChanges { putInt("cursor", next) })
+                    rotation
+                }
                 if (selected.isEmpty()) null else BrinkAutoQueueRunPlan(epoch, state.generation, state.rulesRevision, selected)
             }
             override suspend fun isCurrent(plan: BrinkAutoQueueRunPlan, showId: String): Boolean = ordered { current(app, plan, showId) }

@@ -156,7 +156,7 @@ class BrinkSharingTest {
         assertTrue(store.add(Bookmark("e1", 5_000, excerpt = "A line")))
         assertEquals("A line", store.snapshot().single().excerpt)
         store.edit(store.snapshot().single(), "note", "Edited line")
-        assertEquals(Bookmark("e1", 5_000, "note", "Edited line"), store.snapshot().single())
+        assertEquals(Bookmark("e1", 5_000, "note", "Edited line"), store.snapshot().single().copy(createdAt = 0))
         val settings = BrinkLibrarySettings(bookmarkSortLibrary = BrinkBookmarkSort.Oldest, bookmarkSortEpisode = BrinkBookmarkSort.Newest)
         assertEquals(settings, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(settings)))
         val ep = JSONObject().put("id", "ep").put("showId", "show").put("title", "Episode").put("audio", "https://example.com/audio.mp3")

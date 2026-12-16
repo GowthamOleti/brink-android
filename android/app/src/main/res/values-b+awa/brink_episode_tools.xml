@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">प्रतिलेख मार्ग चुनौ</string>
+    <string name="brink_use_passage">चयन का उपयोग करा</string>
+    <string name="brink_passage_missing">यहि बुकमार्क के पास कौनो समयबद्ध प्रतिलेख नाहीं है। एपिसोड प्रतिलिपि खोलौ या उद्धरण मैन्युअल रूप से दर्ज करा।</string>
+    <string name="brink_metered_paused">मीटरित डेटा पर प्लेबैक रोक दीन गा है</string>
+    <string name="brink_play_linked_clip">क्लिप चलावौ · %1$s–%2$s</string>
+</resources>

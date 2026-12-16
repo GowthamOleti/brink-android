@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизатсияи китобхонаи Google дар ин сохтмон дастрас нест.</string>
+    <string name="brink_car_sync_description">Барои ҳамоҳангсозии подкастҳо, рӯйхатҳои навозиш ва пешрафти гӯш кардани худ, ҳамон ҳисоби Google-ро, ки дар телефони худ доред, истифода баред.</string>
+    <string name="brink_car_opml_link">Пайванди HTTPS ба файли OPML</string>
+    <string name="brink_car_section_sync">Синхронизатсияи китобхона</string>
+    <string name="brink_car_library_load_failed">Китобхонаи шумо кушода нашуд. Танзимотҳоро пӯшед ва дубора кӯшиш кунед.</string>
+    <string name="brink_car_search_no_results">Ягон подкаст ба \"%1$s\" мувофиқ нест.</string>
+    <string name="brink_car_search_prompt">Подкастро барои пайгирӣ ҷустуҷӯ кунед.</string>
+    <string name="brink_car_refresh_episodes">Эпизодҳоро навсозӣ кунед</string>
+    <string name="brink_car_library_empty">Шумо ҳоло ягон подкастро пайгирӣ намекунед. Баъзеҳо илова кунед ва сипас онҳоро аз экрани медиа паймоиш кунед.</string>
+    <string name="brink_car_speed">Суръат</string>
+    <string name="brink_car_trim_silence_detail">Танаффусҳоро дар нутқ кӯтоҳ мекунад</string>
+    <string name="brink_car_volume_boost">Баланд бардоштани ҳаҷми</string>
+    <string name="brink_car_volume_boost_detail">Овозҳои баландтар аз садои роҳ</string>
+    <string name="brink_car_show_played">Намоиши эпизодҳои бозӣ</string>
+    <string name="brink_car_show_played_detail">Ҳангоми дидани подкаст эпизодҳои бозидашударо дохил кунед</string>
+    <string name="brink_car_metered_downloads">Дар маълумотҳои мобилӣ зеркашӣ кунед</string>
+    <string name="brink_car_metered_downloads_detail">Хомӯш зеркашии эпизодҳоро ба Wi-Fi нигоҳ медорад</string>
+    <string name="brink_car_downloads_note">Эпизодҳои зеркашидашуда дар зери Китобхона → Боргириҳо дар экрани медиа пайдо мешаванд ва бидуни пайваст бозӣ мекунанд.</string>
+    <string name="brink_car_notices">Огоҳӣ</string>
+    <string name="brink_car_library_notices">%1$s огоҳиҳо</string>
+    <string name="brink_car_document_load_failed">Ин ҳуҷҷатро бор кардан мумкин нест.</string>
+    <string name="brink_car_about_version">Brink барои мошинҳо %1$s</string>
+    <string name="brink_car_about_guest">Ҳамчун меҳмон гӯш кунед ё ҳисоби Google-и худро дар Синхронизатсияи Китобхона пайваст кунед.</string>
+    <string name="brink_car_open_source_licences">Литсензияҳои кушодаасос</string>
+</resources>

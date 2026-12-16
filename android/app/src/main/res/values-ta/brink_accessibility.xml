@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">அணுகல்தன்மை</string>
+    <string name="brink_a11y_high_contrast">மாறுபாட்டை அதிகரிக்கவும்</string>
+    <string name="brink_a11y_high_contrast_help">உரையையும் எல்லைகளையும் தெளிவாகக் காட்டும். உரைநகலுக்கு அதிகபட்ச மாறுபாட்டைப் பயன்படுத்தும்.</string>
+    <string name="brink_a11y_bold_text">தடித்த உரை</string>
+    <string name="brink_a11y_bold_text_help">தலைப்புகள், லேபிள்கள் மற்றும் உரைக்குத் தடித்த எழுத்துகளைப் பயன்படுத்தும்.</string>
+    <string name="brink_a11y_manual_transcript">உரைநகலைக் கையால் உருட்டவும்</string>
+    <string name="brink_a11y_manual_transcript_help">கேட்கும்போது படிக்கும் இடம் மாறாது. தானாக உருட்டுவதை மீண்டும் தொடங்க “பிளேபேக்கைப் பின்தொடரவும்” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_a11y_extended_undo">செயலைச் செயல்தவிர்க்க கூடுதல் நேரம்</string>
+    <string name="brink_a11y_extended_undo_help">குறைந்தது 30 வினாடிகளுக்குச் செயல்தவிர்க்கும் விருப்பத்தைக் காட்டும்.</string>
+    <string name="brink_a11y_system">Android அணுகல்தன்மை அமைப்புகள்</string>
+    <string name="brink_a11y_system_help">எழுத்தளவு, உருப்பெருக்கம், திரை வாசிப்பான் மற்றும் பிற அமைப்புகளை மாற்றவும்.</string>
+    <string name="brink_a11y_time">%2$s இல் %1$s</string>
+</resources>

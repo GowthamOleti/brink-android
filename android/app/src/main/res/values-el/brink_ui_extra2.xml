@@ -15,14 +15,12 @@
     <string name="brink_ui2_topic_lame_jokes">Σαχλά αστεία</string>
     <string name="brink_ui2_topic_history">Ιστορία</string>
     <string name="brink_download_filter_title">Κατάσταση λήψης</string>
-    <string name="brink_playlist_new_smart">Νέα έξυπνη λίστα αναπαραγωγής</string>
     <string name="brink_shortcut_no_downloads">Καμία λήψη ακόμη</string>
     <string name="brink_shortcut_no_likes">Δεν έχεις κρατήσει τίποτα ακόμη</string>
     <string name="brink_shortcut_no_bookmarks">Δεν έχουν σημειωθεί στιγμές ακόμη</string>
     <string name="brink_search_liked">Αναζήτηση στα επεισόδια που σου αρέσουν</string>
     <string name="brink_collection_liked_episodes">Επεισόδια που σου αρέσουν</string>
     <string name="brink_collection_favourites">ΤΑ ΑΓΑΠΗΜΕΝΑ ΣΟΥ</string>
-    <string name="brink_bookmark_note_unsaved">Θέλεις να αποθηκεύσεις τις αλλαγές;</string>
     <string name="brink_bookmark_note_play_clip">Αναπαραγωγή κλιπ</string>
     <string name="brink_collection_offline">ΑΠΟΘΗΚΕΥΜΕΝΑ ΓΙΑ ΧΡΗΣΗ ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
     <string name="brink_collection_cleanup">Καθαρισμός</string>

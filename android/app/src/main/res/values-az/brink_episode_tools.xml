@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transkript keçidini seçin</string>
+    <string name="brink_use_passage">Seçimdən istifadə edin</string>
+    <string name="brink_passage_missing">Bu əlfəcin yaxınlığında vaxt təyin edilmiş transkript yoxdur. Epizod transkriptini açın və ya sitatı əl ilə daxil edin.</string>
+    <string name="brink_metered_paused">Ölçülmüş datada oxutma dayandırıldı</string>
+    <string name="brink_play_linked_clip">Klipi oxudun · %1$s–%2$s</string>
+</resources>

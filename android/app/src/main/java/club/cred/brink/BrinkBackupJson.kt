@@ -100,7 +100,7 @@ internal object BrinkBackupJson {
 
     /** Fails before a write would leave less than [RESERVED_FREE_BYTES] free on [directory]'s volume. */
     fun requireSpace(directory: File, incoming: Long = 0) {
-        if (directory.usableSpace - incoming.coerceAtLeast(0) < RESERVED_FREE_BYTES) throw OutOfSpace()
+        if (directory.brinkFreeBytes() - incoming.coerceAtLeast(0) < RESERVED_FREE_BYTES) throw OutOfSpace()
     }
 
     /** Lets a file grow as large as the phone allows, re-checking free storage every [SPACE_CHECK_BYTES]. */

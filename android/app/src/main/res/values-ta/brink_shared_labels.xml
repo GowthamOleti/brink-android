@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">புதிய எபிசோட் எச்சரிக்கைகள்</string>
+    <string name="brink_p15_au_alerts">புதிய எபிசோட் எச்சரிக்கைகள்</string>
+    <string name="brink_p15_au_links_title">எபிசோடு வரம்புகளும் இணைப்புகளும்</string>
+    <string name="brink_p15_au_bedtime_not_now">இப்போது இல்லை</string>
+    <string name="brink_p15_au_folder_restore">மீட்டெடு</string>
+    <string name="brink_p15_ex_walk_1_title">Brinkக்கு வரவேற்கிறோம்</string>
+    <string name="brink_p15_ex_walk_3_title">அத்தியாயங்கள்</string>
+    <string name="brink_p15_ex_walk_next">அடுத்து</string>
+    <string name="brink_p15_ex_walk_done">கேட்கத் தொடங்குங்கள்</string>
+    <string name="brink_p15_ex_walk_skip">தவிர்</string>
+    <string name="brink_p15_ex_walk_page">பக்கம் %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">எபிசோட் விவரங்கள்</string>
+    <string name="brink_p15_ex_tap_play">இயக்கு</string>
+    <string name="brink_p15_ex_tap_download">பதிவிறக்கவும்</string>
+    <string name="brink_p15_ex_compact">சிறிய எபிசோடு அட்டைகள்</string>
+    <string name="brink_p15_ex_preview">முன்னோட்டம்</string>
+    <string name="brink_p15_ex_whats_new_unread">புதியது</string>
+    <string name="brink_p15_ex_topic_home">முகப்பு</string>
+    <string name="brink_p15_ex_topic_up_next">அடுத்தது</string>
+    <string name="brink_p15_ex_topic_library">நூலகம்</string>
+    <string name="brink_p15_ex_topic_search">தேடு</string>
+    <string name="brink_p15_ex_search_settings">அமைப்புகள்</string>
+    <string name="brink_p15_un_expanded">விரிக்கப்பட்டது</string>
+    <string name="brink_p15_un_collapsed">சுருக்கப்பட்டது</string>
+    <string name="brink_p15_un_like">பிடித்திருந்தது</string>
+    <string name="brink_settings_reminders">கேட்கும் நினைவூட்டல்கள்</string>
+</resources>

@@ -6,12 +6,15 @@ internal data class BrinkShowEpisodeQuery(
     val filter: String,
     val display: BrinkShowDisplaySettings,
     val queryToken: String,
+    /** The season chip: only this season's episodes; null is "All seasons". */
+    val season: Int? = null,
 ) {
     init {
-        require(filter in setOf("Episodes", "In progress", "Liked", "Completed", "Archived")) { "Invalid show episode filter" }
+        require(filter in setOf("Episodes", "All episodes", "In progress", "Liked", "Completed", "Archived")) { "Invalid show episode filter" }
         require(queryToken.isNotBlank() && queryToken.length <= 4096) { "Invalid show query token" }
+        require(season == null || season > 0) { "Invalid show season" }
     }
-    internal val signature: String get() = "$filter|${display.sort.name}|${display.grouping.name}"
+    internal val signature: String get() = "$filter|${display.sort.name}|${display.grouping.name}|${season ?: 0}"
 }
 
 /** Callers capture immutable membership sets, and change queryToken when they change. */
@@ -71,10 +74,15 @@ internal object BrinkShowEpisodeQueries {
         val (sort, grouping) = request.display
         val keys = source.mapNotNull { row ->
             checkActive(); sourceCount++
+            if (request.season != null && row.seasonNumber != request.season) return@mapNotNull null
             if (!BrinkShowEpisodeFilter.includes(request.filter, row.id, context.completed, context.archived,
                     context.liked, if (row.id in context.inProgress) 1 else 0)) return@mapNotNull null
-            val number = number(sort, row.publishedAt, row.durationSeconds)
-            val title = if (sort == BrinkShowEpisodeSort.TitleAscending || sort == BrinkShowEpisodeSort.TitleDescending) row.title else ""
+            val number = number(sort, row.publishedAt, row.durationSeconds, row.seasonNumber, row.episodeNumber)
+            val title = when (sort) {
+                BrinkShowEpisodeSort.TitleAscending, BrinkShowEpisodeSort.TitleDescending -> row.title
+                BrinkShowEpisodeSort.Serial -> serialTieBreak(row.publishedAt)
+                else -> ""
+            }
             BrinkShowEpisodeKey(group(row.id, row.seasonNumber, grouping, context), known(sort, number, title), number, title, row.id)
         }.toMutableList()
         keys.sortWith { a, b -> checkActive(); compare(a, b, sort) }
@@ -255,6 +263,7 @@ internal object BrinkShowEpisodeQueries {
         require(!episode.detailsLoaded && episode.notesHtml.isEmpty() && episode.chapters.isEmpty()) {
             "Show browsing requires lightweight previews"
         }
+        if (request.season != null && episode.seasonNumber != request.season) return false
         return BrinkShowEpisodeFilter.includes(request.filter, episode.id, context.completed, context.archived,
             context.liked, if (episode.id in context.inProgress) 1 else 0)
     }
@@ -326,17 +335,23 @@ internal object BrinkShowEpisodeQueries {
             BrinkShowEpisodeGrouping.Season -> season?.takeIf { it > 0 }?.toLong() ?: Long.MAX_VALUE
         }
     private fun number(episode: Episode, sort: BrinkShowEpisodeSort): Long =
-        number(sort, episode.publishedAt, episode.durationSeconds)
+        number(sort, episode.publishedAt, episode.durationSeconds, episode.seasonNumber, episode.episodeNumber)
 
-    private fun number(sort: BrinkShowEpisodeSort, publishedAt: Long, duration: Long): Long =
+    private fun number(sort: BrinkShowEpisodeSort, publishedAt: Long, duration: Long, season: Int? = null, episode: Int? = null): Long =
         when (sort) {
             BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Oldest -> publishedAt
             BrinkShowEpisodeSort.Shortest, BrinkShowEpisodeSort.Longest -> duration
+            // Season in the high 31 bits, episode in the low 32; an unknown part sorts after every number.
+            BrinkShowEpisodeSort.Serial -> (serialPart(season) shl 32) or serialPart(episode)
             else -> 0L
         }
+    private fun serialPart(value: Int?): Long = value?.takeIf { it > 0 }?.toLong() ?: Int.MAX_VALUE.toLong()
+    /** Within one season and number, iPhone breaks ties by date: zero-padded so text order is date order. */
+    private fun serialTieBreak(publishedAt: Long): String = publishedAt.coerceAtLeast(0).toString().padStart(19, '0')
 
     private fun known(sort: BrinkShowEpisodeSort, number: Long, title: String): Boolean = when (sort) {
         BrinkShowEpisodeSort.TitleAscending, BrinkShowEpisodeSort.TitleDescending -> title.isNotBlank()
+        BrinkShowEpisodeSort.Serial -> true
         else -> number > 0
     }
 
@@ -345,14 +360,19 @@ internal object BrinkShowEpisodeQueries {
 
     private fun key(episode: Episode, sort: BrinkShowEpisodeSort, group: Long): BrinkShowEpisodeKey {
         val number = number(episode, sort)
-        return BrinkShowEpisodeKey(group, known(sort, number, episode.title), number, episode.title, episode.id)
+        val title = sortTitle(episode, sort)
+        return BrinkShowEpisodeKey(group, known(sort, number, title), number, title, episode.id)
     }
+    private fun sortTitle(episode: Episode, sort: BrinkShowEpisodeSort): String =
+        if (sort == BrinkShowEpisodeSort.Serial) serialTieBreak(episode.publishedAt) else episode.title
 
     private fun compareEpisodes(a: Episode, b: Episode, sort: BrinkShowEpisodeSort): Int {
         val aNumber = number(a, sort)
         val bNumber = number(b, sort)
-        return compareOrder(sort, known(sort, aNumber, a.title), known(sort, bNumber, b.title),
-            aNumber, bNumber, a.title, b.title, a.id, b.id)
+        val aTitle = sortTitle(a, sort)
+        val bTitle = sortTitle(b, sort)
+        return compareOrder(sort, known(sort, aNumber, aTitle), known(sort, bNumber, bTitle),
+            aNumber, bNumber, aTitle, bTitle, a.id, b.id)
     }
 
     private fun compare(a: BrinkShowEpisodeKey, b: BrinkShowEpisodeKey, sort: BrinkShowEpisodeSort): Int {
@@ -367,6 +387,7 @@ internal object BrinkShowEpisodeQueries {
         val order = if (!aKnown) 0 else when (sort) {
             BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Longest -> bNumber.compareTo(aNumber)
             BrinkShowEpisodeSort.Oldest, BrinkShowEpisodeSort.Shortest -> aNumber.compareTo(bNumber)
+            BrinkShowEpisodeSort.Serial -> aNumber.compareTo(bNumber).takeIf { it != 0 } ?: aTitle.compareTo(bTitle)
             BrinkShowEpisodeSort.TitleAscending -> aTitle.compareTo(bTitle, ignoreCase = true)
             BrinkShowEpisodeSort.TitleDescending -> bTitle.compareTo(aTitle, ignoreCase = true)
         }

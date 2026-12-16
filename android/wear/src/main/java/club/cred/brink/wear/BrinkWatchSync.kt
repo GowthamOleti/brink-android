@@ -1,5 +1,6 @@
 package club.cred.brink.wear
 
+import androidx.core.content.edit
 import android.content.Context
 import androidx.work.*
 import club.cred.brink.wear.protocol.*
@@ -32,16 +33,13 @@ object BrinkWatchSync {
     private const val PERIODIC = "brink-watch-peer-sync-periodic"
     fun enabled(context: Context) = context.getSharedPreferences("watch-peer", Context.MODE_PRIVATE).getBoolean("enabled", true)
     fun setEnabled(context: Context, enabled: Boolean) {
-        context.getSharedPreferences("watch-peer", Context.MODE_PRIVATE).edit().putBoolean("enabled", enabled).apply()
+        context.getSharedPreferences("watch-peer", Context.MODE_PRIVATE).edit { putBoolean("enabled", enabled) }
         if (enabled) { install(context); schedule(context, fresh = true) } else {
             WorkManager.getInstance(context).cancelUniqueWork(IMMEDIATE); WorkManager.getInstance(context).cancelUniqueWork(PERIODIC)
         }
     }
     fun install(context: Context) {
-        if (!enabled(context)) return
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<BrinkWatchSyncWorker>(15, TimeUnit.MINUTES)
-                .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build()).build())
+        WorkManager.getInstance(context).cancelUniqueWork(PERIODIC)
     }
     fun schedule(context: Context, fresh: Boolean = false) {
         if (!enabled(context)) return

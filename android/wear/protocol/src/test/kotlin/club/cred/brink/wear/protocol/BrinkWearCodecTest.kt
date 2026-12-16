@@ -16,6 +16,9 @@ class BrinkWearCodecTest {
     )
 
     @Test fun queuedEpisodeRequestsAndResultsAreStrictAndDoNotChangeV1TransportFrames() {
+        val detached = BrinkWearPlayEpisode("queued", "")
+        assertEquals(detached, BrinkWearCodec.decodePlayEpisode(BrinkWearCodec.encodePlayEpisode(detached)))
+        assertTrue(runCatching { BrinkWearPlayEpisode("queued", " ") }.isFailure)
         val request = BrinkWearPlayEpisode("queued", "current")
         val bytes = BrinkWearCodec.encodePlayEpisode(request)
         assertEquals(request, BrinkWearCodec.decodePlayEpisode(bytes))

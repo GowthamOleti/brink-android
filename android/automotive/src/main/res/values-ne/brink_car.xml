@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">गुगल लाइब्रेरी सिंक यस निर्माणमा उपलब्ध छैन।</string>
+    <string name="brink_car_sync_description">तपाईंको पोडकास्टहरू, प्लेलिस्टहरू र सुन्ने प्रगति सिंक गर्न तपाईंको फोनमा जस्तै Google खाता प्रयोग गर्नुहोस्।</string>
+    <string name="brink_car_opml_link">OPML फाइलमा HTTPS लिङ्क</string>
+    <string name="brink_car_section_sync">पुस्तकालय सिंक</string>
+    <string name="brink_car_library_load_failed">तपाईंको पुस्तकालय खोल्न सकिएन। सेटिङहरू बन्द गर्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
+    <string name="brink_car_search_no_results">कुनै पनि पोडकास्ट \"%1$s\" सँग मेल खाँदैन।</string>
+    <string name="brink_car_search_prompt">पछ्याउनको लागि पोडकास्ट खोज्नुहोस्।</string>
+    <string name="brink_car_refresh_episodes">एपिसोडहरू ताजा गर्नुहोस्</string>
+    <string name="brink_car_library_empty">तपाईंले अहिलेसम्म कुनै पनि पोडकास्टहरू फलो गरिरहनुभएको छैन। केहि थप्नुहोस्, त्यसपछि मिडिया स्क्रिनबाट ब्राउज गर्नुहोस्।</string>
+    <string name="brink_car_speed">गति</string>
+    <string name="brink_car_trim_silence_detail">बोलीमा रोकिन्छ</string>
+    <string name="brink_car_volume_boost">भोल्युम बढाउनुहोस्</string>
+    <string name="brink_car_volume_boost_detail">सडक कोलाहल मा चर्को आवाज</string>
+    <string name="brink_car_show_played">प्ले गरिएका एपिसोडहरू देखाउनुहोस्</string>
+    <string name="brink_car_show_played_detail">पोडकास्ट ब्राउज गर्दा प्ले एपिसोडहरू समावेश गर्नुहोस्</string>
+    <string name="brink_car_metered_downloads">मोबाइल डाटामा डाउनलोड गर्नुहोस्</string>
+    <string name="brink_car_metered_downloads_detail">Wi-Fi मा एपिसोड डाउनलोडहरू बन्द राख्छ</string>
+    <string name="brink_car_downloads_note">डाउनलोड गरिएका एपिसोडहरू लाइब्रेरी → मिडिया स्क्रिनमा डाउनलोडहरू अन्तर्गत देखा पर्दछन् र जडान बिना प्ले हुन्छन्।</string>
+    <string name="brink_car_notices">सूचनाहरू</string>
+    <string name="brink_car_library_notices">%1$s सूचनाहरू</string>
+    <string name="brink_car_document_load_failed">यो कागजात लोड गर्न सकिएन।</string>
+    <string name="brink_car_about_version">कारहरूको लागि किनारा %1$s</string>
+    <string name="brink_car_about_guest">अतिथिको रूपमा सुन्नुहोस् वा लाइब्रेरी सिङ्कमा आफ्नो Google खाता जडान गर्नुहोस्।</string>
+    <string name="brink_car_open_source_licences">खुला स्रोत इजाजतपत्रहरू</string>
+</resources>

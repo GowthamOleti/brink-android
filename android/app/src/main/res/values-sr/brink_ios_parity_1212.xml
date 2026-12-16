@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Укључено је Увек насумично На реду. Следећа епизода се бира насумично.</string>
+    <string name="brink_p12_after_up_next_list">После реда На реду: настави започету листу</string>
+    <string name="brink_p12_after_up_next_show">После реда На реду: аутоматски пусти из ове емисије ако је доступно</string>
+    <string name="brink_p12_after_up_next_stops">После реда На реду: репродукција се зауставља</string>
+    <string name="brink_p12_up_next_settings">Подешавања за На реду</string>
+    <string name="brink_p12_shuffle_order_once">Једном измешај редослед</string>
+    <string name="brink_p12_auto_added">Аутоматски додато</string>
+    <string name="brink_p12_manually_queued">Ручно додато у ред</string>
+    <string name="brink_p12_not_downloaded">Није преузето</string>
+    <string name="brink_p12_playlist_save_limit">Сачувајте до 1000 епизода на плејлисти.</string>
+    <string name="brink_p12_unliked">Свиђање уклоњено</string>
+    <string name="brink_p12_manage_playlists">Управљајте плејлистама</string>
+    <string name="brink_p12_manage_playlists_hint">Додирните плејлисту да додате ову епизоду. Додирните означену плејлисту да је уклоните из ње.</string>
+    <string name="brink_p12_removed_from_playlist">Уклоњено из: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Промене нису сачуване. Проверите да ли је епизода доступна и да ли на плејлисти има места.</string>
+    <string name="brink_p12_playlist_play_title">Како да се пусти ова плејлиста?</string>
+    <string name="brink_p12_playlist_play_body">Пусти следеће и Пусти последње додају само епизоде које недостају и задржавају тренутни ред. Замена одмах покреће репродукцију и уклања %1$s. Претходни ред се чува у историји реда На реду.</string>
+    <string name="brink_p12_replace_and_play">Замени На реду и пусти</string>
+    <string name="brink_p12_playlist_type">Тип плејлисте</string>
+    <string name="brink_p12_playlist_type_manual">Ручна</string>
+    <string name="brink_p12_playlist_type_smart">Паметна</string>
+    <string name="brink_p12_smart_rule_guide">Изаберите правило за аутоматско додавање одговарајућих епизода.</string>
+    <string name="brink_p12_smart_footer">Одговарајуће епизоде се појављују аутоматски.</string>
+    <string name="brink_p12_manual_footer">Сами бирајте епизоде из менија било које епизоде.</string>
+    <string name="brink_p12_create_smart_playlist">Направи паметну плејлисту</string>
+    <string name="brink_p12_filters_daily_limit">Филтери и дневно ограничење</string>
+    <string name="brink_p12_custom_filters_daily_limit">Прилагођени филтери и дневно ограничење</string>
+    <string name="brink_p12_auto_add_front">Нове епизоде иду на почетак реда На реду.</string>
+    <string name="brink_p12_auto_add_end">Нове епизоде иду на крај реда На реду.</string>
+    <string name="brink_p12_auto_add_starts_newest">Када ово укључите, почиње се од најновије доступне епизоде, а затим се додају будућа издања.</string>
+    <string name="brink_p12_episode_filters">Филтери епизода</string>
+    <string name="brink_p12_any_length">Било која дужина</string>
+    <string name="brink_p12_unknown_length_passes">Епизоде непознате дужине пролазе филтере дужине.</string>
+    <string name="brink_p12_minimum_length">Минимална дужина</string>
+    <string name="brink_p12_maximum_length">Максимална дужина</string>
+    <string name="brink_p12_episode_title">Наслов епизоде</string>
+    <string name="brink_p12_title_includes">Наслов садржи</string>
+    <string name="brink_p12_title_excludes">Наслов не садржи</string>
+    <string name="brink_p12_any_of_these_words">Било која од ових речи</string>
+    <string name="brink_p12_none_of_these_words">Ниједна од ових речи</string>
+    <string name="brink_p12_daily_queue_limit">Дневно ограничење реда</string>
+    <string name="brink_p12_daily_limit_footer">Броји аутоматска додавања из ове емисије на овом уређају. Пуштање или уклањање епизоде не ослобађа место. Ресетује се у поноћ.</string>
+    <string name="brink_p12_filters_future_only">Промене важе за будућа издања. Већ прескочене епизоде неће поново бити додате.</string>
+    <string name="brink_p12_reset_filters">Ресетуј филтере</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d мин</item>
+        <item quantity="few">%d мин</item>
+        <item quantity="other">%d мин</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d дневно</item>
+        <item quantity="few">%d дневно</item>
+        <item quantity="other">%d дневно</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Аутоматски преузето</string>
+    <string name="brink_p12_download_settings">Подешавања преузимања</string>
+    <string name="brink_p12_library_search_catalog">Претражите каталог подкаста истим речима.</string>
+    <string name="brink_p12_search_all_podcasts">Претражи све подкасте</string>
+    <string name="brink_p12_search_your_library">Претражи библиотеку</string>
+    <string name="brink_p12_following_status">Праћење. %1$s</string>
+    <string name="brink_p12_alerts_on">Обавештења о новим епизодама су укључена.</string>
+    <string name="brink_p12_alerts_off">Обавештења о новим епизодама су искључена.</string>
+    <string name="brink_p12_alerts_allow">Дозволите обавештења да бисте добијали упозорења о новим епизодама.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Тајмер за спавање подешен на %d минут</item>
+        <item quantity="few">Тајмер за спавање подешен на %d минута</item>
+        <item quantity="other">Тајмер за спавање подешен на %d минута</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Тајмер за спавање подешен на крај %d епизоде</item>
+        <item quantity="few">Тајмер за спавање подешен на крај %d епизоде</item>
+        <item quantity="other">Тајмер за спавање подешен на крај %d епизода</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Тајмер за спавање подешен на крај %d поглавља</item>
+        <item quantity="few">Тајмер за спавање подешен на крај %d поглавља</item>
+        <item quantity="other">Тајмер за спавање подешен на крај %d поглавља</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Тајмер за спавање продужен за %d минут</item>
+        <item quantity="few">Тајмер за спавање продужен за %d минута</item>
+        <item quantity="other">Тајмер за спавање продужен за %d минута</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Тајмер за спавање искључен</string>
+    <string name="brink_p12_now_playing_label">Сада се пушта: %1$s, из емисије %2$s</string>
+    <string name="brink_p12_open_full_player">отвори пуни плејер</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Премештено на позицију %1$d од %2$d</item>
+        <item quantity="few">Премештено на позицију %1$d од %2$d</item>
+        <item quantity="other">Премештено на позицију %1$d од %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">са YouTube-а</string>
+    <string name="brink_podcast_settings_queue_limit">Највише епизода На реду</string>
+    <string name="brink_podcast_settings_archive_help">Архивирај неактивне броји време од последњег пуштања, преузимања или скенирања епизоде. Задржи најновије архивира старије епизоде изнад тог броја, а задржава тренутну епизоду, На реду и обележиваче.</string>
+    <string name="brink_p12_sleep_set_this_episode">Тајмер за спавање подешен на крај 1 епизоде</string>
+    <string name="brink_p12_sleep_set_this_chapter">Тајмер за спавање подешен на крај 1 поглавља</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Dibab an treuzskrivadur</string>
+    <string name="brink_use_passage">Implijout an dibab</string>
+    <string name="brink_passage_missing">Treuzskrivadur amzeret ebet e-kichen ar sined-mañ. Digeriñ an treuzskrivadur eus an abadenn pe lakaat an destenn dre zorn.</string>
+    <string name="brink_metered_paused">Paouezet eo bet ar c\'hoari war ar roadennoù muzuliet</string>
+    <string name="brink_play_linked_clip">Lenn ar c’hlip · %1$s–%2$s</string>
+</resources>

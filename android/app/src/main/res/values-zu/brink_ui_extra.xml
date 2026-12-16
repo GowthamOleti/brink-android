@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Faka kungobo yomlando wonke amaqephu adlaliwe kukhathalogi egciniwe ye-%1$s. Amakhophi aphandle kwe-inthanethi nezinto ezilindile kokulandelayo ziyasuswa. Isiqephu samanje, okuthandiwe, amabhukumaka nomlando wokulalela kuyagcinwa.</string>
     <string name="brink_ui_archive_selected_d70bea">Faka okukhethiwe kungobo yomlando</string>
     <string name="brink_ui_archived_eddc81">Kufakwe kungobo yomlando</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Uma umkhawulo ufinyelelwe, Dlala Okulandelayo kungathatha indawo ye-Dlala Kamuva kusuka ekuvuseleleni okufanayo. Iziqephu ezisevele zikokulandelayo ziyahlala.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Emkhawulweni, u-Dlala ngokulandelayo angathatha indawo yokukhishwa kwe-Dlala ekugcineni kusuka ekuvuseleleni okufanayo. Iziqephu esezikhona ku-Okulandelayo zihlala emgqeni.</string>
     <string name="brink_ui_audio_and_video_0b7345">Umsindo nevidiyo</string>
     <string name="brink_ui_audio_only_bdba76">Umsindo kuphela</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Ukulanda okuzenzakalelayo kuvaliwe kuzilungiselelo → Okulandiwe; kuvule ukuze lokhu kusebenze.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Izilungiselelo zomugqa ozenzakalelayo azitholakali ngenkathi umtapowolwazi ulayisha noma ubuyiselwa.</string>
     <string name="brink_ui_available_offline_3e5798">Kuyatholakala ngaphandle kwe-inthanethi</string>
-    <string name="brink_ui_best_day_16161d">Usuku oluhle kakhulu %1$s</string>
     <string name="brink_ui_black_b406fb">Mnyama</string>
     <string name="brink_ui_bookmark_441da1">Ibhukumaka</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bhukumaka indawo yamanje</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Amasiko Nobuciko</string>
     <string name="brink_ui_current_folder_5aeab2">Ifolda yamanje</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Jikelezisa isivinini sokudlala</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ukulalela kwansuku zonke kwezinsuku ezingu-30 ezedlule</string>
     <string name="brink_ui_dark_ae1ef0">Mnyama</string>
     <string name="brink_ui_date_followed_462d1d">Usuku lokulandela</string>
     <string name="brink_ui_days_listened_817604">Izinsuku zokulalela</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Izinhlelo ezifihliwe</string>
     <string name="brink_ui_hide_transcript_53025e">Fihla okulotshiweyo</string>
     <string name="brink_ui_ideas_interviews_6a9add">Imibono Nezinhlolokhono</string>
-    <string name="brink_ui_in_total_9fdc22">I-%1$s isiyonke</string>
     <string name="brink_ui_in_up_next_102205">Ku-Okulandelayo</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Ku-Okulandelayo. Susa ku-Okulandelayo</string>
-    <string name="brink_ui_inactive_episodes_010081">Iziqephu ezingasebenzi</string>
     <string name="brink_ui_inbox_options_2cfaa5">Okukhethwa kuko kwe-Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Kuhlanganisa zonke izinhlelo ezilandelwayo</string>
     <string name="brink_ui_intro_and_outro_32444e">Isingeniso nesiphetho</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ukudlala kumile · thinta dlala ukuze uzame futhi</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Iziqephu ezidlaliwe ziku-Okuqediwe.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Iziqephu ezidlaliwe ziku-Okuqediwe, ezifakwe kungobo yomlando ku-Okufakwe kungobo yomlando.</string>
-    <string name="brink_ui_played_episodes_fcf595">Iziqephu ezidlaliwe</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Isidlali nesidlali esincane</string>
     <string name="brink_ui_playing_298c39">Iyadlala</string>
     <string name="brink_ui_playing_now_885700">Kudlala manje</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Ngaphambi kwesahluko 1 · isahluko esingu-%1$d</item>
         <item quantity="other">Ngaphambi kwesahluko 1 · izahluko ezi-%1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Usuku olungu-%1$d lokulalela · usuku oluhle kakhulu %2$s</item>
-        <item quantity="other">Izinsuku ezi-%1$d zokulalela · usuku oluhle kakhulu %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Sula ukulanda okungu-%1$d · %2$s</item>
         <item quantity="other">Sula okulandiwe okungu-%1$d · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Londoloza isiqephu esisha esingu-%1$d esingadlalwanga se-%2$s ukuze ulalele ngaphandle kwe-inthanethi. Ukulanda kulandela isilungiselelo sakho sedatha yeselula.</item>
         <item quantity="other">Londoloza iziqephu ezintsha ezi-%1$d ezingadlalwanga ze-%2$s ukuze ulalele ngaphandle kwe-inthanethi. Ukulanda kulandela isilungiselelo sakho sedatha yeselula.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Khetha owokuqala ongu-%1$d</item>
-        <item quantity="other">Khetha abokuqala aba-%1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Ibonisa isiqephu sokuqala esingu-%1$d kwezingu-%2$d.</item>

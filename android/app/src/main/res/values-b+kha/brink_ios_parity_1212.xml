@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Ka Junom pynkylliang ia Hadien ka la plie. Ka episod kaba bud la jied tang kumba lah.</string>
+    <string name="brink_p12_after_up_next_list">Hadnoh Hadien: pyndonkam ia ka list ba me la sdang</string>
+    <string name="brink_p12_after_up_next_show">Hadnoh Hadien: sawa na kane ka show lada don</string>
+    <string name="brink_p12_after_up_next_stops">Hadnoh Hadien: ka jingsawa ka sangeh</string>
+    <string name="brink_p12_up_next_settings">Hadien ki jingpynbeit</string>
+    <string name="brink_p12_shuffle_order_once">Pynkylliang ia ka rukom shisien</string>
+    <string name="brink_p12_auto_added">La pynbiang hi</string>
+    <string name="brink_p12_manually_queued">La buh da lade</string>
+    <string name="brink_p12_not_downloaded">Ym pat download</string>
+    <string name="brink_p12_playlist_save_limit">Buh haduh 1,000 tylli ki episod ha ka playlist.</string>
+    <string name="brink_p12_unliked">La weng ia ka jingsngewtynnad</string>
+    <string name="brink_p12_manage_playlists">Pynbeit ia ki playlist</string>
+    <string name="brink_p12_manage_playlists_hint">Nion ha ka playlist ban pynbiang ia kane ka episod. Nion ha ka playlist ba la mark ban weng noh.</string>
+    <string name="brink_p12_removed_from_playlist">La weng na %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Ym don jingkylla ba la buh. Peit lada ka episod ka don bad ka playlist ka don jaka.</string>
+    <string name="brink_p12_playlist_play_title">Kumno kane ka playlist kan sawa?</string>
+    <string name="brink_p12_playlist_play_body">Pynsawa hadien kane bad Pynsawa ha khatduh ki pynbiang tang ia ki episod kiba pat ym don bad ki ieh ia ka kyrdan jong me mynta. Ka jingthaw thymmai ka sdang sawa mynta bad ka weng ia %1$s. Ka kyrdan jong me kaba hashuwa la buh ha ka histori Hadien.</string>
+    <string name="brink_p12_replace_and_play">Thaw thymmai ia Hadien bad sawa</string>
+    <string name="brink_p12_playlist_type">Ka jait playlist</string>
+    <string name="brink_p12_playlist_type_manual">Da lade</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Jied ia ka niam ban pynbiang hi ia ki episod kiba iadei.</string>
+    <string name="brink_p12_smart_footer">Ki episod kiba iadei ki paw hi.</string>
+    <string name="brink_p12_manual_footer">Jied da lade ia ki episod na ka menu jong kano kano ka episod.</string>
+    <string name="brink_p12_create_smart_playlist">Thaw ia ka smart playlist</string>
+    <string name="brink_p12_filters_daily_limit">Ki filter bad ka jingkhap man ka sngi</string>
+    <string name="brink_p12_custom_filters_daily_limit">Ki filter da lade bad ka jingkhap man ka sngi</string>
+    <string name="brink_p12_auto_add_front">Ki episod thymmai ki leit sha shakhmat jong Hadien.</string>
+    <string name="brink_p12_auto_add_end">Ki episod thymmai ki leit sha khatduh jong Hadien.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ban plie ia kane ka sdang da ka episod kaba thymmai tam, nangta ka pynbiang ia ki jingmih kiba la wan.</string>
+    <string name="brink_p12_episode_filters">Ki filter episod</string>
+    <string name="brink_p12_any_length">Kano kano ka jingjrong</string>
+    <string name="brink_p12_unknown_length_passes">Ki episod kiba ym tip ia ka jingjrong ki jop ia ki filter jingjrong.</string>
+    <string name="brink_p12_minimum_length">Ka jingjrong kaba duna tam</string>
+    <string name="brink_p12_maximum_length">Ka jingjrong kaba jrong tam</string>
+    <string name="brink_p12_episode_title">Ka kyrteng episod</string>
+    <string name="brink_p12_title_includes">Ka kyrteng ka don</string>
+    <string name="brink_p12_title_excludes">Ka kyrteng ka ym don</string>
+    <string name="brink_p12_any_of_these_words">Kano kano na kine ki kyntien</string>
+    <string name="brink_p12_none_of_these_words">Ym kano kano na kine ki kyntien</string>
+    <string name="brink_p12_daily_queue_limit">Ka jingkhap kyrdan man ka sngi</string>
+    <string name="brink_p12_daily_limit_footer">Ka khein ia ki jingpynbiang hi na kane ka show ha kane ka device. Ban sawa lane ban weng ia ka episod ym pynkhuid ia ka jaka. Ka sdang thymmai ha pdeng miet.</string>
+    <string name="brink_p12_filters_future_only">Ki jingkylla ki long na ki jingmih kiba la wan. Ki episod kiba la iehnoh ym pynbiang biang.</string>
+    <string name="brink_p12_reset_filters">Pynthymmai ia ki filter</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d minit</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d man ka sngi</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">La download hi</string>
+    <string name="brink_p12_download_settings">Ki jingpynbeit download</string>
+    <string name="brink_p12_library_search_catalog">Wad ha ka katalog podcast da kine ki kyntien.</string>
+    <string name="brink_p12_search_all_podcasts">Wad ha baroh ki podcast</string>
+    <string name="brink_p12_search_your_library">Wad ha ka jaka ban pule ki kot jong me</string>
+    <string name="brink_p12_following_status">Babud. %1$s</string>
+    <string name="brink_p12_alerts_on">Ki jingpynbna episod thymmai ki la plie.</string>
+    <string name="brink_p12_alerts_off">Ki jingpynbna episod thymmai ki la khang.</string>
+    <string name="brink_p12_alerts_allow">Ai bor ia ki notification ban ioh ia ki jingpynbna episod thymmai.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Ka timer thiah la buh na ka %d minit</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Ka timer thiah la buh haduh ka kut jong %d tylli ki episod</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Ka timer thiah la buh haduh ka kut jong %d tylli ki chapter</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Ka timer thiah la pynjrong da %d minit</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Ka timer thiah ka la khang</string>
+    <string name="brink_p12_now_playing_label">Mynta ka dang sawa: %1$s, na %2$s</string>
+    <string name="brink_p12_open_full_player">plie ia ka player baroh</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">La pynkiar sha ka jaka %1$d na %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">na YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Ki episod kiba bun tam ha Hadien</string>
+    <string name="brink_podcast_settings_archive_help">Dulir ia kiba ym pyndonkam ka khein ia ka por naduh ba ka episod la sawa, download lane scan khatduh. Buh ia kiba thymmai tam ka dulir ia ki episod kiba barim palat ia kata ka jingkhein hynrei ka ieh ia ka episod mynta, Hadien bad ki bookmark.</string>
+    <string name="brink_p12_sleep_set_this_episode">Ka timer thiah la buh haduh ka kut jong 1 tylli ki episod</string>
+    <string name="brink_p12_sleep_set_this_chapter">Ka timer thiah la buh haduh ka kut jong 1 tylli ki chapter</string>
+</resources>

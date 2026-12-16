@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ཡིག་བསྒྱུར་དུམ་བུ་འདེམས།</string>
+    <string name="brink_use_passage">འདེམས་སྒྲུག་བཀོལ་སྤྱོད།</string>
+    <string name="brink_passage_missing">དེབ་ཐེར་འདིའི་ཉེ་འགྲམ་དུ་དུས་ཚོད་བཀོད་པའི་ཡིག་ཆ་མེད། ལེའུ་ཡི་ཡིག་ཆ་ཁ་ཕྱེ་བའམ་ཡང་ན་ཚིག་བཅད་དེ་ལག་ཐོག་ནས་བླུགས།</string>
+    <string name="brink_metered_paused">ཚད་འཇལ་བའི་གཞི་གྲངས་ཐོག་གཏོང་མཚམས་བཞག་ཡོད།</string>
+    <string name="brink_play_linked_clip">དུམ་བུ་གཏོང་། · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Ruigsinneachd</string>
+    <string name="brink_a11y_high_contrast">Meudaich an t-iomsgaradh</string>
+    <string name="brink_a11y_high_contrast_help">Dèan an teacsa agus na h-oirean nas soilleire. Cleachd an t-iomsgaradh as àirde airson tar-sgrìobhaidhean.</string>
+    <string name="brink_a11y_bold_text">Teacsa trom</string>
+    <string name="brink_a11y_bold_text_help">Cleachd litrichean nas tighe airson cinn, leubailean agus teacsa.</string>
+    <string name="brink_a11y_manual_transcript">Sgrolaich tar-sgrìobhaidhean a làimh</string>
+    <string name="brink_a11y_manual_transcript_help">Cum d’ àite fhad ’s a tha thu ag èisteachd. Tagh “Lean ath-chluich” airson sgroladh fèin-obrachail a-rithist.</string>
+    <string name="brink_a11y_extended_undo">Barrachd ùine gus neo-dhèanamh</string>
+    <string name="brink_a11y_extended_undo_help">Cùm “Neo-dhèan” ri làimh fad co-dhiù 30 diog.</string>
+    <string name="brink_a11y_system">Roghainnean ruigsinneachd Android</string>
+    <string name="brink_a11y_system_help">Atharraich meud an teacsa, an leudachadh, leughadairean-sgrìn agus roghainnean eile.</string>
+    <string name="brink_a11y_time">%1$s à %2$s</string>
+</resources>

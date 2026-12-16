@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -35,7 +37,7 @@ internal object BrinkEpisodeNotificationActions {
         available(actions, episode).forEach { action ->
             val intent = Intent(context, BrinkEpisodeNotificationActionReceiver::class.java).setAction(ACTION)
                 // Distinct data keeps each episode/action PendingIntent separate; it carries no raw ID.
-                .setData(Uri.parse("brink-notification://action/${action.name}/$episodeKey"))
+                .setData("brink-notification://action/${action.name}/$episodeKey".toUri())
                 .putExtra("action", action.name).putExtra("id", episodeId).putExtra("tag", tag)
             val pending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             builder.addAction(NotificationCompat.Action.Builder(null, brinkUiLabel(context, action.label), pending).build())
@@ -129,7 +131,7 @@ internal object BrinkBookmarkNotifications {
         val open = PendingIntent.getActivity(app, 0x4253, BrinkLauncherShortcuts.intent(app, BrinkShortcutTarget.Bookmarks),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val delete = PendingIntent.getBroadcast(app, 0x4254, Intent(app, BrinkBookmarkActionReceiver::class.java).setAction(ACTION_DELETE)
-            .setData(Uri.parse("brink-bookmark://delete/${bookmark.positionMs}")).putExtra("id", bookmark.episodeId).putExtra("position", bookmark.positionMs),
+            .setData("brink-bookmark://delete/${bookmark.positionMs}".toUri()).putExtra("id", bookmark.episodeId).putExtra("position", bookmark.positionMs),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(app, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
             .setContentTitle(app.getString(R.string.brink_ui2_bookmark_added_at, BrinkShareLinks.clock(bookmark.positionMs))).setContentText(episodeTitle.orEmpty())

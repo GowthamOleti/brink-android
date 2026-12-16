@@ -30,6 +30,38 @@ class BrinkWearSyncTest {
     private fun dirty(base: BrinkPeerStamp, sequence: Long = 1, listened: Long = 1000, acknowledged: Long = 0) =
         clean().copy(sequence = sequence, positionMs = 10000, listenedMs = listened, baseListenedMs = acknowledged, base = base, dirty = true)
 
+    @Test fun replaySendsAResumePointEvenWhileTheLocalPlayedBadgeRemains() {
+        val progress = BrinkProgress(context)
+        progress.record("episode", 60000, 500, completed = true)
+        assertTrue(baseline().completed)
+        progress.replay("episode")
+        progress.record("episode", 12000, 500)
+        assertTrue("episode" in progress.completedIds())
+        val stamp = baseline()
+        assertFalse(stamp.completed)
+        assertEquals(12000L, stamp.positionMs)
+        var resume: Long? = null
+        progress.forEachLinkedResume { entry, completed ->
+            assertFalse(completed)
+            resume = entry.positionMs
+        }
+        assertEquals(12000L, resume)
+    }
+
+    @Test fun pairedHandoffPersistsWithTheTailAndRetriesCannotUndoASubsequentSeek() {
+        val store = BrinkPlaybackStore(context)
+        val initial = PlaybackSnapshot("episode", listOf("pending"), 2500)
+        store.save(initial)
+        val request = dirty(baseline())
+        assertEquals(BrinkPeerStatus.Busy, exchange(request, setOf("episode")).status)
+        assertEquals(initial, store.snapshot())
+        assertEquals(BrinkPeerStatus.Ok, exchange(request).status)
+        assertEquals(initial.copy(positionMs = 10000), store.snapshot())
+        store.savePosition("episode", 3000)
+        exchange(request)
+        assertEquals(initial.copy(positionMs = 3000), store.snapshot())
+    }
+
     @Test fun acknowledgedAndReplayedWritesCountListeningExactlyOnce() {
         val request = dirty(baseline())
         assertEquals(BrinkPeerStatus.Ok, exchange(request).status)

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Aviada</string>
+    <string name="brink_p15_open_brink_to">Dobrir Brink sus</string>
+    <string name="brink_p15_open_brink_to_help">Causissètz la primièra pagina que vesètz quand Brink se dobrís.</string>
+    <string name="brink_p15_page_inbox">Bóstia d’entrada</string>
+    <string name="brink_p15_page_library">Bibliotèca</string>
+    <string name="brink_p15_page_search">Recèrca</string>
+    <string name="brink_p15_inbox_search">Cercar dins los episòdis novèls</string>
+    <string name="brink_p15_inbox_no_matches">Cap de resultat</string>
+    <string name="brink_p15_inbox_no_matches_body">Ensajatz un autre títol, una autra emission o una frasa de la descripcion d’un episòdi.</string>
+    <string name="brink_p15_inbox_caught_up">Sètz a jorn</string>
+    <string name="brink_p15_inbox_caught_up_body">Los episòdis que botatz en coa, acabatz o archivatz quitan la bóstia d’entrada. Agachatz dins Seguent, l’Istoric d’escota o l’Archiu.</string>
+    <string name="brink_p15_inbox_check_new">Verificar los episòdis novèls</string>
+    <string name="brink_p15_inbox_heading_tip">Tocatz un títol de seccion per plegar o desplegar sos episòdis.</string>
+    <string name="brink_p15_pill_show_first">Plaçar en primièr</string>
+    <string name="brink_p15_pill_open_here">Començar la bóstia d’entrada amb aqueste filtre</string>
+    <string name="brink_p15_pill_hide">Amagar lo filtre</string>
+    <string name="brink_p15_group_collapsed">Plegat</string>
+    <string name="brink_p15_group_expanded">Desplegat</string>
+    <string name="brink_p15_group_by_genre">Per genre</string>
+    <string name="brink_p15_group_other">Autre</string>
+    <string name="brink_p15_episodes_per_show">Episòdis per emission</string>
+    <string name="brink_p15_home_layout">Disposicion de l’acuèlh</string>
+    <string name="brink_p15_home_standard">Estandard</string>
+    <string name="brink_p15_home_simple">Simple</string>
+    <string name="brink_p15_home_standard_help">Començar pel carrossèl e las seccions d’acuèlh causidas.</string>
+    <string name="brink_p15_home_simple_help">Començar per Contunhar l’escota e vòstra bóstia d’entrada.</string>
+    <string name="brink_p15_home_simple_inbox_help">Dobrir dirèctament vòstra bóstia d’entrada.</string>
+    <string name="brink_p15_expected_card">Sortidas esperadas</string>
+    <string name="brink_p15_expected_card_help">La carta que mòstra quinas emissions son esperadas uèi. Lo calendièr complet demòra dins lo menú de la bóstia d’entrada.</string>
+    <string name="brink_p15_carousel_source">Afichar dins lo carrossèl</string>
+    <string name="brink_p15_carousel_cards">Cartas</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d cartas</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episòdis novèls</string>
+    <string name="brink_p15_carousel_starred">De vòstras emissions preferidas</string>
+    <string name="brink_p15_carousel_new_help">Totas las novetats de las emissions que seguissètz.</string>
+    <string name="brink_p15_carousel_up_next_help">Los episòdis que botèretz en coa, dins l’òrdre de lectura.</string>
+    <string name="brink_p15_carousel_starred_help">Los episòdis novèls de las emissions qu’escotatz mai.</string>
+    <string name="brink_p15_carousel_empty_new">Res de novèl pel moment</string>
+    <string name="brink_p15_carousel_empty_new_body">Seguissètz una emission e sos episòdis novèls apareisseràn aicí, prèstes a èsser escotats.</string>
+    <string name="brink_p15_carousel_empty_up_next">Res en coa pel moment</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Apondètz un episòdi a vòstra coa e apareisserà aicí.</string>
+    <string name="brink_p15_carousel_empty_starred">Pas encara de preferidas</string>
+    <string name="brink_p15_carousel_empty_starred_body">Escotatz una emission un moment e sos episòdis novèls dobriràn aqueste carrossèl.</string>
+    <string name="brink_p15_carousel_show_new">Afichar los episòdis novèls</string>
+    <string name="brink_p15_auto_added_up_next">Apondut automaticament a Seguent</string>
+    <string name="brink_p15_releases_stale">Las sortidas son benlèu pas a jorn</string>
+    <string name="brink_p15_releases_stale_body">Darrièra mesa a jorn : %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Lisada complèta cap a esquèrra</string>
+    <string name="brink_p15_show_limits">Limits per emission</string>
+    <string name="brink_p15_show_limits_help">Donatz a una emission son pròpri nombre d’episòdis per jorn.</string>
+    <string name="brink_p15_search_followed_shows">Cercar dins las emissions seguidas</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Emissions amb lor pròpri limit : %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Una lisada complèta executa l’accion mai exteriora. Cap a drecha, l’episòdi es botat en coa ; cap a esquèrra, es archivat o marcat coma escotat.</string>
+    <string name="brink_p15_your_schedule">Vòstre calendièr</string>
+    <string name="brink_p15_good_morning">Bon jorn</string>
+    <string name="brink_p15_good_afternoon">Bona vrèspa</string>
+    <string name="brink_p15_good_evening">Bon vèspre</string>
+    <string name="brink_p15_tomorrow">Deman</string>
+    <string name="brink_p15_next_hour">dins l’ora que ven</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">dins las %d oras que venon</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Episòdis que sortisson uèi : %1$d — %2$d ja disponibles e %3$d esperats %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Episòdis que sortisson uèi : %1$d — %2$d ja disponibles e %3$d encara esperats.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Episòdis esperats uèi : %1$d — cap es pas encara sortit, totes esperats %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Episòdis esperats uèi : %1$d — cap es pas encara sortit.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Episòdis esperats uèi : %1$d — totes son ja sortits.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Episòdis esperats deman : %1$d, a partir de %2$s environ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Episòdis esperats deman : %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Episòdis esperats %2$s : %1$d, a partir de %3$s environ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Episòdis esperats %2$s : %1$d.</item>
+    </plurals>
+    <string name="brink_p15_now">Ara · %1$s</string>
+    <string name="brink_p15_delayed">En retard</string>
+    <string name="brink_p15_new_daily">Episòdis novèls cada jorn</string>
+    <string name="brink_p15_usually_drops">Sortís sovent lo %1$s</string>
+    <string name="brink_p15_surprise_drop">Sortida suspresa</string>
+    <string name="brink_p15_back_after">De retorn aprèp %1$s</string>
+    <string name="brink_p15_span_pair">%1$s e %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d jorns</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d meses</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d ans</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Res d’esperat</string>
+    <string name="brink_p15_nothing_expected_on">Cap d’emission que seguissètz sortís pas sovent lo %1$s.</string>
+    <string name="brink_p15_cadence_daily">Cada jorn</string>
+    <string name="brink_p15_cadence_every">Cada %1$s</string>
+    <string name="brink_p15_cadence_weekly">Cada setmana</string>
+    <string name="brink_p15_cadence_biweekly">Cada doas setmanas</string>
+    <string name="brink_p15_cadence_monthly">Cada mes</string>
+    <string name="brink_p15_cadence_occasional">De temps en temps</string>
+    <string name="brink_p15_mark_as_played">Marcar coma escotat</string>
+    <string name="brink_p15_mark_at_the_end">A la fin</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Demòran %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Acabat quand demòran %d minutas, per que las musicas de fin daissen pas l’episòdi inacabat. Una pausa compta pas jamai. Jos 10 minutas, 90 %% escotat compta.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Acabat sonque a la fin de tot.</string>
+    <string name="brink_p15_rewind_on_resume">Recular a la represa</string>
+    <string name="brink_p15_rewind_on_resume_help">Tornar escotar un pauc d’àudio aprèp una abséncia, per tornar trobar lo fial.</string>
+    <string name="brink_p15_rewind_amounts_footer">La durada tornada escotar depend de la longor de la pausa.</string>
+    <string name="brink_p15_rewind_right_away">Tanlèu</string>
+    <string name="brink_p15_rewind_after_30_minutes">Aprèp 30 minutas</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mai de 24 oras</string>
+    <string name="brink_p15_rewind_none">Cap</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d segondas</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d minutas</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Afichar lo lector complet quand aviatz un episòdi novèl dins Brink.</string>
+    <string name="brink_p15_bookmarks">Marcapaginas</string>
+    <string name="brink_p15_one_tap_bookmark">Marcapagina d’un sol tòc</string>
+    <string name="brink_p15_one_tap_bookmark_help">Enregistrar sulpic un marcapagina quand tocatz Marcapagina dins lo lector. Tenètz lo boton quichat per apondre una nòta.</string>
+    <string name="brink_p15_bookmark_chime">Son del marcapagina</string>
+    <string name="brink_p15_bookmark_chime_help">Far sonar un son cort cada còp qu’un marcapagina es enregistrat.</string>
+    <string name="brink_p15_bookmark_saved">Marcapagina enregistrat</string>
+    <string name="brink_p15_bookmark_with_note">Apondre un marcapagina amb una nòta</string>
+    <string name="brink_p15_download_upcoming">Telecargar los episòdis venents</string>
+    <string name="brink_p15_no_upcoming_downloads">Cap d’episòdi venent de telecargar.</string>
+    <string name="brink_p15_mark_up_next_played">Marcar Seguent coma escotat</string>
+    <string name="brink_p15_mark_up_next_played_title">Marcar Seguent coma escotat ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Episòdis en espèra : %d. Seràn marcats coma escotats e quitaràn Seguent. Podètz restablir l’òrdre dempuèi l’istoric de Seguent.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Tot marcar coma escotat</string>
+    <string name="brink_p15_queue_at_speed">%1$s · a %2$s</string>
+    <string name="brink_p15_history_search">Cercar episòdis e emissions</string>
+    <string name="brink_p15_history_all">Tot</string>
+    <string name="brink_p15_history_in_progress">En cors</string>
+    <string name="brink_p15_history_played">Escotats</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Triar</string>
+    <string name="brink_p15_history_sort_recent">Mai recents en primièr</string>
+    <string name="brink_p15_history_sort_oldest">Mai ancians en primièr</string>
+    <string name="brink_p15_history_sort_show">Nom de l’emission</string>
+    <string name="brink_p15_history_sort_length">Durada de l’episòdi</string>
+    <string name="brink_p15_history_this_week">Mai d’ora aquesta setmana</string>
+    <string name="brink_p15_history_this_month">Aqueste mes</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% escotat</string>
+    <string name="brink_p15_history_none_in_progress">Cap d’episòdi en cors</string>
+    <string name="brink_p15_history_none_played">Cap d’episòdi escotat</string>
+    <string name="brink_p15_history_show_all">Tot afichar</string>
+    <string name="brink_p15_history_remove_selected">Levar de l’istoric</string>
+    <string name="brink_p15_history_remove_detail">Las posicions enregistradas, las marcas d’escota e las estatisticas d’escota demòran.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Levar %d episòdis de l’istoric ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Levar %d episòdis</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Activitat recenta</string>
+    <string name="brink_p15_stats_share">Partejar las estatisticas</string>
+    <string name="brink_p15_privacy_permissions">Autorizacions de Brink dins los paramètres d’Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notificacions, emmagazinatge e autres accèsses</string>
+    <string name="brink_p15_privacy_how_title">Cossí Brink tracta las donadas</string>
+    <string name="brink_p15_privacy_no_tracking">Cap de seguiment entre aplicacions</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink vos seguís pas a travèrs las aplicacions o los sites web d’autras entrepresas.</string>
+</resources>

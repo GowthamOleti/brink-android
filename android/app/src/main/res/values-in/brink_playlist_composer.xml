@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Genre</string>
+    <string name="brink_composer_search_genres">Cari genre</string>
+    <string name="brink_composer_edit">Edit daftar putar</string>
+    <string name="brink_composer_on">Aktif</string>
+    <string name="brink_playlist_under_an_hour">Di bawah 1 jam</string>
+</resources>

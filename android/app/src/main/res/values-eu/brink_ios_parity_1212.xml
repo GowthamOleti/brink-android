@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Nahastu beti Hurrengoa aktibatuta dago. Hurrengo atala ausaz aukeratzen da.</string>
+    <string name="brink_p12_after_up_next_list">Hurrengoa amaitu ondoren: jarraitu hasitako zerrendarekin</string>
+    <string name="brink_p12_after_up_next_show">Hurrengoa amaitu ondoren: erreproduzitu automatikoki saio honetatik, erabilgarri badago</string>
+    <string name="brink_p12_after_up_next_stops">Hurrengoa amaitu ondoren: erreprodukzioa gelditu egiten da</string>
+    <string name="brink_p12_up_next_settings">Hurrengoa zerrendaren ezarpenak</string>
+    <string name="brink_p12_shuffle_order_once">Nahastu ordena behin</string>
+    <string name="brink_p12_auto_added">Automatikoki gehitua</string>
+    <string name="brink_p12_manually_queued">Eskuz gehitua</string>
+    <string name="brink_p12_not_downloaded">Deskargatu gabe</string>
+    <string name="brink_p12_playlist_save_limit">Gorde 1.000 atal arte erreprodukzio-zerrenda batean.</string>
+    <string name="brink_p12_unliked">Gustukoa kendu da</string>
+    <string name="brink_p12_manage_playlists">Kudeatu erreprodukzio-zerrendak</string>
+    <string name="brink_p12_manage_playlists_hint">Sakatu erreprodukzio-zerrenda bat atal hau gehitzeko. Sakatu markatutako zerrenda bat atala kentzeko.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s zerrendatik kendu da</string>
+    <string name="brink_p12_playlist_no_changes">Ez da aldaketarik gorde. Egiaztatu atala erabilgarri dagoela eta erreprodukzio-zerrendak lekua duela.</string>
+    <string name="brink_p12_playlist_play_title">Nola erreproduzitu behar da erreprodukzio-zerrenda hau?</string>
+    <string name="brink_p12_playlist_play_body">Erreproduzitu ondoren eta Erreproduzitu azkenik aukerek falta diren atalak bakarrik gehitzen dituzte eta uneko ilara mantentzen dute. Ordeztu aukerak erreprodukzioa orain hasten du eta %1$s kentzen ditu. Aurreko ilara Hurrengoa zerrendaren historian gordetzen da.</string>
+    <string name="brink_p12_replace_and_play">Ordeztu Hurrengoa eta erreproduzitu</string>
+    <string name="brink_p12_playlist_type">Erreprodukzio-zerrenda mota</string>
+    <string name="brink_p12_playlist_type_manual">Eskuzkoa</string>
+    <string name="brink_p12_playlist_type_smart">Adimenduna</string>
+    <string name="brink_p12_smart_rule_guide">Aukeratu arau bat bat datozen atalak automatikoki gehitzeko.</string>
+    <string name="brink_p12_smart_footer">Bat datozen atalak automatikoki agertzen dira.</string>
+    <string name="brink_p12_manual_footer">Aukeratu zuk zeuk atalak edozein atalen menutik.</string>
+    <string name="brink_p12_create_smart_playlist">Sortu erreprodukzio-zerrenda adimenduna</string>
+    <string name="brink_p12_filters_daily_limit">Iragazkiak eta eguneko muga</string>
+    <string name="brink_p12_custom_filters_daily_limit">Iragazki pertsonalizatuak eta eguneko muga</string>
+    <string name="brink_p12_auto_add_front">Atal berriak Hurrengoa zerrendaren hasierara doaz.</string>
+    <string name="brink_p12_auto_add_end">Atal berriak Hurrengoa zerrendaren amaierara doaz.</string>
+    <string name="brink_p12_auto_add_starts_newest">Aktibatzean, erabilgarri dagoen atal berrienarekin hasten da, eta ondoren etorkizuneko argitalpenak gehitzen ditu.</string>
+    <string name="brink_p12_episode_filters">Atalen iragazkiak</string>
+    <string name="brink_p12_any_length">Edozein iraupen</string>
+    <string name="brink_p12_unknown_length_passes">Iraupen ezezaguna duten atalek iraupen-iragazkiak gainditzen dituzte.</string>
+    <string name="brink_p12_minimum_length">Gutxieneko iraupena</string>
+    <string name="brink_p12_maximum_length">Gehieneko iraupena</string>
+    <string name="brink_p12_episode_title">Atalaren izenburua</string>
+    <string name="brink_p12_title_includes">Izenburuak hau dauka</string>
+    <string name="brink_p12_title_excludes">Izenburuak ez dauka hau</string>
+    <string name="brink_p12_any_of_these_words">Hitz hauetako edozein</string>
+    <string name="brink_p12_none_of_these_words">Hitz hauetako bat ere ez</string>
+    <string name="brink_p12_daily_queue_limit">Ilararen eguneko muga</string>
+    <string name="brink_p12_daily_limit_footer">Saio honetatik gailu honetan automatikoki gehitutakoak zenbatzen ditu. Atal bat erreproduzitzeak edo kentzeak ez du tokirik askatzen. Gauerdian berrezartzen da.</string>
+    <string name="brink_p12_filters_future_only">Aldaketak etorkizuneko argitalpenei aplikatzen zaizkie. Dagoeneko saltatutako atalak ez dira berriro gehituko.</string>
+    <string name="brink_p12_reset_filters">Berrezarri iragazkiak</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d egunean</item>
+        <item quantity="other">%d egunean</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automatikoki deskargatua</string>
+    <string name="brink_p12_download_settings">Deskargen ezarpenak</string>
+    <string name="brink_p12_library_search_catalog">Bilatu hitz berak podcast-katalogoan.</string>
+    <string name="brink_p12_search_all_podcasts">Bilatu podcast guztietan</string>
+    <string name="brink_p12_search_your_library">Bilatu zure liburutegian</string>
+    <string name="brink_p12_following_status">Jarraitzen. %1$s</string>
+    <string name="brink_p12_alerts_on">Atal berrien alertak aktibatuta daude.</string>
+    <string name="brink_p12_alerts_off">Atal berrien alertak desaktibatuta daude.</string>
+    <string name="brink_p12_alerts_allow">Baimendu jakinarazpenak atal berrien alertak jasotzeko.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Lo-tenporizadorea %d minuturako ezarri da</item>
+        <item quantity="other">Lo-tenporizadorea %d minuturako ezarri da</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Lo-tenporizadorea atal honen amaierarako ezarri da</item>
+        <item quantity="other">Lo-tenporizadorea %d atalen amaierarako ezarri da</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Lo-tenporizadorea kapitulu honen amaierarako ezarri da</item>
+        <item quantity="other">Lo-tenporizadorea %d kapituluren amaierarako ezarri da</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Lo-tenporizadorea %d minutu luzatu da</item>
+        <item quantity="other">Lo-tenporizadorea %d minutu luzatu da</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Lo-tenporizadorea desaktibatuta</string>
+    <string name="brink_p12_now_playing_label">Orain erreproduzitzen: %1$s, %2$s saiotik</string>
+    <string name="brink_p12_open_full_player">ireki erreproduzitzaile osoa</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%1$d. posiziora eraman da (%2$d guztira)</item>
+        <item quantity="other">%1$d. posiziora eraman da (%2$d guztira)</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTubetik</string>
+    <string name="brink_podcast_settings_queue_limit">Gehienezko atal kopurua Hurrengoa zerrendan</string>
+    <string name="brink_podcast_settings_archive_help">Artxibatu inaktiboak aukerak atal bat azkenekoz erreproduzitu, deskargatu edo eskaneatu zenetik igarotako denbora zenbatzen du. Gorde azkenak aukerak kopuru horretatik haragoko atal zaharrak artxibatzen ditu, uneko atala, Hurrengoa eta laster-markak gordeta.</string>
+    <string name="brink_p12_sleep_set_this_episode">Lo-tenporizadorea atal honen amaierarako ezarri da</string>
+    <string name="brink_p12_sleep_set_this_chapter">Lo-tenporizadorea kapitulu honen amaierarako ezarri da</string>
+</resources>

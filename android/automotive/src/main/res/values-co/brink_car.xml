@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">A sincronia di a biblioteca di Google ùn hè micca dispunibule in questa custruzzione.</string>
+    <string name="brink_car_sync_description">Aduprate u listessu contu Google cum\'è in u vostru telefunu per sincronizà i vostri podcasts, playlists è u prugressu di ascolta.</string>
+    <string name="brink_car_opml_link">Link HTTPS à un schedariu OPML</string>
+    <string name="brink_car_section_sync">Sincronizazione di a biblioteca</string>
+    <string name="brink_car_library_load_failed">A vostra biblioteca ùn pò esse aperta. Chiudi i paràmetri è pruvate di novu.</string>
+    <string name="brink_car_search_no_results">Nisun podcast currisponde à \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cerca un podcast da seguità.</string>
+    <string name="brink_car_refresh_episodes">Refresh episodii</string>
+    <string name="brink_car_library_empty">Ùn seguite micca ancu alcun podcast. Aghjunghjite alcuni, dopu cercate da u screnu media.</string>
+    <string name="brink_car_speed">Velocità</string>
+    <string name="brink_car_trim_silence_detail">Accorta e pause in u discorsu</string>
+    <string name="brink_car_volume_boost">Aumentu di u voluminu</string>
+    <string name="brink_car_volume_boost_detail">Voci più forte sopra u rumore di a strada</string>
+    <string name="brink_car_show_played">Mostra l\'episodi ghjucati</string>
+    <string name="brink_car_show_played_detail">Includite episodii ghjucati quandu navigate un podcast</string>
+    <string name="brink_car_metered_downloads">Scaricate nantu à i dati mobili</string>
+    <string name="brink_car_metered_downloads_detail">Off mantene i download di episodi in Wi-Fi</string>
+    <string name="brink_car_downloads_note">L\'episodi telecaricati appariscenu sottu Biblioteca → Scaricate nantu à u screnu media è ghjucà senza cunnessione.</string>
+    <string name="brink_car_notices">Avvisi</string>
+    <string name="brink_car_library_notices">%1$s avvisi</string>
+    <string name="brink_car_document_load_failed">Stu documentu ùn pudia esse caricatu.</string>
+    <string name="brink_car_about_version">Brink per vitture %1$s</string>
+    <string name="brink_car_about_guest">Ascolta cum\'è un invitatu o cunnette u vostru contu Google in a sincronizazione di a biblioteca.</string>
+    <string name="brink_car_open_source_licences">Licenze open source</string>
+</resources>

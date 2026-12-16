@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">اختيار مقطع من نص الحلقة</string>
+    <string name="brink_use_passage">استخدام التحديد</string>
+    <string name="brink_passage_missing">لا يوجد نص بتوقيت زمني بالقرب من هذه الإشارة المرجعية. افتح نص الحلقة أو أدخل الاقتباس يدويًا.</string>
+    <string name="brink_metered_paused">تم إيقاف التشغيل مؤقتًا على شبكة محدودة البيانات</string>
+    <string name="brink_play_linked_clip">تشغيل المقطع · %1$s–%2$s</string>
+</resources>

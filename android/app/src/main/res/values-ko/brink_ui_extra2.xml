@@ -13,11 +13,9 @@
     <string name="brink_ui2_topic_sports">스포츠</string>
     <string name="brink_ui2_topic_entertainment">엔터테인먼트</string>
     <string name="brink_ui2_topic_history">기록</string>
-    <string name="brink_playlist_new_smart">새 스마트 재생목록</string>
     <string name="brink_shortcut_no_downloads">아직 받아 둔 게 없어요</string>
     <string name="brink_search_liked">좋아요 표시한 에피소드 검색</string>
     <string name="brink_collection_liked_episodes">좋아요 표시한 에피소드</string>
-    <string name="brink_bookmark_note_unsaved">변경 사항을 저장할까요?</string>
     <string name="brink_bookmark_note_play_clip">클립 재생</string>
     <string name="brink_collection_cleanup">정리</string>
     <string name="brink_collection_play_all">전체 재생</string>

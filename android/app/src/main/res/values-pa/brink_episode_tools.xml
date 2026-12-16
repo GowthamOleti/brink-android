@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ਪ੍ਰਤੀਲਿਪੀ ਬੀਤਣ ਚੁਣੋ</string>
+    <string name="brink_use_passage">ਚੋਣ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
+    <string name="brink_passage_missing">ਇਸ ਬੁੱਕਮਾਰਕ ਦੇ ਨੇੜੇ ਕੋਈ ਸਮਾਂਬੱਧ ਪ੍ਰਤੀਲਿਪੀ ਨਹੀਂ ਹੈ। ਐਪੀਸੋਡ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਖੋਲ੍ਹੋ ਜਾਂ ਹਵਾਲੇ ਨੂੰ ਹੱਥੀਂ ਦਾਖਲ ਕਰੋ।</string>
+    <string name="brink_metered_paused">ਮੀਟਰ ਕੀਤੇ ਡੇਟਾ \'ਤੇ ਪਲੇਬੈਕ ਨੂੰ ਰੋਕਿਆ ਗਿਆ</string>
+    <string name="brink_play_linked_clip">ਕਲਿੱਪ ਚਲਾਓ · %1$s–%2$s</string>
+</resources>

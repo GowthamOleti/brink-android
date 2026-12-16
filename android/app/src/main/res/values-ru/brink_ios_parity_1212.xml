@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Включено «Всегда перемешивать очередь». Следующий выпуск выбирается случайно.</string>
+    <string name="brink_p12_after_up_next_list">После очереди: продолжить начатый список</string>
+    <string name="brink_p12_after_up_next_show">После очереди: автовоспроизведение этого подкаста, если доступно</string>
+    <string name="brink_p12_after_up_next_stops">После очереди: воспроизведение остановится</string>
+    <string name="brink_p12_up_next_settings">Настройки очереди</string>
+    <string name="brink_p12_shuffle_order_once">Перемешать порядок один раз</string>
+    <string name="brink_p12_auto_added">Добавлено автоматически</string>
+    <string name="brink_p12_manually_queued">Добавлено вручную</string>
+    <string name="brink_p12_not_downloaded">Не скачано</string>
+    <string name="brink_p12_playlist_save_limit">В плейлист можно сохранить до 1000 выпусков.</string>
+    <string name="brink_p12_unliked">Отметка «Нравится» снята</string>
+    <string name="brink_p12_manage_playlists">Управление плейлистами</string>
+    <string name="brink_p12_manage_playlists_hint">Нажмите на плейлист, чтобы добавить в него этот выпуск. Нажмите на отмеченный плейлист, чтобы удалить выпуск из него.</string>
+    <string name="brink_p12_removed_from_playlist">Удалено из %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Изменения не сохранены. Убедитесь, что выпуск доступен, а в плейлисте есть место.</string>
+    <string name="brink_p12_playlist_play_title">Как воспроизводить этот плейлист?</string>
+    <string name="brink_p12_playlist_play_body">«Воспроизвести следующим» и «В конец очереди» добавляют только недостающие выпуски и сохраняют текущую очередь. Замена сразу запускает воспроизведение и удаляет %1$s. Предыдущая очередь сохранится в истории очереди.</string>
+    <string name="brink_p12_replace_and_play">Заменить очередь и воспроизвести</string>
+    <string name="brink_p12_playlist_type">Тип плейлиста</string>
+    <string name="brink_p12_playlist_type_manual">Ручной</string>
+    <string name="brink_p12_playlist_type_smart">Умный</string>
+    <string name="brink_p12_smart_rule_guide">Выберите правило, чтобы подходящие выпуски добавлялись автоматически.</string>
+    <string name="brink_p12_smart_footer">Подходящие выпуски появляются автоматически.</string>
+    <string name="brink_p12_manual_footer">Выбирайте выпуски сами через меню любого выпуска.</string>
+    <string name="brink_p12_create_smart_playlist">Создать умный плейлист</string>
+    <string name="brink_p12_filters_daily_limit">Фильтры и лимит в день</string>
+    <string name="brink_p12_custom_filters_daily_limit">Свои фильтры и лимит в день</string>
+    <string name="brink_p12_auto_add_front">Новые выпуски добавляются в начало очереди.</string>
+    <string name="brink_p12_auto_add_end">Новые выпуски добавляются в конец очереди.</string>
+    <string name="brink_p12_auto_add_starts_newest">После включения сначала добавится самый новый доступный выпуск, затем — будущие выпуски.</string>
+    <string name="brink_p12_episode_filters">Фильтры выпусков</string>
+    <string name="brink_p12_any_length">Любая длительность</string>
+    <string name="brink_p12_unknown_length_passes">Выпуски с неизвестной длительностью проходят фильтры по длительности.</string>
+    <string name="brink_p12_minimum_length">Минимальная длительность</string>
+    <string name="brink_p12_maximum_length">Максимальная длительность</string>
+    <string name="brink_p12_episode_title">Название выпуска</string>
+    <string name="brink_p12_title_includes">Название содержит</string>
+    <string name="brink_p12_title_excludes">Название не содержит</string>
+    <string name="brink_p12_any_of_these_words">Любое из этих слов</string>
+    <string name="brink_p12_none_of_these_words">Ни одного из этих слов</string>
+    <string name="brink_p12_daily_queue_limit">Лимит очереди в день</string>
+    <string name="brink_p12_daily_limit_footer">Учитываются автоматические добавления из этого подкаста на этом устройстве. Воспроизведение или удаление выпуска не освобождает место. Счётчик сбрасывается в полночь.</string>
+    <string name="brink_p12_filters_future_only">Изменения применяются к будущим выпускам. Уже пропущенные выпуски не будут добавлены снова.</string>
+    <string name="brink_p12_reset_filters">Сбросить фильтры</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d мин</item>
+        <item quantity="few">%d мин</item>
+        <item quantity="many">%d мин</item>
+        <item quantity="other">%d мин</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d в день</item>
+        <item quantity="few">%d в день</item>
+        <item quantity="many">%d в день</item>
+        <item quantity="other">%d в день</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Скачано автоматически</string>
+    <string name="brink_p12_download_settings">Настройки скачивания</string>
+    <string name="brink_p12_library_search_catalog">Искать те же слова в каталоге подкастов.</string>
+    <string name="brink_p12_search_all_podcasts">Искать во всех подкастах</string>
+    <string name="brink_p12_search_your_library">Искать в медиатеке</string>
+    <string name="brink_p12_following_status">Вы подписаны. %1$s</string>
+    <string name="brink_p12_alerts_on">Уведомления о новых выпусках включены.</string>
+    <string name="brink_p12_alerts_off">Уведомления о новых выпусках выключены.</string>
+    <string name="brink_p12_alerts_allow">Разрешите уведомления, чтобы узнавать о новых выпусках.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Таймер сна установлен на %d минуту</item>
+        <item quantity="few">Таймер сна установлен на %d минуты</item>
+        <item quantity="many">Таймер сна установлен на %d минут</item>
+        <item quantity="other">Таймер сна установлен на %d минуты</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Таймер сна сработает после %d выпуска</item>
+        <item quantity="few">Таймер сна сработает после %d выпусков</item>
+        <item quantity="many">Таймер сна сработает после %d выпусков</item>
+        <item quantity="other">Таймер сна сработает после %d выпуска</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Таймер сна сработает после %d главы</item>
+        <item quantity="few">Таймер сна сработает после %d глав</item>
+        <item quantity="many">Таймер сна сработает после %d глав</item>
+        <item quantity="other">Таймер сна сработает после %d главы</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Таймер сна продлён на %d минуту</item>
+        <item quantity="few">Таймер сна продлён на %d минуты</item>
+        <item quantity="many">Таймер сна продлён на %d минут</item>
+        <item quantity="other">Таймер сна продлён на %d минуты</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Таймер сна выключен</string>
+    <string name="brink_p12_now_playing_label">Сейчас воспроизводится: %1$s, подкаст %2$s</string>
+    <string name="brink_p12_open_full_player">открыть полноэкранный плеер</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Перемещено на позицию %1$d из %2$d</item>
+        <item quantity="few">Перемещено на позицию %1$d из %2$d</item>
+        <item quantity="many">Перемещено на позицию %1$d из %2$d</item>
+        <item quantity="other">Перемещено на позицию %1$d из %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">с YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Макс. выпусков в очереди</string>
+    <string name="brink_podcast_settings_archive_help">«Архивировать неактивные» отсчитывает время с момента, когда выпуск в последний раз воспроизводили, скачивали или просматривали. «Хранить последние» архивирует более старые выпуски сверх заданного числа, не трогая текущий выпуск, очередь и закладки.</string>
+    <string name="brink_p12_sleep_set_this_episode">Таймер сна сработает в конце этого выпуска</string>
+    <string name="brink_p12_sleep_set_this_chapter">Таймер сна сработает в конце этой главы</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Chagua kifungu cha manukuu</string>
+    <string name="brink_use_passage">Tumia uteuzi</string>
+    <string name="brink_passage_missing">Hakuna manukuu yaliyoratibiwa karibu na alamisho hii. Fungua manukuu ya kipindi au uweke manukuu wewe mwenyewe.</string>
+    <string name="brink_metered_paused">Uchezaji umesitishwa kwenye data iliyopimwa</string>
+    <string name="brink_play_linked_clip">Cheza klipu · %1$s–%2$s</string>
+</resources>

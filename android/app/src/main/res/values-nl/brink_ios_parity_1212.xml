@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Hierna altijd shufflen staat aan. De volgende aflevering wordt willekeurig gekozen.</string>
+    <string name="brink_p12_after_up_next_list">Na Hierna: ga verder met de lijst die je bent begonnen</string>
+    <string name="brink_p12_after_up_next_show">Na Hierna: automatisch verder met deze podcast, indien beschikbaar</string>
+    <string name="brink_p12_after_up_next_stops">Na Hierna: afspelen stopt</string>
+    <string name="brink_p12_up_next_settings">Instellingen voor Hierna</string>
+    <string name="brink_p12_shuffle_order_once">Volgorde één keer shufflen</string>
+    <string name="brink_p12_auto_added">Automatisch toegevoegd</string>
+    <string name="brink_p12_manually_queued">Handmatig toegevoegd</string>
+    <string name="brink_p12_not_downloaded">Niet gedownload</string>
+    <string name="brink_p12_playlist_save_limit">Bewaar tot 1.000 afleveringen in een afspeellijst.</string>
+    <string name="brink_p12_unliked">Uit favorieten verwijderd</string>
+    <string name="brink_p12_manage_playlists">Afspeellijsten beheren</string>
+    <string name="brink_p12_manage_playlists_hint">Tik op een afspeellijst om deze aflevering toe te voegen. Tik op een aangevinkte afspeellijst om hem te verwijderen.</string>
+    <string name="brink_p12_removed_from_playlist">Verwijderd uit %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Geen wijzigingen opgeslagen. Controleer of de aflevering beschikbaar is en de afspeellijst nog ruimte heeft.</string>
+    <string name="brink_p12_playlist_play_title">Hoe moet deze afspeellijst afspelen?</string>
+    <string name="brink_p12_playlist_play_body">Als eerstvolgende afspelen en Als laatste afspelen voegen alleen ontbrekende afleveringen toe en behouden je huidige wachtrij. Vervangen start het afspelen meteen en verwijdert %1$s. Je vorige wachtrij wordt bewaard in de geschiedenis van Hierna.</string>
+    <string name="brink_p12_replace_and_play">Hierna vervangen en afspelen</string>
+    <string name="brink_p12_playlist_type">Type afspeellijst</string>
+    <string name="brink_p12_playlist_type_manual">Handmatig</string>
+    <string name="brink_p12_playlist_type_smart">Slim</string>
+    <string name="brink_p12_smart_rule_guide">Kies een regel om overeenkomende afleveringen automatisch toe te voegen.</string>
+    <string name="brink_p12_smart_footer">Overeenkomende afleveringen verschijnen automatisch.</string>
+    <string name="brink_p12_manual_footer">Kies zelf afleveringen via het menu van een aflevering.</string>
+    <string name="brink_p12_create_smart_playlist">Slimme afspeellijst maken</string>
+    <string name="brink_p12_filters_daily_limit">Filters en daglimiet</string>
+    <string name="brink_p12_custom_filters_daily_limit">Eigen filters en daglimiet</string>
+    <string name="brink_p12_auto_add_front">Nieuwe afleveringen komen vooraan in Hierna.</string>
+    <string name="brink_p12_auto_add_end">Nieuwe afleveringen komen achteraan in Hierna.</string>
+    <string name="brink_p12_auto_add_starts_newest">Als je dit aanzet, begint het met de nieuwste beschikbare aflevering en worden daarna toekomstige afleveringen toegevoegd.</string>
+    <string name="brink_p12_episode_filters">Afleveringsfilters</string>
+    <string name="brink_p12_any_length">Elke lengte</string>
+    <string name="brink_p12_unknown_length_passes">Afleveringen met een onbekende lengte komen door de lengtefilters.</string>
+    <string name="brink_p12_minimum_length">Minimale lengte</string>
+    <string name="brink_p12_maximum_length">Maximale lengte</string>
+    <string name="brink_p12_episode_title">Titel van aflevering</string>
+    <string name="brink_p12_title_includes">Titel bevat</string>
+    <string name="brink_p12_title_excludes">Titel bevat niet</string>
+    <string name="brink_p12_any_of_these_words">Een van deze woorden</string>
+    <string name="brink_p12_none_of_these_words">Geen van deze woorden</string>
+    <string name="brink_p12_daily_queue_limit">Dagelijkse wachtrijlimiet</string>
+    <string name="brink_p12_daily_limit_footer">Telt automatische toevoegingen van deze podcast op dit apparaat. Een aflevering afspelen of verwijderen maakt geen plek vrij. Wordt om middernacht gereset.</string>
+    <string name="brink_p12_filters_future_only">Wijzigingen gelden voor toekomstige afleveringen. Al overgeslagen afleveringen worden niet opnieuw toegevoegd.</string>
+    <string name="brink_p12_reset_filters">Filters resetten</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d per dag</item>
+        <item quantity="other">%d per dag</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automatisch gedownload</string>
+    <string name="brink_p12_download_settings">Downloadinstellingen</string>
+    <string name="brink_p12_library_search_catalog">Zoek met dezelfde woorden in de podcastcatalogus.</string>
+    <string name="brink_p12_search_all_podcasts">Alle podcasts doorzoeken</string>
+    <string name="brink_p12_search_your_library">Je bibliotheek doorzoeken</string>
+    <string name="brink_p12_following_status">Volgend. %1$s</string>
+    <string name="brink_p12_alerts_on">Meldingen voor nieuwe afleveringen staan aan.</string>
+    <string name="brink_p12_alerts_off">Meldingen voor nieuwe afleveringen staan uit.</string>
+    <string name="brink_p12_alerts_allow">Sta meldingen toe om meldingen voor nieuwe afleveringen te krijgen.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Slaaptimer ingesteld op %d minuut</item>
+        <item quantity="other">Slaaptimer ingesteld op %d minuten</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Slaaptimer ingesteld op het einde van deze aflevering</item>
+        <item quantity="other">Slaaptimer ingesteld op het einde van %d afleveringen</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Slaaptimer ingesteld op het einde van dit hoofdstuk</item>
+        <item quantity="other">Slaaptimer ingesteld op het einde van %d hoofdstukken</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Slaaptimer met %d minuut verlengd</item>
+        <item quantity="other">Slaaptimer met %d minuten verlengd</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Slaaptimer uit</string>
+    <string name="brink_p12_now_playing_label">Speelt nu: %1$s, van %2$s</string>
+    <string name="brink_p12_open_full_player">de volledige speler openen</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Verplaatst naar positie %1$d van %2$d</item>
+        <item quantity="other">Verplaatst naar positie %1$d van %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">van YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Max. afleveringen in Hierna</string>
+    <string name="brink_podcast_settings_archive_help">Inactieve archiveren telt de tijd sinds een aflevering voor het laatst is afgespeeld, gedownload of gescand. Nieuwste behouden archiveert oudere afleveringen boven dat aantal, maar behoudt de huidige aflevering, Hierna en bladwijzers.</string>
+    <string name="brink_p12_sleep_set_this_episode">Slaaptimer ingesteld op het einde van deze aflevering</string>
+    <string name="brink_p12_sleep_set_this_chapter">Slaaptimer ingesteld op het einde van dit hoofdstuk</string>
+</resources>

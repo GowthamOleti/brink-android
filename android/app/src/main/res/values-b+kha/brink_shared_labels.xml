@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Ki jingpynbna ba thymmai</string>
+    <string name="brink_p15_au_alerts">Ki jingpynbna ba thymmai</string>
+    <string name="brink_p15_au_links_title">Ki jingkhang bad ki link jong ki episod</string>
+    <string name="brink_p15_au_bedtime_not_now">Ym dei mynta</string>
+    <string name="brink_p15_au_folder_restore">Pynbha biang</string>
+    <string name="brink_p15_ex_walk_1_title">Pdiang sngewbha ia phi sha Brink.</string>
+    <string name="brink_p15_ex_walk_3_title">Ki Lynnong</string>
+    <string name="brink_p15_ex_walk_next">Kaba bud</string>
+    <string name="brink_p15_ex_walk_done">Sdang sngap</string>
+    <string name="brink_p15_ex_walk_skip">Rung noh</string>
+    <string name="brink_p15_ex_walk_page">Sla %1$d na %2$d</string>
+    <string name="brink_p15_ex_tap_details">Ki jingtip ba bniah shaphang ka episode</string>
+    <string name="brink_p15_ex_tap_play">Pynsawa</string>
+    <string name="brink_p15_ex_compact">Ki card episod kiba rit</string>
+    <string name="brink_p15_ex_preview">Peit lypa</string>
+    <string name="brink_p15_ex_whats_new_unread">Bathymmai</string>
+    <string name="brink_p15_ex_topic_home">Sla Kongsan</string>
+    <string name="brink_p15_ex_topic_up_next">Hadien</string>
+    <string name="brink_p15_ex_topic_library">Ka jaka ban pule ki kot</string>
+    <string name="brink_p15_ex_topic_search">Wad</string>
+    <string name="brink_p15_ex_search_settings">Ki jingpynbeit</string>
+    <string name="brink_p15_un_expanded">La pynsnieh</string>
+    <string name="brink_p15_un_collapsed">La pynkhyllem</string>
+    <string name="brink_settings_reminders">Ki jingpynkynmaw ban sngap</string>
+</resources>

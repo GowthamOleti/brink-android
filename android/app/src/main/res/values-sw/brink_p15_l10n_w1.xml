@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Kuanzisha</string>
+    <string name="brink_p15_open_brink_to">Fungua Brink kwenye</string>
+    <string name="brink_p15_open_brink_to_help">Chagua ukurasa wa kwanza unaouona Brink inapofunguka.</string>
+    <string name="brink_p15_page_inbox">Kikasha</string>
+    <string name="brink_p15_page_library">Maktaba</string>
+    <string name="brink_p15_page_search">Tafuta</string>
+    <string name="brink_p15_inbox_search">Tafuta vipindi vipya</string>
+    <string name="brink_p15_inbox_no_matches">Hakuna vinavyolingana</string>
+    <string name="brink_p15_inbox_no_matches_body">Jaribu kichwa kingine, podikasti nyingine au kifungu kutoka kwenye maelezo ya kipindi.</string>
+    <string name="brink_p15_inbox_caught_up">Umemaliza vyote</string>
+    <string name="brink_p15_inbox_caught_up_body">Vipindi unavyoweka kwenye foleni, unavyomaliza au unavyoweka kwenye kumbukumbu huondoka Kikasha. Angalia Foleni ya Kucheza, Historia ya usikilizaji au Kumbukumbu.</string>
+    <string name="brink_p15_inbox_check_new">Angalia vipindi vipya</string>
+    <string name="brink_p15_inbox_heading_tip">Gusa kichwa ili kukunja au kupanua vipindi vyake.</string>
+    <string name="brink_p15_pill_show_first">Weka cha kwanza</string>
+    <string name="brink_p15_pill_open_here">Anzisha Kikasha kwa kichujio hiki</string>
+    <string name="brink_p15_pill_hide">Ficha kichujio</string>
+    <string name="brink_p15_group_collapsed">Imekunjwa</string>
+    <string name="brink_p15_group_expanded">Imepanuliwa</string>
+    <string name="brink_p15_group_by_genre">Kwa aina</string>
+    <string name="brink_p15_group_other">Nyingine</string>
+    <string name="brink_p15_episodes_per_show">Vipindi kwa kila podikasti</string>
+    <string name="brink_p15_home_layout">Mpangilio wa Nyumbani</string>
+    <string name="brink_p15_home_standard">Kawaida</string>
+    <string name="brink_p15_home_simple">Rahisi</string>
+    <string name="brink_p15_home_standard_help">Anza na jukwa na sehemu za Nyumbani ulizochagua.</string>
+    <string name="brink_p15_home_simple_help">Anza na Endelea Kusikiliza na Kikasha chako.</string>
+    <string name="brink_p15_home_simple_inbox_help">Fungua moja kwa moja kwenye Kikasha chako.</string>
+    <string name="brink_p15_expected_card">Matoleo yanayotarajiwa</string>
+    <string name="brink_p15_expected_card_help">Kadi inayoonyesha podikasti zinazotarajiwa leo. Ratiba kamili inasalia kwenye menyu ya Kikasha.</string>
+    <string name="brink_p15_carousel_source">Onyesha kwenye jukwa</string>
+    <string name="brink_p15_carousel_cards">Kadi</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">Kadi %d</item>
+        <item quantity="other">Kadi %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Vipindi vipya</string>
+    <string name="brink_p15_carousel_starred">Kutoka kwenye podikasti zako unazozipenda</string>
+    <string name="brink_p15_carousel_new_help">Kila kitu kipya kutoka kwenye podikasti unazofuata.</string>
+    <string name="brink_p15_carousel_up_next_help">Vipindi ulivyoweka kwenye foleni, kwa mpangilio wa kucheza.</string>
+    <string name="brink_p15_carousel_starred_help">Vipindi vipya kutoka kwenye podikasti unazosikiliza zaidi.</string>
+    <string name="brink_p15_carousel_empty_new">Hakuna kipya kwa sasa</string>
+    <string name="brink_p15_carousel_empty_new_body">Fuata podikasti na vipindi vyake vipya vitaonekana hapa, tayari kuchezwa.</string>
+    <string name="brink_p15_carousel_empty_up_next">Bado hakuna kwenye foleni</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Ongeza kipindi kwenye foleni yako na kitapangwa hapa.</string>
+    <string name="brink_p15_carousel_empty_starred">Bado hakuna vipendwa</string>
+    <string name="brink_p15_carousel_empty_starred_body">Sikiliza podikasti kwa muda na vipindi vyake vipya vitaongoza jukwa hili.</string>
+    <string name="brink_p15_carousel_show_new">Onyesha vipindi vipya</string>
+    <string name="brink_p15_auto_added_up_next">Kimeongezwa kiotomatiki kwenye Foleni ya Kucheza</string>
+    <string name="brink_p15_releases_stale">Huenda matoleo yamepitwa na wakati</string>
+    <string name="brink_p15_releases_stale_body">Ilisasishwa mara ya mwisho %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Telezesha kikamilifu kushoto</string>
+    <string name="brink_p15_show_limits">Vikomo vya podikasti</string>
+    <string name="brink_p15_show_limits_help">Ipe podikasti idadi yake ya vipindi kwa siku.</string>
+    <string name="brink_p15_search_followed_shows">Tafuta podikasti unazofuata</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Podikasti %d ina kikomo chake</item>
+        <item quantity="other">Podikasti %d zina vikomo vyake</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Kutelezesha kikamilifu hutekeleza kitendo cha mwisho kabisa. Kutelezesha kulia huweka kipindi kwenye foleni; kutelezesha kushoto hukiweka kwenye kumbukumbu au kukiwekea alama kuwa kimechezwa.</string>
+    <string name="brink_p15_your_schedule">Ratiba yako</string>
+    <string name="brink_p15_good_morning">Habari za asubuhi</string>
+    <string name="brink_p15_good_afternoon">Habari za mchana</string>
+    <string name="brink_p15_good_evening">Habari za jioni</string>
+    <string name="brink_p15_tomorrow">Kesho</string>
+    <string name="brink_p15_next_hour">saa ijayo</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">saa %d zijazo</item>
+        <item quantity="other">saa %d zijazo</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Una kipindi %1$d kinachotoka leo — %2$d tayari kimetoka na %3$d kinatarajiwa katika %4$s.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotoka leo — %2$d tayari vimetoka na %3$d vinatarajiwa katika %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Una kipindi %1$d kinachotoka leo — %2$d tayari kimetoka na %3$d bado kinatarajiwa.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotoka leo — %2$d tayari vimetoka na %3$d bado vinatarajiwa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa leo — bado hakijatoka, kinatarajiwa katika %2$s.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa leo — bado hakuna kilichotoka, vyote vinatarajiwa katika %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa leo — bado hakijatoka.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa leo — bado hakuna kilichotoka.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Kipindi chako %1$d kilichotarajiwa leo tayari kimetoka.</item>
+        <item quantity="other">Vipindi vyote %1$d vilivyotarajiwa leo tayari vimetoka.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa kesho, karibu %2$s.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa kesho, kuanzia karibu %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa kesho.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa kesho.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa %2$s, karibu %3$s.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa %2$s, kuanzia karibu %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Una kipindi %1$d kinachotarajiwa %2$s.</item>
+        <item quantity="other">Una vipindi %1$d vinavyotarajiwa %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Sasa · %1$s</string>
+    <string name="brink_p15_delayed">Imechelewa</string>
+    <string name="brink_p15_new_daily">Vipindi vipya kila siku</string>
+    <string name="brink_p15_usually_drops">Kwa kawaida hutoka %1$s</string>
+    <string name="brink_p15_surprise_drop">Toleo la kushtukiza</string>
+    <string name="brink_p15_back_after">Imerudi baada ya %1$s</string>
+    <string name="brink_p15_span_pair">%1$s na %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">siku %d</item>
+        <item quantity="other">siku %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">mwezi %d</item>
+        <item quantity="other">miezi %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">mwaka %d</item>
+        <item quantity="other">miaka %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Hakuna kinachotarajiwa</string>
+    <string name="brink_p15_nothing_expected_on">Hakuna podikasti unayofuata ambayo kwa kawaida hutoka %1$s.</string>
+    <string name="brink_p15_cadence_daily">Kila siku</string>
+    <string name="brink_p15_cadence_every">Kila %1$s</string>
+    <string name="brink_p15_cadence_weekly">Kila wiki</string>
+    <string name="brink_p15_cadence_biweekly">Kila wiki mbili</string>
+    <string name="brink_p15_cadence_monthly">Kila mwezi</string>
+    <string name="brink_p15_cadence_occasional">Mara kwa mara</string>
+    <string name="brink_p15_mark_as_played">Weka alama kuwa imechezwa</string>
+    <string name="brink_p15_mark_at_the_end">Mwishoni</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Imesalia dak %d</item>
+        <item quantity="other">Zimesalia dak %d</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Kamilisha zikiwa zimesalia dakika %d, ili hitimisho lisiache kipindi bila kukamilika. Kusitisha hakuhesabiwi kamwe. Chini ya dakika 10, kucheza 90%% kunahesabiwa.</item>
+        <item quantity="other">Kamilisha zikiwa zimesalia dakika %d, ili hitimisho lisiache kipindi bila kukamilika. Kusitisha hakuhesabiwi kamwe. Chini ya dakika 10, kucheza 90%% kunahesabiwa.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Kamilisha mwishoni kabisa tu.</string>
+    <string name="brink_p15_rewind_on_resume">Rudisha nyuma unapoendelea</string>
+    <string name="brink_p15_rewind_on_resume_help">Cheza tena sauti kidogo baada ya kuwa mbali, ili uweze kukumbuka muktadha.</string>
+    <string name="brink_p15_rewind_amounts_footer">Kiasi kinachochezwa tena kinategemea muda uliositisha.</string>
+    <string name="brink_p15_rewind_right_away">Mara moja</string>
+    <string name="brink_p15_rewind_after_30_minutes">Baada ya dakika 30</string>
+    <string name="brink_p15_rewind_more_than_a_day">Zaidi ya saa 24</string>
+    <string name="brink_p15_rewind_none">Hakuna</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">sekunde %d</item>
+        <item quantity="other">sekunde %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">dakika %d</item>
+        <item quantity="other">dakika %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Onyesha kicheza sauti kamili unapoanza kipindi kipya kwenye Brink.</string>
+    <string name="brink_p15_bookmarks">Alamisho</string>
+    <string name="brink_p15_one_tap_bookmark">Alamisho kwa mguso mmoja</string>
+    <string name="brink_p15_one_tap_bookmark_help">Hifadhi alamisho mara moja unapogusa Alamisho kwenye kicheza sauti. Gusa na ushikilie kitufe ili kuongeza dokezo.</string>
+    <string name="brink_p15_bookmark_chime">Mlio wa alamisho</string>
+    <string name="brink_p15_bookmark_chime_help">Cheza sauti fupi kila alamisho linapohifadhiwa.</string>
+    <string name="brink_p15_bookmark_saved">Alamisho limehifadhiwa</string>
+    <string name="brink_p15_bookmark_with_note">Ongeza alamisho lenye dokezo</string>
+    <string name="brink_p15_download_upcoming">Pakua vipindi vijavyo</string>
+    <string name="brink_p15_no_upcoming_downloads">Hakuna vipindi vijavyo vinavyohitaji kupakuliwa.</string>
+    <string name="brink_p15_mark_up_next_played">Weka alama kuwa Foleni ya Kucheza imechezwa</string>
+    <string name="brink_p15_mark_up_next_played_title">Ungependa kuweka alama kuwa Foleni ya Kucheza imechezwa?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Kipindi %d kinachosubiri kitawekewa alama kuwa kimechezwa na kuondoka kwenye Foleni ya Kucheza. Unaweza kurejesha mpangilio kutoka Historia ya Foleni ya Kucheza.</item>
+        <item quantity="other">Vipindi %d vinavyosubiri vitawekewa alama kuwa vimechezwa na kuondoka kwenye Foleni ya Kucheza. Unaweza kurejesha mpangilio kutoka Historia ya Foleni ya Kucheza.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Weka alama kuwa vyote vimechezwa</string>
+    <string name="brink_p15_queue_at_speed">%1$s · kwa %2$s</string>
+    <string name="brink_p15_history_search">Tafuta vipindi na podikasti</string>
+    <string name="brink_p15_history_all">Vyote</string>
+    <string name="brink_p15_history_in_progress">Inaendelea</string>
+    <string name="brink_p15_history_played">Imechezwa</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Panga</string>
+    <string name="brink_p15_history_sort_recent">Vya hivi karibuni kwanza</string>
+    <string name="brink_p15_history_sort_oldest">Vya zamani kwanza</string>
+    <string name="brink_p15_history_sort_show">Jina la podikasti</string>
+    <string name="brink_p15_history_sort_length">Urefu wa kipindi</string>
+    <string name="brink_p15_history_this_week">Mapema wiki hii</string>
+    <string name="brink_p15_history_this_month">Mwezi huu</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% imesikilizwa</string>
+    <string name="brink_p15_history_none_in_progress">Hakuna vipindi vinavyoendelea</string>
+    <string name="brink_p15_history_none_played">Hakuna vipindi vilivyochezwa</string>
+    <string name="brink_p15_history_show_all">Onyesha vyote</string>
+    <string name="brink_p15_history_remove_selected">Ondoa kwenye historia</string>
+    <string name="brink_p15_history_remove_detail">Sehemu zilizohifadhiwa, alama za kuchezwa na takwimu za usikilizaji zinabaki.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Ungependa kuondoa kipindi %d kwenye historia?</item>
+        <item quantity="other">Ungependa kuondoa vipindi %d kwenye historia?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Ondoa kipindi %d</item>
+        <item quantity="other">Ondoa vipindi %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Shughuli za hivi karibuni</string>
+    <string name="brink_p15_stats_share">Shiriki takwimu</string>
+    <string name="brink_p15_privacy_permissions">Ruhusa za Brink katika mipangilio ya Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Arifa, hifadhi na ufikiaji mwingine</string>
+    <string name="brink_p15_privacy_how_title">Jinsi Brink inavyoshughulikia data</string>
+    <string name="brink_p15_privacy_no_tracking">Hakuna ufuatiliaji kati ya programu</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink haikufuatilii kwenye programu au tovuti za kampuni nyingine.</string>
+</resources>

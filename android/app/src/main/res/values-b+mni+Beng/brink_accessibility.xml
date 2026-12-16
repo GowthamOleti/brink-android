@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">শিজিন্নবা লাইথোকপা</string>
+    <string name="brink_a11y_high_contrast">কন্ট্রাস্ট হেনগৎলু</string>
+    <string name="brink_a11y_high_contrast_help">ময়েক অমসুং মপান ময়েক শেংহল্লু। ট্রান্সক্রিপ্টতা খ্বাইদগী ৱাংবা কন্ট্রাস্ট শিজিন্নৌ।</string>
+    <string name="brink_a11y_bold_text">অচৌবা ময়েক</string>
+    <string name="brink_a11y_bold_text_help">মকোক থোংবা, লেবেল অমসুং ৱাহৈদা অচৌবা ময়েক শিজিন্নৌ।</string>
+    <string name="brink_a11y_manual_transcript">ট্রান্সক্রিপ্ট মশানা স্ক্রোল তৌ</string>
+    <string name="brink_a11y_manual_transcript_help">অমুক হন্না অটোমেটিক স্ক্রোল তৌনবা “প্লেবেককী মখা পোনবিয়ু” খল্লু।</string>
+    <string name="brink_a11y_extended_undo">অনডু তৌনবা মতম হেনবা</string>
+    <string name="brink_a11y_extended_undo_help">আনদু সেকেন্দ 30 নত্রগা মসিদগী হেন্না উৎলো।</string>
+    <string name="brink_a11y_system">Android · শিজিন্নবা লাইথোকপা · সেতিংশিং</string>
+    <string name="brink_a11y_system_help">ময়েক্কী মচাও মকাই, জুম অমসুং স্ক্রিন রিডর</string>
+    <string name="brink_a11y_time">%2$s গী মনুংদগী %1$s</string>
+</resources>

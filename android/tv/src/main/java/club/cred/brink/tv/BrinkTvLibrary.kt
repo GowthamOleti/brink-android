@@ -27,6 +27,12 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import club.cred.brink.BrinkSpacing
+import club.cred.brink.BrinkQueueSort
+import club.cred.brink.BrinkStorage
+import club.cred.brink.rememberQueueListeningEstimate
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkViewModel
 import club.cred.brink.Episode
@@ -76,52 +82,76 @@ internal fun TvLibrary(model: BrinkViewModel, state: BrinkState, navigate: (TvRo
 internal fun TvUpNext(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute) -> Unit) {
     val current = state.current
     val ids = remember(state.queue, current?.id) { state.queue.filter { it != current?.id } }
-    // Previews are cached by id, so a reorder does not re-read every row from the catalog.
-    var previews by remember { mutableStateOf<Map<String, Episode>>(emptyMap()) }
-    LaunchedEffect(ids, state.catalogVersion) {
-        val missing = ids.filter { it !in previews }
-        if (missing.isEmpty()) { previews = previews.filterKeys(ids::contains); return@LaunchedEffect }
-        try { previews = previews.filterKeys(ids::contains) + model.readEpisodePreviews(missing).associateBy(Episode::id) }
-        catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { }
+    val estimate = rememberQueueListeningEstimate(state, BrinkStorage.restoreEpoch(), state.loaded && !state.restoring && !state.loadFailed)
+    var sorting by remember { mutableStateOf(false) }
+    val sortFocus = remember { FocusRequester() }
+    val firstChoice = remember { FocusRequester() }
+    var restoreSort by remember { mutableStateOf(false) }
+    fun closeSort() { sorting = false; restoreSort = true }
+    LaunchedEffect(sorting, state.bulkWorking, ids.size) {
+        if (ids.size < 2) { sorting = false; restoreSort = false }
+        else if (sorting) firstChoice.focusWhenAttached()
+        else if (restoreSort && !state.bulkWorking) { sortFocus.focusWhenAttached(); restoreSort = false }
     }
+    BackHandler(enabled = sorting) { closeSort() }
     var moving by remember { mutableStateOf<String?>(null) }
     BackHandler(enabled = moving != null) { moving = null }
     val listState = rememberLazyListState()
     val headerFocus = rememberInitialFocus()
-    val requesters = remember { mutableMapOf<String, FocusRequester>() }
+
     LaunchedEffect(moving, ids) {
         val id = moving ?: return@LaunchedEffect
         val index = ids.indexOf(id)
-        if (index < 0) return@LaunchedEffect
+        if (index < 0) { moving = null; return@LaunchedEffect }
         // Keep the picked-up row on screen with a neighbour visible on each side (list index = queue index + 1).
         val visible = listState.layoutInfo.visibleItemsInfo.map { it.index }
         if (index + 1 !in visible.drop(1).dropLast(1)) listState.animateScrollToItem(index.coerceAtLeast(0))
-        requesters[id]?.focusWhenAttached()
     }
     LazyColumn(Modifier.fillMaxSize(), state = listState, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
         contentPadding = PaddingValues(start = TvHorizontalMargin, end = TvHorizontalMargin, top = BrinkSpacing.space200, bottom = BrinkSpacing.space600)) {
         item(key = "header") {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-                Column(Modifier.weight(1f)) {
-                    Text("Up Next", style = MaterialTheme.typography.headlineMedium)
-                    Text(when {
-                        moving != null -> "Press up or down to move, then Select to drop it."
-                        ids.isEmpty() -> "Nothing queued. Choose Play next on any episode."
-                        else -> listOfNotNull(if (ids.size == 1) "1 episode" else "${ids.size} episodes",
-                            minutes(previews.values.sumOf { it.durationSeconds }),
-                            "Long-press an episode to move it".takeIf { ids.size > 1 }).joinToString(" · ")
-                    }, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Up Next", style = MaterialTheme.typography.headlineMedium)
+                        Text(when {
+                            moving != null -> "Press up or down to move, then Select to drop it."
+                            ids.isEmpty() -> "Nothing queued. Choose Play next on any episode."
+                            else -> listOfNotNull(if (ids.size == 1) "1 episode" else "${ids.size} episodes",
+                                minutes(estimate.remainingMs / 1000).takeIf { estimate.knownEpisodes == ids.size },
+                                "Long-press an episode to move it".takeIf { ids.size > 1 }).joinToString(" · ")
+                        }, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (current != null) TvAction("Now playing", { navigate(TvRoute.NowPlaying) }, Modifier.focusRequester(headerFocus), primary = true)
+                    if (ids.size > 1) TvAction("Sort", { sorting = !sorting },
+                        (if (current == null) Modifier.focusRequester(headerFocus) else Modifier).focusRequester(sortFocus), enabled = !state.bulkWorking)
+                    if (ids.isEmpty()) TvAction("Find podcasts", { navigate(TvRoute.Search) },
+                        if (current == null) Modifier.focusRequester(headerFocus) else Modifier)
+                    else TvAction("Clear Up Next", { model.clearQueue() },
+                        if (current == null && ids.size == 1) Modifier.focusRequester(headerFocus) else Modifier)
                 }
-                if (current != null) TvAction("Now playing", { navigate(TvRoute.NowPlaying) }, Modifier.focusRequester(headerFocus), primary = true)
-                if (ids.isNotEmpty()) TvAction("Clear Up Next", { model.clearQueue() },
-                    if (current == null) Modifier.focusRequester(headerFocus) else Modifier)
+                if (sorting && ids.size > 1) Row(Modifier.horizontalScroll(rememberScrollState()).padding(BrinkSpacing.space100),
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    BrinkQueueSort.entries.forEach { mode ->
+                        TvAction(mode.label, { model.sortQueue(mode); closeSort() },
+                            if (mode == BrinkQueueSort.entries.first()) Modifier.focusRequester(firstChoice) else Modifier,
+                            enabled = !state.bulkWorking)
+                    }
+                }
             }
         }
         items(ids, key = { it }) { id ->
-            val episode = previews[id]
-            val requester = remember(id) { requesters.getOrPut(id) { FocusRequester() } }
+            // Lazy composition owns the preview and requester, so a long queue retains only visible rows.
+            val preview by produceState<Episode?>(null, id, state.catalogVersion) {
+                try { value = model.readEpisodePreviews(listOf(id)).firstOrNull() }
+                catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { value = null }
+            }
+            val requester = remember(id) { FocusRequester() }
+            val episode = preview
+            LaunchedEffect(moving == id, episode) { if (moving == id && episode != null) requester.focusWhenAttached() }
             if (episode == null) Spacer(Modifier.fillMaxWidth().height(88.dp))
             else QueueRow(episode, state, moving == id, Modifier.focusRequester(requester).tvRestorable("queue:$id"),
+                play = { model.play(episode); if (model.state.value.streamWarning == null) navigate(TvRoute.NowPlaying) },
                 open = { if (moving == id) moving = null else navigate(TvRoute.EpisodeDetails(id, episode)) },
                 pickUp = { moving = id },
                 move = { direction -> model.moveQueue(id, direction) },
@@ -132,7 +162,7 @@ internal fun TvUpNext(model: BrinkViewModel, state: BrinkState, navigate: (TvRou
 
 @Composable
 private fun QueueRow(episode: Episode, state: BrinkState, moving: Boolean, modifier: Modifier,
-    open: () -> Unit, pickUp: () -> Unit, move: (Int) -> Unit, remove: () -> Unit) {
+    play: () -> Unit, open: () -> Unit, pickUp: () -> Unit, move: (Int) -> Unit, remove: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         TvTile(onClick = open, onLongClick = pickUp, modifier = modifier.weight(1f).onPreviewKeyEvent { event ->
@@ -161,6 +191,7 @@ private fun QueueRow(episode: Episode, state: BrinkState, moving: Boolean, modif
                 }
             }
         }
+        if (!moving) TvRoundAction(Icons.Filled.PlayArrow, "Play ${episode.title}", play)
         if (!moving) TvRoundAction(Icons.Filled.Close, "Remove ${episode.title} from Up Next", remove)
     }
 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">सुलभताय</string>
+    <string name="brink_a11y_high_contrast">विपरीतताय वाडोवप</string>
+    <string name="brink_a11y_high_contrast_help">मजकूर आनी शिमो स्पश्ट करात. प्रतिलिपीं खातीर चडांत चड विपरीतताय वापरात.</string>
+    <string name="brink_a11y_bold_text">ठळक अक्षरां</string>
+    <string name="brink_a11y_bold_text_help">शीर्षकां, लेबलां आनी मजकूर हांचे खातीर दाट अक्षरां वापरात.</string>
+    <string name="brink_a11y_manual_transcript">प्रतिलिपी हाताळणी स्क्रोल करात</string>
+    <string name="brink_a11y_manual_transcript_help">परत आपोआप स्क्रोल करपाक “प्लेबॅकाचें पालन करचें” निवडात.</string>
+    <string name="brink_a11y_extended_undo">फाटीं घेवपाक चड वेळ</string>
+    <string name="brink_a11y_extended_undo_help">“पयलीं सारखें करचें” हो पर्याय उण्यांत उणो 30 सेकंद दाखयात.</string>
+    <string name="brink_a11y_system">Android · सुलभताय · सेटिंग्ज</string>
+    <string name="brink_a11y_system_help">मजकूर आकार, विवर्धन, स्क्रीन रीडर आनी हेर मांडावळी समायोजीत करात.</string>
+    <string name="brink_a11y_time">%2$s पयकी %1$s</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Hemû beşên hatine lêdan ên kataloga tomarkirî ya %1$s arşîv bike. Kopiyên ofline û tomarên li bendê yên rêzê têne rakirin. Beşa heyî, hezkirî, nîşangir û dîroka guhdarkirinê dimînin.</string>
     <string name="brink_ui_archive_selected_d70bea">Yên hilbijartî arşîv bike</string>
     <string name="brink_ui_archived_eddc81">Arşîvkirî</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Gava ku sînor tê, «Piştî vê lê bide» dikare weşana «Paşê lê bide» ya heman nûkirinê biguherîne. Beşên jixwe di Rêza Lêdanê de dimînin di rêzê de.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Li sînorê, “Wekî ya din lê bide” dikare cihê weşaneke “Wekî ya dawî lê bide” ya ji heman nûkirinê bigire. Beşên ku jixwe di Rêza Lêdanê de ne di rêzê de dimînin.</string>
     <string name="brink_ui_audio_and_video_0b7345">Deng û vîdyo</string>
     <string name="brink_ui_audio_only_bdba76">Tenê deng</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Daxistinên otomatîkî di Mîheng → Daxistin de girtî ne; ji bo ku ev bixebite wan vekin.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Dema pirtûkxane tê barkirin an vegerandin, mîhengên rêza otomatîkî nayên bikaranîn.</string>
     <string name="brink_ui_available_offline_3e5798">Ofline berdest e</string>
-    <string name="brink_ui_best_day_16161d">Roja çêtirîn %1$s</string>
     <string name="brink_ui_black_b406fb">Reş</string>
     <string name="brink_ui_bookmark_441da1">Nîşangir</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Cihê heyî nîşan bike</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Çand û huner</string>
     <string name="brink_ui_current_folder_5aeab2">Peldanka heyî</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Leza lêdanê biguherîne</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Guhdarkirina rojane ya 30 rojên dawî</string>
     <string name="brink_ui_dark_ae1ef0">Tarî</string>
     <string name="brink_ui_date_followed_462d1d">Dîroka şopandinê</string>
     <string name="brink_ui_days_listened_817604">Rojên guhdarkirinê</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Pêşandanên veşartî</string>
     <string name="brink_ui_hide_transcript_53025e">Transkrîptê veşêre</string>
     <string name="brink_ui_ideas_interviews_6a9add">Raman û hevpeyivîn</string>
-    <string name="brink_ui_in_total_9fdc22">Bi giştî %1$s</string>
     <string name="brink_ui_in_up_next_102205">Di Rêza Lêdanê de</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Di Rêza Lêdanê de. Ji Rêza Lêdanê rake</string>
-    <string name="brink_ui_inactive_episodes_010081">Beşên neçalak</string>
     <string name="brink_ui_inbox_options_2cfaa5">Vebijarkên Qutiya hatiyan</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Hemû pêşandanên şopandî dihewîne</string>
     <string name="brink_ui_intro_and_outro_32444e">Destpêk û dawî</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Lêdan rawesta · ji bo dîsa ceribandinê lêdanê bikirtînin</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Beşên hatine lêdan di bin Qediyayî de ne.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Beşên hatine lêdan di bin Qediyayî de ne, yên arşîvkirî di bin Arşîvkirî de.</string>
-    <string name="brink_ui_played_episodes_fcf595">Beşên hatine lêdan</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Lêdêr û mini-lêdêr</string>
     <string name="brink_ui_playing_298c39">Tê lêdan</string>
     <string name="brink_ui_playing_now_885700">Niha tê lêdan</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Beriya beşa 1 · %1$d beş</item>
         <item quantity="other">Beriya beşa 1 · %1$d beş</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d roj hat guhdarkirin · roja çêtirîn %2$s</item>
-        <item quantity="other">%1$d roj hat guhdarkirin · roja çêtirîn %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d daxistin jê bibe · %2$s</item>
         <item quantity="other">%1$d daxistin jê bibe · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%1$d beşa nehatî lêdan a nûtirîn a %2$s ji bo guhdarkirina ofline tomar bike. Daxistin li gorî mîhenga daneya mobîl in.</item>
         <item quantity="other">%1$d beşa nehatî lêdan a nûtirîn a %2$s ji bo guhdarkirina ofline tomar bike. Daxistin li gorî mîhenga daneya mobîl in.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">%1$d a pêşîn hilbijêre</item>
-        <item quantity="other">%1$d a pêşîn hilbijêre</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%1$d a pêşîn ji %2$d beşan tê nîşandan.</item>

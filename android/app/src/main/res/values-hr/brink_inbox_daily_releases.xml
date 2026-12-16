@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Dnevno ograničenje Inboxa</string>
+    <string name="brink_inbox_releases_per_day">Dnevno: %1$d</string>
+    <string name="brink_inbox_more_daily_releases">Još %1$d iz emisije %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Prikaži manje izdanja emisije %1$s</string>
+</resources>

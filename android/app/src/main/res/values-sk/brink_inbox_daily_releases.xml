@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Denný limit Inboxu</string>
+    <string name="brink_inbox_releases_per_day">Denne: %1$d</string>
+    <string name="brink_inbox_more_daily_releases">Ďalšie z relácie %2$s: %1$d</string>
+    <string name="brink_inbox_fewer_daily_releases">Zobrazovať menej vydaní relácie %1$s</string>
+</resources>

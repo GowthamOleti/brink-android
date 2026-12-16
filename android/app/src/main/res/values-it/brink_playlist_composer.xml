@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Generi</string>
+    <string name="brink_composer_search_genres">Cerca generi</string>
+    <string name="brink_composer_edit">Modifica playlist</string>
+    <string name="brink_composer_on">Attivo</string>
+    <string name="brink_playlist_under_an_hour">Meno di 1 ora</string>
+</resources>

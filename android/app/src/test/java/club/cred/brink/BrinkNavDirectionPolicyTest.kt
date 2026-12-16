@@ -4,6 +4,34 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkNavDirectionPolicyTest {
+    @Test fun showReturnsThroughScheduleToEitherOrigin() {
+        for (origin in listOf("tab:0", "profile")) {
+            val policy = BrinkNavDirectionPolicy(origin)
+            assertEquals(BrinkNavDirection.Forward, policy.navigate("schedule"))
+            assertEquals(BrinkNavDirection.Forward, policy.navigate("show:one"))
+            assertEquals(BrinkNavDirection.Back, policy.navigate("schedule"))
+            assertEquals(BrinkNavDirection.Back, policy.navigate(origin))
+        }
+    }
+
+    @Test fun queueAndPlaylistsHaveDistinctIconsAtTheSameSize() {
+        val queue = BrinkTab.UpNext.navigationIcon
+        val playlists = BrinkTab.Playlists.navigationIcon
+        assertNotEquals(queue, playlists)
+        assertEquals(queue.defaultWidth, playlists.defaultWidth)
+        assertEquals(queue.defaultHeight, playlists.defaultHeight)
+        assertSame(queue, BrinkSettingsCategory.UpNext.icon)
+    }
+
+    @Test fun playlistsSitsBetweenUpNextAndLibraryWithoutChangingSavedTabIds() {
+        assertEquals(listOf(0, 1, 5, 2, 3), BrinkTab.primary.map { it.id })
+        assertEquals(BrinkTab.Profile, BrinkTab.fromId(4))
+        val policy = BrinkNavDirectionPolicy(BrinkTab.UpNext.route)
+        assertEquals(BrinkNavDirection.Forward, policy.navigate(BrinkTab.Playlists.route))
+        assertEquals(BrinkNavDirection.Forward, policy.navigate(BrinkTab.Library.route))
+        assertEquals(BrinkNavDirection.Back, policy.navigate(BrinkTab.Playlists.route))
+    }
+
     @Test fun sameDepthSettingsReturnRecognizesShowAncestorAndDiscardsPoppedBranch() {
         val policy = BrinkNavDirectionPolicy("tab:0")
         assertEquals(BrinkNavDirection.Forward, policy.navigate("show:one"))

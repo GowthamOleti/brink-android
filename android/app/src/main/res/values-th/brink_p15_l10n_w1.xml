@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">การเริ่มต้น</string>
+    <string name="brink_p15_open_brink_to">เปิด Brink ไปที่</string>
+    <string name="brink_p15_open_brink_to_help">เลือกหน้าแรกที่คุณจะเห็นเมื่อเปิด Brink</string>
+    <string name="brink_p15_page_inbox">กล่องขาเข้า</string>
+    <string name="brink_p15_page_library">คลังเสียง</string>
+    <string name="brink_p15_page_search">ค้นหา</string>
+    <string name="brink_p15_inbox_search">ค้นหาตอนใหม่</string>
+    <string name="brink_p15_inbox_no_matches">ไม่พบผลลัพธ์ที่ตรงกัน</string>
+    <string name="brink_p15_inbox_no_matches_body">ลองใช้ชื่อตอน รายการ หรือวลีจากคำอธิบายตอนอื่น</string>
+    <string name="brink_p15_inbox_caught_up">ติดตามครบแล้ว</string>
+    <string name="brink_p15_inbox_caught_up_body">ตอนที่คุณเข้าคิว ฟังจบ หรือเก็บถาวรจะออกจากกล่องขาเข้า ดูได้ในคิวถัดไป ประวัติการฟัง หรือเก็บถาวร</string>
+    <string name="brink_p15_inbox_check_new">ตรวจหาตอนใหม่</string>
+    <string name="brink_p15_inbox_heading_tip">แตะหัวข้อเพื่อยุบหรือขยายตอนในหัวข้อนั้น</string>
+    <string name="brink_p15_pill_show_first">ย้ายไปไว้แรกสุด</string>
+    <string name="brink_p15_pill_open_here">เริ่มกล่องขาเข้าด้วยตัวกรองนี้</string>
+    <string name="brink_p15_pill_hide">ซ่อนตัวกรอง</string>
+    <string name="brink_p15_group_collapsed">ยุบอยู่</string>
+    <string name="brink_p15_group_expanded">ขยายอยู่</string>
+    <string name="brink_p15_group_by_genre">ตามประเภท</string>
+    <string name="brink_p15_group_other">อื่นๆ</string>
+    <string name="brink_p15_episodes_per_show">จำนวนตอนต่อรายการ</string>
+    <string name="brink_p15_home_layout">เลย์เอาต์หน้าแรก</string>
+    <string name="brink_p15_home_standard">มาตรฐาน</string>
+    <string name="brink_p15_home_simple">เรียบง่าย</string>
+    <string name="brink_p15_home_standard_help">เริ่มด้วยแถบเลื่อนและส่วนต่างๆ ของหน้าแรกที่คุณเลือก</string>
+    <string name="brink_p15_home_simple_help">เริ่มด้วยฟังต่อและกล่องขาเข้าของคุณ</string>
+    <string name="brink_p15_home_simple_inbox_help">เปิดไปที่กล่องขาเข้าของคุณทันที</string>
+    <string name="brink_p15_expected_card">กำหนดการเผยแพร่</string>
+    <string name="brink_p15_expected_card_help">การ์ดที่แสดงว่ารายการใดมีกำหนดออกวันนี้ ตารางเต็มยังอยู่ในเมนูกล่องขาเข้า</string>
+    <string name="brink_p15_carousel_source">แสดงในแถบเลื่อน</string>
+    <string name="brink_p15_carousel_cards">การ์ด</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d การ์ด</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ตอนใหม่</string>
+    <string name="brink_p15_carousel_starred">จากรายการที่คุณติดดาว</string>
+    <string name="brink_p15_carousel_new_help">ทุกอย่างที่ใหม่จากรายการที่คุณติดตาม</string>
+    <string name="brink_p15_carousel_up_next_help">ตอนที่คุณเข้าคิวไว้ ตามลำดับการเล่น</string>
+    <string name="brink_p15_carousel_starred_help">ตอนใหม่จากรายการที่คุณฟังบ่อยที่สุด</string>
+    <string name="brink_p15_carousel_empty_new">ยังไม่มีอะไรใหม่ตอนนี้</string>
+    <string name="brink_p15_carousel_empty_new_body">ติดตามรายการแล้วตอนใหม่ของรายการนั้นจะปรากฏที่นี่ พร้อมให้เล่น</string>
+    <string name="brink_p15_carousel_empty_up_next">ยังไม่มีอะไรในคิว</string>
+    <string name="brink_p15_carousel_empty_up_next_body">เพิ่มตอนลงในคิวของคุณแล้วตอนนั้นจะเรียงอยู่ที่นี่</string>
+    <string name="brink_p15_carousel_empty_starred">ยังไม่มีรายการโปรด</string>
+    <string name="brink_p15_carousel_empty_starred_body">ฟังรายการหนึ่งสักระยะแล้วตอนใหม่ของรายการนั้นจะขึ้นนำในแถบเลื่อนนี้</string>
+    <string name="brink_p15_carousel_show_new">แสดงตอนใหม่</string>
+    <string name="brink_p15_auto_added_up_next">เพิ่มลงในคิวถัดไปโดยอัตโนมัติ</string>
+    <string name="brink_p15_releases_stale">ข้อมูลการเผยแพร่อาจไม่เป็นปัจจุบัน</string>
+    <string name="brink_p15_releases_stale_body">อัปเดตล่าสุด %1$s</string>
+    <string name="brink_p15_swipe_left_edge">ปัดซ้ายจนสุด</string>
+    <string name="brink_p15_show_limits">ขีดจำกัดของแต่ละรายการ</string>
+    <string name="brink_p15_show_limits_help">กำหนดจำนวนตอนต่อวันให้รายการหนึ่งโดยเฉพาะ</string>
+    <string name="brink_p15_search_followed_shows">ค้นหารายการที่ติดตาม</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d รายการมีขีดจำกัดของตัวเอง</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">การปัดจนสุดจะเรียกใช้การทำงานที่อยู่ด้านนอกสุด ปัดขวาเพื่อเข้าคิวตอน ปัดซ้ายเพื่อเก็บถาวรหรือทำเครื่องหมายว่าเล่นแล้ว</string>
+    <string name="brink_p15_your_schedule">ตารางของคุณ</string>
+    <string name="brink_p15_good_morning">อรุณสวัสดิ์</string>
+    <string name="brink_p15_good_afternoon">สวัสดีตอนบ่าย</string>
+    <string name="brink_p15_good_evening">สวัสดีตอนเย็น</string>
+    <string name="brink_p15_tomorrow">พรุ่งนี้</string>
+    <string name="brink_p15_next_hour">1 ชั่วโมงข้างหน้า</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d ชั่วโมงข้างหน้า</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">วันนี้คุณมี %1$d ตอนที่จะออก — ออกแล้ว %2$d ตอน และคาดว่าจะออกอีก %3$d ตอนภายใน %4$s</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">วันนี้คุณมี %1$d ตอนที่จะออก — ออกแล้ว %2$d ตอน และยังรออีก %3$d ตอน</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">วันนี้คุณมี %1$d ตอนที่คาดว่าจะออก — ยังไม่ออกเลย คาดว่าจะออกภายใน %2$s</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">วันนี้คุณมี %1$d ตอนที่คาดว่าจะออก — ยังไม่ออกเลย</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">ทั้ง %1$d ตอนที่คาดว่าจะออกวันนี้ออกแล้ว</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">พรุ่งนี้คุณมี %1$d ตอนที่คาดว่าจะออก เริ่มประมาณ %2$s</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">พรุ่งนี้คุณมี %1$d ตอนที่คาดว่าจะออก</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">คุณมี %1$d ตอนที่คาดว่าจะออกใน%2$s เริ่มประมาณ %3$s</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">คุณมี %1$d ตอนที่คาดว่าจะออกใน%2$s</item>
+    </plurals>
+    <string name="brink_p15_now">ตอนนี้ · %1$s</string>
+    <string name="brink_p15_delayed">ล่าช้า</string>
+    <string name="brink_p15_new_daily">ตอนใหม่ทุกวัน</string>
+    <string name="brink_p15_usually_drops">มักออกใน%1$s</string>
+    <string name="brink_p15_surprise_drop">ออกแบบเซอร์ไพรส์</string>
+    <string name="brink_p15_back_after">กลับมาหลังจาก %1$s</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d วัน</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d เดือน</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d ปี</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ไม่มีกำหนดออก</string>
+    <string name="brink_p15_nothing_expected_on">ไม่มีรายการที่คุณติดตามที่มักออกใน%1$s</string>
+    <string name="brink_p15_cadence_daily">ทุกวัน</string>
+    <string name="brink_p15_cadence_every">ทุก%1$s</string>
+    <string name="brink_p15_cadence_weekly">ทุกสัปดาห์</string>
+    <string name="brink_p15_cadence_biweekly">ทุกสองสัปดาห์</string>
+    <string name="brink_p15_cadence_monthly">ทุกเดือน</string>
+    <string name="brink_p15_cadence_occasional">เป็นครั้งคราว</string>
+    <string name="brink_p15_mark_as_played">ทำเครื่องหมายว่าเล่นแล้ว</string>
+    <string name="brink_p15_mark_at_the_end">เมื่อเล่นจบ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">เหลือ %d นาที</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">นับว่าจบเมื่อเหลือ %d นาที เพื่อไม่ให้ช่วงท้ายรายการทำให้ตอนค้างไม่จบ การหยุดชั่วคราวไม่นับ ตอนที่สั้นกว่า 10 นาทีนับว่าจบเมื่อเล่น 90%%</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">นับว่าจบเมื่อเล่นถึงตอนท้ายสุดเท่านั้น</string>
+    <string name="brink_p15_rewind_on_resume">ย้อนกลับเมื่อเล่นต่อ</string>
+    <string name="brink_p15_rewind_on_resume_help">เล่นเสียงซ้ำเล็กน้อยหลังจากคุณไม่ได้ฟังไประยะหนึ่ง เพื่อให้คุณจับเนื้อหาได้อีกครั้ง</string>
+    <string name="brink_p15_rewind_amounts_footer">ระยะที่เล่นซ้ำขึ้นอยู่กับว่าคุณหยุดชั่วคราวไว้นานแค่ไหน</string>
+    <string name="brink_p15_rewind_right_away">ทันที</string>
+    <string name="brink_p15_rewind_after_30_minutes">หลัง 30 นาที</string>
+    <string name="brink_p15_rewind_more_than_a_day">มากกว่า 24 ชั่วโมง</string>
+    <string name="brink_p15_rewind_none">ไม่มี</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d วินาที</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d นาที</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">แสดงเครื่องเล่นแบบเต็มเมื่อคุณเริ่มตอนใหม่ใน Brink</string>
+    <string name="brink_p15_bookmarks">บุ๊กมาร์ก</string>
+    <string name="brink_p15_one_tap_bookmark">บุ๊กมาร์กแตะครั้งเดียว</string>
+    <string name="brink_p15_one_tap_bookmark_help">บันทึกบุ๊กมาร์กทันทีเมื่อคุณแตะบุ๊กมาร์กในเครื่องเล่น แตะปุ่มค้างไว้เพื่อเพิ่มโน้ต</string>
+    <string name="brink_p15_bookmark_chime">เสียงบุ๊กมาร์ก</string>
+    <string name="brink_p15_bookmark_chime_help">เล่นเสียงสั้นๆ ทุกครั้งที่บันทึกบุ๊กมาร์ก</string>
+    <string name="brink_p15_bookmark_saved">บันทึกบุ๊กมาร์กแล้ว</string>
+    <string name="brink_p15_bookmark_with_note">เพิ่มบุ๊กมาร์กพร้อมโน้ต</string>
+    <string name="brink_p15_download_upcoming">ดาวน์โหลดตอนที่จะเล่นต่อไป</string>
+    <string name="brink_p15_no_upcoming_downloads">ไม่มีตอนที่จะเล่นต่อไปที่ต้องดาวน์โหลด</string>
+    <string name="brink_p15_mark_up_next_played">ทำเครื่องหมายคิวถัดไปว่าเล่นแล้ว</string>
+    <string name="brink_p15_mark_up_next_played_title">ทำเครื่องหมายคิวถัดไปว่าเล่นแล้วไหม</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">ตอนที่รออยู่ %d ตอนจะถูกทำเครื่องหมายว่าเล่นแล้วและออกจากคิวถัดไป คุณกู้คืนลำดับได้จากประวัติคิวถัดไป</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ทำเครื่องหมายทั้งหมดว่าเล่นแล้ว</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ที่ %2$s</string>
+    <string name="brink_p15_history_search">ค้นหาตอนและรายการ</string>
+    <string name="brink_p15_history_all">ทั้งหมด</string>
+    <string name="brink_p15_history_in_progress">กำลังฟัง</string>
+    <string name="brink_p15_history_played">เล่นแล้ว</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">เรียงลำดับ</string>
+    <string name="brink_p15_history_sort_recent">ล่าสุดก่อน</string>
+    <string name="brink_p15_history_sort_oldest">เก่าสุดก่อน</string>
+    <string name="brink_p15_history_sort_show">ชื่อรายการ</string>
+    <string name="brink_p15_history_sort_length">ความยาวตอน</string>
+    <string name="brink_p15_history_this_week">ก่อนหน้านี้ในสัปดาห์นี้</string>
+    <string name="brink_p15_history_this_month">เดือนนี้</string>
+    <string name="brink_p15_history_percent_listened">ฟังแล้ว %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">ไม่มีตอนที่กำลังฟัง</string>
+    <string name="brink_p15_history_none_played">ไม่มีตอนที่เล่นแล้ว</string>
+    <string name="brink_p15_history_show_all">แสดงทั้งหมด</string>
+    <string name="brink_p15_history_remove_selected">นำออกจากประวัติ</string>
+    <string name="brink_p15_history_remove_detail">ตำแหน่งที่บันทึกไว้ เครื่องหมายว่าเล่นแล้ว และสถิติการฟังจะยังคงอยู่</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">นำ %d ตอนออกจากประวัติไหม</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">นำ %d ตอนออก</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">กิจกรรมล่าสุด</string>
+    <string name="brink_p15_stats_share">แชร์สถิติ</string>
+    <string name="brink_p15_privacy_permissions">สิทธิ์ของ Brink ในการตั้งค่า Android</string>
+    <string name="brink_p15_privacy_permissions_detail">การแจ้งเตือน พื้นที่เก็บข้อมูล และการเข้าถึงอื่นๆ</string>
+    <string name="brink_p15_privacy_how_title">วิธีที่ Brink จัดการข้อมูล</string>
+    <string name="brink_p15_privacy_no_tracking">ไม่มีการติดตามข้ามแอป</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ไม่ติดตามคุณในแอปหรือเว็บไซต์ของบริษัทอื่น</string>
+</resources>

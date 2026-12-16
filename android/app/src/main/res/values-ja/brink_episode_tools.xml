@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">文字起こしの一部を選択</string>
+    <string name="brink_use_passage">選択範囲を使う</string>
+    <string name="brink_passage_missing">このブックマークの近くにはタイムスタンプ付きの文字起こしがありません。エピソードの文字起こしを開くか、引用文を手入力してください。</string>
+    <string name="brink_metered_paused">従量制課金接続のため再生を一時停止しました</string>
+    <string name="brink_play_linked_clip">クリップを再生 · %1$s–%2$s</string>
+</resources>

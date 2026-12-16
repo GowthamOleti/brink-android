@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">„תמיד ערבב את תור ההשמעה” מופעל. הפרק הבא נבחר באקראי.</string>
+    <string name="brink_p12_after_up_next_list">אחרי תור ההשמעה: המשך ברשימה שהתחלת</string>
+    <string name="brink_p12_after_up_next_show">אחרי תור ההשמעה: השמעה אוטומטית מהתוכנית הזו, אם יש</string>
+    <string name="brink_p12_after_up_next_stops">אחרי תור ההשמעה: ההשמעה נעצרת</string>
+    <string name="brink_p12_up_next_settings">הגדרות תור השמעה</string>
+    <string name="brink_p12_shuffle_order_once">ערבב את הסדר פעם אחת</string>
+    <string name="brink_p12_auto_added">נוסף אוטומטית</string>
+    <string name="brink_p12_manually_queued">נוסף לתור ידנית</string>
+    <string name="brink_p12_not_downloaded">לא הורד</string>
+    <string name="brink_p12_playlist_save_limit">אפשר לשמור עד 1,000 פרקים ברשימת השמעה.</string>
+    <string name="brink_p12_unliked">הלייק הוסר</string>
+    <string name="brink_p12_manage_playlists">ניהול רשימות השמעה</string>
+    <string name="brink_p12_manage_playlists_hint">הקש על רשימת השמעה כדי להוסיף את הפרק. הקש על רשימה מסומנת כדי להסיר אותו ממנה.</string>
+    <string name="brink_p12_removed_from_playlist">הוסר מ-%1$s</string>
+    <string name="brink_p12_playlist_no_changes">לא נשמרו שינויים. ודא שהפרק זמין ושיש מקום ברשימת ההשמעה.</string>
+    <string name="brink_p12_playlist_play_title">איך להשמיע את רשימת ההשמעה הזו?</string>
+    <string name="brink_p12_playlist_play_body">„הפעל הבא” ו„הפעל אחרון” מוסיפים רק פרקים חסרים ושומרים על התור הנוכחי. החלפה מתחילה את ההשמעה עכשיו ומסירה %1$s. התור הקודם נשמר בהיסטוריית תור השמעה.</string>
+    <string name="brink_p12_replace_and_play">החלף את תור ההשמעה והפעל</string>
+    <string name="brink_p12_playlist_type">סוג רשימת השמעה</string>
+    <string name="brink_p12_playlist_type_manual">ידנית</string>
+    <string name="brink_p12_playlist_type_smart">חכמה</string>
+    <string name="brink_p12_smart_rule_guide">בחר כלל כדי להוסיף פרקים תואמים באופן אוטומטי.</string>
+    <string name="brink_p12_smart_footer">פרקים תואמים מופיעים באופן אוטומטי.</string>
+    <string name="brink_p12_manual_footer">בחר פרקים בעצמך מהתפריט של כל פרק.</string>
+    <string name="brink_p12_create_smart_playlist">יצירת רשימת השמעה חכמה</string>
+    <string name="brink_p12_filters_daily_limit">מסננים ומגבלה יומית</string>
+    <string name="brink_p12_custom_filters_daily_limit">מסננים מותאמים ומגבלה יומית</string>
+    <string name="brink_p12_auto_add_front">פרקים חדשים נכנסים לתחילת תור ההשמעה.</string>
+    <string name="brink_p12_auto_add_end">פרקים חדשים נכנסים לסוף תור ההשמעה.</string>
+    <string name="brink_p12_auto_add_starts_newest">הפעלת האפשרות מתחילה מהפרק החדש ביותר שזמין, ואז מוסיפה פרסומים עתידיים.</string>
+    <string name="brink_p12_episode_filters">מסנני פרקים</string>
+    <string name="brink_p12_any_length">כל אורך</string>
+    <string name="brink_p12_unknown_length_passes">פרקים שאורכם לא ידוע עוברים את מסנני האורך.</string>
+    <string name="brink_p12_minimum_length">אורך מינימלי</string>
+    <string name="brink_p12_maximum_length">אורך מקסימלי</string>
+    <string name="brink_p12_episode_title">כותרת הפרק</string>
+    <string name="brink_p12_title_includes">הכותרת כוללת</string>
+    <string name="brink_p12_title_excludes">הכותרת לא כוללת</string>
+    <string name="brink_p12_any_of_these_words">אחת מהמילים האלה</string>
+    <string name="brink_p12_none_of_these_words">אף אחת מהמילים האלה</string>
+    <string name="brink_p12_daily_queue_limit">מגבלת תור יומית</string>
+    <string name="brink_p12_daily_limit_footer">סופר הוספות אוטומטיות מהתוכנית הזו במכשיר הזה. השמעה או הסרה של פרק לא מפנה מקום. מתאפס בחצות.</string>
+    <string name="brink_p12_filters_future_only">השינויים חלים על פרסומים עתידיים. פרקים שכבר דולגו לא יתווספו שוב.</string>
+    <string name="brink_p12_reset_filters">איפוס מסננים</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d דק׳</item>
+        <item quantity="two">%d דק׳</item>
+        <item quantity="other">%d דק׳</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d ביום</item>
+        <item quantity="two">%d ביום</item>
+        <item quantity="other">%d ביום</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">הורד אוטומטית</string>
+    <string name="brink_p12_download_settings">הגדרות הורדה</string>
+    <string name="brink_p12_library_search_catalog">חפש בקטלוג הפודקאסטים עם אותן מילים.</string>
+    <string name="brink_p12_search_all_podcasts">חיפוש בכל הפודקאסטים</string>
+    <string name="brink_p12_search_your_library">חיפוש בספרייה שלך</string>
+    <string name="brink_p12_following_status">במעקב. %1$s</string>
+    <string name="brink_p12_alerts_on">התראות על פרקים חדשים מופעלות.</string>
+    <string name="brink_p12_alerts_off">התראות על פרקים חדשים כבויות.</string>
+    <string name="brink_p12_alerts_allow">אפשר התראות כדי לקבל עדכון על פרקים חדשים.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">טיימר שינה הוגדר לדקה אחת</item>
+        <item quantity="two">טיימר שינה הוגדר לשתי דקות</item>
+        <item quantity="other">טיימר שינה הוגדר ל-%d דקות</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">טיימר שינה הוגדר לסוף הפרק הזה</item>
+        <item quantity="two">טיימר שינה הוגדר לסוף שני פרקים</item>
+        <item quantity="other">טיימר שינה הוגדר לסוף %d פרקים</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">טיימר שינה הוגדר לסוף המקטע הזה</item>
+        <item quantity="two">טיימר שינה הוגדר לסוף שני מקטעים</item>
+        <item quantity="other">טיימר שינה הוגדר לסוף %d מקטעים</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">טיימר השינה הוארך בדקה אחת</item>
+        <item quantity="two">טיימר השינה הוארך בשתי דקות</item>
+        <item quantity="other">טיימר השינה הוארך ב-%d דקות</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">טיימר שינה כבוי</string>
+    <string name="brink_p12_now_playing_label">מושמע עכשיו: %1$s, מתוך %2$s</string>
+    <string name="brink_p12_open_full_player">פתיחת הנגן המלא</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">הועבר למיקום %1$d מתוך %2$d</item>
+        <item quantity="two">הועבר למיקום %1$d מתוך %2$d</item>
+        <item quantity="other">הועבר למיקום %1$d מתוך %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">מ-YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">מקסימום פרקים בתור ההשמעה</string>
+    <string name="brink_podcast_settings_archive_help">„העברה לארכיון של לא פעילים” סופרת את הזמן מאז שפרק הושמע, הורד או נסרק לאחרונה. „שמירת האחרונים” מעבירה לארכיון פרקים ישנים מעבר למספר הזה, ושומרת את הפרק הנוכחי, את תור ההשמעה ואת הסימניות.</string>
+    <string name="brink_p12_sleep_set_this_episode">טיימר שינה הוגדר לסוף הפרק הזה</string>
+    <string name="brink_p12_sleep_set_this_chapter">טיימר שינה הוגדר לסוף המקטע הזה</string>
+</resources>

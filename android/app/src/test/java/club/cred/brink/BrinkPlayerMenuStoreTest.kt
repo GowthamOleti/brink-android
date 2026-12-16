@@ -63,7 +63,8 @@ class BrinkPlayerMenuStoreTest {
         assertEquals(PlaybackSnapshot("next", listOf("last"), 10_000), result)
         io {
             val progress = BrinkProgress(context).snapshot()
-            assertTrue("current" in progress.completed); assertFalse("next" in progress.completed)
+            assertTrue("current" in progress.completed); assertTrue("next" in progress.completed) // Replays stay played.
+            assertTrue("next" in BrinkProgress(context).replayingIds())
             assertEquals(60_000L, progress.resumes.getValue("current").positionMs)
         }
     }

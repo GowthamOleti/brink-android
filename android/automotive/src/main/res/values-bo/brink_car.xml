@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">གུ་གུལ་དཔེ་མཛོད་ཀྱི་མཉམ་སྒྲིག་དེ་བཟོ་སྐྲུན་འདིའི་ནང་དུ་ཐོབ་མི་ཐུབ།</string>
+    <string name="brink_car_sync_description">ཁྱེད་རང་གི་ཁ་པར་ནང་དུ་ཡོད་པའི་གུ་གུལ་གྱི་རྩིས་ཁྲ་གཅིག་པ་དེ་བེད་སྤྱོད་བྱས་ནས་ཁྱེད་རང་གི་པོད་ཁཱསཊ་དང་།</string>
+    <string name="brink_car_opml_link">HTTPS OPML ཡིག་ཆ་ལ་སྦྲེལ་མཐུད།</string>
+    <string name="brink_car_section_sync">དཔེ་མཛོད་མཉམ་སྒྲིག།</string>
+    <string name="brink_car_library_load_failed">ཁྱེད་ཀྱི་དཔེ་མཛོད་ཁང་ཁ་ཕྱེ་མ་ཐུབ། སྒྲིག་སྟངས་ཁ་རྒྱབ་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།</string>
+    <string name="brink_car_search_no_results">\"%1$s\"དང་མཐུན་པའི་པོད་ཁཱསཊ་གང་ཡང་མེད།</string>
+    <string name="brink_car_search_prompt">རྗེས་སུ་འབྲང་བའི་པོད་ཁཱསཊ་འཚོལ་རོགས།</string>
+    <string name="brink_car_refresh_episodes">ལེའུ་གསར་བརྗེ།</string>
+    <string name="brink_car_library_empty">ཁྱོད་ཀྱིས་ད་དུང་པོད་ཁཱསཊ་གང་རུང་ལ་རྗེས་འདེད་བྱེད་ཀྱི་མེད། ཁ་ཤས་ཁ་སྣོན་བྱས་ནས་བརྡ་འཕྲིན་གྱི་གསལ་གཞི་ནས་བལྟ་རོགས།</string>
+    <string name="brink_car_speed">མགྱོགས་ཚད།</string>
+    <string name="brink_car_trim_silence_detail">གཏམ་བཤད་ཀྱི་བར་མཚམས་ཐུང་དུ་གཏོང་བ།</string>
+    <string name="brink_car_volume_boost">སྒྲ་ཆེ་རུ་གཏོང་བ།</string>
+    <string name="brink_car_volume_boost_detail">ལམ་གྱི་སྐད་ཅོར་ལས་སྐད་ཤུགས་ཆེ་བ།</string>
+    <string name="brink_car_show_played">འཁྲབ་ཟིན་པའི་ལེའུ་སྟོན་པ།</string>
+    <string name="brink_car_show_played_detail">པོད་ཁཱསཊ་ལ་ལྟ་སྐབས་འཁྲབ་སྟོན་བྱས་པའི་ལེའུ་ཚུད་དགོས།</string>
+    <string name="brink_car_metered_downloads">ཁ་པར་གྱི་གཞི་གྲངས་ཐོག་ཕབ་ལེན་བྱེད་པ།</string>
+    <string name="brink_car_metered_downloads_detail">ལེའུ་ཕབ་ལེན་དེ་Wi-Fiལ་བཀག་ཡོད།</string>
+    <string name="brink_car_downloads_note">ཕབ་ལེན་བྱས་པའི་ལེའུ་དེ་ཚོ་དཔེ་མཛོད་ → ཕབ་ལེན་བྱས་པའི་འོག་ལ་བརྡ་འཕྲིན་གྱི་གློག་བརྙན་ཐོག་ལ་འཆར་ནས་མཐུད་མེད་པར་རྩེད་ཐུབ།</string>
+    <string name="brink_car_notices">བརྡ་ཐོ།</string>
+    <string name="brink_car_library_notices">%1$s བརྡ་ཐོ།</string>
+    <string name="brink_car_document_load_failed">ཡིག་ཆ་འདི་མངོན་འཇུག་བྱེད་མ་ཐུབ།</string>
+    <string name="brink_car_about_version">མོ་ཊའི་ཆེད་དུ་མཐའ་མཚམས་%1$s</string>
+    <string name="brink_car_about_guest">མགྲོན་པོ་ལྟར་ཉོན་པའམ་ཡང་ན་དཔེ་མཛོད་མཉམ་སྒྲིག་ནང་ཁྱེད་ཀྱི་གུ་གུལ་རྩིས་ཁྲ་མཐུད་རོགས།</string>
+    <string name="brink_car_open_source_licences">ཁ་ཕྱེ་བའི་ཐོན་ཁུངས་ཆོག་མཆན།</string>
+</resources>

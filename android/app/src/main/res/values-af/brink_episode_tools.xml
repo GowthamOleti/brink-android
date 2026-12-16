@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Kies transkripsie</string>
+    <string name="brink_use_passage">Gebruik seleksie</string>
+    <string name="brink_passage_missing">Geen tydbepaalde transkripsie naby hierdie boekmerk nie. Maak die episodetranskripsie oop of voer die kwotasie handmatig in.</string>
+    <string name="brink_metered_paused">Afspeel onderbreek op gemete data</string>
+    <string name="brink_play_linked_clip">Speel snit · %1$s–%2$s</string>
+</resources>

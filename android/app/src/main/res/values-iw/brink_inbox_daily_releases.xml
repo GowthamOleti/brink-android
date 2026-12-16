@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">מגבלה יומית לתיבת הדואר</string>
+    <string name="brink_inbox_releases_per_day">%1$d ביום</string>
+    <string name="brink_inbox_more_daily_releases">עוד %1$d מ-%2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">הצג פחות פרסומים מ-%1$s</string>
+</resources>

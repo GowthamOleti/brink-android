@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">При стартиране</string>
+    <string name="brink_p15_open_brink_to">Отваряй Brink на</string>
+    <string name="brink_p15_open_brink_to_help">Избери първата страница, която виждаш, когато Brink се отвори.</string>
+    <string name="brink_p15_page_inbox">Входящи</string>
+    <string name="brink_p15_page_library">Библиотека</string>
+    <string name="brink_p15_page_search">Търсене</string>
+    <string name="brink_p15_inbox_search">Търси нови епизоди</string>
+    <string name="brink_p15_inbox_no_matches">Няма съвпадения</string>
+    <string name="brink_p15_inbox_no_matches_body">Опитай с друго заглавие, предаване или фраза от описанието на епизод.</string>
+    <string name="brink_p15_inbox_caught_up">Всичко е прегледано</string>
+    <string name="brink_p15_inbox_caught_up_body">Епизодите, които добавиш на опашката, завършиш или архивираш, напускат Входящи. Потърси ги в Следващи, История на слушане или Архив.</string>
+    <string name="brink_p15_inbox_check_new">Провери за нови епизоди</string>
+    <string name="brink_p15_inbox_heading_tip">Докосни заглавие, за да свиеш или разгънеш епизодите му.</string>
+    <string name="brink_p15_pill_show_first">Премести в началото</string>
+    <string name="brink_p15_pill_open_here">Направи основен във Входящи</string>
+    <string name="brink_p15_pill_hide">Скрий филтъра</string>
+    <string name="brink_p15_group_collapsed">Свито</string>
+    <string name="brink_p15_group_expanded">Разгънато</string>
+    <string name="brink_p15_group_by_genre">По жанр</string>
+    <string name="brink_p15_group_other">Други</string>
+    <string name="brink_p15_episodes_per_show">Епизоди на предаване</string>
+    <string name="brink_p15_home_layout">Оформление на Начало</string>
+    <string name="brink_p15_home_standard">Стандартно</string>
+    <string name="brink_p15_home_simple">Опростено</string>
+    <string name="brink_p15_home_standard_help">Започни с въртележката и избраните от теб раздели в Начало.</string>
+    <string name="brink_p15_home_simple_help">Започни с Продължи слушането и своите Входящи.</string>
+    <string name="brink_p15_home_simple_inbox_help">Отваряй направо своите Входящи.</string>
+    <string name="brink_p15_expected_card">Очаквани издания</string>
+    <string name="brink_p15_expected_card_help">Картата, която показва кои предавания се очакват днес. Пълният график остава в менюто на Входящи.</string>
+    <string name="brink_p15_carousel_source">Показвай във въртележката</string>
+    <string name="brink_p15_carousel_cards">Карти</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d карта</item>
+        <item quantity="other">%d карти</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Нови епизоди</string>
+    <string name="brink_p15_carousel_starred">От предаванията ти със звезда</string>
+    <string name="brink_p15_carousel_new_help">Всичко ново от предаванията, които следваш.</string>
+    <string name="brink_p15_carousel_up_next_help">Епизодите, които си добавил на опашката, в реда на възпроизвеждане.</string>
+    <string name="brink_p15_carousel_starred_help">Нови епизоди от предаванията, които слушаш най-много.</string>
+    <string name="brink_p15_carousel_empty_new">Засега няма нищо ново</string>
+    <string name="brink_p15_carousel_empty_new_body">Последвай предаване и новите му епизоди ще се появяват тук, готови за пускане.</string>
+    <string name="brink_p15_carousel_empty_up_next">Все още няма нищо на опашката</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Добави епизод на опашката и той ще се нареди тук.</string>
+    <string name="brink_p15_carousel_empty_starred">Все още няма любими</string>
+    <string name="brink_p15_carousel_empty_starred_body">Послушай някое предаване известно време и новите му епизоди ще водят тази въртележка.</string>
+    <string name="brink_p15_carousel_show_new">Покажи новите епизоди</string>
+    <string name="brink_p15_auto_added_up_next">Добавен автоматично в Следващи</string>
+    <string name="brink_p15_releases_stale">Изданията може да не са актуални</string>
+    <string name="brink_p15_releases_stale_body">Последно обновяване: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Пълно плъзгане наляво</string>
+    <string name="brink_p15_show_limits">Лимити по предаване</string>
+    <string name="brink_p15_show_limits_help">Задай на предаване собствен брой епизоди на ден.</string>
+    <string name="brink_p15_search_followed_shows">Търси в следваните предавания</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d предаване има собствен лимит</item>
+        <item quantity="other">%d предавания имат собствен лимит</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Пълното плъзгане изпълнява най-външното действие. Плъзгането надясно добавя епизода на опашката; плъзгането наляво го архивира или го отбелязва като изслушан.</string>
+    <string name="brink_p15_your_schedule">Твоят график</string>
+    <string name="brink_p15_good_morning">Добро утро</string>
+    <string name="brink_p15_good_afternoon">Добър ден</string>
+    <string name="brink_p15_good_evening">Добър вечер</string>
+    <string name="brink_p15_tomorrow">Утре</string>
+    <string name="brink_p15_next_hour">следващия час</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">следващия %d час</item>
+        <item quantity="other">следващите %d часа</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Днес излиза %1$d епизод – %2$d вече са излезли, а %3$d се очакват през %4$s.</item>
+        <item quantity="other">Днес излизат %1$d епизода – %2$d вече са излезли, а %3$d се очакват през %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Днес излиза %1$d епизод – %2$d вече са излезли, а %3$d все още се очакват.</item>
+        <item quantity="other">Днес излизат %1$d епизода – %2$d вече са излезли, а %3$d все още се очакват.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Днес се очаква %1$d епизод – още не е излязъл, очаква се през %2$s.</item>
+        <item quantity="other">Днес се очакват %1$d епизода – още никой не е излязъл, всички се очакват през %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Днес се очаква %1$d епизод – още не е излязъл.</item>
+        <item quantity="other">Днес се очакват %1$d епизода – още никой не е излязъл.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Твоят %1$d епизод, очакван днес, вече е излязъл.</item>
+        <item quantity="other">Всички %1$d епизода, очаквани днес, вече са излезли.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Утре се очаква %1$d епизод, около %2$s.</item>
+        <item quantity="other">Утре се очакват %1$d епизода, като първият е около %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Утре се очаква %1$d епизод.</item>
+        <item quantity="other">Утре се очакват %1$d епизода.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Очаква се %1$d епизод (%2$s), около %3$s.</item>
+        <item quantity="other">Очакват се %1$d епизода (%2$s), като първият е около %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Очаква се %1$d епизод (%2$s).</item>
+        <item quantity="other">Очакват се %1$d епизода (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Сега · %1$s</string>
+    <string name="brink_p15_delayed">Закъснява</string>
+    <string name="brink_p15_new_daily">Нови епизоди всеки ден</string>
+    <string name="brink_p15_usually_drops">Обикновено излиза: %1$s</string>
+    <string name="brink_p15_surprise_drop">Изненадващо издание</string>
+    <string name="brink_p15_back_after">Завръщане след пауза: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s и %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ден</item>
+        <item quantity="other">%d дни</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d месец</item>
+        <item quantity="other">%d месеца</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d година</item>
+        <item quantity="other">%d години</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Нищо не се очаква</string>
+    <string name="brink_p15_nothing_expected_on">Никое от следваните предавания обикновено не излиза в този ден (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Всеки ден</string>
+    <string name="brink_p15_cadence_every">Седмично: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Седмично</string>
+    <string name="brink_p15_cadence_biweekly">На две седмици</string>
+    <string name="brink_p15_cadence_monthly">Месечно</string>
+    <string name="brink_p15_cadence_occasional">От време на време</string>
+    <string name="brink_p15_mark_as_played">Отбележи като изслушан</string>
+    <string name="brink_p15_mark_at_the_end">В края</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Остава %d мин</item>
+        <item quantity="other">Остават %d мин</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Епизодът се смята за завършен, когато остава %d минута, за да не остане недовършен заради финалната част. Паузата никога не се брои. При епизоди под 10 минути стигат 90%% възпроизвеждане.</item>
+        <item quantity="other">Епизодът се смята за завършен, когато остават %d минути, за да не остане недовършен заради финалната част. Паузата никога не се брои. При епизоди под 10 минути стигат 90%% възпроизвеждане.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Смята се за завършен само в самия край.</string>
+    <string name="brink_p15_rewind_on_resume">Връщане назад при продължаване</string>
+    <string name="brink_p15_rewind_on_resume_help">Пусни отново малко аудио, след като си бил далеч, за да си припомниш контекста.</string>
+    <string name="brink_p15_rewind_amounts_footer">Колко се връща зависи от това колко дълго е била паузата.</string>
+    <string name="brink_p15_rewind_right_away">Веднага</string>
+    <string name="brink_p15_rewind_after_30_minutes">След 30 минути</string>
+    <string name="brink_p15_rewind_more_than_a_day">Над 24 часа</string>
+    <string name="brink_p15_rewind_none">Без</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="other">%d минути</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Показвай целия плейър, когато пуснеш нов епизод в Brink.</string>
+    <string name="brink_p15_bookmarks">Отметки</string>
+    <string name="brink_p15_one_tap_bookmark">Отметка с едно докосване</string>
+    <string name="brink_p15_one_tap_bookmark_help">Запази отметка веднага, когато докоснеш Отметка в плейъра. Докосни и задръж бутона, за да добавиш бележка.</string>
+    <string name="brink_p15_bookmark_chime">Звук при отметка</string>
+    <string name="brink_p15_bookmark_chime_help">Пускай кратък звук всеки път, когато се запази отметка.</string>
+    <string name="brink_p15_bookmark_saved">Отметката е запазена</string>
+    <string name="brink_p15_bookmark_with_note">Добави отметка с бележка</string>
+    <string name="brink_p15_download_upcoming">Изтегли предстоящите епизоди</string>
+    <string name="brink_p15_no_upcoming_downloads">Няма предстоящи епизоди за изтегляне.</string>
+    <string name="brink_p15_mark_up_next_played">Отбележи Следващи като изслушани</string>
+    <string name="brink_p15_mark_up_next_played_title">Да се отбележат ли Следващи като изслушани?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d чакащ епизод ще бъде отбелязан като изслушан и ще напусне Следващи. Можеш да възстановиш реда от История на Следващи.</item>
+        <item quantity="other">%d чакащи епизода ще бъдат отбелязани като изслушани и ще напуснат Следващи. Можеш да възстановиш реда от История на Следващи.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Отбележи всички като изслушани</string>
+    <string name="brink_p15_queue_at_speed">%1$s · при %2$s</string>
+    <string name="brink_p15_history_search">Търси епизоди и предавания</string>
+    <string name="brink_p15_history_all">Всички</string>
+    <string name="brink_p15_history_in_progress">Започнати</string>
+    <string name="brink_p15_history_played">Изслушани</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Сортирай</string>
+    <string name="brink_p15_history_sort_recent">Първо най-новите</string>
+    <string name="brink_p15_history_sort_oldest">Първо най-старите</string>
+    <string name="brink_p15_history_sort_show">Име на предаването</string>
+    <string name="brink_p15_history_sort_length">Продължителност на епизода</string>
+    <string name="brink_p15_history_this_week">По-рано тази седмица</string>
+    <string name="brink_p15_history_this_month">Този месец</string>
+    <string name="brink_p15_history_percent_listened">Изслушани %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Няма започнати епизоди</string>
+    <string name="brink_p15_history_none_played">Няма изслушани епизоди</string>
+    <string name="brink_p15_history_show_all">Покажи всички</string>
+    <string name="brink_p15_history_remove_selected">Премахни от историята</string>
+    <string name="brink_p15_history_remove_detail">Запазените места, отбелязванията като изслушани и статистиката за слушане остават.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Да се премахне ли %d епизод от историята?</item>
+        <item quantity="other">Да се премахнат ли %d епизода от историята?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Премахни %d епизод</item>
+        <item quantity="other">Премахни %d епизода</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Скорошна активност</string>
+    <string name="brink_p15_stats_share">Сподели статистиката</string>
+    <string name="brink_p15_privacy_permissions">Разрешения за Brink в настройките на Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Известия, хранилище и друг достъп</string>
+    <string name="brink_p15_privacy_how_title">Как Brink обработва данните</string>
+    <string name="brink_p15_privacy_no_tracking">Без проследяване между приложенията</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink не те проследява в приложенията или уебсайтовете на други компании.</string>
+</resources>

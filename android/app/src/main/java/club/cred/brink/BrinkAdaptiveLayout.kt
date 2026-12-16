@@ -27,9 +27,10 @@ internal data class BrinkShellLayout(
 internal enum class BrinkPlayerLayout { Stacked, CompactLandscape, ReadingPane, Book, Tabletop }
 
 internal object BrinkAdaptivePolicy {
+    const val COMPACT_RAIL_WIDTH = 64f
     /** Measured inside the shell; sidebar and hinge have already consumed their width. */
     fun settingsTwoPane(contentWidth: Float, contentHeight: Float): Boolean =
-        contentWidth >= 760f && contentHeight >= 420f
+        contentWidth >= 760f && contentHeight >= 480f
 
     fun singlePane(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkPaneInsets {
         val split = fold?.split(width, height, rtl) ?: return BrinkPaneInsets()
@@ -86,7 +87,8 @@ internal object BrinkAdaptivePolicy {
         // Tab pages get the sidebar from an unfolded book up; show pages pass [hideNavigation] and use the window.
         return when {
             usableWidth >= 840f && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Sidebar, 232f, paneInsets = pane)
-            usableWidth >= 600f && usableHeight >= 240f -> BrinkShellLayout(BrinkNavigation.Rail, 96f, paneInsets = pane)
+            usableWidth >= 600f && usableHeight in 240f..<480f -> BrinkShellLayout(BrinkNavigation.Rail, COMPACT_RAIL_WIDTH, paneInsets = pane)
+            usableWidth >= 600f && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Rail, 96f, paneInsets = pane)
             else -> BrinkShellLayout(BrinkNavigation.Bottom, paneInsets = pane)
         }
     }
@@ -105,4 +107,13 @@ internal object BrinkAdaptivePolicy {
             else -> BrinkPlayerLayout.Stacked
         }
     }
+}
+
+/** Use the current app window, including in split screen and freeform windows. */
+@androidx.compose.runtime.Composable
+internal fun brinkWindowSizeDp(): androidx.compose.ui.unit.IntSize {
+    val pixels = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    return androidx.compose.ui.unit.IntSize(
+        java.lang.Math.round(pixels.width / density), java.lang.Math.round(pixels.height / density))
 }

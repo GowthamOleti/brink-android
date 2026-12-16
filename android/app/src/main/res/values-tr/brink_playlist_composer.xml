@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Türler</string>
+    <string name="brink_composer_search_genres">Türlerde ara</string>
+    <string name="brink_composer_edit">Çalma listesini düzenle</string>
+    <string name="brink_composer_on">Açık</string>
+    <string name="brink_playlist_under_an_hour">1 saatten kısa</string>
+</resources>

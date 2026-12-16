@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
 import androidx.activity.compose.BackHandler
@@ -10,7 +10,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.*
@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -58,7 +57,8 @@ private val playbackDraftSaver = listSaver<PlaybackSheetDraft, Any>(
             values.addAll(listOf(
                 show.customPlayback, show.speed, show.trimMode.name, show.skipSilence, show.volumeBoost,
                 show.customSkipIntervals, show.skipBackSeconds, show.skipForwardSeconds, show.skipIntroSeconds,
-                show.skipOutroSeconds, show.resumeRewind,
+                show.skipOutroSeconds, show.resumeRewind, show.resumeRewindOff,
+                show.headphonePrevious?.name.orEmpty(), show.headphoneNext?.name.orEmpty(),
             ))
         }
         values
@@ -87,6 +87,9 @@ private val playbackDraftSaver = listSaver<PlaybackSheetDraft, Any>(
                 skipIntroSeconds = values[16] as Int,
                 skipOutroSeconds = values[17] as Int,
                 resumeRewind = values[18] as Boolean,
+                resumeRewindOff = values[19] as Boolean,
+                headphonePrevious = BrinkHeadphoneAction.entries.firstOrNull { it.name == values[20] },
+                headphoneNext = BrinkHeadphoneAction.entries.firstOrNull { it.name == values[21] },
             ),
         )
     },
@@ -108,7 +111,8 @@ internal fun BrinkPlaybackSettingsSheet(
     var draft by rememberSaveable(showId, stateSaver = playbackDraftSaver) { mutableStateOf(original) }
     var editPodcast by rememberSaveable(showId) {
         mutableStateOf(original.podcast?.let {
-            it.customPlayback || it.hasCustomSkipIntervals || it.skipIntroSeconds > 0 || it.skipOutroSeconds > 0 || it.resumeRewind
+            it.customPlayback || it.hasCustomSkipIntervals || it.skipIntroSeconds > 0 || it.skipOutroSeconds > 0 ||
+                it.resumeRewindMode != BrinkShowOverride.Default || it.headphonePrevious != null || it.headphoneNext != null
         } == true)
     }
     var committing by remember { mutableStateOf(false) }
@@ -125,13 +129,13 @@ internal fun BrinkPlaybackSettingsSheet(
             BrinkPlaybackModalSheet(
                 stringResource(R.string.brink_ui_playback_settings_b62622),
                 onDismiss,
-                centeredTitle = true,
+                headerIcon = BrinkSymbols.Tune,
                 itemSpacing = BrinkSpacing.space200,
                 listState = listState,
                 edgeToEdge = true,
                 fullHeight = true,
                 floatingActions = { dismiss ->
-                    BrinkPlaybackApplyToolbar(canEdit && draft != original, onCancel = dismiss, onApply = {
+                    BrinkSheetApplyToolbar(canEdit && draft != original, onCancel = dismiss, onApply = {
                         if (!committing) {
                             committing = true
                             feedback(BrinkHaptic.Confirm)
@@ -204,7 +208,7 @@ internal fun LazyListScope.brinkDefaultPlaybackSections(
     update: ((BrinkPlaybackSettings) -> BrinkPlaybackSettings) -> Unit,
 ) {
     item("audio") {
-        BrinkSettingsSection(stringResource(R.string.brink_playback_audio), bottomSpacing = bottomSpacing) {
+        BrinkSettingsSection(stringResource(R.string.brink_playback_audio), bottomSpacing = bottomSpacing, icon = BrinkSymbols.GraphicEq) {
             BrinkPlaybackAudioControls(settings.speed, settings.trimMode, settings.volumeBoost, enabled,
                 onSpeed = { speed -> update { it.copy(speed = speed) } },
                 onTrim = { trim -> update { it.copy(trimMode = trim) } },
@@ -212,7 +216,7 @@ internal fun LazyListScope.brinkDefaultPlaybackSections(
         }
     }
     item("skip") {
-        BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), bottomSpacing = bottomSpacing) {
+        BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), bottomSpacing = bottomSpacing, icon = BrinkSymbols.SkipNext) {
             BrinkPlaybackSkipControls(settings.skipBackSeconds, settings.skipForwardSeconds, enabled,
                 onBack = { seconds -> update { it.copy(skipBackSeconds = seconds) } },
                 onForward = { seconds -> update { it.copy(skipForwardSeconds = seconds) } })
@@ -273,7 +277,7 @@ internal fun LazyListScope.brinkPodcastPlaybackSections(
         }
     }
     item("episode-boundaries") {
-        BrinkSettingsSection(stringResource(R.string.brink_playback_episode_boundaries), bottomSpacing = 0.dp) {
+        BrinkSettingsSection(stringResource(R.string.brink_playback_episode_boundaries), bottomSpacing = BrinkSpacing.space0, icon = BrinkSymbols.Schedule) {
             val resources = androidx.compose.ui.platform.LocalResources.current
             val label: (Int) -> String = { seconds ->
                 if (seconds == 0) "Off" else resources.getString(R.string.brink_playback_seconds, seconds)
@@ -288,14 +292,43 @@ internal fun LazyListScope.brinkPodcastPlaybackSections(
                 stringResource(R.string.brink_ui_skip_outro_dda00e), preferences.skipOutroSeconds, outro, label, enabled,
                 leading = { seconds -> BrinkSettingsGlyph(Icons.AutoMirrored.Filled.Logout, MaterialShapes.Sunny, 0, turn = -outro.indexOf(seconds) * 20f) },
             ) { seconds -> update { it.copy(skipOutroSeconds = seconds) } }
-            BrinkSettingsSwitch(
-                stringResource(R.string.brink_playback_resume_rewind),
-                stringResource(R.string.brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382),
-                preferences.resumeRewind,
-                enabled,
+            // iPhone: Default follows Settings › Playback › Rewind on Resume; On or Off holds for this show only.
+            BrinkSettingsSegmentedChoice(
+                stringResource(R.string.brink_playback_resume_rewind), preferences.resumeRewindMode, BrinkShowOverride.entries,
+                { mode -> when (mode) {
+                    BrinkShowOverride.Default -> resources.getString(R.string.brink_p15_show_default)
+                    BrinkShowOverride.On -> resources.getString(R.string.brink_p15_show_on)
+                    BrinkShowOverride.Off -> resources.getString(R.string.brink_p15_show_off)
+                } }, enabled,
                 leading = { BrinkSettingsGlyph(Icons.Default.History, MaterialShapes.Cookie4Sided, 3) },
-            ) { rewind -> update { it.copy(resumeRewind = rewind) } }
+            ) { mode -> update { it.withResumeRewind(mode) } }
+            Text(stringResource(if (global.intelligentResumption) R.string.brink_p15_show_rewind_default_on else R.string.brink_p15_show_rewind_default_off),
+                Modifier.padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space200),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+    item("show-headphones") { BrinkShowHeadphoneSettings(preferences, global, enabled, update) }
+}
+
+/** iPhone show Headphone Controls (Brink+): what the previous and next buttons do while this show plays. */
+@Composable
+private fun BrinkShowHeadphoneSettings(
+    preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, enabled: Boolean,
+    update: ((BrinkShowPreferences) -> BrinkShowPreferences) -> Unit,
+) {
+    val paywall = LocalBrinkPlusPaywall.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val options = listOf<BrinkHeadphoneAction?>(null) + BrinkHeadphoneAction.entries
+    val names = BrinkHeadphoneAction.entries.associateWith { brinkUiLabel(brinkHeadphoneActionLabel(it)) }
+    fun label(action: BrinkHeadphoneAction?, fallback: BrinkHeadphoneAction): String =
+        if (action == null) resources.getString(R.string.brink_p15_show_default_value, names.getValue(fallback)) else names.getValue(action)
+    fun allowed(action: BrinkHeadphoneAction?) = action == null || brinkPlusAllows(paywall, BrinkPlusFeature.PlaybackEffects)
+    BrinkSettingsSection(stringResource(R.string.brink_ui_headphone_controls_47293c),
+        stringResource(R.string.brink_p15_show_headphones_help), bottomSpacing = 0.dp) {
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_previous_button_45460c), preferences.headphonePrevious, options,
+            { label(it, global.headphonePrevious) }, enabled) { action -> if (allowed(action)) update { it.copy(headphonePrevious = action) } }
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_next_button_415c1d), preferences.headphoneNext, options,
+            { label(it, global.headphoneNext) }, enabled) { action -> if (allowed(action)) update { it.copy(headphoneNext = action) } }
     }
 }
 
@@ -364,12 +397,12 @@ internal fun BrinkHeadphoneSettings(
         stringResource(R.string.brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da),
         bottomSpacing = bottomSpacing,
     ) {
-        BrinkSettingsSegmentedChoice(
+        BrinkSettingsChoice(
             stringResource(R.string.brink_ui_previous_button_45460c),
             settings.headphonePrevious, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
             leading = { BrinkSettingsGlyph(Icons.Default.SkipPrevious, MaterialShapes.Cookie9Sided, 2) },
         ) { action -> update { it.copy(headphonePrevious = action) } }
-        BrinkSettingsSegmentedChoice(
+        BrinkSettingsChoice(
             stringResource(R.string.brink_ui_next_button_415c1d),
             settings.headphoneNext, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
             leading = { BrinkSettingsGlyph(Icons.Default.SkipNext, MaterialShapes.Cookie9Sided, 3) },
@@ -433,11 +466,7 @@ internal fun BrinkPlayerSettingsSegments(
                     )
                 }
             }
-        } else Row(
-            Modifier.fillMaxWidth().selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        } else {
             val playerSelection = LocalBrinkPlayerSelectedTones.current
             val colors = FilledTonalToggleButtonDefaults.colors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -445,21 +474,17 @@ internal fun BrinkPlayerSettingsSegments(
                 checkedContainerColor = playerSelection?.fill ?: MaterialTheme.colorScheme.primary,
                 checkedContentColor = playerSelection?.ink ?: MaterialTheme.colorScheme.onPrimary,
             )
-            labels.forEachIndexed { index, label ->
+            BrinkConnectedRow(labels.size, Modifier.selectableGroup()) { index, segment ->
+                val label = labels[index]
                 val isSelected = selected == index
-                val shapes = when (index) {
-                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                }
                 FilledTonalToggleButton(
                     checked = isSelected,
                     onCheckedChange = { choose(index) },
                     enabled = enabled(index),
-                    shapes = shapes,
+                    shapes = segment.shapes, interactionSource = segment.source,
                     colors = colors,
                     contentPadding = PaddingValues(horizontal = BrinkSpacing.space100, vertical = BrinkSpacing.space50),
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                    modifier = segment.modifier.heightIn(min = 48.dp).semantics {
                         role = Role.RadioButton
                         this.selected = isSelected
                     },
@@ -493,7 +518,7 @@ private fun Modifier.brinkSheetMaxHeight(fraction: Float) = layout { measurable,
  */
 @Composable
 internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
-    centeredTitle: Boolean = false,
+    headerIcon: ImageVector? = null,
     itemSpacing: Dp = 0.dp,
     listState: LazyListState = rememberLazyListState(),
     onBack: (() -> Unit)? = null,
@@ -503,8 +528,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
     fullHeight: Boolean = false,
     content: LazyListScope.(dismiss: () -> Unit) -> Unit) {
     val folded = LocalBrinkFoldingFeature.current != null
-    val compactHeight = LocalConfiguration.current.screenHeightDp < 480
-    val feedback = LocalBrinkFeedback.current
+    val compactHeight = brinkWindowSizeDp().height < 480
     val fill = folded || compactHeight
     BrinkSheet(onDismiss, contentWindowInsets = if (edgeToEdge) BrinkEdgeToEdgeSheetInsets else BrinkDefaultSheetInsets) { dismiss ->
         if (onBack != null) BackHandler(onBack = onBack)
@@ -513,39 +537,13 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
             fullHeight -> Modifier.fillMaxHeight(.88f)
             else -> Modifier.brinkSheetMaxHeight(.88f)
         }
+        // In phone landscape even a single field can fill the space above the keyboard.
+        val typing = compactHeight && WindowInsets.isImeVisible
         Column(Modifier.fillMaxWidth().then(height)) {
-            if (centeredTitle) {
-                CenterAlignedTopAppBar(
-                    title = { Text(title, style = MaterialTheme.typography.titleLargeEmphasized, textAlign = TextAlign.Center) },
-                    navigationIcon = {
-                        if (onBack != null) {
-                            FilledTonalIconButton(
-                                onClick = onBack,
-                                modifier = Modifier.padding(start = BrinkSpacing.space200),
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
-                            }
-                        }
-                    },
-                    actions = {
-                        FilledTonalIconButton(
-                            onClick = { feedback(BrinkHaptic.Press); dismiss() },
-                            modifier = Modifier.padding(end = BrinkSpacing.space200),
-                            shapes = IconButtonDefaults.shapes(),
-                        ) {
-                            Icon(Icons.Default.Close, stringResource(R.string.brink_adaptive_close_sheet))
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
-                    windowInsets = WindowInsets(0, 0, 0, 0),
-                )
-            } else {
-                BrinkSheetHeader(title, dismiss)
-            }
+            if (!typing) BrinkSheetHeader(title, dismiss, headerIcon = headerIcon, onBack = onBack)
             val density = LocalDensity.current
             var actionsHeight by remember(floatingActions != null) { mutableIntStateOf(0) }
-            val actionsInset = with(density) { actionsHeight.toDp() }
+            val actionsInset = if (typing) 0.dp else with(density) { actionsHeight.toDp() }
             // Edge to edge, rows scroll behind the navigation bar and the floating actions to the screen's edge.
             // A folded window hosts the sheet as a page that already pads the bar.
             val navigationInset = if (edgeToEdge && !folded)
@@ -562,7 +560,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                 // Rows that scroll under the header end at a hairline instead of a hard cut.
                 HorizontalDivider(Modifier.align(Alignment.TopCenter).graphicsLayer { alpha = dividerAlpha },
                     color = MaterialTheme.colorScheme.outlineVariant)
-                if (floatingActions != null) {
+                if (!typing && floatingActions != null) {
                     // The actions sit on solid sheet colour; only the space above them fades, so a disabled
                     // (translucent) button never shows the rows scrolling behind it.
                     val sheet = MaterialTheme.colorScheme.surfaceContainerLow
@@ -595,12 +593,15 @@ internal fun brinkTrimModeLabel(mode: BrinkTrimMode): String = when (mode) {
 }
 internal fun brinkHeadphoneActionLabel(action: BrinkHeadphoneAction): String = when (action) {
     BrinkHeadphoneAction.SkipBack -> "Skip back"; BrinkHeadphoneAction.SkipForward -> "Skip forward"; BrinkHeadphoneAction.AddBookmark -> "Add bookmark"
+    BrinkHeadphoneAction.PreviousChapter -> "Previous chapter"; BrinkHeadphoneAction.NextChapter -> "Next chapter"
+    BrinkHeadphoneAction.PlayPause -> "Play or pause"; BrinkHeadphoneAction.Download -> "Download"
+    BrinkHeadphoneAction.PlayNext -> "Play next"; BrinkHeadphoneAction.Nothing -> "Do nothing"
 }
 internal fun brinkPlaybackSpeedLabel(speed: Float): String = String.format(Locale.ROOT, if (kotlin.math.abs(speed * 10 - (speed * 10).roundToInt()) < .01f) "%.1f×" else "%.2f×", speed)
 
 /** Connected controls float over the list; the sheet reserves their measured height. */
 @Composable
-private fun BrinkPlaybackApplyToolbar(enabled: Boolean, onCancel: () -> Unit, onApply: () -> Unit) {
+internal fun BrinkSheetApplyToolbar(enabled: Boolean, onCancel: () -> Unit, onApply: () -> Unit) {
     val sources = remember { List(2) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
     val feedback = LocalBrinkFeedback.current
     val cancel = { feedback(BrinkHaptic.Press); onCancel() }

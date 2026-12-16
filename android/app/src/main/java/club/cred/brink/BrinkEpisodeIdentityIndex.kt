@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.core.database.sqlite.transaction
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -47,8 +48,7 @@ internal class BrinkEpisodeIdentityIndex private constructor(
     private fun append(page: List<Identity>, startOrdinal: Long) {
         require(page.size <= 128) { "Episode identities must be read in bounded pages" }
         check()
-        database.beginTransaction()
-        try {
+        database.transaction {
             page.forEachIndexed { index, episode ->
                 check()
                 val ordinal = startOrdinal + index
@@ -58,8 +58,7 @@ internal class BrinkEpisodeIdentityIndex private constructor(
                 if (upgraded != episode.audio) addKey(0, upgraded, ordinal, episode.id)
                 addKey(1, episode.guid, ordinal, episode.id)
             }
-            database.setTransactionSuccessful()
-        } finally { database.endTransaction() }
+        }
         budget()
     }
     /** A global earliest match outranks any local-window match, whether by audio or GUID. */
@@ -86,11 +85,9 @@ internal class BrinkEpisodeIdentityIndex private constructor(
     fun fingerprintIncluding(ids: Sequence<String>): String {
         check()
         var count = 0
-        database.beginTransaction()
-        try {
+        database.transaction {
             ids.forEach { id -> check(); addId(id); if (++count % 128 == 0) budget() }
-            database.setTransactionSuccessful()
-        } finally { database.endTransaction() }
+        }
         budget()
         return fingerprint()
     }

@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.annotation.StringRes
@@ -71,7 +73,7 @@ internal class BrinkPlusAccessStore(private val locks: Boolean) {
         if (!checked && !active) return
         if (play == active) return
         play = active
-        prefs?.edit()?.putBoolean(PLAY, active)?.apply()
+        prefs?.edit { putBoolean(PLAY, active) }
         publish()
     }
 
@@ -79,7 +81,7 @@ internal class BrinkPlusAccessStore(private val locks: Boolean) {
     fun reportApple(active: Boolean?) {
         if (active == null || apple == active) return
         apple = active
-        prefs?.edit()?.putBoolean(APPLE, active)?.apply()
+        prefs?.edit { putBoolean(APPLE, active) }
         publish()
     }
 

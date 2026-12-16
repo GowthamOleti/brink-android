@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archivéiert all gelauschtert Episoden am gespäicherte Katalog vun %1$s. Offline-Kopien an ustoend Entréeë vun der Warteschlaang gi geläscht. Déi aktuell Episod, Favoritten, Lieszeechen an de Lauschterverlaf bleiwen erhalen.</string>
     <string name="brink_ui_archive_selected_d70bea">Auswiel archivéieren</string>
     <string name="brink_ui_archived_eddc81">Archivéiert</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Um Limit kann Als Nächst spillen eng Méi spéit spillen-Verëffentlechung aus dem selwechten Update ersetzen. Episoden, déi schonn an Up Next sinn, bleiwen an der Warteschlaang.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Um Limit kann „Als Nächst spillen“ eng „Als Lescht spillen“-Episod aus der selwechter Aktualiséierung ersetzen. Episoden, déi schonn an Up Next sinn, bleiwen an der Schlaang.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio a Video</string>
     <string name="brink_ui_audio_only_bdba76">Nëmmen Audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatesch Downloads sinn an den Astellungen → Downloads ausgeschalt; schalt se un, fir dass dat funktionéiert.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">D’Astellunge fir déi automatesch Warteschlaang sinn net verfügbar, während d’Bibliothéik lued oder restauréiert gëtt.</string>
     <string name="brink_ui_available_offline_3e5798">Offline verfügbar</string>
-    <string name="brink_ui_best_day_16161d">Beschten Dag: %1$s</string>
     <string name="brink_ui_black_b406fb">Schwaarz</string>
     <string name="brink_ui_bookmark_441da1">Lieszeechen</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Aktuell Positioun als Lieszeechen späicheren</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultur a Konscht</string>
     <string name="brink_ui_current_folder_5aeab2">Aktuellen Dossier</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Wiedergabgeschwindegkeet wiesselen</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Deeglecht Lauschteren an de leschten 30 Deeg</string>
     <string name="brink_ui_dark_ae1ef0">Donkel</string>
     <string name="brink_ui_date_followed_462d1d">Datum vum Verfollegen</string>
     <string name="brink_ui_days_listened_817604">Deeg gelauschtert</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Verstoppt Sendungen</string>
     <string name="brink_ui_hide_transcript_53025e">Transkriptioun verstoppen</string>
     <string name="brink_ui_ideas_interviews_6a9add">Iddien an Interviewen</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s am Ganzen</string>
     <string name="brink_ui_in_up_next_102205">An Up Next</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">An Up Next. Aus Up Next ewechhuelen</string>
-    <string name="brink_ui_inactive_episodes_010081">Inaktiv Episoden</string>
     <string name="brink_ui_inbox_options_2cfaa5">Inbox-Optiounen</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Enthält all verfollegt Sendungen</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro an Outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Wiedergab gestoppt · tippt op Spillen, fir et nach eng Kéier ze probéieren</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Gelauschtert Episoden sinn ënner Ofgeschloss.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Gelauschtert Episoden sinn ënner Ofgeschloss, archivéiert ënner Archivéiert.</string>
-    <string name="brink_ui_played_episodes_fcf595">Gelauschtert Episoden</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Player a Mini-Player</string>
     <string name="brink_ui_playing_298c39">Spillt</string>
     <string name="brink_ui_playing_now_885700">Spillt elo</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Virum Kapitel 1 · %1$d Kapitel</item>
         <item quantity="other">Virum Kapitel 1 · %1$d Kapitelen</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d Dag gelauschtert · beschten Dag: %2$s</item>
-        <item quantity="other">%1$d Deeg gelauschtert · beschten Dag: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d Download läschen · %2$s</item>
         <item quantity="other">%1$d Downloads läschen · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Späichert déi neist net gelauschtert Episod (%1$d) vu(n) %2$s fir Offline-Lauschteren. Downloads follegen Ärer Astellung fir mobil Daten.</item>
         <item quantity="other">Späichert déi neist %1$d net gelauschtert Episoden vu(n) %2$s fir Offline-Lauschteren. Downloads follegen Ärer Astellung fir mobil Daten.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Éischt %1$d auswielen</item>
-        <item quantity="other">Éischt %1$d auswielen</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Déi éischt Episod (%1$d) vun %2$d gëtt gewisen.</item>

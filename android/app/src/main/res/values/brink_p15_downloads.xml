@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iPhone parity (15 Dec): automatic downloads, automatic cleanup and storage. English only for now. -->
+<resources>
+    <string name="brink_p15_dl_all_followed">All followed shows</string>
+    <string name="brink_p15_dl_all_followed_help">Include shows you follow later. Turn off individual shows in Choose shows or Show Settings. Applies only to this device.</string>
+    <string name="brink_p15_dl_choose_shows">Choose shows</string>
+    <plurals name="brink_p15_dl_shows_auto">
+        <item quantity="one">%d show downloads automatically</item>
+        <item quantity="other">%d shows download automatically</item>
+    </plurals>
+    <string name="brink_p15_dl_on_follow">Download on follow</string>
+    <string name="brink_p15_dl_off">Off</string>
+    <string name="brink_p15_dl_latest_episode">Latest episode</string>
+    <plurals name="brink_p15_dl_latest_n">
+        <item quantity="one">Latest %d episode</item>
+        <item quantity="other">Latest %d episodes</item>
+    </plurals>
+    <string name="brink_p15_dl_no_followed">No followed shows</string>
+    <string name="brink_p15_dl_no_followed_body">Follow shows to download their new episodes automatically.</string>
+    <string name="brink_p15_dl_none_auto">No auto-downloads</string>
+    <string name="brink_p15_dl_none_auto_body">Turn on a show below to save its new episodes for offline listening.</string>
+    <string name="brink_p15_dl_add_to_up_next">Add downloads to Up Next</string>
+    <string name="brink_p15_dl_add_to_up_next_help">Add finished automatic downloads to the end of Up Next. Only unplayed episodes from the last 14 days.</string>
+
+    <string name="brink_p15_dl_cleanup">Automatic cleanup</string>
+    <string name="brink_p15_dl_cleanup_help">Applies to automatic downloads. Episodes that are playing, in Up Next, liked or bookmarked are kept.</string>
+    <string name="brink_p15_dl_delete_after_listening">Delete automatic downloads after listening</string>
+    <string name="brink_p15_dl_delete_after">Delete after</string>
+    <string name="brink_p15_dl_never">Never</string>
+    <plurals name="brink_p15_dl_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="brink_p15_dl_keep_at_most">Keep at most</string>
+    <plurals name="brink_p15_dl_downloads_count">
+        <item quantity="one">%d download</item>
+        <item quantity="other">%d downloads</item>
+    </plurals>
+    <string name="brink_p15_dl_storage_limit">Automatic download storage</string>
+    <string name="brink_p15_dl_storage_limit_help">When a limit is reached, automatic downloads wait until you remove some or raise the limit.</string>
+
+    <string name="brink_p15_dl_wait_wifi">Auto-download is waiting for Wi-Fi</string>
+    <string name="brink_p15_dl_wait_charge">Auto-download is waiting for the phone to charge</string>
+    <string name="brink_p15_dl_wait_data_saver">Auto-download paused: Data Saver</string>
+    <string name="brink_p15_dl_wait_storage">Auto-download is waiting for storage space</string>
+    <string name="brink_p15_dl_wait_full">Offline storage is full. Remove downloads or increase the storage limit.</string>
+    <plurals name="brink_p15_dl_wait_retry">
+        <item quantity="one">Auto-download will retry: %d</item>
+        <item quantity="other">Auto-download will retry: %d</item>
+    </plurals>
+    <string name="brink_p15_dl_wait_battery_saver">Auto-download paused: Battery Saver</string>
+    <string name="brink_p15_dl_wait_background">Background use is restricted for Brink, so auto-download runs only while Brink is open</string>
+    <string name="brink_p15_dl_wait_refresh_off">Background refresh is off, so new episodes download only while Brink is open</string>
+
+    <string name="brink_p15_dl_storage_almost_full">Storage is almost full</string>
+    <string name="brink_p15_dl_storage_almost_full_body">Only %1$s is free. Remove downloads to make room.</string>
+    <string name="brink_p15_dl_clean_up">Clean up</string>
+    <string name="brink_p15_dl_storage_low_title">Less than 1 GB free</string>
+    <string name="brink_p15_dl_storage_low_body">Downloads may fail until you free up space on this phone.</string>
+    <string name="brink_p15_dl_over_limit_title">Automatic downloads are at the storage limit</string>
+    <string name="brink_p15_dl_over_limit_body">New automatic downloads wait until you remove some or raise the limit.</string>
+
+    <string name="brink_p15_dl_overview">Overview</string>
+    <string name="brink_p15_dl_overview_downloads">Downloads %1$s</string>
+    <string name="brink_p15_dl_overview_streaming">Streaming cache %1$s</string>
+    <string name="brink_p15_dl_overview_artwork">Artwork %1$s</string>
+    <string name="brink_p15_dl_overview_free">Free %1$s</string>
+    <string name="brink_p15_dl_saved_episodes">Saved episodes</string>
+    <string name="brink_p15_dl_count_size">%1$d · %2$s</string>
+    <plurals name="brink_p15_dl_ready_offline">
+        <item quantity="one">%d ready offline</item>
+        <item quantity="other">%d ready offline</item>
+    </plurals>
+    <plurals name="brink_p15_dl_unavailable">
+        <item quantity="one">%d file unavailable</item>
+        <item quantity="other">%d files unavailable</item>
+    </plurals>
+    <string name="brink_p15_dl_leftovers">Remove leftover audio files</string>
+    <string name="brink_p15_dl_leftovers_none">No leftover files</string>
+    <string name="brink_p15_dl_leftovers_checking">Checking…</string>
+    <plurals name="brink_p15_dl_leftovers_detail">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+    <string name="brink_p15_dl_leftovers_title">Remove leftover audio files?</string>
+    <plurals name="brink_p15_dl_leftovers_body">
+        <item quantity="one">%1$d audio file (%2$s) in Brink\'s download folder isn\'t linked to any episode. Run Fix downloads first if a download is missing.</item>
+        <item quantity="other">%1$d audio files (%2$s) in Brink\'s download folder aren\'t linked to any episode. Run Fix downloads first if a download is missing.</item>
+    </plurals>
+    <string name="brink_p15_dl_remove">Remove</string>
+    <plurals name="brink_p15_dl_leftovers_removed">
+        <item quantity="one">Removed %d leftover file</item>
+        <item quantity="other">Removed %d leftover files</item>
+    </plurals>
+
+    <string name="brink_p15_dl_remove_title">Remove download?</string>
+    <string name="brink_p15_dl_remove_body">The offline copy of “%1$s” will be deleted. You can download it again.</string>
+    <string name="brink_p15_dl_clear_streaming_title">Clear streaming cache?</string>
+    <string name="brink_p15_dl_clear_streaming_body">Temporary audio saved while streaming will be deleted. Your downloads stay.</string>
+    <string name="brink_p15_dl_clear_artwork_title">Clear artwork cache?</string>
+    <string name="brink_p15_dl_clear_artwork_body">Artwork downloads again as you browse.</string>
+    <string name="brink_p15_dl_clear">Clear</string>
+</resources>

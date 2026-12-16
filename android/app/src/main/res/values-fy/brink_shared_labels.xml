@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Nije ôflevering warskôgings</string>
+    <string name="brink_p15_au_alerts">Nije ôflevering warskôgings</string>
+    <string name="brink_p15_au_links_title">Ôfleveringslimiten en keppelings</string>
+    <string name="brink_p15_au_bedtime_not_now">Net no</string>
+    <string name="brink_p15_au_folder_restore">Weromsette</string>
+    <string name="brink_p15_ex_walk_1_title">Wolkom by Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Haadstikken</string>
+    <string name="brink_p15_ex_walk_next">Folgjende</string>
+    <string name="brink_p15_ex_walk_done">Begjin te harkjen</string>
+    <string name="brink_p15_ex_walk_skip">Oerslaan</string>
+    <string name="brink_p15_ex_walk_page">Side %1$d fan %2$d</string>
+    <string name="brink_p15_ex_tap_play">Ofspylje</string>
+    <string name="brink_p15_ex_compact">Kompakte ôfleveringskaarten</string>
+    <string name="brink_p15_ex_preview">Foarbyld</string>
+    <string name="brink_p15_ex_whats_new_unread">Nij</string>
+    <string name="brink_p15_ex_topic_home">Thús</string>
+    <string name="brink_p15_ex_topic_up_next">Wachtrige</string>
+    <string name="brink_p15_ex_topic_library">Biblioteek</string>
+    <string name="brink_p15_ex_topic_search">Sykje</string>
+    <string name="brink_p15_ex_search_settings">Ynstellings</string>
+    <string name="brink_p15_un_expanded">Útklappe</string>
+    <string name="brink_p15_un_collapsed">Ynklappe</string>
+    <string name="brink_p15_un_like">Leuk fine</string>
+    <string name="brink_settings_reminders">Listening herinneringen</string>
+</resources>

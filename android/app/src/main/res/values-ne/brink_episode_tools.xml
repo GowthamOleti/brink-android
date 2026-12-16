@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ट्रान्सक्रिप्ट खण्ड छान्नुहोस्</string>
+    <string name="brink_use_passage">चयन प्रयोग गर्नुहोस्</string>
+    <string name="brink_passage_missing">यस बुकमार्कको नजिक कुनै समयबद्ध ट्रान्सक्रिप्ट छैन। एपिसोड ट्रान्सक्रिप्ट खोल्नुहोस् वा म्यानुअल रूपमा उद्धरण प्रविष्ट गर्नुहोस्।</string>
+    <string name="brink_metered_paused">मापन गरिएको डेटामा प्लेब्याक रोकियो</string>
+    <string name="brink_play_linked_clip">क्लिप बजाउनुहोस् · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಪ್ಯಾಸೇಜ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="brink_use_passage">ಆಯ್ಕೆಯನ್ನು ಬಳಸಿ</string>
+    <string name="brink_passage_missing">ಈ ಬುಕ್‌ಮಾರ್ಕ್ ಬಳಿ ಯಾವುದೇ ಸಮಯದ ಪ್ರತಿಲೇಖನವಿಲ್ಲ. ಸಂಚಿಕೆ ಪ್ರತಿಲೇಖನವನ್ನು ತೆರೆಯಿರಿ ಅಥವಾ ಉಲ್ಲೇಖವನ್ನು ಹಸ್ತಚಾಲಿತವಾಗಿ ನಮೂದಿಸಿ.</string>
+    <string name="brink_metered_paused">ಮೀಟರ್ ಮಾಡಲಾದ ಡೇಟಾದಲ್ಲಿ ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="brink_play_linked_clip">ಕ್ಲಿಪ್ ಪ್ಲೇ ಮಾಡಿ · %1$s–%2$s</string>
+</resources>

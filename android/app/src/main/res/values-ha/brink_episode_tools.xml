@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Zaɓi hanyar rubutu</string>
+    <string name="brink_use_passage">Yi amfani da zaɓi</string>
+    <string name="brink_passage_missing">Babu rubutaccen lokaci kusa da wannan alamar. Bude kwafin labarin ko shigar da maganar da hannu.</string>
+    <string name="brink_metered_paused">An dakatar da sake kunnawa akan bayanan mitoci</string>
+    <string name="brink_play_linked_clip">Kunna yanki · %1$s–%2$s</string>
+</resources>

@@ -12,11 +12,9 @@
     <string name="brink_ui2_topic_sports">Sport</string>
     <string name="brink_ui2_topic_entertainment">Intrattenimento</string>
     <string name="brink_ui2_topic_history">Cronologia</string>
-    <string name="brink_playlist_new_smart">Nuova playlist smart</string>
     <string name="brink_shortcut_no_downloads">Ancora nessun download</string>
     <string name="brink_search_liked">Cerca tra gli episodi con Mi piace</string>
     <string name="brink_collection_liked_episodes">Episodi con Mi piace</string>
-    <string name="brink_bookmark_note_unsaved">Vuoi salvare le modifiche?</string>
     <string name="brink_bookmark_note_play_clip">Riproduci la clip</string>
     <string name="brink_collection_cleanup">Pulizia</string>
     <string name="brink_collection_play_all">Riproduci tutto</string>

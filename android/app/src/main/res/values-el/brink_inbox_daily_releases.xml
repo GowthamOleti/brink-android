@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Όριο Εισερχομένων ανά ημέρα</string>
+    <string name="brink_inbox_releases_per_day">%1$d την ημέρα</string>
+    <string name="brink_inbox_more_daily_releases">%1$d ακόμη από %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Εμφάνιση λιγότερων κυκλοφοριών από την εκπομπή %1$s</string>
+</resources>

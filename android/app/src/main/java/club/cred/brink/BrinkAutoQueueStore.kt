@@ -17,9 +17,10 @@ internal object BrinkAutoQueueStore {
     private const val MAX_RULE_BYTES = 256 * 1024
     private const val MAX_RULE_SHOWS = 10_000
 
-    data class Rules(val settings: BrinkAutoQueueSettings = BrinkAutoQueueSettings(), val modes: Map<String, BrinkAutoQueueMode> = emptyMap())
+    data class Rules(val settings: BrinkAutoQueueSettings = BrinkAutoQueueSettings(), val modes: Map<String, BrinkAutoQueueMode> = emptyMap(),
+        val showLimits: Map<String, Int> = emptyMap())
     data class State(val settings: BrinkAutoQueueSettings, val modes: Map<String, BrinkAutoQueueMode>,
-        val generation: String, val revision: Long, val rulesRevision: Long)
+        val generation: String, val revision: Long, val rulesRevision: Long, val showLimits: Map<String, Int> = emptyMap())
     data class AdmissionResult(val acceptedTokens: List<String>, val rejectedCount: Int, val baselined: Boolean)
     data class ColdResult(val snapshot: PlaybackSnapshot, val handledTokens: List<String>, val addedIds: List<String>)
 
@@ -37,6 +38,8 @@ internal object BrinkAutoQueueStore {
         fun completed(): Set<String>
         fun archived(id: String): Boolean
         fun available(id: String): Boolean
+        fun showIdOf(episodeId: String): String? = null
+        fun showFilter(showId: String): BrinkAutoQueueFilter? = null
         fun <T> transaction(action: () -> T): T
     }
     private fun repository(context: Context): Repository {
@@ -47,9 +50,9 @@ internal object BrinkAutoQueueStore {
             override fun write(key: String, value: String) = BrinkStorage.write(app, key, value)
             override fun remove(key: String) = BrinkStorage.removeCollectionRecord(app, key)
             override fun rules() = BrinkStorage.preferences(app, RULES_FAMILY).getString("rules", null)
-            override fun saveRules(value: String) { check(BrinkStorage.preferences(app, RULES_FAMILY).edit().putString("rules", value).commit()) }
+            override fun saveRules(value: String) { check(BrinkStorage.preferences(app, RULES_FAMILY).commitChanges { putString("rules", value) }) }
             override fun changed(revision: Long, generation: String) {
-                check(BrinkStorage.preferences(app, EVENTS_FAMILY).edit().putLong("revision", revision).putString("generation", generation).commit())
+                check(BrinkStorage.preferences(app, EVENTS_FAMILY).commitChanges { putLong("revision", revision).putString("generation", generation) })
             }
             override fun validEpoch(epoch: Long) = !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch()
             override fun playback() = BrinkPlaybackStore(app).snapshot()
@@ -58,6 +61,8 @@ internal object BrinkAutoQueueStore {
             override fun completed() = BrinkStorage.preferences(app, "brink-progress").getStringSet("completed", emptySet()).orEmpty()
             override fun archived(id: String) = BrinkArchiveStore(app).isArchived(id)
             override fun available(id: String) = BrinkCatalogStore.containsEpisode(app, id, excludeLocalFiles = false)
+            override fun showIdOf(episodeId: String) = BrinkCatalogStore.preview(app, episodeId)?.showId
+            override fun showFilter(showId: String) = BrinkShowPreferencesStore(app).get(showId).autoQueueFilter
             override fun <T> transaction(action: () -> T): T = BrinkStorage.transaction(app, action)
         })
     }
@@ -66,7 +71,9 @@ internal object BrinkAutoQueueStore {
     fun state(context: Context): State = repository(context).state()
     fun settings(context: Context): BrinkAutoQueueSettings = repository(context).rules().first.settings
     fun mode(context: Context, showId: String): BrinkAutoQueueMode = repository(context).rules().first.modes[showId] ?: BrinkAutoQueueMode.Off
+    fun showLimit(context: Context, showId: String): Int? = repository(context).rules().first.showLimits[showId]
     fun setMode(context: Context, showId: String, mode: BrinkAutoQueueMode, epoch: Long): Boolean = repository(context).setMode(showId, mode, epoch)
+    fun setShowLimit(context: Context, showId: String, limit: Int?, epoch: Long): Boolean = repository(context).setShowLimit(showId, limit, epoch)
     fun setLimit(context: Context, limit: Int, epoch: Long): Boolean = repository(context).setLimit(limit, epoch)
     fun setLimitBehaviour(context: Context, behaviour: BrinkAutoQueueLimitBehaviour, epoch: Long): Boolean =
         repository(context).setLimitBehaviour(behaviour, epoch)
@@ -86,15 +93,22 @@ internal object BrinkAutoQueueStore {
 
     fun encodeRules(value: Rules): JSONObject {
         value.settings.validated()
-        require(value.modes.size <= MAX_RULE_SHOWS)
+        require(value.modes.size <= MAX_RULE_SHOWS && value.showLimits.size <= MAX_RULE_SHOWS)
         val modes = JSONObject()
         value.modes.toSortedMap().forEach { (id, mode) ->
             require(id.isNotBlank() && id.length <= 4096)
             if (mode != BrinkAutoQueueMode.Off) modes.put(id, mode.name)
         }
+        val showLimits = JSONObject()
+        value.showLimits.toSortedMap().forEach { (id, limit) ->
+            require(id.isNotBlank() && id.length <= 4096)
+            require(limit in 1..BrinkAutoQueuePolicy.MAX_SHOW_LIMIT) { "Invalid per-show automatic queue limit" }
+            showLimits.put(id, limit)
+        }
         return JSONObject().put("version", 1).put("limit", value.settings.limit).put("modes", modes).apply {
             // Optional field: older readers ignore it and keep the safe Stop adding behaviour.
             if (value.settings.limitBehaviour != BrinkAutoQueueLimitBehaviour.StopAdding) put("limitBehaviour", value.settings.limitBehaviour.name)
+            if (showLimits.length() > 0) put("perShowLimits", showLimits)
         }.also {
             require(it.toString().toByteArray(Charsets.UTF_8).size <= MAX_RULE_BYTES - 128) { "Automatic queue rules are too large" }
         }
@@ -117,7 +131,20 @@ internal object BrinkAutoQueueStore {
             val mode = BrinkAutoQueueMode.valueOf(raw)
             if (mode != BrinkAutoQueueMode.Off) modes[id] = mode
         }
-        return Rules(settings, modes)
+        val showLimits = linkedMapOf<String, Int>()
+        if (value.has("perShowLimits")) {
+            val limitsObj = value.getJSONObject("perShowLimits")
+            require(limitsObj.length() <= MAX_RULE_SHOWS)
+            limitsObj.keys().forEach { id ->
+                require(id.isNotBlank() && id.length <= 4096)
+                val raw = limitsObj.get(id)
+                require(raw is Number && raw.toDouble() == raw.toInt().toDouble()) { "Invalid per-show automatic queue limit" }
+                val limit = raw.toInt()
+                require(limit in 1..BrinkAutoQueuePolicy.MAX_SHOW_LIMIT) { "Invalid per-show automatic queue limit" }
+                showLimits[id] = limit
+            }
+        }
+        return Rules(settings, modes, showLimits)
     }
 
     internal class Repository(private val records: Records, private val token: () -> String = { UUID.randomUUID().toString() }) {
@@ -194,7 +221,7 @@ internal object BrinkAutoQueueStore {
         }
         fun state(): State = records.transaction {
             val device = device(); val (rules, ruleRevision) = rules()
-            State(rules.settings, rules.modes, device.manifest.generation, device.manifest.revision, ruleRevision)
+            State(rules.settings, rules.modes, device.manifest.generation, device.manifest.revision, ruleRevision, rules.showLimits)
         }
         fun setMode(showId: String, mode: BrinkAutoQueueMode, epoch: Long): Boolean = records.transaction {
             require(showId.isNotBlank() && showId.length <= 4096)
@@ -210,6 +237,18 @@ internal object BrinkAutoQueueStore {
             saveRules(next, Math.addExact(revision, 1))
             publish(before, pending, ledgers = refs)
             if (resetting) repeat(2) { records.remove(ledger(showId, it)) }
+            true
+        }
+        fun setShowLimit(showId: String, limit: Int?, epoch: Long): Boolean = records.transaction {
+            require(showId.isNotBlank() && showId.length <= 4096)
+            require(limit == null || limit in 1..BrinkAutoQueuePolicy.MAX_SHOW_LIMIT) { "Invalid per-show automatic queue limit" }
+            if (!records.validEpoch(epoch)) return@transaction false
+            val before = device(); val (old, revision) = rules()
+            if (old.showLimits[showId] == limit) return@transaction true
+            val limits = old.showLimits.toMutableMap().apply { if (limit == null) remove(showId) else put(showId, limit) }
+            val next = old.copy(showLimits = limits); encodeRules(next)
+            saveRules(next, Math.addExact(revision, 1))
+            publish(before)
             true
         }
         fun setLimit(limit: Int, epoch: Long): Boolean = records.transaction {
@@ -264,19 +303,33 @@ internal object BrinkAutoQueueStore {
                 currentModes = rules.modes, currentId = saved.currentId,
                 queuedIds = eligibility.queuedIds + saved.queue + before.commands.map { it.episodeId })
             val candidates = BrinkAutoQueuePolicy.eligible(releases.releases, showId, mode, context)
+            val filter = records.showFilter(showId)
+            val season = if (filter?.currentSeasonOnly == true) BrinkAutoQueueFilter.currentSeason(episodes) else null
+            val today = BrinkAutoQueueDailyBudget.day(now)
+            val usedToday = if (filter?.dailyLimit != null) BrinkAutoQueueDailyBudget.usedToday(records.read(BrinkAutoQueueDailyBudget.key(showId)), today) else emptySet()
+            val availableCandidates = BrinkAutoQueueDailyBudget.admit(
+                candidates.filter { !records.archived(it.id) && records.available(it.id) && BrinkAutoQueueFilter.admits(filter, it, season) },
+                filter?.dailyLimit, usedToday)
+            val savedQueueShowCount = if (rules.showLimits[showId] != null) saved.queue.count { records.showIdOf(it) == showId } else 0
+            val mailboxShowCount = if (rules.showLimits[showId] != null) before.commands.count { it.showId == showId } else 0
+            val cappedCandidates = BrinkAutoQueuePolicy.capForShow(availableCandidates, showId, rules.showLimits[showId],
+                savedQueueShowCount + mailboxShowCount)
             var sequence = before.manifest.sequence
-            val proposed = candidates.asSequence().filter { !records.archived(it.id) && records.available(it.id) }
-                .take(BrinkAutoQueuePolicy.MAX_MAILBOX_COMMANDS).map { episode ->
+            val proposed = cappedCandidates.asSequence().take(BrinkAutoQueuePolicy.MAX_MAILBOX_COMMANDS).map { episode ->
                 sequence = Math.addExact(sequence, 1)
                 BrinkAutoQueueCommand("${before.manifest.generation}:$sequence", before.manifest.generation, sequence, showId, episode.id, mode, now).validated()
             }.toList()
-            val admission = BrinkAutoQueuePolicy.admit(before.commands, proposed, rules.settings, saved.queue, saved.currentId)
+            val admission = BrinkAutoQueuePolicy.admit(before.commands, proposed, rules.settings, saved.queue, saved.currentId,
+                showLimits = rules.showLimits,
+                queuedShowCounts = if (rules.showLimits[showId] != null) mapOf(showId to savedQueueShowCount) else emptyMap())
             if (previous == releases.ledger && admission.accepted.isEmpty())
                 return@transaction AdmissionResult(emptyList(), candidates.size, false)
             val bank = 1 - (before.manifest.ledgers[showId] ?: 1)
             val marker = releases.ledger.validated()
             records.write(ledger(showId, bank), JSONObject().put("generation", generation).put("watermark", marker.watermark)
                 .put("seen", JSONArray(marker.seen)).put("saturated", marker.saturated).toString())
+            if (filter?.dailyLimit != null && admission.accepted.isNotEmpty())
+                records.write(BrinkAutoQueueDailyBudget.key(showId), BrinkAutoQueueDailyBudget.encode(today, usedToday + admission.accepted.map { it.episodeId }))
             publish(before, before.commands + admission.accepted, sequence, before.manifest.ledgers + (showId to bank))
             AdmissionResult(admission.accepted.map { it.token }, candidates.size - admission.accepted.size, previous == null)
         }
@@ -309,8 +362,15 @@ internal object BrinkAutoQueueStore {
                 val commands = device.commands.sortedBy { it.sequence }.take(BrinkAutoQueuePolicy.MAX_BATCH)
                 val ids = commands.map { it.episodeId }
                 val batch = BrinkAutoQueueBatch(device.manifest.generation, device.manifest.revision, commands)
+                val queuedCounts = if (rules.showLimits.isEmpty()) emptyMap() else buildMap<String, Int> {
+                    for (id in saved.queue) {
+                        val s = records.showIdOf(id) ?: continue
+                        put(s, (get(s) ?: 0) + 1)
+                    }
+                }
                 val eligibility = BrinkAutoQueueEligibility(followed, completed, ids.filterTo(HashSet()) { records.archived(it) },
-                    ids.filterTo(HashSet()) { records.available(it) }, saved.currentId, saved.queue.toSet(), rules.modes, anchor)
+                    ids.filterTo(HashSet()) { records.available(it) }, saved.currentId, saved.queue.toSet(), rules.modes, anchor,
+                    rules.showLimits, queuedCounts)
                 val merged = BrinkAutoQueuePolicy.merge(batch, saved.queue, rules.settings, eligibility)
                 saved = saved.copy(queue = merged.pendingIds)
                 check(commitSnapshotAndAck(saved, device.manifest.generation, merged.handledTokens, epoch))

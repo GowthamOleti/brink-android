@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">सुगमता</string>
+    <string name="brink_a11y_high_contrast">कन्ट्रास्ट तःधं या</string>
+    <string name="brink_a11y_high_contrast_help">आखः व किनारा स्पष्ट या। ट्रान्सक्रिप्टय् अप्वः कन्ट्रास्ट छेला।</string>
+    <string name="brink_a11y_bold_text">मोटो आखः</string>
+    <string name="brink_a11y_bold_text_help">शीर्षक, लेबल व पाठय् मोटो आखः छेला।</string>
+    <string name="brink_a11y_manual_transcript">ट्रान्सक्रिप्ट ल्हातं स्क्रोल या</string>
+    <string name="brink_a11y_manual_transcript_help">न्यनाच्वंगु इलय् थःगु थाय् तयादि। स्वतः स्क्रोल यायेत “प्लेब्याकयात अनुसरण या” ल्यया।</string>
+    <string name="brink_a11y_extended_undo">अन्डू यायेत अप्वः इलय्</string>
+    <string name="brink_a11y_extended_undo_help">“अन्डू” कम्तीइ 30 सेकेन्ड तक उपलब्ध तया।</string>
+    <string name="brink_a11y_system">Android सुगमता सेटिङ</string>
+    <string name="brink_a11y_system_help">आखःया आकार, जुम, स्क्रिन रिडर व मेगु सेटिङ हिला।</string>
+    <string name="brink_a11y_time">%2$s मध्ये %1$s</string>
+</resources>

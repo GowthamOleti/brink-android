@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Ընտրեք տառադարձման հատվածը</string>
+    <string name="brink_use_passage">Օգտագործեք ընտրությունը</string>
+    <string name="brink_passage_missing">Այս էջանիշի մոտ ժամանակային տառադարձում չկա: Բացեք դրվագի սղագրությունը կամ ձեռքով մուտքագրեք մեջբերումը:</string>
+    <string name="brink_metered_paused">Նվագարկումը դադարեցվել է չափված տվյալների վրա</string>
+    <string name="brink_play_linked_clip">Նվագարկել հատվածը · %1$s–%2$s</string>
+</resources>

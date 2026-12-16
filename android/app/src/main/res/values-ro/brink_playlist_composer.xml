@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Genuri</string>
+    <string name="brink_composer_any_genre">Toate genurile</string>
+    <string name="brink_composer_search_genres">Caută genuri</string>
+    <string name="brink_composer_edit">Editează playlistul</string>
+    <string name="brink_composer_on">Activat</string>
+    <string name="brink_playlist_under_an_hour">Sub 1 oră</string>
+</resources>

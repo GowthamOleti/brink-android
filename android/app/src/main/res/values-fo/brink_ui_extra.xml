@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Leggur allar spældar sendingar í goymda skráin hjá %1$s í skjalasavn. Ótilknýttar avrit og bíðandi postar í bíðirøð verða strikaðir. Verandi sending, dámdar sendingar, bókamerki og lurtasøga verða goymd.</string>
     <string name="brink_ui_archive_selected_d70bea">Legg valdar í skjalasavn</string>
     <string name="brink_ui_archived_eddc81">Í skjalasavni</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Við markið kann Spæl næst skifta út einari Spæl seinni-útgávu úr sama dagføring. Sendingar, sum longu eru í bíðirøð, verða verandi.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Við markið kann Spæl næst koma í staðin fyri ein Spæl síðst-part úr somu dagføring. Partar, sum longu eru í bíðirøðini, verða verandi har.</string>
     <string name="brink_ui_audio_and_video_0b7345">Ljóð og video</string>
     <string name="brink_ui_audio_only_bdba76">Bert ljóð</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Sjálvvirkandi niðurtøkur eru slignar í Innstillingar → Niðurtøkur; tendra tær, fyri at hetta kann virka.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Innstillingar fyri sjálvvirkandi bíðirøð eru ikki tøkar, meðan savnið hjá tær verður lisið inn ella endurskapað.</string>
     <string name="brink_ui_available_offline_3e5798">Tøkt uttan net</string>
-    <string name="brink_ui_best_day_16161d">Besti dagur %1$s</string>
     <string name="brink_ui_black_b406fb">Svart</string>
     <string name="brink_ui_bookmark_441da1">Bókamerki</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bókamerki verandi støðu</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Mentan og list</string>
     <string name="brink_ui_current_folder_5aeab2">Verandi mappa</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Skift avspælingarhurðina</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Dagligur lurtan seinastu 30 dagar</string>
     <string name="brink_ui_dark_ae1ef0">Myrkt</string>
     <string name="brink_ui_date_followed_462d1d">Dagfesting fyri fylging</string>
     <string name="brink_ui_days_listened_817604">Dagar lurtað</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Fjødd prógrøm</string>
     <string name="brink_ui_hide_transcript_53025e">Fjal upprit</string>
     <string name="brink_ui_ideas_interviews_6a9add">Hugskot og samrøður</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s í alt</string>
     <string name="brink_ui_in_up_next_102205">Í bíðirøð</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Í bíðirøð. Tak úr bíðirøð</string>
-    <string name="brink_ui_inactive_episodes_010081">Óvirknar sendingar</string>
     <string name="brink_ui_inbox_options_2cfaa5">Møguleikar fyri innbakka</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Fevnir um øll fylgd prógrøm</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro og outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Avspæling steðgaði · trýst á spæl fyri at royna aftur</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Spældar sendingar eru undir Liðugt.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Spældar sendingar eru undir Liðugt, sendingar í skjalasavni undir Í skjalasavni.</string>
-    <string name="brink_ui_played_episodes_fcf595">Spældar sendingar</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Spælari og smáspælari</string>
     <string name="brink_ui_playing_298c39">Spælir</string>
     <string name="brink_ui_playing_now_885700">Spælir nú</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Áðrenn kapittul 1 · %1$d kapittul</item>
         <item quantity="other">Áðrenn kapittul 1 · %1$d kapitlar</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d dagur lurtaður · besti dagur %2$s</item>
-        <item quantity="other">%1$d dagar lurtaðir · besti dagur %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Strika %1$d niðurtøku · %2$s</item>
         <item quantity="other">Strika %1$d niðurtøkur · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Goym nýggjastu ikki spældu sendingina (%1$d) hjá %2$s til lurtan uttan net. Niðurtøkur fylgja innstillingini hjá tær fyri fartelefonúrslit.</item>
         <item quantity="other">Goym nýggjastu %1$d ikki spældu sendingarnar hjá %2$s til lurtan uttan net. Niðurtøkur fylgja innstillingini hjá tær fyri fartelefonúrslit.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Vel fyrstu %1$d</item>
-        <item quantity="other">Vel fyrstu %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Vísir fyrstu sendingina (%1$d) av %2$d.</item>

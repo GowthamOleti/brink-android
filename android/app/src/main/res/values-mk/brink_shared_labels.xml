@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Предупредувања за нова епизода</string>
+    <string name="brink_p15_au_alerts">Предупредувања за нова епизода</string>
+    <string name="brink_p15_au_links_title">Ограничувања на епизоди и врски</string>
+    <string name="brink_p15_au_bedtime_not_now">Не сега</string>
+    <string name="brink_p15_au_folder_restore">Врати</string>
+    <string name="brink_p15_ex_walk_1_title">Добредојдовте во Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Поглавја</string>
+    <string name="brink_p15_ex_walk_next">Следно</string>
+    <string name="brink_p15_ex_walk_done">Почнете да слушате</string>
+    <string name="brink_p15_ex_walk_skip">Прескокни</string>
+    <string name="brink_p15_ex_walk_page">Страница %1$d од %2$d</string>
+    <string name="brink_p15_ex_tap_details">Детали за епизодата</string>
+    <string name="brink_p15_ex_tap_play">Пушти</string>
+    <string name="brink_p15_ex_tap_download">Преземи</string>
+    <string name="brink_p15_ex_compact">Компактни картички за епизоди</string>
+    <string name="brink_p15_ex_preview">Преглед</string>
+    <string name="brink_p15_ex_whats_new_unread">Ново</string>
+    <string name="brink_p15_ex_topic_home">Почетна</string>
+    <string name="brink_p15_ex_topic_up_next">Следно на ред</string>
+    <string name="brink_p15_ex_topic_library">Библиотека</string>
+    <string name="brink_p15_ex_topic_search">Пребарување</string>
+    <string name="brink_p15_ex_search_settings">Поставки</string>
+    <string name="brink_p15_un_expanded">Проширено</string>
+    <string name="brink_p15_un_collapsed">Собрано</string>
+    <string name="brink_p15_un_like">Допаѓа ми се</string>
+    <string name="brink_settings_reminders">Потсетници за слушање</string>
+</resources>

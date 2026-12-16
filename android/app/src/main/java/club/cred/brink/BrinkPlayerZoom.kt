@@ -24,7 +24,7 @@ internal class BrinkPlayerZoomAnchor {
     private var expanded: LayoutCoordinates? = null
     private var compact: LayoutCoordinates? = null
 
-    fun modifier(isCompact: Boolean = false): Modifier = Modifier.onPlaced {
+    fun Modifier.zoomAnchor(isCompact: Boolean = false): Modifier = onPlaced {
         if (isCompact) compact = it else expanded = it
     }
 

@@ -14,14 +14,12 @@
     <string name="brink_ui2_topic_lame_jokes">Bljutave šale</string>
     <string name="brink_ui2_topic_history">Povijest</string>
     <string name="brink_download_filter_title">Stanje preuzimanja</string>
-    <string name="brink_playlist_new_smart">Nova pametna playlista</string>
     <string name="brink_shortcut_no_downloads">Još ništa nije preuzeto</string>
     <string name="brink_shortcut_no_likes">Još ništa nije pri ruci</string>
     <string name="brink_shortcut_no_bookmarks">Još nema spremljenih trenutaka</string>
     <string name="brink_search_liked">Pretraži epizode sa srcem</string>
     <string name="brink_collection_liked_episodes">Epizode sa srcem</string>
     <string name="brink_collection_favourites">TVOJI OMILJENI</string>
-    <string name="brink_bookmark_note_unsaved">Spremiti promjene?</string>
     <string name="brink_bookmark_note_play_clip">Reproduciraj isječak</string>
     <string name="brink_collection_offline">SPREMLJENO IZVANMREŽNO</string>
     <string name="brink_collection_cleanup">Počisti</string>

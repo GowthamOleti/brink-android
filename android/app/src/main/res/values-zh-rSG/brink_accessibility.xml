@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">无障碍</string>
+    <string name="brink_a11y_high_contrast">提高对比度</string>
+    <string name="brink_a11y_high_contrast_help">使文字和边框更清晰。对文字转录稿使用最大对比度。</string>
+    <string name="brink_a11y_bold_text">加粗文字</string>
+    <string name="brink_a11y_bold_text_help">对标题、标签和文字使用更粗的字形。</string>
+    <string name="brink_a11y_manual_transcript">手动滚动文字转录稿</string>
+    <string name="brink_a11y_manual_transcript_help">收听时保持阅读位置。如需自动滚动，请重新选择“跟随播放”。</string>
+    <string name="brink_a11y_extended_undo">延长撤销时间</string>
+    <string name="brink_a11y_extended_undo_help">至少保留 30 秒的撤销功能。</string>
+    <string name="brink_a11y_system">Android 无障碍设置</string>
+    <string name="brink_a11y_system_help">调整文字大小、放大、屏幕阅读器及其他设置。</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

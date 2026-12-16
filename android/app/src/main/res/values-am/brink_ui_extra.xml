@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">በ%1$s የተቀመጠ ካታሎግ ውስጥ ያለውን እያንዳንዱን የተጫወተ ክፍል በማህደር አስቀምጥ። ከመስመር ውጭ ቅጂዎች እና በቀጣይ ውስጥ የሚጠባበቁ ግቤቶች ይወገዳሉ። የአሁኑ ክፍል፣ የወደዷቸው፣ ዕልባቶች እና የማዳመጥ ታሪክ ይቀመጣሉ።</string>
     <string name="brink_ui_archive_selected_d70bea">የተመረጡትን በማህደር አስቀምጥ</string>
     <string name="brink_ui_archived_eddc81">በማህደር ተቀምጧል</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ገደቡ ላይ ሲደረስ፣ ቀጣይን አጫውት ከዚያው ማደስ የሚመጣውን በኋላ አጫውት ሊተካ ይችላል። ቀድሞውኑ በቀጣይ ውስጥ ያሉ ክፍሎች እንደተሰለፉ ይቆያሉ።</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ገደቡ ላይ ሲደርስ ቀጥሎ አጫውት ከተመሳሳይ ማደስ የመጣን የመጨረሻ ላይ አጫውት ልቀት ሊተካ ይችላል። አስቀድመው በቀጣይ ውስጥ ያሉ ክፍሎች በወረፋ ላይ ይቆያሉ።</string>
     <string name="brink_ui_audio_and_video_0b7345">ኦዲዮ እና ቪዲዮ</string>
     <string name="brink_ui_audio_only_bdba76">ኦዲዮ ብቻ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ራስ-ሰር ውርዶች በቅንብሮች → ውርዶች ውስጥ ጠፍተዋል፤ ይህ እንዲሰራ ያብሯቸው።</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ቤተ መፃህፍትዎ እየጫነ ወይም እየተመለሰ ሳለ የራስ-ሰር ወረፋ ቅንብሮች አይገኙም።</string>
     <string name="brink_ui_available_offline_3e5798">ከመስመር ውጭ ይገኛል</string>
-    <string name="brink_ui_best_day_16161d">ምርጥ ቀን %1$s</string>
     <string name="brink_ui_black_b406fb">ጥቁር</string>
     <string name="brink_ui_bookmark_441da1">ዕልባት</string>
     <string name="brink_ui_bookmark_current_position_1a8553">የአሁኑን ቦታ ዕልባት አድርግ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ባህል እና ጥበብ</string>
     <string name="brink_ui_current_folder_5aeab2">የአሁኑ አቃፊ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">የመልሶ ማጫወት ፍጥነትን ቀይር</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ላለፉት 30 ቀናት ዕለታዊ ማዳመጥ</string>
     <string name="brink_ui_dark_ae1ef0">ጨለማ</string>
     <string name="brink_ui_date_followed_462d1d">የተከተሉበት ቀን</string>
     <string name="brink_ui_days_listened_817604">የተደመጡ ቀናት</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">የተደበቁ ትዕይንቶች</string>
     <string name="brink_ui_hide_transcript_53025e">ግልባጩን ደብቅ</string>
     <string name="brink_ui_ideas_interviews_6a9add">ሀሳቦች እና ቃለ መጠይቆች</string>
-    <string name="brink_ui_in_total_9fdc22">በጠቅላላ %1$s</string>
     <string name="brink_ui_in_up_next_102205">በቀጣይ ውስጥ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">በቀጣይ ውስጥ። ከቀጣይ አስወግድ</string>
-    <string name="brink_ui_inactive_episodes_010081">ንቁ ያልሆኑ ክፍሎች</string>
     <string name="brink_ui_inbox_options_2cfaa5">የገቢ መልእክት ሳጥን አማራጮች</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ሁሉንም የተከተሏቸው ትዕይንቶች ያካትታል</string>
     <string name="brink_ui_intro_and_outro_32444e">መግቢያ እና መውጫ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">መልሶ ማጫወት ቆሟል · እንደገና ለመሞከር አጫውትን ይንኩ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">የተጫወቱ ክፍሎች በተጠናቀቁ ስር ናቸው።</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">የተጫወቱ ክፍሎች በተጠናቀቁ ስር ናቸው፣ በማህደር የተቀመጡት በማህደር ተቀምጧል ስር።</string>
-    <string name="brink_ui_played_episodes_fcf595">የተጫወቱ ክፍሎች</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ማጫወቻ እና ሚኒ-ማጫወቻ</string>
     <string name="brink_ui_playing_298c39">በመጫወት ላይ</string>
     <string name="brink_ui_playing_now_885700">አሁን በመጫወት ላይ</string>
@@ -355,10 +350,6 @@
         <item quantity="one">ከምዕራፍ 1 በፊት · %1$d ምዕራፍ</item>
         <item quantity="other">ከምዕራፍ 1 በፊት · %1$d ምዕራፎች</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ቀን ተደምጧል · ምርጥ ቀን %2$s</item>
-        <item quantity="other">%1$d ቀናት ተደምጠዋል · ምርጥ ቀን %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ውርድ ሰርዝ · %2$s</item>
         <item quantity="other">%1$d ውርዶችን ሰርዝ · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">የ%2$s አዲሱን %1$d ያልተጫወተ ክፍል ለከመስመር ውጭ ማዳመጥ ያስቀምጡ። ውርዶች የሞባይል ውሂብ ቅንብርዎን ይከተላሉ።</item>
         <item quantity="other">የ%2$s አዲሶቹን %1$d ያልተጫወቱ ክፍሎች ለከመስመር ውጭ ማዳመጥ ያስቀምጡ። ውርዶች የሞባይል ውሂብ ቅንብርዎን ይከተላሉ።</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">የመጀመሪያውን %1$d ምረጥ</item>
-        <item quantity="other">የመጀመሪያዎቹን %1$d ምረጥ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">ከ%2$d ክፍል የመጀመሪያውን %1$d በማሳየት ላይ።</item>

@@ -109,8 +109,6 @@
     <string name="brink_ui2_sync_library_owner">This library belongs to %1$s. Sign in with that Google account to protect it.</string>
     <string name="brink_ui2_sync_identity_not_owner">This Google identity does not own the local Brink library.</string>
     <string name="brink_ui2_sync_account_changed">Google account changed</string>
-    <string name="brink_ui2_sync_previous_missing_kept">The previously synced library could not be found. Your local copy was kept.</string>
-    <string name="brink_ui2_sync_previous_missing">The previously synced library could not be found</string>
     <string name="brink_ui2_sync_restore_in_progress">Another restore is in progress</string>
     <string name="brink_ui2_sync_local_baseline_missing">The local sync baseline is missing. Your library has been kept.</string>
     <string name="brink_ui2_sync_baseline_missing">The synced library baseline is missing</string>
@@ -379,11 +377,9 @@
     <string name="brink_playlist_smart">Smart playlist</string>
     <string name="brink_playlist_add_episodes">Add episodes</string>
     <string name="brink_playlist_edit_rules">Edit rules</string>
-    <string name="brink_playlist_new_smart">New smart playlist</string>
     <string name="brink_playlist_rules_match_all">Episodes must match all the rules you set.</string>
     <string name="brink_playlist_rules_listening_status">Listening status</string>
     <string name="brink_playlist_rules_media_type">Media type</string>
-    <string name="brink_playlist_rules_more">More rules</string>
     <string name="brink_playlist_rules_unavailable_folder">Unavailable folder</string>
     <string name="brink_shortcut_no_downloads">Nothing downloaded yet</string>
     <string name="brink_shortcut_no_likes">Nothing kept close yet</string>
@@ -396,18 +392,11 @@
         <item quantity="one">One moment you marked</item>
         <item quantity="other">%d moments you marked</item>
     </plurals>
-    <plurals name="brink_shortcut_playlists">
-        <item quantity="one">%d playlist</item>
-        <item quantity="other">%d playlists</item>
-    </plurals>
     <string name="brink_search_liked">Search liked episodes</string>
     <string name="brink_collection_liked_episodes">Liked Episodes</string>
     <string name="brink_collection_favourites">YOUR FAVOURITES</string>
     <string name="brink_collection_saved_moments">SAVED MOMENTS</string>
     <string name="brink_bookmark_note_close">Close bookmark note</string>
-    <string name="brink_bookmark_note_unsaved">Save your changes?</string>
-    <string name="brink_bookmark_note_keep_editing">Keep editing</string>
-    <string name="brink_bookmark_note_discard">Discard</string>
     <string name="brink_bookmark_note_play_clip">Play clip</string>
     <string name="brink_bookmark_note_play_in_episode">Play in episode</string>
     <string name="brink_bookmark_note_saved">Note saved</string>
@@ -430,10 +419,6 @@
     <string name="brink_playlist_add_first_queue">Add first 100 from Up Next</string>
     <string name="brink_bookmark_options">Bookmark Options</string>
     <string name="brink_bookmark_pause">Pause episode</string>
-    <plurals name="brink_download_automatic_shows">
-        <item quantity="one">%d show configured</item>
-        <item quantity="other">%d shows configured</item>
-    </plurals>
     <string name="brink_bookmark_move_to_folder">Move to folder</string>
     <string name="brink_bookmark_no_folder">No folder</string>
     <string name="brink_bookmark_folder_empty">No bookmarks in this folder</string>

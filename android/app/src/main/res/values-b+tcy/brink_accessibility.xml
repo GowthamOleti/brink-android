@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ಸುಲಭ ಬಳಕೆ</string>
+    <string name="brink_a11y_high_contrast">ಕಾಂಟ್ರಾಸ್ಟ್ ನ್ ವರ್ಧನೆ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_a11y_high_contrast_help">ಪಠ್ಯ ಬೊಕ್ಕ ಗಡಿನ್ ಸ್ಪಷ್ಟವಾದ್ ಮಲ್ಪುಲೆ. ಪ್ರತಿಲೇಖನೊಲೆಗ್ ಗರಿಷ್ಠ ವ್ಯತ್ಯಾಸೊನು ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_a11y_bold_text">ದಪ್ಪ ಅಕ್ಷರೊಲು</string>
+    <string name="brink_a11y_bold_text_help">ಶೀರ್ಷಿಕೆಲು, ಲೇಬಲ್ ಲು ಬೊಕ್ಕ ಪಠ್ಯೊಲೆಗ್ ದಪ್ಪ ಅಕ್ಷರೊಲೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_a11y_manual_transcript">ಟ್ರಾನ್ಸ್ಕ್ರಿಪ್ಟ್ ಲೆನ್ ಕೈಟ್ ಸ್ಕ್ರೋಲ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_a11y_manual_transcript_help">ಮತ್ತೆ ಆಟೊ ಸ್ಕ್ರಾಲ್‌ಗ್ “ಪ್ಲೇಬ್ಯಾಕ್ ನ್ ಅನುಸರಿಸಲೆ” ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_a11y_extended_undo">ರದ್ದು ಮಲ್ಪೆರೆ ಜಾಸ್ತಿ ಸಮಯ</string>
+    <string name="brink_a11y_extended_undo_help">“ರದ್ದು ಮಲ್ಪುಲೆ” ಕನಿಷ್ಠ 30 ಸೆಕೆಂಡ್ ತೋಜಾಲೆ.</string>
+    <string name="brink_a11y_system">Android · ಸುಲಭ ಬಳಕೆ · ಸೆಟ್ಟಿಂಗ್ ಲು</string>
+    <string name="brink_a11y_system_help">ಪಠ್ಯದ ಗಾತ್ರ, ವರ್ಧನೆ, ಪರದೆ ಓದುನಕುಲು ಬೊಕ್ಕ ಬೇತೆ ಸೆಟ್ಟಿಂಗ್ ಲೆನ್ ಸರಿ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_a11y_time">%2$s ಟ್ %1$s</string>
+</resources>

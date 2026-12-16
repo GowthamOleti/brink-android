@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">ジャンル</string>
+    <string name="brink_composer_any_genre">すべてのジャンル</string>
+    <string name="brink_composer_search_genres">ジャンルを検索</string>
+    <string name="brink_composer_edit">プレイリストを編集</string>
+    <string name="brink_composer_on">オン</string>
+    <string name="brink_playlist_under_an_hour">1時間未満</string>
+</resources>

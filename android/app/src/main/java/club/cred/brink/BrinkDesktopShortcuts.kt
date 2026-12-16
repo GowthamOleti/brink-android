@@ -5,12 +5,13 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /** Opt-in navigation keys. Do not intercept ordinary typing, editing, or media keys. */
-internal enum class BrinkDesktopCommand(val keyCode: Int, val tab: Int, @StringRes val label: Int, val focusSearch: Boolean = false) {
-    Inbox(KeyEvent.KEYCODE_1, 0, R.string.brink_nav_inbox),
-    UpNext(KeyEvent.KEYCODE_2, 1, R.string.brink_ui_up_next_f9730e),
-    Library(KeyEvent.KEYCODE_3, 2, R.string.brink_ui_library_dc20b3),
-    Search(KeyEvent.KEYCODE_4, 3, R.string.brink_ui_search_49c266),
-    FocusSearch(KeyEvent.KEYCODE_K, 3, R.string.brink_design_search_placeholder, focusSearch = true);
+internal enum class BrinkDesktopCommand(val keyCode: Int, val tab: BrinkTab, @StringRes val label: Int, val focusSearch: Boolean = false) {
+    Inbox(KeyEvent.KEYCODE_1, BrinkTab.Inbox, R.string.brink_nav_inbox),
+    UpNext(KeyEvent.KEYCODE_2, BrinkTab.UpNext, R.string.brink_ui_up_next_f9730e),
+    Library(KeyEvent.KEYCODE_3, BrinkTab.Library, R.string.brink_ui_library_dc20b3),
+    Search(KeyEvent.KEYCODE_4, BrinkTab.Search, R.string.brink_ui_search_49c266),
+    Playlists(KeyEvent.KEYCODE_5, BrinkTab.Playlists, R.string.brink_ui_playlists_dcd0a4),
+    FocusSearch(KeyEvent.KEYCODE_K, BrinkTab.Search, R.string.brink_design_search_placeholder, focusSearch = true);
 
     companion object {
         fun from(event: KeyEvent): BrinkDesktopCommand? {

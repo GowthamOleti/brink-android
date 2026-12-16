@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s इत्यस्य सुरक्षितसूच्याः प्रत्येकं श्रुतं भागम् अभिलेखागारे स्थापयन्तु। ऑफलाइन्-प्रतिलिपयः आगामिसूच्याः लम्बितप्रविष्टयश्च अपनीयन्ते। वर्तमानः भागः, रुचितानि, पुस्तकचिह्नानि श्रवणेतिहासश्च तिष्ठन्ति।</string>
     <string name="brink_ui_archive_selected_d70bea">चितान् अभिलेखागारे स्थापयन्तु</string>
     <string name="brink_ui_archived_eddc81">अभिलेखागारे स्थापिताः</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमायां “अग्रे वादयतु” तस्मिन्नेव रिफ्रेश्-मध्ये “पश्चात् वादयतु” इति रिलीज् परिवर्तयितुं शक्नोति। आगामिसूच्यां पूर्वमेव विद्यमानाः भागाः पङ्क्तौ तिष्ठन्ति।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमायां प्राप्तायाम्, अनन्तरं वादयन्तु तस्मिन् एव नवीकरणे अन्ते वादयन्तु इति प्रकाशनं प्रतिस्थापयितुं शक्नोति। आगामिसूच्यां पूर्वमेव स्थिताः एपिसोड् पङ्क्तौ तिष्ठन्ति।</string>
     <string name="brink_ui_audio_and_video_0b7345">श्रव्यं दृश्यं च</string>
     <string name="brink_ui_audio_only_bdba76">श्रव्यमात्रम्</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">सेटिंग्स् → डाउनलोड्स्-मध्ये स्वयंचालितानि डाउनलोड्स् निष्क्रियानि सन्ति; एतत् कार्यं कर्तुं तानि सक्रियाणि कुर्वन्तु।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">भवतः पुस्तकालये भारिते पुनःस्थाप्यमाने वा स्वयंचालितपङ्क्तिसेटिंग्स् अनुपलब्धानि सन्ति।</string>
     <string name="brink_ui_available_offline_3e5798">ऑफलाइन् उपलब्धम्</string>
-    <string name="brink_ui_best_day_16161d">श्रेष्ठं दिनम् %1$s</string>
     <string name="brink_ui_black_b406fb">कृष्णः</string>
     <string name="brink_ui_bookmark_441da1">पुस्तकचिह्नम्</string>
     <string name="brink_ui_bookmark_current_position_1a8553">वर्तमानस्थानं पुस्तकचिह्नितं कुर्वन्तु</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">संस्कृतिः कला च</string>
     <string name="brink_ui_current_folder_5aeab2">वर्तमानसञ्चिका</string>
     <string name="brink_ui_cycle_playback_speed_0405db">वादनवेगं परिवर्तयन्तु</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">गतानां ३० दिनानां दैनिकं श्रवणम्</string>
     <string name="brink_ui_dark_ae1ef0">गाढम्</string>
     <string name="brink_ui_date_followed_462d1d">अनुसरणदिनाङ्कः</string>
     <string name="brink_ui_days_listened_817604">श्रुतदिनानि</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">गोपिताः शो</string>
     <string name="brink_ui_hide_transcript_53025e">प्रतिलेखं गोपयन्तु</string>
     <string name="brink_ui_ideas_interviews_6a9add">विचाराः साक्षात्काराश्च</string>
-    <string name="brink_ui_in_total_9fdc22">सम्पूर्णम् %1$s</string>
     <string name="brink_ui_in_up_next_102205">आगामिसूच्याम्</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">आगामिसूच्याम् अस्ति। आगामिसूच्याः अपनयन्तु</string>
-    <string name="brink_ui_inactive_episodes_010081">निष्क्रियाः भागाः</string>
     <string name="brink_ui_inbox_options_2cfaa5">इनबॉक्स्-विकल्पाः</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">सर्वे अनुसृताः शो अन्तर्भूताः</string>
     <string name="brink_ui_intro_and_outro_32444e">प्रस्तावना उपसंहारश्च</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">वादनं स्थगितम् · पुनः प्रयतितुं वादयतु स्पृशन्तु</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">श्रुताः भागाः “पूर्णम्” इत्यस्मिन् सन्ति।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">श्रुताः भागाः “पूर्णम्” इत्यस्मिन्, अभिलेखागारे स्थापिताः “अभिलेखागारे स्थापिताः” इत्यस्मिन् सन्ति।</string>
-    <string name="brink_ui_played_episodes_fcf595">श्रुताः भागाः</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">प्लेयर् मिनी-प्लेयर् च</string>
     <string name="brink_ui_playing_298c39">वाद्यते</string>
     <string name="brink_ui_playing_now_885700">इदानीं वाद्यते</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">अध्यायात् १ पूर्वम् · %1$d अध्यायाः</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d दिनानि श्रुतानि · श्रेष्ठं दिनम् %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">%1$d डाउनलोड्स् विलोपयन्तु · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">%2$s इत्यस्य नूतनतमान् %1$d अश्रुतान् भागान् ऑफलाइन्-श्रवणाय रक्षन्तु। डाउनलोड्स् भवतः मोबाइल्-डेटा-सेटिंग् अनुसरन्ति।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">प्रथमान् %1$d चिनुत</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">%2$d मध्ये प्रथमाः %1$d भागाः दर्श्यन्ते।</item>

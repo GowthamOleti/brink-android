@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Başlangyç</string>
+    <string name="brink_p15_open_brink_to">Brink açylanda</string>
+    <string name="brink_p15_open_brink_to_help">Brink açylanda ilki görjek sahypaňyzy saýlaň.</string>
+    <string name="brink_p15_page_inbox">Gelýän bukja</string>
+    <string name="brink_p15_page_library">Kitaphana</string>
+    <string name="brink_p15_page_search">Gözleg</string>
+    <string name="brink_p15_inbox_search">Täze bölümlerden gözle</string>
+    <string name="brink_p15_inbox_no_matches">Gabat gelýän ýok</string>
+    <string name="brink_p15_inbox_no_matches_body">Başga at, podkast ýa-da bölümiň beýanyndan bir söz düzümini synap görüň.</string>
+    <string name="brink_p15_inbox_caught_up">Hemmesini gördüňiz</string>
+    <string name="brink_p15_inbox_caught_up_body">Nobata goşan, tamamlan ýa-da arhiwlän bölümleriňiz Gelýän bukjadan çykýar. Olary Indiki, Diňleme taryhy ýa-da Arhiwden gözläň.</string>
+    <string name="brink_p15_inbox_check_new">Täze bölümleri barla</string>
+    <string name="brink_p15_inbox_heading_tip">Bölümlerini ýygnamak ýa-da açmak üçin sözbaşa basyň.</string>
+    <string name="brink_p15_pill_show_first">Öňe geçir</string>
+    <string name="brink_p15_pill_open_here">Gelýän bukjany şu süzgüç bilen başla</string>
+    <string name="brink_p15_pill_hide">Süzgüji gizle</string>
+    <string name="brink_p15_group_collapsed">Ýygnalan</string>
+    <string name="brink_p15_group_expanded">Açylan</string>
+    <string name="brink_p15_group_by_genre">Žanr boýunça</string>
+    <string name="brink_p15_group_other">Başga</string>
+    <string name="brink_p15_episodes_per_show">Her podkastdaky bölümler</string>
+    <string name="brink_p15_home_layout">Baş sahypanyň düzülişi</string>
+    <string name="brink_p15_home_standard">Standart</string>
+    <string name="brink_p15_home_simple">Ýönekeý</string>
+    <string name="brink_p15_home_standard_help">Karusel we saýlan Baş sahypa bölümleriňiz bilen başlaň.</string>
+    <string name="brink_p15_home_simple_help">Diňlemegi dowam et we Gelýän bukja bilen başlaň.</string>
+    <string name="brink_p15_home_simple_inbox_help">Göni Gelýän bukjada açylýar.</string>
+    <string name="brink_p15_expected_card">Garaşylýan neşirler</string>
+    <string name="brink_p15_expected_card_help">Şu gün haýsy podkastlaryň garaşylýandygyny görkezýän kart. Doly tertip Gelýän bukjanyň menýusynda galýar.</string>
+    <string name="brink_p15_carousel_source">Karuselde görkez</string>
+    <string name="brink_p15_carousel_cards">Kartlar</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kart</item>
+        <item quantity="other">%d kart</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Täze bölümler</string>
+    <string name="brink_p15_carousel_starred">Ýyldyzly podkastlaryňyzdan</string>
+    <string name="brink_p15_carousel_new_help">Yzarlaýan podkastlaryňyzdaky ähli täzelikler.</string>
+    <string name="brink_p15_carousel_up_next_help">Nobata goşan bölümleriňiz, oýnadylyş tertibinde.</string>
+    <string name="brink_p15_carousel_starred_help">Iň köp diňleýän podkastlaryňyzyň täze bölümleri.</string>
+    <string name="brink_p15_carousel_empty_new">Häzirlikçe täze zat ýok</string>
+    <string name="brink_p15_carousel_empty_new_body">Bir podkasty yzarlaň, onuň täze bölümleri şu ýerde oýnatmaga taýýar görner.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nobatda entek hiç zat ýok</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Nobatyňyza bölüm goşuň, ol şu ýerde tertipleşer.</string>
+    <string name="brink_p15_carousel_empty_starred">Entek halanlar ýok</string>
+    <string name="brink_p15_carousel_empty_starred_body">Bir podkasty biraz wagt diňläň, onuň täze bölümleri bu karuseliň başynda bolar.</string>
+    <string name="brink_p15_carousel_show_new">Täze bölümleri görkez</string>
+    <string name="brink_p15_auto_added_up_next">Indikä awtomatik goşuldy</string>
+    <string name="brink_p15_releases_stale">Neşirler köne bolup biler</string>
+    <string name="brink_p15_releases_stale_body">Soňky täzelenme: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Çepe doly süýşürmek</string>
+    <string name="brink_p15_show_limits">Podkast çäkleri</string>
+    <string name="brink_p15_show_limits_help">Podkasta gündelik öz bölüm sanyny beriň.</string>
+    <string name="brink_p15_search_followed_shows">Yzarlanýan podkastlardan gözle</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d podkastyň öz çägi bar</item>
+        <item quantity="other">%d podkastyň öz çägi bar</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Doly süýşürmek iň çetki hereketi ýerine ýetirýär. Saga süýşürmek bölümi nobata goşýar; çepe süýşürmek ony arhiwleýär ýa-da diňlenen diýip belleýär.</string>
+    <string name="brink_p15_your_schedule">Tertibiňiz</string>
+    <string name="brink_p15_good_morning">Ertiriňiz haýyrly</string>
+    <string name="brink_p15_good_afternoon">Günüňiz haýyrly</string>
+    <string name="brink_p15_good_evening">Agşamyňyz haýyrly</string>
+    <string name="brink_p15_tomorrow">Ertir</string>
+    <string name="brink_p15_next_hour">indiki bir sagat</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">indiki %d sagat</item>
+        <item quantity="other">indiki %d sagat</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Şu gün %1$d bölüm çykýar — %2$d bölüm çykdy, %3$d bölüm %4$s içinde garaşylýar.</item>
+        <item quantity="other">Şu gün %1$d bölüm çykýar — %2$d bölüm çykdy, %3$d bölüm %4$s içinde garaşylýar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Şu gün %1$d bölüm çykýar — %2$d bölüm çykdy, %3$d bölüm entek garaşylýar.</item>
+        <item quantity="other">Şu gün %1$d bölüm çykýar — %2$d bölüm çykdy, %3$d bölüm entek garaşylýar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Şu gün %1$d bölüm garaşylýar — entek çykmady, %2$s içinde garaşylýar.</item>
+        <item quantity="other">Şu gün %1$d bölüm garaşylýar — entek hiç biri çykmady, hemmesi %2$s içinde garaşylýar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Şu gün %1$d bölüm garaşylýar — entek çykmady.</item>
+        <item quantity="other">Şu gün %1$d bölüm garaşylýar — entek hiç biri çykmady.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Şu gün garaşylýan %1$d bölüm eýýäm çykdy.</item>
+        <item quantity="other">Şu gün garaşylýan %1$d bölümiň hemmesi eýýäm çykdy.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ertir %1$d bölüm garaşylýar, takmynan %2$s.</item>
+        <item quantity="other">Ertir %1$d bölüm garaşylýar, birinjisi takmynan %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ertir %1$d bölüm garaşylýar.</item>
+        <item quantity="other">Ertir %1$d bölüm garaşylýar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s güni %1$d bölüm garaşylýar, takmynan %3$s.</item>
+        <item quantity="other">%2$s güni %1$d bölüm garaşylýar, birinjisi takmynan %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s güni %1$d bölüm garaşylýar.</item>
+        <item quantity="other">%2$s güni %1$d bölüm garaşylýar.</item>
+    </plurals>
+    <string name="brink_p15_now">Häzir · %1$s</string>
+    <string name="brink_p15_delayed">Gijikdi</string>
+    <string name="brink_p15_new_daily">Her gün täze bölümler</string>
+    <string name="brink_p15_usually_drops">Adatça %1$s güni çykýar</string>
+    <string name="brink_p15_surprise_drop">Garaşylmadyk neşir</string>
+    <string name="brink_p15_back_after">%1$s arakesmeden soň gaýdyp geldi</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d aý</item>
+        <item quantity="other">%d aý</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ýyl</item>
+        <item quantity="other">%d ýyl</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Hiç zat garaşylmaýar</string>
+    <string name="brink_p15_nothing_expected_on">Yzarlaýan podkastlaryňyzyň hiç biri adatça %1$s güni çykmaýar.</string>
+    <string name="brink_p15_cadence_daily">Her gün</string>
+    <string name="brink_p15_cadence_every">Her %1$s</string>
+    <string name="brink_p15_cadence_weekly">Her hepde</string>
+    <string name="brink_p15_cadence_biweekly">Iki hepdeden bir</string>
+    <string name="brink_p15_cadence_monthly">Her aý</string>
+    <string name="brink_p15_cadence_occasional">Wagtal-wagtal</string>
+    <string name="brink_p15_mark_as_played">Diňlenen diýip belle</string>
+    <string name="brink_p15_mark_at_the_end">Ahyrynda</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min galdy</item>
+        <item quantity="other">%d min galdy</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d minut galanda tamamlanýar, şeýlelikde ahyrky bölekler ony ýarym goýmaýar. Arakesme hiç haçan hasaplanmaýar. 10 minutdan gysga bölümlerde 90%% oýnadylsa ýeterlik.</item>
+        <item quantity="other">%d minut galanda tamamlanýar, şeýlelikde ahyrky bölekler ony ýarym goýmaýar. Arakesme hiç haçan hasaplanmaýar. 10 minutdan gysga bölümlerde 90%% oýnadylsa ýeterlik.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Diňe iň ahyrynda tamamlansyn.</string>
+    <string name="brink_p15_rewind_on_resume">Dowam edende yza saramak</string>
+    <string name="brink_p15_rewind_on_resume_help">Biraz wagt daşda bolanyňyzdan soň, mazmuny ýada salmagyňyz üçin sesiň az bölegini gaýtadan oýnadýar.</string>
+    <string name="brink_p15_rewind_amounts_footer">Gaýtadan oýnadylýan mukdar näçe wagt saklanyňyza bagly.</string>
+    <string name="brink_p15_rewind_right_away">Derrew</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 minutdan soň</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 sagatdan köp</string>
+    <string name="brink_p15_rewind_none">Ýok</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekunt</item>
+        <item quantity="other">%d sekunt</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minut</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-de täze bölüm başlanyňyzda doly pleýeri görkez.</string>
+    <string name="brink_p15_bookmarks">Bellikler</string>
+    <string name="brink_p15_one_tap_bookmark">Bir basyşda bellik</string>
+    <string name="brink_p15_one_tap_bookmark_help">Pleýerde «Bellik» düwmesine basanyňyzda belligi derrew ýatda saklaýar. Bellik ýazgysyny goşmak üçin düwmä basyp saklaň.</string>
+    <string name="brink_p15_bookmark_chime">Bellik sesi</string>
+    <string name="brink_p15_bookmark_chime_help">Her gezek bellik ýatda saklananda gysga ses çalýar.</string>
+    <string name="brink_p15_bookmark_saved">Bellik ýatda saklandy</string>
+    <string name="brink_p15_bookmark_with_note">Ýazgyly bellik goş</string>
+    <string name="brink_p15_download_upcoming">Geljek bölümleri ýükle</string>
+    <string name="brink_p15_no_upcoming_downloads">Ýüklenmeli geljek bölüm ýok.</string>
+    <string name="brink_p15_mark_up_next_played">Indikini diňlenen diýip belle</string>
+    <string name="brink_p15_mark_up_next_played_title">Indiki diňlenen diýip bellensinmi?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Garaşýan %d bölüm diňlenen diýip bellener we Indikiden çykar. Tertibi Indiki taryhyndan dikeldip bilersiňiz.</item>
+        <item quantity="other">Garaşýan %d bölüm diňlenen diýip bellener we Indikiden çykar. Tertibi Indiki taryhyndan dikeldip bilersiňiz.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Hemmesini diňlenen diýip belle</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s tizlikde</string>
+    <string name="brink_p15_history_search">Bölümlerden we podkastlardan gözle</string>
+    <string name="brink_p15_history_all">Hemmesi</string>
+    <string name="brink_p15_history_in_progress">Dowam edýär</string>
+    <string name="brink_p15_history_played">Diňlenen</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Tertiple</string>
+    <string name="brink_p15_history_sort_recent">Ilki iň täzeler</string>
+    <string name="brink_p15_history_sort_oldest">Ilki iň köneler</string>
+    <string name="brink_p15_history_sort_show">Podkastyň ady</string>
+    <string name="brink_p15_history_sort_length">Bölümiň dowamlylygy</string>
+    <string name="brink_p15_history_this_week">Şu hepdäniň başynda</string>
+    <string name="brink_p15_history_this_month">Şu aý</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% diňlendi</string>
+    <string name="brink_p15_history_none_in_progress">Dowam edýän bölüm ýok</string>
+    <string name="brink_p15_history_none_played">Diňlenen bölüm ýok</string>
+    <string name="brink_p15_history_show_all">Hemmesini görkez</string>
+    <string name="brink_p15_history_remove_selected">Taryhdan aýyr</string>
+    <string name="brink_p15_history_remove_detail">Ýatda saklanan ýerler, diňlenen bellikleri we diňleme statistikasy galýar.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d bölüm taryhdan aýrylsynmy?</item>
+        <item quantity="other">%d bölüm taryhdan aýrylsynmy?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d bölümi aýyr</item>
+        <item quantity="other">%d bölümi aýyr</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Soňky işjeňlik</string>
+    <string name="brink_p15_stats_share">Statistikany paýlaş</string>
+    <string name="brink_p15_privacy_permissions">Android sazlamalaryndaky Brink rugsatlary</string>
+    <string name="brink_p15_privacy_permissions_detail">Duýduryşlar, ýat we beýleki elýeterlilik</string>
+    <string name="brink_p15_privacy_how_title">Brink maglumatlary nähili dolandyrýar</string>
+    <string name="brink_p15_privacy_no_tracking">Programmalar arasynda yzarlama ýok</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink sizi beýleki kompaniýalaryň programmalarynda ýa-da web sahypalarynda yzarlamaýar.</string>
+</resources>

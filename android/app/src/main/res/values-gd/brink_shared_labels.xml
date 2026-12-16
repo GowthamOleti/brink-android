@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Luchdaich a-nuas sanasan air an t-sreath ùr</string>
+    <string name="brink_p15_au_alerts">Luchdaich a-nuas sanasan air an t-sreath ùr</string>
+    <string name="brink_p15_au_links_title">Crìochan is ceanglaichean episoid</string>
+    <string name="brink_p15_au_bedtime_not_now">Chan ann an-dràsta</string>
+    <string name="brink_p15_au_folder_restore">Thoir air ais</string>
+    <string name="brink_p15_ex_walk_1_title">Fàilte gu Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Caibidealan</string>
+    <string name="brink_p15_ex_walk_next">Air adhart</string>
+    <string name="brink_p15_ex_walk_done">Tòisich ag èisteachd</string>
+    <string name="brink_p15_ex_walk_skip">Leum thairis</string>
+    <string name="brink_p15_ex_walk_page">Duilleag %1$d à %2$d</string>
+    <string name="brink_p15_ex_tap_details">Mion-fhiosrachadh episode</string>
+    <string name="brink_p15_ex_tap_play">Seinn</string>
+    <string name="brink_p15_ex_tap_download">Luchdaich sìos</string>
+    <string name="brink_p15_ex_compact">Cairtean episoid dùmhail</string>
+    <string name="brink_p15_ex_preview">Ro-shealladh</string>
+    <string name="brink_p15_ex_whats_new_unread">Ùr</string>
+    <string name="brink_p15_ex_topic_home">Dachaigh</string>
+    <string name="brink_p15_ex_topic_up_next">Ri thighinn</string>
+    <string name="brink_p15_ex_topic_library">Leabharlann</string>
+    <string name="brink_p15_ex_topic_search">Rannsaich</string>
+    <string name="brink_p15_ex_search_settings">Suidhichidhean</string>
+    <string name="brink_p15_un_expanded">Leudaichte</string>
+    <string name="brink_p15_un_collapsed">Co-theannaichte</string>
+    <string name="brink_p15_un_like">Is toil leam</string>
+    <string name="brink_settings_reminders">Cuimhneachain èisteachd</string>
+</resources>

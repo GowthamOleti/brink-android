@@ -1,7 +1,9 @@
 package club.cred.brink.tv
 
+import androidx.annotation.StringRes
 import club.cred.brink.BrinkAutoPlaySource
 import club.cred.brink.Episode
+import club.cred.brink.R
 
 /** One TV destination. The in-memory episode preview is never saved in the Activity state. */
 internal sealed interface TvRoute {
@@ -18,12 +20,12 @@ internal sealed interface TvRoute {
 }
 
 /** Top navigation tabs, in display order. Each is a root destination; pages are pushed above it. */
-internal enum class TvTab(val label: String, val route: TvRoute) {
-    Home("Home", TvRoute.Home),
-    Library("Library", TvRoute.Library),
-    UpNext("Up Next", TvRoute.UpNext),
-    Search("Search", TvRoute.Search),
-    Settings("Settings", TvRoute.About);
+internal enum class TvTab(@StringRes val label: Int, val route: TvRoute) {
+    Home(R.string.brink_ui_home_3a7869, TvRoute.Home),
+    Library(R.string.brink_ui_library_dc20b3, TvRoute.Library),
+    UpNext(R.string.brink_ui_up_next_f9730e, TvRoute.UpNext),
+    Search(R.string.brink_ui_search_49c266, TvRoute.Search),
+    Settings(R.string.brink_ui_settings_74a883, TvRoute.About);
 
     companion object {
         fun of(route: TvRoute): TvTab? = entries.firstOrNull { it.route == route }

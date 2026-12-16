@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Sonrakı siyahısını həmişə qarışdır aktivdir. Növbəti epizod təsadüfi seçilir.</string>
+    <string name="brink_p12_after_up_next_list">Sonrakı bitəndə: başladığınız siyahı davam edir</string>
+    <string name="brink_p12_after_up_next_show">Sonrakı bitəndə: mümkünsə bu verilişdən avtomatik oxudulur</string>
+    <string name="brink_p12_after_up_next_stops">Sonrakı bitəndə: oxutma dayanır</string>
+    <string name="brink_p12_up_next_settings">Sonrakı parametrləri</string>
+    <string name="brink_p12_shuffle_order_once">Sıranı bir dəfə qarışdır</string>
+    <string name="brink_p12_auto_added">Avtomatik əlavə edildi</string>
+    <string name="brink_p12_manually_queued">Əllə növbəyə əlavə edildi</string>
+    <string name="brink_p12_not_downloaded">Endirilməyib</string>
+    <string name="brink_p12_playlist_save_limit">Pleylistdə 1.000-ə qədər epizod saxlayın.</string>
+    <string name="brink_p12_unliked">Bəyənmə götürüldü</string>
+    <string name="brink_p12_manage_playlists">Pleylistləri idarə edin</string>
+    <string name="brink_p12_manage_playlists_hint">Bu epizodu əlavə etmək üçün pleylistə toxunun. Silmək üçün işarələnmiş pleylistə toxunun.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s siyahısından silindi</string>
+    <string name="brink_p12_playlist_no_changes">Dəyişiklik saxlanmadı. Epizodun mövcud olduğunu və pleylistdə yer olduğunu yoxlayın.</string>
+    <string name="brink_p12_playlist_play_title">Bu pleylist necə oxudulsun?</string>
+    <string name="brink_p12_playlist_play_body">Növbəti oxut və Sonda oxut yalnız çatışmayan epizodları əlavə edir və cari növbənizi saxlayır. Əvəzləmə oxutmanı dərhal başladır və %1$s silir. Əvvəlki növbəniz Sonrakı tarixçəsində saxlanılır.</string>
+    <string name="brink_p12_replace_and_play">Sonrakı siyahısını əvəzlə və oxut</string>
+    <string name="brink_p12_playlist_type">Pleylist növü</string>
+    <string name="brink_p12_playlist_type_manual">Əllə</string>
+    <string name="brink_p12_playlist_type_smart">Ağıllı</string>
+    <string name="brink_p12_smart_rule_guide">Uyğun epizodları avtomatik əlavə etmək üçün qayda seçin.</string>
+    <string name="brink_p12_smart_footer">Uyğun epizodlar avtomatik görünür.</string>
+    <string name="brink_p12_manual_footer">Epizodları istənilən epizodun menyusundan özünüz seçin.</string>
+    <string name="brink_p12_create_smart_playlist">Ağıllı pleylist yarat</string>
+    <string name="brink_p12_filters_daily_limit">Filtrlər və gündəlik limit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Fərdi filtrlər və gündəlik limit</string>
+    <string name="brink_p12_auto_add_front">Yeni epizodlar Sonrakı siyahısının əvvəlinə əlavə olunur.</string>
+    <string name="brink_p12_auto_add_end">Yeni epizodlar Sonrakı siyahısının sonuna əlavə olunur.</string>
+    <string name="brink_p12_auto_add_starts_newest">Bunu aktiv etdikdə ən yeni mövcud epizodla başlanır, sonra gələcək buraxılışlar əlavə olunur.</string>
+    <string name="brink_p12_episode_filters">Epizod filtrləri</string>
+    <string name="brink_p12_any_length">İstənilən uzunluq</string>
+    <string name="brink_p12_unknown_length_passes">Uzunluğu bilinməyən epizodlar uzunluq filtrlərindən keçir.</string>
+    <string name="brink_p12_minimum_length">Minimum uzunluq</string>
+    <string name="brink_p12_maximum_length">Maksimum uzunluq</string>
+    <string name="brink_p12_episode_title">Epizod başlığı</string>
+    <string name="brink_p12_title_includes">Başlıqda var</string>
+    <string name="brink_p12_title_excludes">Başlıqda yoxdur</string>
+    <string name="brink_p12_any_of_these_words">Bu sözlərdən hər hansı biri</string>
+    <string name="brink_p12_none_of_these_words">Bu sözlərdən heç biri</string>
+    <string name="brink_p12_daily_queue_limit">Gündəlik növbə limiti</string>
+    <string name="brink_p12_daily_limit_footer">Bu cihazda bu verilişdən edilən avtomatik əlavələri sayır. Epizodu oxutmaq və ya silmək yer boşaltmır. Gecə yarısı sıfırlanır.</string>
+    <string name="brink_p12_filters_future_only">Dəyişikliklər gələcək buraxılışlara tətbiq olunur. Artıq ötürülmüş epizodlar yenidən əlavə olunmayacaq.</string>
+    <string name="brink_p12_reset_filters">Filtrləri sıfırla</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d dəq</item>
+        <item quantity="other">%d dəq</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Gündə %d</item>
+        <item quantity="other">Gündə %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Avtomatik endirildi</string>
+    <string name="brink_p12_download_settings">Endirmə parametrləri</string>
+    <string name="brink_p12_library_search_catalog">Eyni sözlərlə podkast kataloqunda axtarın.</string>
+    <string name="brink_p12_search_all_podcasts">Bütün podkastlarda axtar</string>
+    <string name="brink_p12_search_your_library">Kitabxananızda axtarın</string>
+    <string name="brink_p12_following_status">İzləyir. %1$s</string>
+    <string name="brink_p12_alerts_on">Yeni epizod bildirişləri aktivdir.</string>
+    <string name="brink_p12_alerts_off">Yeni epizod bildirişləri deaktivdir.</string>
+    <string name="brink_p12_alerts_allow">Yeni epizod bildirişləri almaq üçün bildirişlərə icazə verin.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Yuxu taymeri %d dəqiqəyə quruldu</item>
+        <item quantity="other">Yuxu taymeri %d dəqiqəyə quruldu</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Yuxu taymeri bu epizodun sonuna quruldu</item>
+        <item quantity="other">Yuxu taymeri %d epizodun sonuna quruldu</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Yuxu taymeri bu fəslin sonuna quruldu</item>
+        <item quantity="other">Yuxu taymeri %d fəslin sonuna quruldu</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Yuxu taymeri %d dəqiqə uzadıldı</item>
+        <item quantity="other">Yuxu taymeri %d dəqiqə uzadıldı</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Yuxu taymeri deaktivdir</string>
+    <string name="brink_p12_now_playing_label">İndi oxudulur: %1$s, %2$s verilişindən</string>
+    <string name="brink_p12_open_full_player">tam pleyeri aç</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%1$d/%2$d mövqeyinə köçürüldü</item>
+        <item quantity="other">%1$d/%2$d mövqeyinə köçürüldü</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube-dan</string>
+    <string name="brink_podcast_settings_queue_limit">Sonrakı siyahısında maksimum epizod</string>
+    <string name="brink_podcast_settings_archive_help">Qeyri-aktivləri arxivlə epizodun sonuncu dəfə oxudulmasından, endirilməsindən və ya skan edilməsindən keçən vaxtı sayır. Ən yeniləri saxla cari epizodu, Sonrakı siyahısını və əlfəcinləri saxlayaraq bu saydan artıq köhnə epizodları arxivləyir.</string>
+    <string name="brink_p12_sleep_set_this_episode">Yuxu taymeri bu epizodun sonuna quruldu</string>
+    <string name="brink_p12_sleep_set_this_chapter">Yuxu taymeri bu fəslin sonuna quruldu</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Спецыяльныя магчымасці</string>
+    <string name="brink_a11y_high_contrast">Павялічыць кантраснасць</string>
+    <string name="brink_a11y_high_contrast_help">Зрабіце тэкст і рамкі больш выразнымі. Выкарыстоўвайце максімальны кантраст для стэнаграм.</string>
+    <string name="brink_a11y_bold_text">Тлусты тэкст</string>
+    <string name="brink_a11y_bold_text_help">Выкарыстоўвайце больш тоўстыя літары для загалоўкаў, надпісаў і тэксту.</string>
+    <string name="brink_a11y_manual_transcript">Пракруціць стэнаграмы ўручную</string>
+    <string name="brink_a11y_manual_transcript_help">Захаваць месца падчас прослуховвання. Выберыце \"Сачыце за прайграваннем\", каб скроляць аўтаматычна зноў.</string>
+    <string name="brink_a11y_extended_undo">Больш часу на адмену</string>
+    <string name="brink_a11y_extended_undo_help">Захававаць магчымасць адмяніць не менш за 30 секунд.</string>
+    <string name="brink_a11y_system">Настаўненні даступнасці Android</string>
+    <string name="brink_a11y_system_help">Наладзьце памер тэксту, павелічэнне, праграмы чытання з экрана і іншыя параметры.</string>
+    <string name="brink_a11y_time">%1$s з %2$s</string>
+</resources>

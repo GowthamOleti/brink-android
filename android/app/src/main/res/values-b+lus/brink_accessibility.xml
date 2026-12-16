@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Hman awlsamna</string>
+    <string name="brink_a11y_high_contrast">Contrast tihpun</string>
+    <string name="brink_a11y_high_contrast_help">Text leh border te chu chiang zawkin siam rawh. Transcript atan maximum contrast hmang rawh.</string>
+    <string name="brink_a11y_bold_text">Hawrawp chhah</string>
+    <string name="brink_a11y_bold_text_help">Heading, label leh text atan letter thick zawk hmang rawh.</string>
+    <string name="brink_a11y_manual_transcript">Transcripts te chu manual in scroll rawh</string>
+    <string name="brink_a11y_manual_transcript_help">Amah a lo insawn leh nan “Playback chu zawm rawh” thlang rawh.</string>
+    <string name="brink_a11y_extended_undo">Undo hun tam zawk</string>
+    <string name="brink_a11y_extended_undo_help">“Undo” chu second 30 tal lang se.</string>
+    <string name="brink_a11y_system">Android · Hman awlsamna · Settings</string>
+    <string name="brink_a11y_system_help">Text size, magnification, screen reader leh setting dangte pawh siamrem theih a ni.</string>
+    <string name="brink_a11y_time">%2$s zingah %1$s</string>
+</resources>

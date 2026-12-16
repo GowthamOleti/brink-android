@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.util.concurrent.Executor
 import kotlinx.coroutines.CancellationException
@@ -43,25 +44,8 @@ internal object BrinkOnboardingScreenshots {
         var unreadableImages = 0
         try {
             for (image in images.distinct()) {
-                val extracted = try {
-                    withContext(Dispatchers.IO) {
-                        ensureActive()
-                        val bitmap = readBitmap(context, image)
-                        // Cancellation can stop waiting before the recognizer has finished using the bitmap.
-                        val task = try { recognizer.process(InputImage.fromBitmap(bitmap, 0)) }
-                        catch (failure: Exception) { bitmap.recycle(); throw failure }
-                        val height = bitmap.height
-                        task.addOnCompleteListener(directExecutor) { bitmap.recycle() }
-                        task.await().textBlocks.flatMap { block ->
-                            val rows = block.lines.map { line ->
-                                BrinkScreenshotLine(line.text, (line.boundingBox?.height() ?: 0).toFloat() / height)
-                            }
-                            if (rows.size == 2 && rows.all { it.text.length in 3..55 }) {
-                                rows + BrinkScreenshotLine(rows.joinToString(" ") { it.text }, rows.minOf { it.heightFraction })
-                            } else rows
-                        }
-                    }
-                } catch (cancelled: CancellationException) { throw cancelled }
+                val extracted = try { recognize(context, recognizer, image) }
+                catch (cancelled: CancellationException) { throw cancelled }
                 catch (_: Exception) { unreadableImages++; emptyList() }
                 lines.addAll(extracted)
             }
@@ -87,6 +71,26 @@ internal object BrinkOnboardingScreenshots {
         }
         return BrinkScreenshotReview(results.filterNotNull().flatten().distinctBy { it.show.feedUrl }, unreadableImages)
     }
+
+    /** One image's text lines with their relative heights; also used by Search's photo search. */
+    internal suspend fun recognize(context: Context, recognizer: TextRecognizer, image: Uri): List<BrinkScreenshotLine> =
+        withContext(Dispatchers.IO) {
+            ensureActive()
+            val bitmap = readBitmap(context, image)
+            // Cancellation can stop waiting before the recognizer has finished using the bitmap.
+            val task = try { recognizer.process(InputImage.fromBitmap(bitmap, 0)) }
+            catch (failure: Exception) { bitmap.recycle(); throw failure }
+            val height = bitmap.height
+            task.addOnCompleteListener(directExecutor) { bitmap.recycle() }
+            task.await().textBlocks.flatMap { block ->
+                val rows = block.lines.map { line ->
+                    BrinkScreenshotLine(line.text, (line.boundingBox?.height() ?: 0).toFloat() / height)
+                }
+                if (rows.size == 2 && rows.all { it.text.length in 3..55 }) {
+                    rows + BrinkScreenshotLine(rows.joinToString(" ") { it.text }, rows.minOf { it.heightFraction })
+                } else rows
+            }
+        }
 
     internal fun candidates(lines: List<BrinkScreenshotLine>): List<String> = lines.asSequence()
         .filter { it.heightFraction >= .004f }

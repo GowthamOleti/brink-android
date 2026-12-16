@@ -143,6 +143,7 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 number(bookmark, "position", "bookmark position")
                 text(bookmark, "note", "bookmark note", 20_000, false)
                 text(bookmark, "excerpt", "bookmark excerpt", 20_000, false)
+                text(bookmark, "title", "bookmark title", Bookmark.TITLE_MAX, false)
                 if (bookmark.has(BrinkBookmarkFolderStore.FOLDER_FIELD) &&
                     text(bookmark, BrinkBookmarkFolderStore.FOLDER_FIELD, "bookmark folder", 80) !in bookmarkFolders)
                     fail("bookmark folder", "references a missing folder")
@@ -201,12 +202,15 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
             }
             if (json.has("autoQueue")) {
                 val settings = json.opt("autoQueue") as? JSONObject ?: fail("autoQueue", "must be an object")
-                BrinkAutoQueueStore.decodeRules(settings).modes.keys.forEach { id ->
+                val decoded = BrinkAutoQueueStore.decodeRules(settings)
+                (decoded.modes.keys + decoded.showLimits.keys).forEach { id ->
                     if (id == "local-files" || !(externalShow?.invoke(id) ?: (id in showIds))) fail("autoQueue", "references an unknown podcast")
                 }
             }
             if (json.has("playbackSettings")) BrinkPlaybackSettingsBackupCodec.fromDocument(json)
             if (json.has("sleepSettings")) BrinkSleepStore.decodeSettings(json.getJSONObject("sleepSettings"))
+            if (json.has(BrinkKeptPlayed.FIELD)) BrinkKeptPlayedPolicy.validate(json.opt(BrinkKeptPlayed.FIELD) as? JSONArray
+                ?: fail(BrinkKeptPlayed.FIELD, "must be a list"))
             if (json.has("listeningStats")) {
                 val stats = json.getJSONObject("listeningStats")
                 require(stats.getInt("version") == 1) { "Unsupported listening statistics backup" }
@@ -258,6 +262,20 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("newEpisodeActions", org.json.JSONArray(value.newEpisodeActions.map { it.name }))
             .put("warnBeforeStreaming", value.warnBeforeStreaming).put("videoAsAudio", value.videoAsAudio)
             .put("skipPublisherAds", value.skipPublisherAds)
+            .put("completionWindowSeconds", value.completionWindowSeconds)
+            .put("resumeRewindShortSeconds", value.resumeRewindShortSeconds)
+            .put("resumeRewindLongerSeconds", value.resumeRewindLongerSeconds)
+            .put("resumeRewindDaySeconds", value.resumeRewindDaySeconds)
+            .put("oneTapBookmark", value.oneTapBookmark)
+            .put("swipeEdgeMarksPlayed", value.swipeEdgeMarksPlayed)
+            .put("releaseAlerts", value.releaseAlerts).put("releaseBadge", value.releaseBadge)
+            .put("releaseBadgeCount", value.releaseBadgeCount).put("releaseDigest", value.releaseDigest)
+            .put("openInBrowser", value.openInBrowser).put("lockScreenChapters", value.lockScreenChapters)
+            .put("lockScreenScrub", value.lockScreenScrub).put("legacyBluetooth", value.legacyBluetooth)
+            .put("bedtimeReminder", value.bedtimeReminder).put("adSkipChime", value.adSkipChime).put("hidePlayedArchived", value.hidePlayedArchived)
+            .put("keepPlayedInUpNext", value.keepPlayedInUpNext)
+            .put("upNextToolbar", org.json.JSONArray(value.upNextToolbar.shown.map { it.name }))
+            .put("upNextToolbarMore", org.json.JSONArray(value.upNextToolbar.more.map { it.name }))
     }
     fun decode(value: JSONObject): BrinkPlaybackSettings {
         fun number(key: String, default: Number): Number {
@@ -276,6 +294,8 @@ internal object BrinkPlaybackSettingsBackupCodec {
             require(array.length() <= 32) { "Playback setting $key has too many entries" }
             List(array.length()) { array.opt(it) as? String ?: throw IllegalArgumentException("Playback setting $key must list names") }
         } ?: throw IllegalArgumentException("Playback setting $key must be a list")
+        fun option(key: String, fallback: Int, options: List<Int>): Int =
+            (value.opt(key) as? Number)?.takeIf { it.toDouble() == it.toInt().toDouble() }?.toInt()?.takeIf { it in options } ?: fallback
         val speed = number("speed", 1f).toDouble()
         require(speed in .5..5.0) { "Playback speed must be between 0.5 and 5" }
         return BrinkPlaybackSettings(speed = speed.toFloat(),
@@ -300,7 +320,22 @@ internal object BrinkPlaybackSettingsBackupCodec {
             shelf = names("shelf")?.let { BrinkOrderedChoices.strict<BrinkShelfItem>(it) } ?: BrinkShelfItem.defaultOrder,
             newEpisodeActions = names("newEpisodeActions")?.let { BrinkOrderedChoices.strict<BrinkNewEpisodeAction>(it) } ?: BrinkNewEpisodeAction.defaultSelection,
             warnBeforeStreaming = flag("warnBeforeStreaming", false), videoAsAudio = flag("videoAsAudio", false),
-            skipPublisherAds = flag("skipPublisherAds", false)).validated()
+            skipPublisherAds = flag("skipPublisherAds", false),
+            // Newer choices fall back to their defaults when a backup carries a value this build does not offer.
+            completionWindowSeconds = option("completionWindowSeconds", BrinkCompletionWindow.DEFAULT_SECONDS, BrinkCompletionWindow.OPTIONS),
+            resumeRewindShortSeconds = option("resumeRewindShortSeconds", BrinkResumeRewind.DEFAULT_SHORT, BrinkResumeRewind.OPTIONS),
+            resumeRewindLongerSeconds = option("resumeRewindLongerSeconds", BrinkResumeRewind.DEFAULT_LONGER, BrinkResumeRewind.OPTIONS),
+            resumeRewindDaySeconds = option("resumeRewindDaySeconds", BrinkResumeRewind.DEFAULT_DAY, BrinkResumeRewind.OPTIONS),
+            oneTapBookmark = flag("oneTapBookmark", false),
+            swipeEdgeMarksPlayed = flag("swipeEdgeMarksPlayed", false),
+            releaseAlerts = flag("releaseAlerts", true), releaseBadge = flag("releaseBadge", false),
+            releaseBadgeCount = flag("releaseBadgeCount", false), releaseDigest = flag("releaseDigest", false),
+            openInBrowser = flag("openInBrowser", false), lockScreenChapters = flag("lockScreenChapters", true),
+            lockScreenScrub = flag("lockScreenScrub", true), legacyBluetooth = flag("legacyBluetooth", false),
+            bedtimeReminder = flag("bedtimeReminder", true), adSkipChime = flag("adSkipChime", true), hidePlayedArchived = flag("hidePlayedArchived", true),
+            keepPlayedInUpNext = flag("keepPlayedInUpNext", false),
+            // Lenient like the other newer choices: an action this build doesn't know is dropped, a missing one goes to More.
+            upNextToolbar = BrinkUpNextToolbarLayout.decode(names("upNextToolbar"), names("upNextToolbarMore"))).validated()
     }
     fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
         if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject

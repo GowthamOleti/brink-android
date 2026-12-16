@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Daglig grænse for Indbakke</string>
+    <string name="brink_inbox_releases_per_day">%1$d om dagen</string>
+    <string name="brink_inbox_more_daily_releases">%1$d mere fra %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Vis færre udgivelser fra %1$s</string>
+</resources>

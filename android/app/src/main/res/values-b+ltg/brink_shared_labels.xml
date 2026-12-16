@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Jaunu epizožu breidynuojumi</string>
+    <string name="brink_p15_au_alerts">Jaunu epizožu breidynuojumi</string>
+    <string name="brink_p15_au_links_title">Epizožu limiti i saitis</string>
+    <string name="brink_p15_au_bedtime_not_now">ni tān</string>
+    <string name="brink_p15_au_folder_restore">Atjaunot</string>
+    <string name="brink_p15_ex_walk_1_title">Laipni lyugti Brink.</string>
+    <string name="brink_p15_ex_walk_3_title">100 doc#1281 Nūdaļas .</string>
+    <string name="brink_p15_ex_walk_next">Tuoļuok</string>
+    <string name="brink_p15_ex_walk_done">Suoc klauseitīs .</string>
+    <string name="brink_p15_ex_walk_skip">Izlaist</string>
+    <string name="brink_p15_ex_walk_page">%1$d. lopa nu %2$d</string>
+    <string name="brink_p15_ex_tap_details">Epizodis detaļas</string>
+    <string name="brink_p15_ex_tap_play">Atskaņuot</string>
+    <string name="brink_p15_ex_tap_download">Zamluodēt</string>
+    <string name="brink_p15_ex_compact">Kompaktys epizožu kartis</string>
+    <string name="brink_p15_ex_preview">Prīškskots</string>
+    <string name="brink_p15_ex_whats_new_unread">Jauns</string>
+    <string name="brink_p15_ex_topic_home">Suokums</string>
+    <string name="brink_p15_ex_topic_up_next">Nuokamī</string>
+    <string name="brink_p15_ex_topic_library">Biblioteka</string>
+    <string name="brink_p15_ex_topic_search">Meklēt</string>
+    <string name="brink_p15_ex_search_settings">Īstatejumi</string>
+    <string name="brink_p15_un_expanded">Izvārsts</string>
+    <string name="brink_p15_un_collapsed">Sakļauts</string>
+    <string name="brink_p15_un_like">Patyk</string>
+    <string name="brink_settings_reminders">Klauseišonuos atguodynuojumi .</string>
+</resources>

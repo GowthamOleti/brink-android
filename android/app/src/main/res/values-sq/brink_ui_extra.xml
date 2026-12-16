@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arkivo çdo episod të dëgjuar në katalogun e ruajtur të %1$s. Kopjet offline dhe hyrjet në pritje në radhë hiqen. Episodi aktual, të pëlqyerat, faqerojtësit dhe historiku i dëgjimit ruhen.</string>
     <string name="brink_ui_archive_selected_d70bea">Arkivo të zgjedhurat</string>
     <string name="brink_ui_archived_eddc81">Të arkivuara</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Në kufi, “Luaj më pas” mund të zëvendësojë një botim “Luaj më vonë” nga i njëjti rifreskim. Episodet që janë tashmë në Në vazhdim mbeten në radhë.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Kur arrihet kufiri, «Luaj si të radhës» mund të zëvendësojë një publikim «Luaj si të fundit» nga i njëjti rifreskim. Episodet që janë tashmë te Në vazhdim mbeten në radhë.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio dhe video</string>
     <string name="brink_ui_audio_only_bdba76">Vetëm audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Shkarkimet automatike janë çaktivizuar te Cilësimet → Shkarkimet; aktivizojini që kjo të funksionojë.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Cilësimet e radhës automatike nuk disponohen ndërsa biblioteka po ngarkohet ose po rikthehet.</string>
     <string name="brink_ui_available_offline_3e5798">E disponueshme offline</string>
-    <string name="brink_ui_best_day_16161d">Dita më e mirë: %1$s</string>
     <string name="brink_ui_black_b406fb">E zezë</string>
     <string name="brink_ui_bookmark_441da1">Faqerojtës</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Faqerojtës te pozicioni aktual</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kulturë dhe art</string>
     <string name="brink_ui_current_folder_5aeab2">Dosja aktuale</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Ndrysho shpejtësinë e luajtjes</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Dëgjimi ditor për 30 ditët e fundit</string>
     <string name="brink_ui_dark_ae1ef0">E errët</string>
     <string name="brink_ui_date_followed_462d1d">Data e ndjekjes</string>
     <string name="brink_ui_days_listened_817604">Ditë dëgjimi</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Emisione të fshehura</string>
     <string name="brink_ui_hide_transcript_53025e">Fshih transkriptin</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ide dhe intervista</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s gjithsej</string>
     <string name="brink_ui_in_up_next_102205">Në Në vazhdim</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Në Në vazhdim. Hiq nga Në vazhdim</string>
-    <string name="brink_ui_inactive_episodes_010081">Episode joaktive</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opsionet e Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Përfshin të gjitha emisionet e ndjekura</string>
     <string name="brink_ui_intro_and_outro_32444e">Hyrja dhe mbyllja</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Luajtja u ndal · trokitni te luaj për të provuar përsëri</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Episodet e luajtura janë te Të përfunduara.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Episodet e luajtura janë te Të përfunduara, ato të arkivuarat te Të arkivuara.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodet e luajtura</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Luajtësi dhe mini-luajtësi</string>
     <string name="brink_ui_playing_298c39">Po luhet</string>
     <string name="brink_ui_playing_now_885700">Po luhet tani</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Para kapitullit 1 · %1$d kapitull</item>
         <item quantity="other">Para kapitullit 1 · %1$d kapituj</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ditë dëgjimi · dita më e mirë %2$s</item>
-        <item quantity="other">%1$d ditë dëgjimi · dita më e mirë %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Fshi %1$d shkarkim · %2$s</item>
         <item quantity="other">Fshi %1$d shkarkime · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Ruaj %1$d episodin më të ri të padëgjuar të %2$s për dëgjim offline. Shkarkimet ndjekin cilësimin tuaj të të dhënave celulare.</item>
         <item quantity="other">Ruaj %1$d episodet më të reja të padëgjuara të %2$s për dëgjim offline. Shkarkimet ndjekin cilësimin tuaj të të dhënave celulare.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Zgjidh %1$d-n e parë</item>
-        <item quantity="other">Zgjidh %1$d-t e parë</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Po shfaqen %1$d e para nga %2$d episod.</item>

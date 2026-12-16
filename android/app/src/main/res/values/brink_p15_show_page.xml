@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Show page: search, sort, queue, footer and selection (iPhone parity, 15 Dec). -->
+    <string name="brink_p15_search_episodes">Search episodes</string>
+    <string name="brink_p15_search_this_podcast">Search this podcast</string>
+    <string name="brink_p15_clear_search">Clear search</string>
+    <string name="brink_p15_show_search_hint">Type at least two letters to search titles and show notes.</string>
+    <string name="brink_p15_show_search_none">No matching episodes</string>
+    <string name="brink_p15_show_search_none_body">Try other words, or check the spelling.</string>
+    <plurals name="brink_p15_show_search_results">
+        <item quantity="one">%d match</item>
+        <item quantity="other">%d matches</item>
+    </plurals>
+    <!-- The search cap is a fixed limit greater than one. -->
+    <string tools:ignore="PluralsCandidate" name="brink_p15_show_search_capped">Showing the newest %d matches</string>
+    <string name="brink_p15_sort">Sort</string>
+    <string name="brink_p15_unmark_listened">Unmark show as listened</string>
+    <string name="brink_p15_queue_unplayed">Queue unplayed episodes</string>
+    <string name="brink_p15_queue_unplayed_next_title">Play unplayed episodes next?</string>
+    <string name="brink_p15_queue_unplayed_last_title">Add unplayed episodes to the end of Up Next?</string>
+    <plurals name="brink_p15_queue_unplayed_next_body">
+        <item quantity="one">%1$d episode from %2$s, oldest first, ahead of the rest of Up Next. Episodes already in Up Next stay where they are.</item>
+        <item quantity="other">%1$d episodes from %2$s, oldest first, ahead of the rest of Up Next. Episodes already in Up Next stay where they are.</item>
+    </plurals>
+    <plurals name="brink_p15_queue_unplayed_last_body">
+        <item quantity="one">%1$d episode from %2$s, oldest first, at the end of Up Next. Episodes already in Up Next stay where they are.</item>
+        <item quantity="other">%1$d episodes from %2$s, oldest first, at the end of Up Next. Episodes already in Up Next stay where they are.</item>
+    </plurals>
+    <string name="brink_p15_queue_unplayed_capped">Only the newest 100 unplayed episodes are added.</string>
+    <string name="brink_p15_queue_unplayed_finding">Finding unplayed episodes…</string>
+    <string name="brink_p15_queue_unplayed_none">Every unplayed episode is already in Up Next.</string>
+    <string name="brink_p15_hidden_both">%1$s · %2$s</string>
+    <plurals name="brink_p15_hidden_played">
+        <item quantity="one">%d played</item>
+        <item quantity="other">%d played</item>
+    </plurals>
+    <plurals name="brink_p15_hidden_archived">
+        <item quantity="one">%d archived</item>
+        <item quantity="other">%d archived</item>
+    </plurals>
+    <plurals name="brink_p15_hidden_played_only">
+        <item quantity="one">%d played episode is hidden</item>
+        <item quantity="other">%d played episodes are hidden</item>
+    </plurals>
+    <plurals name="brink_p15_hidden_archived_only">
+        <item quantity="one">%d other episode is archived</item>
+        <item quantity="other">%d other episodes are archived</item>
+    </plurals>
+    <string name="brink_p15_view_completed">View completed</string>
+    <string name="brink_p15_view_archived">View archived</string>
+    <string name="brink_p15_select_above">Select all above</string>
+    <string name="brink_p15_select_below">Select all below</string>
+    <string name="brink_p15_deselect_above">Deselect all above</string>
+    <string name="brink_p15_deselect_below">Deselect all below</string>
+</resources>

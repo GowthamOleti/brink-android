@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">अगली रिलीज़</string>
+    <string name="brink_inbox_release_time_unconfirmed">आज · समय की पुष्टि नहीं</string>
+    <string name="brink_inbox_release_today_around">%1$s के आसपास अपेक्षित</string>
+    <string name="brink_inbox_release_usually_out_by">आमतौर पर %1$s तक</string>
+</resources>

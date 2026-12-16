@@ -9,7 +9,9 @@ enum class BrinkMediaAction(val label: String) {
 /** Player shelf shortcuts. Order is user-chosen; entries absent from the saved list live under More. */
 enum class BrinkShelfItem(val label: String) {
     Like("Like"), Bookmark("Bookmark"), Transcript("Transcript"), Chapters("Chapters"), UpNext("Up Next"),
-    Notes("Notes"), Download("Download"), Share("Share"), Show("Go to show"), MarkPlayed("Mark as played");
+    Notes("Notes"), Download("Download"), Share("Share"), Show("Go to show"), MarkPlayed("Mark as played"),
+    // iPhone player More (12-15): appended so saved orders keep their meaning; new entries start under More.
+    Playlist("Add to playlist"), Website("Website");
     companion object {
         val defaultOrder: List<BrinkShelfItem> = listOf(Like, Bookmark, Transcript, Chapters, UpNext, Notes, Download)
     }

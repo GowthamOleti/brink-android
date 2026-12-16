@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ꯃꯇꯝ ꯄꯨꯝꯕꯗꯥ Up Next ꯁꯐꯜ ꯇꯧꯕꯥ ꯑꯣꯟ ꯑꯣꯏ꯫ ꯃꯊꯡꯒꯤ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨ ꯈꯨꯗꯝ ꯂꯩꯇꯅꯥ ꯈꯜꯂꯤ꯫</string>
+    <string name="brink_p12_after_up_next_list">Up Nextꯀꯤ ꯃꯇꯨꯡꯗꯥ: ꯅꯍꯥꯛꯅꯥ ꯍꯧꯗꯣꯛꯈꯤꯕꯥ ꯂꯤꯁ꯭ꯠ ꯑꯗꯨ ꯃꯈꯥ ꯆꯠꯊꯔꯛꯂꯒꯅꯤ</string>
+    <string name="brink_p12_after_up_next_show">Up Nextꯀꯤ ꯃꯇꯨꯡꯗꯥ: ꯐꯡꯂꯕꯗꯤ ꯁꯣ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯥꯒꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧꯒꯅꯤ</string>
+    <string name="brink_p12_after_up_next_stops">Up Nextꯀꯤ ꯃꯇꯨꯡꯗꯥ: ꯄ꯭ꯂꯦꯕ꯭ꯌꯥꯛ ꯂꯦꯞꯂꯒꯅꯤ</string>
+    <string name="brink_p12_up_next_settings">Up Next ꯁꯦꯇꯤꯡꯁꯤꯡ</string>
+    <string name="brink_p12_shuffle_order_once">ꯑꯃꯨꯛꯇꯡ ꯑꯣꯏꯅꯥ ꯁꯐꯜ ꯇꯧ</string>
+    <string name="brink_p12_auto_added">ꯃꯁꯥꯒꯅꯥ ꯍꯥꯞꯈꯤꯕꯥ</string>
+    <string name="brink_p12_manually_queued">ꯃꯁꯥꯅꯥ ꯀꯤꯎꯗꯥ ꯍꯥꯞꯈꯤꯕꯥ</string>
+    <string name="brink_p12_not_downloaded">ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯗ꯭ꯔꯤꯕꯥ</string>
+    <string name="brink_p12_playlist_save_limit">ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯑꯃꯗꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯱,꯰꯰꯰ ꯐꯑꯣꯕꯥ ꯁꯦꯚ ꯇꯧ꯫</string>
+    <string name="brink_p12_unliked">ꯂꯥꯏꯛ ꯂꯧꯊꯣꯛꯈ꯭ꯔꯦ</string>
+    <string name="brink_p12_manage_playlists">ꯄ꯭ꯂꯦꯂꯤꯁꯠꯁꯤꯡ ꯂꯦꯡꯗꯣꯛꯄꯨ</string>
+    <string name="brink_p12_manage_playlists_hint">ꯑꯦꯄꯤꯁꯣꯗ ꯑꯁꯤ ꯍꯥꯞꯅꯕꯥ ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯑꯃꯗꯥ ꯇꯦꯞ ꯇꯧ꯫ ꯂꯧꯊꯣꯛꯅꯕꯥ ꯆꯦꯛ ꯇꯧꯔꯕꯥ ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯑꯃꯗꯥ ꯇꯦꯞ ꯇꯧ꯫</string>
+    <string name="brink_p12_removed_from_playlist">%1$s ꯗꯒꯤ ꯂꯧꯊꯣꯛꯈ꯭ꯔꯦ</string>
+    <string name="brink_p12_playlist_no_changes">ꯑꯍꯣꯡꯕꯥ ꯀꯔꯤꯁꯨ ꯁꯦꯚ ꯇꯧꯗ꯭ꯔꯦ꯫ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯗꯨ ꯐꯡꯕꯔꯥ ꯑꯃꯁꯨꯡ ꯄ꯭ꯂꯦꯂꯤꯁꯠꯇꯥ ꯃꯐꯝ ꯂꯩꯕꯔꯥ ꯌꯦꯡꯕꯤꯌꯨ꯫</string>
+    <string name="brink_p12_playlist_play_title">ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯑꯁꯤ ꯀꯔꯝꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧꯒꯗꯒꯦ?</string>
+    <string name="brink_p12_playlist_play_body">ꯃꯊꯡꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧ ꯑꯃꯁꯨꯡ ꯑꯔꯣꯏꯕꯗꯥ ꯄ꯭ꯂꯦ ꯇꯧꯅꯥ ꯂꯩꯇꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯈꯛꯇꯃꯛ ꯍꯥꯄꯤ ꯑꯃꯁꯨꯡ ꯍꯧꯖꯤꯛꯀꯤ ꯀꯤꯎ ꯑꯗꯨ ꯊꯝꯃꯤ꯫ ꯍꯣꯡꯗꯣꯛꯄꯅꯥ ꯍꯧꯖꯤꯛꯇꯥ ꯄ꯭ꯂꯦꯕ꯭ꯌꯥꯛ ꯍꯧꯗꯣꯀꯤ ꯑꯃꯁꯨꯡ %1$s ꯂꯧꯊꯣꯀꯤ꯫ ꯅꯍꯥꯛꯀꯤ ꯍꯥꯟꯅꯒꯤ ꯀꯤꯎ ꯑꯗꯨ Up Nextꯀꯤ ꯍꯤꯁ꯭ꯇ꯭ꯔꯤꯗꯥ ꯁꯦꯚ ꯇꯧꯏ꯫</string>
+    <string name="brink_p12_replace_and_play">Up Next ꯍꯣꯡꯗꯣꯛꯄꯥ ꯑꯃꯁꯨꯡ ꯄ꯭ꯂꯦ ꯇꯧ</string>
+    <string name="brink_p12_playlist_type">ꯄ꯭ꯂꯦꯂꯤꯁꯠꯀꯤ ꯃꯈꯜ</string>
+    <string name="brink_p12_playlist_type_manual">ꯃꯁꯥꯅꯥ</string>
+    <string name="brink_p12_playlist_type_smart">ꯁ꯭ꯃꯥꯔ꯭ꯠ</string>
+    <string name="brink_p12_smart_rule_guide">ꯆꯥꯟꯅꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯃꯁꯥꯒꯅꯥ ꯍꯥꯞꯅꯕꯥ ꯅꯤꯌꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫</string>
+    <string name="brink_p12_smart_footer">ꯆꯥꯟꯅꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯃꯁꯥꯒꯅꯥ ꯎꯠꯂꯤ꯫</string>
+    <string name="brink_p12_manual_footer">ꯀꯅꯥꯒꯨꯝꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯒꯤ ꯃꯦꯅꯨꯗꯒꯤ ꯅꯍꯥꯛ ꯃꯁꯥꯅꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯈꯟꯕꯤꯌꯨ꯫</string>
+    <string name="brink_p12_create_smart_playlist">ꯁ꯭ꯃꯥꯔ꯭ꯠ ꯄ꯭ꯂꯦꯂꯤꯁꯠ ꯁꯦꯝꯃꯨ</string>
+    <string name="brink_p12_filters_daily_limit">ꯐꯤꯜꯇꯔ꯭ꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯂꯤꯃꯤꯠ</string>
+    <string name="brink_p12_custom_filters_daily_limit">ꯀꯁ꯭ꯇꯝ ꯐꯤꯜꯇꯔ꯭ꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯂꯤꯃꯤꯠ</string>
+    <string name="brink_p12_auto_add_front">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ Up Nextꯀꯤ ꯑꯍꯥꯟꯕꯗꯥ ꯆꯣꯉꯤ꯫</string>
+    <string name="brink_p12_auto_add_end">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ Up Nextꯀꯤ ꯑꯔꯣꯏꯕꯗꯥ ꯆꯣꯉꯤ꯫</string>
+    <string name="brink_p12_auto_add_starts_newest">ꯃꯁꯤ ꯑꯣꯟ ꯇꯧꯕꯗꯥ ꯍꯧꯖꯤꯛ ꯐꯡꯕꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯅꯥ ꯍꯧꯗꯣꯀꯤ, ꯃꯇꯨꯡꯗꯥ ꯂꯥꯛꯀꯗꯧꯔꯤꯕꯥ ꯔꯤꯂꯤꯖ꯭ꯁꯤꯡ ꯍꯥꯄꯤ꯫</string>
+    <string name="brink_p12_episode_filters">ꯑꯦꯄꯤꯁꯣꯗ ꯐꯤꯜꯇꯔ꯭ꯁꯤꯡ</string>
+    <string name="brink_p12_any_length">ꯀꯅꯥꯒꯨꯝꯕꯥ ꯑꯁꯥꯡꯕꯥ</string>
+    <string name="brink_p12_unknown_length_passes">ꯑꯁꯥꯡꯕꯥ ꯈꯡꯗꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡꯅꯥ ꯑꯁꯥꯡꯕꯒꯤ ꯐꯤꯜꯇꯔ꯭ꯁꯤꯡ ꯄꯥꯁ ꯇꯧꯏ꯫</string>
+    <string name="brink_p12_minimum_length">ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯥꯏꯕꯥ ꯑꯁꯥꯡꯕꯥ</string>
+    <string name="brink_p12_maximum_length">ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯁꯥꯡꯕꯥ ꯑꯁꯥꯡꯕꯥ</string>
+    <string name="brink_p12_episode_title">ꯑꯦꯄꯤꯁꯣꯗ꯭ꯀꯤ ꯃꯃꯤꯡ</string>
+    <string name="brink_p12_title_includes">ꯃꯃꯤꯡꯗꯥ ꯌꯑꯣꯕꯥ</string>
+    <string name="brink_p12_title_excludes">ꯃꯃꯤꯡꯗꯥ ꯌꯑꯣꯗꯕꯥ</string>
+    <string name="brink_p12_any_of_these_words">ꯋꯥꯍꯩ ꯑꯁꯤꯁꯤꯡꯒꯤ ꯀꯅꯥꯒꯨꯝꯕꯥ ꯑꯃꯥ</string>
+    <string name="brink_p12_none_of_these_words">ꯋꯥꯍꯩ ꯑꯁꯤꯁꯤꯡꯒꯤ ꯑꯃꯠꯇꯥ ꯅꯠꯇꯕꯥ</string>
+    <string name="brink_p12_daily_queue_limit">ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯀꯤꯎ ꯂꯤꯃꯤꯠ</string>
+    <string name="brink_p12_daily_limit_footer">ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ ꯁꯣ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯥꯒꯅꯥ ꯍꯥꯞꯈꯤꯕꯥ ꯃꯁꯤꯡ ꯊꯤ꯫ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯄ꯭ꯂꯦ ꯇꯧꯕꯅꯥ ꯅꯠꯔꯒꯥ ꯂꯧꯊꯣꯛꯄꯅꯥ ꯃꯐꯝ ꯑꯃꯥ ꯊꯥꯗꯣꯛꯄꯥ ꯅꯠꯇꯦ꯫ ꯌꯨꯝꯊꯥꯡꯗꯥ ꯔꯤꯁꯦꯠ ꯇꯧꯏ꯫</string>
+    <string name="brink_p12_filters_future_only">ꯑꯍꯣꯡꯕꯁꯤꯡ ꯃꯇꯨꯡꯗꯥ ꯂꯥꯛꯄꯥ ꯔꯤꯂꯤꯖ꯭ꯁꯤꯡꯗꯥ ꯆꯣꯉꯤ꯫ ꯍꯥꯟꯅꯗꯥ ꯁ꯭ꯀꯤꯞ ꯇꯧꯈꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯥꯞꯂꯔꯣꯏ꯫</string>
+    <string name="brink_p12_reset_filters">ꯐꯤꯜꯇꯔ꯭ꯁꯤꯡ ꯔꯤꯁꯦꯠ ꯇꯧ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">ꯃꯤꯅꯤꯠ %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">ꯅꯨꯃꯤꯠ ꯑꯃꯗꯥ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ꯃꯁꯥꯒꯅꯥ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯈꯤꯕꯥ</string>
+    <string name="brink_p12_download_settings">ꯗꯥꯎꯟꯂꯣꯗ ꯁꯦꯇꯤꯡꯁꯤꯡ</string>
+    <string name="brink_p12_library_search_catalog">ꯋꯥꯍꯩ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯗꯨꯅꯥ ꯄꯣꯗ꯭ꯀꯥꯁ꯭ꯠ ꯀꯦꯇꯂꯣꯒ꯭ꯇꯥ ꯊꯤꯌꯨ꯫</string>
+    <string name="brink_p12_search_all_podcasts">ꯄꯣꯗ꯭ꯀꯥꯁ꯭ꯠ ꯄꯨꯝꯅꯃꯛ ꯊꯤꯌꯨ</string>
+    <string name="brink_p12_search_your_library">ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕ꯭ꯔꯦꯔꯤꯗꯥ ꯊꯤꯌꯨ</string>
+    <string name="brink_p12_following_status">ꯐꯣꯂꯣ ꯇꯧꯔꯤ꯫ %1$s</string>
+    <string name="brink_p12_alerts_on">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯀꯤ ꯈꯡꯍꯟꯕꯁꯤꯡ ꯑꯣꯟ ꯑꯣꯏ꯫</string>
+    <string name="brink_p12_alerts_off">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯀꯤ ꯈꯡꯍꯟꯕꯁꯤꯡ ꯑꯣꯐ ꯑꯣꯏ꯫</string>
+    <string name="brink_p12_alerts_allow">ꯑꯅꯧꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯀꯤ ꯈꯡꯍꯟꯕꯁꯤꯡ ꯐꯡꯅꯕꯥ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ ꯌꯥꯕꯤꯌꯨ꯫</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯃꯤꯅꯤꯠ %d ꯒꯤ ꯗꯃꯛ ꯁꯦꯠ ꯇꯧꯈ꯭ꯔꯦ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯑꯦꯄꯤꯁꯣꯗ %d ꯒꯤ ꯑꯔꯣꯏꯕꯗꯥ ꯁꯦꯠ ꯇꯧꯈ꯭ꯔꯦ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯆꯦꯞꯇꯔ %d ꯒꯤ ꯑꯔꯣꯏꯕꯗꯥ ꯁꯦꯠ ꯇꯧꯈ꯭ꯔꯦ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯃꯤꯅꯤꯠ %d ꯍꯦꯟꯒꯠꯂꯦ</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯑꯣꯐ</string>
+    <string name="brink_p12_now_playing_label">ꯍꯧꯖꯤꯛ ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ: %1$s, %2$s ꯗꯒꯤ</string>
+    <string name="brink_p12_open_full_player">ꯃꯄꯨꯡ ꯐꯥꯕꯥ ꯄ꯭ꯂꯦꯌꯔ ꯍꯥꯡꯗꯣꯛꯄꯨ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d ꯒꯤ ꯃꯐꯝ %1$d ꯗꯥ ꯊꯣꯡꯈ꯭ꯔꯦ</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube ꯗꯒꯤ</string>
+    <string name="brink_podcast_settings_queue_limit">Up Nextꯇꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ</string>
+    <string name="brink_podcast_settings_archive_help">ꯑꯥꯔ꯭ꯀꯥꯏꯚ ꯏꯅꯦꯛꯇꯤꯚ꯭ꯅꯥ ꯑꯦꯄꯤꯁꯣꯗ ꯑꯃꯥ ꯑꯔꯣꯏꯕꯥ ꯑꯣꯏꯅꯥ ꯄ꯭ꯂꯦ ꯇꯧꯈꯤꯕꯥ, ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯈꯤꯕꯥ ꯅꯠꯔꯒꯥ ꯁ꯭ꯀꯦꯟ ꯇꯧꯈꯤꯕꯗꯒꯤ ꯃꯇꯝ ꯊꯤ꯫ ꯀꯤꯞ ꯂꯦꯇꯦꯁ꯭ꯇ꯭ꯅꯥ ꯃꯁꯤꯡ ꯑꯗꯨꯒꯤ ꯃꯊꯛꯇꯥ ꯂꯩꯕꯥ ꯑꯔꯤꯕꯥ ꯑꯦꯄꯤꯁꯣꯗ꯭ꯁꯤꯡ ꯑꯥꯔ꯭ꯀꯥꯏꯚ ꯇꯧꯏ, ꯍꯧꯖꯤꯛꯀꯤ ꯑꯦꯄꯤꯁꯣꯗ, Up Next ꯑꯃꯁꯨꯡ ꯕꯨꯛꯃꯥꯔ꯭ꯀ꯭ꯁꯤꯡ ꯊꯝꯃꯤ꯫</string>
+    <string name="brink_p12_sleep_set_this_episode">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯑꯦꯄꯤꯁꯣꯗ 1 ꯒꯤ ꯑꯔꯣꯏꯕꯗꯥ ꯁꯦꯠ ꯇꯧꯈ꯭ꯔꯦ</string>
+    <string name="brink_p12_sleep_set_this_chapter">ꯁ꯭ꯂꯤꯞ ꯇꯥꯏꯃꯔ ꯆꯦꯞꯇꯔ 1 ꯒꯤ ꯑꯔꯣꯏꯕꯗꯥ ꯁꯦꯠ ꯇꯧꯈ꯭ꯔꯦ</string>
+</resources>

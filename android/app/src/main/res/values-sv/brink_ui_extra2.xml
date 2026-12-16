@@ -13,7 +13,6 @@
     <string name="brink_ui2_topic_history">Historia</string>
     <string name="brink_shortcut_no_downloads">Inget hämtat än</string>
     <string name="brink_search_liked">Sök bland gillade avsnitt</string>
-    <string name="brink_bookmark_note_unsaved">Vill du spara ändringarna?</string>
     <string name="brink_bookmark_note_play_clip">Spela klippet</string>
     <string name="brink_collection_cleanup">Rensa upp</string>
     <string name="brink_collection_play_all">Spela alla</string>

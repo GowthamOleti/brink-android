@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.graphics.scale
+
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
@@ -43,14 +45,19 @@ internal fun rememberEdgeArtworkTheme(resource: Int, artworkUrl: String, fallbac
     }
 }
 
+internal data class BrinkStripPalette(val colors: ColorScheme, val dominant: Color)
+
 @Composable
-internal fun rememberArtworkColors(resource: Int, artworkUrl: String, cacheOnly: Boolean = false, holdKey: Any? = null): ColorScheme {
+internal fun rememberStripPalette(resource: Int, artworkUrl: String, cacheOnly: Boolean = false, holdKey: Any? = null): BrinkStripPalette {
     val fresh = key(resource, artworkUrl) { rememberArtworkSample(resource, artworkUrl, fallbackUrl = "", cacheOnly = cacheOnly) }
     // As in [rememberEdgeArtworkTheme]: within one [holdKey] (an episode), a new chapter image keeps the last colours.
     val held = remember(holdKey) { arrayOfNulls<BrinkArtworkSwatch>(1) }
     if (holdKey != null && fresh != null) held[0] = fresh
     val dominant = fresh ?: held[0]?.takeIf { holdKey != null }
-    return remember(dominant) { artworkColorScheme(dominant ?: BrinkArtworkTones.neutral, ArtworkSurface.Pastel) }
+    return remember(dominant) {
+        val swatch = dominant ?: BrinkArtworkTones.neutral
+        BrinkStripPalette(artworkColorScheme(swatch, ArtworkSurface.Pastel), swatch.dominant ?: swatch.source ?: swatch.accent)
+    }
 }
 
 /** Inbox covers already own image loading; deriving button tones never starts another fetch.
@@ -209,8 +216,13 @@ private fun sampleArtworkBitmap(bitmap: Bitmap): BrinkArtworkSwatch? {
     val width = bitmap.width.coerceAtMost(64)
     val height = bitmap.height.coerceAtMost(64)
     val pixels = IntArray(width * height)
-    val thumbnail = Bitmap.createScaledBitmap(bitmap, width, height, false)
-    thumbnail.getPixels(pixels, 0, width, 0, 0, width, height)
+    val needsScale = bitmap.width != width || bitmap.height != height
+    val thumbnail = if (needsScale) bitmap.scale(width, height, false) else bitmap
+    try {
+        thumbnail.getPixels(pixels, 0, width, 0, 0, width, height)
+    } finally {
+        if (needsScale && thumbnail !== bitmap) thumbnail.recycle()
+    }
     return BrinkArtworkTones.sample(pixels, width, height, bitmap.width.toFloat() / bitmap.height)
 }
 

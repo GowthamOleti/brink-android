@@ -25,7 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -40,29 +39,19 @@ data class BrinkPhoneUi(
     val actionsSupported: Boolean = false,
     val browseSupported: Boolean = false,
     val peerSupported: Boolean = false,
+    val queueSupported: Boolean = false,
+    val takeoverSupported: Boolean = false,
+    val transferring: Boolean = false,
     val searchSupported: Boolean = false,
 ) {
-    fun position(now: Long): Long = state?.projectedPosition(now - receivedAt) ?: 0
-    fun stale(now: Long): Boolean = state != null && now - receivedAt > BrinkPhonePollPolicy.STALE_MS
+    fun position(now: Long): Long = state?.projectedPosition(now - receivedAt, connected = !stale()) ?: 0
+    fun stale(): Boolean = state != null && link != BrinkPhoneLink.Connected
 }
 
 data class BrinkPhoneBrowseUi(val request: BrinkWearBrowseRequest? = null, val page: BrinkWearBrowsePage? = null,
     val loading: Boolean = false, val error: String = "")
 
-/** Poll cadence while the app is visible. Nothing polls when the activity is stopped. */
-object BrinkPhonePollPolicy {
-    const val PLAYING_MS = 5_000L
-    const val IDLE_MS = 10_000L
-    const val NO_PHONE_MS = 15_000L
-    const val AFTER_COMMAND_MS = 700L
-    const val STALE_MS = 20_000L
-
-    fun nextDelay(link: BrinkPhoneLink, phase: BrinkRemotePhase?): Long = when {
-        link != BrinkPhoneLink.Connected -> NO_PHONE_MS
-        phase == BrinkRemotePhase.Playing || phase == BrinkRemotePhase.Buffering -> PLAYING_MS
-        else -> IDLE_MS
-    }
-}
+private const val AFTER_COMMAND_MS = 700L
 
 /** Talks to the phone's BrinkWearRemoteService over the Data Layer. */
 class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListener {
@@ -72,7 +61,13 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
     private val ui = MutableStateFlow(BrinkPhoneUi())
     val state: StateFlow<BrinkPhoneUi> = ui.asStateFlow()
     @Volatile private var node: String? = null
-    private var polling: Job? = null
+    private var discovery: Job? = null
+    private val listener = CapabilityClient.OnCapabilityChangedListener {
+        scope?.let { active ->
+            discovery?.cancel()
+            discovery = active.launch { refresh() }
+        }
+    }
     private var scope: CoroutineScope? = null
     private var browseJob: Job? = null
     private var browseSequence = 0
@@ -84,17 +79,17 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
         this.scope = scope
         browsing.value.request?.let { browse(it.parentId, it.offset) }
         messages.addListener(this)
-        polling = scope.launch {
-            while (isActive) {
-                refresh()
-                delay(BrinkPhonePollPolicy.nextDelay(ui.value.link, ui.value.state?.phase))
-            }
-        }
+        capabilities.addListener(listener, BrinkWearProtocol.PHONE_CAPABILITY)
+        capabilities.addLocalCapability(BrinkWearProtocol.VISIBLE_REMOTE)
+        discovery = scope.launch { refresh() }
     }
 
     fun stop() {
+        if (scope == null) return
         browseJob?.cancel(); browseJob = null
-        polling?.cancel(); polling = null; scope = null
+        discovery?.cancel(); discovery = null; scope = null
+        capabilities.removeListener(listener, BrinkWearProtocol.PHONE_CAPABILITY)
+        capabilities.removeLocalCapability(BrinkWearProtocol.VISIBLE_REMOTE)
         messages.removeListener(this)
     }
 
@@ -124,7 +119,7 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
             val target = node ?: findPhone() ?: return@launch
             try {
                 messages.sendMessage(target, BrinkWearProtocol.COMMAND_PATH, BrinkWearCodec.encodeCommand(command)).await()
-                delay(BrinkPhonePollPolicy.AFTER_COMMAND_MS)
+                delay(AFTER_COMMAND_MS)
                 refresh()
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (error: Exception) {
@@ -134,20 +129,44 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
         }
     }
 
-    fun playQueued(episodeId: String) {
+    fun queueAction(episodeId: String, path: String) {
         val active = scope ?: return
         if (!ui.value.actionsSupported) return
-        val current = ui.value.state?.current?.id ?: return
+        val current = ui.value.state?.current?.id.orEmpty()
+        if ((current.isEmpty() || path != BrinkWearProtocol.PLAY_EPISODE_PATH) && !ui.value.queueSupported) return
         val request = runCatching { BrinkWearPlayEpisode(episodeId, current) }.getOrNull() ?: return
         if (ui.value.state?.upNext?.none { it.id == episodeId } != false) return
         active.launch {
             val target = node ?: findPhone() ?: return@launch
             try {
                 ui.update { it.copy(message = null) }
-                messages.sendMessage(target, BrinkWearProtocol.PLAY_EPISODE_PATH, BrinkWearCodec.encodePlayEpisode(request)).await()
-                delay(BrinkPhonePollPolicy.AFTER_COMMAND_MS); refresh()
+                messages.sendMessage(target, path, BrinkWearCodec.encodePlayEpisode(request)).await()
+                delay(AFTER_COMMAND_MS); refresh()
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { ui.update { it.copy(link = BrinkPhoneLink.Unreachable, message = "The phone could not be reached.") } }
+        }
+    }
+
+    fun takeOver(id: String, ready: suspend () -> Boolean, play: (Long, List<String>) -> Unit) {
+        val active = scope ?: return
+        val target = node ?: return
+        val snapshot = ui.value
+        if (!snapshot.takeoverSupported || snapshot.transferring || snapshot.state?.current?.id != id) return
+        ui.update { it.copy(transferring = true, message = null) }
+        active.launch {
+            try {
+                check(ready() && node == target)
+                val data = kotlinx.coroutines.withTimeoutOrNull(12_000) {
+                    messages.sendRequest(target, BrinkWearProtocol.TAKEOVER_PATH,
+                        BrinkWearCodec.encodeHandoff(BrinkWearHandoff(id, 0))).await()
+                } ?: error("Timeout")
+                val reply = BrinkWearCodec.decodeHandoff(data)
+                check(reply.episodeId == id && ready() && node == target && scope === active)
+                play(reply.positionMs, snapshot.state.upNext.map { it.id })
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { ui.update { it.copy(message = "Couldn’t switch. Check phone playback.") } }
+            finally { ui.update { it.copy(transferring = false) } }
+            refresh()
         }
     }
 
@@ -160,7 +179,7 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
             try {
                 ui.update { it.copy(message = null) }
                 messages.sendMessage(target, BrinkWearProtocol.HANDOFF_PATH, BrinkWearCodec.encodeHandoff(request)).await()
-                delay(BrinkPhonePollPolicy.AFTER_COMMAND_MS); refresh()
+                delay(AFTER_COMMAND_MS); refresh()
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { ui.update { it.copy(link = BrinkPhoneLink.Unreachable, message = "Couldn't continue on phone. Resume on watch to keep listening.") } }
         }
@@ -193,6 +212,8 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
         val search = browse && all[BrinkWearProtocol.PHONE_SEARCH_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
         val peer = chosen != null && all[club.cred.brink.wear.protocol.BrinkWearPeerProtocol.CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
         ui.update { it.copy(link = if (chosen == null) BrinkPhoneLink.NoPhone else it.link, actionsSupported = actions,
+            queueSupported = chosen != null && all[BrinkWearProtocol.QUEUE_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true,
+            takeoverSupported = chosen != null && all[BrinkWearProtocol.TAKEOVER_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true,
             browseSupported = browse, peerSupported = peer, searchSupported = search) }
         return chosen?.id
     }

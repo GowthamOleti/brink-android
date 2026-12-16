@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Täze bölüm duýduryşlary</string>
+    <string name="brink_p15_au_alerts">Täze bölüm duýduryşlary</string>
+    <string name="brink_p15_au_links_title">Bölüm çäkleri we baglanyşyklar</string>
+    <string name="brink_p15_au_bedtime_not_now">Häzir däl</string>
+    <string name="brink_p15_au_folder_restore">Dikelt</string>
+    <string name="brink_p15_ex_walk_1_title">Brink hoş geldiňiz</string>
+    <string name="brink_p15_ex_walk_3_title">Bölümler</string>
+    <string name="brink_p15_ex_walk_next">Indiki</string>
+    <string name="brink_p15_ex_walk_done">Diňläp başlaň</string>
+    <string name="brink_p15_ex_walk_skip">Geç</string>
+    <string name="brink_p15_ex_walk_page">Sahypa %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">Bölüm jikme-jiklikleri</string>
+    <string name="brink_p15_ex_tap_play">Oýnat</string>
+    <string name="brink_p15_ex_tap_download">Göçürip al</string>
+    <string name="brink_p15_ex_compact">Ykjam bölüm kartlary</string>
+    <string name="brink_p15_ex_preview">Öňünden syn</string>
+    <string name="brink_p15_ex_whats_new_unread">Täze</string>
+    <string name="brink_p15_ex_topic_home">Baş sahypa</string>
+    <string name="brink_p15_ex_topic_up_next">Indiki</string>
+    <string name="brink_p15_ex_topic_library">Kitaphana</string>
+    <string name="brink_p15_ex_search_settings">Sazlamalar</string>
+    <string name="brink_p15_un_expanded">Açylan</string>
+    <string name="brink_p15_un_collapsed">Ýygnalan</string>
+    <string name="brink_p15_un_like">Halamak</string>
+    <string name="brink_settings_reminders">Eratlatmalary diňlemek</string>
+</resources>

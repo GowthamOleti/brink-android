@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s या सेभ जूगु क्याटलगय् प्ले जुइधुंकूगु दकल्यं एपिसोत आर्काइभ या। अफलाइन कपि व पियाच्वंगु क्यू एन्ट्री ल्हाइ। थौंया एपिसोत, लाइक, बुकमार्क व सुनेगु इतिहास च्वनी।</string>
     <string name="brink_ui_archive_selected_d70bea">ल्ययागु आर्काइभ या</string>
     <string name="brink_ui_archived_eddc81">आर्काइभ जूगु</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमाय् थ्यंसा, Play Next ं उगु रिफ्रेसया Play Later ल्हाये फु। Up Next य् दूगु एपिसोत च्वनी।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमाय् थ्यनेवं, थ्व धुंकाः प्ले या नं उगु हे रिफ्रेसया अन्तय् प्ले या रिलिजया थाय् काये फै। न्हापां हे अप नेक्स्टय् दुगु एपिसोड लाइनय् हे च्वनी।</string>
     <string name="brink_ui_audio_and_video_0b7345">अडियो व भिडियो</string>
     <string name="brink_ui_audio_only_bdba76">अडियो जक</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">सेटिङ्ग → डाउनलोडय् अटो डाउनलोड ब्वयागु दु; थ्व ज्यायेकेत ब्वयाकि।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">लाइब्रेरी लोड वा रिस्टोर जुइबलय् अटो क्यू सेटिङ्ग दइमखु।</string>
     <string name="brink_ui_available_offline_3e5798">अफलाइनय् दु</string>
-    <string name="brink_ui_best_day_16161d">दक्वय् बांलाःगु न्हि %1$s</string>
     <string name="brink_ui_black_b406fb">क्वाः</string>
     <string name="brink_ui_bookmark_441da1">बुकमार्क</string>
     <string name="brink_ui_bookmark_current_position_1a8553">थौंया पोजिसन बुकमार्क या</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">संस्कृति व कला</string>
     <string name="brink_ui_current_folder_5aeab2">थौंया फोल्डर</string>
     <string name="brink_ui_cycle_playback_speed_0405db">प्लेब्याक स्पिड हिले</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">क्वःगु ३० न्हियागु न्हिं न्हिंया न्यनागु</string>
     <string name="brink_ui_dark_ae1ef0">ध्यबा</string>
     <string name="brink_ui_date_followed_462d1d">फलो यागु न्हि</string>
     <string name="brink_ui_days_listened_817604">न्यनागु न्हि</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">सुला तःगु शो</string>
     <string name="brink_ui_hide_transcript_53025e">ट्रान्सक्रिप्ट सुला तयेगु</string>
     <string name="brink_ui_ideas_interviews_6a9add">विचार व अन्तर्वार्ता</string>
-    <string name="brink_ui_in_total_9fdc22">जम्मा %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next य्</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next य् दु। Up Next ं हटे या</string>
-    <string name="brink_ui_inactive_episodes_010081">निष्क्रिय एपिसोत</string>
     <string name="brink_ui_inbox_options_2cfaa5">इनबक्स विकल्प</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">फलो यानागु दकल्यं शो दु</string>
     <string name="brink_ui_intro_and_outro_32444e">इन्ट्रो व आउट्रो</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">प्लेब्याक दिकल · हानं यायेत प्ले थिं</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">प्ले जुइधुंकूगु एपिसोत पूवंगुय् दु।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">प्ले जुइधुंकूगु एपिसोत पूवंगुय्, आर्काइभ जूगु आर्काइभ जूगुय् दु।</string>
-    <string name="brink_ui_played_episodes_fcf595">प्ले जुइधुंकूगु एपिसोत</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">प्लेयर व मिनि-प्लेयर</string>
     <string name="brink_ui_playing_298c39">प्ले जुयाच्वन</string>
     <string name="brink_ui_playing_now_885700">आः प्ले जुयाच्वन</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">अध्याय १ न्ह्यः · अध्याय %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d न्हि न्यनागु · दक्वय् बांलाःगु न्हि %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">%1$d डाउनलोड मेट या · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">अफलाइन न्यनेत %2$s या न्हूगु प्ले मजूनिगु एपिसोत %1$d सेभ या। डाउनलोड मोबाइल-डाटा सेटिङ्ग कथं जुइ।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">न्हापांया %1$d ल्यय्</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">एपिसोत %2$d मध्ये न्हापांया %1$d क्यनाच्वन।</item>

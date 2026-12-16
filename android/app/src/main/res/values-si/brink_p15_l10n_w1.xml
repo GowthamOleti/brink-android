@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ආරම්භය</string>
+    <string name="brink_p15_open_brink_to">Brink විවෘත වන්නේ</string>
+    <string name="brink_p15_open_brink_to_help">Brink විවෘත කළ විට ඔබ මුලින්ම දකින පිටුව තෝරන්න.</string>
+    <string name="brink_p15_page_inbox">එන ලිපි</string>
+    <string name="brink_p15_page_library">පුස්තකාලය</string>
+    <string name="brink_p15_page_search">සොයන්න</string>
+    <string name="brink_p15_inbox_search">නව කථාංග සොයන්න</string>
+    <string name="brink_p15_inbox_no_matches">ගැළපීම් නැත</string>
+    <string name="brink_p15_inbox_no_matches_body">වෙනත් මාතෘකාවක්, සංදර්ශනයක් හෝ කථාංග විස්තරයක ඇති වාක්‍ය ඛණ්ඩයක් උත්සාහ කරන්න.</string>
+    <string name="brink_p15_inbox_caught_up">සියල්ල බලා අවසන්</string>
+    <string name="brink_p15_inbox_caught_up_body">ඔබ පෙළට එක් කරන, අවසන් කරන හෝ සංරක්ෂණය කරන කථාංග එන ලිපි වෙතින් ඉවත් වේ. ඊළඟට, සවන්දීමේ ඉතිහාසය හෝ සංරක්ෂිත තුළ බලන්න.</string>
+    <string name="brink_p15_inbox_check_new">නව කථාංග තිබේදැයි බලන්න</string>
+    <string name="brink_p15_inbox_heading_tip">ශීර්ෂයක් තට්ටු කර එහි කථාංග හකුළන්න හෝ දිග හරින්න.</string>
+    <string name="brink_p15_pill_show_first">ඉදිරියට ගෙන යන්න</string>
+    <string name="brink_p15_pill_open_here">එන ලිපි මෙම පෙරහනෙන් අරඹන්න</string>
+    <string name="brink_p15_pill_hide">පෙරහන සඟවන්න</string>
+    <string name="brink_p15_group_collapsed">හකුළා ඇත</string>
+    <string name="brink_p15_group_expanded">දිග හැර ඇත</string>
+    <string name="brink_p15_group_by_genre">ප්‍රභේදය අනුව</string>
+    <string name="brink_p15_group_other">වෙනත්</string>
+    <string name="brink_p15_episodes_per_show">එක් සංදර්ශනයකට කථාංග</string>
+    <string name="brink_p15_home_layout">මුල් පිටුවේ පිරිසැලසුම</string>
+    <string name="brink_p15_home_standard">සම්මත</string>
+    <string name="brink_p15_home_simple">සරල</string>
+    <string name="brink_p15_home_standard_help">කැරසලය සහ ඔබ තෝරාගත් මුල් පිටුවේ කොටස් සමඟ ආරම්භ කරන්න.</string>
+    <string name="brink_p15_home_simple_help">සවන් දීම දිගටම කරන්න සහ ඔබේ එන ලිපි සමඟ ආරම්භ කරන්න.</string>
+    <string name="brink_p15_home_simple_inbox_help">කෙළින්ම ඔබේ එන ලිපි වෙත විවෘත කරන්න.</string>
+    <string name="brink_p15_expected_card">අපේක්ෂිත නිකුත් කිරීම්</string>
+    <string name="brink_p15_expected_card_help">අද කථාංග නිකුත් වීමට නියමිත සංදර්ශන පෙන්වන කාඩ්පත. සම්පූර්ණ කාලසටහන එන ලිපි මෙනුවේ තිබේ.</string>
+    <string name="brink_p15_carousel_source">කැරසලයේ පෙන්වන්න</string>
+    <string name="brink_p15_carousel_cards">කාඩ්පත්</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">කාඩ්පත් %d</item>
+        <item quantity="other">කාඩ්පත් %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">නව කථාංග</string>
+    <string name="brink_p15_carousel_starred">ඔබේ ප්‍රියතම සංදර්ශනවලින්</string>
+    <string name="brink_p15_carousel_new_help">ඔබ අනුගමනය කරන සංදර්ශනවල සියලු නව දේ.</string>
+    <string name="brink_p15_carousel_up_next_help">ඔබ පෙළට එක් කළ කථාංග, වාදන අනුපිළිවෙළින්.</string>
+    <string name="brink_p15_carousel_starred_help">ඔබ වැඩිපුරම සවන් දෙන සංදර්ශනවල නව කථාංග.</string>
+    <string name="brink_p15_carousel_empty_new">දැනට අලුත් කිසිවක් නැත</string>
+    <string name="brink_p15_carousel_empty_new_body">සංදර්ශනයක් අනුගමනය කරන්න, එහි නව කථාංග වාදනයට සූදානම්ව මෙහි දිස් වේ.</string>
+    <string name="brink_p15_carousel_empty_up_next">තවම පෙළේ කිසිවක් නැත</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ඔබේ පෙළට කථාංගයක් එක් කරන්න, එය මෙහි පෙළ ගැසේ.</string>
+    <string name="brink_p15_carousel_empty_starred">තවම ප්‍රියතම නැත</string>
+    <string name="brink_p15_carousel_empty_starred_body">සංදර්ශනයකට ටික කලක් සවන් දෙන්න, එවිට එහි නව කථාංග මෙම කැරසලයේ මුලින්ම පෙනේ.</string>
+    <string name="brink_p15_carousel_show_new">නව කථාංග පෙන්වන්න</string>
+    <string name="brink_p15_auto_added_up_next">ඊළඟට ලැයිස්තුවට ස්වයංක්‍රීයව එක් කළා</string>
+    <string name="brink_p15_releases_stale">නිකුතු තොරතුරු යල් පැන ගොස් තිබිය හැක</string>
+    <string name="brink_p15_releases_stale_body">අවසන් වරට යාවත්කාලීන කළේ %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">වමට සම්පූර්ණ ස්වයිප්</string>
+    <string name="brink_p15_show_limits">සංදර්ශන සීමා</string>
+    <string name="brink_p15_show_limits_help">සංදර්ශනයකට දිනකට තමන්ගේම කථාංග ගණනක් දෙන්න.</string>
+    <string name="brink_p15_search_followed_shows">අනුගමනය කරන සංදර්ශන සොයන්න</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">සංදර්ශන %d කට තමන්ගේම සීමාවක් ඇත</item>
+        <item quantity="other">සංදර්ශන %d කට තමන්ගේම සීමාවක් ඇත</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">සම්පූර්ණ ස්වයිප් එකක් පිටතින්ම ඇති ක්‍රියාව ක්‍රියාත්මක කරයි. දකුණට ස්වයිප් කිරීම කථාංගය පෙළට එක් කරයි; වමට ස්වයිප් කිරීම එය සංරක්ෂණය කරයි හෝ වාදනය කළ ලෙස ලකුණු කරයි.</string>
+    <string name="brink_p15_your_schedule">ඔබේ කාලසටහන</string>
+    <string name="brink_p15_good_morning">සුබ උදෑසනක්</string>
+    <string name="brink_p15_good_afternoon">සුබ දහවලක්</string>
+    <string name="brink_p15_good_evening">සුබ සන්ධ්‍යාවක්</string>
+    <string name="brink_p15_tomorrow">හෙට</string>
+    <string name="brink_p15_next_hour">ඉදිරි පැය</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ඉදිරි පැය %d</item>
+        <item quantity="other">ඉදිරි පැය %d</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">අද ඔබට කථාංග %1$d ක් නිකුත් වේ — %2$d ක් දැනටමත් නිකුත් වී ඇති අතර %3$d ක් %4$s තුළ අපේක්ෂිතයි.</item>
+        <item quantity="other">අද ඔබට කථාංග %1$d ක් නිකුත් වේ — %2$d ක් දැනටමත් නිකුත් වී ඇති අතර %3$d ක් %4$s තුළ අපේක්ෂිතයි.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">අද ඔබට කථාංග %1$d ක් නිකුත් වේ — %2$d ක් දැනටමත් නිකුත් වී ඇති අතර %3$d ක් තවමත් අපේක්ෂිතයි.</item>
+        <item quantity="other">අද ඔබට කථාංග %1$d ක් නිකුත් වේ — %2$d ක් දැනටමත් නිකුත් වී ඇති අතර %3$d ක් තවමත් අපේක්ෂිතයි.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">අද ඔබට කථාංග %1$d ක් අපේක්ෂිතයි — තවම නිකුත් වී නැත, %2$s තුළ අපේක්ෂිතයි.</item>
+        <item quantity="other">අද ඔබට කථාංග %1$d ක් අපේක්ෂිතයි — තවම එකක්වත් නිකුත් වී නැත, සියල්ල %2$s තුළ අපේක්ෂිතයි.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">අද ඔබට කථාංග %1$d ක් අපේක්ෂිතයි — තවම නිකුත් වී නැත.</item>
+        <item quantity="other">අද ඔබට කථාංග %1$d ක් අපේක්ෂිතයි — තවම එකක්වත් නිකුත් වී නැත.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">අද අපේක්ෂිත ඔබේ කථාංග %1$d දැනටමත් නිකුත් වී ඇත.</item>
+        <item quantity="other">අද අපේක්ෂිත කථාංග %1$d ම දැනටමත් නිකුත් වී ඇත.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">හෙට ඔබට කථාංග %1$d ක් %2$s පමණ වන විට අපේක්ෂිතයි.</item>
+        <item quantity="other">හෙට ඔබට කථාංග %1$d ක් අපේක්ෂිතයි, %2$s පමණ සිට.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">හෙට ඔබට කථාංග %1$d ක් අපේක්ෂිතයි.</item>
+        <item quantity="other">හෙට ඔබට කථාංග %1$d ක් අපේක්ෂිතයි.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s ඔබට කථාංග %1$d ක් %3$s පමණ වන විට අපේක්ෂිතයි.</item>
+        <item quantity="other">%2$s ඔබට කථාංග %1$d ක් අපේක්ෂිතයි, %3$s පමණ සිට.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s ඔබට කථාංග %1$d ක් අපේක්ෂිතයි.</item>
+        <item quantity="other">%2$s ඔබට කථාංග %1$d ක් අපේක්ෂිතයි.</item>
+    </plurals>
+    <string name="brink_p15_now">දැන් · %1$s</string>
+    <string name="brink_p15_delayed">ප්‍රමාදයි</string>
+    <string name="brink_p15_new_daily">දිනපතා නව කථාංග</string>
+    <string name="brink_p15_usually_drops">සාමාන්‍යයෙන් %1$s නිකුත් වේ</string>
+    <string name="brink_p15_surprise_drop">අනපේක්ෂිත නිකුතුව</string>
+    <string name="brink_p15_back_after">%1$s කට පසු නැවත පැමිණියා</string>
+    <string name="brink_p15_span_pair">%1$s සහ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">දින %d</item>
+        <item quantity="other">දින %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">මාස %d</item>
+        <item quantity="other">මාස %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">වසර %d</item>
+        <item quantity="other">වසර %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">කිසිවක් අපේක්ෂිත නැත</string>
+    <string name="brink_p15_nothing_expected_on">ඔබ අනුගමනය කරන කිසිදු සංදර්ශනයක් සාමාන්‍යයෙන් %1$s නිකුත් නොවේ.</string>
+    <string name="brink_p15_cadence_daily">දිනපතා</string>
+    <string name="brink_p15_cadence_every">සෑම %1$s</string>
+    <string name="brink_p15_cadence_weekly">සතිපතා</string>
+    <string name="brink_p15_cadence_biweekly">සති දෙකකට වරක්</string>
+    <string name="brink_p15_cadence_monthly">මාසිකව</string>
+    <string name="brink_p15_cadence_occasional">ඉඳහිට</string>
+    <string name="brink_p15_mark_as_played">වාදනය කළ ලෙස ලකුණු කරන්න</string>
+    <string name="brink_p15_mark_at_the_end">අවසානයේදී</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">මිනිත්තු %d ක් ඉතිරියි</item>
+        <item quantity="other">මිනිත්තු %d ක් ඉතිරියි</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">මිනිත්තු %d ක් ඉතිරිව ඇති විට සම්පූර්ණ ලෙස සලකන්න, එවිට අවසාන කොටස් නිසා කථාංගය අසම්පූර්ණව නොපවතී. විරාම කිරීම කිසිවිට ගණන් නොගැනේ. මිනිත්තු 10 ට අඩු නම්, 90%% වාදනය කිරීම ප්‍රමාණවත්.</item>
+        <item quantity="other">මිනිත්තු %d ක් ඉතිරිව ඇති විට සම්පූර්ණ ලෙස සලකන්න, එවිට අවසාන කොටස් නිසා කථාංගය අසම්පූර්ණව නොපවතී. විරාම කිරීම කිසිවිට ගණන් නොගැනේ. මිනිත්තු 10 ට අඩු නම්, 90%% වාදනය කිරීම ප්‍රමාණවත්.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">හරියටම අවසානයේදී පමණක් සම්පූර්ණ ලෙස සලකන්න.</string>
+    <string name="brink_p15_rewind_on_resume">නැවත ආරම්භයේදී පසුපසට</string>
+    <string name="brink_p15_rewind_on_resume_help">ඔබ ටික වේලාවක් ඈත්ව සිටි පසු, සන්දර්භය නැවත මතක් වීමට ශ්‍රව්‍ය ස්වල්පයක් නැවත වාදනය කරන්න.</string>
+    <string name="brink_p15_rewind_amounts_footer">නැවත වාදනය වන ප්‍රමාණය ඔබ කොපමණ වේලාවක් විරාම කළාද යන්න මත රඳා පවතී.</string>
+    <string name="brink_p15_rewind_right_away">වහාම</string>
+    <string name="brink_p15_rewind_after_30_minutes">මිනිත්තු 30 කට පසු</string>
+    <string name="brink_p15_rewind_more_than_a_day">පැය 24 කට වැඩි</string>
+    <string name="brink_p15_rewind_none">කිසිවක් නැත</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">තත්පර %d</item>
+        <item quantity="other">තත්පර %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">මිනිත්තු %d</item>
+        <item quantity="other">මිනිත්තු %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink හි නව කථාංගයක් ආරම්භ කළ විට සම්පූර්ණ වාදකය පෙන්වන්න.</string>
+    <string name="brink_p15_bookmarks">පිටු සලකුණු</string>
+    <string name="brink_p15_one_tap_bookmark">එක් තට්ටුවකින් පිටු සලකුණ</string>
+    <string name="brink_p15_one_tap_bookmark_help">වාදකයේ පිටු සලකුණ තට්ටු කළ විගසම පිටු සලකුණක් සුරකින්න. සටහනක් එක් කිරීමට බොත්තම ස්පර්ශ කර අල්ලාගෙන සිටින්න.</string>
+    <string name="brink_p15_bookmark_chime">පිටු සලකුණු නාදය</string>
+    <string name="brink_p15_bookmark_chime_help">පිටු සලකුණක් සුරකින සෑම විටම කෙටි ශබ්දයක් වාදනය කරන්න.</string>
+    <string name="brink_p15_bookmark_saved">පිටු සලකුණ සුරැකිණි</string>
+    <string name="brink_p15_bookmark_with_note">සටහනක් සමඟ පිටු සලකුණක් එක් කරන්න</string>
+    <string name="brink_p15_download_upcoming">ඉදිරි කථාංග බාගන්න</string>
+    <string name="brink_p15_no_upcoming_downloads">බාගත කිරීමට අවශ්‍ය ඉදිරි කථාංග නැත.</string>
+    <string name="brink_p15_mark_up_next_played">ඊළඟට ලැයිස්තුව වාදනය කළ ලෙස ලකුණු කරන්න</string>
+    <string name="brink_p15_mark_up_next_played_title">ඊළඟට ලැයිස්තුව වාදනය කළ ලෙස ලකුණු කරන්නද?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">රැඳී සිටින කථාංග %d ක් වාදනය කළ ලෙස ලකුණු වී ඊළඟට ලැයිස්තුවෙන් ඉවත් වේ. ඔබට ඊළඟට ඉතිහාසයෙන් අනුපිළිවෙළ ප්‍රතිසාධනය කළ හැක.</item>
+        <item quantity="other">රැඳී සිටින කථාංග %d ක් වාදනය කළ ලෙස ලකුණු වී ඊළඟට ලැයිස්තුවෙන් ඉවත් වේ. ඔබට ඊළඟට ඉතිහාසයෙන් අනුපිළිවෙළ ප්‍රතිසාධනය කළ හැක.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">සියල්ල වාදනය කළ ලෙස ලකුණු කරන්න</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s වේගයෙන්</string>
+    <string name="brink_p15_history_search">කථාංග සහ සංදර්ශන සොයන්න</string>
+    <string name="brink_p15_history_all">සියල්ල</string>
+    <string name="brink_p15_history_in_progress">සවන් දෙමින් පවතී</string>
+    <string name="brink_p15_history_played">වාදනය කළ</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">වර්ග කරන්න</string>
+    <string name="brink_p15_history_sort_recent">අලුත්ම ඒවා මුලින්</string>
+    <string name="brink_p15_history_sort_oldest">පැරණිම ඒවා මුලින්</string>
+    <string name="brink_p15_history_sort_show">සංදර්ශනයේ නම</string>
+    <string name="brink_p15_history_sort_length">කථාංගයේ දිග</string>
+    <string name="brink_p15_history_this_week">මෙම සතියේ කලින්</string>
+    <string name="brink_p15_history_this_month">මෙම මාසය</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% සවන් දී ඇත</string>
+    <string name="brink_p15_history_none_in_progress">සවන් දෙමින් පවතින කථාංග නැත</string>
+    <string name="brink_p15_history_none_played">වාදනය කළ කථාංග නැත</string>
+    <string name="brink_p15_history_show_all">සියල්ල පෙන්වන්න</string>
+    <string name="brink_p15_history_remove_selected">ඉතිහාසයෙන් ඉවත් කරන්න</string>
+    <string name="brink_p15_history_remove_detail">සුරැකි ස්ථාන, වාදනය කළ සලකුණු සහ සවන්දීමේ සංඛ්‍යාලේඛන ඉතිරි වේ.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">කථාංග %d ක් ඉතිහාසයෙන් ඉවත් කරන්නද?</item>
+        <item quantity="other">කථාංග %d ක් ඉතිහාසයෙන් ඉවත් කරන්නද?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">කථාංග %d ඉවත් කරන්න</item>
+        <item quantity="other">කථාංග %d ඉවත් කරන්න</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">මෑත ක්‍රියාකාරකම්</string>
+    <string name="brink_p15_stats_share">සංඛ්‍යාලේඛන බෙදාගන්න</string>
+    <string name="brink_p15_privacy_permissions">Android සැකසීම්වල Brink අවසර</string>
+    <string name="brink_p15_privacy_permissions_detail">දැනුම්දීම්, ආචයනය සහ වෙනත් ප්‍රවේශය</string>
+    <string name="brink_p15_privacy_how_title">Brink දත්ත හසුරුවන ආකාරය</string>
+    <string name="brink_p15_privacy_no_tracking">යෙදුම් හරහා ලුහුබැඳීමක් නැත</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink වෙනත් සමාගම්වල යෙදුම් හෝ වෙබ් අඩවි හරහා ඔබව ලුහුබඳින්නේ නැත.</string>
+</resources>

@@ -43,7 +43,6 @@
     <string name="brink_youtube_up_next_unsupported">YouTube videos play on their own page, so they can’t join Up Next.</string>
 
     <!-- Embedded YouTube player -->
-    <string name="brink_youtube_player_close">Close video</string>
     <string name="brink_youtube_player_error">This video can’t play in Brink.</string>
     <string name="brink_youtube_player_open_app">Open in YouTube</string>
 

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Keyingini doim aralashtirish” yoqilgan. Keyingi epizod tasodifiy tanlanadi.</string>
+    <string name="brink_p12_after_up_next_list">Keyingidan keyin: boshlagan roʻyxatingizni davom ettirish</string>
+    <string name="brink_p12_after_up_next_show">Keyingidan keyin: mavjud boʻlsa, shu podkastdan avtomatik ijro etish</string>
+    <string name="brink_p12_after_up_next_stops">Keyingidan keyin: ijro toʻxtaydi</string>
+    <string name="brink_p12_up_next_settings">Keyingi sozlamalari</string>
+    <string name="brink_p12_shuffle_order_once">Tartibni bir marta aralashtirish</string>
+    <string name="brink_p12_auto_added">Avtomatik qoʻshilgan</string>
+    <string name="brink_p12_manually_queued">Qoʻlda navbatga qoʻshilgan</string>
+    <string name="brink_p12_not_downloaded">Yuklab olinmagan</string>
+    <string name="brink_p12_playlist_save_limit">Pleylistda 1 000 tagacha epizod saqlang.</string>
+    <string name="brink_p12_unliked">Yoqtirish olib tashlandi</string>
+    <string name="brink_p12_manage_playlists">Pleylistlarni boshqarish</string>
+    <string name="brink_p12_manage_playlists_hint">Bu epizodni qoʻshish uchun pleylistga bosing. Olib tashlash uchun belgilangan pleylistga bosing.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s ichidan olib tashlandi</string>
+    <string name="brink_p12_playlist_no_changes">Hech qanday oʻzgarish saqlanmadi. Epizod mavjudligini va pleylistda joy borligini tekshiring.</string>
+    <string name="brink_p12_playlist_play_title">Bu pleylist qanday ijro etilsin?</string>
+    <string name="brink_p12_playlist_play_body">“Keyingi boʻlib ijro etish” va “Oxirgi boʻlib ijro etish” faqat yetishmayotgan epizodlarni qoʻshadi va joriy navbatingizni saqlaydi. Almashtirish ijroni hozir boshlaydi va %1$s olib tashlaydi. Oldingi navbatingiz Keyingi tarixida saqlanadi.</string>
+    <string name="brink_p12_replace_and_play">Keyingini almashtirib ijro etish</string>
+    <string name="brink_p12_playlist_type">Pleylist turi</string>
+    <string name="brink_p12_playlist_type_manual">Qoʻlda</string>
+    <string name="brink_p12_playlist_type_smart">Aqlli</string>
+    <string name="brink_p12_smart_rule_guide">Mos epizodlarni avtomatik qoʻshish uchun qoida tanlang.</string>
+    <string name="brink_p12_smart_footer">Mos epizodlar avtomatik paydo boʻladi.</string>
+    <string name="brink_p12_manual_footer">Epizodlarni istalgan epizod menyusidan oʻzingiz tanlang.</string>
+    <string name="brink_p12_create_smart_playlist">Aqlli pleylist yaratish</string>
+    <string name="brink_p12_filters_daily_limit">Filtrlar va kunlik limit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Maxsus filtrlar va kunlik limit</string>
+    <string name="brink_p12_auto_add_front">Yangi epizodlar Keyingining boshiga qoʻshiladi.</string>
+    <string name="brink_p12_auto_add_end">Yangi epizodlar Keyingining oxiriga qoʻshiladi.</string>
+    <string name="brink_p12_auto_add_starts_newest">Yoqilganda eng yangi mavjud epizoddan boshlanadi, keyin kelgusi chiqarilishlarni qoʻshadi.</string>
+    <string name="brink_p12_episode_filters">Epizod filtrlari</string>
+    <string name="brink_p12_any_length">Istalgan davomiylik</string>
+    <string name="brink_p12_unknown_length_passes">Davomiyligi nomaʼlum epizodlar davomiylik filtrlaridan oʻtadi.</string>
+    <string name="brink_p12_minimum_length">Minimal davomiylik</string>
+    <string name="brink_p12_maximum_length">Maksimal davomiylik</string>
+    <string name="brink_p12_episode_title">Epizod nomi</string>
+    <string name="brink_p12_title_includes">Nomida bor</string>
+    <string name="brink_p12_title_excludes">Nomida yoʻq</string>
+    <string name="brink_p12_any_of_these_words">Bu soʻzlarning istalgani</string>
+    <string name="brink_p12_none_of_these_words">Bu soʻzlarning hech biri</string>
+    <string name="brink_p12_daily_queue_limit">Kunlik navbat limiti</string>
+    <string name="brink_p12_daily_limit_footer">Shu qurilmada shu podkastdan avtomatik qoʻshilganlarni sanaydi. Epizodni ijro etish yoki olib tashlash joy boʻshatmaydi. Yarim tunda qayta boshlanadi.</string>
+    <string name="brink_p12_filters_future_only">Oʻzgarishlar kelgusi chiqarilishlarga qoʻllanadi. Avval oʻtkazib yuborilgan epizodlar qayta qoʻshilmaydi.</string>
+    <string name="brink_p12_reset_filters">Filtrlarni tiklash</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d daq</item>
+        <item quantity="other">%d daq</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Kuniga %d</item>
+        <item quantity="other">Kuniga %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Avtomatik yuklab olindi</string>
+    <string name="brink_p12_download_settings">Yuklab olish sozlamalari</string>
+    <string name="brink_p12_library_search_catalog">Podkast katalogidan shu soʻzlar bilan qidiring.</string>
+    <string name="brink_p12_search_all_podcasts">Barcha podkastlardan qidirish</string>
+    <string name="brink_p12_search_your_library">Kutubxonangizdan qidirish</string>
+    <string name="brink_p12_following_status">Kuzatilmoqda. %1$s</string>
+    <string name="brink_p12_alerts_on">Yangi epizod bildirishnomalari yoqilgan.</string>
+    <string name="brink_p12_alerts_off">Yangi epizod bildirishnomalari oʻchirilgan.</string>
+    <string name="brink_p12_alerts_allow">Yangi epizodlar haqida xabar olish uchun bildirishnomalarga ruxsat bering.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Uyqu taymeri %d daqiqaga oʻrnatildi</item>
+        <item quantity="other">Uyqu taymeri %d daqiqaga oʻrnatildi</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Uyqu taymeri shu epizod oxiriga oʻrnatildi</item>
+        <item quantity="other">Uyqu taymeri %d ta epizod oxiriga oʻrnatildi</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Uyqu taymeri shu bob oxiriga oʻrnatildi</item>
+        <item quantity="other">Uyqu taymeri %d ta bob oxiriga oʻrnatildi</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Uyqu taymeri %d daqiqaga uzaytirildi</item>
+        <item quantity="other">Uyqu taymeri %d daqiqaga uzaytirildi</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Uyqu taymeri oʻchiq</string>
+    <string name="brink_p12_now_playing_label">Hozir ijro etilmoqda: %1$s, manba: %2$s</string>
+    <string name="brink_p12_open_full_player">toʻliq pleyerni ochish</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d tadan %1$d-oʻringa koʻchirildi</item>
+        <item quantity="other">%2$d tadan %1$d-oʻringa koʻchirildi</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTubeʼdan</string>
+    <string name="brink_podcast_settings_queue_limit">Keyingidagi maksimal epizodlar</string>
+    <string name="brink_podcast_settings_archive_help">“Faol boʻlmaganlarni arxivlash” epizod oxirgi marta ijro etilgan, yuklab olingan yoki tekshirilgandan beri oʻtgan vaqtni sanaydi. “Eng yangilarini saqlash” shu sondan ortiq eski epizodlarni arxivlaydi, joriy epizod, Keyingi va xatchoʻplar esa saqlanadi.</string>
+    <string name="brink_p12_sleep_set_this_episode">Uyqu taymeri shu epizod oxiriga oʻrnatildi</string>
+    <string name="brink_p12_sleep_set_this_chapter">Uyqu taymeri shu bob oxiriga oʻrnatildi</string>
+</resources>

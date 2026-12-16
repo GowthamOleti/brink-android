@@ -53,10 +53,22 @@ internal fun BrinkWatchDiscover(query: String?, onQuery: (String) -> Unit, onPod
         onQuery(if (watchHttps(it) != null) it else it.take(160))
     }
     val result = watchLoad(query, retry) { if (query == null) BrinkWatchCatalog.discover() else BrinkWatchCatalog.search(query) }
+    var topics by rememberSaveable { mutableStateOf(false) }
+    val choices = androidx.compose.ui.res.stringArrayResource(R.array.watch_topic_names)
     val title = query ?: stringResource(R.string.brink_watch_discover)
     ListScreen {
         WatchHeader(title)
         item { WatchCatalogRow(stringResource(R.string.brink_watch_discover_search), icon = R.drawable.ic_search, scope = this, onClick = openInput) }
+        if (query == null) {
+            item { WatchCatalogRow(stringResource(if (topics) R.string.watch_top_shows else R.string.watch_topics),
+                icon = R.drawable.ic_library, scope = this) { topics = !topics } }
+            if (topics) {
+                choices.forEach { topic -> item(key = "topic-$topic") {
+                    WatchCatalogRow(topic, scope = this) { onQuery(topic) }
+                } }
+                return@ListScreen
+            }
+        }
         when (result) {
             WatchLoad.Loading -> item { CircularProgressIndicator() }
             WatchLoad.Failed -> item { WatchCatalogRow(stringResource(R.string.brink_watch_try_again),
@@ -116,6 +128,12 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
     }
     val loaded = (result as? WatchLoad.Ready)?.value
     val header = loaded?.first?.podcast ?: podcast
+    var hideFinished by rememberSaveable(podcast.key) { mutableStateOf(false) }
+    val positions by produceState(emptyMap<String, WatchPosition>(), loaded, revision) {
+        value = withContext(Dispatchers.IO) {
+            loaded?.first?.episodes.orEmpty().associate { it.id to store.position(it.id) }
+        }
+    }
     val tones = rememberWatchTones(header.takeIf { loaded != null })
     BrinkWatchArtworkTheme(tones) { key(offset) {
         ListScreen {
@@ -142,9 +160,20 @@ internal fun BrinkWatchFeed(podcast: WatchPodcast, store: BrinkWatchCatalogStore
                     val (page, offline) = result.value
                     if (offline) item { WatchCatalogRow(stringResource(R.string.brink_watch_try_again),
                         stringResource(R.string.brink_watch_offline_episodes), scope = this) { refresh++ } }
-                    if (page.episodes.isEmpty()) watchNote(R.string.brink_watch_no_episodes)
-                    page.episodes.forEach { episode -> item(key = episode.id) {
-                        WatchCatalogRow(episode.title, episode.durationMs.takeIf { it > 0 }?.let(BrinkWatchFormat::clock),
+                    if (hideFinished || positions.values.any { it.completed }) item {
+                        WatchCatalogRow(stringResource(if (hideFinished) R.string.watch_all else R.string.watch_unplayed),
+                            scope = this) { hideFinished = !hideFinished }
+                    }
+                    val visible = page.episodes.filterNot { hideFinished && positions[it.id]?.completed == true }
+                    if (visible.isEmpty()) watchNote(R.string.brink_watch_no_episodes)
+                    visible.forEach { episode -> item(key = episode.id) {
+                        val position = positions[episode.id] ?: WatchPosition()
+                        val detail = when {
+                            position.completed -> stringResource(R.string.brink_watch_finished)
+                            position.resumeMs > 0 -> stringResource(R.string.brink_watch_resume) + " · " + BrinkWatchFormat.clock(position.resumeMs)
+                            else -> episode.durationMs.takeIf { it > 0 }?.let(BrinkWatchFormat::clock)
+                        }
+                        WatchCatalogRow(episode.title, detail,
                             R.drawable.ic_play, this) { onEpisode(episode) }
                     } }
                 }
@@ -185,6 +214,9 @@ internal fun BrinkWatchStandaloneEpisode(id: String, store: BrinkWatchCatalogSto
     var message by rememberSaveable { mutableStateOf<Int?>(null) }
     val loaded = watchLoad(id, revision) { withContext(Dispatchers.IO) { store.episode(id)?.let { it to store.position(id) } } }
     val details = (loaded as? WatchLoad.Ready)?.value
+    val queued by androidx.compose.runtime.produceState(false, id, revision) {
+        value = withContext(Dispatchers.IO) { store.queued(id) }
+    }
     val tones = rememberWatchTones(details?.first?.podcast)
     val play: (@Composable androidx.compose.foundation.layout.BoxScope.() -> Unit)? = details?.let { (_, position) ->
         { WatchEdgeButton(stringResource(if (position.resumeMs > 0) R.string.brink_watch_resume else R.string.brink_watch_play),
@@ -197,6 +229,18 @@ internal fun BrinkWatchStandaloneEpisode(id: String, store: BrinkWatchCatalogSto
             val (episode, position) = details
             WatchHeader(episode.title)
             watchNote(episode.podcast.title)
+            if (BrinkWatchCloud.connected(context) && club.cred.brink.BrinkLinkedPrivacy.canShareFeed(episode.podcast.feed) &&
+                club.cred.brink.BrinkLinkedPrivacy.canShareMedia(episode.audio)) {
+                fun editQueue(after: String) {
+                    coroutine.launch(Dispatchers.IO) {
+                        if (store.editQueue(episode, after)) BrinkWatchCloud.syncNow(context)
+                    }
+                }
+                item { WatchCatalogRow(stringResource(R.string.watch_play_next), icon = R.drawable.ic_up_next,
+                    scope = this) { editQueue("first") } }
+                item { WatchCatalogRow(stringResource(if (queued) R.string.watch_queue_remove else R.string.watch_play_last),
+                    icon = R.drawable.ic_up_next, scope = this) { editQueue(if (queued) "remove" else "last") } }
+            }
             if (episode.canDownload || saved != null) item {
                 WatchCatalogRow(stringResource(if (saved == null) R.string.brink_watch_download else R.string.brink_watch_manage_download),
                     saved?.let(BrinkWatchFormat::saved), R.drawable.ic_download, this) {

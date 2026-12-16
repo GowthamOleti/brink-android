@@ -7,4 +7,24 @@
     <issue id="NotificationPermission">
         <ignore regexp="BrinkEpisodeNotificationActions\.kt" />
     </issue>
+    <!-- Chinese (Malaysia) is a selectable edition in brink_locales.xml. -->
+    <issue id="WrongRegion">
+        <ignore regexp="values-zh-rMY$" />
+    </issue>
+    <!-- The phone module checks its own resources. These builds intentionally omit
+         phone-only entry points such as widgets, shortcuts and the purchase screen. -->
+    <issue id="UnusedResources">
+        <ignore regexp="(^|/)app/src/main/res/" />
+        <!-- Shared brink_shortcuts.xml references this generated ID even when no launcher uses it. -->
+        <ignore regexp="brink_android_application_id" />
+    </issue>
+    <!-- Shared code must keep API checks for the phone's lower minimum SDK. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore regexp="(^|/)app/src/main/java/" />
+        <ignore regexp="(^|/)app/src/main/res/(font|xml|layout)/brink_widget_" />
+    </issue>
+    <!-- Resource folders use Android's legacy names. The picker declares id, he and yi. -->
+    <issue id="UnusedTranslation">
+        <ignore regexp="The language .?(in|iw|ji) [(]" />
+    </issue>
 </lint>

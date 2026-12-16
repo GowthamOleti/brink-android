@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Bu binada Google kitaphanasynyň sinhronlamasy elýeterli däl.</string>
+    <string name="brink_car_sync_description">Podkastlaryňyzy, pleýist sanawlaryňyzy we diňlemegiň gidişini sinhronlamak üçin telefonyňyzdaky ýaly Google hasabyny ulanyň.</string>
+    <string name="brink_car_opml_link">HTTPS OPML faýlyna baglanyşyk</string>
+    <string name="brink_car_section_sync">Kitaphanany sinhronlamak</string>
+    <string name="brink_car_library_load_failed">Kitaphanaňyzy açyp bolmady Sazlamalary ýapyň we gaýtadan synanyşyň.</string>
+    <string name="brink_car_search_no_results">Hiç hili podkast \"%1$s\" gabat gelenok.</string>
+    <string name="brink_car_search_prompt">Indiki podkast gözläň.</string>
+    <string name="brink_car_refresh_episodes">Bölümleri täzeläň</string>
+    <string name="brink_car_library_empty">Siz entek haýsydyr bir podkast yzarlamarsyňyz. Käbirlerini goşuň, soňra media ekranyndan gözläň.</string>
+    <string name="brink_car_speed">Tizlik</string>
+    <string name="brink_car_trim_silence_detail">Gepleşikde arakesmeleri gysgaldýar</string>
+    <string name="brink_car_volume_boost">Sesiň ýokarlanmagy</string>
+    <string name="brink_car_volume_boost_detail">Roadol sesinden has güýçli sesler</string>
+    <string name="brink_car_show_played">Oýnalan bölümleri görkez</string>
+    <string name="brink_car_show_played_detail">Podcast-a göz aýlanyňyzda oýnalan bölümleri goşuň</string>
+    <string name="brink_car_metered_downloads">Jübi maglumatlaryna göçürip alyň</string>
+    <string name="brink_car_metered_downloads_detail">Öçürmek, ep-esli göçürip almagy Wi-Fi-da saklaýar</string>
+    <string name="brink_car_downloads_note">Edüklenen bölümler Kitaphananyň → Mediýa ekranyndaky ýüklemeler we baglanyşyksyz oýnaýar.</string>
+    <string name="brink_car_notices">Duýduryşlar</string>
+    <string name="brink_car_library_notices">%1$s bildirişler</string>
+    <string name="brink_car_document_load_failed">Bu resminama ýükläp bolmady</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">Myhman hökmünde diňläň ýa-da Google hasabyňyzy Kitaphana sinhronynda birikdiriň.</string>
+    <string name="brink_car_open_source_licences">Açyk çeşme ygtyýarnamalary</string>
+</resources>

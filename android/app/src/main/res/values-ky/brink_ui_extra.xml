@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s шоусунун сакталган каталогундагы бардык ойнотулган эпизоддорду архивдөө. Офлайн көчүрмөлөр жана кезектеги күтүп жаткан жазуулар өчүрүлөт. Учурдагы эпизод, жактырылгандар, кыстармалар жана угуу таржымалы сакталат.</string>
     <string name="brink_ui_archive_selected_d70bea">Тандалганды архивдөө</string>
     <string name="brink_ui_archived_eddc81">Архивделген</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Чекке жеткенде «Кийинкиге ойнотуу» ошол эле жаңыртуудагы «Кийин ойнотуу» чыгарылышын алмаштыра алат. Кийинкиде турган эпизоддор кезекте калат.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Чекке жеткенде «Кийинки болуп ойнотуу» ошол эле жаңыртуудагы «Акыркы болуп ойнотуу» чыгарылышын алмаштыра алат. Кийинкиде мурунтан бар эпизоддор кезекте калат.</string>
     <string name="brink_ui_audio_and_video_0b7345">Аудио жана видео</string>
     <string name="brink_ui_audio_only_bdba76">Аудио гана</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Автоматтык жүктөп алуу Орнотуулар → Жүктөлүп алынгандарда өчүк; бул иштеши үчүн аны күйгүзүңүз.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Китепкана жүктөлүп же калыбына келтирилип жатканда автоматтык кезек орнотуулары жеткиликсиз.</string>
     <string name="brink_ui_available_offline_3e5798">Офлайн жеткиликтүү</string>
-    <string name="brink_ui_best_day_16161d">Мыкты күн: %1$s</string>
     <string name="brink_ui_black_b406fb">Кара</string>
     <string name="brink_ui_bookmark_441da1">Кыстарма</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Учурдагы ордун кыстарма кылуу</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Маданият жана искусство</string>
     <string name="brink_ui_current_folder_5aeab2">Учурдагы папка</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Ойнотуу ылдамдыгын алмаштыруу</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Акыркы 30 күндөгү күнүмдүк угуу</string>
     <string name="brink_ui_dark_ae1ef0">Караңгы</string>
     <string name="brink_ui_date_followed_462d1d">Көз салган күнү</string>
     <string name="brink_ui_days_listened_817604">Угулган күндөр</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Жашырылган шоулар</string>
     <string name="brink_ui_hide_transcript_53025e">Транскрипти жашыруу</string>
     <string name="brink_ui_ideas_interviews_6a9add">Идеялар жана маектер</string>
-    <string name="brink_ui_in_total_9fdc22">Жалпысынан %1$s</string>
     <string name="brink_ui_in_up_next_102205">Кийинкиде</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Кийинкиде. Кийинкиден алып салуу</string>
-    <string name="brink_ui_inactive_episodes_010081">Активдүү эмес эпизоддор</string>
     <string name="brink_ui_inbox_options_2cfaa5">Кирүүчү кутунун параметрлери</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Көз салынган бардык шоуларды камтыйт</string>
     <string name="brink_ui_intro_and_outro_32444e">Киришүү жана корутунду</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ойнотуу токтоду · кайра аракет кылуу үчүн ойнотууну таптаңыз</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Ойнотулган эпизоддор «Аякталган» бөлүмүндө.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Ойнотулган эпизоддор «Аякталган» бөлүмүндө, архивделгендер «Архивделген» бөлүмүндө.</string>
-    <string name="brink_ui_played_episodes_fcf595">Ойнотулган эпизоддор</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Ойноткуч жана мини-ойноткуч</string>
     <string name="brink_ui_playing_298c39">Ойноп жатат</string>
     <string name="brink_ui_playing_now_885700">Азыр ойноп жатат</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Биринчи бөлүмдөн мурун · %1$d бөлүм</item>
         <item quantity="other">Биринчи бөлүмдөн мурун · %1$d бөлүм</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d күн угулду · мыкты күн: %2$s</item>
-        <item quantity="other">%1$d күн угулду · мыкты күн: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d жүктөлүп алынганды өчүрүү · %2$s</item>
         <item quantity="other">%1$d жүктөлүп алынганды өчүрүү · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s шоусунун эң жаңы %1$d ойнотулбаган эпизодун офлайн угуу үчүн сактаңыз. Жүктөп алуулар мобилдик дайындар орнотуусуна баш ийет.</item>
         <item quantity="other">%2$s шоусунун эң жаңы %1$d ойнотулбаган эпизодун офлайн угуу үчүн сактаңыз. Жүктөп алуулар мобилдик дайындар орнотуусуна баш ийет.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Алгачкы %1$d тандоо</item>
-        <item quantity="other">Алгачкы %1$d тандоо</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d эпизоддун алгачкы %1$d көрсөтүлүүдө.</item>

@@ -11,6 +11,18 @@ class BrinkInboxPolicyTest {
     private fun episode(id: String, show: String = "show", date: Long = 1) = Episode(id, show, "Episode $id", "Show", "Notes", "https://example.com/$id.mp3", 60, "Date", 0, publishedAt = date)
     private fun entry(id: String, position: Long, at: Long) = ListeningEntry(id, position, position, at)
 
+    @Test fun hidingTheOpeningFilterKeepsAnAccessibleInbox() {
+        val pinned = BrinkInboxScope.Priority
+        val settings = BrinkInboxSettings(defaultScope = pinned, firstScope = pinned)
+        assertEquals(settings, settings.withScopeVisible(BrinkInboxScope.All, false))
+        val hidden = settings.withScopeVisible(pinned, false).validated()
+        assertEquals(BrinkInboxScope.All, hidden.defaultScope)
+        assertNull(hidden.firstScope)
+        assertTrue(pinned in hidden.hiddenScopes)
+        assertEquals(settings.hiddenScopes, hidden.withScopeVisible(pinned, true).hiddenScopes)
+        assertEquals(pinned, settings.withScopeVisible(BrinkInboxScope.Today, false).defaultScope)
+    }
+
     @Test fun inboxUsesFollowedShowsOnlyAndDeduplicatesStableEpisodeIds() {
         val a = episode("A", date = 10)
         val b = episode("B", date = 20)
@@ -291,14 +303,52 @@ class BrinkInboxPolicyTest {
         val zone = ZoneId.of("Asia/Kolkata")
         val newest = today.atStartOfDay(zone).toInstant().toEpochMilli()
         val rows = listOf(episode("hidden", "hidden", newest), episode("played", date = newest),
-            episode("queued", date = newest), episode("playing", date = newest), episode("earlier", date = newest - 5 * 86_400_000),
+            episode("queued", date = newest), episode("playing", date = newest), episode("started", date = newest),
+            episode("archived", date = newest), episode("earlier", date = newest - 5 * 86_400_000),
             episode("old", date = newest - 15 * 86_400_000))
-        val settings = BrinkInboxSettings(windowDays = 7, hidePlayed = true, hiddenShows = setOf("hidden"))
+        val settings = BrinkInboxSettings(windowDays = 7, hiddenShows = setOf("hidden"))
         val window = BrinkInboxPolicy.window(rows, settings.windowDays, today, zone)
-        val available = BrinkInboxPolicy.available(window, settings, emptySet(), setOf("played"),
-            setOf("queued"), mapOf("playing" to entry("playing", 1_000, 1)), "playing")
-        assertEquals(listOf("playing", "earlier"), available.map { it.id })
-        assertEquals(6, rows.size)
+        val available = BrinkInboxPolicy.available(window, settings, setOf("archived"), setOf("played"),
+            setOf("queued", "playing"), "playing")
+        val resumes = mapOf("playing" to entry("playing", 1_000, 1), "started" to entry("started", 20_000, 1))
+        // iPhone 12-13: a hand-queued release leaves the Inbox; the playing and started episodes stay.
+        assertEquals(listOf("playing", "started", "earlier"), available.map { it.id })
+        val autoAdded = BrinkInboxPolicy.available(window, settings, setOf("archived"), setOf("played"),
+            setOf("queued", "playing"), "playing", autoAdded = setOf("queued"))
+        assertEquals("An Auto Add row stays until the listener acts", listOf("queued", "playing", "started", "earlier"), autoAdded.map { it.id })
+        val unplayed = BrinkInboxPolicy.refine(available, BrinkInboxRefinement.Unplayed, null,
+            emptyMap(), setOf("played"), emptySet(), resumes, BrinkInboxSort.Newest)
+        assertEquals(listOf("earlier"), unplayed.map { it.id })
+        val archivable = autoAdded.filter { BrinkInboxPolicy.canArchiveWithGroup(it.id, "playing", resumes) }
+        assertEquals(listOf("queued", "earlier"), archivable.map { it.id })
+        assertEquals(8, rows.size)
+    }
+
+    @Test fun genreGroupsKeepFirstAppearanceOrderAndPutUnknownGenresLast() {
+        val zone = ZoneId.of("UTC")
+        val today = LocalDate.of(2026, 12, 15)
+        val rows = listOf(episode("a", "news", 5), episode("b", "plain", 4), episode("c", "tech", 3), episode("d", "news", 2))
+        val genres = mapOf("news" to BrinkInboxFacet.News, "tech" to BrinkInboxFacet.Technology)
+        val groups = BrinkInboxPolicy.displayGroups(rows, BrinkInboxGrouping.Genre, today, zone, Locale.UK, genres = genres)
+        assertEquals(listOf("News", "Technology", "Other"), groups.map { it.label })
+        assertEquals(listOf("a", "d"), groups.first().episodes.map { it.id })
+    }
+
+    @Test fun inboxSearchMatchesEveryWordAcrossTitleShowAndNotes() {
+        val rows = listOf(episode("Café talk", "s", 1).copy(showTitle = "Morning Brew"), episode("Other", "s", 2))
+        assertEquals(listOf("Café talk"), BrinkInboxPolicy.search(rows, "cafe brew").map { it.id })
+        assertEquals(rows, BrinkInboxPolicy.search(rows, "  "))
+        assertTrue(BrinkInboxPolicy.search(rows, "brew missing").isEmpty())
+    }
+
+    @Test fun dayHeadingsNameTheWeekdayInsideTheLastWeek() {
+        val zone = ZoneId.of("UTC")
+        val today = LocalDate.of(2026, 12, 15) // Tuesday
+        fun at(day: LocalDate) = day.atStartOfDay(zone).plusHours(12).toInstant().toEpochMilli()
+        val rows = listOf(episode("t", date = at(today)), episode("y", date = at(today.minusDays(1))),
+            episode("w", date = at(today.minusDays(3))), episode("o", date = at(today.minusDays(9))))
+        val labels = BrinkInboxPolicy.displayGroups(rows, BrinkInboxGrouping.Day, today, zone, Locale.UK).map { it.label }
+        assertEquals(listOf("Today", "Yesterday", "Saturday", "Sun, 6 Dec"), labels)
     }
 
     @Test fun expectedReleasesUseStableWeekdaysAndKeepReleasedEpisodesSeparate() {
@@ -313,13 +363,33 @@ class BrinkInboxPolicyTest {
         val shows = listOf(
             show("today", 7, 14, 21, 28), show("released", 0, 7, 14, 21),
             show("tomorrow", 6, 13, 20, 27), show("sparse", 7, 7, 14, 14),
-            show("stale", 21, 28, 35, 42), show("unfollowed", 7, 14, 21, 28),
+            show("stale", 49, 56, 63, 70), show("unfollowed", 7, 14, 21, 28),
         )
         val now = today.atTime(10, 0).atZone(zone).toInstant()
         val result = BrinkExpectedReleasePolicy.schedule(shows, shows.map { it.id }.toSet() - "unfollowed", now, zone)
         assertEquals(listOf("today"), result.expectedToday.map { it.showId })
+        assertEquals(today.atTime(8, 0).atZone(zone).toInstant(), result.expectedToday.single().estimatedAt)
         assertEquals(listOf("released-0"), result.releasedToday.map { it.episodeId })
         assertEquals(listOf("tomorrow"), result.expectedTomorrow.map { it.showId })
+    }
+
+    @Test fun nextReleasePrefersUpcomingTimesAndFallsBackToAnUnconfirmedShow() {
+        val today = LocalDate.of(2026, 11, 26)
+        val zone = ZoneId.of("Asia/Kolkata")
+        fun weekly(id: String, vararg hours: Int) = Show(id, id, "", "", "", 0, hours.mapIndexed { index, hour ->
+            episode("$id-$index", id, today.minusWeeks(index + 1L).atTime(hour, 0).atZone(zone).toInstant().toEpochMilli())
+        })
+        val now = today.atTime(10, 0).atZone(zone)
+        val shows = listOf(weekly("later", 19, 19, 19, 19), weekly("earliest", 13, 13, 13, 13),
+            weekly("uncertain", 2, 8, 14, 20), weekly("overdue", 6, 6, 6, 6))
+        val schedule = BrinkExpectedReleasePolicy.schedule(shows, shows.mapTo(mutableSetOf()) { it.id }, now.toInstant(), zone)
+        assertEquals("earliest", schedule.nextPendingToday(now)?.showId)
+        assertEquals("later", schedule.nextPendingToday(now.withHour(17))?.showId)
+        assertEquals("uncertain", schedule.nextPendingToday(now.withHour(20))?.showId)
+        assertNull(schedule.nextPendingToday(now.plusDays(1)))
+        assertNull(schedule.expectedToday.single { it.showId == "uncertain" }.estimatedAt)
+        assertEquals("overdue", schedule.copy(expectedToday = schedule.expectedToday.filter { it.estimatedAt != null })
+            .nextPendingToday(now.withHour(20))?.showId)
     }
 
     @Test fun aWeekdayFeedDoesNotPredictAnUnseenWeekend() {
@@ -332,6 +402,24 @@ class BrinkInboxPolicyTest {
         val result = BrinkExpectedReleasePolicy.schedule(listOf(news), setOf("news"), saturday.atStartOfDay(zone).toInstant(), zone)
         assertTrue(result.expectedToday.isEmpty())
         assertTrue(result.expectedTomorrow.isEmpty())
+    }
+
+    @Test fun expectedReleasesExcludeYouTubeFeedsAndWatchEpisodes() {
+        val today = LocalDate.of(2026, 11, 26)
+        val zone = ZoneId.of("UTC")
+        val now = today.atTime(10, 0).atZone(zone).toInstant()
+        val episodes = (0L..3L).map { week ->
+            episode("video-$week", "video", now.minusSeconds(week * 7 * 86_400).toEpochMilli())
+        }
+        val feed = Show("channel", "Channel", "", "", "", 0, episodes,
+            feedUrl = BrinkYouTubeFeedUrl.feedUrlForChannel("UC0123456789012345678901"))
+        val mixed = Show("mixed", "Mixed feed", "", "", "", 0, episodes.map {
+            it.copy(showId = "mixed", audio = "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        } + episode("podcast", "mixed", now.toEpochMilli() - 1))
+        val schedule = BrinkExpectedReleasePolicy.schedule(listOf(feed, mixed), setOf(feed.id, mixed.id), now, zone)
+        assertEquals(listOf("podcast"), schedule.releasedToday.map { it.episodeId })
+        assertTrue(schedule.expectedToday.isEmpty())
+        assertTrue(schedule.expectedTomorrow.isEmpty())
     }
 
 }

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s verilişinin saxlanmış kataloqundakı dinlənilmiş bütün epizodları arxivləşdirin. Oflayn nüsxələr və gözləyən növbə qeydləri silinir. Cari epizod, bəyənmələr, əlfəcinlər və dinləmə tarixçəsi saxlanılır.</string>
     <string name="brink_ui_archive_selected_d70bea">Seçilənləri arxivləşdir</string>
     <string name="brink_ui_archived_eddc81">Arxivləşdirilib</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Limitdə “Növbəti oxut” eyni yenilənmədən gələn “Sonra oxut” buraxılışını əvəz edə bilər. Artıq Sonrakı növbəsində olan epizodlar növbədə qalır.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Limitə çatdıqda Növbəti oxut eyni yeniləmədən olan Sonda oxut buraxılışını əvəz edə bilər. Artıq Sonrakı siyahısında olan epizodlar növbədə qalır.</string>
     <string name="brink_ui_audio_and_video_0b7345">Səs və video</string>
     <string name="brink_ui_audio_only_bdba76">Yalnız səs</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Avtomatik yükləmələr Parametrlər → Yükləmələr bölməsində söndürülüb; bunun işləməsi üçün onları aktiv edin.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Kitabxana yüklənərkən və ya bərpa olunarkən avtomatik növbə parametrləri əlçatan deyil.</string>
     <string name="brink_ui_available_offline_3e5798">Oflayn əlçatandır</string>
-    <string name="brink_ui_best_day_16161d">Ən yaxşı gün: %1$s</string>
     <string name="brink_ui_black_b406fb">Qara</string>
     <string name="brink_ui_bookmark_441da1">Əlfəcin</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Cari mövqeyə əlfəcin qoy</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Mədəniyyət və incəsənət</string>
     <string name="brink_ui_current_folder_5aeab2">Cari qovluq</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Oxutma sürətini dəyiş</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Son 30 gün üzrə gündəlik dinləmə</string>
     <string name="brink_ui_dark_ae1ef0">Tünd</string>
     <string name="brink_ui_date_followed_462d1d">İzləmə tarixi</string>
     <string name="brink_ui_days_listened_817604">Dinləmə günləri</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Gizli verilişlər</string>
     <string name="brink_ui_hide_transcript_53025e">Transkripti gizlət</string>
     <string name="brink_ui_ideas_interviews_6a9add">Fikirlər və müsahibələr</string>
-    <string name="brink_ui_in_total_9fdc22">Cəmi %1$s</string>
     <string name="brink_ui_in_up_next_102205">Sonrakıda</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Sonrakıda. Sonrakıdan sil</string>
-    <string name="brink_ui_inactive_episodes_010081">Qeyri-aktiv epizodlar</string>
     <string name="brink_ui_inbox_options_2cfaa5">Gələnlər qutusu seçimləri</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">İzlənilən bütün verilişləri əhatə edir</string>
     <string name="brink_ui_intro_and_outro_32444e">Giriş və çıxış</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Oxutma dayandı · yenidən cəhd üçün oxut düyməsinə toxunun</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Dinlənilmiş epizodlar Tamamlanıb bölməsindədir.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Dinlənilmiş epizodlar Tamamlanıb, arxivləşdirilənlər Arxivləşdirilib bölməsindədir.</string>
-    <string name="brink_ui_played_episodes_fcf595">Dinlənilmiş epizodlar</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Pleyer və mini pleyer</string>
     <string name="brink_ui_playing_298c39">Oxunur</string>
     <string name="brink_ui_playing_now_885700">İndi oxunur</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1-ci fəsildən əvvəl · %1$d fəsil</item>
         <item quantity="other">1-ci fəsildən əvvəl · %1$d fəsil</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d gün dinlənilib · ən yaxşı gün %2$s</item>
-        <item quantity="other">%1$d gün dinlənilib · ən yaxşı gün %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d yükləməni sil · %2$s</item>
         <item quantity="other">%1$d yükləməni sil · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s verilişinin dinlənilməmiş ən yeni %1$d epizodunu oflayn dinləmə üçün saxlayın. Yükləmələr mobil data parametrinizə uyğun işləyir.</item>
         <item quantity="other">%2$s verilişinin dinlənilməmiş ən yeni %1$d epizodunu oflayn dinləmə üçün saxlayın. Yükləmələr mobil data parametrinizə uyğun işləyir.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">İlk %1$d seç</item>
-        <item quantity="other">İlk %1$d seç</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d epizoddan ilk %1$d göstərilir.</item>

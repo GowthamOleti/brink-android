@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ট্ৰান্সক্ৰিপ্ট পেচেজ বাছক</string>
+    <string name="brink_use_passage">নিৰ্বাচন ব্যৱহাৰ কৰক</string>
+    <string name="brink_passage_missing">এই বুকমাৰ্কৰ ওচৰত কোনো সময় নিৰ্ধাৰণ কৰা প্ৰতিলিপি নাই। এপিচ\'ড ট্ৰান্সক্ৰিপ্ট খোলক বা উদ্ধৃতিটো নিজেই সুমুৱাওক।</string>
+    <string name="brink_metered_paused">মিটাৰ কৰা ডাটাত প্লেবেক স্থগিত</string>
+    <string name="brink_play_linked_clip">ক্লিপ বজাওক · %1$s–%2$s</string>
+</resources>

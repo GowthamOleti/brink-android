@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">د %1$s په ساتل شوي کتلاګ کې ټول غږول شوي قسمتونه آرشیف کړئ. آفلاین کاپي او د کتار انتظار لرونکي ثبتونه لرې کیږي. اوسنی قسمت، خوښ شوي، بک مارکونه او د اورېدلو تاریخ پاتې کیږي.</string>
     <string name="brink_ui_archive_selected_d70bea">ټاکل شوي آرشیف کړئ</string>
     <string name="brink_ui_archived_eddc81">آرشیف شوی</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">په حد کې، «راتلونکی غږول» کولی شي د هماغه تازه کولو «وروسته غږول» خپرونه بدله کړي. هغه قسمتونه چې دمخه په راتلونکي کې دي په کتار کې پاتې کیږي.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">په حد کې، «وروسته له اوسني یې وغږوئ» کولی شي د همدې تازه کولو د «په پای کې یې وغږوئ» خپرېدنه ځای ناستې کړي. هغه قسطونه چې دمخه په راتلونکي کې دي په کتار کې پاتې کېږي.</string>
     <string name="brink_ui_audio_and_video_0b7345">آډیو او ویډیو</string>
     <string name="brink_ui_audio_only_bdba76">یوازې آډیو</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">اتومات ډاونلوډونه په ترتیبات → ډاونلوډونه کې بند دي؛ د دې د کار لپاره یې چالان کړئ.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">کله چې کتابتون لوډیږي یا بیا رغول کیږي د اتومات کتار ترتیبات نشته.</string>
     <string name="brink_ui_available_offline_3e5798">آفلاین شتون لري</string>
-    <string name="brink_ui_best_day_16161d">غوره ورځ %1$s</string>
     <string name="brink_ui_black_b406fb">تور</string>
     <string name="brink_ui_bookmark_441da1">بک مارک</string>
     <string name="brink_ui_bookmark_current_position_1a8553">اوسنی ځای بک مارک کړئ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">کلتور او هنر</string>
     <string name="brink_ui_current_folder_5aeab2">اوسنی فولډر</string>
     <string name="brink_ui_cycle_playback_speed_0405db">د غږولو چټکتیا بدله کړئ</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">د وروستیو ۳۰ ورځو ورځنی اورېدنه</string>
     <string name="brink_ui_dark_ae1ef0">تیاره</string>
     <string name="brink_ui_date_followed_462d1d">د تعقیب نیټه</string>
     <string name="brink_ui_days_listened_817604">د اورېدلو ورځې</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">پټ شوي شوګانې</string>
     <string name="brink_ui_hide_transcript_53025e">لیکلی متن پټ کړئ</string>
     <string name="brink_ui_ideas_interviews_6a9add">نظرونه او مرکې</string>
-    <string name="brink_ui_in_total_9fdc22">په ټوله کې %1$s</string>
     <string name="brink_ui_in_up_next_102205">په راتلونکي کې</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">په راتلونکي کې. له راتلونکي لرې کړئ</string>
-    <string name="brink_ui_inactive_episodes_010081">غیرفعال قسمتونه</string>
     <string name="brink_ui_inbox_options_2cfaa5">د انباکس اختیارونه</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ټول تعقیب شوي شوګانې شاملوي</string>
     <string name="brink_ui_intro_and_outro_32444e">پیل او پای</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">غږول ودرید · د بیا هڅې لپاره غږول وټاپئ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">غږول شوي قسمتونه په «بشپړ شوی» کې دي.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">غږول شوي قسمتونه په «بشپړ شوی» کې دي، آرشیف شوي په «آرشیف شوی» کې.</string>
-    <string name="brink_ui_played_episodes_fcf595">غږول شوي قسمتونه</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">پلیر او مینی پلیر</string>
     <string name="brink_ui_playing_298c39">غږیږي</string>
     <string name="brink_ui_playing_now_885700">اوس غږیږي</string>
@@ -355,10 +350,6 @@
         <item quantity="one">د ۱ فصل دمخه · %1$d فصل</item>
         <item quantity="other">د ۱ فصل دمخه · %1$d فصل</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ورځ واورېدل شوه · غوره ورځ %2$s</item>
-        <item quantity="other">%1$d ورځ واورېدل شوه · غوره ورځ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ډاونلوډ ړنګ کړئ · %2$s</item>
         <item quantity="other">%1$d ډاونلوډ ړنګ کړئ · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">د %2$s %1$d تر ټولو نوی نه غږول شوی قسمت د آفلاین اورېدلو لپاره وساتئ. ډاونلوډونه ستاسو د موبایل ډیټا ترتیب تعقیبوي.</item>
         <item quantity="other">د %2$s %1$d تر ټولو نوی نه غږول شوی قسمت د آفلاین اورېدلو لپاره وساتئ. ډاونلوډونه ستاسو د موبایل ډیټا ترتیب تعقیبوي.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">لومړی %1$d وټاکئ</item>
-        <item quantity="other">لومړی %1$d وټاکئ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">له %2$d قسمتونو لومړی %1$d ښودل کیږي.</item>

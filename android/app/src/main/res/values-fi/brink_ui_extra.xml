@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arkistoi kaikki kuunnellut jaksot ohjelman %1$s tallennetusta luettelosta. Offline-kopiot ja odottavat jonomerkinnät poistetaan. Nykyinen jakso, tykkäykset, kirjanmerkit ja kuunteluhistoria säilyvät.</string>
     <string name="brink_ui_archive_selected_d70bea">Arkistoi valitut</string>
     <string name="brink_ui_archived_eddc81">Arkistoitu</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Rajalla Toista seuraavaksi voi korvata saman päivityksen Toista myöhemmin -julkaisun. Jaksot, jotka ovat jo Seuraavaksi-jonossa, pysyvät jonossa.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Rajan täyttyessä Toista seuraavaksi voi korvata saman päivityksen Toista viimeisenä -julkaisun. Jaksot, jotka ovat jo Seuraavaksi-jonossa, pysyvät jonossa.</string>
     <string name="brink_ui_audio_and_video_0b7345">Ääni ja video</string>
     <string name="brink_ui_audio_only_bdba76">Vain ääni</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automaattiset lataukset on poistettu käytöstä kohdassa Asetukset → Lataukset; ota ne käyttöön, jotta tämä toimii.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automaattisen jonon asetukset eivät ole käytettävissä, kun kirjastoa ladataan tai palautetaan.</string>
     <string name="brink_ui_available_offline_3e5798">Saatavilla offline-tilassa</string>
-    <string name="brink_ui_best_day_16161d">Paras päivä: %1$s</string>
     <string name="brink_ui_black_b406fb">Musta</string>
     <string name="brink_ui_bookmark_441da1">Kirjanmerkki</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Lisää kirjanmerkki nykyiseen kohtaan</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kulttuuri ja taide</string>
     <string name="brink_ui_current_folder_5aeab2">Nykyinen kansio</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Vaihda toistonopeutta</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Päivittäinen kuuntelu viimeisten 30 päivän ajalta</string>
     <string name="brink_ui_dark_ae1ef0">Tumma</string>
     <string name="brink_ui_date_followed_462d1d">Seurauspäivä</string>
     <string name="brink_ui_days_listened_817604">Kuunnellut päivät</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Piilotetut ohjelmat</string>
     <string name="brink_ui_hide_transcript_53025e">Piilota transkriptio</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideat ja haastattelut</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s yhteensä</string>
     <string name="brink_ui_in_up_next_102205">Seuraavaksi-jonossa</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Seuraavaksi-jonossa. Poista Seuraavaksi-jonosta</string>
-    <string name="brink_ui_inactive_episodes_010081">Passiiviset jaksot</string>
     <string name="brink_ui_inbox_options_2cfaa5">Postilaatikon asetukset</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Sisältää kaikki seuratut ohjelmat</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro ja outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Toisto pysähtyi · yritä uudelleen napauttamalla toistoa</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Kuunnellut jaksot ovat kohdassa Valmiit.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Kuunnellut jaksot ovat kohdassa Valmiit, arkistoidut kohdassa Arkistoitu.</string>
-    <string name="brink_ui_played_episodes_fcf595">Kuunnellut jaksot</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Soitin ja minisoitin</string>
     <string name="brink_ui_playing_298c39">Toistetaan</string>
     <string name="brink_ui_playing_now_885700">Nyt toistetaan</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Ennen lukua 1 · %1$d luku</item>
         <item quantity="other">Ennen lukua 1 · %1$d lukua</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d päivä kuunneltu · paras päivä %2$s</item>
-        <item quantity="other">%1$d päivää kuunneltu · paras päivä %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Poista %1$d lataus · %2$s</item>
         <item quantity="other">Poista %1$d latausta · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Tallenna ohjelman %2$s uusin %1$d kuuntelematon jakso offline-kuuntelua varten. Lataukset noudattavat mobiilidata-asetustasi.</item>
         <item quantity="other">Tallenna ohjelman %2$s uusimmat %1$d kuuntelematonta jaksoa offline-kuuntelua varten. Lataukset noudattavat mobiilidata-asetustasi.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Valitse ensimmäiset %1$d</item>
-        <item quantity="other">Valitse ensimmäiset %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Näytetään ensimmäiset %1$d / %2$d jaksosta.</item>

@@ -87,7 +87,7 @@ internal fun BrinkSearchTicker(modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun BrinkSearchLinkCard(link: BrinkSearchLink, model: BrinkViewModel, onOpen: (String) -> Unit,
-    settleDelayMs: Long = 800L, modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier, settleDelayMs: Long = 800L) {
     val feedback = LocalBrinkFeedback.current
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     var attempt by remember(link) { mutableIntStateOf(0) }
@@ -259,11 +259,11 @@ internal fun BrinkFeedPasswordDialog(feedUrl: String, model: BrinkViewModel, onD
                 Text(stringResource(R.string.brink_feed_password_body, host), style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(username, { username = it.take(512) }, singleLine = true,
                     label = { Text(stringResource(R.string.brink_feed_password_username)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false))
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false), shape = brinkInputShape())
                 OutlinedTextField(password, { password = it.take(512) }, singleLine = true,
                     label = { Text(stringResource(R.string.brink_feed_password_password)) },
                     visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false))
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false), shape = brinkInputShape())
                 if (failed) Text(stringResource(R.string.brink_feed_password_not_saved), color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall)
             }

@@ -82,7 +82,7 @@ internal fun WatchEdgeButton(label: String, icon: Int? = null, enabled: Boolean 
     // A tonal edge button for secondary surfaces (the player's More) keeps the saturated accent for play/pause.
     EdgeButton(onClick = onClick, enabled = enabled,
         colors = if (tonal) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors()) {
-        if (label.isBlank() && icon != null) WatchIcon(icon, null, Modifier.size(EdgeButtonDefaults.SmallIconSize))
+        if (label.isBlank() && icon != null) WatchIcon(icon, Modifier.size(EdgeButtonDefaults.SmallIconSize))
         else Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">सगोनसाथि</string>
+    <string name="brink_a11y_high_contrast">कनट्रास्ट बांहो</string>
+    <string name="brink_a11y_high_contrast_help">हांखो आरो सिमाखौ रोखा खालाम। ट्रान्सक्रिप्टआव बांसिन कनट्रास्ट बाहाय।</string>
+    <string name="brink_a11y_bold_text">मोटा हांखो</string>
+    <string name="brink_a11y_bold_text_help">बिमुं, लेबेल आरो फराय बिजाबाव मोटा हांखो बाहाय।</string>
+    <string name="brink_a11y_manual_transcript">ट्रान्सक्रिप्टखौ गावनो स्क्रल खालाम</string>
+    <string name="brink_a11y_manual_transcript_help">गावनो गाव स्क्रल खालामनो “प्लेब्याकखौ उनसं” सायख।</string>
+    <string name="brink_a11y_extended_undo">आनडु खालामनो बांसिन सम</string>
+    <string name="brink_a11y_extended_undo_help">“आनडु” खमसेबो 30 सेकेन्डसिम दिन्थि।</string>
+    <string name="brink_a11y_system">Android · सगोनसाथि · सेटिंस</string>
+    <string name="brink_a11y_system_help">हांखोनि महर, गेदेर खालामनाय आरो स्क्रिन रिडार</string>
+    <string name="brink_a11y_time">%2$s नि %1$s</string>
+</resources>

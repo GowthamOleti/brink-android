@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ಆರಂಭ</string>
+    <string name="brink_p15_open_brink_to">Brink ತೆರೆಯುವ ಪುಟ</string>
+    <string name="brink_p15_open_brink_to_help">Brink ತೆರೆದಾಗ ನೀವು ಮೊದಲು ನೋಡುವ ಪುಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="brink_p15_page_inbox">ಇನ್‌ಬಾಕ್ಸ್</string>
+    <string name="brink_p15_page_library">ಲೈಬ್ರರಿ</string>
+    <string name="brink_p15_page_search">ಹುಡುಕು</string>
+    <string name="brink_p15_inbox_search">ಹೊಸ ಸಂಚಿಕೆಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="brink_p15_inbox_no_matches">ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ</string>
+    <string name="brink_p15_inbox_no_matches_body">ಬೇರೆ ಶೀರ್ಷಿಕೆ, ಶೋ ಅಥವಾ ಸಂಚಿಕೆಯ ವಿವರಣೆಯಲ್ಲಿನ ಪದಗುಚ್ಛವನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_p15_inbox_caught_up">ಎಲ್ಲವನ್ನೂ ನೋಡಿದ್ದೀರಿ</string>
+    <string name="brink_p15_inbox_caught_up_body">ನೀವು ಸರತಿಗೆ ಸೇರಿಸಿದ, ಮುಗಿಸಿದ ಅಥವಾ ಆರ್ಕೈವ್ ಮಾಡಿದ ಸಂಚಿಕೆಗಳು ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಹೊರಹೋಗುತ್ತವೆ. ಅಪ್ ನೆಕ್ಸ್ಟ್, ಆಲಿಸುವ ಇತಿಹಾಸ ಅಥವಾ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ನೋಡಿ.</string>
+    <string name="brink_p15_inbox_check_new">ಹೊಸ ಸಂಚಿಕೆಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="brink_p15_inbox_heading_tip">ಶೀರ್ಷಿಕೆಯ ಸಂಚಿಕೆಗಳನ್ನು ಮಡಚಲು ಅಥವಾ ವಿಸ್ತರಿಸಲು ಆ ಶೀರ್ಷಿಕೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="brink_p15_pill_show_first">ಮುಂದಕ್ಕೆ ಸರಿಸಿ</string>
+    <string name="brink_p15_pill_open_here">ಇನ್‌ಬಾಕ್ಸ್ ಅನ್ನು ಈ ಫಿಲ್ಟರ್‌ನಿಂದ ಆರಂಭಿಸಿ</string>
+    <string name="brink_p15_pill_hide">ಫಿಲ್ಟರ್ ಮರೆಮಾಡಿ</string>
+    <string name="brink_p15_group_collapsed">ಮಡಚಲಾಗಿದೆ</string>
+    <string name="brink_p15_group_expanded">ವಿಸ್ತರಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p15_group_by_genre">ಪ್ರಕಾರದ ಪ್ರಕಾರ</string>
+    <string name="brink_p15_group_other">ಇತರೆ</string>
+    <string name="brink_p15_episodes_per_show">ಪ್ರತಿ ಶೋಗೆ ಸಂಚಿಕೆಗಳು</string>
+    <string name="brink_p15_home_layout">ಮುಖಪುಟ ವಿನ್ಯಾಸ</string>
+    <string name="brink_p15_home_standard">ಪ್ರಮಾಣಿತ</string>
+    <string name="brink_p15_home_simple">ಸರಳ</string>
+    <string name="brink_p15_home_standard_help">ಕರೋಸೆಲ್ ಮತ್ತು ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಮುಖಪುಟ ವಿಭಾಗಗಳೊಂದಿಗೆ ಆರಂಭಿಸಿ.</string>
+    <string name="brink_p15_home_simple_help">ಆಲಿಸುವಿಕೆ ಮುಂದುವರಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ನೊಂದಿಗೆ ಆರಂಭಿಸಿ.</string>
+    <string name="brink_p15_home_simple_inbox_help">ನೇರವಾಗಿ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ತೆರೆಯಿರಿ.</string>
+    <string name="brink_p15_expected_card">ನಿರೀಕ್ಷಿತ ಬಿಡುಗಡೆಗಳು</string>
+    <string name="brink_p15_expected_card_help">ಇಂದು ಯಾವ ಶೋಗಳು ಬರಲಿವೆ ಎಂದು ತೋರಿಸುವ ಕಾರ್ಡ್. ಪೂರ್ಣ ವೇಳಾಪಟ್ಟಿ ಇನ್‌ಬಾಕ್ಸ್ ಮೆನುವಿನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="brink_p15_carousel_source">ಕರೋಸೆಲ್‌ನಲ್ಲಿ ತೋರಿಸುವುದು</string>
+    <string name="brink_p15_carousel_cards">ಕಾರ್ಡ್‌ಗಳು</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ಕಾರ್ಡ್</item>
+        <item quantity="other">%d ಕಾರ್ಡ್‌ಗಳು</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ಹೊಸ ಸಂಚಿಕೆಗಳು</string>
+    <string name="brink_p15_carousel_starred">ನೀವು ಸ್ಟಾರ್ ಮಾಡಿದ ಶೋಗಳಿಂದ</string>
+    <string name="brink_p15_carousel_new_help">ನೀವು ಅನುಸರಿಸುವ ಶೋಗಳಿಂದ ಬಂದ ಎಲ್ಲಾ ಹೊಸದು.</string>
+    <string name="brink_p15_carousel_up_next_help">ನೀವು ಸರತಿಗೆ ಸೇರಿಸಿದ ಸಂಚಿಕೆಗಳು, ಪ್ಲೇ ಕ್ರಮದಲ್ಲಿ.</string>
+    <string name="brink_p15_carousel_starred_help">ನೀವು ಹೆಚ್ಚು ಆಲಿಸುವ ಶೋಗಳಿಂದ ಹೊಸ ಸಂಚಿಕೆಗಳು.</string>
+    <string name="brink_p15_carousel_empty_new">ಸದ್ಯಕ್ಕೆ ಹೊಸದೇನೂ ಇಲ್ಲ</string>
+    <string name="brink_p15_carousel_empty_new_body">ಒಂದು ಶೋ ಅನುಸರಿಸಿ, ಅದರ ಹೊಸ ಸಂಚಿಕೆಗಳು ಪ್ಲೇ ಮಾಡಲು ಸಿದ್ಧವಾಗಿ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="brink_p15_carousel_empty_up_next">ಇನ್ನೂ ಏನೂ ಸರತಿಯಲ್ಲಿಲ್ಲ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ನಿಮ್ಮ ಸರತಿಗೆ ಒಂದು ಸಂಚಿಕೆಯನ್ನು ಸೇರಿಸಿ, ಅದು ಇಲ್ಲಿ ಸಾಲಿನಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ.</string>
+    <string name="brink_p15_carousel_empty_starred">ಇನ್ನೂ ಮೆಚ್ಚಿನವುಗಳಿಲ್ಲ</string>
+    <string name="brink_p15_carousel_empty_starred_body">ಒಂದು ಶೋವನ್ನು ಸ್ವಲ್ಪ ಕಾಲ ಆಲಿಸಿ, ಅದರ ಹೊಸ ಸಂಚಿಕೆಗಳು ಈ ಕರೋಸೆಲ್‌ನಲ್ಲಿ ಮುಂದೆ ಬರುತ್ತವೆ.</string>
+    <string name="brink_p15_carousel_show_new">ಹೊಸ ಸಂಚಿಕೆಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="brink_p15_auto_added_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್‌ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p15_releases_stale">ಬಿಡುಗಡೆಗಳ ಮಾಹಿತಿ ಹಳೆಯದಾಗಿರಬಹುದು</string>
+    <string name="brink_p15_releases_stale_body">ಕೊನೆಯದಾಗಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದ್ದು: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">ಎಡಕ್ಕೆ ಪೂರ್ಣ ಸ್ವೈಪ್</string>
+    <string name="brink_p15_show_limits">ಶೋ ಮಿತಿಗಳು</string>
+    <string name="brink_p15_show_limits_help">ಒಂದು ಶೋಗೆ ದಿನಕ್ಕೆ ಅದರದೇ ಸಂಚಿಕೆಗಳ ಸಂಖ್ಯೆಯನ್ನು ನೀಡಿ.</string>
+    <string name="brink_p15_search_followed_shows">ಅನುಸರಿಸುತ್ತಿರುವ ಶೋಗಳನ್ನು ಹುಡುಕಿ</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ಶೋಗೆ ಅದರದೇ ಮಿತಿ ಇದೆ</item>
+        <item quantity="other">%d ಶೋಗಳಿಗೆ ಅವುಗಳದೇ ಮಿತಿ ಇದೆ</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ಪೂರ್ಣ ಸ್ವೈಪ್ ಕೊನೆಯ ಕ್ರಿಯೆಯನ್ನು ನಡೆಸುತ್ತದೆ. ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿದರೆ ಸಂಚಿಕೆ ಸರತಿಗೆ ಸೇರುತ್ತದೆ; ಎಡಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿದರೆ ಅದು ಆರ್ಕೈವ್ ಆಗುತ್ತದೆ ಅಥವಾ ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="brink_p15_your_schedule">ನಿಮ್ಮ ವೇಳಾಪಟ್ಟಿ</string>
+    <string name="brink_p15_good_morning">ಶುಭೋದಯ</string>
+    <string name="brink_p15_good_afternoon">ಶುಭ ಮಧ್ಯಾಹ್ನ</string>
+    <string name="brink_p15_good_evening">ಶುಭ ಸಂಜೆ</string>
+    <string name="brink_p15_tomorrow">ನಾಳೆ</string>
+    <string name="brink_p15_next_hour">ಮುಂದಿನ ಒಂದು ಗಂಟೆಯಲ್ಲಿ</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ಮುಂದಿನ %d ಗಂಟೆಯಲ್ಲಿ</item>
+        <item quantity="other">ಮುಂದಿನ %d ಗಂಟೆಗಳಲ್ಲಿ</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ಬಿಡುಗಡೆಯಾಗುತ್ತಿದೆ — %2$d ಈಗಾಗಲೇ ಬಂದಿದೆ, %3$d %4$s ನಿರೀಕ್ಷಿತ.</item>
+        <item quantity="other">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ಬಿಡುಗಡೆಯಾಗುತ್ತಿವೆ — %2$d ಈಗಾಗಲೇ ಬಂದಿವೆ, %3$d %4$s ನಿರೀಕ್ಷಿತ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ಬಿಡುಗಡೆಯಾಗುತ್ತಿದೆ — %2$d ಈಗಾಗಲೇ ಬಂದಿದೆ, %3$d ಇನ್ನೂ ಬರಬೇಕಿದೆ.</item>
+        <item quantity="other">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ಬಿಡುಗಡೆಯಾಗುತ್ತಿವೆ — %2$d ಈಗಾಗಲೇ ಬಂದಿವೆ, %3$d ಇನ್ನೂ ಬರಬೇಕಿದೆ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ — ಇನ್ನೂ ಬಂದಿಲ್ಲ, %2$s ಬರುವ ನಿರೀಕ್ಷೆ ಇದೆ.</item>
+        <item quantity="other">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ — ಇನ್ನೂ ಯಾವುದೂ ಬಂದಿಲ್ಲ, ಎಲ್ಲವೂ %2$s ಬರುವ ನಿರೀಕ್ಷೆ ಇದೆ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ — ಇನ್ನೂ ಬಂದಿಲ್ಲ.</item>
+        <item quantity="other">ಇಂದು ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ — ಇನ್ನೂ ಯಾವುದೂ ಬಂದಿಲ್ಲ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ಇಂದು ನಿರೀಕ್ಷಿತವಾಗಿದ್ದ ನಿಮ್ಮ %1$d ಸಂಚಿಕೆ ಈಗಾಗಲೇ ಬಂದಿದೆ.</item>
+        <item quantity="other">ಇಂದು ನಿರೀಕ್ಷಿತವಾಗಿದ್ದ ಎಲ್ಲಾ %1$d ಸಂಚಿಕೆಗಳು ಈಗಾಗಲೇ ಬಂದಿವೆ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">ನಾಳೆ ಸುಮಾರು %2$s ಕ್ಕೆ ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ.</item>
+        <item quantity="other">ನಾಳೆ ಸುಮಾರು %2$s ರಿಂದ ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">ನಾಳೆ ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ.</item>
+        <item quantity="other">ನಾಳೆ ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s ದಿನ ಸುಮಾರು %3$s ಕ್ಕೆ ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ.</item>
+        <item quantity="other">%2$s ದಿನ ಸುಮಾರು %3$s ರಿಂದ ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s ದಿನ ನಿಮಗೆ %1$d ಸಂಚಿಕೆ ನಿರೀಕ್ಷಿತ.</item>
+        <item quantity="other">%2$s ದಿನ ನಿಮಗೆ %1$d ಸಂಚಿಕೆಗಳು ನಿರೀಕ್ಷಿತ.</item>
+    </plurals>
+    <string name="brink_p15_now">ಈಗ · %1$s</string>
+    <string name="brink_p15_delayed">ತಡವಾಗಿದೆ</string>
+    <string name="brink_p15_new_daily">ಪ್ರತಿದಿನ ಹೊಸ ಸಂಚಿಕೆಗಳು</string>
+    <string name="brink_p15_usually_drops">ಸಾಮಾನ್ಯವಾಗಿ %1$s ದಿನ ಬಿಡುಗಡೆಯಾಗುತ್ತದೆ</string>
+    <string name="brink_p15_surprise_drop">ಅನಿರೀಕ್ಷಿತ ಬಿಡುಗಡೆ</string>
+    <string name="brink_p15_back_after">%1$s ವಿರಾಮದ ನಂತರ ಮರಳಿದೆ</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ದಿನ</item>
+        <item quantity="other">%d ದಿನಗಳು</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ತಿಂಗಳು</item>
+        <item quantity="other">%d ತಿಂಗಳುಗಳು</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ವರ್ಷ</item>
+        <item quantity="other">%d ವರ್ಷಗಳು</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ಏನೂ ನಿರೀಕ್ಷಿತವಿಲ್ಲ</string>
+    <string name="brink_p15_nothing_expected_on">ನೀವು ಅನುಸರಿಸುವ ಯಾವುದೇ ಶೋ ಸಾಮಾನ್ಯವಾಗಿ %1$s ದಿನ ಬಿಡುಗಡೆಯಾಗುವುದಿಲ್ಲ.</string>
+    <string name="brink_p15_cadence_daily">ಪ್ರತಿದಿನ</string>
+    <string name="brink_p15_cadence_every">ಪ್ರತಿ %1$s</string>
+    <string name="brink_p15_cadence_weekly">ವಾರಕ್ಕೊಮ್ಮೆ</string>
+    <string name="brink_p15_cadence_biweekly">ಎರಡು ವಾರಕ್ಕೊಮ್ಮೆ</string>
+    <string name="brink_p15_cadence_monthly">ತಿಂಗಳಿಗೊಮ್ಮೆ</string>
+    <string name="brink_p15_cadence_occasional">ಆಗಾಗ</string>
+    <string name="brink_p15_mark_as_played">ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
+    <string name="brink_p15_mark_at_the_end">ಕೊನೆಯಲ್ಲಿ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d ನಿಮಿ. ಬಾಕಿ</item>
+        <item quantity="other">%d ನಿಮಿ. ಬಾಕಿ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d ನಿಮಿಷ ಬಾಕಿ ಇರುವಾಗಲೇ ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಪರಿಗಣಿಸಿ, ಹೀಗಾಗಿ ಮುಕ್ತಾಯ ಭಾಗಗಳಿಂದ ಸಂಚಿಕೆ ಅಪೂರ್ಣವಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ವಿರಾಮ ಎಂದಿಗೂ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ. 10 ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ, 90%% ಪ್ಲೇ ಆದರೆ ಸಾಕು.</item>
+        <item quantity="other">%d ನಿಮಿಷಗಳು ಬಾಕಿ ಇರುವಾಗಲೇ ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಪರಿಗಣಿಸಿ, ಹೀಗಾಗಿ ಮುಕ್ತಾಯ ಭಾಗಗಳಿಂದ ಸಂಚಿಕೆ ಅಪೂರ್ಣವಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ವಿರಾಮ ಎಂದಿಗೂ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ. 10 ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ, 90%% ಪ್ಲೇ ಆದರೆ ಸಾಕು.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">ಸಂಪೂರ್ಣ ಕೊನೆಯಲ್ಲಿ ಮಾತ್ರ ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಪರಿಗಣಿಸಿ.</string>
+    <string name="brink_p15_rewind_on_resume">ಮುಂದುವರಿಸುವಾಗ ಹಿಂದಕ್ಕೆ</string>
+    <string name="brink_p15_rewind_on_resume_help">ನೀವು ಸ್ವಲ್ಪ ಹೊತ್ತು ದೂರವಿದ್ದ ನಂತರ, ಸಂದರ್ಭ ನೆನಪಾಗಲು ಸ್ವಲ್ಪ ಆಡಿಯೊವನ್ನು ಮತ್ತೆ ಪ್ಲೇ ಮಾಡಿ.</string>
+    <string name="brink_p15_rewind_amounts_footer">ಎಷ್ಟು ಮತ್ತೆ ಪ್ಲೇ ಆಗುತ್ತದೆ ಎಂಬುದು ನೀವು ಎಷ್ಟು ಹೊತ್ತು ವಿರಾಮ ನೀಡಿದ್ದೀರಿ ಎಂಬುದನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
+    <string name="brink_p15_rewind_right_away">ತಕ್ಷಣ</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 ನಿಮಿಷಗಳ ನಂತರ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 ಗಂಟೆಗಳಿಗಿಂತ ಹೆಚ್ಚು</string>
+    <string name="brink_p15_rewind_none">ಯಾವುದೂ ಇಲ್ಲ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ಸೆಕೆಂಡ್</item>
+        <item quantity="other">%d ಸೆಕೆಂಡ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d ನಿಮಿಷ</item>
+        <item quantity="other">%d ನಿಮಿಷಗಳು</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink ನಲ್ಲಿ ಹೊಸ ಸಂಚಿಕೆಯನ್ನು ಆರಂಭಿಸಿದಾಗ ಪೂರ್ಣ ಪ್ಲೇಯರ್ ತೋರಿಸಿ.</string>
+    <string name="brink_p15_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು</string>
+    <string name="brink_p15_one_tap_bookmark">ಒಂದೇ ಟ್ಯಾಪ್ ಬುಕ್‌ಮಾರ್ಕ್</string>
+    <string name="brink_p15_one_tap_bookmark_help">ಪ್ಲೇಯರ್‌ನಲ್ಲಿ ಬುಕ್‌ಮಾರ್ಕ್ ಟ್ಯಾಪ್ ಮಾಡಿದ ತಕ್ಷಣ ಬುಕ್‌ಮಾರ್ಕ್ ಉಳಿಸಿ. ಟಿಪ್ಪಣಿ ಸೇರಿಸಲು ಬಟನ್ ಅನ್ನು ಸ್ಪರ್ಶಿಸಿ ಹಿಡಿಯಿರಿ.</string>
+    <string name="brink_p15_bookmark_chime">ಬುಕ್‌ಮಾರ್ಕ್ ಧ್ವನಿ</string>
+    <string name="brink_p15_bookmark_chime_help">ಬುಕ್‌ಮಾರ್ಕ್ ಉಳಿಸಿದಾಗಲೆಲ್ಲಾ ಒಂದು ಸಣ್ಣ ಧ್ವನಿಯನ್ನು ಪ್ಲೇ ಮಾಡಿ.</string>
+    <string name="brink_p15_bookmark_saved">ಬುಕ್‌ಮಾರ್ಕ್ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p15_bookmark_with_note">ಟಿಪ್ಪಣಿಯೊಂದಿಗೆ ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ</string>
+    <string name="brink_p15_download_upcoming">ಮುಂಬರುವ ಸಂಚಿಕೆಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="brink_p15_no_upcoming_downloads">ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕಾದ ಮುಂಬರುವ ಸಂಚಿಕೆಗಳಿಲ್ಲ.</string>
+    <string name="brink_p15_mark_up_next_played">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಅನ್ನು ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
+    <string name="brink_p15_mark_up_next_played_title">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಅನ್ನು ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಬೇಕೇ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">ಕಾಯುತ್ತಿರುವ %d ಸಂಚಿಕೆಯನ್ನು ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ ಅಪ್ ನೆಕ್ಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಲಾಗುತ್ತದೆ. ಅಪ್ ನೆಕ್ಸ್ಟ್ ಇತಿಹಾಸದಿಂದ ಕ್ರಮವನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.</item>
+        <item quantity="other">ಕಾಯುತ್ತಿರುವ %d ಸಂಚಿಕೆಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ ಅಪ್ ನೆಕ್ಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಲಾಗುತ್ತದೆ. ಅಪ್ ನೆಕ್ಸ್ಟ್ ಇತಿಹಾಸದಿಂದ ಕ್ರಮವನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ಎಲ್ಲವನ್ನೂ ಪ್ಲೇ ಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s ವೇಗದಲ್ಲಿ</string>
+    <string name="brink_p15_history_search">ಸಂಚಿಕೆಗಳು ಮತ್ತು ಶೋಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="brink_p15_history_all">ಎಲ್ಲವೂ</string>
+    <string name="brink_p15_history_in_progress">ಆಲಿಸುತ್ತಿರುವವು</string>
+    <string name="brink_p15_history_played">ಪ್ಲೇ ಮಾಡಿದವು</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ವಿಂಗಡಿಸಿ</string>
+    <string name="brink_p15_history_sort_recent">ಇತ್ತೀಚಿನವು ಮೊದಲು</string>
+    <string name="brink_p15_history_sort_oldest">ಹಳೆಯವು ಮೊದಲು</string>
+    <string name="brink_p15_history_sort_show">ಶೋ ಹೆಸರು</string>
+    <string name="brink_p15_history_sort_length">ಸಂಚಿಕೆಯ ಅವಧಿ</string>
+    <string name="brink_p15_history_this_week">ಈ ವಾರ ಮೊದಲು</string>
+    <string name="brink_p15_history_this_month">ಈ ತಿಂಗಳು</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ಆಲಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p15_history_none_in_progress">ಆಲಿಸುತ್ತಿರುವ ಸಂಚಿಕೆಗಳಿಲ್ಲ</string>
+    <string name="brink_p15_history_none_played">ಪ್ಲೇ ಮಾಡಿದ ಸಂಚಿಕೆಗಳಿಲ್ಲ</string>
+    <string name="brink_p15_history_show_all">ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ</string>
+    <string name="brink_p15_history_remove_selected">ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="brink_p15_history_remove_detail">ಉಳಿಸಿದ ಸ್ಥಾನಗಳು, ಪ್ಲೇ ಗುರುತುಗಳು ಮತ್ತು ಆಲಿಸುವ ಅಂಕಿಅಂಶಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ಸಂಚಿಕೆಯನ್ನು ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ?</item>
+        <item quantity="other">%d ಸಂಚಿಕೆಗಳನ್ನು ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ಸಂಚಿಕೆಯನ್ನು ತೆಗೆದುಹಾಕಿ</item>
+        <item quantity="other">%d ಸಂಚಿಕೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ</string>
+    <string name="brink_p15_stats_share">ಅಂಕಿಅಂಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="brink_p15_privacy_permissions">Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Brink ಅನುಮತಿಗಳು</string>
+    <string name="brink_p15_privacy_permissions_detail">ಅಧಿಸೂಚನೆಗಳು, ಸಂಗ್ರಹಣೆ ಮತ್ತು ಇತರ ಪ್ರವೇಶ</string>
+    <string name="brink_p15_privacy_how_title">Brink ಡೇಟಾವನ್ನು ಹೇಗೆ ನಿರ್ವಹಿಸುತ್ತದೆ</string>
+    <string name="brink_p15_privacy_no_tracking">ಆ್ಯಪ್‌ಗಳಾದ್ಯಂತ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">ಇತರ ಕಂಪನಿಗಳ ಆ್ಯಪ್‌ಗಳು ಅಥವಾ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ Brink ನಿಮ್ಮನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Fududeynta isticmaalka</string>
+    <string name="brink_a11y_high_contrast">Kordhi farqiga</string>
+    <string name="brink_a11y_high_contrast_help">Ka dhig qoraalka iyo xuduudaha mid cad. Isticmaal kala duwanaanshaha ugu badan ee qoraalada.</string>
+    <string name="brink_a11y_bold_text">Far dhumuc leh</string>
+    <string name="brink_a11y_bold_text_help">U isticmaal xarfo ka dhumuc weyn cinwaannada, summadaha iyo qoraalka.</string>
+    <string name="brink_a11y_manual_transcript">Gacanta ku gal qoraalada</string>
+    <string name="brink_a11y_manual_transcript_help">Dooro “Lasoco dib u ciyaarista” si uu mar kale iskiis u rogmo.</string>
+    <string name="brink_a11y_extended_undo">Waqti dheeraad ah oo dib loogu noqdo</string>
+    <string name="brink_a11y_extended_undo_help">Muuji “Ka noqo” ugu yaraan 30 ilbiriqsi.</string>
+    <string name="brink_a11y_system">Android · Fududeynta isticmaalka · Dejinta</string>
+    <string name="brink_a11y_system_help">Hagaajin cabbirka qoraalka, weyneynta, akhristayaasha shaashadda iyo dejinta kale.</string>
+    <string name="brink_a11y_time">%1$s ee %2$s</string>
+</resources>

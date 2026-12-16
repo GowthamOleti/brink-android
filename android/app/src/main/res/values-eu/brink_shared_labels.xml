@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Atal berrien alertak</string>
+    <string name="brink_p15_au_alerts">Atal berrien alertak</string>
+    <string name="brink_p15_au_links_title">Atal-mugak eta estekak</string>
+    <string name="brink_p15_au_bedtime_not_now">Orain ez</string>
+    <string name="brink_p15_au_folder_restore">Berreskuratu</string>
+    <string name="brink_p15_ex_walk_1_title">Ongi etorri Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapituluak</string>
+    <string name="brink_p15_ex_walk_next">Hurrengoa</string>
+    <string name="brink_p15_ex_walk_done">Hasi entzuten</string>
+    <string name="brink_p15_ex_walk_skip">Saltatu</string>
+    <string name="brink_p15_ex_walk_page">%1$d/%2$d orria</string>
+    <string name="brink_p15_ex_tap_details">Atalaren xehetasunak</string>
+    <string name="brink_p15_ex_tap_play">Erreproduzitu</string>
+    <string name="brink_p15_ex_tap_download">Deskargatu</string>
+    <string name="brink_p15_ex_compact">Atal-txartel trinkoak</string>
+    <string name="brink_p15_ex_preview">Aurrebista</string>
+    <string name="brink_p15_ex_whats_new_unread">Berria</string>
+    <string name="brink_p15_ex_topic_home">Hasiera</string>
+    <string name="brink_p15_ex_topic_up_next">Hurrengoa</string>
+    <string name="brink_p15_ex_topic_library">Liburutegia</string>
+    <string name="brink_p15_ex_topic_search">Bilatu</string>
+    <string name="brink_p15_ex_search_settings">Ezarpenak</string>
+    <string name="brink_p15_un_expanded">Zabalduta</string>
+    <string name="brink_p15_un_collapsed">Tolestuta</string>
+    <string name="brink_p15_un_like">Gustatu</string>
+    <string name="brink_settings_reminders">Entzuteko abisuak</string>
+</resources>

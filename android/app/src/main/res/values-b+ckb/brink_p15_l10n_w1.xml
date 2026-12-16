@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">دەستپێکردن</string>
+    <string name="brink_p15_open_brink_to">کردنەوەی Brink لە</string>
+    <string name="brink_p15_open_brink_to_help">یەکەم پەڕە هەڵبژێرە کە کاتێک Brink دەکرێتەوە دەیبینیت.</string>
+    <string name="brink_p15_page_inbox">سندوقی هاتوو</string>
+    <string name="brink_p15_page_library">کتێبخانە</string>
+    <string name="brink_p15_page_search">گەڕان</string>
+    <string name="brink_p15_inbox_search">گەڕان لە ئەڵقە نوێیەکان</string>
+    <string name="brink_p15_inbox_no_matches">هیچ ئەنجامێک نییە</string>
+    <string name="brink_p15_inbox_no_matches_body">ناونیشان، بەرنامە یان دەستەواژەیەکی تر لە وەسفی ئەڵقەیەک تاقی بکەرەوە.</string>
+    <string name="brink_p15_inbox_caught_up">هەمووت بینیوە</string>
+    <string name="brink_p15_inbox_caught_up_body">ئەو ئەڵقانەی دەیانخەیتە ڕیزەوە، تەواویان دەکەیت یان ئەرشیفیان دەکەیت لە سندوقی هاتوو دەردەچن. لە داهاتوو، مێژووی گوێگرتن یان ئەرشیف بیانبینەوە.</string>
+    <string name="brink_p15_inbox_check_new">پشکنینی ئەڵقەی نوێ</string>
+    <string name="brink_p15_inbox_heading_tip">لە سەردێڕێک بدە بۆ داخستن یان کردنەوەی ئەڵقەکانی.</string>
+    <string name="brink_p15_pill_show_first">بیخە پێشەوە</string>
+    <string name="brink_p15_pill_open_here">سندوقی هاتوو بەم فلتەرە دەستپێبکە</string>
+    <string name="brink_p15_pill_hide">شاردنەوەی فلتەر</string>
+    <string name="brink_p15_group_collapsed">داخراوە</string>
+    <string name="brink_p15_group_expanded">کراوەتەوە</string>
+    <string name="brink_p15_group_by_genre">بەپێی ژانر</string>
+    <string name="brink_p15_group_other">هیتر</string>
+    <string name="brink_p15_episodes_per_show">ئەڵقە بۆ هەر بەرنامەیەک</string>
+    <string name="brink_p15_home_layout">ڕێکخستنی پەڕەی سەرەکی</string>
+    <string name="brink_p15_home_standard">ستاندارد</string>
+    <string name="brink_p15_home_simple">سادە</string>
+    <string name="brink_p15_home_standard_help">بە کارۆسێل و ئەو بەشانەی پەڕەی سەرەکی کە هەڵتبژاردوون دەست پێبکە.</string>
+    <string name="brink_p15_home_simple_help">بە بەردەوامبوون لە گوێگرتن و سندوقی هاتوو دەست پێبکە.</string>
+    <string name="brink_p15_home_simple_inbox_help">ڕاستەوخۆ لە سندوقی هاتوو بکرێتەوە.</string>
+    <string name="brink_p15_expected_card">بڵاوبوونەوەی چاوەڕوانکراو</string>
+    <string name="brink_p15_expected_card_help">ئەو کارتەی پیشان دەدات کام بەرنامە ئەمڕۆ چاوەڕوان دەکرێن. خشتەی تەواو لە مینیوی سندوقی هاتوو دەمێنێتەوە.</string>
+    <string name="brink_p15_carousel_source">پیشاندان لە کارۆسێل</string>
+    <string name="brink_p15_carousel_cards">کارتەکان</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d کارت</item>
+        <item quantity="other">%d کارت</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ئەڵقەی نوێ</string>
+    <string name="brink_p15_carousel_starred">لە بەرنامە ئەستێرەدارەکانت</string>
+    <string name="brink_p15_carousel_new_help">هەموو شتێکی نوێ لەو بەرنامانەی شوێنیان دەکەویت.</string>
+    <string name="brink_p15_carousel_up_next_help">ئەو ئەڵقانەی خستووتە ڕیزەوە، بە ڕیزبەندی لێدان.</string>
+    <string name="brink_p15_carousel_starred_help">ئەڵقەی نوێ لەو بەرنامانەی زۆرترین گوێیان لێدەگریت.</string>
+    <string name="brink_p15_carousel_empty_new">ئێستا هیچ شتێکی نوێ نییە</string>
+    <string name="brink_p15_carousel_empty_new_body">شوێن بەرنامەیەک بکەوە و ئەڵقە نوێیەکانی لێرە دەردەکەون، ئامادە بۆ لێدان.</string>
+    <string name="brink_p15_carousel_empty_up_next">هێشتا هیچ شتێک لە ڕیزدا نییە</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ئەڵقەیەک بخەرە ڕیزەکەتەوە و لێرە ڕیز دەبێت.</string>
+    <string name="brink_p15_carousel_empty_starred">هێشتا هیچ دڵخوازێک نییە</string>
+    <string name="brink_p15_carousel_empty_starred_body">ماوەیەک گوێ لە بەرنامەیەک بگرە و ئەڵقە نوێیەکانی دەکەونە سەرەتای ئەم کارۆسێلە.</string>
+    <string name="brink_p15_carousel_show_new">پیشاندانی ئەڵقە نوێیەکان</string>
+    <string name="brink_p15_auto_added_up_next">بە خۆکاری بۆ داهاتوو زیادکرا</string>
+    <string name="brink_p15_releases_stale">لەوانەیە بڵاوبوونەوەکان نوێ نەبن</string>
+    <string name="brink_p15_releases_stale_body">دوایین نوێکردنەوە: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">ڕاکێشانی تەواو بۆ چەپ</string>
+    <string name="brink_p15_show_limits">سنووری بەرنامەکان</string>
+    <string name="brink_p15_show_limits_help">ژمارەیەکی تایبەتی ئەڵقە لە ڕۆژێکدا بدە بە بەرنامەیەک.</string>
+    <string name="brink_p15_search_followed_shows">گەڕان لە بەرنامە شوێنکەوتووەکان</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d بەرنامە سنووری تایبەتی خۆی هەیە</item>
+        <item quantity="other">%d بەرنامە سنووری تایبەتی خۆیان هەیە</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ڕاکێشانی تەواو دەرەوەترین کردار جێبەجێ دەکات. ڕاکێشان بۆ ڕاست ئەڵقەکە دەخاتە ڕیزەوە؛ ڕاکێشان بۆ چەپ ئەرشیفی دەکات یان وەک لێدراو نیشانی دەکات.</string>
+    <string name="brink_p15_your_schedule">خشتەکەت</string>
+    <string name="brink_p15_good_morning">بەیانیت باش</string>
+    <string name="brink_p15_good_afternoon">نیوەڕۆت باش</string>
+    <string name="brink_p15_good_evening">ئێوارەت باش</string>
+    <string name="brink_p15_tomorrow">سبەی</string>
+    <string name="brink_p15_next_hour">کاتژمێری داهاتوو</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">%d کاتژمێری داهاتوو</item>
+        <item quantity="other">%d کاتژمێری داهاتوو</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">ئەمڕۆ %1$d ئەڵقەت بڵاو دەبێتەوە — %2$d بڵاوبوونەتەوە و %3$d لە %4$s چاوەڕوان دەکرێن.</item>
+        <item quantity="other">ئەمڕۆ %1$d ئەڵقەت بڵاو دەبێتەوە — %2$d بڵاوبوونەتەوە و %3$d لە %4$s چاوەڕوان دەکرێن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">ئەمڕۆ %1$d ئەڵقەت بڵاو دەبێتەوە — %2$d بڵاوبوونەتەوە و %3$d هێشتا چاوەڕوان دەکرێن.</item>
+        <item quantity="other">ئەمڕۆ %1$d ئەڵقەت بڵاو دەبێتەوە — %2$d بڵاوبوونەتەوە و %3$d هێشتا چاوەڕوان دەکرێن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">ئەمڕۆ %1$d ئەڵقەت چاوەڕوان دەکرێت — هێشتا بڵاو نەبووەتەوە، لە %2$s چاوەڕوان دەکرێت.</item>
+        <item quantity="other">ئەمڕۆ %1$d ئەڵقەت چاوەڕوان دەکرێن — هێشتا هیچیان بڵاو نەبوونەتەوە، هەموویان لە %2$s چاوەڕوان دەکرێن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">ئەمڕۆ %1$d ئەڵقەت چاوەڕوان دەکرێت — هێشتا بڵاو نەبووەتەوە.</item>
+        <item quantity="other">ئەمڕۆ %1$d ئەڵقەت چاوەڕوان دەکرێن — هێشتا هیچیان بڵاو نەبوونەتەوە.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ئەو %1$d ئەڵقەیەی ئەمڕۆ چاوەڕوان دەکرا بڵاوبووەتەوە.</item>
+        <item quantity="other">هەموو ئەو %1$d ئەڵقەیەی ئەمڕۆ چاوەڕوان دەکران بڵاوبوونەتەوە.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">سبەی %1$d ئەڵقەت چاوەڕوان دەکرێت، نزیکەی %2$s.</item>
+        <item quantity="other">سبەی %1$d ئەڵقەت چاوەڕوان دەکرێن، لە نزیکەی %2$s دەست پێدەکەن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">سبەی %1$d ئەڵقەت چاوەڕوان دەکرێت.</item>
+        <item quantity="other">سبەی %1$d ئەڵقەت چاوەڕوان دەکرێت.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">ڕۆژی %2$s %1$d ئەڵقەت چاوەڕوان دەکرێت، نزیکەی %3$s.</item>
+        <item quantity="other">ڕۆژی %2$s %1$d ئەڵقەت چاوەڕوان دەکرێن، لە نزیکەی %3$s دەست پێدەکەن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">ڕۆژی %2$s %1$d ئەڵقەت چاوەڕوان دەکرێت.</item>
+        <item quantity="other">ڕۆژی %2$s %1$d ئەڵقەت چاوەڕوان دەکرێت.</item>
+    </plurals>
+    <string name="brink_p15_now">ئێستا · %1$s</string>
+    <string name="brink_p15_delayed">دواکەوتووە</string>
+    <string name="brink_p15_new_daily">ئەڵقەی نوێ هەموو ڕۆژێک</string>
+    <string name="brink_p15_usually_drops">زۆربەی جار ڕۆژی %1$s بڵاو دەبێتەوە</string>
+    <string name="brink_p15_surprise_drop">بڵاوبوونەوەی چاوەڕواننەکراو</string>
+    <string name="brink_p15_back_after">دوای %1$s گەڕایەوە</string>
+    <string name="brink_p15_span_pair">%1$s و %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ڕۆژ</item>
+        <item quantity="other">%d ڕۆژ</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d مانگ</item>
+        <item quantity="other">%d مانگ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ساڵ</item>
+        <item quantity="other">%d ساڵ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">هیچ شتێک چاوەڕوان ناکرێت</string>
+    <string name="brink_p15_nothing_expected_on">هیچ بەرنامەیەک کە شوێنی دەکەویت زۆربەی جار ڕۆژی %1$s بڵاو نابێتەوە.</string>
+    <string name="brink_p15_cadence_daily">ڕۆژانە</string>
+    <string name="brink_p15_cadence_every">هەفتانە، %1$s</string>
+    <string name="brink_p15_cadence_weekly">هەفتانە</string>
+    <string name="brink_p15_cadence_biweekly">هەر دوو هەفتە جارێک</string>
+    <string name="brink_p15_cadence_monthly">مانگانە</string>
+    <string name="brink_p15_cadence_occasional">جار جار</string>
+    <string name="brink_p15_mark_as_played">نیشانکردن وەک لێدراو</string>
+    <string name="brink_p15_mark_at_the_end">لە کۆتاییدا</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d خولەک ماوە</item>
+        <item quantity="other">%d خولەک ماوە</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">کاتێک %d خولەک ماوە تەواو دەبێت، بۆ ئەوەی بەشی کۆتایی ئەڵقەکە بە ناتەواوی نەهێڵێتەوە. وەستاندن هەرگیز ناژمێردرێت. بۆ ئەڵقەی کورتتر لە 10 خولەک، لێدانی 90%% دەژمێردرێت.</item>
+        <item quantity="other">کاتێک %d خولەک ماوە تەواو دەبێت، بۆ ئەوەی بەشی کۆتایی ئەڵقەکە بە ناتەواوی نەهێڵێتەوە. وەستاندن هەرگیز ناژمێردرێت. بۆ ئەڵقەی کورتتر لە 10 خولەک، لێدانی 90%% دەژمێردرێت.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">تەنها لە کۆتایی کۆتاییدا تەواو بێت.</string>
+    <string name="brink_p15_rewind_on_resume">گەڕاندنەوە لە کاتی بەردەوامبوون</string>
+    <string name="brink_p15_rewind_on_resume_help">دوای ئەوەی ماوەیەک دوور بوویت، کەمێک لە دەنگەکە دووبارە لێدەداتەوە بۆ ئەوەی بابەتەکەت بیر بکەوێتەوە.</string>
+    <string name="brink_p15_rewind_amounts_footer">بڕی دووبارە لێدانەوە بەندە بە ماوەی وەستاندنەکەت.</string>
+    <string name="brink_p15_rewind_right_away">دەستبەجێ</string>
+    <string name="brink_p15_rewind_after_30_minutes">دوای 30 خولەک</string>
+    <string name="brink_p15_rewind_more_than_a_day">زیاتر لە 24 کاتژمێر</string>
+    <string name="brink_p15_rewind_none">هیچ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d چرکە</item>
+        <item quantity="other">%d چرکە</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d خولەک</item>
+        <item quantity="other">%d خولەک</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">کاتێک ئەڵقەیەکی نوێ لە Brink دەست پێدەکەیت، لێدەری تەواو پیشان بدە.</string>
+    <string name="brink_p15_bookmarks">ئاماژەکان</string>
+    <string name="brink_p15_one_tap_bookmark">ئاماژە بە یەک لێدان</string>
+    <string name="brink_p15_one_tap_bookmark_help">کاتێک لە لێدەرەکەدا لە «ئاماژە» دەدەیت، ئاماژەکە دەستبەجێ پاشەکەوت بکە. بۆ زیادکردنی تێبینی، دەست لەسەر دوگمەکە دابگرە.</string>
+    <string name="brink_p15_bookmark_chime">دەنگی ئاماژە</string>
+    <string name="brink_p15_bookmark_chime_help">هەر کاتێک ئاماژەیەک پاشەکەوت کرا، دەنگێکی کورت لێبدە.</string>
+    <string name="brink_p15_bookmark_saved">ئاماژە پاشەکەوت کرا</string>
+    <string name="brink_p15_bookmark_with_note">زیادکردنی ئاماژە لەگەڵ تێبینی</string>
+    <string name="brink_p15_download_upcoming">داگرتنی ئەڵقە داهاتووەکان</string>
+    <string name="brink_p15_no_upcoming_downloads">هیچ ئەڵقەیەکی داهاتوو پێویستی بە داگرتن نییە.</string>
+    <string name="brink_p15_mark_up_next_played">نیشانکردنی داهاتوو وەک لێدراو</string>
+    <string name="brink_p15_mark_up_next_played_title">داهاتوو وەک لێدراو نیشان بکرێت؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d ئەڵقەی چاوەڕوان وەک لێدراو نیشان دەکرێن و لە داهاتوو دەردەچن. دەتوانیت ڕیزبەندییەکە لە مێژووی داهاتوو بگەڕێنیتەوە.</item>
+        <item quantity="other">%d ئەڵقەی چاوەڕوان وەک لێدراو نیشان دەکرێن و لە داهاتوو دەردەچن. دەتوانیت ڕیزبەندییەکە لە مێژووی داهاتوو بگەڕێنیتەوە.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">نیشانکردنی هەموو وەک لێدراو</string>
+    <string name="brink_p15_queue_at_speed">%1$s · بە خێرایی %2$s</string>
+    <string name="brink_p15_history_search">گەڕان لە ئەڵقە و بەرنامەکان</string>
+    <string name="brink_p15_history_all">گشت</string>
+    <string name="brink_p15_history_in_progress">بەردەوامە</string>
+    <string name="brink_p15_history_played">لێدراوە</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ڕیزکردن</string>
+    <string name="brink_p15_history_sort_recent">نوێترین لە پێشەوە</string>
+    <string name="brink_p15_history_sort_oldest">کۆنترین لە پێشەوە</string>
+    <string name="brink_p15_history_sort_show">ناوی بەرنامە</string>
+    <string name="brink_p15_history_sort_length">درێژی ئەڵقە</string>
+    <string name="brink_p15_history_this_week">پێشتر لەم هەفتەیەدا</string>
+    <string name="brink_p15_history_this_month">ئەم مانگە</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% گوێی لێگیراوە</string>
+    <string name="brink_p15_history_none_in_progress">هیچ ئەڵقەیەکی بەردەوام نییە</string>
+    <string name="brink_p15_history_none_played">هیچ ئەڵقەیەکی لێدراو نییە</string>
+    <string name="brink_p15_history_show_all">پیشاندانی هەموو</string>
+    <string name="brink_p15_history_remove_selected">لابردن لە مێژوو</string>
+    <string name="brink_p15_history_remove_detail">شوێنە پاشەکەوتکراوەکان، نیشانەکانی لێدان و ئاماری گوێگرتن دەمێننەوە.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ئەڵقە لە مێژوو لاببرێت؟</item>
+        <item quantity="other">%d ئەڵقە لە مێژوو لاببرێت؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">لابردنی %d ئەڵقە</item>
+        <item quantity="other">لابردنی %d ئەڵقە</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">چالاکی ئەم دواییە</string>
+    <string name="brink_p15_stats_share">هاوبەشکردنی ئامار</string>
+    <string name="brink_p15_privacy_permissions">مۆڵەتەکانی Brink لە ڕێکخستنەکانی Android</string>
+    <string name="brink_p15_privacy_permissions_detail">ئاگادارکردنەوەکان، بیرگە و دەستگەیشتنی تر</string>
+    <string name="brink_p15_privacy_how_title">Brink چۆن مامەڵە لەگەڵ داتا دەکات</string>
+    <string name="brink_p15_privacy_no_tracking">بێ بەدواداچوونی نێوان ئەپەکان</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink بەدوای تۆدا ناچێت لە ئەپ یان ماڵپەڕی کۆمپانیاکانی تردا.</string>
+</resources>

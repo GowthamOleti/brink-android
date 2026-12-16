@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Sinkronisasi perpustakaan Google ora kasedhiya ing mbangun iki.</string>
+    <string name="brink_car_sync_description">Gunakake akun Google sing padha karo ing telpon kanggo nyelarasake podcast, dhaptar lagu lan kemajuan ngrungokake.</string>
+    <string name="brink_car_opml_link">Link HTTPS menyang file OPML</string>
+    <string name="brink_car_section_sync">Sinkronisasi perpustakaan</string>
+    <string name="brink_car_library_load_failed">Pustaka sampeyan ora bisa dibukak. Nutup setelan lan coba maneh.</string>
+    <string name="brink_car_search_no_results">Ora ana podcast sing cocog karo \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Telusuri podcast kanggo tindakake.</string>
+    <string name="brink_car_refresh_episodes">Refresh episode</string>
+    <string name="brink_car_library_empty">Sampeyan durung ngetutake podcast apa wae. Tambah sawetara, banjur telusuri saka layar media.</string>
+    <string name="brink_car_speed">Kacepetan</string>
+    <string name="brink_car_trim_silence_detail">Shorten ngaso ing wicara</string>
+    <string name="brink_car_volume_boost">Volume mundhak</string>
+    <string name="brink_car_volume_boost_detail">Swara luwih banter liwat gangguan dalan</string>
+    <string name="brink_car_show_played">Nuduhake episode sing diputer</string>
+    <string name="brink_car_show_played_detail">Kalebu episode sing diputer nalika browsing podcast</string>
+    <string name="brink_car_metered_downloads">Ngundhuh ing data seluler</string>
+    <string name="brink_car_metered_downloads_detail">Off terus download episode menyang Wi-Fi</string>
+    <string name="brink_car_downloads_note">Episode sing diundhuh katon ing Library → Download ing layar media lan muter tanpa sambungan.</string>
+    <string name="brink_car_notices">Kabar</string>
+    <string name="brink_car_library_notices">%1$spengumuman</string>
+    <string name="brink_car_document_load_failed">Dokumen iki ora bisa dimuat.</string>
+    <string name="brink_car_about_version">Brink kanggo mobil %1$s</string>
+    <string name="brink_car_about_guest">Rungokake minangka tamu utawa sambungake akun Google ing sinkronisasi Pustaka.</string>
+    <string name="brink_car_open_source_licences">Lisensi sumber terbuka</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Nei Episod Alarmer</string>
+    <string name="brink_p15_au_alerts">Nei Episod Alarmer</string>
+    <string name="brink_p15_au_links_title">Episodelimitten a Linken</string>
+    <string name="brink_p15_au_bedtime_not_now">Net elo</string>
+    <string name="brink_p15_au_folder_restore">Restauréieren</string>
+    <string name="brink_p15_ex_walk_1_title">Wëllkomm op Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapitelen</string>
+    <string name="brink_p15_ex_walk_next">Nächst</string>
+    <string name="brink_p15_ex_walk_done">Fänkt un ze lauschteren</string>
+    <string name="brink_p15_ex_walk_skip">Iwwersprangen</string>
+    <string name="brink_p15_ex_walk_page">Säit %1$d vun %2$d</string>
+    <string name="brink_p15_ex_tap_details">Episod Detailer</string>
+    <string name="brink_p15_ex_tap_play">Spillen</string>
+    <string name="brink_p15_ex_compact">Kompakt Episodekaarten</string>
+    <string name="brink_p15_ex_preview">Virschau</string>
+    <string name="brink_p15_ex_whats_new_unread">Nei</string>
+    <string name="brink_p15_ex_topic_home">Doheem</string>
+    <string name="brink_p15_ex_topic_library">Bibliothéik</string>
+    <string name="brink_p15_ex_topic_search">Sichen</string>
+    <string name="brink_p15_ex_search_settings">Astellungen</string>
+    <string name="brink_p15_un_expanded">Opgeklappt</string>
+    <string name="brink_p15_un_collapsed">Zougeklappt</string>
+    <string name="brink_p15_un_like">Gefällt mir</string>
+    <string name="brink_settings_reminders">Lauschteren Erënnerungen</string>
+</resources>

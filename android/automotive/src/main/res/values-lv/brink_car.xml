@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google bibliotēkas sinhronizācija šajā būvniecībā nav pieejama.</string>
+    <string name="brink_car_sync_description">Izmantojiet to pašu Google kontu, ko savā tālrunī, lai sinhronizētu aplādes, atskaņošanas sarakstus un klausīšanās gaitu.</string>
+    <string name="brink_car_opml_link">HTTPS saite uz OPML failu</string>
+    <string name="brink_car_section_sync">Bibliotēkas sinhronizācija</string>
+    <string name="brink_car_library_load_failed">Jūsu bibliotēku nevarēja atvērt. Aizveriet iestatījumus un mēģiniet vēlreiz.</string>
+    <string name="brink_car_search_no_results">Neviena aplāde neatbilst \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Meklējiet aplādi, kurai sekot.</string>
+    <string name="brink_car_refresh_episodes">Atsvaidziniet sērijas</string>
+    <string name="brink_car_library_empty">Jūs vēl nesekojat nevienai aplādei. Pievienojiet dažus un pēc tam pārlūkojiet tos multivides ekrānā.</string>
+    <string name="brink_car_speed">Ātrums</string>
+    <string name="brink_car_trim_silence_detail">Saīsina runas pauzes</string>
+    <string name="brink_car_volume_boost">Skaļuma palielināšana</string>
+    <string name="brink_car_volume_boost_detail">Skaļākas balsis pār ceļa troksni</string>
+    <string name="brink_car_show_played">Rādīt atskaņotās sērijas</string>
+    <string name="brink_car_show_played_detail">Pārlūkojot Podcast apraidi, iekļaujiet atskaņotās epizodes</string>
+    <string name="brink_car_metered_downloads">Lejupielādēt, izmantojot mobilos datus</string>
+    <string name="brink_car_metered_downloads_detail">Izslēgts saglabā sēriju lejupielādi Wi-Fi tīklā</string>
+    <string name="brink_car_downloads_note">Lejupielādētās sērijas tiek rādītas multivides ekrāna sadaļā Bibliotēka → Lejupielādes un tiek atskaņotas bez savienojuma.</string>
+    <string name="brink_car_notices">Paziņojumi</string>
+    <string name="brink_car_library_notices">%1$s paziņojumi</string>
+    <string name="brink_car_document_load_failed">Šo dokumentu nevarēja ielādēt.</string>
+    <string name="brink_car_about_version">Blind automašīnām %1$s</string>
+    <string name="brink_car_about_guest">Klausieties kā viesis vai pievienojiet savu Google kontu bibliotēkas sinhronizācijā.</string>
+    <string name="brink_car_open_source_licences">Atvērtā pirmkoda licences</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Pasiekiamumas</string>
+    <string name="brink_a11y_high_contrast">Padidinti kontrastą</string>
+    <string name="brink_a11y_high_contrast_help">Padarykite tekstą ir kraštines aiškesnius. Nuorašams naudokite maksimalų kontrastą.</string>
+    <string name="brink_a11y_bold_text">Paryškinti tekstą</string>
+    <string name="brink_a11y_bold_text_help">Antraštėms, etiketėms ir tekstui naudokite storesnes raides.</string>
+    <string name="brink_a11y_manual_transcript">Slinkite nuorašus rankiniu būdu</string>
+    <string name="brink_a11y_manual_transcript_help">Klausydamiesi išlaikykite savo vietą. Norėdami vėl automatiškai slinkti, pasirinkite Stebėti atkūrimą.</string>
+    <string name="brink_a11y_extended_undo">Daugiau laiko atšaukti</string>
+    <string name="brink_a11y_extended_undo_help">Išlaikyti atšaukimo funkciją bent 30 sekundžių.</string>
+    <string name="brink_a11y_system">Androido pasiekiamumo nustatymai</string>
+    <string name="brink_a11y_system_help">Koreguokite teksto dydį, padidinimą, ekrano skaitytuvus ir kitus nustatymus.</string>
+    <string name="brink_a11y_time">%1$s iš %2$s</string>
+</resources>

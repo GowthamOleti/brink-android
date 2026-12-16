@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_accessibility">تسهيلات الاستخدام</string>
+    <string name="brink_a11y_high_contrast">زيادة التباين</string>
+    <string name="brink_a11y_high_contrast_help">إبراز النص والحدود على الخلفيات المحايدة واستخدام أقصى تباين لنصوص الحلقات.</string>
+    <string name="brink_a11y_bold_text">نص عريض</string>
+    <string name="brink_a11y_bold_text_help">استخدام خط أكثر سماكة للعناوين والتسميات والنصوص.</string>
+    <string name="brink_a11y_manual_transcript">تمرير نصوص الحلقات يدويًا</string>
+    <string name="brink_a11y_manual_transcript_help">احتفظ بموضع القراءة أثناء الاستماع. لاستئناف التمرير التلقائي، اختر متابعة التشغيل في نص الحلقة.</string>
+    <string name="brink_a11y_extended_undo">وقت إضافي للتراجع</string>
+    <string name="brink_a11y_extended_undo_help">إبقاء خيار التراجع متاحًا لمدة 30 ثانية على الأقل.</string>
+    <string name="brink_a11y_system">إعدادات تسهيل الاستخدام في Android</string>
+    <string name="brink_a11y_system_help">اضبط حجم النص والتكبير وقارئات الشاشة وإعدادات الجهاز الأخرى.</string>
+    <string name="brink_a11y_time">%1$s من %2$s</string>
+</resources>

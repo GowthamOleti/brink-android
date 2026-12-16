@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">न्ह्यथनेगु</string>
+    <string name="brink_p15_open_brink_to">Brink चायेकीबलय् क्यनेगु पौ</string>
+    <string name="brink_p15_open_brink_to_help">Brink चायेकीबलय् न्हापां खनेगु पौ ल्ययादिसँ।</string>
+    <string name="brink_p15_page_inbox">इनबक्स</string>
+    <string name="brink_p15_page_library">सफ़ूधुकू</string>
+    <string name="brink_p15_page_search">मालेउ</string>
+    <string name="brink_p15_inbox_search">न्हूगु एपिसोड माला</string>
+    <string name="brink_p15_inbox_no_matches">छुं नं मिले मजू</string>
+    <string name="brink_p15_inbox_no_matches_body">मेगु शीर्षक, शो वा एपिसोडया वर्णनय् दुगु खँग्वः छगू स्वयादिसँ।</string>
+    <string name="brink_p15_inbox_caught_up">फुक्क स्वये धुंकल</string>
+    <string name="brink_p15_inbox_caught_up_body">छिं क्यूइ तःगु, सिधःगु वा लेखागारय् तःगु एपिसोड इनबक्सं पिहां वनी। अप नेक्स्ट, सुनेगु इतिहास वा लेखागारय् स्वयादिसँ।</string>
+    <string name="brink_p15_inbox_check_new">न्हूगु एपिसोड दु ला स्वयादिसँ</string>
+    <string name="brink_p15_inbox_heading_tip">शीर्षकया एपिसोड मुंकेत वा ब्वयेत शीर्षकय् थियादिसँ।</string>
+    <string name="brink_p15_pill_show_first">न्हापां तयादिसँ</string>
+    <string name="brink_p15_pill_open_here">इनबक्स थ्व फिल्टरं न्ह्याकादिसँ</string>
+    <string name="brink_p15_pill_hide">फिल्टर सुचुकि</string>
+    <string name="brink_p15_group_collapsed">मुंकातःगु</string>
+    <string name="brink_p15_group_expanded">ब्वयातःगु</string>
+    <string name="brink_p15_group_by_genre">विधा कथं</string>
+    <string name="brink_p15_group_other">मेगु</string>
+    <string name="brink_p15_episodes_per_show">शो छगुलिं एपिसोड</string>
+    <string name="brink_p15_home_layout">होमया ख्वाःपा</string>
+    <string name="brink_p15_home_standard">मानक</string>
+    <string name="brink_p15_home_simple">सरल</string>
+    <string name="brink_p15_home_standard_help">क्यारोसेल व छिं ल्यःगु होमया खण्डत नापं न्ह्यथनादिसँ।</string>
+    <string name="brink_p15_home_simple_help">न्यनाच्वनागु ल्वाकहः व छिगु इनबक्स नापं न्ह्यथनादिसँ।</string>
+    <string name="brink_p15_home_simple_inbox_help">तप्यंक छिगु इनबक्स चायेकि।</string>
+    <string name="brink_p15_expected_card">वइगु आशा दुगु रिलिज</string>
+    <string name="brink_p15_expected_card_help">थौं गुगु शो वइगु दु धकाः क्यनीगु कार्ड। पूवंगु तालिका इनबक्स मेनुइ हे दइ।</string>
+    <string name="brink_p15_carousel_source">क्यारोसेलय् क्यनेगु</string>
+    <string name="brink_p15_carousel_cards">कार्डत</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d कार्ड</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">न्हूगु एपिसोड</string>
+    <string name="brink_p15_carousel_starred">छिं तारा तःगु शोतय्‌पाखें</string>
+    <string name="brink_p15_carousel_new_help">छिं फलो यानातःगु शोतय्‌पाखें वःगु फुक्क न्हूगु।</string>
+    <string name="brink_p15_carousel_up_next_help">छिं क्यूइ तःगु एपिसोड, न्यनीगु क्रम कथं।</string>
+    <string name="brink_p15_carousel_starred_help">छिं अप्वः न्यनीगु शोतय्‌पाखें न्हूगु एपिसोड।</string>
+    <string name="brink_p15_carousel_empty_new">आः छुं न्हूगु मदु</string>
+    <string name="brink_p15_carousel_empty_new_body">छगू शो फलो यानादिसँ, उकिया न्हूगु एपिसोड न्यनेत तयार जुयाः थन खनेदइ।</string>
+    <string name="brink_p15_carousel_empty_up_next">आःतक क्यूइ छुं मदु</string>
+    <string name="brink_p15_carousel_empty_up_next_body">छिगु क्यूइ छगू एपिसोड तनादिसँ, व थन लाइनय् च्वनी।</string>
+    <string name="brink_p15_carousel_empty_starred">आःतक यःगु छुं मदु</string>
+    <string name="brink_p15_carousel_empty_starred_body">छगू शो छुं ई न्यनादिसँ, उकिया न्हूगु एपिसोड थ्व क्यारोसेलय् न्ह्यःने वइ।</string>
+    <string name="brink_p15_carousel_show_new">न्हूगु एपिसोड क्यं</string>
+    <string name="brink_p15_auto_added_up_next">अप नेक्स्टय् थःथवं तनातःगु</string>
+    <string name="brink_p15_releases_stale">रिलिजया जानकारी पुलांगु जुइफु</string>
+    <string name="brink_p15_releases_stale_body">लिपांगु अपडेट: %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">खवय् पूवंक स्वाइप</string>
+    <string name="brink_p15_show_limits">शोया सीमा</string>
+    <string name="brink_p15_show_limits_help">छगू शोयात न्हिछिया थःगु हे एपिसोड ल्याः बियादिसँ।</string>
+    <string name="brink_p15_search_followed_shows">फलो यानातःगु शो माला</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d शोया थःगु हे सीमा दु</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">पूवंक स्वाइप यायेवं लिपांगु ज्या जुइ। जवय् स्वाइप यायेवं एपिसोड क्यूइ लाइ; खवय् स्वाइप यायेवं व लेखागारय् वनी वा न्यने धुंकल धकाः चिं तइ।</string>
+    <string name="brink_p15_your_schedule">छिगु तालिका</string>
+    <string name="brink_p15_good_morning">भिं सुथ</string>
+    <string name="brink_p15_good_afternoon">भिं न्हिनय्</string>
+    <string name="brink_p15_good_evening">भिं बहनी</string>
+    <string name="brink_p15_tomorrow">कन्हय्</string>
+    <string name="brink_p15_next_hour">वइगु घौ छगू दुने</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">वइगु %d घौ दुने</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">थौं छिगु %1$d एपिसोड रिलिज जुइगु दु — %2$d पिहां वये धुंकल व %3$d %4$s वइ धकाः आशा दु।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">थौं छिगु %1$d एपिसोड रिलिज जुइगु दु — %2$d पिहां वये धुंकल व %3$d वये ल्यं दनि।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">थौं छिगु %1$d एपिसोड वइ धकाः आशा दु — आःतक छगू नं मवःनि, फुक्क %2$s वइ धकाः आशा दु।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">थौं छिगु %1$d एपिसोड वइ धकाः आशा दु — आःतक छगू नं मवःनि।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">थौं वइ धकाः आशा दुगु फुक्क %1$d एपिसोड पिहां वये धुंकल।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">कन्हय् छिगु %1$d एपिसोड वइ धकाः आशा दु, %2$s तिं निसें।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">कन्हय् छिगु %1$d एपिसोड वइ धकाः आशा दु।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s कुन्हु छिगु %1$d एपिसोड वइ धकाः आशा दु, %3$s तिं निसें।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s कुन्हु छिगु %1$d एपिसोड वइ धकाः आशा दु।</item>
+    </plurals>
+    <string name="brink_p15_now">आः · %1$s</string>
+    <string name="brink_p15_delayed">ई लिबाःगु</string>
+    <string name="brink_p15_new_daily">न्हिं न्हिं न्हूगु एपिसोड</string>
+    <string name="brink_p15_usually_drops">साधारणतया %1$s कुन्हु रिलिज जुइ</string>
+    <string name="brink_p15_surprise_drop">आशा मदुगु रिलिज</string>
+    <string name="brink_p15_back_after">%1$s लिपा हानं वल</string>
+    <string name="brink_p15_span_pair">%1$s व %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d न्हि</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d ला</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d दँ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">छुं वइगु आशा मदु</string>
+    <string name="brink_p15_nothing_expected_on">छिं फलो यानातःगु छुं नं शो साधारणतया %1$s कुन्हु रिलिज जुइमखु।</string>
+    <string name="brink_p15_cadence_daily">न्हिं न्हिं</string>
+    <string name="brink_p15_cadence_every">%1$s पतिकं</string>
+    <string name="brink_p15_cadence_weekly">वाः पतिकं</string>
+    <string name="brink_p15_cadence_biweekly">निवाः पतिकं</string>
+    <string name="brink_p15_cadence_monthly">ला पतिकं</string>
+    <string name="brink_p15_cadence_occasional">बेलय् बेलय्</string>
+    <string name="brink_p15_mark_as_played">न्यने धुंकल धकाः चिं ति</string>
+    <string name="brink_p15_mark_at_the_end">अन्तय्</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d मिनेट ल्यं</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">%d मिनेट ल्यं दुबलय् हे सिधल धकाः ल्याः यानादिसँ, अले अन्तया भागं याना एपिसोड मसिधःगु जुइमखु। दिकूगु गबलें ल्याः जुइमखु। 10 मिनेट स्वया म्हो दुगुली 90%% न्यनेवं गाः।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">दक्ले अन्तय् जक सिधल धकाः ल्याः यानादिसँ।</string>
+    <string name="brink_p15_rewind_on_resume">हानं न्ह्याकीबलय् लिफः यंकि</string>
+    <string name="brink_p15_rewind_on_resume_help">छुं ई तापाक्क च्वने धुंकाः, खँया सन्दर्भ लुमंकेत भचा अडियो हानं न्यंकि।</string>
+    <string name="brink_p15_rewind_amounts_footer">गुलि हानं न्यंकी धैगु छिं गुलि ई दिकल धैगुली भर लाः।</string>
+    <string name="brink_p15_rewind_right_away">याकनं</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 मिनेट लिपा</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 घौ स्वया अप्वः</string>
+    <string name="brink_p15_rewind_none">छुं मखु</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d सेकेण्ड</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d मिनेट</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink य् न्हूगु एपिसोड न्ह्याकीबलय् पूवंगु प्लेयर क्यं।</string>
+    <string name="brink_p15_bookmarks">बुकमार्क</string>
+    <string name="brink_p15_one_tap_bookmark">छक्व थीबलय् बुकमार्क</string>
+    <string name="brink_p15_one_tap_bookmark_help">प्लेयरय् बुकमार्कय् थीवं याकनं बुकमार्क बचय् या। नोट तनेत बटन थियाः ज्वनादिसँ।</string>
+    <string name="brink_p15_bookmark_chime">बुकमार्कया सः</string>
+    <string name="brink_p15_bookmark_chime_help">बुकमार्क बचय् जुइबलय् पतिकं छगू चीधंगु सः न्यंकि।</string>
+    <string name="brink_p15_bookmark_saved">बुकमार्क बचय् जुल</string>
+    <string name="brink_p15_bookmark_with_note">नोट नापं बुकमार्क तनादिसँ</string>
+    <string name="brink_p15_download_upcoming">वइगु एपिसोड डाउनलोड या</string>
+    <string name="brink_p15_no_upcoming_downloads">डाउनलोड यायेमाःगु वइगु एपिसोड मदु।</string>
+    <string name="brink_p15_mark_up_next_played">अप नेक्स्टयात न्यने धुंकल धकाः चिं ति</string>
+    <string name="brink_p15_mark_up_next_played_title">अप नेक्स्टयात न्यने धुंकल धकाः चिं तयेगु ला?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">पियाच्वंगु %d एपिसोडय् न्यने धुंकल धकाः चिं तयाः अप नेक्स्टं पिहां वनी। अप नेक्स्टया इतिहासं क्रम हानं लित हये फइ।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">फुक्कयात न्यने धुंकल धकाः चिं ति</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s गतिइ</string>
+    <string name="brink_p15_history_search">एपिसोड व शो माला</string>
+    <string name="brink_p15_history_all">दक्व</string>
+    <string name="brink_p15_history_in_progress">न्यनाच्वंगु</string>
+    <string name="brink_p15_history_played">न्यने धुंकूगु</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">क्रम मिलय् या</string>
+    <string name="brink_p15_history_sort_recent">न्हूगु न्हापां</string>
+    <string name="brink_p15_history_sort_oldest">पुलांगु न्हापां</string>
+    <string name="brink_p15_history_sort_show">शोया नां</string>
+    <string name="brink_p15_history_sort_length">एपिसोडया ताहाकः</string>
+    <string name="brink_p15_history_this_week">थ्व वाः न्हापा</string>
+    <string name="brink_p15_history_this_month">थ्व ला</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% न्यने धुंकल</string>
+    <string name="brink_p15_history_none_in_progress">न्यनाच्वंगु एपिसोड मदु</string>
+    <string name="brink_p15_history_none_played">न्यने धुंकूगु एपिसोड मदु</string>
+    <string name="brink_p15_history_show_all">फुक्क क्यं</string>
+    <string name="brink_p15_history_remove_selected">इतिहासं हटे या</string>
+    <string name="brink_p15_history_remove_detail">बचय् यानातःगु थाय्, न्यने धुंकूगु चिं व सुनेगु तथ्यांक अथे हे दइ।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">%d एपिसोड इतिहासं हटे यायेगु ला?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">%d एपिसोड हटे या</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">न्हूगु ज्याखँ</string>
+    <string name="brink_p15_stats_share">तथ्यांक इनाप</string>
+    <string name="brink_p15_privacy_permissions">Android सेटिङ्गय् Brink या अनुमति</string>
+    <string name="brink_p15_privacy_permissions_detail">सूचना, भण्डारण व मेमेगु पहुँच</string>
+    <string name="brink_p15_privacy_how_title">Brink नं डेटा गथे छ्यली</string>
+    <string name="brink_p15_privacy_no_tracking">एपत दथुइ ट्र्याकिङ मदु</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink नं मेमेगु कम्पनीया एप वा वेबसाइटय् छितः ट्र्याक याइमखु।</string>
+</resources>

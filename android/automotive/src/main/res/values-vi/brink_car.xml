@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Đồng bộ hóa thư viện Google không có sẵn trong bản dựng này.</string>
+    <string name="brink_car_sync_description">Sử dụng cùng một tài khoản Google như trên điện thoại của bạn để đồng bộ hóa podcast, danh sách phát và tiến trình nghe.</string>
+    <string name="brink_car_opml_link">Liên kết HTTPS tới tệp OPML</string>
+    <string name="brink_car_section_sync">Đồng bộ thư viện</string>
+    <string name="brink_car_library_load_failed">Thư viện của bạn không thể mở được. Đóng cài đặt và thử lại.</string>
+    <string name="brink_car_search_no_results">Không có podcast nào khớp với \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Tìm kiếm một podcast để theo dõi.</string>
+    <string name="brink_car_refresh_episodes">Làm mới các tập</string>
+    <string name="brink_car_library_empty">Bạn chưa theo dõi bất kỳ podcast nào. Thêm một số, sau đó duyệt chúng từ màn hình phương tiện.</string>
+    <string name="brink_car_speed">Tốc độ</string>
+    <string name="brink_car_trim_silence_detail">Rút ngắn các khoảng dừng trong lời nói</string>
+    <string name="brink_car_volume_boost">Tăng âm lượng</string>
+    <string name="brink_car_volume_boost_detail">Giọng nói to hơn tiếng ồn trên đường</string>
+    <string name="brink_car_show_played">Hiển thị các tập đã phát</string>
+    <string name="brink_car_show_played_detail">Bao gồm các tập đã phát khi duyệt podcast</string>
+    <string name="brink_car_metered_downloads">Tải xuống dữ liệu di động</string>
+    <string name="brink_car_metered_downloads_detail">Tắt sẽ tiếp tục tải tập xuống Wi-Fi</string>
+    <string name="brink_car_downloads_note">Các tập đã tải xuống sẽ xuất hiện trong Thư viện → Tải xuống trên màn hình phương tiện và phát mà không cần kết nối.</string>
+    <string name="brink_car_notices">Thông báo</string>
+    <string name="brink_car_library_notices">%1$s thông báo</string>
+    <string name="brink_car_document_load_failed">Không thể tải tài liệu này.</string>
+    <string name="brink_car_about_version">Bờ vực ô tô %1$s</string>
+    <string name="brink_car_about_guest">Nghe với tư cách khách hoặc kết nối tài khoản Google của bạn trong tính năng đồng bộ hóa Thư viện.</string>
+    <string name="brink_car_open_source_licences">Giấy phép nguồn mở</string>
+</resources>

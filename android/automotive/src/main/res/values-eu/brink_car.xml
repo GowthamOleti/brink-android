@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google liburutegien sinkronizazioa ez dago erabilgarri eraikuntza honetan.</string>
+    <string name="brink_car_sync_description">Erabili zure telefonoko Google kontu bera zure podcastak, erreprodukzio-zerrendak eta entzutearen aurrerapena sinkronizatzeko.</string>
+    <string name="brink_car_opml_link">HTTPS esteka OPML fitxategi batera</string>
+    <string name="brink_car_section_sync">Liburutegiaren sinkronizazioa</string>
+    <string name="brink_car_library_load_failed">Ezin izan da zure liburutegia ireki. Itxi ezarpenak eta saiatu berriro.</string>
+    <string name="brink_car_search_no_results">Ez dago podcastik bat datorren \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Bilatu jarraitzeko podcast bat.</string>
+    <string name="brink_car_refresh_episodes">Freskatu pasarteak</string>
+    <string name="brink_car_library_empty">Oraindik ez diozu podcastik jarraitzen. Gehitu batzuk, eta arakatu multimedia-pantailatik.</string>
+    <string name="brink_car_speed">Abiadura</string>
+    <string name="brink_car_trim_silence_detail">Hizketan etenaldiak laburtzen ditu</string>
+    <string name="brink_car_volume_boost">Bolumena areagotzea</string>
+    <string name="brink_car_volume_boost_detail">Ahots ozenagoak errepideko zarataren gainetik</string>
+    <string name="brink_car_show_played">Erreproduzitutako pasarteak erakutsi</string>
+    <string name="brink_car_show_played_detail">Sartu erreproduzitutako pasarteak podcast batean arakatzean</string>
+    <string name="brink_car_metered_downloads">Deskargatu datu mugikorretan</string>
+    <string name="brink_car_metered_downloads_detail">Desaktibatuta atalen deskargak Wi-Fira mantentzen ditu</string>
+    <string name="brink_car_downloads_note">Deskargatutako pasarteak Liburutegia → Deskargak atalean agertzen dira multimedia-pantailan eta erreproduzitu konexiorik gabe.</string>
+    <string name="brink_car_notices">Jakinarazpenak</string>
+    <string name="brink_car_library_notices">%1$s oharrak</string>
+    <string name="brink_car_document_load_failed">Ezin izan da dokumentu hau kargatu.</string>
+    <string name="brink_car_about_version">Autoentzako ertza %1$s</string>
+    <string name="brink_car_about_guest">Entzun gonbidatu gisa edo konektatu zure Google kontua Liburutegiaren sinkronizazioan.</string>
+    <string name="brink_car_open_source_licences">Kode irekiko lizentziak</string>
+</resources>

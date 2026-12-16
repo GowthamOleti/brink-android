@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">गूगल लाइब्रेरी सिंक यहि बिल्ड मा अनुपलब्ध है।</string>
+    <string name="brink_car_sync_description">अपने पॉडकास्ट, प्लेलिस्ट अऊर सुनय के प्रगति का सिंक करै के लिए अपने फोन के समान गूगल खाता का उपयोग करा।</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">लाइब्रेरी सिंक</string>
+    <string name="brink_car_library_load_failed">आपक पुस्तकालय नाहीं खोला जा सकत रहा। सेटिंग बंद करा अऊर फिर से कोशिश करा।</string>
+    <string name="brink_car_search_no_results">कौनो पॉडकास्ट \"%1$s\" से मेल नाहीं खात है।</string>
+    <string name="brink_car_search_prompt">फॉलो करै के लिए एक पॉडकास्ट खोजौ।</string>
+    <string name="brink_car_refresh_episodes">एपिसोड ताजा करा</string>
+    <string name="brink_car_library_empty">आप अबहीं तक कौनो पॉडकास्ट का पालन नाहीं करत हैं। कुछ जोड़ौ, फिर मीडिया स्क्रीन से ओनका ब्राउज करा।</string>
+    <string name="brink_car_speed">गति</string>
+    <string name="brink_car_trim_silence_detail">भाषण मा विराम का छोट करत है</string>
+    <string name="brink_car_volume_boost">वॉल्यूम बूस्ट</string>
+    <string name="brink_car_volume_boost_detail">सड़क के शोर के ऊपर जोरदार आवाजें</string>
+    <string name="brink_car_show_played">खेला गा एपिसोड देखावा</string>
+    <string name="brink_car_show_played_detail">पॉडकास्ट ब्राउज़ करत समय चलाए गए एपिसोड शामिल करा</string>
+    <string name="brink_car_metered_downloads">मोबाइल डाटा पर डाउनलोड करा</string>
+    <string name="brink_car_metered_downloads_detail">बंद एपिसोड डाउनलोड का वाई-फाई पर रखत है</string>
+    <string name="brink_car_downloads_note">डाउनलोड कीन गा एपिसोड मीडिया स्क्रीन पै लाइब्रेरी → डाउनलोड के तहत दिखाई देत हैं अऊर बिना कनेक्शन के चलत हैं।</string>
+    <string name="brink_car_notices">सूचना</string>
+    <string name="brink_car_library_notices">%1$s नोटिस</string>
+    <string name="brink_car_document_load_failed">ई दस्तावेज लोड नाहीं कीन जा सकत रहा।</string>
+    <string name="brink_car_about_version">कारन के लिए किनारा %1$s</string>
+    <string name="brink_car_about_guest">एक अतिथि के रूप मा सुनौ या लाइब्रेरी सिंक मा आपन गूगल खाता कनेक्ट करौ।</string>
+    <string name="brink_car_open_source_licences">ओपन सोर्स लाइसेंस</string>
+</resources>

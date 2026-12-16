@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Dooro marin qoraal</string>
+    <string name="brink_use_passage">Isticmaal xulashada</string>
+    <string name="brink_passage_missing">Ma jiro qoraal waqtiyeysan oo u dhow buuggan. Fur qoraalka dhacdada ama ku geli xigashada gacanta.</string>
+    <string name="brink_metered_paused">Dib u ciyaarista ayaa hakad ku jirtay xogta mitirka ah</string>
+    <string name="brink_play_linked_clip">Ciyaar gooska · %1$s–%2$s</string>
+</resources>

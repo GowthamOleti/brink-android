@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google kitabxana sinxronizasiyası bu quruluşda əlçatan deyil.</string>
+    <string name="brink_car_sync_description">Podkastlarınızı, çalğı siyahılarınızı və dinləmə tərəqqisini sinxronlaşdırmaq üçün telefonunuzda olduğu kimi eyni Google hesabından istifadə edin.</string>
+    <string name="brink_car_opml_link">OPML faylına HTTPS keçidi</string>
+    <string name="brink_car_section_sync">Kitabxana sinxronizasiyası</string>
+    <string name="brink_car_library_load_failed">Kitabxananızı açmaq mümkün olmadı. Parametrləri bağlayın və yenidən cəhd edin.</string>
+    <string name="brink_car_search_no_results">\"%1$s\" ilə uyğun podkast yoxdur.</string>
+    <string name="brink_car_search_prompt">İzləmək üçün podkast axtarın.</string>
+    <string name="brink_car_refresh_episodes">Epizodları yeniləyin</string>
+    <string name="brink_car_library_empty">Siz hələ heç bir podkast izləmirsiniz. Bəzilərini əlavə edin, sonra onları media ekranından gözdən keçirin.</string>
+    <string name="brink_car_speed">Sürət</string>
+    <string name="brink_car_trim_silence_detail">Danışıqda pauzaları qısaldır</string>
+    <string name="brink_car_volume_boost">Səs artırma</string>
+    <string name="brink_car_volume_boost_detail">Yol səsi üzərində daha yüksək səslər</string>
+    <string name="brink_car_show_played">Oynanan epizodları göstərin</string>
+    <string name="brink_car_show_played_detail">Podkata baxarkən ifa olunmuş epizodları daxil edin</string>
+    <string name="brink_car_metered_downloads">Mobil data ilə yükləyin</string>
+    <string name="brink_car_metered_downloads_detail">Off epizod endirmələrini Wi-Fi-a saxlayır</string>
+    <string name="brink_car_downloads_note">Yüklənmiş epizodlar media ekranında Kitabxana → Yükləmələr altında görünür və əlaqə olmadan oynayır.</string>
+    <string name="brink_car_notices">Bildirişlər</string>
+    <string name="brink_car_library_notices">%1$s bildirişlər</string>
+    <string name="brink_car_document_load_failed">Bu sənədi yükləmək mümkün olmadı.</string>
+    <string name="brink_car_about_version">Avtomobillər üçün Brink %1$s</string>
+    <string name="brink_car_about_guest">Qonaq kimi qulaq asın və ya Google hesabınızı Kitabxana sinxronizasiyasında birləşdirin.</string>
+    <string name="brink_car_open_source_licences">Açıq mənbə lisenziyaları</string>
+</resources>

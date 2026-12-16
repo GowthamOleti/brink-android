@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">နောက်ဖွင့်ရန်ကို အမြဲရောမွှေရန် ဖွင့်ထားသည်။ နောက်အပိုင်းကို ကျပန်းရွေးပါမည်။</string>
+    <string name="brink_p12_after_up_next_list">နောက်ဖွင့်ရန် ပြီးနောက်- သင်စတင်ခဲ့သော စာရင်းကို ဆက်ဖွင့်ရန်</string>
+    <string name="brink_p12_after_up_next_show">နောက်ဖွင့်ရန် ပြီးနောက်- ရနိုင်ပါက ဤရှိုးမှ အလိုအလျောက်ဖွင့်ရန်</string>
+    <string name="brink_p12_after_up_next_stops">နောက်ဖွင့်ရန် ပြီးနောက်- ဖွင့်ခြင်း ရပ်သည်</string>
+    <string name="brink_p12_up_next_settings">နောက်ဖွင့်ရန် ဆက်တင်များ</string>
+    <string name="brink_p12_shuffle_order_once">အစီအစဉ်ကို တစ်ကြိမ် ရောမွှေရန်</string>
+    <string name="brink_p12_auto_added">အလိုအလျောက် ထည့်ထားသည်</string>
+    <string name="brink_p12_manually_queued">ကိုယ်တိုင် ထည့်ထားသည်</string>
+    <string name="brink_p12_not_downloaded">ဒေါင်းလုဒ် မလုပ်ရသေးပါ</string>
+    <string name="brink_p12_playlist_save_limit">ပလေးလစ်စ်တစ်ခုတွင် အပိုင်း 1,000 အထိ သိမ်းနိုင်သည်။</string>
+    <string name="brink_p12_unliked">သဘောကျမှု ဖယ်ရှားပြီး</string>
+    <string name="brink_p12_manage_playlists">ပလေးလစ်စ်များ စီမံရန်</string>
+    <string name="brink_p12_manage_playlists_hint">ဤအပိုင်းကို ထည့်ရန် ပလေးလစ်စ်ကို တို့ပါ။ အမှန်ခြစ်ထားသော ပလေးလစ်စ်ကို တို့လျှင် ဖယ်ရှားပါမည်။</string>
+    <string name="brink_p12_removed_from_playlist">%1$s မှ ဖယ်ရှားပြီး</string>
+    <string name="brink_p12_playlist_no_changes">အပြောင်းအလဲ မသိမ်းရပါ။ အပိုင်း ရနိုင်ခြင်းနှင့် ပလေးလစ်စ်တွင် နေရာလွတ်ရှိခြင်းကို စစ်ဆေးပါ။</string>
+    <string name="brink_p12_playlist_play_title">ဤပလေးလစ်စ်ကို မည်သို့ ဖွင့်မလဲ။</string>
+    <string name="brink_p12_playlist_play_body">နောက်တစ်ခုအဖြစ် ဖွင့်ရန်နှင့် နောက်ဆုံးအဖြစ် ဖွင့်ရန်သည် မပါသေးသော အပိုင်းများကိုသာ ထည့်ပြီး လက်ရှိ တန်းစီစာရင်းကို ထိန်းထားသည်။ အစားထိုးခြင်းသည် ယခုချက်ချင်း ဖွင့်ပြီး %1$s ကို ဖယ်ရှားသည်။ ယခင် တန်းစီစာရင်းကို နောက်ဖွင့်ရန် မှတ်တမ်းတွင် သိမ်းထားသည်။</string>
+    <string name="brink_p12_replace_and_play">နောက်ဖွင့်ရန်ကို အစားထိုးပြီး ဖွင့်ရန်</string>
+    <string name="brink_p12_playlist_type">ပလေးလစ်စ် အမျိုးအစား</string>
+    <string name="brink_p12_playlist_type_manual">ကိုယ်တိုင်</string>
+    <string name="brink_p12_playlist_type_smart">စမတ်</string>
+    <string name="brink_p12_smart_rule_guide">ကိုက်ညီသော အပိုင်းများကို အလိုအလျောက် ထည့်ရန် စည်းမျဉ်းတစ်ခု ရွေးပါ။</string>
+    <string name="brink_p12_smart_footer">ကိုက်ညီသော အပိုင်းများ အလိုအလျောက် ပေါ်လာမည်။</string>
+    <string name="brink_p12_manual_footer">မည်သည့်အပိုင်း၏ မီနူးမှမဆို အပိုင်းများကို ကိုယ်တိုင်ရွေးပါ။</string>
+    <string name="brink_p12_create_smart_playlist">စမတ် ပလေးလစ်စ် ပြုလုပ်ရန်</string>
+    <string name="brink_p12_filters_daily_limit">စစ်ထုတ်မှုများနှင့် နေ့စဉ်ကန့်သတ်ချက်</string>
+    <string name="brink_p12_custom_filters_daily_limit">စိတ်ကြိုက် စစ်ထုတ်မှုများနှင့် နေ့စဉ်ကန့်သတ်ချက်</string>
+    <string name="brink_p12_auto_add_front">အပိုင်းသစ်များသည် နောက်ဖွင့်ရန်၏ ရှေ့ဆုံးသို့ ရောက်မည်။</string>
+    <string name="brink_p12_auto_add_end">အပိုင်းသစ်များသည် နောက်ဖွင့်ရန်၏ နောက်ဆုံးသို့ ရောက်မည်။</string>
+    <string name="brink_p12_auto_add_starts_newest">ဖွင့်လိုက်လျှင် ရနိုင်သော နောက်ဆုံးအပိုင်းမှ စတင်ပြီး နောင်ထွက်မည့် အပိုင်းများကို ထည့်မည်။</string>
+    <string name="brink_p12_episode_filters">အပိုင်း စစ်ထုတ်မှုများ</string>
+    <string name="brink_p12_any_length">မည်သည့်အရှည်မဆို</string>
+    <string name="brink_p12_unknown_length_passes">အရှည် မသိသော အပိုင်းများသည် အရှည်စစ်ထုတ်မှုများကို ဖြတ်ကျော်မည်။</string>
+    <string name="brink_p12_minimum_length">အနည်းဆုံး အရှည်</string>
+    <string name="brink_p12_maximum_length">အများဆုံး အရှည်</string>
+    <string name="brink_p12_episode_title">အပိုင်း ခေါင်းစဉ်</string>
+    <string name="brink_p12_title_includes">ခေါင်းစဉ်တွင် ပါဝင်သည်</string>
+    <string name="brink_p12_title_excludes">ခေါင်းစဉ်တွင် မပါဝင်</string>
+    <string name="brink_p12_any_of_these_words">ဤစကားလုံးများထဲမှ တစ်ခုခု</string>
+    <string name="brink_p12_none_of_these_words">ဤစကားလုံးများ တစ်ခုမျှ မပါ</string>
+    <string name="brink_p12_daily_queue_limit">နေ့စဉ် တန်းစီ ကန့်သတ်ချက်</string>
+    <string name="brink_p12_daily_limit_footer">ဤစက်ပေါ်တွင် ဤရှိုးမှ အလိုအလျောက် ထည့်မှုများကို ရေတွက်သည်။ အပိုင်းကို ဖွင့်ခြင်း သို့မဟုတ် ဖယ်ရှားခြင်းက နေရာ မလွတ်စေပါ။ သန်းခေါင်တွင် ပြန်စသည်။</string>
+    <string name="brink_p12_filters_future_only">အပြောင်းအလဲများသည် နောင်ထွက်မည့် အပိုင်းများအတွက် သက်ရောက်သည်။ ကျော်ပြီးသား အပိုင်းများကို ထပ်မထည့်ပါ။</string>
+    <string name="brink_p12_reset_filters">စစ်ထုတ်မှုများ ပြန်သတ်မှတ်ရန်</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d မိနစ်</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">တစ်ရက် %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">အလိုအလျောက် ဒေါင်းလုဒ်လုပ်ထားသည်</string>
+    <string name="brink_p12_download_settings">ဒေါင်းလုဒ် ဆက်တင်များ</string>
+    <string name="brink_p12_library_search_catalog">တူညီသော စကားလုံးများဖြင့် ပေါ့ဒ်ကာစ် ကတ်တလောက်ကို ရှာရန်။</string>
+    <string name="brink_p12_search_all_podcasts">ပေါ့ဒ်ကာစ် အားလုံးကို ရှာရန်</string>
+    <string name="brink_p12_search_your_library">သင့် ဒစ်ဂျစ်တိုက်ကို ရှာရန်</string>
+    <string name="brink_p12_following_status">လိုက်နေသည်။ %1$s</string>
+    <string name="brink_p12_alerts_on">အပိုင်းသစ် သတိပေးချက်များ ဖွင့်ထားသည်။</string>
+    <string name="brink_p12_alerts_off">အပိုင်းသစ် သတိပေးချက်များ ပိတ်ထားသည်။</string>
+    <string name="brink_p12_alerts_allow">အပိုင်းသစ် သတိပေးချက်များ ရရန် အကြောင်းကြားချက်များကို ခွင့်ပြုပါ။</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">အိပ်ချိန် တိုင်မာကို %d မိနစ် သတ်မှတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">အိပ်ချိန် တိုင်မာကို အပိုင်း %d ခု ပြီးဆုံးချိန်တွင် သတ်မှတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">အိပ်ချိန် တိုင်မာကို အခန်း %d ခန်း ပြီးဆုံးချိန်တွင် သတ်မှတ်ပြီး</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">အိပ်ချိန် တိုင်မာကို %d မိနစ် တိုးပြီး</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">အိပ်ချိန် တိုင်မာ ပိတ်ထားသည်</string>
+    <string name="brink_p12_now_playing_label">ယခုဖွင့်နေသည်- %1$s၊ %2$s မှ</string>
+    <string name="brink_p12_open_full_player">ပလေယာ အပြည့်ကို ဖွင့်ရန်</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d ခုအနက် နေရာ %1$d သို့ ရွှေ့ပြီး</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube မှ</string>
+    <string name="brink_podcast_settings_queue_limit">နောက်ဖွင့်ရန်တွင် အများဆုံး အပိုင်းအရေအတွက်</string>
+    <string name="brink_podcast_settings_archive_help">အသုံးမပြုသည်များကို မော်ကွန်းတင်ခြင်းသည် အပိုင်းတစ်ခုကို နောက်ဆုံး ဖွင့်၊ ဒေါင်းလုဒ် သို့မဟုတ် စကင်ဖတ်ပြီးချိန်မှစ၍ အချိန်ကို ရေတွက်သည်။ နောက်ဆုံးများကို ထားခြင်းသည် ထိုအရေအတွက်ထက် ကျော်သော အပိုင်းဟောင်းများကို မော်ကွန်းတင်ပြီး လက်ရှိအပိုင်း၊ နောက်ဖွင့်ရန်နှင့် စာညှပ်များကို ထိန်းထားသည်။</string>
+    <string name="brink_p12_sleep_set_this_episode">အိပ်ချိန် တိုင်မာကို အပိုင်း 1 ခု ပြီးဆုံးချိန်တွင် သတ်မှတ်ပြီး</string>
+    <string name="brink_p12_sleep_set_this_chapter">အိပ်ချိန် တိုင်မာကို အခန်း 1 ခန်း ပြီးဆုံးချိန်တွင် သတ်မှတ်ပြီး</string>
+</resources>

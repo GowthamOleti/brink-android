@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google Bibliothéik Synchroniséierung ass an dësem Build net verfügbar.</string>
+    <string name="brink_car_sync_description">Benotzt dee selwechte Google Kont wéi op Ärem Telefon fir Är Podcasts, Playlists a Lauschtert Fortschrëtter ze synchroniséieren.</string>
+    <string name="brink_car_opml_link">HTTPS Link op eng OPML Datei</string>
+    <string name="brink_car_section_sync">Bibliothéik synchroniséiert</string>
+    <string name="brink_car_library_load_failed">Är Bibliothéik konnt net opgemaach ginn. Zoumaachen Astellungen a probéiert nach eng Kéier.</string>
+    <string name="brink_car_search_no_results">Keng Podcasts passen \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Sich no engem Podcast fir ze verfollegen.</string>
+    <string name="brink_car_refresh_episodes">Episoden erfrëschen</string>
+    <string name="brink_car_library_empty">Dir verfollegt nach keng Podcasts. Füügt e puer, da kuckt se vum Medienbildschierm.</string>
+    <string name="brink_car_speed">Speed</string>
+    <string name="brink_car_trim_silence_detail">Verkierzt Pausen an der Ried</string>
+    <string name="brink_car_volume_boost">Volume Boost</string>
+    <string name="brink_car_volume_boost_detail">Méi haart Stëmmen iwwer Stroossegeräischer</string>
+    <string name="brink_car_show_played">Show gespillt Episoden</string>
+    <string name="brink_car_show_played_detail">Gitt gespillt Episoden mat beim Surfen vun engem Podcast</string>
+    <string name="brink_car_metered_downloads">Download op Handy Daten</string>
+    <string name="brink_car_metered_downloads_detail">Off hält Episod Downloads op Wi-Fi</string>
+    <string name="brink_car_downloads_note">Erofgeluede Episoden erschéngen ënner Bibliothéik → Downloads um Medienbildschierm a spillen ouni Verbindung.</string>
+    <string name="brink_car_notices">Avisen</string>
+    <string name="brink_car_library_notices">%1$s Notifikatiounen</string>
+    <string name="brink_car_document_load_failed">Dëst Dokument konnt net gelueden ginn.</string>
+    <string name="brink_car_about_version">Brink fir Autoen %1$s</string>
+    <string name="brink_car_about_guest">Lauschtert als Gaascht oder verbënnt Äre Google Kont an der Bibliothéiksynchroniséierung.</string>
+    <string name="brink_car_open_source_licences">Open Source Lizenzen</string>
+</resources>

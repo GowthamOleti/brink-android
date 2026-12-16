@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">수신함 일일 한도</string>
+    <string name="brink_inbox_releases_per_day">하루 %1$d개</string>
+    <string name="brink_inbox_more_daily_releases">%2$s에서 %1$d개 더</string>
+    <string name="brink_inbox_fewer_daily_releases">%1$s의 에피소드 줄여서 보기</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Up Next chawhpawlh fo hi a on a. Episode dawt leh hi duh thu thu in thlan a ni.</string>
+    <string name="brink_p12_after_up_next_list">Up Next zawhah: i list ṭan chu a chhunzawm ang</string>
+    <string name="brink_p12_after_up_next_show">Up Next zawhah: a awm chuan he show atangin a play nghal ang</string>
+    <string name="brink_p12_after_up_next_stops">Up Next zawhah: play a tawp ang</string>
+    <string name="brink_p12_up_next_settings">Up Next settings</string>
+    <string name="brink_p12_shuffle_order_once">A indawt dan vawi khat chawhpawlh rawh</string>
+    <string name="brink_p12_auto_added">Amah in a belh</string>
+    <string name="brink_p12_manually_queued">Nangmah in i belh</string>
+    <string name="brink_p12_not_downloaded">Download a la ni lo</string>
+    <string name="brink_p12_playlist_save_limit">Playlist pakhatah episode 1,000 thleng save theih a ni.</string>
+    <string name="brink_p12_unliked">Duh tawh lo</string>
+    <string name="brink_p12_manage_playlists">Playlist enkawl rawh</string>
+    <string name="brink_p12_manage_playlists_hint">He episode belh turin playlist hmet rawh. Paih turin playlist check tawh hmet rawh.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s atangin paih a ni</string>
+    <string name="brink_p12_playlist_no_changes">Thlak danglam engmah save a ni lo. Episode a awm leh playlist-ah hmun a la awm em tih en rawh.</string>
+    <string name="brink_p12_playlist_play_title">He playlist hi engtin nge play ang?</string>
+    <string name="brink_p12_playlist_play_body">A dawtah play rawh leh A tawpah play rawh hian episode awm lo chauh an belh a, i queue awm mek chu an vawng reng a ni. Thlak chuan play a ṭan nghal a, %1$s a paih ang. I queue hmasa chu Up Next chanchin-ah save a ni.</string>
+    <string name="brink_p12_replace_and_play">Up Next thlak la play rawh</string>
+    <string name="brink_p12_playlist_type">Playlist chi</string>
+    <string name="brink_p12_playlist_type_manual">Nangmah in</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Episode inmil belh nghal turin dan pakhat thlang rawh.</string>
+    <string name="brink_p12_smart_footer">Episode inmil te chu amah in a lang ang.</string>
+    <string name="brink_p12_manual_footer">Episode tinte menu atangin nangmah in episode thlang rawh.</string>
+    <string name="brink_p12_create_smart_playlist">Smart playlist siam rawh</string>
+    <string name="brink_p12_filters_daily_limit">Filter leh nitin tawp chin</string>
+    <string name="brink_p12_custom_filters_daily_limit">Custom filter leh nitin tawp chin</string>
+    <string name="brink_p12_auto_add_front">Episode thar te chu Up Next hmasa berah a kal ang.</string>
+    <string name="brink_p12_auto_add_end">Episode thar te chu Up Next tawp berah a kal ang.</string>
+    <string name="brink_p12_auto_add_starts_newest">Hei on chuan episode awm thar ber atangin a ṭan ang a, chumi hnuah release lo la awm tur te a belh ang.</string>
+    <string name="brink_p12_episode_filters">Episode filter</string>
+    <string name="brink_p12_any_length">A sei zawng eng pawh</string>
+    <string name="brink_p12_unknown_length_passes">Episode a sei zawng hriat loh te chu length filter-ah a paltlang ang.</string>
+    <string name="brink_p12_minimum_length">A sei zawng tlem ber</string>
+    <string name="brink_p12_maximum_length">A sei zawng sang ber</string>
+    <string name="brink_p12_episode_title">Episode thupui</string>
+    <string name="brink_p12_title_includes">Thupuiah a awm</string>
+    <string name="brink_p12_title_excludes">Thupuiah a awm lo</string>
+    <string name="brink_p12_any_of_these_words">He thumal te zinga pakhat pawh</string>
+    <string name="brink_p12_none_of_these_words">He thumal te zinga pakhat mah ni lo</string>
+    <string name="brink_p12_daily_queue_limit">Nitin queue tawp chin</string>
+    <string name="brink_p12_daily_limit_footer">He device-ah he show atanga amah in a belh te a chhiar a ni. Episode play emaw paih emaw hian hmun a ruak tir lo. Zanlaiah a reset ang.</string>
+    <string name="brink_p12_filters_future_only">Thlak danglam te hi release lo la awm turah a hman ang. Episode kalsan tawh te chu belh leh a ni tawh lo ang.</string>
+    <string name="brink_p12_reset_filters">Filter reset rawh</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">Minute %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">Ni khatah %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Amah in download a ni</string>
+    <string name="brink_p12_download_settings">Download settings</string>
+    <string name="brink_p12_library_search_catalog">Thumal inang hmangin podcast catalog-ah zawng rawh.</string>
+    <string name="brink_p12_search_all_podcasts">Podcast zawng zawngah zawng rawh</string>
+    <string name="brink_p12_search_your_library">I library-ah zawng rawh</string>
+    <string name="brink_p12_following_status">Zui mek. %1$s</string>
+    <string name="brink_p12_alerts_on">Episode thar hriattirna a on.</string>
+    <string name="brink_p12_alerts_off">Episode thar hriattirna a off.</string>
+    <string name="brink_p12_alerts_allow">Episode thar hriattirna dawng turin notification phal rawh.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Sleep timer minute %d atan set a ni</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Sleep timer episode %d tawp thlengin set a ni</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Sleep timer chapter %d tawp thlengin set a ni</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Sleep timer minute %d tihsawn a ni</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Sleep timer a off</string>
+    <string name="brink_p12_now_playing_label">Play mek: %1$s, %2$s atangin</string>
+    <string name="brink_p12_open_full_player">player famkim hawng rawh</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d zinga %1$d-na ah sawn a ni</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube atangin</string>
+    <string name="brink_podcast_settings_queue_limit">Up Next-a episode tam ber</string>
+    <string name="brink_podcast_settings_archive_help">Hman loh archive hian episode play, download emaw scan hnuhnung ber atanga hun kal tawh a chhiar a ni. A thar ber vawng hian chu zat aia hlui episode te archive a, episode play mek, Up Next leh bookmark te a vawng ang.</string>
+    <string name="brink_p12_sleep_set_this_episode">Sleep timer episode 1 tawp thlengin set a ni</string>
+    <string name="brink_p12_sleep_set_this_chapter">Sleep timer chapter 1 tawp thlengin set a ni</string>
+</resources>

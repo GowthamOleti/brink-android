@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">गुगल लाइब्रेरी सिङ्कआ बन्द जाबाय</string>
+    <string name="brink_car_sync_description">गुगोल लाइब्रेरीनि सिङ्क</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">गुगोल लाइब्रेरीनि सिङ्क</string>
+    <string name="brink_car_library_load_failed">नोंथांनि बिजाब बुथुमसालिया ल \' ड खालामनो हायाखैमोन । नोंथांनि दोनथुमनाय समफोरखौ दोनना दोननाय जायो ।</string>
+    <string name="brink_car_search_no_results">जेबो जुजि गैया · %1$s</string>
+    <string name="brink_car_search_prompt">पडकास्टफोरखौ नागिर</string>
+    <string name="brink_car_refresh_episodes">थाजिम खालाम</string>
+    <string name="brink_car_library_empty">जेबो दिन्थि जानाय गैया</string>
+    <string name="brink_car_speed">प्लेबेकनि गोख्रैथि</string>
+    <string name="brink_car_trim_silence_detail">सिरिखौ दानस \'</string>
+    <string name="brink_car_volume_boost">गारांखौ बांहो</string>
+    <string name="brink_car_volume_boost_detail">सिरि गारांफोरखौ खोनानो गोरलै खालाम</string>
+    <string name="brink_car_show_played">काराव दामनाय एपिसोडफोरखौ दिन्थि</string>
+    <string name="brink_car_show_played_detail">काराव दामनाय एपिसोडफोरखौ दिन्थि</string>
+    <string name="brink_car_metered_downloads">म \' बाइल डेटायाव डाउनल \' ड खालाम</string>
+    <string name="brink_car_metered_downloads_detail">बन्द · Wi-Fi खालि</string>
+    <string name="brink_car_downloads_note">डाउनल \' डफोर</string>
+    <string name="brink_car_notices">अपेन सोर्स लाइसेन्सफोर</string>
+    <string name="brink_car_library_notices">%1$s · अपेन सोर्स लाइसेन्सफोर</string>
+    <string name="brink_car_document_load_failed">बे लाइसेन्स बिलाइआ लड जानो हायाखै।</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">आलासि महरै थाबाय था · गुगोल लाइब्रेरीनि सिङ्क</string>
+    <string name="brink_car_open_source_licences">अपेन सोर्स लाइसेन्सफोर</string>
+</resources>

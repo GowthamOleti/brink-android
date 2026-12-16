@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Kemennadennoù rann nevez</string>
+    <string name="brink_p15_au_alerts">Kemennadennoù rann nevez</string>
+    <string name="brink_p15_au_links_title">Bevennoù ha liammoù ar rannoù</string>
+    <string name="brink_p15_au_bedtime_not_now">Ket bremañ</string>
+    <string name="brink_p15_au_folder_restore">Assevel</string>
+    <string name="brink_p15_ex_walk_1_title">Degemer mat e Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Pennadoù</string>
+    <string name="brink_p15_ex_walk_next">War-lerc’h</string>
+    <string name="brink_p15_ex_walk_done">Kregiñ da selaou</string>
+    <string name="brink_p15_ex_walk_skip">Tremen</string>
+    <string name="brink_p15_ex_walk_page">Pajenn %1$d diwar %2$d</string>
+    <string name="brink_p15_ex_tap_details">munudoù an abadenn</string>
+    <string name="brink_p15_ex_tap_play">Lenn</string>
+    <string name="brink_p15_ex_tap_download">Pellgargañ</string>
+    <string name="brink_p15_ex_compact">Kartennoù rann stank</string>
+    <string name="brink_p15_ex_preview">Rakwelet</string>
+    <string name="brink_p15_ex_whats_new_unread">Nevez</string>
+    <string name="brink_p15_ex_topic_home">Degemer</string>
+    <string name="brink_p15_ex_topic_up_next">War-lerc\'h</string>
+    <string name="brink_p15_ex_topic_library">Levraoueg</string>
+    <string name="brink_p15_ex_topic_search">Klask</string>
+    <string name="brink_p15_ex_search_settings">Arventennoù</string>
+    <string name="brink_p15_un_expanded">Displeget</string>
+    <string name="brink_p15_un_collapsed">Pleget</string>
+    <string name="brink_p15_un_like">Plijout</string>
+    <string name="brink_settings_reminders">Eñvorennoù da selaou</string>
+</resources>

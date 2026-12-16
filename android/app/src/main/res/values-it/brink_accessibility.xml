@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilità</string>
+    <string name="brink_a11y_high_contrast">Aumenta il contrasto</string>
+    <string name="brink_a11y_high_contrast_help">Rendi testo e bordi più chiari. Usa il contrasto massimo per i trascritti.</string>
+    <string name="brink_a11y_bold_text">Testo in grassetto</string>
+    <string name="brink_a11y_bold_text_help">Usa caratteri più spessi per titoli, etichette e testo.</string>
+    <string name="brink_a11y_manual_transcript">Scorri i trascritti manualmente</string>
+    <string name="brink_a11y_manual_transcript_help">Mantieni il tuo posto mentre ascolti. Seleziona \"Segui la riproduzione\" per scorrere automaticamente di nuovo.</string>
+    <string name="brink_a11y_extended_undo">Più tempo per annullare</string>
+    <string name="brink_a11y_extended_undo_help">Mantieni l\'opzione Annulla disponibile per almeno 30 secondi.</string>
+    <string name="brink_a11y_system">Impostazioni di accessibilità di Android</string>
+    <string name="brink_a11y_system_help">Regola la dimensione del testo, l\'ingrandimento, gli accessori vocali e altre impostazioni.</string>
+    <string name="brink_a11y_time">%1$s di %2$s</string>
+</resources>

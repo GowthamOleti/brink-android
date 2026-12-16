@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ಈ ಬಿಲ್ಡ್ ಡ್ ಗೂಗಲ್ ಲೈಬ್ರರಿ ಸಿಂಕ್ ಲಭ್ಯ ಇಜ್ಜಿ.</string>
+    <string name="brink_car_sync_description">ನಿಕ್ಲೆನ ಪಾಡ್ಕಾಸ್ಟ್ ಲೆನ್, ಪ್ಲೇಲಿಸ್ಟ್ ಲೆನ್ ಬೊಕ್ಕ ಕೇನ್ಪಿನ ಪ್ರಗತಿನ್ ಸಿಂಕ್ ಮಲ್ಪರೆ ನಿಕ್ಲೆನ ಫೋನ್ ಡ್ ಉಪ್ಪುನ ಒಂಜೇ ಗೂಗಲ್ ಖಾತೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">ಲೈಬ್ರರಿ ಸಿಂಕ್</string>
+    <string name="brink_car_library_load_failed">ನಿಕ್ಲೆನ ಲೈಬ್ರರಿನ್ ತೆರೆಯೆರೆ ಸಾಧ್ಯ ಆಯಿಜಿ. ಸೆಟ್ಟಿಂಗ್ಸ್ ನ್ ಮುಚ್ಚುಲೆ ಬೊಕ್ಕ ಪುನರ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_car_search_no_results">ಒವ್ವೆ ಪಾಡ್ಕಾಸ್ಟ್ ಲಾ \"%1$s\" ಗ್ ಸರಿ ಆಪುಜಿ.</string>
+    <string name="brink_car_search_prompt">ಅನುಸರಿಸರೆ ಒಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ತೂಲೆ.</string>
+    <string name="brink_car_refresh_episodes">ಕಂತುಲೆನ್ ರಿಫ್ರೆಶ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_car_library_empty">ಈರ್ ಇತ್ತೆ ಏರ್ಲಾ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಫಾಲೋ ಮಲ್ಪುಜರ್. ಕೆಲವು ಸೇರಾಲೆ, ಬೊಕ್ಕ ಅವೆನ್ ಮಾಧ್ಯಮ ಪರದೆಡ್ದ್ ಬ್ರೌಸ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_car_speed">ವೇಗ</string>
+    <string name="brink_car_trim_silence_detail">ಪಾತೆರೊಡು ವಿರಾಮೊಲೆನ್ ಕಮ್ಮಿ ಮಲ್ಪುಂಡು</string>
+    <string name="brink_car_volume_boost">ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್</string>
+    <string name="brink_car_volume_boost_detail">ರಸ್ತೆದ ಶಬ್ದೊಡ್ದ್ ಜೋರುದ ಸ್ವರೊಲು</string>
+    <string name="brink_car_show_played">ಪ್ಲೇ ಆಯಿನ ಕಂತುಲೆನ್ ತೋಜಾಲೆ</string>
+    <string name="brink_car_show_played_detail">ಒಂಜಿ ಪಾಡ್ಕಾಸ್ಟ್ ನ್ ಬ್ರೌಸ್ ಮಲ್ಪುನಗ ಪ್ಲೇ ಆಯಿನ ಕಂತುಲೆನ್ ಸೇರಾವೊಡು</string>
+    <string name="brink_car_metered_downloads">ಮೊಬೈಲ್ ಡೇಟಾಡ್ ಡೌನ್ ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_car_metered_downloads_detail">ಆಫ್ ಮಲ್ತ್ ದ್ ಎಪಿಸೋಡ್ ಡೌನ್ ಲೋಡ್ ಲೆನ್ ವೈ-ಫೈ ಗ್ ದೀಪುಂಡು</string>
+    <string name="brink_car_downloads_note">ಡೌನ್ ಲೋಡ್ ಮಲ್ತಿನ ಕಂತುಲು ಲೈಬ್ರರಿ → ಡೌನ್ ಲೋಡ್ ಲೆನ ಅಡಿಟ್ ಮಾಧ್ಯಮ ಪರದೆಡ್ ತೋಜುಂಡು ಬೊಕ್ಕ ಸಂಪರ್ಕ ಇಜ್ಜಂದೆ ಪ್ಲೇ ಆಪುಂಡು.</string>
+    <string name="brink_car_notices">ಸೂಚನೆಲು</string>
+    <string name="brink_car_library_notices">%1$s ಸೂಚನೆಲು</string>
+    <string name="brink_car_document_load_failed">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ನ್ ಲೋಡ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.</string>
+    <string name="brink_car_about_version">ಕಾರ್ ಲೆಗ್ ಬ್ರಿಂಕ್ %1$s</string>
+    <string name="brink_car_about_guest">ಒರಿ ಅತಿಥಿಯಾದ್ ಕೇನ್ಲೆ ಅತ್ತ್ಂಡ ನಿಕ್ಲೆನ ಗೂಗಲ್ ಖಾತೆನ್ ಲೈಬ್ರರಿ ಸಿಂಕ್ ಡ್ ಕನೆಕ್ಟ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_car_open_source_licences">ಓಪನ್ ಸೋರ್ಸ್ ಲೈಸೆನ್ಸ್</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Amuṣiṣẹpọ ile ikawe Google ko si ni kikọ yii.</string>
+    <string name="brink_car_sync_description">Lo akọọlẹ Google kanna gẹgẹbi lori foonu rẹ lati mu awọn adarọ-ese rẹ ṣiṣẹpọ, awọn akojọ orin ati ilọsiwaju gbigbọ.</string>
+    <string name="brink_car_opml_link">Ọna asopọ HTTPS si faili OPML kan</string>
+    <string name="brink_car_section_sync">Ìsiṣẹpọ Library</string>
+    <string name="brink_car_library_load_failed">Ile-ikawe rẹ ko le ṣii. Pa eto ati gbiyanju lẹẹkansi.</string>
+    <string name="brink_car_search_no_results">Ko si adarọ-ese ti o baamu \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Wa adarọ-ese lati tẹle.</string>
+    <string name="brink_car_refresh_episodes">Sọ awọn iṣẹlẹ</string>
+    <string name="brink_car_library_empty">Iwọ ko tẹle eyikeyi adarọ-ese sibẹsibẹ. Ṣafikun diẹ, lẹhinna ṣawari wọn lati iboju media.</string>
+    <string name="brink_car_speed">Iyara</string>
+    <string name="brink_car_trim_silence_detail">Kikuru awọn idaduro ni ọrọ</string>
+    <string name="brink_car_volume_boost">Igbega iwọn didun</string>
+    <string name="brink_car_volume_boost_detail">Awọn ohun ariwo lori ariwo opopona</string>
+    <string name="brink_car_show_played">Ṣe afihan awọn iṣẹlẹ ti o dun</string>
+    <string name="brink_car_show_played_detail">Fi awọn iṣẹlẹ ti o ṣiṣẹ ṣiṣẹ nigba lilọ kiri lori adarọ-ese kan</string>
+    <string name="brink_car_metered_downloads">Ṣe igbasilẹ lori data alagbeka</string>
+    <string name="brink_car_metered_downloads_detail">Paa ntọju awọn igbasilẹ iṣẹlẹ si Wi-Fi</string>
+    <string name="brink_car_downloads_note">Awọn iṣẹlẹ ti o gbasilẹ han labẹ Ile-ikawe → Awọn igbasilẹ lori iboju media ati mu ṣiṣẹ laisi asopọ kan.</string>
+    <string name="brink_car_notices">Awọn akiyesi</string>
+    <string name="brink_car_library_notices">%1$s awọn akiyesi</string>
+    <string name="brink_car_document_load_failed">Iwe yi ko le ṣe kojọpọ.</string>
+    <string name="brink_car_about_version">Brink fun awọn ọkọ ayọkẹlẹ %1$s</string>
+    <string name="brink_car_about_guest">Gbọ bi alejo tabi so akọọlẹ Google rẹ pọ ni amuṣiṣẹpọ Library.</string>
+    <string name="brink_car_open_source_licences">Ṣii awọn iwe-aṣẹ orisun</string>
+</resources>

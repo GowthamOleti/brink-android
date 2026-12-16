@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">დაარქივდეს %1$s-ის შენახულ კატალოგში ყველა მოსმენილი ეპიზოდი. ოფლაინ ასლები და მომლოდინე რიგის ჩანაწერები ამოიშლება. მიმდინარე ეპიზოდი, მოწონებულები, სანიშნეები და მოსმენის ისტორია შენარჩუნდება.</string>
     <string name="brink_ui_archive_selected_d70bea">არჩეულის დაარქივება</string>
     <string name="brink_ui_archived_eddc81">დაარქივებული</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ლიმიტზე „შემდეგის დაკვრამ“ შეიძლება ჩაანაცვლოს იმავე განახლების „მოგვიანებით დაკვრის“ გამოშვება. ეპიზოდები, რომლებიც უკვე შემდეგი რიგშია, რიგში რჩება.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ლიმიტზე „შემდეგად დაკვრამ“ შეიძლება ჩაანაცვლოს იმავე განახლების „ბოლოს დაკვრის“ გამოშვება. „შემდეგში“ უკვე არსებული ეპიზოდები რიგში რჩება.</string>
     <string name="brink_ui_audio_and_video_0b7345">აუდიო და ვიდეო</string>
     <string name="brink_ui_audio_only_bdba76">მხოლოდ აუდიო</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ავტომატური ჩამოტვირთვები გამორთულია პარამეტრები → ჩამოტვირთვები განყოფილებაში; ჩართეთ, რომ ეს იმუშაოს.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ავტომატური რიგის პარამეტრები მიუწვდომელია, სანამ ბიბლიოთეკა იტვირთება ან აღდგება.</string>
     <string name="brink_ui_available_offline_3e5798">ხელმისაწვდომია ოფლაინ</string>
-    <string name="brink_ui_best_day_16161d">საუკეთესო დღე: %1$s</string>
     <string name="brink_ui_black_b406fb">შავი</string>
     <string name="brink_ui_bookmark_441da1">სანიშნე</string>
     <string name="brink_ui_bookmark_current_position_1a8553">სანიშნე მიმდინარე პოზიციაზე</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">კულტურა და ხელოვნება</string>
     <string name="brink_ui_current_folder_5aeab2">მიმდინარე საქაღალდე</string>
     <string name="brink_ui_cycle_playback_speed_0405db">დაკვრის სიჩქარის შეცვლა</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ყოველდღიური მოსმენა ბოლო 30 დღეში</string>
     <string name="brink_ui_dark_ae1ef0">მუქი</string>
     <string name="brink_ui_date_followed_462d1d">მიყოლის თარიღი</string>
     <string name="brink_ui_days_listened_817604">მოსმენის დღეები</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">დამალული შოუები</string>
     <string name="brink_ui_hide_transcript_53025e">ტრანსკრიპტის დამალვა</string>
     <string name="brink_ui_ideas_interviews_6a9add">იდეები და ინტერვიუები</string>
-    <string name="brink_ui_in_total_9fdc22">სულ %1$s</string>
     <string name="brink_ui_in_up_next_102205">შემდეგ რიგში</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">შემდეგ რიგში. შემდეგიდან ამოშლა</string>
-    <string name="brink_ui_inactive_episodes_010081">არააქტიური ეპიზოდები</string>
     <string name="brink_ui_inbox_options_2cfaa5">შემოსულების პარამეტრები</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">მოიცავს ყველა მიყოლილ შოუს</string>
     <string name="brink_ui_intro_and_outro_32444e">შესავალი და დასკვნა</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">დაკვრა შეჩერდა · ხელახლა საცდელად შეეხეთ დაკვრას</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">მოსმენილი ეპიზოდები დასრულებულშია.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">მოსმენილი ეპიზოდები დასრულებულშია, დაარქივებულები — დაარქივებულშია.</string>
-    <string name="brink_ui_played_episodes_fcf595">მოსმენილი ეპიზოდები</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">პლეერი და მინი პლეერი</string>
     <string name="brink_ui_playing_298c39">უკრავს</string>
     <string name="brink_ui_playing_now_885700">ახლა უკრავს</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1-ლ თავამდე · %1$d თავი</item>
         <item quantity="other">1-ლ თავამდე · %1$d თავი</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d დღე მოსმენილია · საუკეთესო დღე %2$s</item>
-        <item quantity="other">%1$d დღე მოსმენილია · საუკეთესო დღე %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ჩამოტვირთვის წაშლა · %2$s</item>
         <item quantity="other">%1$d ჩამოტვირთვის წაშლა · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">შეინახეთ %2$s-ის უახლესი %1$d მოუსმენელი ეპიზოდი ოფლაინ მოსასმენად. ჩამოტვირთვები მობილური მონაცემების პარამეტრს მისდევს.</item>
         <item quantity="other">შეინახეთ %2$s-ის უახლესი %1$d მოუსმენელი ეპიზოდი ოფლაინ მოსასმენად. ჩამოტვირთვები მობილური მონაცემების პარამეტრს მისდევს.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">პირველი %1$d-ის არჩევა</item>
-        <item quantity="other">პირველი %1$d-ის არჩევა</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">ნაჩვენებია პირველი %1$d %2$d ეპიზოდიდან.</item>

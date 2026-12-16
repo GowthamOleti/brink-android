@@ -14,12 +14,8 @@
     <string name="brink_youtube_podcasts">Podcasts on YouTube</string>
     <string name="brink_youtube_see_all">See all</string>
     <string name="brink_youtube_show_less">Show less</string>
-    <string name="brink_youtube_open_link">Open a YouTube link</string>
-    <string name="brink_youtube_link_label">YouTube channel, playlist, or video link</string>
     <string name="brink_youtube_lookup">Look up</string>
     <string name="brink_youtube_open">Open in YouTube</string>
-    <string name="brink_youtube_unavailable">The video catalog is unavailable right now.</string>
-    <string name="brink_youtube_empty">No verified videos are available for this source.</string>
     <string name="brink_preview_show">Preview show</string>
     <string name="brink_open_show">Open show</string>
     <string name="brink_card_cover">Cover</string>

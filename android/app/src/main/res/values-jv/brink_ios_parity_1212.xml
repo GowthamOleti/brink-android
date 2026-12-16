@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Tansah acak Sabanjure lagi urip. Episode sabanjure dipilih kanthi acak.</string>
+    <string name="brink_p12_after_up_next_list">Sawise Sabanjure: terusake dhaptar sing sampeyan wiwiti</string>
+    <string name="brink_p12_after_up_next_show">Sawise Sabanjure: puter otomatis saka acara iki yen ana</string>
+    <string name="brink_p12_after_up_next_stops">Sawise Sabanjure: puteran mandheg</string>
+    <string name="brink_p12_up_next_settings">Setelan Sabanjure</string>
+    <string name="brink_p12_shuffle_order_once">Acak urutan sapisan</string>
+    <string name="brink_p12_auto_added">Ditambahake otomatis</string>
+    <string name="brink_p12_manually_queued">Ditambahake manual</string>
+    <string name="brink_p12_not_downloaded">Durung diundhuh</string>
+    <string name="brink_p12_playlist_save_limit">Simpen nganti 1.000 episode ing siji playlist.</string>
+    <string name="brink_p12_unliked">Ora disenengi maneh</string>
+    <string name="brink_p12_manage_playlists">Atur playlist</string>
+    <string name="brink_p12_manage_playlists_hint">Tutul playlist kanggo nambahake episode iki. Tutul playlist sing wis dicenthang kanggo mbusak.</string>
+    <string name="brink_p12_removed_from_playlist">Dibusak saka %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Ora ana owahan sing disimpen. Priksa manawa episode kasedhiya lan playlist isih ana papan.</string>
+    <string name="brink_p12_playlist_play_title">Playlist iki kudu diputer kepiye?</string>
+    <string name="brink_p12_playlist_play_body">Puter sabanjure lan Puter pungkasan mung nambahake episode sing durung ana lan njaga antrean saiki. Ngganti bakal langsung miwiti puteran lan mbusak %1$s. Antrean sadurunge disimpen ing Riwayat Sabanjure.</string>
+    <string name="brink_p12_replace_and_play">Ganti Sabanjure lan puter</string>
+    <string name="brink_p12_playlist_type">Jinis playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manual</string>
+    <string name="brink_p12_playlist_type_smart">Pinter</string>
+    <string name="brink_p12_smart_rule_guide">Pilih aturan kanggo nambahake episode sing cocog kanthi otomatis.</string>
+    <string name="brink_p12_smart_footer">Episode sing cocog katon kanthi otomatis.</string>
+    <string name="brink_p12_manual_footer">Pilih episode dhewe saka menu episode apa wae.</string>
+    <string name="brink_p12_create_smart_playlist">Gawe playlist pinter</string>
+    <string name="brink_p12_filters_daily_limit">Filter lan watesan saben dina</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filter khusus lan watesan saben dina</string>
+    <string name="brink_p12_auto_add_front">Episode anyar mlebu ing ngarep Sabanjure.</string>
+    <string name="brink_p12_auto_add_end">Episode anyar mlebu ing pungkasan Sabanjure.</string>
+    <string name="brink_p12_auto_add_starts_newest">Yen diurupake, diwiwiti saka episode paling anyar sing kasedhiya, banjur nambahake rilis sabanjure.</string>
+    <string name="brink_p12_episode_filters">Filter episode</string>
+    <string name="brink_p12_any_length">Dawa apa wae</string>
+    <string name="brink_p12_unknown_length_passes">Episode sing dawane ora dingerteni lolos filter dawa.</string>
+    <string name="brink_p12_minimum_length">Dawa minimal</string>
+    <string name="brink_p12_maximum_length">Dawa maksimal</string>
+    <string name="brink_p12_episode_title">Judhul episode</string>
+    <string name="brink_p12_title_includes">Judhul ngemot</string>
+    <string name="brink_p12_title_excludes">Judhul ora ngemot</string>
+    <string name="brink_p12_any_of_these_words">Salah siji tembung iki</string>
+    <string name="brink_p12_none_of_these_words">Ora ana tembung iki</string>
+    <string name="brink_p12_daily_queue_limit">Watesan antrean saben dina</string>
+    <string name="brink_p12_daily_limit_footer">Ngetung tambahan otomatis saka acara iki ing piranti iki. Muter utawa mbusak episode ora ngosongake slot. Direset ing tengah wengi.</string>
+    <string name="brink_p12_filters_future_only">Owahan ditrapake kanggo rilis sing bakal teka. Episode sing wis dilewati ora bakal ditambahake maneh.</string>
+    <string name="brink_p12_reset_filters">Reset filter</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d mnt</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d saben dina</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Diundhuh otomatis</string>
+    <string name="brink_p12_download_settings">Setelan undhuhan</string>
+    <string name="brink_p12_library_search_catalog">Golek katalog podcast nganggo tembung sing padha.</string>
+    <string name="brink_p12_search_all_podcasts">Golek kabeh podcast</string>
+    <string name="brink_p12_search_your_library">Golek ing pustakamu</string>
+    <string name="brink_p12_following_status">Nderek. %1$s</string>
+    <string name="brink_p12_alerts_on">Kabar episode anyar urip.</string>
+    <string name="brink_p12_alerts_off">Kabar episode anyar mati.</string>
+    <string name="brink_p12_alerts_allow">Idinake notifikasi kanggo nampa kabar episode anyar.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Timer turu disetel %d menit</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Timer turu disetel nganti pungkasan %d episode</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Timer turu disetel nganti pungkasan %d bab</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Timer turu ditambah %d menit</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Timer turu mati</string>
+    <string name="brink_p12_now_playing_label">Lagi diputer: %1$s, saka %2$s</string>
+    <string name="brink_p12_open_full_player">bukak pamuter kebak</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Dipindhah menyang posisi %1$d saka %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">saka YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. episode ing Sabanjure</string>
+    <string name="brink_podcast_settings_archive_help">Arsip sing ora aktif ngetung wektu wiwit episode pungkasan diputer, diundhuh, utawa dipindai. Simpen paling anyar ngarsip episode lawas sing ngluwihi jumlah kasebut, nanging tetep nyimpen episode saiki, Sabanjure, lan tetenger.</string>
+    <string name="brink_p12_sleep_set_this_episode">Timer turu disetel nganti pungkasan 1 episode</string>
+    <string name="brink_p12_sleep_set_this_chapter">Timer turu disetel nganti pungkasan 1 bab</string>
+</resources>

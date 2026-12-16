@@ -290,7 +290,7 @@ internal object BrinkSearchHistory {
         List(rows.length()) { rows.getString(it) }.mapNotNull(::normalize).distinct().take(MAX)
     }.getOrDefault(emptyList())
     fun write(context: android.content.Context, terms: List<String>) {
-        check(BrinkStorage.preferences(context, "brink-native").edit().putString(KEY, org.json.JSONArray(terms.take(MAX)).toString()).commit())
+        check(BrinkStorage.preferences(context, "brink-native").commitChanges { putString(KEY, org.json.JSONArray(terms.take(MAX)).toString()) })
     }
 }
 

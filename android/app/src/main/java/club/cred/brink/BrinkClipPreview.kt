@@ -41,10 +41,25 @@ internal class BrinkClipPreview(context: Context) {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
 
     private var update: ((BrinkClipPreviewState) -> Unit)? = null
+    /** A bookmark's clip pauses rather than ends when paused, so the mini-player can resume it. */
+    private var holdOnPause = false
 
-    fun play(episode: Episode, startMs: Long, endMs: Long, onState: (BrinkClipPreviewState) -> Unit) {
+    /** Position inside the clip, or null when nothing is previewing. */
+    val positionMs: Long? get() = player?.currentPosition
+    val isPlaying: Boolean get() = player?.playWhenReady == true
+
+    fun toggle() { player?.let { if (it.playWhenReady) it.pause() else it.play() } }
+    fun seekBy(deltaMs: Long) {
+        val preview = player ?: return
+        val length = preview.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
+        preview.seekTo((preview.currentPosition + deltaMs).coerceIn(0, maxOf(0, length - 1)))
+    }
+
+    fun play(episode: Episode, startMs: Long, endMs: Long, onState: (BrinkClipPreviewState) -> Unit,
+        speed: Float = 1f, pausable: Boolean = false) {
         stop()
         update = onState
+        holdOnPause = pausable
         onState(BrinkClipPreviewState.Preparing)
         try {
             val resolver = BrinkMediaSourceResolver(
@@ -60,6 +75,7 @@ internal class BrinkClipPreview(context: Context) {
                 .build()
             val preview = ExoPlayer.Builder(app).setMediaSourceFactory(sources).build()
             player = preview
+            if (speed in .5f..5f && speed != 1f) preview.setPlaybackSpeed(speed)
             // Taking audio focus pauses anything else that is playing, the main player included.
             preview.setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
@@ -83,7 +99,8 @@ internal class BrinkClipPreview(context: Context) {
                 override fun onPlayerError(error: PlaybackException) = finish(BrinkClipPreviewState.Failed)
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                    if (!playWhenReady) finish(BrinkClipPreviewState.Idle)
+                    // Losing focus or headphones still ends the preview; only the mini-player's own pause holds it.
+                    if (!playWhenReady && (!holdOnPause || reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)) finish(BrinkClipPreviewState.Idle)
                 }
             })
             preview.setMediaItem(item)

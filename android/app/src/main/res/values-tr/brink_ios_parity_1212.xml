@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Sırada\'yı her zaman karıştır” açık. Sonraki bölüm rastgele seçilir.</string>
+    <string name="brink_p12_after_up_next_list">Sırada bitince: başlattığınız listeye devam edilir</string>
+    <string name="brink_p12_after_up_next_show">Sırada bitince: varsa bu programdan otomatik oynatılır</string>
+    <string name="brink_p12_after_up_next_stops">Sırada bitince: oynatma durur</string>
+    <string name="brink_p12_up_next_settings">Sırada ayarları</string>
+    <string name="brink_p12_shuffle_order_once">Sırayı bir kez karıştır</string>
+    <string name="brink_p12_auto_added">Otomatik eklendi</string>
+    <string name="brink_p12_manually_queued">Elle sıraya eklendi</string>
+    <string name="brink_p12_not_downloaded">İndirilmedi</string>
+    <string name="brink_p12_playlist_save_limit">Bir çalma listesine en fazla 1.000 bölüm kaydedin.</string>
+    <string name="brink_p12_unliked">Beğeni kaldırıldı</string>
+    <string name="brink_p12_manage_playlists">Çalma listelerini yönet</string>
+    <string name="brink_p12_manage_playlists_hint">Bu bölümü eklemek için bir çalma listesine dokunun. Kaldırmak için işaretli bir çalma listesine dokunun.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s listesinden kaldırıldı</string>
+    <string name="brink_p12_playlist_no_changes">Değişiklik kaydedilmedi. Bölümün kullanılabilir olduğunu ve çalma listesinde yer olduğunu kontrol edin.</string>
+    <string name="brink_p12_playlist_play_title">Bu çalma listesi nasıl oynatılsın?</string>
+    <string name="brink_p12_playlist_play_body">Sırada oynat ve Sonda oynat yalnızca eksik bölümleri ekler ve mevcut sıranızı korur. Değiştir seçeneği oynatmayı hemen başlatır ve %1$s kaldırır. Önceki sıranız Sırada geçmişine kaydedilir.</string>
+    <string name="brink_p12_replace_and_play">Sırada\'yı değiştir ve oynat</string>
+    <string name="brink_p12_playlist_type">Çalma listesi türü</string>
+    <string name="brink_p12_playlist_type_manual">Manuel</string>
+    <string name="brink_p12_playlist_type_smart">Akıllı</string>
+    <string name="brink_p12_smart_rule_guide">Eşleşen bölümleri otomatik eklemek için bir kural seçin.</string>
+    <string name="brink_p12_smart_footer">Eşleşen bölümler otomatik olarak görünür.</string>
+    <string name="brink_p12_manual_footer">Bölümleri herhangi bir bölümün menüsünden kendiniz seçin.</string>
+    <string name="brink_p12_create_smart_playlist">Akıllı çalma listesi oluştur</string>
+    <string name="brink_p12_filters_daily_limit">Filtreler ve günlük sınır</string>
+    <string name="brink_p12_custom_filters_daily_limit">Özel filtreler ve günlük sınır</string>
+    <string name="brink_p12_auto_add_front">Yeni bölümler Sırada\'nın başına eklenir.</string>
+    <string name="brink_p12_auto_add_end">Yeni bölümler Sırada\'nın sonuna eklenir.</string>
+    <string name="brink_p12_auto_add_starts_newest">Bunu açtığınızda en yeni mevcut bölümle başlanır, ardından gelecek yayınlar eklenir.</string>
+    <string name="brink_p12_episode_filters">Bölüm filtreleri</string>
+    <string name="brink_p12_any_length">Tüm uzunluklar</string>
+    <string name="brink_p12_unknown_length_passes">Uzunluğu bilinmeyen bölümler uzunluk filtrelerinden geçer.</string>
+    <string name="brink_p12_minimum_length">Minimum uzunluk</string>
+    <string name="brink_p12_maximum_length">Maksimum uzunluk</string>
+    <string name="brink_p12_episode_title">Bölüm başlığı</string>
+    <string name="brink_p12_title_includes">Başlık şunları içeriyor</string>
+    <string name="brink_p12_title_excludes">Başlık şunları içermiyor</string>
+    <string name="brink_p12_any_of_these_words">Bu kelimelerden herhangi biri</string>
+    <string name="brink_p12_none_of_these_words">Bu kelimelerin hiçbiri</string>
+    <string name="brink_p12_daily_queue_limit">Günlük sıra sınırı</string>
+    <string name="brink_p12_daily_limit_footer">Bu programdan bu cihazda yapılan otomatik eklemeleri sayar. Bir bölümü oynatmak veya kaldırmak yeni yer açmaz. Gece yarısı sıfırlanır.</string>
+    <string name="brink_p12_filters_future_only">Değişiklikler gelecek yayınlara uygulanır. Daha önce atlanan bölümler yeniden eklenmez.</string>
+    <string name="brink_p12_reset_filters">Filtreleri sıfırla</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d dk</item>
+        <item quantity="other">%d dk</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Günde %d</item>
+        <item quantity="other">Günde %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Otomatik indirildi</string>
+    <string name="brink_p12_download_settings">İndirme ayarları</string>
+    <string name="brink_p12_library_search_catalog">Aynı kelimelerle podcast kataloğunda arayın.</string>
+    <string name="brink_p12_search_all_podcasts">Tüm podcast\'lerde ara</string>
+    <string name="brink_p12_search_your_library">Kitaplığınızda ara</string>
+    <string name="brink_p12_following_status">Takip ediliyor. %1$s</string>
+    <string name="brink_p12_alerts_on">Yeni bölüm bildirimleri açık.</string>
+    <string name="brink_p12_alerts_off">Yeni bölüm bildirimleri kapalı.</string>
+    <string name="brink_p12_alerts_allow">Yeni bölüm bildirimleri almak için bildirimlere izin verin.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Uyku zamanlayıcısı %d dakikaya ayarlandı</item>
+        <item quantity="other">Uyku zamanlayıcısı %d dakikaya ayarlandı</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Uyku zamanlayıcısı bu bölümün sonuna ayarlandı</item>
+        <item quantity="other">Uyku zamanlayıcısı %d bölümün sonuna ayarlandı</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Uyku zamanlayıcısı bu kısmın sonuna ayarlandı</item>
+        <item quantity="other">Uyku zamanlayıcısı %d kısmın sonuna ayarlandı</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Uyku zamanlayıcısı %d dakika uzatıldı</item>
+        <item quantity="other">Uyku zamanlayıcısı %d dakika uzatıldı</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Uyku zamanlayıcısı kapalı</string>
+    <string name="brink_p12_now_playing_label">Şimdi oynatılıyor: %1$s, %2$s programından</string>
+    <string name="brink_p12_open_full_player">tam oynatıcıyı aç</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d içinde %1$d. sıraya taşındı</item>
+        <item quantity="other">%2$d içinde %1$d. sıraya taşındı</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube\'dan</string>
+    <string name="brink_podcast_settings_queue_limit">Sırada\'da en fazla bölüm</string>
+    <string name="brink_podcast_settings_archive_help">“Etkin olmayan bölümleri arşivle”, bir bölümün en son oynatıldığı, indirildiği veya tarandığı zamandan bu yana geçen süreyi sayar. “En son bölümleri sakla”, mevcut bölümü, Sırada\'yı ve yer imlerini korurken bu sayının ötesindeki eski bölümleri arşivler.</string>
+    <string name="brink_p12_sleep_set_this_episode">Uyku zamanlayıcısı bu bölümün sonuna ayarlandı</string>
+    <string name="brink_p12_sleep_set_this_chapter">Uyku zamanlayıcısı bu kısmın sonuna ayarlandı</string>
+</resources>

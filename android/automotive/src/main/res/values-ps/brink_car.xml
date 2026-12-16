@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">د ګوګل کتابتون همغږي په دې جوړښت کې شتون نلري.</string>
+    <string name="brink_car_sync_description">د خپل تلیفون په څیر ورته ګوګل حساب وکاروئ خپل پوډکاسټونه ، پلی لیستونه او اوریدل پرمختګ همغږي کولو لپاره.</string>
+    <string name="brink_car_opml_link">HTTPS د OPML فایل سره اړیکه لري</string>
+    <string name="brink_car_section_sync">د کتابتون ترکیب</string>
+    <string name="brink_car_library_load_failed">ستاسو کتابتون نشي خلاصیدلی. تنظیمات بند کړئ او بیا هڅه وکړئ.</string>
+    <string name="brink_car_search_no_results">هیڅ پوډکاسټ د \"%1$s\" سره سمون نه خوري.</string>
+    <string name="brink_car_search_prompt">د تعقیب لپاره د پوډکاسټ لټون وکړئ.</string>
+    <string name="brink_car_refresh_episodes">قسطونه تازه کړئ</string>
+    <string name="brink_car_library_empty">تاسو تر اوسه کوم پوډکاسټ نه تعقیبوی. یو څه اضافه کړئ ، بیا یې د میډیا سکرین څخه براوز کړئ.</string>
+    <string name="brink_car_speed">سرعت</string>
+    <string name="brink_car_trim_silence_detail">په خبرو کې وقفه لنډوي</string>
+    <string name="brink_car_volume_boost">د حجم وده</string>
+    <string name="brink_car_volume_boost_detail">د سړک په شور کې لوړ غږونه</string>
+    <string name="brink_car_show_played">لوبې شوي قسطونه وښایاست</string>
+    <string name="brink_car_show_played_detail">د پوډکاسټ لټون کولو پرمهال لوبیدلي قسطونه شامل کړئ</string>
+    <string name="brink_car_metered_downloads">د موبایل ډیټا ډاونلوډ کړئ</string>
+    <string name="brink_car_metered_downloads_detail">وائی فای ته د قسط ډاونلوډونه بند ساتي</string>
+    <string name="brink_car_downloads_note">ډاونلوډ شوي قسطونه د کتابتون لاندې ښکاري → د میډیا په سکرین کې ډاونلوډونه او پرته له اړیکې لوبې کوي.</string>
+    <string name="brink_car_notices">خبرتیاوې</string>
+    <string name="brink_car_library_notices">%1$s خبرتیاوې</string>
+    <string name="brink_car_document_load_failed">دا سند نشي پورته کولی.</string>
+    <string name="brink_car_about_version">د موټرو لپاره برنک %1$s</string>
+    <string name="brink_car_about_guest">د میلمه په توګه واورئ یا خپل ګوګل حساب د کتابتون په ترکیب کې وصل کړئ.</string>
+    <string name="brink_car_open_source_licences">د خلاصې سرچینې جوازونه</string>
+</resources>

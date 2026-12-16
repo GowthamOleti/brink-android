@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ᱨᱮᱭᱟᱜ ᱥᱮᱣ ᱟᱠᱟᱱ ᱠᱮᱴᱮᱞᱚᱜ ᱨᱮ ᱪᱟᱹᱞᱩ ᱪᱷᱚᱭ ᱮᱯᱤᱥᱳᱰ ᱡᱚᱛᱚ ᱟᱨᱠᱟᱭᱤᱵ ᱢᱮ᱾ ᱚᱯᱷᱞᱟᱭᱤᱱ ᱠᱚᱯᱤ ᱟᱨ ᱠᱩ ᱨᱮᱭᱟᱜ ᱮᱱᱴᱨᱤ ᱠᱚ ᱚᱪᱚᱜ ᱠᱟᱱᱟ᱾ ᱱᱤᱛᱚᱜ ᱮᱯᱤᱥᱳᱰ, ᱞᱟᱭᱠ, ᱵᱩᱠᱢᱟᱨᱠ ᱟᱨ ᱥᱩᱱᱩᱢ ᱱᱟᱜᱟᱢ ᱫᱚ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
     <string name="brink_ui_archive_selected_d70bea">ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱟᱨᱠᱟᱭᱤᱵ</string>
     <string name="brink_ui_archived_eddc81">ᱟᱨᱠᱟᱭᱤᱵ ᱟᱠᱟᱱ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ᱞᱤᱢᱤᱴ ᱨᱮ, Play Next ᱫᱚ ᱚᱱᱟ ᱨᱤᱯᱷᱨᱮᱥ ᱨᱮᱭᱟᱜ Play Later ᱨᱤᱞᱤᱡ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ Up Next ᱨᱮ ᱮᱱᱟ ᱠᱚ ᱫᱚ ᱠᱩ ᱨᱮᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ᱥᱤᱢᱟ ᱨᱮ ᱥᱮᱴᱮᱨ ᱠᱷᱟᱱ, ᱱᱚᱣᱟ ᱛᱟᱭᱚᱢ ᱪᱟᱹᱞᱩᱭ ᱢᱮ ᱢᱤᱛ ᱨᱮᱯᱷᱨᱮᱥ ᱨᱮᱭᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱨᱮ ᱪᱟᱹᱞᱩᱭ ᱢᱮ ᱨᱤᱞᱤᱡ ᱵᱚᱫᱚᱞ ᱫᱟᱨᱮᱭᱟᱠᱟ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱥᱮᱫᱟᱮ ᱠᱷᱚᱱ ᱢᱮᱱᱟᱜ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱞᱟᱹᱤᱱ ᱨᱮ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾</string>
     <string name="brink_ui_audio_and_video_0b7345">ᱚᱰᱤᱭᱳ ᱟᱨ ᱵᱷᱤᱰᱤᱭᱳ</string>
     <string name="brink_ui_audio_only_bdba76">ᱚᱰᱤᱭᱳ ᱠᱷᱟᱱ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ᱥᱮᱴᱤᱝ → ᱰᱟᱩᱱᱞᱳᱰ ᱠᱚ ᱨᱮ ᱟᱡ ᱛᱮ ᱰᱟᱩᱱᱞᱳᱰ ᱵᱚᱱᱫ ᱢᱮᱱᱟᱜᱼᱟ; ᱱᱚᱶᱟ ᱞᱟᱹᱜᱤᱫ ᱪᱟᱹᱞᱩ ᱢᱮ᱾</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ᱞᱟᱭᱵᱨᱮᱨᱤ ᱞᱚᱰ ᱟᱨ ᱨᱤᱥᱴᱳᱨ ᱦᱩᱭ ᱚᱠᱛᱮ ᱚᱴᱚ ᱠᱩ ᱥᱮᱴᱤᱝ ᱵᱟᱝ ᱧᱟᱢᱠᱟᱱᱟ᱾</string>
     <string name="brink_ui_available_offline_3e5798">ᱚᱯᱷᱞᱟᱭᱤᱱ ᱨᱮ ᱧᱟᱢ ᱫᱟᱲᱮᱭᱟᱜ</string>
-    <string name="brink_ui_best_day_16161d">ᱪᱤᱠᱤ ᱥᱤᱱ %1$s</string>
     <string name="brink_ui_black_b406fb">ᱪᱟᱱᱫᱚ ᱦᱟᱹᱛᱩᱨ</string>
     <string name="brink_ui_bookmark_441da1">ᱵᱩᱠᱢᱟᱨᱠ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ᱱᱤᱛᱚᱜ ᱡᱟᱭᱜᱟ ᱵᱩᱠᱢᱟᱨᱠ ᱢᱮ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ᱥᱚᱢᱥᱠᱨᱤᱛᱤ ᱟᱨ ᱠᱞᱟ</string>
     <string name="brink_ui_current_folder_5aeab2">ᱱᱤᱛᱚᱜ ᱯᱷᱳᱞᱰᱟᱨ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ᱯᱞᱮᱵᱮᱠ ᱥᱯᱤᱰ ᱵᱚᱫᱚᱞ ᱢᱮ</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ᱨᱟᱹᱥᱠᱟᱹ ᱓᱐ ᱥᱤᱱ ᱨᱮᱭᱟᱜ ᱥᱤᱱ ᱥᱤᱱ ᱥᱩᱱᱟᱹᱣ</string>
     <string name="brink_ui_dark_ae1ef0">ᱦᱟᱹᱛᱩᱨ</string>
     <string name="brink_ui_date_followed_462d1d">ᱯᱟᱧᱡᱟ ᱥᱤᱱ</string>
     <string name="brink_ui_days_listened_817604">ᱥᱩᱱᱟᱹᱣ ᱥᱤᱱ ᱠᱚ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">ᱩᱠᱩ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ</string>
     <string name="brink_ui_hide_transcript_53025e">ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ ᱩᱠᱩ ᱢᱮ</string>
     <string name="brink_ui_ideas_interviews_6a9add">ᱤᱰᱤᱭᱟ ᱟᱨ ᱤᱱᱴᱟᱨᱵᱷᱤᱣ</string>
-    <string name="brink_ui_in_total_9fdc22">ᱡᱚᱛᱚ %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next ᱨᱮ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ Up Next ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱢᱮ</string>
-    <string name="brink_ui_inactive_episodes_010081">ᱵᱟᱝ ᱪᱟᱹᱞᱩ ᱮᱯᱤᱥᱳᱰ ᱠᱚ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ᱤᱱᱵᱚᱠᱥ ᱚᱯᱥᱚᱱ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ᱡᱚᱛᱚ ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ ᱥᱮᱞᱮᱫᱟ</string>
     <string name="brink_ui_intro_and_outro_32444e">ᱤᱱᱴᱨᱳ ᱟᱨ ᱟᱣᱴᱨᱳ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ᱯᱞᱮᱵᱮᱠ ᱛᱮᱝ ᱜ ᱮᱱᱟ · ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱞᱟᱹᱜᱤᱫ ᱯᱞᱮ ᱞᱟᱹᱠᱛᱤ ᱢᱮ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ᱪᱟᱹᱞᱩ ᱪᱷᱚᱭ ᱮᱯᱤᱥᱳᱰ ᱠᱚ ᱫᱚ ᱪᱷᱚᱭ ᱟᱠᱟᱱ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ᱪᱟᱹᱞᱩ ᱪᱷᱚᱭ ᱮᱯᱤᱥᱳᱰ ᱠᱚ ᱫᱚ ᱪᱷᱚᱭ ᱟᱠᱟᱱ ᱨᱮ, ᱟᱨᱠᱟᱭᱤᱵ ᱟᱠᱟᱱ ᱠᱚ ᱫᱚ ᱟᱨᱠᱟᱭᱤᱵ ᱟᱠᱟᱱ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾</string>
-    <string name="brink_ui_played_episodes_fcf595">ᱪᱟᱹᱞᱩ ᱪᱷᱚᱭ ᱮᱯᱤᱥᱳᱰ ᱠᱚ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ᱯᱞᱮᱭᱟᱨ ᱟᱨ ᱢᱤᱱᱤ-ᱯᱞᱮᱭᱟᱨ</string>
     <string name="brink_ui_playing_298c39">ᱪᱟᱹᱞᱩ ᱠᱟᱱᱟ</string>
     <string name="brink_ui_playing_now_885700">ᱱᱤᱛᱚᱜ ᱪᱟᱹᱞᱩ ᱠᱟᱱᱟ</string>
@@ -357,11 +352,6 @@
         <item quantity="two">ᱪᱮᱯᱴᱟᱨ ᱑ ᱢᱟᱲᱟᱝ · ᱪᱮᱯᱴᱟᱨ %1$d</item>
         <item quantity="other">ᱪᱮᱯᱴᱟᱨ ᱑ ᱢᱟᱲᱟᱝ · ᱪᱮᱯᱴᱟᱨ %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ᱥᱤᱱ ᱥᱩᱱᱟᱹᱣ · ᱪᱤᱠᱤ ᱥᱤᱱ %2$s</item>
-        <item quantity="two">%1$d ᱥᱤᱱ ᱥᱩᱱᱟᱹᱣ · ᱪᱤᱠᱤ ᱥᱤᱱ %2$s</item>
-        <item quantity="other">%1$d ᱥᱤᱱ ᱥᱩᱱᱟᱹᱣ · ᱪᱤᱠᱤ ᱥᱤᱱ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ᱰᱟᱩᱱᱞᱳᱰ ᱰᱤᱞᱤᱴ ᱢᱮ · %2$s</item>
         <item quantity="two">%1$d ᱰᱟᱩᱱᱞᱳᱰ ᱰᱤᱞᱤᱴ ᱢᱮ · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">ᱚᱯᱷᱞᱟᱭᱤᱱ ᱥᱩᱱᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ %2$s ᱨᱮᱭᱟᱜ ᱱᱟᱣᱟ ᱵᱟᱝ ᱪᱟᱹᱞᱩ %1$d ᱮᱯᱤᱥᱳᱰ ᱥᱮᱣ ᱢᱮ᱾ ᱰᱟᱩᱱᱞᱳᱰ ᱫᱚ ᱟᱢᱟᱜ ᱢᱚᱵᱟᱭᱤᱞ-ᱰᱟᱴᱟ ᱥᱮᱴᱤᱝ ᱞᱮᱠᱟ ᱪᱟᱞᱟᱜᱼᱟ᱾</item>
         <item quantity="two">ᱚᱯᱷᱞᱟᱭᱤᱱ ᱥᱩᱱᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ %2$s ᱨᱮᱭᱟᱜ ᱱᱟᱣᱟ ᱵᱟᱝ ᱪᱟᱹᱞᱩ %1$d ᱮᱯᱤᱥᱳᱰ ᱥᱮᱣ ᱢᱮ᱾ ᱰᱟᱩᱱᱞᱳᱰ ᱫᱚ ᱟᱢᱟᱜ ᱢᱚᱵᱟᱭᱤᱞ-ᱰᱟᱴᱟ ᱥᱮᱴᱤᱝ ᱞᱮᱠᱟ ᱪᱟᱞᱟᱜᱼᱟ᱾</item>
         <item quantity="other">ᱚᱯᱷᱞᱟᱭᱤᱱ ᱥᱩᱱᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ %2$s ᱨᱮᱭᱟᱜ ᱱᱟᱣᱟ ᱵᱟᱝ ᱪᱟᱹᱞᱩ %1$d ᱮᱯᱤᱥᱳᱰ ᱥᱮᱣ ᱢᱮ᱾ ᱰᱟᱩᱱᱞᱳᱰ ᱫᱚ ᱟᱢᱟᱜ ᱢᱚᱵᱟᱭᱤᱞ-ᱰᱟᱴᱟ ᱥᱮᱴᱤᱝ ᱞᱮᱠᱟ ᱪᱟᱞᱟᱜᱼᱟ᱾</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">ᱯᱟᱦᱤᱞ %1$d ᱵᱟᱪᱷᱟᱣ ᱢᱮ</item>
-        <item quantity="two">ᱯᱟᱦᱤᱞ %1$d ᱵᱟᱪᱷᱟᱣ ᱢᱮ</item>
-        <item quantity="other">ᱯᱟᱦᱤᱞ %1$d ᱵᱟᱪᱷᱟᱣ ᱢᱮ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d ᱮᱯᱤᱥᱳᱰ ᱠᱷᱚᱱ ᱯᱟᱦᱤᱞ %1$d ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ᱾</item>

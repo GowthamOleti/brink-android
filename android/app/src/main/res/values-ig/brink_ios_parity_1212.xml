@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Gwakọta Na-esote mgbe niile gbanyere. A na-ahọrọ ihe omume na-esote n\'enweghị usoro.</string>
+    <string name="brink_p12_after_up_next_list">Mgbe Na-esote gachara: gaa n\'ihu na ndepụta ị malitere</string>
+    <string name="brink_p12_after_up_next_show">Mgbe Na-esote gachara: kpọọ onwe ya site na ihe ngosi a ma ọ dị</string>
+    <string name="brink_p12_after_up_next_stops">Mgbe Na-esote gachara: ọkpụkpọ ga-akwụsị</string>
+    <string name="brink_p12_up_next_settings">Ntọala Na-esote</string>
+    <string name="brink_p12_shuffle_order_once">Gwakọta usoro otu ugboro</string>
+    <string name="brink_p12_auto_added">Etinyere onwe ya</string>
+    <string name="brink_p12_manually_queued">Etinyere n\'ahịrị n\'aka</string>
+    <string name="brink_p12_not_downloaded">Ebudatabeghị</string>
+    <string name="brink_p12_playlist_save_limit">Chekwaa ihe omume ruru 1,000 na ndepụta ọkpụkpọ.</string>
+    <string name="brink_p12_unliked">Ewepụrụ mmasị</string>
+    <string name="brink_p12_manage_playlists">Jikwaa ndepụta egwu egwu</string>
+    <string name="brink_p12_manage_playlists_hint">Pịa ndepụta ọkpụkpọ iji tinye ihe omume a. Pịa ndepụta ọkpụkpọ akara akara iji wepụ ya.</string>
+    <string name="brink_p12_removed_from_playlist">Ewepụrụ na %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Echekwaghị mgbanwe ọ bụla. Lelee na ihe omume ahụ dị ma ndepụta ọkpụkpọ nwere ohere.</string>
+    <string name="brink_p12_playlist_play_title">Kedu ka ndepụta ọkpụkpọ a ga-esi kpọọ?</string>
+    <string name="brink_p12_playlist_play_body">Kpọọ na-esote na Kpọọ ikpeazụ na-etinye naanị ihe omume na-efu ma na-edebe ahịrị gị ugbu a. Dochie na-amalite ọkpụkpọ ugbu a ma wepụ %1$s. A na-echekwa ahịrị gị gara aga n\'Akụkọ Na-esote.</string>
+    <string name="brink_p12_replace_and_play">Dochie Na-esote ma kpọọ</string>
+    <string name="brink_p12_playlist_type">Ụdị ndepụta ọkpụkpọ</string>
+    <string name="brink_p12_playlist_type_manual">N\'aka</string>
+    <string name="brink_p12_playlist_type_smart">Nke amamihe</string>
+    <string name="brink_p12_smart_rule_guide">Họrọ iwu iji tinye ihe omume dabara adaba n\'onwe ya.</string>
+    <string name="brink_p12_smart_footer">Ihe omume dabara adaba na-apụta n\'onwe ya.</string>
+    <string name="brink_p12_manual_footer">Họrọ ihe omume n\'onwe gị site na menu ihe omume ọ bụla.</string>
+    <string name="brink_p12_create_smart_playlist">Mepụta ndepụta ọkpụkpọ nke amamihe</string>
+    <string name="brink_p12_filters_daily_limit">Nzacha na oke kwa ụbọchị</string>
+    <string name="brink_p12_custom_filters_daily_limit">Nzacha ahaziri ahazi na oke kwa ụbọchị</string>
+    <string name="brink_p12_auto_add_front">Ihe omume ọhụrụ na-aga n\'ihu Na-esote.</string>
+    <string name="brink_p12_auto_add_end">Ihe omume ọhụrụ na-aga na njedebe Na-esote.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ịgbanye nke a na-amalite site na ihe omume kacha ọhụrụ dị, wee tinye ntọhapụ ndị ga-abịa.</string>
+    <string name="brink_p12_episode_filters">Nzacha ihe omume</string>
+    <string name="brink_p12_any_length">Ogologo ọ bụla</string>
+    <string name="brink_p12_unknown_length_passes">Ihe omume amaghị ogologo ha na-agafe nzacha ogologo.</string>
+    <string name="brink_p12_minimum_length">Ogologo kacha nta</string>
+    <string name="brink_p12_maximum_length">Ogologo kacha ukwuu</string>
+    <string name="brink_p12_episode_title">Aha ihe omume</string>
+    <string name="brink_p12_title_includes">Aha nwere</string>
+    <string name="brink_p12_title_excludes">Aha enweghị</string>
+    <string name="brink_p12_any_of_these_words">Okwu ọ bụla n\'ime ndị a</string>
+    <string name="brink_p12_none_of_these_words">Ọ dịghị otu n\'ime okwu ndị a</string>
+    <string name="brink_p12_daily_queue_limit">Oke ahịrị kwa ụbọchị</string>
+    <string name="brink_p12_daily_limit_footer">Na-agụ ntinye akpaghị aka site na ihe ngosi a na ngwaọrụ a. Ịkpọ ma ọ bụ iwepụ ihe omume anaghị ahapụ ohere. Na-amalitegharị n\'etiti abalị.</string>
+    <string name="brink_p12_filters_future_only">Mgbanwe na-emetụta ntọhapụ ndị ga-abịa. A gaghị etinye ọzọ ihe omume a wụfere ugbu a.</string>
+    <string name="brink_p12_reset_filters">Tọgharịa nzacha</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">Nkeji %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d kwa ụbọchị</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Ebudatara n\'onwe ya</string>
+    <string name="brink_p12_download_settings">Ntọala nbudata</string>
+    <string name="brink_p12_library_search_catalog">Chọọ katalọgụ podcast site n\'otu okwu ahụ.</string>
+    <string name="brink_p12_search_all_podcasts">Chọọ podcast niile</string>
+    <string name="brink_p12_search_your_library">Chọọ ọbá akwụkwọ gị</string>
+    <string name="brink_p12_following_status">Na-eso. %1$s</string>
+    <string name="brink_p12_alerts_on">Ọkwa ihe omume ọhụrụ gbanyere.</string>
+    <string name="brink_p12_alerts_off">Ọkwa ihe omume ọhụrụ gbanyụrụ.</string>
+    <string name="brink_p12_alerts_allow">Kwe ka ngosi ọkwa nweta ọkwa ihe omume ọhụrụ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Edobere oge ụra maka nkeji %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Edobere oge ụra maka njedebe ihe omume %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Edobere oge ụra maka njedebe isi %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Agbatịrị oge ụra site na nkeji %d</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Oge ụra gbanyụrụ</string>
+    <string name="brink_p12_now_playing_label">Na-akpọ ugbu a: %1$s, site na %2$s</string>
+    <string name="brink_p12_open_full_player">mepee ihe ọkpụkpọ zuru ezu</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Ebugara n\'ọnọdụ %1$d n\'ime %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">site na YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Ọnụọgụ ihe omume kacha na Na-esote</string>
+    <string name="brink_podcast_settings_archive_help">Chekwaa ndị na-adịghị arụ ọrụ na-agụ oge kemgbe a kpọrọ, budata ma ọ bụ nyochaa ihe omume ikpeazụ. Debe ndị kachasị ọhụrụ na-echekwa ihe omume ochie karịrị ọnụọgụ ahụ n\'ebe nchekwa, ma na-edebe ihe omume dị ugbu a, Na-esote na ibe akara.</string>
+    <string name="brink_p12_sleep_set_this_episode">Edobere oge ụra maka njedebe ihe omume 1</string>
+    <string name="brink_p12_sleep_set_this_chapter">Edobere oge ụra maka njedebe isi 1</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Seuraava julkaisu</string>
+    <string name="brink_inbox_release_time_unconfirmed">Tänään · aika vahvistamatta</string>
+    <string name="brink_inbox_release_today_around">Odotettavissa noin %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Yleensä klo %1$s mennessä</string>
+</resources>

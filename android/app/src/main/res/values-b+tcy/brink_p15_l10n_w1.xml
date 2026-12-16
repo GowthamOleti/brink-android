@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ಸುರುವಾತ್</string>
+    <string name="brink_p15_open_brink_to">Brink ತೆರೆನಗ ತೋಜುನ ಪುಟ</string>
+    <string name="brink_p15_open_brink_to_help">Brink ತೆರೆನಗ ಈರ್ ಸುರುಕು ತೂಪಿನ ಪುಟನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_page_inbox">ಇನ್ಬಾಕ್ಸ್</string>
+    <string name="brink_p15_page_library">ಲೈಬ್ರೆರಿ</string>
+    <string name="brink_p15_page_search">ನಾಡುನು</string>
+    <string name="brink_p15_inbox_search">ಪೊಸ ಎಪಿಸೋಡ್‌ಲೆನ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_p15_inbox_no_matches">ಒವ್ವೇ ಹೊಂದಾಣಿಕೆ ಇಜ್ಜಿ</string>
+    <string name="brink_p15_inbox_no_matches_body">ಬೇತೆ ಶೀರ್ಷಿಕೆ, ಶೋ ಅತ್ತ್ಂಡ ಎಪಿಸೋಡ್ ವಿವರಣೆದ ಒಂಜಿ ಪದನ್ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_inbox_caught_up">ಮಾತಾ ತೂಯಾಂಡ್</string>
+    <string name="brink_p15_inbox_caught_up_body">ಈರ್ ಕ್ಯೂಗ್ ಸೇರಾಯಿನ, ಮುಗಿಪಾಯಿನ ಅತ್ತ್ಂಡ ಸಂಗ್ರಹ ಮಲ್ತಿನ ಎಪಿಸೋಡ್‌ಲು ಇನ್ಬಾಕ್ಸ್‌ಡ್ದ್ ಪೋಪುಂಡು. ಅಪ್ ನೆಕ್ಸ್ಟ್, ಆಲಿಪ್ಪುನ ಇತಿಹಾಸ ಅತ್ತ್ಂಡ ಸಂಗ್ರಹಡ್ ತೂಲೆ.</string>
+    <string name="brink_p15_inbox_check_new">ಪೊಸ ಎಪಿಸೋಡ್‌ಲೆನ್ ತನಿಖೆ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_inbox_heading_tip">ಒಂಜಿ ಶೀರ್ಷಿಕೆದ ಎಪಿಸೋಡ್‌ಲೆನ್ ಮಡಿಪುನೆಗ್ ಅತ್ತ್ಂಡ ಬುಡಿಪುನೆಗ್ ಆ ಶೀರ್ಷಿಕೆನ್ ಒತ್ತುಲೆ.</string>
+    <string name="brink_p15_pill_show_first">ಸುರುಕು ದೀಲೆ</string>
+    <string name="brink_p15_pill_open_here">ಇನ್ಬಾಕ್ಸ್‌ನ್ ಈ ಫಿಲ್ಟರ್‌ಡ್ ಸುರು ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_pill_hide">ಫಿಲ್ಟರ್‌ನ್ ಮರೆಮಾಚೊಡು</string>
+    <string name="brink_p15_group_collapsed">ಮಡಿತ್‌ಂಡ್</string>
+    <string name="brink_p15_group_expanded">ಬುಡಿತ್‌ಂಡ್</string>
+    <string name="brink_p15_group_by_genre">ಪ್ರಕಾರೊದ ಲೆಕ್ಕೊಡು</string>
+    <string name="brink_p15_group_other">ಬೇತೆ</string>
+    <string name="brink_p15_episodes_per_show">ಪ್ರತಿ ಶೋಗ್ ಎಪಿಸೋಡ್‌ಲು</string>
+    <string name="brink_p15_home_layout">ಮುಖಪುಟದ ವಿನ್ಯಾಸ</string>
+    <string name="brink_p15_home_standard">ಪ್ರಮಾಣಿತ</string>
+    <string name="brink_p15_home_simple">ಸರಳ</string>
+    <string name="brink_p15_home_standard_help">ಕ್ಯಾರೊಸೆಲ್ ಬೊಕ್ಕ ಈರ್ ಆಯ್ಕೆ ಮಲ್ತಿನ ಮುಖಪುಟ ವಿಭಾಗೊಲೆಡ್ದ್ ಸುರು ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_home_simple_help">ಆಲಿಪ್ಪುನೆನ್ ಮುಂದುವರಿಸಲೆ ಬೊಕ್ಕ ಇರೆನ ಇನ್ಬಾಕ್ಸ್‌ಡ್ದ್ ಸುರು ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_home_simple_inbox_help">ನೇರೊ ಇರೆನ ಇನ್ಬಾಕ್ಸ್‌ನ್ ತೆರೆಲೆ.</string>
+    <string name="brink_p15_expected_card">ನಿರೀಕ್ಷಿತ ಬಿಡುಗಡೆಲು</string>
+    <string name="brink_p15_expected_card_help">ಇನಿ ಒವ್ವು ಶೋಲು ಬರೊಡು ಪಂದ್ ತೋಜಾವುನ ಕಾರ್ಡ್. ಪೂರ್ತಿ ವೇಳಾಪಟ್ಟಿ ಇನ್ಬಾಕ್ಸ್ ಮೆನುಡೇ ಉಪ್ಪುಂಡು.</string>
+    <string name="brink_p15_carousel_source">ಕ್ಯಾರೊಸೆಲ್‌ಡ್ ತೋಜಾವುನವು</string>
+    <string name="brink_p15_carousel_cards">ಕಾರ್ಡ್‌ಲು</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d ಕಾರ್ಡ್</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ಪೊಸ ಎಪಿಸೋಡ್‌ಲು</string>
+    <string name="brink_p15_carousel_starred">ಈರ್ ಸ್ಟಾರ್ ಮಲ್ತಿನ ಶೋಲೆಡ್ದ್</string>
+    <string name="brink_p15_carousel_new_help">ಈರ್ ಫಾಲೋ ಮಲ್ಪುನ ಶೋಲೆಡ್ದ್ ಬತ್ತಿನ ಮಾತ ಪೊಸತ್.</string>
+    <string name="brink_p15_carousel_up_next_help">ಈರ್ ಕ್ಯೂಗ್ ಸೇರಾಯಿನ ಎಪಿಸೋಡ್‌ಲು, ಪ್ಲೇ ಕ್ರಮೊಡು.</string>
+    <string name="brink_p15_carousel_starred_help">ಈರ್ ಮಸ್ತ್ ಕೇನುನ ಶೋಲೆಡ್ದ್ ಪೊಸ ಎಪಿಸೋಡ್‌ಲು.</string>
+    <string name="brink_p15_carousel_empty_new">ಇತ್ತೆ ಪೊಸತ್ ಒವ್ವುಲಾ ಇಜ್ಜಿ</string>
+    <string name="brink_p15_carousel_empty_new_body">ಒಂಜಿ ಶೋನ್ ಫಾಲೋ ಮಲ್ಪುಲೆ, ಅಯಿತ ಪೊಸ ಎಪಿಸೋಡ್‌ಲು ಪ್ಲೇ ಮಲ್ಪೆರೆ ತಯಾರಾದ್ ಮುಲ್ಪ ತೋಜುಂಡು.</string>
+    <string name="brink_p15_carousel_empty_up_next">ನನಲಾ ಒವ್ವುಲಾ ಕ್ಯೂಡ್ ಇಜ್ಜಿ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ಇರೆನ ಕ್ಯೂಗ್ ಒಂಜಿ ಎಪಿಸೋಡ್ ಸೇರಾಲೆ, ಅವು ಮುಲ್ಪ ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.</string>
+    <string name="brink_p15_carousel_empty_starred">ನನಲಾ ಇಷ್ಟದವು ಇಜ್ಜಿ</string>
+    <string name="brink_p15_carousel_empty_starred_body">ಒಂಜಿ ಶೋನ್ ಕೊಂಚ ಸಮಯ ಕೇನುಲೆ, ಅಯಿತ ಪೊಸ ಎಪಿಸೋಡ್‌ಲು ಈ ಕ್ಯಾರೊಸೆಲ್‌ಡ್ ಸುರುಕು ಬರ್ಪುಂಡು.</string>
+    <string name="brink_p15_carousel_show_new">ಪೊಸ ಎಪಿಸೋಡ್‌ಲೆನ್ ತೋಜಾಲೆ</string>
+    <string name="brink_p15_auto_added_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್‌ಗ್ ತನ್ನಾತೆಗೆ ಸೇರಾಯಿನ</string>
+    <string name="brink_p15_releases_stale">ಬಿಡುಗಡೆದ ಮಾಹಿತಿ ಪರತ್ ಆದುಪ್ಪು</string>
+    <string name="brink_p15_releases_stale_body">ಅಕೇರಿಗ್ ಅಪ್‌ಡೇಟ್ ಆಯಿನಿ: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">ಎಡತ್ತ ಬದಿಗ್ ಪೂರ್ತಿ ಸ್ವೈಪ್</string>
+    <string name="brink_p15_show_limits">ಶೋ ಮಿತಿಲು</string>
+    <string name="brink_p15_show_limits_help">ಒಂಜಿ ಶೋಗ್ ದಿನೊಗು ಅಯಿತ್ತೇ ಎಪಿಸೋಡ್ ಸಂಖ್ಯೆನ್ ಕೊರ್ಲೆ.</string>
+    <string name="brink_p15_search_followed_shows">ಫಾಲೋ ಮಲ್ಪುನ ಶೋಲೆನ್ ನಾಡ್ಲೆ</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d ಶೋಲೆಗ್ ಅಯಿತ್ತೇ ಮಿತಿ ಉಂಡು</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ಪೂರ್ತಿ ಸ್ವೈಪ್ ಅಕೇರಿದ ಕ್ರಿಯೆನ್ ಮಲ್ಪುಂಡು. ಬಲತ್ತ ಬದಿಗ್ ಸ್ವೈಪ್ ಮಲ್ತ್ಂಡ ಎಪಿಸೋಡ್ ಕ್ಯೂಗ್ ಸೇರುಂಡು; ಎಡತ್ತ ಬದಿಗ್ ಸ್ವೈಪ್ ಮಲ್ತ್ಂಡ ಅವು ಸಂಗ್ರಹ ಆಪುಂಡು ಅತ್ತ್ಂಡ ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಆಪುಂಡು.</string>
+    <string name="brink_p15_your_schedule">ಇರೆನ ವೇಳಾಪಟ್ಟಿ</string>
+    <string name="brink_p15_good_morning">ಶುಭೋದಯ</string>
+    <string name="brink_p15_good_afternoon">ಶುಭ ಮಧ್ಯಾಹ್ನ</string>
+    <string name="brink_p15_good_evening">ಶುಭ ಸಂಜೆ</string>
+    <string name="brink_p15_tomorrow">ಎಲ್ಲೆ</string>
+    <string name="brink_p15_next_hour">ಬರ್ಪಿನ ಒಂಜಿ ಗಂಟೆಡ್</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">ಬರ್ಪಿನ %d ಗಂಟೆಡ್</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">ಇನಿ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬಿಡುಗಡೆ ಆಪುಂಡು — %2$d ಆಂಡಲೇ ಬತ್ತ್ಂಡ್, %3$d %4$s ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">ಇನಿ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬಿಡುಗಡೆ ಆಪುಂಡು — %2$d ಆಂಡಲೇ ಬತ್ತ್ಂಡ್, %3$d ನನಲಾ ಬರೊಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">ಇನಿ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು — ನನಲಾ ಒವ್ವುಲಾ ಬತ್ತಿಜಿ, %2$s ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">ಇನಿ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು — ನನಲಾ ಒವ್ವುಲಾ ಬತ್ತಿಜಿ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">ಇನಿ ನಿರೀಕ್ಷೆ ಇತ್ತಿನ %1$d ಎಪಿಸೋಡ್ ಮಾತಾ ಆಂಡಲೇ ಬತ್ತ್ಂಡ್.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">ಎಲ್ಲೆ ಸುಮಾರ್ %2$s ಡ್ದ್ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">ಎಲ್ಲೆ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s ಸುಮಾರ್ %3$s ಡ್ದ್ ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s ಇರೆಗ್ %1$d ಎಪಿಸೋಡ್ ಬರ್ಪಿನ ನಿರೀಕ್ಷೆ ಉಂಡು.</item>
+    </plurals>
+    <string name="brink_p15_now">ಇತ್ತೆ · %1$s</string>
+    <string name="brink_p15_delayed">ತಡವಾಂಡ್</string>
+    <string name="brink_p15_new_daily">ದಿನಾಲಾ ಪೊಸ ಎಪಿಸೋಡ್‌ಲು</string>
+    <string name="brink_p15_usually_drops">ಸಾಮಾನ್ಯವಾದ್ %1$s ಬಿಡುಗಡೆ ಆಪುಂಡು</string>
+    <string name="brink_p15_surprise_drop">ಅನಿರೀಕ್ಷಿತ ಬಿಡುಗಡೆ</string>
+    <string name="brink_p15_back_after">%1$s ವಿರಾಮದ ಬೊಕ್ಕ ಪಿರ ಬತ್ತ್ಂಡ್</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d ದಿನ</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d ತಿಂಗೊಲು</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d ವರ್ಸ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ಒವ್ವುಲಾ ನಿರೀಕ್ಷೆ ಇಜ್ಜಿ</string>
+    <string name="brink_p15_nothing_expected_on">ಈರ್ ಫಾಲೋ ಮಲ್ಪುನ ಒವ್ವೇ ಶೋ ಸಾಮಾನ್ಯವಾದ್ %1$s ಬಿಡುಗಡೆ ಆಪುಜಿ.</string>
+    <string name="brink_p15_cadence_daily">ದಿನಾಲಾ</string>
+    <string name="brink_p15_cadence_every">ಪ್ರತಿ %1$s</string>
+    <string name="brink_p15_cadence_weekly">ವಾರೊಗೊರ</string>
+    <string name="brink_p15_cadence_biweekly">ರಡ್ಡ್ ವಾರೊಗೊರ</string>
+    <string name="brink_p15_cadence_monthly">ತಿಂಗೊಲುಗೊರ</string>
+    <string name="brink_p15_cadence_occasional">ಅಪಗಪಗ</string>
+    <string name="brink_p15_mark_as_played">ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_mark_at_the_end">ಅಕೇರಿಡ್</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d ನಿಮಿಷ ಬಾಕಿ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">%d ನಿಮಿಷ ಬಾಕಿ ಇಪ್ಪುನಗನೇ ಮುಗಿಂಡ್ ಪಂದ್ ಲೆಕ್ಕ ಮಲ್ಪುಲೆ, ಅಂಚಾದ್ ಅಕೇರಿದ ಭಾಗೊಲೆಡ್ದಾದ್ ಎಪಿಸೋಡ್ ಅಪೂರ್ಣ ಆದ್ ಉಪ್ಪುಜಿ. ವಿರಾಮ ಏಪೊಲಾ ಲೆಕ್ಕೊಗು ಬರ್ಪುಜಿ. 10 ನಿಮಿಷೊಗು ಕಮ್ಮಿ ಇತ್ತ್ಂಡ, 90%% ಪ್ಲೇ ಆಂಡ ಸಾಕು.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">ಪೂರ್ತಿ ಅಕೇರಿಡ್ ಮಾತ್ರ ಮುಗಿಂಡ್ ಪಂದ್ ಲೆಕ್ಕ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_rewind_on_resume">ಮುಂದುವರಿಪುನಗ ಪಿರ ಪೋಲೆ</string>
+    <string name="brink_p15_rewind_on_resume_help">ಈರ್ ಕೊಂಚ ಸಮಯ ದೂರ ಇತ್ತಿನ ಬೊಕ್ಕ, ಸಂದರ್ಭ ನೆನಪಾಪುನೆಗ್ ಕೊಂಚ ಆಡಿಯೊನ್ ಪಿರ ಪ್ಲೇ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_rewind_amounts_footer">ಎಂಚಿನಾತ್ ಪಿರ ಪ್ಲೇ ಆಪುಂಡು ಪನ್ಪಿನವು ಈರ್ ಎಂಚಿನಾತ್ ಸಮಯ ವಿರಾಮ ಮಲ್ತರ್ ಪನ್ಪಿನೆನ್ ಹೊಂದೊಂದುಂಡು.</string>
+    <string name="brink_p15_rewind_right_away">ಕೂಡಲೇ</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 ನಿಮಿಷದ ಬೊಕ್ಕ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 ಗಂಟೆಡ್ದ್ ಮಸ್ತ್</string>
+    <string name="brink_p15_rewind_none">ಒವ್ವುಲಾ ಇಜ್ಜಿ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d ಸೆಕೆಂಡ್</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d ನಿಮಿಷ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink ಡ್ ಪೊಸ ಎಪಿಸೋಡ್ ಸುರು ಮಲ್ಪುನಗ ಪೂರ್ತಿ ಪ್ಲೇಯರ್‌ನ್ ತೋಜಾಲೆ.</string>
+    <string name="brink_p15_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್‌ಲು</string>
+    <string name="brink_p15_one_tap_bookmark">ಒಂಜೇ ಒತ್ತುಡು ಬುಕ್‌ಮಾರ್ಕ್</string>
+    <string name="brink_p15_one_tap_bookmark_help">ಪ್ಲೇಯರ್‌ಡ್ ಬುಕ್‌ಮಾರ್ಕ್ ಒತ್ತಿನ ಕೂಡಲೇ ಬುಕ್‌ಮಾರ್ಕ್ ಸೇವ್ ಮಲ್ಪುಲೆ. ಟಿಪ್ಪಣಿ ಸೇರಾಯೆರೆ ಬಟನ್‌ನ್ ಒತ್ತುದು ಪತ್ತ್‌ಲೆ.</string>
+    <string name="brink_p15_bookmark_chime">ಬುಕ್‌ಮಾರ್ಕ್ ಸದ್ದ್</string>
+    <string name="brink_p15_bookmark_chime_help">ಬುಕ್‌ಮಾರ್ಕ್ ಸೇವ್ ಆಪುನಗ ಪ್ರತಿ ಸರ್ತಿ ಒಂಜಿ ಎಲ್ಯ ಸದ್ದ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p15_bookmark_saved">ಬುಕ್‌ಮಾರ್ಕ್ ಸೇವ್ ಆಂಡ್</string>
+    <string name="brink_p15_bookmark_with_note">ಟಿಪ್ಪಣಿದೊಟ್ಟುಗು ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಾಲೆ</string>
+    <string name="brink_p15_download_upcoming">ಬರ್ಪಿನ ಎಪಿಸೋಡ್‌ಲೆನ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_no_upcoming_downloads">ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪೊಡಾಯಿನ ಬರ್ಪಿನ ಎಪಿಸೋಡ್‌ಲು ಇಜ್ಜಿ.</string>
+    <string name="brink_p15_mark_up_next_played">ಅಪ್ ನೆಕ್ಸ್ಟ್‌ನ್ ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_mark_up_next_played_title">ಅಪ್ ನೆಕ್ಸ್ಟ್‌ನ್ ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪೊಡೆ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">ಕಾತೊಂದುಪ್ಪುನ %d ಎಪಿಸೋಡ್ ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಆದ್ ಅಪ್ ನೆಕ್ಸ್ಟ್‌ಡ್ದ್ ಪೋಪುಂಡು. ಅಪ್ ನೆಕ್ಸ್ಟ್ ಇತಿಹಾಸಡ್ದ್ ಕ್ರಮನ್ ಪಿರ ತರೊಲಿ.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ಮಾತಾ ಕೇಂಡಿನ ಪನ್ಪಿನ ಗುರ್ತ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s ವೇಗೊಡು</string>
+    <string name="brink_p15_history_search">ಎಪಿಸೋಡ್ ಬೊಕ್ಕ ಶೋಲೆನ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_p15_history_all">ಮಾತ</string>
+    <string name="brink_p15_history_in_progress">ಪ್ರಗತಿಡ್ ಉಂಡು</string>
+    <string name="brink_p15_history_played">ಪ್ಲೇ ಆಯಿನವು</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ಅಜಪ್ಪುನು</string>
+    <string name="brink_p15_history_sort_recent">ಪೊಸತ್ ಸುರುಕು</string>
+    <string name="brink_p15_history_sort_oldest">ಪರತ್ ಸುರುಕು</string>
+    <string name="brink_p15_history_sort_show">ಶೋದ ಪುದರ್</string>
+    <string name="brink_p15_history_sort_length">ಎಪಿಸೋಡ್‌ದ ಉದ್ದ</string>
+    <string name="brink_p15_history_this_week">ಈ ವಾರೊಡು ದುಂಬು</string>
+    <string name="brink_p15_history_this_month">ಈ ತಿಂಗೊಲು</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ಕೇಂಡರ್</string>
+    <string name="brink_p15_history_none_in_progress">ಪ್ರಗತಿಡ್ ಉಪ್ಪುನ ಎಪಿಸೋಡ್‌ಲು ಇಜ್ಜಿ</string>
+    <string name="brink_p15_history_none_played">ಪ್ಲೇ ಆಯಿನ ಎಪಿಸೋಡ್‌ಲು ಇಜ್ಜಿ</string>
+    <string name="brink_p15_history_show_all">ಮಾತಾ ತೋಜಾಲೆ</string>
+    <string name="brink_p15_history_remove_selected">ಇತಿಹಾಸಡ್ದ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</string>
+    <string name="brink_p15_history_remove_detail">ಸೇವ್ ಮಲ್ತಿನ ಜಾಗೆಲು, ಪ್ಲೇ ಗುರ್ತೊಲು ಬೊಕ್ಕ ಆಲಿಪ್ಪುನ ಅಂಕಿಅಂಶೊಲು ಅಂಚನೇ ಉಪ್ಪುಂಡು.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">%d ಎಪಿಸೋಡ್‌ನ್ ಇತಿಹಾಸಡ್ದ್ ದೆತ್ತ್ ಪಾಡೊಡೆ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">%d ಎಪಿಸೋಡ್ ದೆತ್ತ್ ಪಾಡ್ಲೆ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ಇಂಚಿನ ಚಟುವಟಿಕೆ</string>
+    <string name="brink_p15_stats_share">ಅಂಕಿಅಂಶೊಲೆನ್ ಪಟ್ಟುಲೆ</string>
+    <string name="brink_p15_privacy_permissions">Android ಸೆಟ್ಟಿಂಗ್‌ಡ್ Brink ಅನುಮತಿಲು</string>
+    <string name="brink_p15_privacy_permissions_detail">ಅಧಿಸೂಚನೆಲು, ಸಂಗ್ರಹಣೆ ಬೊಕ್ಕ ಬೇತೆ ಪ್ರವೇಶ</string>
+    <string name="brink_p15_privacy_how_title">Brink ಡೇಟಾನ್ ಎಂಚ ನಿರ್ವಹಣೆ ಮಲ್ಪುಂಡು</string>
+    <string name="brink_p15_privacy_no_tracking">ಆ್ಯಪ್‌ಲೆಡ್ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಜ್ಜಿ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">ಬೇತೆ ಕಂಪೆನಿಲೆನ ಆ್ಯಪ್ ಅತ್ತ್ಂಡ ವೆಬ್‌ಸೈಟ್‌ಲೆಡ್ Brink ಇರೆನ್ ಟ್ರ್ಯಾಕ್ ಮಲ್ಪುಜಿ.</string>
+</resources>

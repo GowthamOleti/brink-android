@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">このビルドでは Google ライブラリの同期は利用できません。</string>
+    <string name="brink_car_sync_description">携帯電話と同じ Google アカウントを使用して、ポッドキャスト、プレイリスト、リスニングの進行状況を同期します。</string>
+    <string name="brink_car_opml_link">OPML ファイルへの HTTPS リンク</string>
+    <string name="brink_car_section_sync">ライブラリの同期</string>
+    <string name="brink_car_library_load_failed">ライブラリを開けませんでした。設定を閉じて、もう一度試してください。</string>
+    <string name="brink_car_search_no_results">「%1$s」に一致するポッドキャストはありません。</string>
+    <string name="brink_car_search_prompt">フォローするポッドキャストを検索します。</string>
+    <string name="brink_car_refresh_episodes">エピソードを更新する</string>
+    <string name="brink_car_library_empty">まだポッドキャストをフォローしていません。いくつか追加し、メディア画面から参照します。</string>
+    <string name="brink_car_speed">速度</string>
+    <string name="brink_car_trim_silence_detail">話し言葉の間を短くする</string>
+    <string name="brink_car_volume_boost">ボリュームブースト</string>
+    <string name="brink_car_volume_boost_detail">ロードノイズよりも大きな声</string>
+    <string name="brink_car_show_played">再生されたエピソードを表示する</string>
+    <string name="brink_car_show_played_detail">ポッドキャストを閲覧するときに再生されたエピソードを含める</string>
+    <string name="brink_car_metered_downloads">モバイルデータ通信でダウンロード</string>
+    <string name="brink_car_metered_downloads_detail">オフにすると、エピソードのダウンロードは Wi-Fi に維持されます</string>
+    <string name="brink_car_downloads_note">ダウンロードしたエピソードはメディア画面の [ライブラリ] → [ダウンロード] に表示され、接続がなくても再生できます。</string>
+    <string name="brink_car_notices">お知らせ</string>
+    <string name="brink_car_library_notices">%1$s通知</string>
+    <string name="brink_car_document_load_failed">このドキュメントをロードできませんでした。</string>
+    <string name="brink_car_about_version">車の瀬戸際 %1$s</string>
+    <string name="brink_car_about_guest">ゲストとして聴くか、ライブラリ同期で Google アカウントに接続します。</string>
+    <string name="brink_car_open_source_licences">オープンソースライセンス</string>
+</resources>

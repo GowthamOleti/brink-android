@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -14,13 +16,21 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import java.util.concurrent.atomic.AtomicBoolean
 
-internal enum class BrinkWidgetAction { PlayPause, Back, Forward }
+internal enum class BrinkWidgetAction { PlayPause, Back, Forward, Queue, Resume }
 internal object BrinkWidgetIntents {
     const val ACTION = "club.cred.brink.WIDGET_PLAYBACK"
     fun intent(context: Context, widgetId: Int, action: BrinkWidgetAction): Intent = Intent(context, BrinkWidgetActionReceiver::class.java)
-        .setAction(ACTION).setData(Uri.parse("brink-widget://control/$widgetId/${action.name}"))
+        .setAction(ACTION).setData("brink-widget://control/$widgetId/${action.name}".toUri())
     fun action(context: Context, widgetId: Int, action: BrinkWidgetAction): PendingIntent = PendingIntent.getBroadcast(context,
         widgetId, intent(context, widgetId, action), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    fun target(context: Context, widgetId: Int, action: BrinkWidgetAction, episodeId: String): PendingIntent {
+        val intent = intent(context, widgetId, action).apply {
+            data = data!!.buildUpon().appendQueryParameter("target", BrinkFeedParser.stableId(episodeId)).build()
+            putExtra("episode", episodeId)
+            putExtra("epoch", BrinkStorage.restoreEpoch())
+        }
+        return PendingIntent.getBroadcast(context, widgetId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
     @Suppress("UNUSED_PARAMETER")
     fun open(context: Context, widgetId: Int, episodeId: String?): PendingIntent = PendingIntent.getActivity(context,
         widgetId, BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.Player),
@@ -66,6 +76,13 @@ class BrinkWidgetActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val action = BrinkWidgetIntents.parse(intent) ?: return
         if (BrinkStorage.restoring) { BrinkPlayerWidgets.refresh(context); return }
+        val target = intent.getStringExtra("episode")
+        if (action == BrinkWidgetAction.Queue || action == BrinkWidgetAction.Resume) {
+            if (target.isNullOrBlank() || intent.getLongExtra("epoch", -1) != BrinkStorage.restoreEpoch()) {
+                BrinkPlayerWidgets.refresh(context)
+                return
+            }
+        }
         val lease = connections.acquire() ?: run { BrinkPlayerWidgets.refresh(context); return }
         val pending = try { goAsync() } catch (_: Exception) { lease.close(); return }
         val main = Handler(Looper.getMainLooper())
@@ -97,9 +114,19 @@ class BrinkWidgetActionReceiver : BroadcastReceiver() {
             if (!BrinkWidgetCommandPolicy.valid(epoch)) { finish(false); return@addListener }
             try {
                 val player = future.get().also { controller = it }
+                if (action == BrinkWidgetAction.Queue) {
+                    val result = player.sendCustomCommand(BrinkEpisodeCommands.command,
+                        BrinkEpisodeCommands.args(BrinkEpisodeCommand.PlayQueued, target, epoch))
+                    result.addListener({
+                        finish(runCatching { result.get().resultCode < 0 }.getOrDefault(true))
+                    }, ContextCompat.getMainExecutor(context))
+                    return@addListener
+                }
                 val pause = BrinkWidgetCommandPolicy.shouldPause(player.playWhenReady, player.playbackState, player.playerError != null)
                 val initial = player.currentPosition
                 fun acknowledged(): Boolean = when (action) {
+                    BrinkWidgetAction.Queue -> false
+                    BrinkWidgetAction.Resume -> player.playWhenReady && player.currentMediaItem?.mediaId == target
                     BrinkWidgetAction.PlayPause -> if (pause) !player.playWhenReady
                         else BrinkWidgetCommandPolicy.readyAfterPlay(player.currentMediaItem != null, player.playWhenReady)
                     BrinkWidgetAction.Back -> player.currentPosition != initial || initial == 0L
@@ -113,6 +140,11 @@ class BrinkWidgetActionReceiver : BroadcastReceiver() {
                     }
                 }.also(player::addListener)
                 when (action) {
+                    BrinkWidgetAction.Queue -> Unit
+                    BrinkWidgetAction.Resume -> {
+                        if (player.currentMediaItem?.mediaId != target) { finish(false); return@addListener }
+                        player.play()
+                    }
                     BrinkWidgetAction.PlayPause -> {
                         if (!player.isCommandAvailable(Player.COMMAND_PLAY_PAUSE)) { finish(true); return@addListener }
                         if (pause) player.pause() else {

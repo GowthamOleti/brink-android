@@ -19,6 +19,8 @@ import androidx.work.WorkerParameters
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import java.io.IOException
+import club.cred.brink.BrinkLiveChannel
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.UUID
 import java.security.KeyStore
@@ -56,8 +58,12 @@ internal object BrinkWatchCloud {
         val device = withContext(Dispatchers.IO) { deviceID(activity) }
         val nonce = request("POST", "/v1/auth/google/challenge").getString("nonce")
         val option = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_SYNC_CLIENT_ID).setNonce(nonce).build()
-        val credential = CredentialManager.create(activity).getCredential(activity,
-            GetCredentialRequest.Builder().addCredentialOption(option).build()).credential
+        val credential = try {
+            CredentialManager.create(activity).getCredential(activity,
+                GetCredentialRequest.Builder().addCredentialOption(option).build()).credential
+        } catch (missing: androidx.credentials.exceptions.NoCredentialException) {
+            throw IllegalStateException(activity.getString(R.string.brink_watch_cloud_sign_in_error), missing)
+        }
         require(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
         val token = GoogleIdTokenCredential.createFrom(credential.data).idToken
         val session = request("POST", "/v1/auth/google", body = JSONObject()
@@ -80,15 +86,28 @@ internal object BrinkWatchCloud {
             throw failure
         }
         mutableStatus.value = WatchCloudStatus.Waiting
+        BrinkLiveChannel.credentialsChanged()
         install(activity)
         syncNow(activity)
     }
 
     fun install(context: Context) {
-        if (!connected(context)) return
-        val work = PeriodicWorkRequestBuilder<BrinkWatchCloudWorker>(30, TimeUnit.MINUTES)
-            .setConstraints(network).build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP, work)
+        WorkManager.getInstance(context).cancelUniqueWork(PERIODIC)
+    }
+
+    var checkpoint: (() -> Unit)? = null
+
+    suspend fun listen(context: Context) {
+        val app = context.applicationContext
+        BrinkLiveChannel.hold(app, token = {
+            load(app)?.takeIf { it.expiresAt > Instant.now() }?.token
+        }) { joined ->
+            if (joined) {
+                checkpoint?.invoke()
+                (app as BrinkWatchApplication).checkpoints.launch {}.join()
+            }
+            sync(app)
+        }
     }
 
     fun changed(context: Context) {
@@ -100,6 +119,7 @@ internal object BrinkWatchCloud {
 
     fun syncNow(context: Context) {
         if (!connected(context)) return
+        BrinkLiveChannel.edited()
         val work = OneTimeWorkRequestBuilder<BrinkWatchCloudWorker>().setConstraints(network).build()
         WorkManager.getInstance(context).enqueueUniqueWork(SOON, ExistingWorkPolicy.REPLACE, work)
     }
@@ -108,7 +128,7 @@ internal object BrinkWatchCloud {
         val session = mutex.withLock {
             val saved = withContext(Dispatchers.IO) {
                 val existing = runCatching { load(context) }.getOrNull()
-                check(preferences(context).edit().remove("session").commit()) { "Could not disconnect library sync." }
+                check(preferences(context).commitChanges { remove("session") }) { "Could not disconnect library sync." }
                 existing
             }
             WorkManager.getInstance(context).apply {
@@ -118,6 +138,7 @@ internal object BrinkWatchCloud {
             mutableStatus.value = WatchCloudStatus.Off
             saved
         }
+        BrinkLiveChannel.credentialsChanged()
         if (session != null) runCatching { request("POST", "/v1/auth/revoke", session.token) }
     }
 
@@ -196,7 +217,7 @@ internal object BrinkWatchCloud {
     private fun deviceID(context: Context): String {
         val prefs = preferences(context)
         return prefs.getString("device", null) ?: UUID.randomUUID().toString().also {
-            check(prefs.edit().putString("device", it).commit())
+            check(prefs.commitChanges { putString("device", it) })
         }
     }
 
@@ -213,7 +234,7 @@ internal object BrinkWatchCloud {
     private fun save(context: Context, document: JSONObject) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
         val encrypted = cipher.iv + cipher.doFinal(document.toString().toByteArray())
-        check(preferences(context).edit().putString("session", Base64.encodeToString(encrypted, Base64.NO_WRAP)).commit())
+        check(preferences(context).commitChanges { putString("session", Base64.encodeToString(encrypted, Base64.NO_WRAP)) })
     }
 
     private fun load(context: Context): Session? {
@@ -235,3 +256,9 @@ internal enum class WatchCloudStatus { Off, Waiting, Syncing, Synced, Reconnect,
 class BrinkWatchCloudWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result = if (BrinkWatchCloud.sync(applicationContext)) Result.retry() else Result.success()
 }
+
+// Sign-in and disconnect must observe a failed durable write.
+@android.annotation.SuppressLint("UseKtx")
+private inline fun android.content.SharedPreferences.commitChanges(
+    change: android.content.SharedPreferences.Editor.() -> Unit
+): Boolean = edit().apply(change).commit()

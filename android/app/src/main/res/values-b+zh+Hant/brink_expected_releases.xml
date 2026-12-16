@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">下一次更新</string>
+    <string name="brink_inbox_release_time_unconfirmed">今天 · 時間未確定</string>
+    <string name="brink_inbox_release_today_around">預計%1$s左右</string>
+    <string name="brink_inbox_release_usually_out_by">通常在 %1$s 前</string>
+</resources>

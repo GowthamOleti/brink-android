@@ -10,10 +10,10 @@
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">所有播客</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">外观</string>
     <string name="brink_ui_archive_66f480" formatted="false">存档</string>
-    <string name="brink_ui_archive_episode_c9b729" formatted="false">存档剧集？</string>
-    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">存档非活动剧集</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">要归档单集吗？</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">归档长期未播放的单集</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">将已播放的剧集存档</string>
-    <string name="brink_ui_auto_archive_eca6b8" formatted="false">自动存档</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">自动归档</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">自动下载</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">自动播放</string>
     <string name="brink_ui_back_76900f" formatted="false">返回</string>
@@ -39,11 +39,11 @@
     <string name="brink_ui_download_d6eafe" formatted="false">下载</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">下载</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">持续周期</string>
-    <string name="brink_ui_episode_details_8476bd" formatted="false">剧集详情</string>
-    <string name="brink_ui_episode_limit_a8e22c" formatted="false">剧集限制</string>
-    <string name="brink_ui_episode_link_e94fca" formatted="false">剧集链接</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">单集详情</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">单集数量上限</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">单集链接</string>
     <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">剧集无法播放</string>
-    <string name="brink_ui_episodes_83f972" formatted="false">剧集</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">单集</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">修复下载程序</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">文件夹名称</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">文件夹</string>
@@ -56,7 +56,7 @@
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">智能播放恢复</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">保持屏幕为唤醒状态</string>
     <string name="brink_ui_layout_a51190" formatted="false">布局</string>
-    <string name="brink_ui_manage_downloads_db077d" formatted="false">管理下载</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">管理下载内容</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">标记为已播放</string>
     <string name="brink_ui_mark_played_ec3643" formatted="false">标记为已播放</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">标记为未播放</string>
@@ -64,9 +64,9 @@
     <string name="brink_ui_more_d47d7c" formatted="false">更多</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">移动</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">名称</string>
-    <string name="brink_ui_new_episodes_de4d2c" formatted="false">新剧集</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">新单集</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">新建文件夹</string>
-    <string name="brink_ui_new_playlist_b5db70" formatted="false">新播放列表</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">新建播放列表</string>
     <string name="brink_ui_next_episode_a38c4e" formatted="false">下一集</string>
     <string name="brink_ui_no_results_a43619" formatted="false">无结果</string>
     <string name="brink_ui_none_dc937b" formatted="false">无</string>
@@ -74,10 +74,10 @@
     <string name="brink_ui_notifications_788011" formatted="false">通知</string>
     <string name="brink_ui_older_03281c" formatted="false">较旧</string>
     <string name="brink_ui_play_436e61" formatted="false">播放</string>
-    <string name="brink_ui_play_episode_b717b4" formatted="false">播放剧集</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">播放单集</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">最后播放</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">插播</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">通知时继续播放</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">收到通知时继续播放</string>
     <string name="brink_ui_playback_2db1db" formatted="false">播放</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">播放速度</string>
     <string name="brink_ui_played_900b1e" formatted="false">已播放</string>

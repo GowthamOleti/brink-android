@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Hjælpefunktioner</string>
+    <string name="brink_a11y_high_contrast">Øg kontrasten</string>
+    <string name="brink_a11y_high_contrast_help">Gør tekst og kanter klarere. Brug maksimal kontrast til transskriptioner.</string>
+    <string name="brink_a11y_bold_text">Fed tekst</string>
+    <string name="brink_a11y_bold_text_help">Brug tykkere bogstaver til overskrifter, etiketter og tekst.</string>
+    <string name="brink_a11y_manual_transcript">Rul udskrifter manuelt</string>
+    <string name="brink_a11y_manual_transcript_help">Behold din plads under lytning. Vælg \"Følg afspilningen\" for at skrollere automatisk igen.</string>
+    <string name="brink_a11y_extended_undo">Mere tid til at fortryde</string>
+    <string name="brink_a11y_extended_undo_help">Behold \"Annuller\" tilgængelig i mindst 30 sekunder.</string>
+    <string name="brink_a11y_system">Android-tilgængelighedsindstillinger</string>
+    <string name="brink_a11y_system_help">Juster tekststørrelse, forstørrelse, skærmlæsere og andre indstillinger.</string>
+    <string name="brink_a11y_time">%1$s af %2$s</string>
+</resources>

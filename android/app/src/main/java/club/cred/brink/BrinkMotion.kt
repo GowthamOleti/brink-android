@@ -110,7 +110,14 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: Bri
             val tabSwitch = initialState.route.startsWith("tab:") && targetState.route.startsWith("tab:")
             val enterOffset = if (tabSwitch) 0 else pageOffset * direction
             val exitOffset = backPreview.exitDirection(initialState.route)?.let { it * pageOffset } ?: -enterOffset
-            brinkPageSlide(enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
+            if (initialState.route.startsWith("show:") || targetState.route.startsWith("show:")) {
+                // Start both pages with the cover. Returning lists draw over the scaffold, so
+                // leaving the show opaque would tint their empty space until disposal.
+                val exit = if (initialState.route.startsWith("show:")) fadeOut(brinkShowMotion())
+                    else ExitTransition.KeepUntilTransitionsFinished
+                (fadeIn(brinkShowMotion()) togetherWith exit)
+                    .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
+            } else brinkPageSlide(enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
         }) { page ->
         // Every page always offers the shared scope and every cover always carries its key, so the cover that was tapped
         // has a measured position before its page starts leaving. Attaching it only once the transition began left the
@@ -181,6 +188,10 @@ internal class BrinkHeldSpec<T>(private val spec: FiniteAnimationSpec<T>, privat
     }
 }
 
+/** Page opacity, shared bounds and clipping follow the same non-overshooting curve in both directions. */
+internal fun <T> brinkShowMotion(holdMs: Int = PAGE_BUILD_HOLD_MS): FiniteAnimationSpec<T> =
+    BrinkHeldSpec(tween(350, easing = BrinkTransitionMotion.Emphasized), holdMs)
+
 private class BrinkSharedShowArtwork(val scope: SharedTransitionScope, val visibility: AnimatedVisibilityScope)
 private val LocalBrinkSharedShowArtwork = compositionLocalOf<BrinkSharedShowArtwork?> { null }
 
@@ -193,16 +204,14 @@ private val LocalBrinkSharedShowArtwork = compositionLocalOf<BrinkSharedShowArtw
 @Composable
 internal fun Modifier.brinkSharedShowArtwork(showId: String, restingCorner: Dp = 12.dp, flightCorner: Dp = 12.dp): Modifier {
     val artwork = LocalBrinkSharedShowArtwork.current ?: return this
-    val motion = MaterialTheme.motionScheme
-    val spatial = BrinkHeldSpec(motion.defaultSpatialSpec<Rect>(), PAGE_BUILD_HOLD_MS)
+    val spatial = remember { brinkShowMotion<Rect>() }
     val shared = with(artwork.scope) {
         Modifier.sharedElement(rememberSharedContentState(key = "show-cover:" + showId), artwork.visibility, boundsTransform = { _, _ -> spatial })
     }
     // Tiles keep their own rounded corners; only a cover whose resting shape differs (the full-bleed header) animates them,
     // so a page transition does not run a corner animation for every visible tile.
     if (restingCorner == flightCorner) return then(shared)
-    // The effects spring does not overshoot; a spatial one took the radius below zero, which Material rejects.
-    val corner by artwork.visibility.transition.animateDp(transitionSpec = { BrinkHeldSpec(motion.defaultEffectsSpec(), PAGE_BUILD_HOLD_MS) }, label = "Cover corner") {
+    val corner by artwork.visibility.transition.animateDp(transitionSpec = { brinkShowMotion() }, label = "Cover corner") {
         if (it == EnterExitState.Visible) restingCorner else flightCorner
     }
     return then(shared).clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
@@ -224,7 +233,7 @@ internal fun <T> BrinkSubpageTransition(
 ) {
     val saved = rememberSaveableStateHolder()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val constrained = rememberBrinkDeviceProfile().constrained
+    val constrained = rememberBrinkDeviceProfile().calmMotion
     val offset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
     AnimatedContent(targetState = target, modifier = modifier, label = label, transitionSpec = {
         val sign = (if (depth(targetState) >= depth(initialState)) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
@@ -240,9 +249,11 @@ internal fun <T> BrinkSubpageTransition(
  * and fade on the expressive springs instead of jumping. Scrolling is unaffected. Off on low-RAM phones.
  */
 @Composable
-internal fun androidx.compose.foundation.lazy.LazyItemScope.brinkAnimateItem(): Modifier {
-    if (rememberBrinkDeviceProfile().constrained) return Modifier
+internal fun Modifier.brinkAnimateItem(scope: androidx.compose.foundation.lazy.LazyItemScope): Modifier {
+    if (rememberBrinkDeviceProfile().calmMotion) return this
     val motion = MaterialTheme.motionScheme
-    return Modifier.animateItem(fadeInSpec = motion.defaultEffectsSpec(), placementSpec = motion.defaultSpatialSpec(),
-        fadeOutSpec = motion.defaultEffectsSpec())
+    return with(scope) {
+        this@brinkAnimateItem.animateItem(fadeInSpec = motion.defaultEffectsSpec(), placementSpec = motion.defaultSpatialSpec(),
+            fadeOutSpec = motion.defaultEffectsSpec())
+    }
 }

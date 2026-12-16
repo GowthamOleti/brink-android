@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Gweañ War-lerc\'h bepred zo enaouet. Dibabet e vez ar pennad da heul dre zegouezh.</string>
+    <string name="brink_p12_after_up_next_list">Goude War-lerc\'h: kenderc\'hel gant ar roll ho peus kroget ganti</string>
+    <string name="brink_p12_after_up_next_show">Goude War-lerc\'h: lenn emgefreek eus an abadenn-mañ mar bez tu</string>
+    <string name="brink_p12_after_up_next_stops">Goude War-lerc\'h: paouez a ra al lenn</string>
+    <string name="brink_p12_up_next_settings">Arventennoù War-lerc\'h</string>
+    <string name="brink_p12_shuffle_order_once">Meskañ an urzh ur wech</string>
+    <string name="brink_p12_auto_added">Ouzhpennet ent emgefreek</string>
+    <string name="brink_p12_manually_queued">Lakaet er roll gant an dorn</string>
+    <string name="brink_p12_not_downloaded">N\'eo ket pellgarget</string>
+    <string name="brink_p12_playlist_save_limit">Enrollit betek 1 000 pennad en ur roll-lenn.</string>
+    <string name="brink_p12_unliked">Tennet ar plijout</string>
+    <string name="brink_p12_manage_playlists">Merañ ar rolloù-lenn</string>
+    <string name="brink_p12_manage_playlists_hint">Stokit ur roll-lenn evit ouzhpennañ ar pennad-mañ. Stokit ur roll-lenn merket evit e dennañ kuit.</string>
+    <string name="brink_p12_removed_from_playlist">Tennet eus %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Kemm ebet enrollet. Gwiriit emañ ar pennad da gaout hag ez eus plas er roll-lenn.</string>
+    <string name="brink_p12_playlist_play_title">Penaos lenn ar roll-lenn-mañ?</string>
+    <string name="brink_p12_playlist_play_body">Lenn da heul ha Lenn e fin a ouzhpenn ar pennadoù a vank hepken hag a vir ho roll a-vremañ. Erlec\'hiañ a grog gant al lenn diouzhtu hag a denn kuit %1$s. Enrollet e vez ho roll kent en istor War-lerc\'h.</string>
+    <string name="brink_p12_replace_and_play">Erlec\'hiañ War-lerc\'h ha lenn</string>
+    <string name="brink_p12_playlist_type">Seurt roll-lenn</string>
+    <string name="brink_p12_playlist_type_manual">Gant an dorn</string>
+    <string name="brink_p12_playlist_type_smart">Speredek</string>
+    <string name="brink_p12_smart_rule_guide">Dibabit ur reolenn evit ouzhpennañ ent emgefreek ar pennadoù a glot.</string>
+    <string name="brink_p12_smart_footer">Ar pennadoù a glot a zeu war wel ent emgefreek.</string>
+    <string name="brink_p12_manual_footer">Dibabit ar pennadoù hoc\'h-unan diwar lañser forzh peseurt pennad.</string>
+    <string name="brink_p12_create_smart_playlist">Krouiñ ur roll-lenn speredek</string>
+    <string name="brink_p12_filters_daily_limit">Siloù ha bevenn pemdeziek</string>
+    <string name="brink_p12_custom_filters_daily_limit">Siloù personelaet ha bevenn pemdeziek</string>
+    <string name="brink_p12_auto_add_front">Ar pennadoù nevez a ya da derou War-lerc\'h.</string>
+    <string name="brink_p12_auto_add_end">Ar pennadoù nevez a ya da fin War-lerc\'h.</string>
+    <string name="brink_p12_auto_add_starts_newest">Pa vez enaouet e krog gant ar pennad nevesañ da gaout, ha goude e ouzhpenn an embannadurioù da zont.</string>
+    <string name="brink_p12_episode_filters">Siloù pennadoù</string>
+    <string name="brink_p12_any_length">Hed ebet ispisial</string>
+    <string name="brink_p12_unknown_length_passes">Ar pennadoù gant un hed dianav a dremen ar siloù hed.</string>
+    <string name="brink_p12_minimum_length">Hed bihanañ</string>
+    <string name="brink_p12_maximum_length">Hed brasañ</string>
+    <string name="brink_p12_episode_title">Titl ar pennad</string>
+    <string name="brink_p12_title_includes">An titl a endalc\'h</string>
+    <string name="brink_p12_title_excludes">An titl ne endalc\'h ket</string>
+    <string name="brink_p12_any_of_these_words">Unan bennak eus ar gerioù-mañ</string>
+    <string name="brink_p12_none_of_these_words">Hini ebet eus ar gerioù-mañ</string>
+    <string name="brink_p12_daily_queue_limit">Bevenn pemdeziek ar roll</string>
+    <string name="brink_p12_daily_limit_footer">Kontañ a ra an ouzhpennadennoù emgefreek eus an abadenn-mañ war ar benveg-mañ. Lenn pe dilemel ur pennad ne laosk ket plas. Adderaouekaet e vez da hanternoz.</string>
+    <string name="brink_p12_filters_future_only">Ar c\'hemmoù a dalvez evit an embannadurioù da zont. Ar pennadoù tremenet dija ne vint ket ouzhpennet en-dro.</string>
+    <string name="brink_p12_reset_filters">Adderaouekaat ar siloù</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="few">%d mun</item>
+        <item quantity="many">%d mun</item>
+        <item quantity="one">%d mun</item>
+        <item quantity="other">%d mun</item>
+        <item quantity="two">%d mun</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="few">%d bemdez</item>
+        <item quantity="many">%d bemdez</item>
+        <item quantity="one">%d bemdez</item>
+        <item quantity="other">%d bemdez</item>
+        <item quantity="two">%d bemdez</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Pellgarget ent emgefreek</string>
+    <string name="brink_p12_download_settings">Arventennoù pellgargañ</string>
+    <string name="brink_p12_library_search_catalog">Klaskit e katalog ar podkastoù gant ar memes gerioù.</string>
+    <string name="brink_p12_search_all_podcasts">Klask en holl bodkastoù</string>
+    <string name="brink_p12_search_your_library">Klask en ho levraoueg</string>
+    <string name="brink_p12_following_status">Heuliet. %1$s</string>
+    <string name="brink_p12_alerts_on">Enaouet eo ar galvoù evit pennadoù nevez.</string>
+    <string name="brink_p12_alerts_off">Lazhet eo ar galvoù evit pennadoù nevez.</string>
+    <string name="brink_p12_alerts_allow">Aotreit ar c\'hemennoù evit resev galvoù evit pennadoù nevez.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="few">Amzerier kousk termenet evit %d munutenn</item>
+        <item quantity="many">Amzerier kousk termenet evit %d munutenn</item>
+        <item quantity="one">Amzerier kousk termenet evit %d munutenn</item>
+        <item quantity="other">Amzerier kousk termenet evit %d munutenn</item>
+        <item quantity="two">Amzerier kousk termenet evit %d munutenn</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="few">Amzerier kousk termenet betek fin %d pennad</item>
+        <item quantity="many">Amzerier kousk termenet betek fin %d pennad</item>
+        <item quantity="one">Amzerier kousk termenet betek fin %d pennad</item>
+        <item quantity="other">Amzerier kousk termenet betek fin %d pennad</item>
+        <item quantity="two">Amzerier kousk termenet betek fin %d pennad</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="few">Amzerier kousk termenet betek fin %d chabistr</item>
+        <item quantity="many">Amzerier kousk termenet betek fin %d chabistr</item>
+        <item quantity="one">Amzerier kousk termenet betek fin %d chabistr</item>
+        <item quantity="other">Amzerier kousk termenet betek fin %d chabistr</item>
+        <item quantity="two">Amzerier kousk termenet betek fin %d chabistr</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="few">Amzerier kousk astennet a %d munutenn</item>
+        <item quantity="many">Amzerier kousk astennet a %d munutenn</item>
+        <item quantity="one">Amzerier kousk astennet a %d munutenn</item>
+        <item quantity="other">Amzerier kousk astennet a %d munutenn</item>
+        <item quantity="two">Amzerier kousk astennet a %d munutenn</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Amzerier kousk lazhet</string>
+    <string name="brink_p12_now_playing_label">O lenn bremañ: %1$s, eus %2$s</string>
+    <string name="brink_p12_open_full_player">digeriñ al lenner klok</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="few">Dilec\'hiet d\'al lec\'hiadur %1$d war %2$d</item>
+        <item quantity="many">Dilec\'hiet d\'al lec\'hiadur %1$d war %2$d</item>
+        <item quantity="one">Dilec\'hiet d\'al lec\'hiadur %1$d war %2$d</item>
+        <item quantity="other">Dilec\'hiet d\'al lec\'hiadur %1$d war %2$d</item>
+        <item quantity="two">Dilec\'hiet d\'al lec\'hiadur %1$d war %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">eus YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Niver brasañ a bennadoù e War-lerc\'h</string>
+    <string name="brink_podcast_settings_archive_help">Diellaouiñ an re dizoberiant a gont an amzer abaoe ma oa bet lennet, pellgarget pe skannet ur pennad evit ar wech diwezhañ. Mirout an re nevesañ a ziellaou ar pennadoù koshoc\'h en tu all d\'an niver-se en ur virout ar pennad a-vremañ, War-lerc\'h hag ar sinedoù.</string>
+    <string name="brink_p12_sleep_set_this_episode">Amzerier kousk termenet betek fin ar pennad-mañ</string>
+    <string name="brink_p12_sleep_set_this_chapter">Amzerier kousk termenet betek fin ar chabistr-mañ</string>
+</resources>

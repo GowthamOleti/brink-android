@@ -75,6 +75,8 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Business" -> R.string.brink_ui_business_d6663d
         "By day" -> R.string.brink_ui_by_day_d27d4f
         "By show" -> R.string.brink_ui_by_show_745e67
+        "By genre" -> R.string.brink_p15_group_by_genre
+        "Other" -> R.string.brink_p15_group_other
         "Cancel" -> R.string.brink_ui_cancel_19766e
         "Cancel download" -> R.string.brink_ui_cancel_download_67bb11
         "Cancel sleep timer" -> R.string.brink_ui_cancel_sleep_timer_44e2c7
@@ -132,6 +134,7 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Episode link" -> R.string.brink_ui_episode_link_e94fca
         "Episode lists and pages" -> R.string.brink_ui_episode_lists_and_pages_b558b6
         "Episode position" -> R.string.brink_ui_episode_position_ca4555
+        "Episode" -> R.string.brink_p15_bm_sort_episode
         "Episode unavailable" -> R.string.brink_ui_episode_unavailable_76c9fe
         "Episodes" -> R.string.brink_ui_episodes_83f972
         "Failed" -> R.string.brink_ui_failed_09fef5
@@ -181,6 +184,11 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Loading episode…" -> R.string.brink_ui_loading_episode_168ec0
         "Longest" -> R.string.brink_ui_longest_691955
         "Longest first" -> R.string.brink_ui_longest_first_59205f
+        "Season and episode" -> R.string.brink_p15_sort_serial
+        "Title A to Z" -> R.string.brink_p15_show_sort_title_az
+        "Title Z to A" -> R.string.brink_p15_show_sort_title_za
+        "Shortest to longest" -> R.string.brink_p15_show_sort_shortest
+        "Longest to shortest" -> R.string.brink_p15_show_sort_longest
         "Longest remaining first" -> R.string.brink_ui_longest_remaining_first_85ce8e
         "Look and feel" -> R.string.brink_ui_look_and_feel_bc4b63
         "Lower volume" -> R.string.brink_ui_lower_volume_221d9d
@@ -244,6 +252,9 @@ internal fun brinkUiLabel(context: Context, value: String): String {
         "Play episode" -> R.string.brink_ui_play_episode_b717b4
         "Play last" -> R.string.brink_ui_play_last_2b8d5b
         "Play next" -> R.string.brink_ui_play_next_994ffa
+        "Previous chapter" -> R.string.brink_p15_headphone_previous_chapter
+        "Next chapter" -> R.string.brink_p15_headphone_next_chapter
+        "Do nothing" -> R.string.brink_p15_headphone_nothing
         "Play or pause" -> R.string.brink_ui_play_or_pause_fe13ca
         "Play over notifications" -> R.string.brink_ui_play_over_notifications_91001f
         "Play selected next" -> R.string.brink_ui_play_selected_next_042ed2
@@ -386,6 +397,8 @@ internal fun brinkTopicLabel(context: Context, name: String): String {
         "Lame Jokes" -> R.string.brink_ui2_topic_lame_jokes
         "Gaming" -> R.string.brink_ui2_topic_gaming
         "AI" -> R.string.brink_ui2_topic_ai
+        "Music" -> R.string.brink_ui_music_131260
+        "News" -> R.string.brink_ui_news_34c808
         "History" -> R.string.brink_ui2_topic_history
         "Comedy" -> R.string.brink_ui_comedy_11381a
         else -> return name

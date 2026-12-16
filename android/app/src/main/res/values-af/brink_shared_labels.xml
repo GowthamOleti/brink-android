@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Nuwe episode waarskuwings</string>
+    <string name="brink_p15_au_alerts">Nuwe episode waarskuwings</string>
+    <string name="brink_p15_au_links_title">Episodelimiete en skakels</string>
+    <string name="brink_p15_au_bedtime_not_now">Nie nou nie</string>
+    <string name="brink_p15_au_folder_restore">Herstel</string>
+    <string name="brink_p15_ex_walk_1_title">Welkom by Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Hoofstukke</string>
+    <string name="brink_p15_ex_walk_next">Volgende</string>
+    <string name="brink_p15_ex_walk_done">Begin luister</string>
+    <string name="brink_p15_ex_walk_skip">Slaan oor</string>
+    <string name="brink_p15_ex_walk_page">Bladsy %1$d van %2$d</string>
+    <string name="brink_p15_ex_tap_details">Episode besonderhede</string>
+    <string name="brink_p15_ex_tap_play">Speel</string>
+    <string name="brink_p15_ex_tap_download">Laai af</string>
+    <string name="brink_p15_ex_compact">Kompakte episodekaarte</string>
+    <string name="brink_p15_ex_preview">Voorskou</string>
+    <string name="brink_p15_ex_whats_new_unread">Nuut</string>
+    <string name="brink_p15_ex_topic_home">Tuis</string>
+    <string name="brink_p15_ex_topic_up_next">Volgende</string>
+    <string name="brink_p15_ex_topic_library">Biblioteek</string>
+    <string name="brink_p15_ex_topic_search">Soek</string>
+    <string name="brink_p15_ex_search_settings">Instellings</string>
+    <string name="brink_p15_un_expanded">Uitgevou</string>
+    <string name="brink_p15_un_collapsed">Ingevou</string>
+    <string name="brink_p15_un_like">Laaik</string>
+    <string name="brink_settings_reminders">Luisterherinneringe</string>
+</resources>

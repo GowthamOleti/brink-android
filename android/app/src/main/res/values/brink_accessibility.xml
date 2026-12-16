@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_accessibility">Accessibility</string>
+    <string name="brink_a11y_high_contrast">Increase contrast</string>
+    <string name="brink_a11y_high_contrast_help">Use stronger text and borders on neutral surfaces and full contrast for transcript text.</string>
+    <string name="brink_a11y_bold_text">Bold text</string>
+    <string name="brink_a11y_bold_text_help">Use heavier lettering for headings, labels and body text.</string>
+    <string name="brink_a11y_manual_transcript">Scroll transcripts manually</string>
+    <string name="brink_a11y_manual_transcript_help">Keep your place while listening. Choose Follow playback in a transcript to resume automatic scrolling.</string>
+    <string name="brink_a11y_extended_undo">More time to undo</string>
+    <string name="brink_a11y_extended_undo_help">Keep Undo available for at least 30 seconds.</string>
+    <string name="brink_a11y_system">Android accessibility settings</string>
+    <string name="brink_a11y_system_help">Adjust text size, magnification, screen readers and other device settings.</string>
+    <string name="brink_a11y_time">%1$s of %2$s</string>
+</resources>

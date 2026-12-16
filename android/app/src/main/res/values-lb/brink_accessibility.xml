@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilitéit</string>
+    <string name="brink_a11y_high_contrast">Kontrast erhéijen</string>
+    <string name="brink_a11y_high_contrast_help">Maacht Text a Grenzen méi kloer. Benotzt maximal Kontrast fir Transkriptiounen.</string>
+    <string name="brink_a11y_bold_text">Fetten Text</string>
+    <string name="brink_a11y_bold_text_help">Benotzt méi déck Buschtawen fir Rubriken, Etiketten an Text.</string>
+    <string name="brink_a11y_manual_transcript">Scroll Transkriptiounen manuell</string>
+    <string name="brink_a11y_manual_transcript_help">Äre Plaz behalen wäit lauschten. Wielt \"Follegt playback\", fir automatesch weider ze scrollen.</string>
+    <string name="brink_a11y_extended_undo">Méi Zäit fir ze réckelen</string>
+    <string name="brink_a11y_extended_undo_help">Zeréckmachen fir mindestens 30 Sekonnen verfügbar halen.</string>
+    <string name="brink_a11y_system">Android Zougkeegkeetseinstellungen</string>
+    <string name="brink_a11y_system_help">Upasst Textgréisst, Vergréisserung, Écran Lieser an aner Astellungen.</string>
+    <string name="brink_a11y_time">%1$s vun %2$s</string>
+</resources>

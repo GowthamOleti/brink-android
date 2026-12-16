@@ -28,6 +28,7 @@ internal data class BrinkLibraryUiRevision(
     val archive: Long = 0,
     val settings: Long = 0,
     val downloads: Long = 0,
+    val handoff: Long = 0,
 )
 
 internal object BrinkStorage {
@@ -102,6 +103,14 @@ internal object BrinkStorage {
                     db.execSQL("CREATE INDEX IF NOT EXISTS linked_library_pending ON linked_library_outbox(scope, seq)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_queue (scope TEXT NOT NULL, revision TEXT NOT NULL, slot INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(scope, revision, slot))")
                     db.execSQL("CREATE INDEX IF NOT EXISTS episode_browse_audio ON episode_browse_keys(audio)")
+                    // Added 12-15 for the "Season and episode" sort. Rows cached before it hold NULL, which is right:
+                    // their previews predate episode numbers, and a refreshed preview replaces its row (trigger above).
+                    val hasEpisode = db.rawQuery("PRAGMA table_info(episode_browse_keys)", null).use { columns ->
+                        var found = false
+                        while (columns.moveToNext()) if (columns.getString(1) == "episode") found = true
+                        found
+                    }
+                    if (!hasEpisode) db.execSQL("ALTER TABLE episode_browse_keys ADD COLUMN episode INTEGER")
                     db.execSQL("INSERT OR IGNORE INTO google_sync_state(id) VALUES (1)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_edits (field TEXT PRIMARY KEY NOT NULL, at INTEGER NOT NULL)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_audio (account TEXT NOT NULL COLLATE NOCASE, episode TEXT NOT NULL, path TEXT NOT NULL, modified INTEGER NOT NULL, bytes INTEGER NOT NULL, drive_id TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(account, episode))")
@@ -176,10 +185,11 @@ internal object BrinkStorage {
         require(names.size <= CATALOG_PREVIEW_BATCH_SIZE)
         val db = database(context)
         val found = HashMap<String, BrinkEpisodeBrowseKey>(names.size)
-        db.rawQuery("SELECT name, id, title, published, duration, season, audio, guid FROM episode_browse_keys " +
+        db.rawQuery("SELECT name, id, title, published, duration, season, audio, guid, episode FROM episode_browse_keys " +
             "WHERE name IN (${names.joinToString { "?" }})", names.toTypedArray()).use { rows ->
             while (rows.moveToNext()) found[rows.getString(0)] = BrinkEpisodeBrowseKey(rows.getString(1), rows.getString(2),
-                rows.getLong(3), rows.getLong(4), if (rows.isNull(5)) null else rows.getInt(5), rows.getString(6), rows.getString(7))
+                rows.getLong(3), rows.getLong(4), if (rows.isNull(5)) null else rows.getInt(5), rows.getString(6), rows.getString(7),
+                if (rows.isNull(8)) null else rows.getInt(8))
         }
         val missing = names.filterNot(found::containsKey)
         if (missing.isNotEmpty()) readCatalogPreviews(context, missing, requireBodies = false) { name, value ->
@@ -191,8 +201,8 @@ internal object BrinkStorage {
     }
 
     internal fun saveCatalogBrowseKey(context: Context, name: String, key: BrinkEpisodeBrowseKey) {
-        database(context).execSQL("INSERT OR REPLACE INTO episode_browse_keys(name, id, title, published, duration, season, audio, guid) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            arrayOf<Any?>(name, key.id, key.title, key.publishedAt, key.durationSeconds, key.seasonNumber, key.audio, key.guid))
+        database(context).execSQL("INSERT OR REPLACE INTO episode_browse_keys(name, id, title, published, duration, season, audio, guid, episode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            arrayOf<Any?>(name, key.id, key.title, key.publishedAt, key.durationSeconds, key.seasonNumber, key.audio, key.guid, key.episodeNumber))
     }
 
     internal fun catalogRecentIds(context: Context, slot: String, expected: Int, since: Long,
@@ -210,21 +220,31 @@ internal object BrinkStorage {
     }
 
     internal fun catalogLatestEligibleIds(context: Context, slot: String, expected: Int, until: Long,
-        eligible: (String) -> Boolean): List<String>? = transaction(context) {
+        eligible: (String) -> Boolean): List<String>? {
+        var latest: String? = null
+        val indexed = visitCatalogDatedIds(context, slot, expected, 1L, until) { id, _ ->
+            if (eligible(id)) latest = id
+            latest == null
+        }
+        return if (indexed) listOfNotNull(latest) else null
+    }
+
+    /** Visit newest dates first; the visitor can stop once it has enough samples. */
+    internal fun visitCatalogDatedIds(context: Context, slot: String, expected: Int, since: Long, until: Long,
+        visit: (String, Long) -> Boolean): Boolean = transaction(context) {
         val range = arrayOf("$CATALOG_PREVIEW_PREFIX$slot/", "$CATALOG_PREVIEW_PREFIX${slot}0")
         val db = database(context)
         val count = db.rawQuery("SELECT count(*) FROM episode_browse_keys WHERE name >= ? AND name < ?", range).use {
             check(it.moveToFirst()); it.getInt(0)
         }
-        if (count != expected) return@transaction null
-        db.rawQuery("SELECT id FROM episode_browse_keys WHERE name >= ? AND name < ? AND published > 0 AND published <= ? " +
-            "ORDER BY published DESC, id ASC", range + until.toString()).use { rows ->
+        if (count != expected) return@transaction false
+        db.rawQuery("SELECT id, published FROM episode_browse_keys WHERE name >= ? AND name < ? AND published BETWEEN ? AND ? " +
+            "ORDER BY published DESC, id ASC", range + arrayOf(since.coerceAtLeast(1L).toString(), until.toString())).use { rows ->
             while (rows.moveToNext()) {
-                val id = rows.getString(0)
-                if (eligible(id)) return@transaction listOf(id)
+                if (!visit(rows.getString(0), rows.getLong(1))) break
             }
         }
-        emptyList()
+        true
     }
 
     /** Reads one small batch of previews. The optional body check uses only the name index. */
@@ -517,7 +537,7 @@ internal object BrinkStorage {
         BrinkShowPreferencesStore.FAMILY, BrinkAutoQueueStore.RULES_FAMILY, "brink-download-automation")
     // Not part of the sync document: which inbox rows were seen and the post-restore feed refill stay on this phone, so
     // writing them must not publish the whole library again.
-    private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer", "inboxSeen", "refillFeedsAfterRestore")
+    private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer", "inboxSeen", "refillFeedsAfterRestore", "releasesRefreshedAt")
 
     /** Automatic-download bookkeeping: per-show clock baselines and completion receipts stay on this phone. */
     private fun localOnlyDownloadAutomationKey(key: String) =
@@ -665,6 +685,10 @@ internal object BrinkStorage {
         check(Thread.holdsLock(lock) && transactionActive)
         rollbackActions += action
     }
+    internal fun markHandoff() {
+        check(Thread.holdsLock(lock) && transactionActive)
+        writtenRecords.add("linked-handoff")
+    }
     internal fun onCommit(action: () -> Unit) {
         check(Thread.holdsLock(lock) && transactionActive)
         commitActions += action
@@ -681,6 +705,7 @@ internal object BrinkStorage {
         mutableUiRevision.value = ui.copy(
             catalog = revision.library,
             playback = revision.playback,
+            handoff = ui.handoff + if ("linked-handoff" in writtenRecords) 1 else 0,
             progress = ui.progress + if ("progress-visible" in writtenRecords || "completed" in changes["brink-progress"].orEmpty()) 1 else 0,
             bookmarks = ui.bookmarks + if ("bookmarksRevision" in nativeKeys) 1 else 0,
             archive = ui.archive + if (BrinkArchiveStore.FAMILY in writtenRecords) 1 else 0,
@@ -877,3 +902,11 @@ internal object BrinkStorage {
         }
     }
 }
+
+/** Keep the success result for durable writes. The KTX edit helper returns Unit even when committing. */
+internal inline fun SharedPreferences.commitChanges(change: SharedPreferences.Editor.() -> Unit): Boolean =
+    edit().apply(change).commit()
+
+// Cache and backup reserves must exclude bytes obtainable only by evicting other cached files.
+@android.annotation.SuppressLint("UsableSpace")
+internal fun File.brinkFreeBytes(): Long = usableSpace

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">इनबॉक्स की दैनिक सीमा</string>
+    <string name="brink_inbox_releases_per_day">रोज़ %1$d</string>
+    <string name="brink_inbox_more_daily_releases">%2$s से %1$d और</string>
+    <string name="brink_inbox_fewer_daily_releases">%1$s से कम रिलीज़ दिखाएँ</string>
+</resources>

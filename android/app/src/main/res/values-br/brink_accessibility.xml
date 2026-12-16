@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Haezadusted</string>
+    <string name="brink_a11y_high_contrast">Kreskiñ ar c\'hontrol</string>
+    <string name="brink_a11y_high_contrast_help">Lakaat an destenn hag an harzoù da vezañ sklaeroc\'h. Implijit ar c\'hontrol uhelañ evit an treuzskrivadurioù.</string>
+    <string name="brink_a11y_bold_text">Testenn dev</string>
+    <string name="brink_a11y_bold_text_help">Implijit lizherennoù tevoc\'h evit an titloù, an tikedennoù hag an destenn.</string>
+    <string name="brink_a11y_manual_transcript">Riklañ an treuzskrivadurioù dre zorn</string>
+    <string name="brink_a11y_manual_transcript_help">Kement loc\'h a raoc\'h. Krouiñ ar skrollad automatel gant \"Heuliañ ar c\'hoari\" a-benn.</string>
+    <string name="brink_a11y_extended_undo">Muioc\'h a amzer da zistreiñ</string>
+    <string name="brink_a11y_extended_undo_help">Kement \"Unan\" a-raok da 30 segond.</string>
+    <string name="brink_a11y_system">Haezadustedioù arvarzh ar Android</string>
+    <string name="brink_a11y_system_help">Kemmañ ment an destenn, ar brasaat, al lennerien skramm hag arventennoù all.</string>
+    <string name="brink_a11y_time">%1$s war %2$s</string>
+</resources>

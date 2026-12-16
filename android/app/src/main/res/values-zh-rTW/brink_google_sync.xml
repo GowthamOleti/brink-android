@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink 無法檢查媒體庫的連結狀態。請連上網路後再試一次。</string>
     <string name="brink_link_disconnect">解除媒體庫連結</string>
     <string name="brink_link_disconnect_detail">Android 和 iPhone 將停止共享變更。你已儲存的媒體庫和備份仍可使用。</string>
-    <string name="brink_link_apple_account">Apple 帳號</string>
     <string name="brink_link_apple_signed_in">已使用 Apple 登入</string>
-    <string name="brink_link_checking_apple">正在檢查 Apple 登入狀態…</string>
     <string name="brink_link_verify_apple">檢查 Apple 登入狀態</string>
 </resources>

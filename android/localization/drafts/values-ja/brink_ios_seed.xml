@@ -13,10 +13,7 @@
     <string name="brink_home_filter_priority">優先</string>
     <string name="brink_home_filter_yesterday">昨日</string>
     <string name="brink_inbox_expected_releases">リリース予定</string>
-    <string name="brink_inbox_expected_today">今日配信予定</string>
-    <string name="brink_inbox_expected_tomorrow">明日配信予定</string>
     <string name="brink_inbox_released_today">今日配信</string>
-    <string name="brink_library_add_suggested">おすすめのフォルダを追加</string>
     <string name="brink_library_caught_up">すべて聴き終わりました</string>
     <string name="brink_library_compact_grid">コンパクトグリッド</string>
     <string name="brink_library_create_folder">フォルダを作成</string>
@@ -42,10 +39,8 @@
     <string name="brink_onboarding_choose">OPMLファイルをアップロード</string>
     <string name="brink_onboarding_clear_search">検索をクリア</string>
     <string name="brink_onboarding_dismiss">閉じる</string>
-    <string name="brink_onboarding_done">完了</string>
     <string name="brink_onboarding_following">フォロー中</string>
     <string name="brink_onboarding_guest">ゲストとして続ける</string>
-    <string name="brink_onboarding_import_action">読み込む</string>
     <string name="brink_onboarding_import_title">お気に入りの番組をBrinkへ</string>
     <string name="brink_onboarding_opml_help">OPMLファイルはどうやって用意しますか？</string>
     <string name="brink_onboarding_results">検索結果</string>
@@ -56,7 +51,6 @@
     <string name="brink_onboarding_screenshot_title">スクリーンショットをアップロード</string>
     <string name="brink_onboarding_search">ポッドキャストを検索</string>
     <string name="brink_onboarding_suggestions">フォローするポッドキャストを選ぶ</string>
-    <string name="brink_onboarding_tap_to_continue">どこかをタップして続ける</string>
     <string name="brink_onboarding_topics">好きなものを選ぶ</string>
     <string name="brink_onboarding_topics_detail">自分に合いそうなトピックをタップしてください。Brinkは聴くほど学びます。</string>
     <string name="brink_open_show">番組を開く</string>
@@ -76,10 +70,7 @@
     <string name="brink_strip_loading">再生を準備中</string>
     <string name="brink_sync_now">今すぐ同期</string>
     <string name="brink_ui_add_to_queue_34b25c">キューに追加</string>
-    <string name="brink_ui_app_0d04bf">アプリ</string>
-    <string name="brink_ui_audio_effects_6f8bfb">オーディオ効果</string>
     <string name="brink_ui_automatic_downloads_349326">自動ダウンロード</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">フォロー中の番組の、配信済みエピソードです。</string>
     <string name="brink_ui_bedtime_57f8d3">おやすみ前</string>
     <string name="brink_ui_bookmark_note_cefaf2">ブックマークのメモ</string>
     <string name="brink_ui_clear_queue_history_dc8880">キューの履歴を消去しますか？</string>
@@ -91,9 +82,6 @@
     <string name="brink_ui_dark_up_next_f0c399">ダークな「次に再生」</string>
     <string name="brink_ui_delete_this_file_ee4e10">このファイルを削除しますか？</string>
     <string name="brink_ui_disconnect_acfc5b">連携を解除</string>
-    <string name="brink_ui_episode_notes_8ef7ac">エピソードのメモ</string>
-    <string name="brink_ui_last_30_days_f8f03f">過去30日間</string>
-    <string name="brink_ui_listened_320591">再生済み</string>
     <string name="brink_ui_max_minutes_b561b3">最長（分）</string>
     <string name="brink_ui_min_minutes_e7bfeb">最短（分）</string>
     <string name="brink_ui_move_earlier_736612">前に移動</string>
@@ -102,22 +90,17 @@
     <string name="brink_ui_open_library_11e903">ライブラリを開く</string>
     <string name="brink_ui_open_up_next_560237">「次に再生」を開く</string>
     <string name="brink_ui_order_6be090">並び順</string>
-    <string name="brink_ui_priority_show_cf2e34">優先番組</string>
     <string name="brink_ui_rate_brink_caf818">Brinkを評価</string>
     <string name="brink_ui_refresh_0e9161">更新</string>
     <string name="brink_ui_remove_selected_downloads_b2c997">選択したダウンロードを削除しますか？</string>
-    <string name="brink_ui_replace_up_next_59007e">「次に再生」を置き換えますか？</string>
     <string name="brink_ui_reset_daee76">リセット</string>
     <string name="brink_ui_search_shows_b67257">番組を検索</string>
     <string name="brink_ui_select_episode_1060cc">エピソードを選択</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1">番組、ホスト、ゲスト、トピック</string>
     <string name="brink_ui_show_settings_1be61d">番組の設定</string>
     <string name="brink_ui_skip_buttons_28df8f">スキップの秒数</string>
     <string name="brink_ui_skip_intro_5ee6bb">イントロをスキップ</string>
     <string name="brink_ui_wi_fi_only_ca99bb">Wi-Fiのみ</string>
-    <string name="brink_ui_your_inbox_a114f6">受信ボックス</string>
     <string name="brink_ui_your_name_2c6b2e">お名前</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1">キューはすっきり空です</string>
     <string name="brink_ui_your_top_shows_f81924">よく聴いた番組</string>
     <string name="brink_youtube_open">YouTubeで開く</string>
 </resources>

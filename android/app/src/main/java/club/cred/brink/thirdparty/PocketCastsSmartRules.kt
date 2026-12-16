@@ -6,7 +6,7 @@
  * This Source Code Form is subject to the Mozilla Public License, v. 2.0.
  * https://mozilla.org/MPL/2.0/ — exact modified source is bundled with the app.
  * Changes: immutable preview predicates replace upstream Room SQL and analytics dependencies;
- * folder intersection, unknown-metadata handling and explicit future-date exclusion added.
+ * folder intersection, unknown-metadata handling, explicit future-date exclusion and a liked-exclusion state added.
  */
 package club.cred.brink.thirdparty
 
@@ -28,6 +28,7 @@ internal object PocketCastsSmartRules {
         val inProgress = !completed && episode.id in context.inProgress
         val status = when (rules.status) {
             BrinkSmartStatus.Any -> true
+            BrinkSmartStatus.Unfinished -> !completed
             BrinkSmartStatus.Unplayed -> !completed && !inProgress
             BrinkSmartStatus.InProgress -> inProgress
             BrinkSmartStatus.Completed -> completed
@@ -39,6 +40,7 @@ internal object PocketCastsSmartRules {
             BrinkSmartDownload.NotDownloaded -> if (episode.id in context.downloaded) return false
         }
         if (rules.likedOnly && episode.id !in context.liked) return false
+        if (rules.excludeLiked && episode.id in context.liked) return false
         when (rules.mediaType) {
             club.cred.brink.BrinkSmartMediaType.Any -> Unit
             club.cred.brink.BrinkSmartMediaType.Audio -> if (club.cred.brink.BrinkMediaTypePolicy.isVideo(episode)) return false

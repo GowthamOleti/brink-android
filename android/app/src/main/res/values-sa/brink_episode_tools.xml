@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">प्रतिलेखस्य अंशं चिन्वन्तु</string>
+    <string name="brink_use_passage">चयनम् उपयुञ्जन्ताम्</string>
+    <string name="brink_passage_missing">अस्य चिह्नस्य समीपे समयाङ्कितः प्रतिलेखः नास्ति। प्रकरणस्य प्रतिलेखम् उद्घाटयन्तु अथवा उद्धरणं हस्तेन लिखन्तु।</string>
+    <string name="brink_metered_paused">परिमितदत्तांशजाले वादनं स्थगितम्</string>
+    <string name="brink_play_linked_clip">खण्डं वादयन्तु · %1$s–%2$s</string>
+</resources>

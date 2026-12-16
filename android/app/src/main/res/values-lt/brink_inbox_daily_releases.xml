@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Skilties „Gautieji“ dienos limitas</string>
+    <string name="brink_inbox_releases_per_day">Per dieną: %1$d</string>
+    <string name="brink_inbox_more_daily_releases">Dar iš laidos „%2$s“: %1$d</string>
+    <string name="brink_inbox_fewer_daily_releases">Rodyk mažiau naujų laidos „%1$s“ epizodų</string>
+</resources>

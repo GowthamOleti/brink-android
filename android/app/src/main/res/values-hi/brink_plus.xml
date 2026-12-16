@@ -39,12 +39,12 @@
     <string name="brink_plus_feature_smart_downloads">अपने-आप होने वाले डाउनलोड Brink+ का हिस्सा हैं।</string>
     <string name="brink_plus_feature_smart_playlists">स्मार्ट प्लेलिस्ट Brink+ का हिस्सा हैं।</string>
     <string name="brink_plus_feature_transcripts">डिवाइस पर ट्रांसक्रिप्ट बनाना Brink+ का हिस्सा है।</string>
-    <string name="brink_plus_feature_effects">चुप्पी वाले हिस्से छोटे करना और आवाज़ को साफ़ व तेज़ करना Brink+ का हिस्सा है।</string>
-    <string name="brink_plus_feature_ads">विज्ञापन छोड़ना Brink+ का हिस्सा है।</string>
-    <string name="brink_plus_feature_chapters">चैप्टर छोड़ना Brink+ का हिस्सा है।</string>
+    <string name="brink_plus_feature_effects">चुप्पी हटाना और वॉइस बूस्ट Brink+ का हिस्सा हैं।</string>
+    <string name="brink_plus_feature_ads">विज्ञापन स्किप करना Brink+ का हिस्सा है।</string>
+    <string name="brink_plus_feature_chapters">अध्याय स्किप करना Brink+ का हिस्सा है।</string>
     <string name="brink_plus_feature_icons">वैकल्पिक ऐप आइकन Brink+ का हिस्सा हैं।</string>
     <string name="brink_plus_benefit_stats">सुनने के आँकड़े और जानकारियाँ</string>
     <string name="brink_plus_benefit_library">स्मार्ट प्लेलिस्ट और अपने-आप होने वाले डाउनलोड</string>
-    <string name="brink_plus_benefit_listening">चुप्पी छोटी करना, वॉइस बूस्ट, और विज्ञापन व चैप्टर छोड़ना</string>
+    <string name="brink_plus_benefit_listening">चुप्पी हटाना, वॉइस बूस्ट, और विज्ञापन व अध्याय स्किप करना</string>
     <string name="brink_plus_benefit_icons">डिवाइस पर ट्रांसक्रिप्ट और वैकल्पिक ऐप आइकन</string>
 </resources>

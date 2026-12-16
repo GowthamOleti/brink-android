@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import androidx.compose.ui.res.stringResource
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,7 +56,9 @@ internal typealias BrinkPaywallContent = @Composable (feature: BrinkPlusFeature?
 
 @Composable
 internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, onSettings: (BrinkSettingsCategory?) -> Unit,
-    onBackup: () -> Unit, onCollection: (String) -> Unit, opening: Int = 0, accountOpening: Int = 0) {
+    onImportOpml: () -> Unit, onBackup: () -> Unit, onExpectedReleases: () -> Unit, onCollection: (String) -> Unit, opening: Int = 0, accountOpening: Int = 0) {
+    var devicesOpen by rememberSaveable { mutableStateOf(false) }
+    if (devicesOpen) BrinkDevicesSheet { devicesOpen = false }
     var statsOpen by rememberSaveable { mutableStateOf(false) }
     var accountOpen by rememberSaveable { mutableStateOf(false) }
     var personalizing by rememberSaveable { mutableStateOf(false) }
@@ -257,31 +261,39 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                 }
                 item(key = "profile-settings") {
                     BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883), bottomSpacing = 0.dp, nativeSegments = true) {
-                        ProfileLink(brinkUiLabel("App Settings"), BrinkSymbols.Settings, 0, enabled = enabled,
-                            shapes = ListItemDefaults.segmentedShapes(0, 3)) { onSettings(null) }
-                        ProfileLink(brinkUiLabel("Account"), BrinkSymbols.Person, 2, enabled = enabled,
-                            shapes = ListItemDefaults.segmentedShapes(1, 3)) { accountOpen = true }
-                        ProfileLink(stringResource(R.string.brink_profile_system_notifications), BrinkSymbols.Notifications, 3, enabled = enabled,
-                            shapes = ListItemDefaults.segmentedShapes(2, 3)) {
+                        BrinkSettingsDestination(stringResource(R.string.brink_settings_all),
+                            stringResource(R.string.brink_settings_all_summary), BrinkSymbols.Settings, 0,
+                            ListItemDefaults.segmentedShapes(0, 4), enabled = enabled) { onSettings(null) }
+                        BrinkSettingsDestination(stringResource(R.string.brink_settings_category_appearance),
+                            stringResource(R.string.brink_settings_theme_summary, brinkUiLabel(state.librarySettings.theme.label)),
+                            BrinkSymbols.Palette, 1, ListItemDefaults.segmentedShapes(1, 4), enabled = enabled) {
+                            onSettings(BrinkSettingsCategory.Appearance)
+                        }
+                        BrinkSettingsDestination(brinkUiLabel("Account"), stringResource(R.string.brink_settings_account_summary),
+                            BrinkSymbols.Person, 2, ListItemDefaults.segmentedShapes(2, 4), enabled = enabled) { accountOpen = true }
+                        BrinkSettingsDestination(stringResource(R.string.brink_profile_system_notifications),
+                            stringResource(R.string.brink_settings_android_summary), BrinkSymbols.Notifications, 3,
+                            ListItemDefaults.segmentedShapes(3, 4), enabled = enabled) {
                             val intent = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                 .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
                             if (runCatching { context.startActivity(intent) }.isFailure) onSettings(BrinkSettingsCategory.Notifications)
                         }
                     }
                 }
-                item(key = "profile-appearance") {
-                    BrinkSettingsSection(brinkUiLabel("Look and feel"), bottomSpacing = 0.dp, nativeSegments = true) {
-                        ProfileLink(stringResource(R.string.brink_profile_theme), BrinkSymbols.Palette, 1,
-                            subtitle = brinkUiLabel(state.librarySettings.theme.label), enabled = enabled) {
-                            onSettings(BrinkSettingsCategory.Appearance)
-                        }
-                    }
+                item(key = "profile-import") {
+                    BrinkPodcastImportSection(state, model, enabled, onImportOpml,
+                        title = stringResource(R.string.brink_profile_import_podcasts), bottomSpacing = BrinkSpacing.space0)
                 }
                 item(key = "profile-library") {
                     BrinkSettingsSection(brinkUiLabel("Your Library"), bottomSpacing = 0.dp, nativeSegments = true) {
+                        val size = BrinkProfileSection.entries.size + 2
+                        ProfileLink("Devices", BrinkSymbols.Headphones, 3, enabled = enabled,
+                            subtitle = "Control playback or switch devices", shapes = ListItemDefaults.segmentedShapes(0, size)) { devicesOpen = true }
+                        ProfileLink(stringResource(R.string.brink_inbox_expected_releases), BrinkSymbols.CalendarToday, 2, enabled = enabled,
+                            shape = MaterialShapes.Cookie4Sided, shapes = ListItemDefaults.segmentedShapes(1, size), onClick = onExpectedReleases)
                         BrinkProfileSection.entries.forEachIndexed { index, section ->
                             ProfileLink(brinkUiLabel(section.title), section.icon, section.ordinal + 1, shape = section.shape,
-                                shapes = ListItemDefaults.segmentedShapes(index, BrinkProfileSection.entries.size)) {
+                                shapes = ListItemDefaults.segmentedShapes(index + 2, size)) {
                                 if (section == BrinkProfileSection.Stats) openStats() else onCollection(section.collection)
                             }
                         }
@@ -321,7 +333,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
             if (deleteApple) apple.deleteAccount()
         }
         if (editing) BrinkAlertDialog(onDismissRequest = { editing = false }, title = { Text(stringResource(R.string.brink_ui_your_name_2c6b2e)) },
-            text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }) },
+            text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }, shape = brinkInputShape()) },
             confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
             dismissButton = { TextButton(onClick = { editing = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
@@ -418,9 +430,14 @@ private fun ProfileLink(
 }
 
 internal fun openBrinkLink(context: android.content.Context, url: String) {
-    val uri = Uri.parse(url)
+    val uri = url.toUri()
     if (uri.scheme !in listOf("http", "https")) return
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+    val intent = Intent(Intent.ACTION_VIEW, uri)
+    // iPhone "Open in Browser" off: links open in Brink as a Custom Tab where the browser supports one
+    // (the session extra needs no library); on, they open in the default browser app.
+    if (!BrinkPlaybackSettingsStore(context).snapshot().openInBrowser)
+        intent.putExtras(android.os.Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
+    runCatching { context.startActivity(intent) }
 }
 
 
@@ -430,13 +447,15 @@ internal fun BrinkOpmlExportAction(model: BrinkViewModel, enabled: Boolean) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var exporting by rememberSaveable { mutableStateOf(false) }
+    var askPrivate by rememberSaveable { mutableStateOf(false) }
+    var includePrivate by rememberSaveable { mutableStateOf(true) }
     val canExport by rememberUpdatedState(enabled)
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/x-opml")) { uri ->
         if (uri == null) exporting = false
         else scope.launch {
             try {
                 check(canExport) { "Wait for your library to finish loading or restoring, then try exporting again." }
-                val count = BrinkOpmlExport.export(context.applicationContext, uri)
+                val count = BrinkOpmlExport.export(context.applicationContext, uri, includePrivate)
                 model.message(BrinkNotice.plural(R.plurals.brink_msg_exported_podcast_subscriptions_551e71, count))
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { model.messageFor(failure, R.string.brink_msg_subscriptions_could_not_be_exported_try_34ff38) }
@@ -445,10 +464,19 @@ internal fun BrinkOpmlExportAction(model: BrinkViewModel, enabled: Boolean) {
     }
     BrinkSettingsAction(stringResource(if (exporting) R.string.brink_ui_exporting_podcasts_690276 else R.string.brink_ui_export_podcasts_opml_e33072),
         stringResource(R.string.brink_ui_save_followed_podcast_subscriptions_as_a_d7152e),
-        BrinkSymbols.FileUpload, enabled && !exporting) {
-        exporting = true
+        BrinkSymbols.FileUpload, enabled && !exporting) { askPrivate = true }
+    fun start(withPrivate: Boolean) {
+        askPrivate = false; includePrivate = withPrivate; exporting = true
         try { launcher.launch("Brink-subscriptions.opml") } catch (_: Exception) { exporting = false; model.message(R.string.brink_msg_the_file_picker_could_not_open_please_tr_317e9b) }
     }
+    // iPhone asks whether private feeds go in the file: their links can carry a personal access key.
+    if (askPrivate) BrinkAlertDialog(onDismissRequest = { askPrivate = false },
+        title = { Text(stringResource(R.string.brink_p15_au_opml_private_title)) },
+        text = { Text(stringResource(R.string.brink_p15_au_opml_private_body)) },
+        confirmButton = { TextButton(onClick = { start(false) }, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_p15_au_opml_public_only)) } },
+        dismissButton = { TextButton(onClick = { start(true) }, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_p15_au_opml_include_private)) } })
 }
 
 internal enum class BrinkProfileSection(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val collection: String) {

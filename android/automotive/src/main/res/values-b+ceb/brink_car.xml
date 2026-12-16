@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Ang Google library sync dili magamit sa kini nga pagtukod.</string>
+    <string name="brink_car_sync_description">Gamita ang parehas nga Google account sama sa imong telepono aron i-sync ang imong mga podcast, playlist ug pag-uswag sa pagpaminaw.</string>
+    <string name="brink_car_opml_link">HTTPS link sa usa ka OPML file</string>
+    <string name="brink_car_section_sync">Pag-sync sa librarya</string>
+    <string name="brink_car_library_load_failed">Dili maablihan ang imong librarya. Isira ang mga setting ug sulayi pag-usab.</string>
+    <string name="brink_car_search_no_results">Walay podcast nga motugma sa \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Pangita ug podcast nga sundan.</string>
+    <string name="brink_car_refresh_episodes">I-refresh ang mga yugto</string>
+    <string name="brink_car_library_empty">Wala ka pa magsunod sa bisan unsang podcast. Idugang ang pipila, dayon i-browse kini gikan sa screen sa media.</string>
+    <string name="brink_car_speed">Bilis</string>
+    <string name="brink_car_trim_silence_detail">Gipamubo ang mga paghunong sa pagsulti</string>
+    <string name="brink_car_volume_boost">Pagdugang sa volume</string>
+    <string name="brink_car_volume_boost_detail">Mas kusog nga mga tingog sa kasaba sa dalan</string>
+    <string name="brink_car_show_played">Ipakita ang gipatugtog nga mga yugto</string>
+    <string name="brink_car_show_played_detail">Iapil ang gipatugtog nga mga yugto kung nag-browse sa usa ka podcast</string>
+    <string name="brink_car_metered_downloads">Pag-download sa mobile data</string>
+    <string name="brink_car_metered_downloads_detail">Ang off nagpugong sa mga pag-download sa episode sa Wi-Fi</string>
+    <string name="brink_car_downloads_note">Ang na-download nga mga yugto makita ubos sa Library → Mga download sa media screen ug magdula nga walay koneksyon.</string>
+    <string name="brink_car_notices">Mga pahibalo</string>
+    <string name="brink_car_library_notices">%1$s mga pahibalo</string>
+    <string name="brink_car_document_load_failed">Kini nga dokumento dili makarga.</string>
+    <string name="brink_car_about_version">Brink para sa mga sakyanan %1$s</string>
+    <string name="brink_car_about_guest">Paminaw isip bisita o ikonektar ang imong Google account sa pag-sync sa Library.</string>
+    <string name="brink_car_open_source_licences">Mga lisensya sa open source</string>
+</resources>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Mga alerto sa bagong episode</string>
+    <string name="brink_p15_au_alerts">Mga alerto sa bagong episode</string>
+    <string name="brink_p15_au_links_title">Mga limitasyon at link ng episode</string>
+    <string name="brink_p15_au_bedtime_not_now">Hindi ngayon</string>
+    <string name="brink_p15_au_folder_restore">Ibalik</string>
+    <string name="brink_p15_ex_walk_1_title">Maligayang pagdating sa Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Mga kabanata</string>
+    <string name="brink_p15_ex_walk_next">Susunod</string>
+    <string name="brink_p15_ex_walk_done">Simulan ang pakikinig</string>
+    <string name="brink_p15_ex_walk_skip">Laktawan</string>
+    <string name="brink_p15_ex_walk_page">Pahina %1$d sa %2$d</string>
+    <string name="brink_p15_ex_tap_details">Mga detalye ng episode</string>
+    <string name="brink_p15_ex_tap_play">I-play</string>
+    <string name="brink_p15_ex_tap_download">I-download</string>
+    <string name="brink_p15_ex_compact">Compact na episode card</string>
+    <string name="brink_p15_ex_preview">Silipin</string>
+    <string name="brink_p15_ex_whats_new_unread">Bago</string>
+    <string name="brink_p15_ex_topic_home">Tahanan</string>
+    <string name="brink_p15_ex_topic_up_next">Susunod</string>
+    <string name="brink_p15_ex_topic_search">Maghanap</string>
+    <string name="brink_p15_ex_search_settings">Mga setting</string>
+    <string name="brink_p15_un_expanded">Naka-expand</string>
+    <string name="brink_p15_un_collapsed">Naka-collapse</string>
+    <string name="brink_p15_un_like">Gusto</string>
+    <string name="brink_settings_reminders">Mga paalala sa pakikinig</string>
+</resources>

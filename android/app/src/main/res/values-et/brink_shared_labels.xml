@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Uue episoodi märguanded</string>
+    <string name="brink_p15_au_alerts">Uue episoodi märguanded</string>
+    <string name="brink_p15_au_links_title">Episoodide piirangud ja lingid</string>
+    <string name="brink_p15_au_bedtime_not_now">Mitte praegu</string>
+    <string name="brink_p15_au_folder_restore">Taasta</string>
+    <string name="brink_p15_ex_walk_1_title">Tere tulemast Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Peatükid</string>
+    <string name="brink_p15_ex_walk_next">Edasi</string>
+    <string name="brink_p15_ex_walk_done">Hakka kuulama</string>
+    <string name="brink_p15_ex_walk_skip">Jäta vahele</string>
+    <string name="brink_p15_ex_walk_page">Leht %1$d/%2$d</string>
+    <string name="brink_p15_ex_tap_details">Episoodi üksikasjad</string>
+    <string name="brink_p15_ex_tap_play">Mängi</string>
+    <string name="brink_p15_ex_tap_download">Laadi alla</string>
+    <string name="brink_p15_ex_compact">Kompaktsed episoodikaardid</string>
+    <string name="brink_p15_ex_preview">Eelvaade</string>
+    <string name="brink_p15_ex_whats_new_unread">Uus</string>
+    <string name="brink_p15_ex_topic_home">Avaleht</string>
+    <string name="brink_p15_ex_topic_up_next">Järgmisena</string>
+    <string name="brink_p15_ex_topic_library">Raamatukogu</string>
+    <string name="brink_p15_ex_search_settings">Seaded</string>
+    <string name="brink_p15_un_expanded">Laiendatud</string>
+    <string name="brink_p15_un_collapsed">Ahendatud</string>
+    <string name="brink_p15_un_like">Meeldib</string>
+    <string name="brink_settings_reminders">Kuulamise meeldetuletused</string>
+</resources>

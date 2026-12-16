@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilitat</string>
+    <string name="brink_a11y_high_contrast">Augmentar el contrast</string>
+    <string name="brink_a11y_high_contrast_help">Feu que el text i les vores siguin més clars. Utilitzeu el màxim contrast per a les transcripcions.</string>
+    <string name="brink_a11y_bold_text">Text en negreta</string>
+    <string name="brink_a11y_bold_text_help">Utilitzeu lletres més gruixudes per als encapçalaments, les etiquetes i el text.</string>
+    <string name="brink_a11y_manual_transcript">Desplaça les transcripcions manualment</string>
+    <string name="brink_a11y_manual_transcript_help">Mantingueu el vostre lloc mentre escolteu. Seleccioneu Seguiu la reproducció per tornar a desplaçar-vos automàticament.</string>
+    <string name="brink_a11y_extended_undo">Més temps per desfer</string>
+    <string name="brink_a11y_extended_undo_help">Mantenir la desfeta disponible per almenys 30 segons.</string>
+    <string name="brink_a11y_system">Configuracions d\'accessibilitat d\'Android</string>
+    <string name="brink_a11y_system_help">Ajusteu la mida del text, l\'ampliació, els lectors de pantalla i altres configuracions.</string>
+    <string name="brink_a11y_time">%1$s de %2$s</string>
+</resources>

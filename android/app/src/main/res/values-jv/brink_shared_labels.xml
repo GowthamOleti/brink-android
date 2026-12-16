@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Tandha episode anyar</string>
+    <string name="brink_p15_au_alerts">Tandha episode anyar</string>
+    <string name="brink_p15_au_links_title">Wates episode lan pranala</string>
+    <string name="brink_p15_au_bedtime_not_now">Ora saiki</string>
+    <string name="brink_p15_au_folder_restore">Mulihake</string>
+    <string name="brink_p15_ex_walk_1_title">Sugeng rawuh ing Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Bab</string>
+    <string name="brink_p15_ex_walk_next">Sabanjure</string>
+    <string name="brink_p15_ex_walk_done">Miwiti ngrungokake</string>
+    <string name="brink_p15_ex_walk_skip">Liwati</string>
+    <string name="brink_p15_ex_walk_page">Kaca %1$d saka %2$d</string>
+    <string name="brink_p15_ex_tap_details">Rincian episode</string>
+    <string name="brink_p15_ex_tap_play">Puter</string>
+    <string name="brink_p15_ex_tap_download">Ngundhuh</string>
+    <string name="brink_p15_ex_compact">Kertu episode ringkes</string>
+    <string name="brink_p15_ex_preview">Pratinjau</string>
+    <string name="brink_p15_ex_whats_new_unread">Anyar</string>
+    <string name="brink_p15_ex_topic_home">Ngarep</string>
+    <string name="brink_p15_ex_topic_up_next">Sabanjure</string>
+    <string name="brink_p15_ex_topic_library">Pustaka</string>
+    <string name="brink_p15_ex_topic_search">Nggoleki</string>
+    <string name="brink_p15_ex_search_settings">Setelan</string>
+    <string name="brink_p15_un_expanded">Dibukak</string>
+    <string name="brink_p15_un_collapsed">Dicilikake</string>
+    <string name="brink_p15_un_like">Seneng</string>
+    <string name="brink_settings_reminders">Pangeling ngrungokake</string>
+</resources>

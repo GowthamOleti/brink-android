@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Messede simpri In code al è atîf. Il prossim episodi al ven sielzût a câs.</string>
+    <string name="brink_p12_after_up_next_list">Dopo In code: continue la liste che tu âs scomençade</string>
+    <string name="brink_p12_after_up_next_show">Dopo In code: riproduzion automatiche di cheste trasmission se e je disponibil</string>
+    <string name="brink_p12_after_up_next_stops">Dopo In code: la riproduzion si ferme</string>
+    <string name="brink_p12_up_next_settings">Impostazions di In code</string>
+    <string name="brink_p12_shuffle_order_once">Messede l’ordin une volte</string>
+    <string name="brink_p12_auto_added">Zontât in automatic</string>
+    <string name="brink_p12_manually_queued">Zontât a man</string>
+    <string name="brink_p12_not_downloaded">No discjamât</string>
+    <string name="brink_p12_playlist_save_limit">Salve fin a 1000 episodis intune liste di riproduzion.</string>
+    <string name="brink_p12_unliked">No mi plâs plui</string>
+    <string name="brink_p12_manage_playlists">Gjestìs lis listis di riproduzion</string>
+    <string name="brink_p12_manage_playlists_hint">Tocje une liste di riproduzion par zontâ chest episodi. Tocje une liste selezionade par gjavâlu.</string>
+    <string name="brink_p12_removed_from_playlist">Gjavât di %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nissune modifiche salvade. Controle che l’episodi al sedi disponibil e che la liste di riproduzion e vedi puest.</string>
+    <string name="brink_p12_playlist_play_title">Cemût vuelistu riprodusi cheste liste?</string>
+    <string name="brink_p12_playlist_play_body">Riprodusi dopo e Riprodusi par ultin a zontin dome i episodis che a mancjin e a tegnin la tô code atuâl. Sostituìs al tache cumò la riproduzion e al gjave %1$s. La tô code di prime e ven salvade te cronologjie di In code.</string>
+    <string name="brink_p12_replace_and_play">Sostituìs In code e riprodûs</string>
+    <string name="brink_p12_playlist_type">Gjenar di liste di riproduzion</string>
+    <string name="brink_p12_playlist_type_manual">Manuâl</string>
+    <string name="brink_p12_playlist_type_smart">Inteligjent</string>
+    <string name="brink_p12_smart_rule_guide">Sielç une regule par zontâ in automatic i episodis che a corispuindin.</string>
+    <string name="brink_p12_smart_footer">I episodis che a corispuindin a comparissin in automatic.</string>
+    <string name="brink_p12_manual_footer">Sielç tu i episodis dal menù di cualsisei episodi.</string>
+    <string name="brink_p12_create_smart_playlist">Cree une liste inteligjente</string>
+    <string name="brink_p12_filters_daily_limit">Filtris e limit zornalîr</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtris personalizâts e limit zornalîr</string>
+    <string name="brink_p12_auto_add_front">I gnûfs episodis a van al inizi di In code.</string>
+    <string name="brink_p12_auto_add_end">I gnûfs episodis a van ae fin di In code.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ativant cheste opzion si tache dal episodi disponibil plui recent, po si zontin lis jessudis futuris.</string>
+    <string name="brink_p12_episode_filters">Filtris dai episodis</string>
+    <string name="brink_p12_any_length">Cualsisei durade</string>
+    <string name="brink_p12_unknown_length_passes">I episodis cun durade no cognossude a passin i filtris di durade.</string>
+    <string name="brink_p12_minimum_length">Durade minime</string>
+    <string name="brink_p12_maximum_length">Durade massime</string>
+    <string name="brink_p12_episode_title">Titul dal episodi</string>
+    <string name="brink_p12_title_includes">Il titul al inclût</string>
+    <string name="brink_p12_title_excludes">Il titul al esclût</string>
+    <string name="brink_p12_any_of_these_words">Cualsisei di chestis peraulis</string>
+    <string name="brink_p12_none_of_these_words">Nissune di chestis peraulis</string>
+    <string name="brink_p12_daily_queue_limit">Limit zornalîr de code</string>
+    <string name="brink_p12_daily_limit_footer">Al conte lis zontis automatichis di cheste trasmission su chest dispositîf. Riprodusi o gjavâ un episodi nol libere un puest. Si azere a miezegnot.</string>
+    <string name="brink_p12_filters_future_only">Lis modifichis si aplichin aes jessudis futuris. I episodis za saltâts no vignaran plui zontâts.</string>
+    <string name="brink_p12_reset_filters">Ripristine i filtris</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d al dì</item>
+        <item quantity="other">%d al dì</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Discjamât in automatic</string>
+    <string name="brink_p12_download_settings">Impostazions di discjariament</string>
+    <string name="brink_p12_library_search_catalog">Cîr lis stessis peraulis tal catalic dai podcast.</string>
+    <string name="brink_p12_search_all_podcasts">Cîr in ducj i podcast</string>
+    <string name="brink_p12_search_your_library">Cîr te tô biblioteche</string>
+    <string name="brink_p12_following_status">Seguît. %1$s</string>
+    <string name="brink_p12_alerts_on">I avîs pai gnûfs episodis a son atîfs.</string>
+    <string name="brink_p12_alerts_off">I avîs pai gnûfs episodis a son disativâts.</string>
+    <string name="brink_p12_alerts_allow">Permet lis notifichis par ricevi i avîs dai gnûfs episodis.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Timer di sium metût a %d minût</item>
+        <item quantity="other">Timer di sium metût a %d minûts</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Timer di sium metût ae fin di chest episodi</item>
+        <item quantity="other">Timer di sium metût ae fin di %d episodis</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Timer di sium metût ae fin di chest capitul</item>
+        <item quantity="other">Timer di sium metût ae fin di %d capitui</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Timer di sium slungjât di %d minût</item>
+        <item quantity="other">Timer di sium slungjât di %d minûts</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Timer di sium disativât</string>
+    <string name="brink_p12_now_playing_label">In riproduzion: %1$s, di %2$s</string>
+    <string name="brink_p12_open_full_player">vierç il riprodutôr complet</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Spostât te posizion %1$d di %2$d</item>
+        <item quantity="other">Spostât te posizion %1$d di %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">di YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Massim di episodis in In code</string>
+    <string name="brink_podcast_settings_archive_help">Archivie i inatîfs al conte il timp de ultime volte che un episodi al è stât riprodot, discjamât o analizât. Ten i ultins al archivie i episodis plui vecjos di là di chel numar, tignint l’episodi atuâl, In code e i segnelibris.</string>
+    <string name="brink_p12_sleep_set_this_episode">Timer di sium metût ae fin di chest episodi</string>
+    <string name="brink_p12_sleep_set_this_chapter">Timer di sium metût ae fin di chest capitul</string>
+</resources>

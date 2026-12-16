@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Avviu</string>
+    <string name="brink_p15_open_brink_to">Apre Brink nant’à</string>
+    <string name="brink_p15_open_brink_to_help">Sceglite a prima pagina chì vidite quandu Brink s’apre.</string>
+    <string name="brink_p15_page_inbox">Casella d’entrata</string>
+    <string name="brink_p15_page_library">Biblioteca</string>
+    <string name="brink_p15_page_search">Ricerca</string>
+    <string name="brink_p15_inbox_search">Circà in i novi episodii</string>
+    <string name="brink_p15_inbox_no_matches">Nisun risultatu</string>
+    <string name="brink_p15_inbox_no_matches_body">Pruvate un altru titulu, un’altra emissione o una frasa da a discrizzione d’un episodiu.</string>
+    <string name="brink_p15_inbox_caught_up">Site à ghjornu</string>
+    <string name="brink_p15_inbox_caught_up_body">L’episodii chì mettite in fila, finite o archiviate lascianu a casella d’entrata. Fighjate in In fila, in a Cronolugia d’ascolta o in l’Archiviu.</string>
+    <string name="brink_p15_inbox_check_new">Verificà i novi episodii</string>
+    <string name="brink_p15_inbox_heading_tip">Toccate un titulu di sezzione per ripiegà o spiegà i so episodii.</string>
+    <string name="brink_p15_pill_show_first">Mette in prima</string>
+    <string name="brink_p15_pill_open_here">Principià a casella d’entrata cù stu filtru</string>
+    <string name="brink_p15_pill_hide">Piattà u filtru</string>
+    <string name="brink_p15_group_collapsed">Ripiegatu</string>
+    <string name="brink_p15_group_expanded">Spiegatu</string>
+    <string name="brink_p15_group_by_genre">Per generu</string>
+    <string name="brink_p15_group_other">Altru</string>
+    <string name="brink_p15_episodes_per_show">Episodii per emissione</string>
+    <string name="brink_p15_home_layout">Dispusizione di l’Accolta</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Simplice</string>
+    <string name="brink_p15_home_standard_help">Principià cù u carusellu è e sezzioni di l’Accolta chì avete sceltu.</string>
+    <string name="brink_p15_home_simple_help">Principià cù Cuntinuà l’ascolta è a vostra casella d’entrata.</string>
+    <string name="brink_p15_home_simple_inbox_help">Apre direttamente a vostra casella d’entrata.</string>
+    <string name="brink_p15_expected_card">Surtite previste</string>
+    <string name="brink_p15_expected_card_help">A carta chì mostra quale emissioni sò previste oghje. U calendariu cumpletu ferma in u menu di a casella d’entrata.</string>
+    <string name="brink_p15_carousel_source">Affissà in u carusellu</string>
+    <string name="brink_p15_carousel_cards">Carte</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d carte</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Novi episodii</string>
+    <string name="brink_p15_carousel_starred">Da e vostre emissioni preferite</string>
+    <string name="brink_p15_carousel_new_help">Tutte e nuvità di l’emissioni chì seguitate.</string>
+    <string name="brink_p15_carousel_up_next_help">L’episodii chì avete messu in fila, in l’ordine di lettura.</string>
+    <string name="brink_p15_carousel_starred_help">I novi episodii di l’emissioni chì ascultate di più.</string>
+    <string name="brink_p15_carousel_empty_new">Nunda di novu per avà</string>
+    <string name="brink_p15_carousel_empty_new_body">Seguitate un’emissione è i so novi episodii appariscenu quì, pronti à esse ascultati.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nunda in fila per avà</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Aghjunghjite un episodiu à a vostra fila è apparisce quì.</string>
+    <string name="brink_p15_carousel_empty_starred">Ancu nisuna preferita</string>
+    <string name="brink_p15_carousel_empty_starred_body">Ascultate un’emissione un pezzu è i so novi episodii aprenu stu carusellu.</string>
+    <string name="brink_p15_carousel_show_new">Affissà i novi episodii</string>
+    <string name="brink_p15_auto_added_up_next">Aghjuntu autumaticamente à In fila</string>
+    <string name="brink_p15_releases_stale">E surtite ponu ùn esse micca à ghjornu</string>
+    <string name="brink_p15_releases_stale_body">Ultima messa à ghjornu: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Scorrimentu cumpletu à manca</string>
+    <string name="brink_p15_show_limits">Limiti per emissione</string>
+    <string name="brink_p15_show_limits_help">Date à un’emissione u so propiu numeru d’episodii per ghjornu.</string>
+    <string name="brink_p15_search_followed_shows">Circà in l’emissioni seguitate</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Emissioni cù u so propiu limitu: %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Un scorrimentu cumpletu eseguisce l’azzione più esterna. À diritta, l’episodiu hè messu in fila; à manca, hè archiviatu o marcatu cum’è ascultatu.</string>
+    <string name="brink_p15_your_schedule">U vostru calendariu</string>
+    <string name="brink_p15_good_morning">Bonghjornu</string>
+    <string name="brink_p15_good_afternoon">Bon dopu meziornu</string>
+    <string name="brink_p15_good_evening">Bona sera</string>
+    <string name="brink_p15_tomorrow">Dumane</string>
+    <string name="brink_p15_next_hour">in l’ora chì vene</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">in e %d ore chì venenu</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Episodii chì escenu oghje: %1$d — %2$d dighjà dispunibuli è %3$d previsti %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Episodii chì escenu oghje: %1$d — %2$d dighjà dispunibuli è %3$d ancu previsti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Episodii previsti oghje: %1$d — nisunu ùn hè ancu esciutu, tutti previsti %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Episodii previsti oghje: %1$d — nisunu ùn hè ancu esciutu.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Episodii previsti oghje: %1$d — sò dighjà tutti esciuti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Episodii previsti dumane: %1$d, à parte da %2$s circa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Episodii previsti dumane: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Episodii previsti %2$s: %1$d, à parte da %3$s circa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Episodii previsti %2$s: %1$d.</item>
+    </plurals>
+    <string name="brink_p15_now">Avà · %1$s</string>
+    <string name="brink_p15_delayed">In ritardu</string>
+    <string name="brink_p15_new_daily">Novi episodii ogni ghjornu</string>
+    <string name="brink_p15_usually_drops">Esce di solitu: %1$s</string>
+    <string name="brink_p15_surprise_drop">Surtita à sorpresa</string>
+    <string name="brink_p15_back_after">Di ritornu dopu à %1$s</string>
+    <string name="brink_p15_span_pair">%1$s è %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d ghjorni</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d mesi</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d anni</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nunda di previstu</string>
+    <string name="brink_p15_nothing_expected_on">Nisuna emissione chì seguitate ùn esce di solitu stu ghjornu (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Ogni ghjornu</string>
+    <string name="brink_p15_cadence_every">Ogni %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ogni settimana</string>
+    <string name="brink_p15_cadence_biweekly">Ogni duie settimane</string>
+    <string name="brink_p15_cadence_monthly">Ogni mese</string>
+    <string name="brink_p15_cadence_occasional">Di tantu in tantu</string>
+    <string name="brink_p15_mark_as_played">Marcà cum’è ascultatu</string>
+    <string name="brink_p15_mark_at_the_end">À a fine</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d min fermanu</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Compiu quandu fermanu %d minuti, cusì e musiche di fine ùn u lascianu micca incumpiutu. A pausa ùn conta mai. Sottu à 10 minuti, conta u 90%% ascultatu.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Compiu solu à a fine fine.</string>
+    <string name="brink_p15_rewind_on_resume">Rinculà à a ripresa</string>
+    <string name="brink_p15_rewind_on_resume_help">Riascultà un pezzettu d’audio dopu una assenza, per ritruvà u filu.</string>
+    <string name="brink_p15_rewind_amounts_footer">A durata riascultata dipende da quantu tempu avete fattu pausa.</string>
+    <string name="brink_p15_rewind_right_away">Subitu</string>
+    <string name="brink_p15_rewind_after_30_minutes">Dopu à 30 minuti</string>
+    <string name="brink_p15_rewind_more_than_a_day">Più di 24 ore</string>
+    <string name="brink_p15_rewind_none">Nisunu</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d seconde</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Affissà u lettore sanu quandu lanciate un novu episodiu in Brink.</string>
+    <string name="brink_p15_bookmarks">Segnalibri</string>
+    <string name="brink_p15_one_tap_bookmark">Segnalibru d’un toccu</string>
+    <string name="brink_p15_one_tap_bookmark_help">Arregistrà subitu un segnalibru quandu toccate Segnalibru in u lettore. Tenite pressu u buttone per aghjunghje una nota.</string>
+    <string name="brink_p15_bookmark_chime">Sonu di u segnalibru</string>
+    <string name="brink_p15_bookmark_chime_help">Fà sunà un sonu cortu ogni volta chì un segnalibru hè arregistratu.</string>
+    <string name="brink_p15_bookmark_saved">Segnalibru arregistratu</string>
+    <string name="brink_p15_bookmark_with_note">Aghjunghje un segnalibru cù una nota</string>
+    <string name="brink_p15_download_upcoming">Scaricà i prossimi episodii</string>
+    <string name="brink_p15_no_upcoming_downloads">Nisun prossimu episodiu à scaricà.</string>
+    <string name="brink_p15_mark_up_next_played">Marcà In fila cum’è ascultatu</string>
+    <string name="brink_p15_mark_up_next_played_title">Marcà In fila cum’è ascultatu?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Episodii in attesa: %d. Seranu marcati cum’è ascultati è lasceranu In fila. Pudete restaurà l’ordine da a cronolugia di In fila.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Marcà tuttu cum’è ascultatu</string>
+    <string name="brink_p15_queue_at_speed">%1$s · à %2$s</string>
+    <string name="brink_p15_history_search">Circà episodii è emissioni</string>
+    <string name="brink_p15_history_all">Tuttu</string>
+    <string name="brink_p15_history_in_progress">In corsu</string>
+    <string name="brink_p15_history_played">Ascultati</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Urdinà</string>
+    <string name="brink_p15_history_sort_recent">Prima i più recenti</string>
+    <string name="brink_p15_history_sort_oldest">Prima i più antichi</string>
+    <string name="brink_p15_history_sort_show">Nome di l’emissione</string>
+    <string name="brink_p15_history_sort_length">Durata di l’episodiu</string>
+    <string name="brink_p15_history_this_week">Prima in sta settimana</string>
+    <string name="brink_p15_history_this_month">Stu mese</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ascultatu</string>
+    <string name="brink_p15_history_none_in_progress">Nisun episodiu in corsu</string>
+    <string name="brink_p15_history_none_played">Nisun episodiu ascultatu</string>
+    <string name="brink_p15_history_show_all">Affissà tuttu</string>
+    <string name="brink_p15_history_remove_selected">Caccià da a cronolugia</string>
+    <string name="brink_p15_history_remove_detail">E pusizioni arregistrate, i segni d’ascolta è e statistiche d’ascolta fermanu.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Caccià %d episodii da a cronolugia?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Caccià %d episodii</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Attività recente</string>
+    <string name="brink_p15_stats_share">Sparte e statistiche</string>
+    <string name="brink_p15_privacy_permissions">Permessi di Brink in i parametri d’Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notificazioni, almacenamentu è altri accessi</string>
+    <string name="brink_p15_privacy_how_title">Cumu Brink tratta i dati</string>
+    <string name="brink_p15_privacy_no_tracking">Nisun seguitu trà l’applicazioni</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ùn vi seguita micca à traversu l’applicazioni o i siti web d’altre imprese.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google ბიბლიოთეკის სინქრონიზაცია მიუწვდომელია ამ build-ში.</string>
+    <string name="brink_car_sync_description">გამოიყენეთ იგივე Google ანგარიში, როგორც თქვენს ტელეფონში თქვენი პოდკასტების, დასაკრავი სიების და მოსმენის პროგრესის სინქრონიზაციისთვის.</string>
+    <string name="brink_car_opml_link">HTTPS ბმული OPML ფაილთან</string>
+    <string name="brink_car_section_sync">ბიბლიოთეკის სინქრონიზაცია</string>
+    <string name="brink_car_library_load_failed">თქვენი ბიბლიოთეკა ვერ გაიხსნა. დახურეთ პარამეტრები და სცადეთ ხელახლა.</string>
+    <string name="brink_car_search_no_results">პოდკასტი არ ემთხვევა \"%1$s\".</string>
+    <string name="brink_car_search_prompt">მოძებნეთ პოდკასტი, რომელსაც თვალს ადევნებთ.</string>
+    <string name="brink_car_refresh_episodes">ეპიზოდების განახლება</string>
+    <string name="brink_car_library_empty">თქვენ ჯერ არ ადევნებთ თვალს არცერთ პოდკასტს. დაამატეთ რამდენიმე, შემდეგ დაათვალიერეთ ისინი მედია ეკრანიდან.</string>
+    <string name="brink_car_speed">სიჩქარე</string>
+    <string name="brink_car_trim_silence_detail">მეტყველებისას ამცირებს პაუზებს</string>
+    <string name="brink_car_volume_boost">მოცულობის გაზრდა</string>
+    <string name="brink_car_volume_boost_detail">უფრო მაღალი ხმები გზის ხმაურზე</string>
+    <string name="brink_car_show_played">გათამაშებული ეპიზოდების ჩვენება</string>
+    <string name="brink_car_show_played_detail">ჩართეთ ნათამაშები ეპიზოდები პოდკასტის დათვალიერებისას</string>
+    <string name="brink_car_metered_downloads">ჩამოტვირთეთ მობილური ინტერნეტით</string>
+    <string name="brink_car_metered_downloads_detail">გამორთული ინარჩუნებს ეპიზოდების ჩამოტვირთვას Wi-Fi-ზე</string>
+    <string name="brink_car_downloads_note">ჩამოტვირთული ეპიზოდები გამოჩნდება ბიბლიოთეკა → ჩამოტვირთვები მედიის ეკრანზე და უკრავს კავშირის გარეშე.</string>
+    <string name="brink_car_notices">შენიშვნები</string>
+    <string name="brink_car_library_notices">%1$s შენიშვნები</string>
+    <string name="brink_car_document_load_failed">ამ დოკუმენტის ჩატვირთვა ვერ მოხერხდა.</string>
+    <string name="brink_car_about_version">ზღვარი მანქანებისთვის %1$s</string>
+    <string name="brink_car_about_guest">მოუსმინეთ სტუმრად ან დაუკავშირეთ თქვენი Google ანგარიში ბიბლიოთეკის სინქრონიზაციაში.</string>
+    <string name="brink_car_open_source_licences">ღია კოდის ლიცენზიები</string>
+</resources>

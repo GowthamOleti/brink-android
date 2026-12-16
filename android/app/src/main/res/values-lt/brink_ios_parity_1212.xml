@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Įjungta „Visada maišyk Toliau“. Kitas epizodas parenkamas atsitiktinai.</string>
+    <string name="brink_p12_after_up_next_list">Pasibaigus Toliau: tęsk pradėtą sąrašą</string>
+    <string name="brink_p12_after_up_next_show">Pasibaigus Toliau: automatiškai leisk iš šios laidos, jei galima</string>
+    <string name="brink_p12_after_up_next_stops">Pasibaigus Toliau: atkūrimas sustoja</string>
+    <string name="brink_p12_up_next_settings">Toliau nustatymai</string>
+    <string name="brink_p12_shuffle_order_once">Vieną kartą sumaišyk tvarką</string>
+    <string name="brink_p12_auto_added">Pridėta automatiškai</string>
+    <string name="brink_p12_manually_queued">Įtraukta rankiniu būdu</string>
+    <string name="brink_p12_not_downloaded">Neatsisiųsta</string>
+    <string name="brink_p12_playlist_save_limit">Grojaraštyje išsaugok iki 1 000 epizodų.</string>
+    <string name="brink_p12_unliked">Patiktukas pašalintas</string>
+    <string name="brink_p12_manage_playlists">Tvarkyk grojaraščius</string>
+    <string name="brink_p12_manage_playlists_hint">Paliesk grojaraštį, kad pridėtum šį epizodą. Paliesk pažymėtą grojaraštį, kad jį iš ten pašalintum.</string>
+    <string name="brink_p12_removed_from_playlist">Pašalinta iš %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Pakeitimai neišsaugoti. Patikrink, ar epizodas pasiekiamas ir ar grojaraštyje yra vietos.</string>
+    <string name="brink_p12_playlist_play_title">Kaip leisti šį grojaraštį?</string>
+    <string name="brink_p12_playlist_play_body">„Leisk kitą“ ir „Leisk paskutinį“ prideda tik trūkstamus epizodus ir išsaugo dabartinę eilę. Pakeitus atkūrimas prasideda iš karto ir pašalinama %1$s. Ankstesnė eilė išsaugoma Toliau istorijoje.</string>
+    <string name="brink_p12_replace_and_play">Pakeisk Toliau ir leisk</string>
+    <string name="brink_p12_playlist_type">Grojaraščio tipas</string>
+    <string name="brink_p12_playlist_type_manual">Rankinis</string>
+    <string name="brink_p12_playlist_type_smart">Išmanusis</string>
+    <string name="brink_p12_smart_rule_guide">Pasirink taisyklę, kad atitinkantys epizodai būtų pridedami automatiškai.</string>
+    <string name="brink_p12_smart_footer">Atitinkantys epizodai atsiranda automatiškai.</string>
+    <string name="brink_p12_manual_footer">Epizodus rinkis pats iš bet kurio epizodo meniu.</string>
+    <string name="brink_p12_create_smart_playlist">Sukurk išmanųjį grojaraštį</string>
+    <string name="brink_p12_filters_daily_limit">Filtrai ir dienos limitas</string>
+    <string name="brink_p12_custom_filters_daily_limit">Pasirinktiniai filtrai ir dienos limitas</string>
+    <string name="brink_p12_auto_add_front">Nauji epizodai patenka į Toliau pradžią.</string>
+    <string name="brink_p12_auto_add_end">Nauji epizodai patenka į Toliau pabaigą.</string>
+    <string name="brink_p12_auto_add_starts_newest">Įjungus pradedama nuo naujausio pasiekiamo epizodo, o vėliau pridedami būsimi leidimai.</string>
+    <string name="brink_p12_episode_filters">Epizodų filtrai</string>
+    <string name="brink_p12_any_length">Bet kokia trukmė</string>
+    <string name="brink_p12_unknown_length_passes">Nežinomos trukmės epizodai praeina trukmės filtrus.</string>
+    <string name="brink_p12_minimum_length">Mažiausia trukmė</string>
+    <string name="brink_p12_maximum_length">Didžiausia trukmė</string>
+    <string name="brink_p12_episode_title">Epizodo pavadinimas</string>
+    <string name="brink_p12_title_includes">Pavadinime yra</string>
+    <string name="brink_p12_title_excludes">Pavadinime nėra</string>
+    <string name="brink_p12_any_of_these_words">Bet kuris iš šių žodžių</string>
+    <string name="brink_p12_none_of_these_words">Nė vieno iš šių žodžių</string>
+    <string name="brink_p12_daily_queue_limit">Dienos eilės limitas</string>
+    <string name="brink_p12_daily_limit_footer">Skaičiuoja automatinius pridėjimus iš šios laidos šiame įrenginyje. Paleidus ar pašalinus epizodą vieta neatlaisvinama. Nustatoma iš naujo vidurnaktį.</string>
+    <string name="brink_p12_filters_future_only">Pakeitimai taikomi būsimiems leidimams. Jau praleisti epizodai nebus pridėti dar kartą.</string>
+    <string name="brink_p12_reset_filters">Atstatyk filtrus</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min.</item>
+        <item quantity="few">%d min.</item>
+        <item quantity="many">%d min.</item>
+        <item quantity="other">%d min.</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d per dieną</item>
+        <item quantity="few">%d per dieną</item>
+        <item quantity="many">%d per dieną</item>
+        <item quantity="other">%d per dieną</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Atsisiųsta automatiškai</string>
+    <string name="brink_p12_download_settings">Atsisiuntimo nustatymai</string>
+    <string name="brink_p12_library_search_catalog">Ieškok tų pačių žodžių podkastų kataloge.</string>
+    <string name="brink_p12_search_all_podcasts">Ieškok visuose podkastuose</string>
+    <string name="brink_p12_search_your_library">Ieškok bibliotekoje</string>
+    <string name="brink_p12_following_status">Sekama. %1$s</string>
+    <string name="brink_p12_alerts_on">Pranešimai apie naujus epizodus įjungti.</string>
+    <string name="brink_p12_alerts_off">Pranešimai apie naujus epizodus išjungti.</string>
+    <string name="brink_p12_alerts_allow">Leisk pranešimus, kad gautum įspėjimus apie naujus epizodus.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Miego laikmatis nustatytas: %d minutė</item>
+        <item quantity="few">Miego laikmatis nustatytas: %d minutės</item>
+        <item quantity="many">Miego laikmatis nustatytas: %d minutės</item>
+        <item quantity="other">Miego laikmatis nustatytas: %d minučių</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Miego laikmatis nustatytas iki %d epizodo pabaigos</item>
+        <item quantity="few">Miego laikmatis nustatytas iki %d epizodų pabaigos</item>
+        <item quantity="many">Miego laikmatis nustatytas iki %d epizodo pabaigos</item>
+        <item quantity="other">Miego laikmatis nustatytas iki %d epizodų pabaigos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Miego laikmatis nustatytas iki %d skyriaus pabaigos</item>
+        <item quantity="few">Miego laikmatis nustatytas iki %d skyrių pabaigos</item>
+        <item quantity="many">Miego laikmatis nustatytas iki %d skyriaus pabaigos</item>
+        <item quantity="other">Miego laikmatis nustatytas iki %d skyrių pabaigos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Miego laikmatis pratęstas %d minute</item>
+        <item quantity="few">Miego laikmatis pratęstas %d minutėmis</item>
+        <item quantity="many">Miego laikmatis pratęstas %d minutės</item>
+        <item quantity="other">Miego laikmatis pratęstas %d minučių</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Miego laikmatis išjungtas</string>
+    <string name="brink_p12_now_playing_label">Dabar leidžiama: %1$s, iš %2$s</string>
+    <string name="brink_p12_open_full_player">atidaryk visą grotuvą</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Perkelta į %1$d vietą iš %2$d</item>
+        <item quantity="few">Perkelta į %1$d vietą iš %2$d</item>
+        <item quantity="many">Perkelta į %1$d vietą iš %2$d</item>
+        <item quantity="other">Perkelta į %1$d vietą iš %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">iš YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Daugiausia epizodų Toliau</string>
+    <string name="brink_podcast_settings_archive_help">„Archyvuok neaktyvius“ skaičiuoja laiką nuo paskutinio epizodo paleidimo, atsisiuntimo ar nuskaitymo. „Laikyk naujausius“ archyvuoja senesnius epizodus virš šio skaičiaus, išsaugodama dabartinį epizodą, Toliau ir žymes.</string>
+    <string name="brink_p12_sleep_set_this_episode">Miego laikmatis nustatytas iki 1 epizodo pabaigos</string>
+    <string name="brink_p12_sleep_set_this_chapter">Miego laikmatis nustatytas iki 1 skyriaus pabaigos</string>
+</resources>

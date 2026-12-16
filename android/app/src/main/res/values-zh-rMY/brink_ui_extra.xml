@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">存档 %1$s 已保存目录中所有已播放的单集。离线副本和待处理的队列项目将被移除。当前单集、喜欢、书签和收听记录会保留。</string>
     <string name="brink_ui_archive_selected_d70bea">存档所选项目</string>
     <string name="brink_ui_archived_eddc81">已存档</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">达到上限时，“接下来播放”可能会替换同一次刷新中的“稍后播放”单集。已在“接下来播放”中的单集会保持排队。</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">达到上限时，“插播”可以替换同一次刷新中以“最后播放”加入的新单集。已在待播清单中的单集仍保留在队列中。</string>
     <string name="brink_ui_audio_and_video_0b7345">音频和视频</string>
     <string name="brink_ui_audio_only_bdba76">仅音频</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">“设置 → 下载”中已关闭自动下载；请开启后再使用此功能。</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">资料库加载或恢复期间，无法使用自动队列设置。</string>
     <string name="brink_ui_available_offline_3e5798">可离线使用</string>
-    <string name="brink_ui_best_day_16161d">最佳日 %1$s</string>
     <string name="brink_ui_black_b406fb">黑色</string>
     <string name="brink_ui_bookmark_441da1">书签</string>
     <string name="brink_ui_bookmark_current_position_1a8553">为当前位置添加书签</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">文化与艺术</string>
     <string name="brink_ui_current_folder_5aeab2">当前文件夹</string>
     <string name="brink_ui_cycle_playback_speed_0405db">切换播放速度</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">最近 30 天的每日收听</string>
     <string name="brink_ui_dark_ae1ef0">深色</string>
     <string name="brink_ui_date_followed_462d1d">关注日期</string>
     <string name="brink_ui_days_listened_817604">收听天数</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">已隐藏的节目</string>
     <string name="brink_ui_hide_transcript_53025e">隐藏文字转录稿</string>
     <string name="brink_ui_ideas_interviews_6a9add">观点与访谈</string>
-    <string name="brink_ui_in_total_9fdc22">共 %1$s</string>
     <string name="brink_ui_in_up_next_102205">在“接下来播放”中</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">在“接下来播放”中。从“接下来播放”中移除</string>
-    <string name="brink_ui_inactive_episodes_010081">不活跃的单集</string>
     <string name="brink_ui_inbox_options_2cfaa5">收件箱选项</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">包含所有已关注的节目</string>
     <string name="brink_ui_intro_and_outro_32444e">片头和片尾</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">播放已停止 · 点按播放以重试</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">已播放的单集在“已完成”下。</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">已播放的单集在“已完成”下，已存档的单集在“已存档”下。</string>
-    <string name="brink_ui_played_episodes_fcf595">已播放的单集</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">播放器和迷你播放器</string>
     <string name="brink_ui_playing_298c39">正在播放</string>
     <string name="brink_ui_playing_now_885700">正在播放</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">第 1 章之前 · %1$d 个章节</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">收听了 %1$d 天 · 最佳日 %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">删除 %1$d 个下载 · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">保存 %2$s 最新的 %1$d 个未播放单集以供离线收听。下载遵循你的移动数据设置。</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">选择前 %1$d 个</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">正在显示前 %1$d 个单集（共 %2$d 个）。</item>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Sinkronizimi i bibliotekës së Google nuk ofrohet në këtë ndërtim.</string>
+    <string name="brink_car_sync_description">Përdorni të njëjtën llogari Google si në telefonin tuaj për të sinkronizuar podkastet, listat e luajtjes dhe përparimin e dëgjimit.</string>
+    <string name="brink_car_opml_link">Lidhja HTTPS me një skedar OPML</string>
+    <string name="brink_car_section_sync">Sinkronizimi i bibliotekës</string>
+    <string name="brink_car_library_load_failed">Biblioteka juaj nuk mund të hapej. Mbyllni cilësimet dhe provoni përsëri.</string>
+    <string name="brink_car_search_no_results">Asnjë podkaste nuk përputhet me \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Kërkoni për një podcast për të ndjekur.</string>
+    <string name="brink_car_refresh_episodes">Rifresko episodet</string>
+    <string name="brink_car_library_empty">Nuk po ndiqni ende asnjë podkast. Shtoni disa dhe më pas shfletojini nga ekrani i medias.</string>
+    <string name="brink_car_speed">Shpejtësia</string>
+    <string name="brink_car_trim_silence_detail">Shkurton pauzat në të folur</string>
+    <string name="brink_car_volume_boost">Rritja e volumit</string>
+    <string name="brink_car_volume_boost_detail">Zëra më të fortë mbi zhurmën e rrugës</string>
+    <string name="brink_car_show_played">Shfaq episodet e luajtura</string>
+    <string name="brink_car_show_played_detail">Përfshi episodet e luajtura kur shfletoni një podcast</string>
+    <string name="brink_car_metered_downloads">Shkarkoni në të dhënat celulare</string>
+    <string name="brink_car_metered_downloads_detail">Joaktiv i mban shkarkimet e episodeve në Wi-Fi</string>
+    <string name="brink_car_downloads_note">Episodet e shkarkuara shfaqen nën Biblioteka → Shkarkime në ekranin e medias dhe luhen pa lidhje.</string>
+    <string name="brink_car_notices">Njoftimet</string>
+    <string name="brink_car_library_notices">%1$s njoftime</string>
+    <string name="brink_car_document_load_failed">Ky dokument nuk mund të ngarkohej.</string>
+    <string name="brink_car_about_version">Prag për makina %1$s</string>
+    <string name="brink_car_about_guest">Dëgjo si mysafir ose lidh llogarinë tënde të Google në sinkronizimin e Bibliotekës.</string>
+    <string name="brink_car_open_source_licences">Licencat me burim të hapur</string>
+</resources>

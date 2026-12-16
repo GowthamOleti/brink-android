@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Izvēlieties atšifrējuma fragmentu</string>
+    <string name="brink_use_passage">Izmantojiet atlasi</string>
+    <string name="brink_passage_missing">Šīs grāmatzīmes tuvumā nav noteikta laika atšifrējuma. Atveriet epizodes atšifrējumu vai ievadiet citātu manuāli.</string>
+    <string name="brink_metered_paused">Izmērīto datu atskaņošana ir apturēta</string>
+    <string name="brink_play_linked_clip">Atskaņot fragmentu · %1$s–%2$s</string>
+</resources>

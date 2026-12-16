@@ -16,30 +16,15 @@
         <item quantity="one">%d minuto</item>
         <item quantity="many">%d minuti</item>
     </plurals>
-    <plurals name="brink_library_followed_shows">
-        <item quantity="other">%d spettacoli seguiti</item>
-        <item quantity="one">%d spettacolo seguito</item>
-        <item quantity="many">%d ha seguito gli spettacoli</item>
-    </plurals>
     <plurals name="brink_library_podcast_count">
         <item quantity="other">%d podcast</item>
         <item quantity="one">%d podcast</item>
         <item quantity="many">%d podcast</item>
     </plurals>
-    <plurals name="brink_onboarding_follow_more">
-        <item quantity="other">Segui altri %d podcast</item>
-        <item quantity="one">Segui %d altri podcast</item>
-        <item quantity="many">Segui %d altri podcast</item>
-    </plurals>
     <plurals name="brink_onboarding_import_count">
         <item quantity="other">Importa %d podcast</item>
         <item quantity="one">Importa %d podcast</item>
         <item quantity="many">Importa podcast %d</item>
-    </plurals>
-    <plurals name="brink_onboarding_pick_more">
-        <item quantity="other">Scegli altri %d argomenti</item>
-        <item quantity="one">Scegli %d altro argomento</item>
-        <item quantity="many">Scegli altri %d argomenti</item>
     </plurals>
     <plurals name="brink_onboarding_review_count">
         <item quantity="other">Esamina gli %d podcast trovati in questo file.</item>
@@ -66,12 +51,7 @@
     <string name="brink_bedtime_change_timer">Cambia timer</string>
     <string name="brink_bedtime_chapter">Capitoli</string>
     <string name="brink_bedtime_chapter_count">conteggio dei capitoli</string>
-    <string name="brink_bedtime_custom_duration">Durata personalizzata</string>
     <string name="brink_bedtime_decrease">Diminuisci %1$s</string>
-    <string name="brink_bedtime_duration_range">Da 1 a 240 minuti</string>
-    <string name="brink_bedtime_enter_chapters">Numero di capitoli (1–240)</string>
-    <string name="brink_bedtime_enter_episodes">Numero di episodi (1–240)</string>
-    <string name="brink_bedtime_enter_minutes">Minuti (1–240)</string>
     <string name="brink_bedtime_episode">Episodi</string>
     <string name="brink_bedtime_episode_count">conteggio degli episodi</string>
     <string name="brink_bedtime_extend">+%1$d min</string>
@@ -111,7 +91,6 @@
     <string name="brink_design_about_show">Informazioni su questo programma</string>
     <string name="brink_design_all_categories">Tutte le categorie</string>
     <string name="brink_design_clear_category">Cancella filtro: %1$s</string>
-    <string name="brink_design_discover_podcasts">Scopri i podcast</string>
     <string name="brink_design_listening_time">Tempo d\'ascolto</string>
     <string name="brink_design_open_show_details">Apri i dettagli del programma</string>
     <string name="brink_design_retry_artwork">Riprovare la grafica</string>
@@ -130,20 +109,18 @@
     <string name="brink_empty_completed">Nessun episodio completato</string>
     <string name="brink_empty_completed_support">Gli episodi che finisci o contrassegni come ascoltati vengono visualizzati qui.</string>
     <string name="brink_empty_discover">Nessun podcast da mostrare</string>
-    <string name="brink_empty_discover_support">Aggiorna per verificare la presenza di podcast o cerca un programma per nome.</string>
     <string name="brink_empty_downloads">Nessun download ancora</string>
     <string name="brink_empty_downloads_active">Nessun download in corso</string>
     <string name="brink_empty_downloads_all">Mostra tutti i download</string>
     <string name="brink_empty_downloads_failed">Nessun download non riuscito</string>
     <string name="brink_empty_downloads_offline">Nessun episodio salvato offline</string>
     <string name="brink_empty_downloads_search">Nessun download corrispondente</string>
-    <string name="brink_empty_downloads_support">Tocca Scarica su un episodio mentre sei online per salvarlo per l\'ascolto offline.</string>
+    <string name="brink_empty_downloads_support">Tocca Scarica su un episodio per ascoltarlo offline, oppure imposta i download automatici.</string>
     <string name="brink_empty_expected_releases">Nessuna uscita imminente</string>
     <string name="brink_empty_files">Nessun audio importato</string>
     <string name="brink_empty_files_support">Importa un file audio per ascoltarlo in Brink.</string>
     <string name="brink_empty_in_progress">Nessun episodio in corso</string>
     <string name="brink_empty_in_progress_support">Gli episodi che inizi ad ascoltare vengono visualizzati qui.</string>
-    <string name="brink_empty_inbox_checking">Controllo dei programmi seguiti…</string>
     <string name="brink_empty_inbox_filters">Nessun episodio corrisponde a questi filtri</string>
     <string name="brink_empty_inbox_priority">Nessuna uscita dai programmi prioritari</string>
     <string name="brink_empty_inbox_priority_support">Contrassegna un programma seguito come prioritario per vedere qui i suoi nuovi episodi.</string>
@@ -164,7 +141,6 @@
     <string name="brink_empty_offline_show">Connettiti a Internet per caricare gli episodi di questo podcast.</string>
     <string name="brink_empty_offline_show_saved">Connettiti per aggiornare questo podcast. Gli episodi salvati sono ancora disponibili.</string>
     <string name="brink_empty_offline_transcript">Connettiti a Internet per caricare questa trascrizione.</string>
-    <string name="brink_empty_offline_youtube">Connettersi a Internet per caricare video da YouTube.</string>
     <string name="brink_empty_onboarding_support">Cerca un podcast per nome o prova a caricare nuovamente i suggerimenti.</string>
     <string name="brink_empty_onboarding_unavailable">Nessun podcast suggerito</string>
     <string name="brink_empty_playlist">Questa playlist è vuota</string>
@@ -172,8 +148,6 @@
     <string name="brink_empty_playlists">Ancora nessuna playlist</string>
     <string name="brink_empty_queue">La coda è vuota</string>
     <string name="brink_empty_queue_search">Nessun episodio corrispondente nella coda</string>
-    <string name="brink_empty_recent_listening">Nessun ascolto recente</string>
-    <string name="brink_empty_recent_listening_support">Ascolta un episodio per vedere l\'attività degli ultimi 30 giorni qui.</string>
     <string name="brink_empty_search_support">Prova una ricerca diversa o cancella il campo di ricerca.</string>
     <string name="brink_empty_settings">Nessuna impostazione corrispondente</string>
     <string name="brink_empty_show_episodes">Nessun episodio disponibile</string>
@@ -181,7 +155,6 @@
     <string name="brink_empty_show_refresh_failed">Impossibile aggiornare gli episodi</string>
     <string name="brink_empty_smart_playlist">Nessun episodio corrisponde a queste regole</string>
     <string name="brink_empty_smart_playlist_support">Modifica le regole o segui altri programmi. Gli episodi corrispondenti vengono visualizzati automaticamente.</string>
-    <string name="brink_empty_youtube_unavailable">Impossibile caricare i video</string>
     <string name="brink_episode_listening_progress">Progresso nell\'ascolto degli episodi</string>
     <string name="brink_episode_season_number">Stagione %1$d</string>
     <string name="brink_history_empty_detail">Gli episodi vengono visualizzati qui dopo aver iniziato ad ascoltare.</string>
@@ -193,17 +166,13 @@
     <string name="brink_history_undated">Data di ascolto sconosciuta</string>
     <string name="brink_history_yesterday">Ieri</string>
     <string name="brink_home_filter_priority">Priorità</string>
-    <string name="brink_home_filter_releases">Filtra le uscite</string>
     <string name="brink_home_filter_this_week">Questa settimana</string>
     <string name="brink_home_filter_yesterday">Ieri</string>
     <string name="brink_inbox_expected_empty">Non sono previste uscite né oggi né domani.</string>
     <string name="brink_inbox_expected_explanation">Le stime si basano sulle uscite recenti dei programmi che segui.</string>
     <string name="brink_inbox_expected_no_follows">Segui un podcast per vedere le sue prossime uscite.</string>
     <string name="brink_inbox_expected_releases">Uscite previste</string>
-    <string name="brink_inbox_expected_today">Atteso oggi</string>
-    <string name="brink_inbox_expected_tomorrow">Atteso domani</string>
     <string name="brink_inbox_released_today">Rilasciato oggi</string>
-    <string name="brink_iphone_transfer_check">Controllare la libreria iPhone.</string>
     <string name="brink_iphone_transfer_import">Importa da iPhone</string>
     <string name="brink_iphone_transfer_missing">Su iPhone, apri Impostazioni dell’app → Importazione ed esportazione → Move to Android per salvare un file della libreria. Copialo su questo telefono, poi sceglilo qui.</string>
     <string name="brink_iphone_transfer_unavailable">Brink non è riuscito a verificare la presenza della tua libreria iPhone. Riprova quando sei online.</string>
@@ -218,12 +187,8 @@
     <string name="brink_label_delete">Eliminare %1$s?</string>
     <string name="brink_bookmark_delete_title">Eliminare questo segnalibro?</string>
     <string name="brink_label_downloaded">%1$d scaricato</string>
-    <string name="brink_label_episode_artwork">Illustrazione dell\'episodio: %1$s</string>
-    <string name="brink_label_episodes">%1$d episodi</string>
-    <string name="brink_label_episodes_2">%1$s episodi</string>
     <string name="brink_label_filters">Filtri</string>
     <string name="brink_label_group">Raggruppa</string>
-    <string name="brink_label_hide_played">Nascondi riprodotti</string>
     <string name="brink_label_hide_show_from_inbox">Nascondi il programma da In arrivo</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s non viene scaricato. Lo streaming utilizza i dati mobili.</string>
     <string name="brink_label_length_genre_filters">Filtri di lunghezza e genere</string>
@@ -233,13 +198,9 @@
     <string name="brink_label_load_more_of">Carica altro · %1$d di %2$d</string>
     <string name="brink_label_load_more_of_shown">Carica altro · %1$d di %2$d mostrato</string>
     <string name="brink_label_load_more_releases_of">Carica altre uscite · %1$d di %2$s</string>
-    <string name="brink_label_min">%1$s min</string>
     <string name="brink_label_move_to_bottom">Sposta in fondo</string>
     <string name="brink_label_move_to_top">Sposta in cima</string>
     <string name="brink_label_new">Nuovo</string>
-    <string name="brink_label_of_checked_followed_unavailable">%1$d di %2$d controllato · %3$d seguito · %4$d non disponibile</string>
-    <string name="brink_label_page">Pagina %1$d</string>
-    <string name="brink_label_played_inactive">Riprodotti: %1$s · Inattivi: %2$s</string>
     <string name="brink_label_podcast_import">Importazione di podcast</string>
     <string name="brink_label_preview_of_the_first_episodes">Anteprima dei primi %1$d episodi</string>
     <string name="brink_label_releases_from">Rilasci da</string>
@@ -247,30 +208,24 @@
     <string name="brink_label_remove_from">Rimuovi da %1$s</string>
     <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Rimuovi le copie offline per un massimo di %1$d episodi selezionati. Le copie in riproduzione o in coda vengono conservate. Gli episodi e i momenti salvati rimangono nella tua libreria.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Rimuovi %1$d gli episodi in attesa. L\'episodio in riproduzione continua e puoi ripristinare l\'elenco dalla cronologia delle code.</string>
-    <string name="brink_label_rows">Righe</string>
     <string name="brink_label_saved_at">Salvato a %1$s</string>
     <string name="brink_label_saved_moments">%1$d momenti salvati</string>
-    <string name="brink_label_seconds">%1$s – %2$s · %3$s secondi</string>
     <string name="brink_label_select_episodes">Seleziona gli episodi</string>
     <string name="brink_label_selected">%1$d selezionato</string>
-    <string name="brink_label_share_podcasts">Condividi %1$d podcast</string>
     <string name="brink_label_show">Mostra</string>
-    <string name="brink_label_shuffle_up_next">Mescola la coda</string>
+    <string name="brink_label_shuffle_up_next">Riproduci sempre In coda in ordine casuale</string>
     <string name="brink_label_sort">Ordina</string>
     <string name="brink_label_stop_import">Interrompi l\'importazione</string>
     <string name="brink_label_unhide">Mostra</string>
     <string name="brink_label_use_mobile_data">Utilizza i dati mobili</string>
     <string name="brink_library_add_shows">Modifica la cartella per scegliere quali podcast visualizzare qui.</string>
-    <string name="brink_library_add_suggested">Aggiungi le cartelle suggerite</string>
     <string name="brink_library_badge_latest">Nuovo episodio</string>
     <string name="brink_library_badge_unfinished">Episodi non finiti: %1$s</string>
     <string name="brink_library_badge_unplayed">Episodi non riprodotti: %1$s</string>
     <string name="brink_library_caught_up">Sei in pari</string>
     <string name="brink_library_caught_up_detail">I programmi tornano quando hanno un nuovo episodio.</string>
     <string name="brink_library_compact_grid">Griglia compatta</string>
-    <string name="brink_library_create_all_folders">Crea tutto %1$d</string>
     <string name="brink_library_create_folder">Crea cartella</string>
-    <string name="brink_library_create_group">Raggruppa i podcast che segui in una cartella.</string>
     <string name="brink_library_default_view">Vista di default</string>
     <string name="brink_library_delete_named_folder">Eliminare “%1$s”?</string>
     <string name="brink_library_display_options">Opzioni di layout, ordine e badge dei podcast</string>
@@ -288,15 +243,12 @@
     <string name="brink_library_no_folders">Nessuna cartella ancora</string>
     <string name="brink_library_no_follows">Nessun programma seguito</string>
     <string name="brink_library_no_matches">Nessuna corrispondenza</string>
-    <string name="brink_library_no_suggestions">Nessun suggerimento per nuove cartelle</string>
     <string name="brink_library_reorder_folders">Riordina le cartelle</string>
     <string name="brink_library_reorder_shows">Riordina i programmi</string>
-    <string name="brink_library_search_empty">Nessun programma seguito o cartella corrisponde a “%1$s”.</string>
     <string name="brink_library_selected">Selezionato</string>
     <string name="brink_library_share_shows">Condividi programmi</string>
     <string name="brink_library_show_played">Mostra i programmi riprodotti</string>
     <string name="brink_library_sort_by">Ordina per</string>
-    <string name="brink_library_suggestions_empty">I suggerimenti vengono visualizzati quando i programmi senza cartella condividono una categoria.</string>
     <string name="brink_library_your_podcasts">I tuoi podcast</string>
     <string name="brink_nav_inbox">In arrivo</string>
     <string name="brink_notification_refresh_channel">Aggiornamento del podcast</string>
@@ -307,19 +259,16 @@
     <string name="brink_notification_reminder_title">È tempo di un buon ascolto</string>
     <string name="brink_onboarding_brand">Brink</string>
     <string name="brink_onboarding_cancel">Annulla</string>
-    <string name="brink_onboarding_catalog_unavailable">Brink non è riuscito a trovare abbastanza programmi. Riconnettiti per riprovare.</string>
     <string name="brink_onboarding_choose">Carica il file OPML.</string>
     <string name="brink_onboarding_choose_different">Scegli un file diverso</string>
     <string name="brink_onboarding_clear_search">Cancella la ricerca</string>
     <string name="brink_onboarding_continue_empty">Continua senza seguire</string>
     <string name="brink_onboarding_continue_library">Continua con la libreria corrente</string>
     <string name="brink_onboarding_dismiss">Chiudi</string>
-    <string name="brink_onboarding_done">Fine</string>
     <string name="brink_onboarding_error">Qualcosa è andato storto. Riprova.</string>
     <string name="brink_onboarding_following">Segui già</string>
     <string name="brink_onboarding_google">Continua con Google</string>
     <string name="brink_onboarding_guest">Continua come ospite</string>
-    <string name="brink_onboarding_import_action">Importa</string>
     <string name="brink_onboarding_import_detail">Porta i podcast che già segui su Pocket Casts e altre app di podcast.</string>
     <string name="brink_onboarding_import_progress">%1$d di %2$d controllato</string>
     <string name="brink_onboarding_import_skip">Salta per ora</string>
@@ -339,13 +288,12 @@
     <string name="brink_onboarding_pocket_return">Torna a Brink e tocca Carica file OPML.</string>
     <string name="brink_onboarding_pocket_save">Scegli Salva file e mantieni il file OPML sul tuo dispositivo.</string>
     <string name="brink_onboarding_pocket_settings">Tocca l\'ingranaggio Impostazioni.</string>
-    <string name="brink_onboarding_reading">Lettura degli abbonamenti...</string>
+    <string name="brink_onboarding_reading">Lettura degli abbonamenti…</string>
     <string name="brink_onboarding_replay_detail">Scegli i tuoi interessi e trova nuovi podcast da seguire.</string>
     <string name="brink_onboarding_results">Risultati della ricerca</string>
     <string name="brink_onboarding_retry">Riprova</string>
     <string name="brink_onboarding_return_to_picks">Torniamo alle scelte dei podcast</string>
     <string name="brink_onboarding_review">Controlla gli abbonamenti</string>
-    <string name="brink_onboarding_saving">Salvataggio delle tue scelte…</string>
     <string name="brink_onboarding_screenshot_card_detail">Trova programmi dagli screenshot della tua libreria Pocket Casts.</string>
     <string name="brink_onboarding_screenshot_choose">Scegli gli screenshot</string>
     <string name="brink_onboarding_screenshot_choose_again">Scegli diversi screenshot</string>
@@ -364,22 +312,19 @@
     <string name="brink_onboarding_screenshot_title">Carica screenshot</string>
     <string name="brink_onboarding_screenshot_unavailable">La ricerca dei podcast non è disponibile. Riconnettiti e riprova.</string>
     <string name="brink_onboarding_search">Cerca podcast</string>
-    <string name="brink_onboarding_search_empty">Nessun podcast trovato. Prova un\'altra ricerca.</string>
     <string name="brink_onboarding_see_all">Vedi tutto</string>
     <string name="brink_onboarding_setup">Configurare i tuoi podcast</string>
     <string name="brink_onboarding_signing_in">Accesso…</string>
     <string name="brink_onboarding_start">Inizia ad ascoltare</string>
     <string name="brink_onboarding_suggestions">Scegli i podcast da seguire</string>
-    <string name="brink_onboarding_suggestions_detail">Segui alcuni programmi per iniziare. Il tuo feed crescerà intorno a loro.</string>
-    <string name="brink_onboarding_follow_requirement">Segui almeno %1$d podcast per completare la configurazione di Brink.</string>
+    <string name="brink_onboarding_suggestions_detail">Segui i programmi che ti piacciono. I nuovi episodi compaiono in In arrivo.</string>
     <string name="brink_onboarding_follow_progress">%1$d di %2$d podcast</string>
-    <string name="brink_onboarding_tap_to_continue">Tocca dove vuoi per continuare</string>
     <string name="brink_onboarding_top_chart">I più popolari in %1$s</string>
     <string name="brink_onboarding_topics">Scegli quello che ami</string>
-    <string name="brink_onboarding_topics_detail">Tocca gli argomenti che ti somigliano. Brink continua a imparare mentre ascolti.</string>
+    <string name="brink_onboarding_topics_detail">Scegli gli argomenti per i suggerimenti sui programmi. Puoi cambiare i tuoi interessi in Impostazioni.</string>
     <string name="brink_open_show">Apri il programma</string>
     <string name="brink_playback_audio">Velocità e suono</string>
-    <string name="brink_playback_autoplay">Continua la riproduzione dopo la coda</string>
+    <string name="brink_playback_autoplay">Continua quando In coda finisce</string>
     <string name="brink_playback_custom_audio">Personalizza velocità e suono</string>
     <string name="brink_playback_custom_skip">Personalizza i pulsanti Salta</string>
     <string name="brink_playback_defaults_summary">Utilizzato dai podcast che seguono le impostazioni predefinite dell\'app.</string>
@@ -388,8 +333,6 @@
     <string name="brink_playback_notifications">Quando viene riprodotta una notifica</string>
     <string name="brink_playback_player_display">Visualizzazione del lettore</string>
     <string name="brink_playback_podcast_scope">Questo podcast</string>
-    <string name="brink_playback_resume">Riavvolgi dopo una pausa</string>
-    <string name="brink_playback_resume_help">Riproduci un breve audio dopo essere stato in pausa per 5 minuti o più.</string>
     <string name="brink_playback_resume_rewind">Riavvolgi alla ripresa</string>
     <string name="brink_playback_seconds">%1$d sec</string>
     <string name="brink_playback_start_resume">Inizio e ripresa</string>
@@ -445,7 +388,6 @@
     <string name="brink_account_delete_pending">Eliminazione richiesta. Brink sta rimuovendo il resto dei tuoi dati e la sessione su questo telefono è stata chiusa.</string>
     <string name="brink_account_delete_sign_in_again">Brink non ha potuto confermare il tuo accesso. Accedi di nuovo, poi elimina l’account.</string>
     <string name="brink_account_delete_failed">Brink non ha potuto eliminare il tuo account. Controlla la connessione e riprova.</string>
-    <string name="brink_profile_theme">Modalità chiaro e scuro</string>
     <string name="brink_profile_view_stats">Vedi le statistiche d\'ascolto</string>
     <string name="brink_publisher_ad_skip">Salta l\'annuncio contrassegnato dall\'editore</string>
     <string name="brink_publisher_ad_undo">Annulla il salto dell\'annuncio</string>
@@ -463,7 +405,7 @@
     <string name="brink_queue_search">Cerca nella coda</string>
     <string name="brink_queue_search_count">%1$d di %2$d episodi corrispondono</string>
     <string name="brink_queue_search_failed">Impossibile cercare nella coda</string>
-    <string name="brink_queue_search_hint">Programma, episodio o nota</string>
+    <string name="brink_queue_search_hint">Cerca in In coda</string>
     <string name="brink_queue_searching">Ricerca nella coda…</string>
     <string name="brink_queue_time_known">%1$s · %2$s noto</string>
     <string name="brink_queue_time_left">%1$s · %2$s rimanenti</string>
@@ -488,78 +430,50 @@
     <string name="brink_strip_skip_forward">Avanti %1$d secondi</string>
     <string name="brink_strip_timer_off">Temporizzatore disattivato</string>
     <string name="brink_strip_timer_on">Temporizzatore attivo</string>
-    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
-    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 giorni fa</string>
-    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Una collezione tutta tua</string>
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Una notifica silenziosa mentre Brink controlla i podcast. Richiede che le notifiche siano consentite.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Un programma può trovarsi in una sola cartella.</string>
     <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Tenere conto della velocità di riproduzione nel tempo rimanente del lettore</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Aggiungi un segnalibro per tornare al timestamp esatto o salvare una nota.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Aggiungi episodi a In coda dai loro menu.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Scegli Riproduci subito dopo o Riproduci per ultimo su un episodio per metterlo qui.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Aggiungi le uscite future dai podcast selezionati. Gli episodi esistenti non vengono aggiunti quando attivi una regola.</string>
     <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Aggiungi i file importati alla coda</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Aggiungi nuovi episodi</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Aggiungi controlli di riproduzione e percorsi diretti alla tua libreria.</string>
-    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Aggiungi il programma alla schermata Home</string>
     <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Aggiungi alla fine della coda</string>
-    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Aggiungi alla coda</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Riproduci per ultimo</string>
     <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Dopo 24 ore. Conserva copie manuali, Mi piace, segnalibri e la coda.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Dopo 24 ore. Mantiene download manuali, Mi piace, segnalibri ed episodi in coda.</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">Tutti i programmi seguiti</string>
     <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Consenti all\'archiviazione automatica di includere gli episodi che ti sono piaciuti</string>
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Consenti regole di download in background</string>
-    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Utilizzi già Brink? Ripristina la tua libreria</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Ripristina anche le impostazioni dell\'elenco degli episodi personalizzati quando si modifica un\'impostazione predefinita</string>
     <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Mostra sempre la coda in colori scuri</string>
-    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Una selezione vuota include tutti i programmi seguiti.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Un promemoria opzionale su questo telefono; la consegna potrebbe essere ritardata dai controlli della batteria Android.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Qualsiasi cartella</string>
-    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
     <string name="brink_ui_app_icon_56244b" formatted="false">Icona dell\'app</string>
     <string name="brink_ui_app_language_b8352b" formatted="false">Lingua dell\'app</string>
     <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Versione dell\'app, dispositivo, impostazioni e registro recente dell\'app. Nessun podcast o cronologia di ascolto.</string>
-    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Applicato ai podcast senza impostazioni personalizzate</string>
     <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Si applica ai download automatici</string>
     <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Si applica ai nuovi download manuali</string>
     <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Si applica alla notifica multimediale, alla schermata di blocco e a Android Auto.</string>
-    <string name="brink_ui_apply_31e392" formatted="false">Applica</string>
-    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Applica modifiche a</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Applica ai podcast esistenti</string>
     <string name="brink_ui_archive_534112" formatted="false">Archivia…</string>
-    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archivia tutti gli episodi riprodotti...</string>
-    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archivio e conservazione</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archivia tutti gli episodi riprodotti…</string>
     <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">L\'archivio nasconde gli episodi e rimuove le copie offline. La cronologia di ascolto e i momenti salvati rimangono.</string>
-    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Gli episodi archiviati sono nascosti dal tuo feed. Le copie offline e le voci della coda in sospeso vengono rimosse; la cronologia di ascolto, i Mi piace e i segnalibri rimangono salvati.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archivia l\'episodio in riproduzione e riproduce quello successivo</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Organizza un ordine personalizzato...</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Copertina e controlli di riproduzione</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Copertina sulla schermata di blocco</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Chiedi prima di riprodurre un episodio che non è stato scaricato</string>
     <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">I clip audio e video vengono realizzati su questo telefono e possono richiedere un momento per gli episodi in streaming.</string>
-    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Effetti audio</string>
-    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">L\'audio svanisce delicatamente durante gli ultimi cinque secondi.</string>
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Limite di aggiunta automatica</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">L\'archiviazione automatica conserva l\'episodio corrente, la coda e i segnalibri. Gli episodi ripristinati sono protetti dal limite degli episodi.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">I backup automatici utilizzano una connessione illimitata</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">I backup automatici verranno interrotti. I backup cloud esistenti e la libreria locale verranno conservati.</string>
-    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Limite di download automatico per programma</string>
     <string name="brink_ui_automatic_downloads_349326" formatted="false">Download automatici</string>
-    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Download automatici solo su Wi-Fi.</string>
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">I backup automatici di Drive verranno interrotti su questo telefono. La tua libreria qui e i tuoi backup in Google Drive vengono conservati.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Download automatici delle playlist</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Impossibile caricare le impostazioni della coda automatica.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Le regole automatiche mantengono l\'episodio corrente, la coda e i segnalibri. Gli episodi con Mi piace vengono mantenuti, a meno che l\'opzione sopra non sia attiva. Il ripristino dall\'archivio li rende di nuovo visibili senza scaricarli di nuovo.</string>
     <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Coda automatica</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcast della coda automatica</string>
-    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Il lavoro automatico attende una batteria e uno spazio di archiviazione adeguati. Android potrebbe ritardarlo. La cache di streaming è temporanea; utilizzare Scarica per una copia offline salvata.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Segui automaticamente un podcast quando riproduci uno dei suoi episodi</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Le uscite disponibili dei programmi che segui.</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Torna al lettore</string>
-    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Torna alle playlist</string>
-    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Torna alla cronologia delle code</string>
-    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Torna alle impostazioni</string>
-    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Torna alle Impostazioni</string>
-    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Torna alla schermata di benvenuto</string>
     <string name="brink_ui_back_up_automatically_83f381" formatted="false">Esegui il backup automaticamente</string>
     <string name="brink_ui_back_up_now_02a284" formatted="false">Esegui il backup adesso</string>
     <string name="brink_ui_bedtime_57f8d3" formatted="false">Prima di dormire</string>
@@ -567,41 +481,23 @@
     <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Nota del segnalibro</string>
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink scarica nuovamente ciascun episodio salvato nella nuova posizione e rimuove la vecchia copia. Gli episodi vengono trasmessi in streaming fino al termine della nuova copia.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink per Android</string>
-    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink non ha account, pubblicità, analisi o tracciamento. La tua libreria, la cronologia di ascolto e le statistiche rimangono su questo telefono;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink resta nero, bianco e grigio; il colore arriva dalle copertine.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink sito web</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Memorizza nella cache l\'intero episodio durante lo streaming</string>
     <string name="brink_ui_cancel_episode_43d785" formatted="false">Annulla episodio</string>
     <string name="brink_ui_caption_optional_a56653" formatted="false">Didascalia (facoltativa)</string>
     <string name="brink_ui_card_and_video_format_a46170" formatted="false">Formato scheda e video</string>
     <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Scheda, QR o clip</string>
-    <string name="brink_ui_change_timer_0a3f68" formatted="false">Cambia timer</string>
-    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Le modifiche si applicano a questo podcast</string>
     <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Controlla la presenza di nuovi episodi per avvisi, coda automatica e download. Aprire un programma lo aggiorna sempre.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Scegli un backup Brink Android.</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Scegli una raccolta dalla Libreria.</string>
-    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Scegli una nuova durata o finale</string>
-    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Scegli un valore predefinito o imposta un conto alla rovescia personalizzato.</string>
-    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Scegli come ricomincia l\'ora di andare a dormire.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Scegli di quanto il lettore salta indietro e avanti.</string>
-    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Scegli gli intervalli per questo podcast</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Scegli il file OPML.</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Scegli le scorciatoie e il loro ordine. Altri restano sotto Altro.</string>
-    <string name="brink_ui_choose_shows_0e0376" formatted="false">Scegli i programmi</string>
-    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Scegli i programmi dalle relative impostazioni del programma. I download esistenti vengono mantenuti quando questo limite cambia.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Scegli il pulsante della riga principale e il primo scorrimento della coda. Le azioni di riproduzione esplicita e di coda rimangono in Altro.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Scegli il suono e la vibrazione del nuovo episodio nelle impostazioni Android.</string>
-    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Scegli gli argomenti per personalizzare la scoperta</string>
-    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Scegli fino a 100 podcast. I destinatari possono importare questo file OPML; contiene collegamenti a feed e nessuna cronologia di ascolto.</string>
     <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Scegli fino a tre pulsanti sulle notifiche di nuovi episodi.</string>
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Scegli dove verranno visualizzate le uscite future di questo podcast.</string>
-    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Scegli quali playlist intelligenti includono episodi di questo programma.</string>
-    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Pulisci i download automatici riprodotti</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Svuota la cache delle copertine</string>
-    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Cancella la ricerca dei segnalibri</string>
     <string name="brink_ui_clear_history_496121" formatted="false">Cancella cronologia</string>
-    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Cancella la cronologia delle code</string>
-    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Vuoi cancellare la cronologia della coda?</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Cancella cronologia di In coda</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Cancellare la cronologia di In coda?</string>
     <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Cancellare le ricerche recenti?</string>
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Cancella la ricerca</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Svuota la cache dello streaming</string>
@@ -609,22 +505,17 @@
     <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Vuoi svuotare la coda?</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">Chiudi i segnalibri</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Chiudi selezione</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Chiudi i segnalibri del programma</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Colore</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget del lettore compatto</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Connetti Google Drive</string>
     <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Continua l\'episodio corrente</string>
-    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Riproduzione continua</string>
     <string name="brink_ui_create_475949" formatted="false">Crea</string>
     <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Crea prima una cartella nella Libreria.</string>
     <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Crea prima una playlist manuale nella Libreria.</string>
     <string name="brink_ui_create_and_add_1f0cce" formatted="false">Crea e aggiungi</string>
     <string name="brink_ui_current_chapter_50309f" formatted="false">Capitolo attuale</string>
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Episodio attuale</string>
-    <string name="brink_ui_current_timer_9f9a34" formatted="false">Temporizzatore attuale</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Azioni multimediali personalizzate</string>
-    <string name="brink_ui_custom_playback_9b4675" formatted="false">Riproduzione personalizzata</string>
-    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Intervalli di salto personalizzati</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Promemoria di ascolto quotidiano</string>
     <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Circa 15 minuti dopo le modifiche, più ogni giorno, quando Android consente il lavoro in background</string>
     <string name="brink_ui_dark_up_next_f0c399" formatted="false">Coda scura</string>
@@ -640,30 +531,20 @@
     <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Regione per Scopri e ricerca</string>
     <string name="brink_ui_display_34e108" formatted="false">Display</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Scarica tutto…</string>
-    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Scarica l\'ultimo episodio quando segui</string>
     <string name="brink_ui_download_limit_d9bd35" formatted="false">Limite di download</string>
     <string name="brink_ui_download_new_episodes_648c76" formatted="false">Scarica nuovi episodi</string>
-    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Scarica ora · Consenti dati mobili</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Scarica le playlist automaticamente</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Scarica di nuovo la grafica del podcast e dell\'episodio</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Scarica automaticamente la coda</string>
     <string name="brink_ui_download_up_next_ba42ff" formatted="false">Scarica la coda</string>
-    <string name="brink_ui_download_when_following_89693a" formatted="false">Scarica quando segui</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Download su dati mobili</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Collegamento ai download</string>
     <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Gli ordinamenti per durata tengono conto del tempo già ascoltato.</string>
-    <string name="brink_ui_edit_name_308b88" formatted="false">Modifica nome</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Termina la riproduzione</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Azioni dell\'episodio</string>
-    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Finali di episodi e capitoli</string>
     <string name="brink_ui_episode_lists_ebb746" formatted="false">Elenchi di episodi</string>
-    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Note dell\'episodio</string>
     <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Impossibile caricare le note sull\'episodio. La tua libreria salvata è rimasta invariata.</string>
     <string name="brink_ui_episode_row_button_a28a06" formatted="false">Pulsante della riga dell\'episodio</string>
-    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Episodio non disponibile in questa libreria. Il tuo timestamp e la tua nota verranno conservati.</string>
     <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Episodi di tutti i podcast</string>
-    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Gli episodi si aggiornano automaticamente man mano che la tua libreria cambia.</string>
-    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Espandi il player quando scegli un episodio</string>
     <string name="brink_ui_export_and_backup_7979b1" formatted="false">Esportazione e backup</string>
     <string name="brink_ui_export_backup_file_41bb93" formatted="false">Esporta file di backup</string>
     <string name="brink_ui_feedback_aac77d" formatted="false">Feedback</string>
@@ -681,20 +562,14 @@
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Segui ogni podcast in un file di abbonamento esportato</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Segui la riproduzione</string>
     <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Segui i programmi che riproduci</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Programmi seguiti, Mi piace, coda, playlist, segnalibri, avanzamento dell\'ascolto, profilo e preferenze. I download audio e i file audio importati rimangono sul telefono. I backup sono dati privati dell\'app nel tuo Google Drive; non si sincronizzano con iCloud né uniscono le modifiche tra i dispositivi.</string>
-    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Ricevi un avviso quando questo programma pubblica un episodio</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">Vai al programma</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backup e file di ripristino portatili</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Raggruppa i programmi senza cartella che condividono una categoria. Non cambia nulla finché non crei una cartella.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guide e contatti</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Feedback tattile</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">Hai problemi?</string>
     <string name="brink_ui_help_b79cac" formatted="false">Aiuto</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Aiuto sul web</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Nascondi la notifica quando è in pausa</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Nascondi gli episodi selezionati, rimuovi le loro copie offline e rimuovili dalla coda. L\'episodio corrente viene mantenuto. I Mi piace, i segnalibri e la cronologia di ascolto rimangono salvati. Il ripristino dall\'archivio non scarica di nuovo gli episodi.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Nascondi questo episodio e rimuovi il relativo download e la voce in sospeso nella coda. Lo stato di ascolto, i Mi piace e i segnalibri rimangono salvati. L\'episodio corrente viene mantenuto.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Nascondi questo episodio, rimuovi la sua copia offline e rimuovilo dalla coda. L\'episodio corrente viene mantenuto. I Mi piace, i segnalibri e la cronologia di ascolto rimangono salvati.</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Schermata iniziale</string>
     <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Come Brink gestisce le tue informazioni</string>
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
@@ -709,14 +584,9 @@
     <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Includi gli episodi riprodotti quando sfogli gli episodi di un programma in Android Auto o Automotive</string>
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Eredita l\'ordinamento e il raggruppamento predefiniti</string>
     <string name="brink_ui_interests_756aae" formatted="false">Interessi</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro e ripresa</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Conserva una copia dell\'episodio corrente e della coda come playlist. La coda in sé non cambia.</string>
-    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Conserva una copia del file</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Conserva gli ultimi episodi</string>
     <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Mantieni la posizione di ascolto di questo episodio</string>
-    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Mantieni questo momento</string>
-    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Tieni la tua biblioteca con te</string>
-    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Ultimi 30 giorni</string>
     <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Ultimo backup riuscito</string>
     <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Lascia una recensione su Google Play</string>
     <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Lascia che qualcuno scannerizzi questo episodio</string>
@@ -724,22 +594,16 @@
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licenze e avvisi per il software open source inclusi in Brink. I file sorgente inclusi sono disponibili di seguito.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licenze e riconoscimenti delle fonti</string>
     <string name="brink_ui_like_selected_2ca063" formatted="false">Metti Mi piace ai selezionati</string>
-    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Solo episodi piaciuti</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limite per programma</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Nome dell\'elenco</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Ascolta alcuni episodi e i tuoi programmi migliori appariranno qui.</string>
-    <string name="brink_ui_listened_320591" formatted="false">Ascoltato</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Orario del promemoria di ascolto</string>
     <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Il tempo di ascolto include la cronologia di ascolto di questo telefono. Il tempo risparmiato viene conteggiato dall\'avvio delle statistiche. Le statistiche sono incluse nei backup; ripristinarne uno sostituisce le statistiche di questo telefono.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">I totali di ascolto, il tempo risparmiato e il riepilogo annuale ricominciano da zero. La cronologia di ascolto viene conservata.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Carica più podcast</string>
-    <string name="brink_ui_loading_chapters_487177" formatted="false">Caricamento capitoli...</string>
-    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Caricamento della trascrizione dell\'editore…</string>
-    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Crea una playlist manualmente o utilizza le regole per mantenerne una aggiornata.</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Caricamento capitoli…</string>
     <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Rendi le voci basse più facili da ascoltare</string>
-    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Rendi più facili da ascoltare le voci più basse</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Pulizia manuale</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">I download manuali utilizzano l\'impostazione dei dati mobili sopra</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Per i download manuali viene utilizzata l’impostazione dati mobili in Archiviazione e dati</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">Minuti max</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ordine delle azioni multimediali</string>
@@ -753,7 +617,6 @@
     <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Spostare qui un programma lo rimuove dalla cartella precedente.</string>
     <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Material 3 Expressive nativo · 0.1.0</string>
     <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Azioni del nuovo episodio</string>
-    <string name="brink_ui_new_releases_136dfb" formatted="false">Nuove uscite</string>
     <string name="brink_ui_newer_718c45" formatted="false">Più recente</string>
     <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">L\'audio appena importato si unisce alla fine della coda</string>
     <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Novità e aiuto</string>
@@ -761,14 +624,12 @@
     <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Nessun capitolo fornito</string>
     <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Nessun episodio corrisponde.</string>
     <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Nessun segnalibro corrispondente</string>
-    <string name="brink_ui_no_matching_text_37256f" formatted="false">Nessun testo corrispondente</string>
     <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Nessuna trascrizione dell\'editore</string>
     <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Nessuna modifica alla coda ancora salvata</string>
     <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Nessuna trascrizione leggibile</string>
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Ancora niente qui</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifiche e controlli multimediali</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">In riproduzione</string>
-    <string name="brink_ui_of_listening_a4d615" formatted="false">dell\'ascolto</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Disattivato mantiene i download degli episodi che ti sono piaciuti</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Ascolto offline</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Risultati online non disponibili</string>
@@ -781,37 +642,28 @@
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Apri il lettore all\'avvio della riproduzione</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Licenze open source</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Apri la coda</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">Apertura dell\'episodio…</string>
     <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Si apre in Brink da questo punto dell\'episodio</string>
-    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Opzionale. Brink non ha server: il tuo account rimane su questo telefono e i backup vengono archiviati solo in una cartella privata nel tuo Drive.</string>
     <string name="brink_ui_order_6be090" formatted="false">Ordine</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Incolla un indirizzo web che serve un file OPML.</string>
     <string name="brink_ui_personalize_again_a06941" formatted="false">Personalizza di nuovo</string>
     <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Riproduce un breve tono quando viene salvato un segnalibro delle cuffie</string>
     <string name="brink_ui_play_latest_146143" formatted="false">Riproduci il più recente</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Riproduci dalla coda con un tocco</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Riproduci il video come audio</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">La riproduzione è cambiata. Prova ad aprire nuovamente queste azioni.</string>
-    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Riproduzione, download e preferenze</string>
     <string name="brink_ui_playback_problems_6c25a4" formatted="false">Problemi di riproduzione</string>
     <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Le impostazioni di riproduzione non sono disponibili durante il caricamento o il ripristino della libreria.</string>
     <string name="brink_ui_playback_settings_b62622" formatted="false">Impostazioni di riproduzione</string>
-    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">La riproduzione si interrompe automaticamente al termine del timer.</string>
-    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Scorciatoie del lettore</string>
     <string name="brink_ui_podcast_show" formatted="false">Programma podcast</string>
     <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Preferisci questo podcast nel carosello Home</string>
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Pulsanti Precedente e Successivo su cuffie, automobili e dispositivi Bluetooth.</string>
-    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">I comandi precedente e successivo si applicano a ogni podcast, inclusi i dispositivi Bluetooth.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Pulsante precedente</string>
     <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Dai priorità alla precisione del posizionamento</string>
-    <string name="brink_ui_priority_show_cf2e34" formatted="false">Programma in Priorità</string>
     <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Collegamento dell\'editore e collegamento Brink.</string>
     <string name="brink_ui_publisher_network_55541f" formatted="false">Rete editoriale</string>
-    <string name="brink_ui_queue_history_4a7178" formatted="false">Cronologia della coda</string>
-    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Impossibile caricare la cronologia delle code. La tua coda attuale è invariata.</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Cronologia di In coda</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Impossibile caricare la cronologia di In coda. La coda attuale non è cambiata.</string>
     <string name="brink_ui_queue_order_9da795" formatted="false">Ordine della coda</string>
     <string name="brink_ui_rate_brink_caf818" formatted="false">Valuta Brink</string>
-    <string name="brink_ui_recent_changes_f66a12" formatted="false">Cambiamenti recenti</string>
     <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Consigliato da questo programma</string>
     <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Registra statistiche di ascolto dettagliate</string>
     <string name="brink_ui_recording_80e8dd" formatted="false">Registrazione</string>
@@ -824,75 +676,50 @@
     <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Aggiorna per verificare se in questo account sono presenti librerie Brink salvate.</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Orario del promemoria</string>
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Rimuovi i download</string>
-    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Rimuovi download...</string>
-    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Rimuovi tutti gli episodi in attesa. L\'episodio in riproduzione rimane e la cronologia della coda ne conserva una copia.</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Rimuovi download…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Rimuovi tutti gli episodi in attesa. L’episodio in riproduzione resta e la cronologia di In coda ne conserva una copia.</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Rimuovi l\'audio importato una volta che è stato riprodotto fino alla fine</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Vuoi rimuovere i download selezionati?</string>
     <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Rimuovi la notifica multimediale mentre la riproduzione è in pausa</string>
     <string name="brink_ui_rename_file_e3526a" formatted="false">Rinominare il file</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Rinomina playlist</string>
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Riordina gli episodi in attesa mantenendo l\'episodio corrente e lo stato di riproduzione. I valori uguali o sconosciuti mantengono l\'ordine della coda.</string>
-    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Ripeti la configurazione di benvenuto e dell\'argomento</string>
-    <string name="brink_ui_replace_up_next_59007e" formatted="false">Sostituire la coda?</string>
     <string name="brink_ui_reset_daee76" formatted="false">Reimposta</string>
     <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Reimpostare le statistiche di ascolto?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Ripristina le impostazioni predefinite</string>
-    <string name="brink_ui_restart_options_b11f88" formatted="false">Opzioni di riavvio</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Riavvia il timer precedente</string>
     <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Ripristina un backup della libreria</string>
     <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Ripristina il file di backup</string>
     <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Ripristina da Drive</string>
     <string name="brink_ui_restore_library_213b17" formatted="false">Ripristina la libreria</string>
-    <string name="brink_ui_restore_queue_695e62" formatted="false">Ripristina coda</string>
-    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Ripristina la tua libreria</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ripristino della libreria…</string>
     <string name="brink_ui_resume_listening" formatted="false">Riprendi l\'ascolto</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Scorciatoia per riprendere l\'ascolto</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Riavvolgimento alla ripresa</string>
-    <string name="brink_ui_retention_3b1f58" formatted="false">Conservazione</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Riprova i dettagli dell\'episodio</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Riprova a caricare gli episodi</string>
-    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Riprova la ricerca online</string>
     <string name="brink_ui_retry_playback_090c88" formatted="false">Riprovare la riproduzione</string>
-    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Riavvolgi 10 secondi dopo una pausa di 5 minuti, 15 dopo un\'ora e 30 dopo un giorno</string>
-    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Riavvolgere 5 secondi dopo una pausa superiore a 30 secondi</string>
-    <string name="brink_ui_rss_feed_8058db" formatted="false">Feed RSS</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Salva una copia</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Salva come playlist</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Salva i nuovi download in</string>
     <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Salva automaticamente le nuove uscite. Gli episodi esistenti rimangono così come sono.</string>
     <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Salva gli episodi in coda per l\'ascolto offline</string>
-    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Salva l\'ultimo episodio quando segui un programma</string>
-    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Salva l\'episodio più recente quando segui un programma</string>
     <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Salva il resto di un episodio in streaming in un archivio temporaneo per un ascolto più fluido. Utilizza Wi-Fi a meno che i download di dati mobili non siano attivi.</string>
-    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Salva sul tuo Google Drive e ripristina quando cambi telefono Android. Brink conserva i tuoi tre ultimi backup.</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">I download salvati rimangono su questo dispositivo. La cache di streaming è temporanea.</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">Momento salvato</string>
     <string name="brink_ui_search_folders_b2132d" formatted="false">Cerca cartelle</string>
-    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Cerca podcast live e nella tua libreria</string>
-    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Cerca note, estratti o episodi</string>
     <string name="brink_ui_search_shows_b67257" formatted="false">Cerca programmi</string>
     <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Cerca per trovare altre cartelle.</string>
     <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Cerca per trovare altri programmi.</string>
-    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Cerca i tuoi podcast</string>
     <string name="brink_ui_select_episode_1060cc" formatted="false">Seleziona episodio</string>
-    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Seleziona quelli visibili (fino a 100)</string>
     <string name="brink_ui_share_audio_f3a243" formatted="false">Condividi l\'audio</string>
     <string name="brink_ui_share_card_61f132" formatted="false">Condividi la scheda</string>
-    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Condividi la diagnostica</string>
-    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Condividi i podcast della cartella</string>
     <string name="brink_ui_share_link_712a48" formatted="false">Condividi collegamento</string>
-    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Condividi l\'elenco dei podcast</string>
     <string name="brink_ui_share_qr_code_6423eb" formatted="false">Condividi il codice QR.</string>
     <string name="brink_ui_share_video_401c5c" formatted="false">Condividi video</string>
-    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Accorcia le pause e rendi più facile ascoltare le voci più basse.</string>
-    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Accorcia le pause silenziose durante l\'ascolto</string>
     <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Mostra azioni come velocità e Contrassegna come riprodotto accanto ai controlli di riproduzione</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Mostra episodi archiviati</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Mostra la grafica dell\'episodio nella notifica multimediale, nella schermata di blocco e nel display dell\'auto. Si applica dal prossimo episodio.</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Programma, conduttore, ospite o argomento</string>
     <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Mostra più podcast</string>
-    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Mostra sul lettore</string>
     <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Mostra gli episodi riprodotti in macchina</string>
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Mostra l\'avanzamento dell\'aggiornamento</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">Impostazioni del programma</string>
@@ -900,26 +727,18 @@
     <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Uscire da Google?</string>
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Accesso effettuato con Google</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Pulsanti di salto</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Controlli di salto</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Salta la decodifica dei video nei podcast video per risparmiare dati e batteria</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Salta l\'intro</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Salta l\'outro</string>
-    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Salta il silenzio</string>
     <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Posizionamento più lento ma preciso in alcuni file MP3. Si applica al prossimo episodio caricato.</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Istantanee salvate prima delle modifiche alla coda. Il ripristino sostituisce la coda mantenendo l\'episodio corrente e il relativo stato di riproduzione.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Non è stato possibile verificare la completezza di alcuni file. Sono rimasti invariati.</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Suono e vibrazione</string>
-    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Velocità ed effetti audio</string>
-    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">La velocità e gli effetti audio possono essere personalizzati per ciascun podcast.</string>
-    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Velocità ed effetti</string>
     <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Immagine quadrata, in formato storia o orizzontale</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Inizia dalla posizione attuale</string>
-    <string name="brink_ui_start_listening_4c1510" formatted="false">Inizia ad ascoltare</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Passaggi per Apple Podcasts, Spotify, Pocket Casts e altri</string>
     <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Interrompi e chiudi questo episodio. La coda resta invariata.</string>
-    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Fermati in una pausa naturale invece che in un orario prestabilito.</string>
     <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streaming su dati mobili?</string>
-    <string name="brink_ui_suggested_folders_557d63" formatted="false">Cartelle suggerite</string>
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Per ora è tutto</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Impossibile caricare l\'episodio. La tua libreria è rimasta invariata.</string>
     <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Le prime due azioni vengono visualizzate nella schermata di notifica e di blocco. Android Auto può mostrare di più.</string>
@@ -928,7 +747,6 @@
     <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">La trascrizione dell\'editore non contiene testo leggibile. Le note sugli episodi sono ancora disponibili.</string>
     <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Questo episodio non è più disponibile nella tua raccolta.</string>
     <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Questa è una lunga lista. Brink importa un podcast alla volta. Gli abbonamenti completati vengono conservati se interrompi; riaprire il file per riprovare le voci non completate.</string>
-    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Questo editore non fornisce una trascrizione nel suo feed. Puoi ancora leggere le note dell\'episodio.</string>
     <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Questo editore non ha incluso i contrassegni dei capitoli per questo episodio.</string>
     <string name="brink_ui_this_show_f6a43d" formatted="false">Questo programma</string>
     <string name="brink_ui_time_saved_ae8bfe" formatted="false">Tempo risparmiato</string>
@@ -939,21 +757,15 @@
     <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Estratto della trascrizione</string>
     <string name="brink_ui_trim_silence_f521df" formatted="false">Taglia il silenzio</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Prova un altro programma, ospite o argomento.</string>
-    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Disattiva per aprire i dettagli dell\'episodio. Tieni premuta una riga per riordinare in entrambe le modalità.</string>
-    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Disattiva per mostrare invece la grafica del podcast</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Annulla l\'archiviazione di tutti gli episodi</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">Senza cartella</string>
     <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Rimuovi Mi piace dai selezionati</string>
-    <string name="brink_ui_up_next_e31da5" formatted="false">In coda</string>
     <string name="brink_ui_up_next_order_53c42f" formatted="false">Ordine della coda</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Fino a cinque minuti come audio, video, scheda o collegamento</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Utilizza un collegamento</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Usa un massimo almeno pari al minimo.</string>
-    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Utilizza le impostazioni predefinite dell\'app</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Utilizza le impostazioni predefinite dell\'app o scegli le regole per questo programma.</string>
-    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Utilizza velocità ed effetti diversi per questo podcast</string>
     <string name="brink_ui_use_library_order_3b7603" formatted="false">Utilizza l\'ordine della biblioteca</string>
-    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Utilizza l\'ultimo timer della buonanotte</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Utilizza la rete di download automatico e le impostazioni della batteria</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Potenziamento della voce</string>
     <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Colori dello sfondo per i widget</string>
@@ -968,31 +780,22 @@
     <string name="brink_ui_widget_compact_label" formatted="false">Brink · Lettore compatto</string>
     <string name="brink_ui_widget_description" formatted="false">Riprendi il tuo podcast, mettilo in pausa o saltalo senza aprire Brink.</string>
     <string name="brink_ui_widget_wide_label" formatted="false">Brink · Controlli di riproduzione</string>
-    <string name="brink_ui_with_notes_7f1c11" formatted="false">Con note</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Lavorando con Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">È possibile chiudere questo foglio mentre il controllo continua.</string>
     <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">La riproduzione corrente, la coda, i download e la cronologia di ascolto rimangono invariati.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">I tuoi episodi, download, segnalibri e cronologia di ascolto rimangono nella libreria.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">I programmi, gli episodi e i download che segui rimangono nella tua raccolta. Le playlist intelligenti che utilizzano questa cartella devono essere prima modificate.</string>
-    <string name="brink_ui_your_inbox_a114f6" formatted="false">La tua sezione In arrivo</string>
     <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Impossibile caricare la tua libreria. I tuoi momenti salvati vengono conservati.</string>
     <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">La tua raccolta è archiviata su questo dispositivo. Salvare un backup in Google Drive per ripristinarlo su un altro telefono Android.</string>
-    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">La tua libreria funziona offline. Connetti Google Drive in Backup della libreria per salvare una copia di ripristino per un altro telefono Android.</string>
     <string name="brink_ui_your_name_2c6b2e" formatted="false">Il tuo nome</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Il tuo prossimo buon ascolto inizia qui</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">La coda precedente viene visualizzata qui dopo aver rimosso, cancellato, ordinato o sostituito gli episodi.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">La tua coda è libera</string>
-    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">I tuoi episodi salvati appariranno qui.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">La cronologia delle ricerche su questo telefono verrà rimossa.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">I tuoi programmi top</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">I tuoi argomenti</string>
-    <string name="brink_youtube_empty">Nessun video verificato disponibile per questa fonte.</string>
-    <string name="brink_youtube_link_label">YouTube canale, playlist o collegamento video</string>
     <string name="brink_youtube_lookup">Cercare</string>
     <string name="brink_youtube_open">Apri in YouTube</string>
-    <string name="brink_youtube_open_link">Apri un collegamento YouTube.</string>
     <string name="brink_youtube_podcasts">Podcast su YouTube</string>
     <string name="brink_youtube_see_all">Vedi tutto</string>
     <string name="brink_youtube_show_less">Mostra meno</string>
-    <string name="brink_youtube_unavailable">Il catalogo video non è al momento disponibile.</string>
 </resources>

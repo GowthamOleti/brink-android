@@ -113,7 +113,7 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
         val settings = settingsStore.snapshot()
         val edit = BrinkDuplicateFollowMerge.followEdit(followed, settings.followedAt, settings.customOrder,
             listOf(BrinkFeedIdentity.DuplicateFollow(plan.keep, plan.drop)))
-        check(native.edit().putStringSet("followed", edit.followed).commit())
+        check(native.commitChanges { putStringSet("followed", edit.followed) })
         if (edit.followedAt != settings.followedAt || edit.order != settings.customOrder)
             settingsStore.save(settings.copy(followedAt = edit.followedAt, customOrder = edit.order))
         BrinkLinkedLibrary.repointLocal(app, emptyMap(), plan.drop.associateWith { plan.keep })
@@ -128,7 +128,7 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
         if (moves.isEmpty()) return@transaction
         val liked = BrinkStorage.stringSet(app, "brink-native", "liked")
         val likes = BrinkDuplicateFollowMerge.moveIds(liked, moves)
-        if (likes !== liked) check(native.edit().putStringSet("liked", likes).commit())
+        if (likes !== liked) check(native.commitChanges { putStringSet("liked", likes) })
         val progress = BrinkProgress(app)
         val before = progress.snapshot()
         if (BrinkDuplicateFollowMerge.moveProgress(before, moves) !== before) progress.update { BrinkDuplicateFollowMerge.moveProgress(it, moves) }
@@ -142,7 +142,7 @@ internal class BrinkDuplicateFollowStore(context: Context, private val downloads
             val moved = BrinkDuplicateFollowMerge.moveOrdered(episodes, moves)
             if (moved !== episodes) { row.put("episodes", JSONArray(moved)); playlistsMoved = true }
         }
-        if (playlistsMoved) check(native.edit().putString("playlists", playlists.toString()).commit())
+        if (playlistsMoved) check(native.commitChanges { putString("playlists", playlists.toString()) })
         BrinkArchiveStore(app).moveEntries(moves)
         BrinkLinkedLibrary.repointLocal(app, moves, emptyMap())
     }

@@ -76,13 +76,31 @@ internal object BrinkInboxPolicy {
         return episodes.filter { it.publishedAt >= start || (days == 14 && it.publishedAt <= 0) }
     }
 
+    /**
+     * iPhone 12-13: the Inbox lists releases you haven't decided on. Finished, archived and hand-queued episodes leave;
+     * a row Auto Add queued stays until you act on it, and a started episode stays until you finish, archive or queue it.
+     */
     fun available(episodes: List<Episode>, settings: BrinkInboxSettings, archived: Set<String>,
-        completed: Set<String>, queue: Set<String>, resumes: Map<String, ListeningEntry>, currentId: String?): List<Episode> =
+        completed: Set<String>, queue: Set<String>, currentId: String?, autoAdded: Set<String> = emptySet()): List<Episode> =
         episodes.filter { episode ->
             val id = episode.id
-            episode.showId !in settings.hiddenShows && id !in archived && (!settings.hidePlayed || id !in completed) &&
-                (id == currentId || (id !in queue && (id in completed || (resumes[id]?.positionMs ?: 0L) == 0L)))
+            episode.showId !in settings.hiddenShows && id !in archived && id !in completed &&
+                (id !in queue || id in autoAdded || id == currentId)
         }
+
+    /** Group archive spares only the playing and started episodes; an Auto Add row is archivable like any other. */
+    fun canArchiveWithGroup(id: String, currentId: String?, resumes: Map<String, ListeningEntry>): Boolean =
+        id != currentId && (resumes[id]?.positionMs ?: 0L) == 0L
+
+    /** Inbox search: episode title, show title and description, every word must match (case and accent blind). */
+    fun search(episodes: List<Episode>, query: String): List<Episode> {
+        val words = BrinkSettingsSearch.fold(query).split(Regex("\\s+")).filter { it.isNotEmpty() }
+        if (words.isEmpty()) return episodes
+        return episodes.filter { episode ->
+            val haystack = BrinkSettingsSearch.fold(episode.title + " " + episode.showTitle + " " + episode.description.take(600))
+            words.all(haystack::contains)
+        }
+    }
 
     /** Offer length only when both buckets are populated and at most six genres. */
     fun facets(episodes: List<Episode>, genres: Map<String, BrinkInboxFacet>): Map<BrinkInboxFacet, Int> {
@@ -112,25 +130,35 @@ internal object BrinkInboxPolicy {
     fun refine(episodes: List<Episode>, refinement: BrinkInboxRefinement, facet: BrinkInboxFacet?,
         genres: Map<String, BrinkInboxFacet>, completed: Set<String>, liked: Set<String>,
         resumes: Map<String, ListeningEntry>, sort: BrinkInboxSort): List<Episode> {
-        val comparator = when (sort) {
-            BrinkInboxSort.Newest -> newest
-            BrinkInboxSort.Oldest -> compareBy<Episode> { it.publishedAt <= 0 }.thenBy { it.publishedAt }.thenBy { it.id }
-            BrinkInboxSort.Shortest -> compareBy<Episode> { it.durationSeconds <= 0 }.thenBy { it.durationSeconds }.thenBy { it.id }
-            BrinkInboxSort.Longest -> compareByDescending<Episode> { it.durationSeconds }.thenBy { it.id }
-        }
-        return episodes.asSequence().filter { facet == null || facet.matches(it, genres) }.filter {
+        val filtered = episodes.asSequence().filter { facet == null || facet.matches(it, genres) }.filter {
             when (refinement) {
                 BrinkInboxRefinement.All -> true
                 BrinkInboxRefinement.Unplayed -> it.id !in completed &&
                     (resumes[it.id]?.positionMs ?: 0L) <= it.durationSeconds.coerceAtLeast(0) * 5.0
                 BrinkInboxRefinement.Starred -> it.id in liked
             }
-        }.let { if (sort == BrinkInboxSort.Newest) it else it.sortedWith(comparator) }.toList()
+        }
+        return if (sort == BrinkInboxSort.Newest) filtered.toList() else filtered.sortedWith(episodeOrder(sort)).toList()
+    }
+
+    fun sort(episodes: List<Episode>, sort: BrinkInboxSort): List<Episode> =
+        if (sort == BrinkInboxSort.Newest) episodes else episodes.sortedWith(episodeOrder(sort))
+
+    private fun episodeOrder(sort: BrinkInboxSort): Comparator<Episode> = when (sort) {
+        BrinkInboxSort.Newest -> newest
+        BrinkInboxSort.Oldest -> compareBy<Episode> { it.publishedAt <= 0 }.thenBy { it.publishedAt }.thenBy { it.id }
+        BrinkInboxSort.Shortest -> compareBy<Episode> { it.durationSeconds <= 0 }.thenBy { it.durationSeconds }.thenBy { it.id }
+        BrinkInboxSort.Longest -> compareByDescending<Episode> { it.durationSeconds }.thenBy { it.id }
     }
 
     /** Groups follow the sort too: with Oldest, the oldest day (or show) comes first; it used to stay newest first. */
     fun displayGroups(episodes: List<Episode>, grouping: BrinkInboxGrouping, today: LocalDate,
-        zone: ZoneId, locale: Locale, sort: BrinkInboxSort = BrinkInboxSort.Newest): List<InboxDayGroup> = when (grouping) {
+        zone: ZoneId, locale: Locale, sort: BrinkInboxSort = BrinkInboxSort.Newest,
+        genres: Map<String, BrinkInboxFacet> = emptyMap()): List<InboxDayGroup> = when (grouping) {
+        // Genres appear in first-appearance order for the chosen sort; shows without a genre go under Other.
+        BrinkInboxGrouping.Genre -> episodes.groupBy { genres[it.showId] }.entries
+            .sortedBy { it.key == null }
+            .map { (genre, rows) -> InboxDayGroup("genre:${genre?.name ?: "other"}", genre?.label ?: "Other", rows) }
         BrinkInboxGrouping.Flat -> listOf(InboxDayGroup("flat", "", episodes))
         BrinkInboxGrouping.Show -> episodes.groupBy { it.showId }.entries
             .sortedWith(if (sort == BrinkInboxSort.Oldest) compareBy<Map.Entry<String, List<Episode>>> { group -> group.value.minOf { it.publishedAt } }.thenBy { it.key }
@@ -156,7 +184,7 @@ internal object BrinkInboxPolicy {
         return episodes.filter { it.publishedAt > 0 && it.publishedAt >= start && it.publishedAt < end }
     }
 
-    private const val CAROUSEL_LIMIT = 12
+    internal const val CAROUSEL_LIMIT = 12
     private const val CAROUSEL_DIVERSITY_SLOTS = 3
     private const val CAROUSEL_LISTENING_LIMIT = 48
     private const val MIN_LISTENED_MS = 30_000L
@@ -201,7 +229,9 @@ internal object BrinkInboxPolicy {
         nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet(),
         hiddenShows: Set<String> = emptySet(), priorities: Set<String> = emptySet(),
         affinity: Map<String, Int> = emptyMap(),
-        olderAlternatives: (Set<String>) -> Sequence<Episode> = { emptySequence() }, checkActive: () -> Unit = {}): List<Episode> {
+        olderAlternatives: (Set<String>) -> Sequence<Episode> = { emptySequence() }, checkActive: () -> Unit = {},
+        limit: Int = CAROUSEL_LIMIT): List<Episode> {
+        val CAROUSEL_LIMIT = limit.coerceIn(1, BrinkInboxPolicy.CAROUSEL_LIMIT)
         val cutoff = (nowMs - NEW_RELEASE_WINDOW_MS).coerceAtLeast(1L)
         val releaseOrder = compareByDescending<Episode> { it.publishedAt }.thenBy { it.showId !in priorities }.thenBy { it.id }
         val order = if (affinity.isEmpty()) releaseOrder else compareByDescending<Episode> { episode ->
@@ -302,9 +332,12 @@ internal object BrinkInboxPolicy {
             if (date == null) earlier += episode else dated.getOrPut(date) { mutableListOf() } += episode
         }
         val groups = (if (oldestFirst) dated.entries.sortedBy { it.key } else dated.entries.sortedByDescending { it.key }).map { (date, rows) ->
-            val label = when (date) {
-                today -> "Today"
-                today.minusDays(1) -> "Yesterday"
+            val label = when {
+                date == today -> "Today"
+                date == today.minusDays(1) -> "Yesterday"
+                // The rest of the last week reads as the weekday, as on iPhone.
+                date.isAfter(today.minusDays(7)) && !date.isAfter(today) ->
+                    date.format(DateTimeFormatter.ofPattern("EEEE", locale))
                 else -> date.format(DateTimeFormatter.ofPattern(if (date.year == today.year) "EEE, d MMM" else "d MMM yyyy", locale))
             }
             InboxDayGroup(date.toString(), label, rows)

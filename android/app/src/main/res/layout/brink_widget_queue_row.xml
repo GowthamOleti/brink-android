@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/queue_widget_row" android:layout_width="match_parent" android:layout_height="48dp"
+    android:orientation="horizontal" android:gravity="center_vertical" android:foreground="?android:attr/selectableItemBackground">
+    <TextView android:id="@+id/queue_widget_title" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:fontFamily="@font/brink_widget_sans" android:textSize="14sp"
+        android:textColor="@color/brink_widget_ink" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/queue_widget_remaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:fontFamily="@font/brink_widget_sans" android:textSize="12sp" android:textColor="@color/brink_widget_muted" android:maxLines="1" />
+    <ImageView android:id="@+id/queue_widget_play" android:layout_width="40dp" android:layout_height="20dp"
+        android:src="@drawable/brink_widget_queue_play" android:importantForAccessibility="no" />
+</LinearLayout>

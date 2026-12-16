@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Архивирајте сваку пуштену епизоду у сачуваном каталогу емисије %1$s. Ван мрежне копије и ставке на чекању у реду се уклањају. Тренутна епизода, свиђања, обележивачи и историја слушања се чувају.</string>
     <string name="brink_ui_archive_selected_d70bea">Архивирај изабрано</string>
     <string name="brink_ui_archived_eddc81">Архивирано</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">По достизању ограничења, „Пусти следеће“ може заменити „Пусти касније“ из истог освежавања. Епизоде које су већ на реду остају у реду.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Када се достигне ограничење, Пусти следеће може да замени издање Пусти последње из истог освежавања. Епизоде које су већ На реду остају у реду.</string>
     <string name="brink_ui_audio_and_video_0b7345">Звук и видео</string>
     <string name="brink_ui_audio_only_bdba76">Само звук</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Аутоматска преузимања су искључена у Подешавања → Преузимања; укључите их да би ово радило.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Подешавања аутоматског реда нису доступна док се библиотека учитава или обнавља.</string>
     <string name="brink_ui_available_offline_3e5798">Доступно ван мреже</string>
-    <string name="brink_ui_best_day_16161d">Најбољи дан %1$s</string>
     <string name="brink_ui_black_b406fb">Црна</string>
     <string name="brink_ui_bookmark_441da1">Обележивач</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Обележи тренутну позицију</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Култура и уметност</string>
     <string name="brink_ui_current_folder_5aeab2">Тренутна фасцикла</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Мењај брзину репродукције</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Дневно слушање у последњих 30 дана</string>
     <string name="brink_ui_dark_ae1ef0">Тамна</string>
     <string name="brink_ui_date_followed_462d1d">Датум праћења</string>
     <string name="brink_ui_days_listened_817604">Дани слушања</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Скривене емисије</string>
     <string name="brink_ui_hide_transcript_53025e">Сакриј транскрипт</string>
     <string name="brink_ui_ideas_interviews_6a9add">Идеје и интервјуи</string>
-    <string name="brink_ui_in_total_9fdc22">Укупно %1$s</string>
     <string name="brink_ui_in_up_next_102205">На реду</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">На реду. Уклони из реда</string>
-    <string name="brink_ui_inactive_episodes_010081">Неактивне епизоде</string>
     <string name="brink_ui_inbox_options_2cfaa5">Опције за пристигло</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Обухвата све емисије које пратите</string>
     <string name="brink_ui_intro_and_outro_32444e">Увод и одјава</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Репродукција је заустављена · додирните пусти да поново покушате</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Пуштене епизоде су у одељку Завршено.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Пуштене епизоде су у одељку Завршено, а архивиране у одељку Архивирано.</string>
-    <string name="brink_ui_played_episodes_fcf595">Пуштене епизоде</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Плејер и мини плејер</string>
     <string name="brink_ui_playing_298c39">Пушта се</string>
     <string name="brink_ui_playing_now_885700">Тренутно се пушта</string>
@@ -357,11 +352,6 @@
         <item quantity="few">Пре поглавља 1 · %1$d поглавља</item>
         <item quantity="other">Пре поглавља 1 · %1$d поглавља</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d дан слушања · најбољи дан %2$s</item>
-        <item quantity="few">%1$d дана слушања · најбољи дан %2$s</item>
-        <item quantity="other">%1$d дана слушања · најбољи дан %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Избриши %1$d преузимање · %2$s</item>
         <item quantity="few">Избриши %1$d преузимања · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">Сачувај %1$d најновију непуштену епизоду емисије %2$s за слушање ван мреже. Преузимања прате подешавање мобилних података.</item>
         <item quantity="few">Сачувај %1$d најновије непуштене епизоде емисије %2$s за слушање ван мреже. Преузимања прате подешавање мобилних података.</item>
         <item quantity="other">Сачувај %1$d најновијих непуштених епизода емисије %2$s за слушање ван мреже. Преузимања прате подешавање мобилних података.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Изабери прву %1$d</item>
-        <item quantity="few">Изабери прве %1$d</item>
-        <item quantity="other">Изабери првих %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Приказана је прва %1$d од %2$d епизоде.</item>

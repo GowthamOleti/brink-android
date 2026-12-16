@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ಯಾವಾಗಲೂ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಶಫಲ್ ಮಾಡಿ ಆನ್ ಆಗಿದೆ. ಮುಂದಿನ ಸಂಚಿಕೆಯನ್ನು ಯಾದೃಚ್ಛಿಕವಾಗಿ ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="brink_p12_after_up_next_list">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನಂತರ: ನೀವು ಪ್ರಾರಂಭಿಸಿದ ಪಟ್ಟಿ ಮುಂದುವರಿಯುತ್ತದೆ</string>
+    <string name="brink_p12_after_up_next_show">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನಂತರ: ಲಭ್ಯವಿದ್ದರೆ ಈ ಶೋನಿಂದ ಆಟೋಪ್ಲೇ ಆಗುತ್ತದೆ</string>
+    <string name="brink_p12_after_up_next_stops">ಅಪ್ ನೆಕ್ಸ್ಟ್ ನಂತರ: ಪ್ಲೇಬ್ಯಾಕ್ ನಿಲ್ಲುತ್ತದೆ</string>
+    <string name="brink_p12_up_next_settings">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="brink_p12_shuffle_order_once">ಕ್ರಮವನ್ನು ಒಮ್ಮೆ ಶಫಲ್ ಮಾಡಿ</string>
+    <string name="brink_p12_auto_added">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p12_manually_queued">ನೀವೇ ಸರತಿಗೆ ಸೇರಿಸಿದ್ದು</string>
+    <string name="brink_p12_not_downloaded">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿಲ್ಲ</string>
+    <string name="brink_p12_playlist_save_limit">ಒಂದು ಪ್ಲೇಲಿಸ್ಟ್‌ನಲ್ಲಿ 1,000 ಸಂಚಿಕೆಗಳವರೆಗೆ ಸೇವ್ ಮಾಡಿ.</string>
+    <string name="brink_p12_unliked">ಇಷ್ಟವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="brink_p12_manage_playlists">ಪ್ಲೇಪಟ್ಟಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="brink_p12_manage_playlists_hint">ಈ ಸಂಚಿಕೆಯನ್ನು ಸೇರಿಸಲು ಪ್ಲೇಲಿಸ್ಟ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. ತೆಗೆದುಹಾಕಲು ಗುರುತು ಮಾಡಿದ ಪ್ಲೇಲಿಸ್ಟ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="brink_p12_playlist_no_changes">ಯಾವುದೇ ಬದಲಾವಣೆಗಳನ್ನು ಸೇವ್ ಮಾಡಿಲ್ಲ. ಸಂಚಿಕೆ ಲಭ್ಯವಿದೆಯೇ ಮತ್ತು ಪ್ಲೇಲಿಸ್ಟ್‌ನಲ್ಲಿ ಸ್ಥಳವಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="brink_p12_playlist_play_title">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಹೇಗೆ ಪ್ಲೇ ಆಗಬೇಕು?</string>
+    <string name="brink_p12_playlist_play_body">ಮುಂದಿನದಾಗಿ ಪ್ಲೇ ಮಾಡಿ ಮತ್ತು ಕೊನೆಯದಾಗಿ ಪ್ಲೇ ಮಾಡಿ ಕಾಣೆಯಾದ ಸಂಚಿಕೆಗಳನ್ನು ಮಾತ್ರ ಸೇರಿಸುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಈಗಿನ ಸರತಿಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಬದಲಾಯಿಸಿದರೆ ಈಗಲೇ ಪ್ಲೇಬ್ಯಾಕ್ ಆರಂಭವಾಗಿ %1$s ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಹಿಂದಿನ ಸರತಿಯನ್ನು ಅಪ್ ನೆಕ್ಸ್ಟ್ ಇತಿಹಾಸದಲ್ಲಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="brink_p12_replace_and_play">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬದಲಾಯಿಸಿ ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="brink_p12_playlist_type">ಪ್ಲೇಲಿಸ್ಟ್ ಪ್ರಕಾರ</string>
+    <string name="brink_p12_playlist_type_manual">ಹಸ್ತಚಾಲಿತ</string>
+    <string name="brink_p12_playlist_type_smart">ಸ್ಮಾರ್ಟ್</string>
+    <string name="brink_p12_smart_rule_guide">ಹೊಂದಿಕೆಯಾಗುವ ಸಂಚಿಕೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಲು ಒಂದು ನಿಯಮವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="brink_p12_smart_footer">ಹೊಂದಿಕೆಯಾಗುವ ಸಂಚಿಕೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="brink_p12_manual_footer">ಯಾವುದೇ ಸಂಚಿಕೆಯ ಮೆನುವಿನಿಂದ ನೀವೇ ಸಂಚಿಕೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="brink_p12_create_smart_playlist">ಸ್ಮಾರ್ಟ್ ಪ್ಲೇಲಿಸ್ಟ್ ರಚಿಸಿ</string>
+    <string name="brink_p12_filters_daily_limit">ಫಿಲ್ಟರ್‌ಗಳು ಮತ್ತು ದೈನಂದಿನ ಮಿತಿ</string>
+    <string name="brink_p12_custom_filters_daily_limit">ಕಸ್ಟಮ್ ಫಿಲ್ಟರ್‌ಗಳು ಮತ್ತು ದೈನಂದಿನ ಮಿತಿ</string>
+    <string name="brink_p12_auto_add_front">ಹೊಸ ಸಂಚಿಕೆಗಳು ಅಪ್ ನೆಕ್ಸ್ಟ್ ಆರಂಭಕ್ಕೆ ಹೋಗುತ್ತವೆ.</string>
+    <string name="brink_p12_auto_add_end">ಹೊಸ ಸಂಚಿಕೆಗಳು ಅಪ್ ನೆಕ್ಸ್ಟ್ ಕೊನೆಗೆ ಹೋಗುತ್ತವೆ.</string>
+    <string name="brink_p12_auto_add_starts_newest">ಇದನ್ನು ಆನ್ ಮಾಡಿದರೆ ಲಭ್ಯವಿರುವ ಹೊಸ ಸಂಚಿಕೆಯಿಂದ ಆರಂಭವಾಗಿ, ನಂತರ ಮುಂಬರುವ ಬಿಡುಗಡೆಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ.</string>
+    <string name="brink_p12_episode_filters">ಸಂಚಿಕೆ ಫಿಲ್ಟರ್‌ಗಳು</string>
+    <string name="brink_p12_any_length">ಯಾವುದೇ ಅವಧಿ</string>
+    <string name="brink_p12_unknown_length_passes">ಅವಧಿ ತಿಳಿಯದ ಸಂಚಿಕೆಗಳು ಅವಧಿ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ದಾಟುತ್ತವೆ.</string>
+    <string name="brink_p12_minimum_length">ಕನಿಷ್ಠ ಅವಧಿ</string>
+    <string name="brink_p12_maximum_length">ಗರಿಷ್ಠ ಅವಧಿ</string>
+    <string name="brink_p12_episode_title">ಸಂಚಿಕೆಯ ಶೀರ್ಷಿಕೆ</string>
+    <string name="brink_p12_title_includes">ಶೀರ್ಷಿಕೆಯಲ್ಲಿ ಇರುವುದು</string>
+    <string name="brink_p12_title_excludes">ಶೀರ್ಷಿಕೆಯಲ್ಲಿ ಇಲ್ಲದಿರುವುದು</string>
+    <string name="brink_p12_any_of_these_words">ಈ ಪದಗಳಲ್ಲಿ ಯಾವುದಾದರೂ</string>
+    <string name="brink_p12_none_of_these_words">ಈ ಪದಗಳಲ್ಲಿ ಯಾವುದೂ ಅಲ್ಲ</string>
+    <string name="brink_p12_daily_queue_limit">ದೈನಂದಿನ ಸರತಿ ಮಿತಿ</string>
+    <string name="brink_p12_daily_limit_footer">ಈ ಸಾಧನದಲ್ಲಿ ಈ ಶೋನಿಂದ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಿದವುಗಳನ್ನು ಎಣಿಸುತ್ತದೆ. ಸಂಚಿಕೆಯನ್ನು ಪ್ಲೇ ಮಾಡಿದರೂ ತೆಗೆದುಹಾಕಿದರೂ ಸ್ಥಳ ಖಾಲಿಯಾಗುವುದಿಲ್ಲ. ಮಧ್ಯರಾತ್ರಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ.</string>
+    <string name="brink_p12_filters_future_only">ಬದಲಾವಣೆಗಳು ಮುಂಬರುವ ಬಿಡುಗಡೆಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತವೆ. ಈಗಾಗಲೇ ಸ್ಕಿಪ್ ಮಾಡಿದ ಸಂಚಿಕೆಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="brink_p12_reset_filters">ಫಿಲ್ಟರ್‌ಗಳನ್ನು ರೀಸೆಟ್ ಮಾಡಿ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d ನಿಮಿ</item>
+        <item quantity="other">%d ನಿಮಿ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">ದಿನಕ್ಕೆ %d</item>
+        <item quantity="other">ದಿನಕ್ಕೆ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ</string>
+    <string name="brink_p12_download_settings">ಡೌನ್‌ಲೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="brink_p12_library_search_catalog">ಅದೇ ಪದಗಳೊಂದಿಗೆ ಪಾಡ್‌ಕಾಸ್ಟ್ ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಹುಡುಕಿ.</string>
+    <string name="brink_p12_search_all_podcasts">ಎಲ್ಲಾ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="brink_p12_search_your_library">ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="brink_p12_following_status">ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ. %1$s</string>
+    <string name="brink_p12_alerts_on">ಹೊಸ ಸಂಚಿಕೆ ಅಲರ್ಟ್‌ಗಳು ಆನ್ ಆಗಿವೆ.</string>
+    <string name="brink_p12_alerts_off">ಹೊಸ ಸಂಚಿಕೆ ಅಲರ್ಟ್‌ಗಳು ಆಫ್ ಆಗಿವೆ.</string>
+    <string name="brink_p12_alerts_allow">ಹೊಸ ಸಂಚಿಕೆ ಅಲರ್ಟ್‌ಗಳನ್ನು ಪಡೆಯಲು ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ನಿಮಿಷಕ್ಕೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ನಿಮಿಷಗಳಿಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ಸಂಚಿಕೆಗಳ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ಸಂಚಿಕೆಗಳ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ಅಧ್ಯಾಯಗಳ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ಅಧ್ಯಾಯಗಳ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ನಿಮಿಷ ವಿಸ್ತರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು %d ನಿಮಿಷಗಳು ವಿಸ್ತರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ಸ್ಲೀಪ್ ಟೈಮರ್ ಆಫ್</string>
+    <string name="brink_p12_now_playing_label">ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ: %1$s, %2$s ನಿಂದ</string>
+    <string name="brink_p12_open_full_player">ಪೂರ್ಣ ಪ್ಲೇಯರ್ ತೆರೆಯಿರಿ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d ರಲ್ಲಿ %1$d ನೇ ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%2$d ರಲ್ಲಿ %1$d ನೇ ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube ನಿಂದ</string>
+    <string name="brink_podcast_settings_queue_limit">ಅಪ್ ನೆಕ್ಸ್ಟ್ನಲ್ಲಿ ಗರಿಷ್ಠ ಸಂಚಿಕೆಗಳು</string>
+    <string name="brink_podcast_settings_archive_help">ನಿಷ್ಕ್ರಿಯವಾದವನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ ಎಂಬುದು ಸಂಚಿಕೆಯನ್ನು ಕೊನೆಯ ಬಾರಿ ಪ್ಲೇ, ಡೌನ್‌ಲೋಡ್ ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದಾಗಿನಿಂದ ಕಳೆದ ಸಮಯವನ್ನು ಎಣಿಸುತ್ತದೆ. ಇತ್ತೀಚಿನವನ್ನು ಇರಿಸಿ ಎಂಬುದು ಆ ಸಂಖ್ಯೆಗಿಂತ ಹಳೆಯ ಸಂಚಿಕೆಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡುತ್ತದೆ, ಈಗಿನ ಸಂಚಿಕೆ, ಅಪ್ ನೆಕ್ಸ್ಟ್ ಮತ್ತು ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳುತ್ತದೆ.</string>
+    <string name="brink_p12_sleep_set_this_episode">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು ಈ ಸಂಚಿಕೆಯ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p12_sleep_set_this_chapter">ಸ್ಲೀಪ್ ಟೈಮರ್ ಅನ್ನು ಈ ಅಧ್ಯಾಯದ ಕೊನೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</string>
+</resources>

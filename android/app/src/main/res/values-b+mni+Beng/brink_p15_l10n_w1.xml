@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">হৌদোক্পা</string>
+    <string name="brink_p15_open_brink_to">Brink হাংদোক্পা মতম্দা উৎকদবা লমায়</string>
+    <string name="brink_p15_open_brink_to_help">Brink হাংদোক্পা মতম্দা অহান্বা ওইনা উবা লমায় খন্বিয়ু।</string>
+    <string name="brink_p15_page_inbox">ইনবোক্স</string>
+    <string name="brink_p15_page_library">লাইব্রেরী</string>
+    <string name="brink_p15_page_search">থিবিয়ু</string>
+    <string name="brink_p15_inbox_search">অনৌবা এপিসোদ্শিং থিয়ু</string>
+    <string name="brink_p15_inbox_no_matches">মান্নবা অমত্তা লৈতে</string>
+    <string name="brink_p15_inbox_no_matches_body">অতোপ্পা মমিং, শো নত্ত্রগা এপিসোদ্কী ৱাফম্দগী ৱাহৈ অমা হোত্নবিয়ু।</string>
+    <string name="brink_p15_inbox_caught_up">পুম্নমক য়েংলে</string>
+    <string name="brink_p15_inbox_caught_up_body">নহাক্না কিউদা হাপ্খিবা, লোইশিন্খিবা নত্ত্রগা আর্কাইভ তৌখিবা এপিসোদ্শিং ইনবোক্সদগী থোক্কনি। অপ নেক্সত, য়ুমবা পুৱারী নত্ত্রগা আর্কাইভদা য়েংবিয়ু।</string>
+    <string name="brink_p15_inbox_check_new">অনৌবা এপিসোদ্শিং লৈব্রা য়েংবিয়ু</string>
+    <string name="brink_p15_inbox_heading_tip">হেদিং অমগী এপিসোদ্শিং খুম্থোক্নবা নত্ত্রগা পাক্থোক্নবা হেদিং অদু নম্বিয়ু।</string>
+    <string name="brink_p15_pill_show_first">অহান্বদা থম্মু</string>
+    <string name="brink_p15_pill_open_here">ইনবোক্স ফিল্তর অসিদগী হৌদোকউ</string>
+    <string name="brink_p15_pill_hide">ফিল্তর লোত্তুনা থম্মু</string>
+    <string name="brink_p15_group_collapsed">খুম্থোক্লে</string>
+    <string name="brink_p15_group_expanded">পাক্থোক্লে</string>
+    <string name="brink_p15_group_by_genre">মখল মখল্না</string>
+    <string name="brink_p15_group_other">অতোপ্পা</string>
+    <string name="brink_p15_episodes_per_show">শো খুদিংগী এপিসোদ</string>
+    <string name="brink_p15_home_layout">হোমগী লেআউত</string>
+    <string name="brink_p15_home_standard">মতৌ চত্নবা</string>
+    <string name="brink_p15_home_simple">লায়বা</string>
+    <string name="brink_p15_home_standard_help">কেরোসেল অমসুং নহাক্না খন্খিবা হোম শরুক্শিংগা লোয়ননা হৌদোকউ।</string>
+    <string name="brink_p15_home_simple_help">য়ুমবা চৈনবা অমসুং নহাক্কী ইনবোক্সগা লোয়ননা হৌদোকউ।</string>
+    <string name="brink_p15_home_simple_inbox_help">নহাক্কী ইনবোক্স চৎথোক্না হাংদোকউ।</string>
+    <string name="brink_p15_expected_card">থাজবা রিলীজ্শিং</string>
+    <string name="brink_p15_expected_card_help">ঙসি কনাগুম্বা শোশিং লাক্কদৌরিবনো হায়বা উত্পা কার্দ। মপুং ফাবা শেদ্যুল ইনবোক্স মেনুদা লৈগনি।</string>
+    <string name="brink_p15_carousel_source">কেরোসেলদা উত্নবা</string>
+    <string name="brink_p15_carousel_cards">কার্দ্শিং</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">কার্দ %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">অনৌবা এপিসোদ্শিং</string>
+    <string name="brink_p15_carousel_starred">নহাক্না স্তার থম্বা শোশিংদগী</string>
+    <string name="brink_p15_carousel_new_help">নহাক্না ফোলো তৌবা শোশিংদগী অনৌবা পুম্নমক।</string>
+    <string name="brink_p15_carousel_up_next_help">নহাক্না কিউদা হাপ্খিবা এপিসোদ্শিং, প্লে তৌবগী মথং মনাও।</string>
+    <string name="brink_p15_carousel_starred_help">নহাক্না হেন্না তাবা শোশিংদগী অনৌবা এপিসোদ্শিং।</string>
+    <string name="brink_p15_carousel_empty_new">হৌজিক অনৌবা অমত্তা লৈতে</string>
+    <string name="brink_p15_carousel_empty_new_body">শো অমা ফোলো তৌ, মসিগী অনৌবা এপিসোদ্শিং প্লে তৌনবা শেম্লগা মফম অসিদা উৎলগনি।</string>
+    <string name="brink_p15_carousel_empty_up_next">হৌজিক ফাওবা কিউদা অমত্তা লৈতে</string>
+    <string name="brink_p15_carousel_empty_up_next_body">নহাক্কী কিউদা এপিসোদ অমা হাপ্লু, মদু মফম অসিদা লাইন্দা লেপ্লগনি।</string>
+    <string name="brink_p15_carousel_empty_starred">হৌজিক ফাওবা পাম্বা অমত্তা লৈতে</string>
+    <string name="brink_p15_carousel_empty_starred_body">শো অমা মতম খরা তাবিয়ু, মসিগী অনৌবা এপিসোদ্শিং কেরোসেল অসিদা অহান্বদা লাক্কনি।</string>
+    <string name="brink_p15_carousel_show_new">অনৌবা এপিসোদ্শিং উত্লু</string>
+    <string name="brink_p15_auto_added_up_next">অপ নেক্সতদা মশাগনা হাপ্খিবা</string>
+    <string name="brink_p15_releases_stale">রিলীজ্শিং অনৌবা ওইদ্রবা য়াই</string>
+    <string name="brink_p15_releases_stale_body">অরোইবা অপদেত: %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">ওইথংদা মপুং ফানা স্বাইপ</string>
+    <string name="brink_p15_show_limits">শোগী লিমিত্শিং</string>
+    <string name="brink_p15_show_limits_help">শো অমগী নুমিৎ অমদা মশাগী এপিসোদ মশিং পীবিয়ু।</string>
+    <string name="brink_p15_search_followed_shows">ফোলো তৌবা শোশিং থিয়ু</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">শো %d গী মশা মশাগী লিমিৎ লৈ</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">মপুং ফাবা স্বাইপ্না অরোইবা থবক তৌই। য়েৎথংদা স্বাইপ তৌরবদি এপিসোদ কিউদা হাপ্পি; ওইথংদা স্বাইপ তৌরবদি আর্কাইভ তৌই নত্ত্রগা তাখ্রে হায়না মার্ক তৌই।</string>
+    <string name="brink_p15_your_schedule">নহাক্কী শেদ্যুল</string>
+    <string name="brink_p15_good_morning">অফবা অয়ুক</string>
+    <string name="brink_p15_good_afternoon">অফবা নুংথিল</string>
+    <string name="brink_p15_good_evening">অফবা নুমিদাং</string>
+    <string name="brink_p15_tomorrow">হয়েং</string>
+    <string name="brink_p15_next_hour">লাক্লিবা পুং অমগী মনুংদা</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">লাক্লিবা পুং %d গী মনুংদা</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">ঙসি নহাক্কী এপিসোদ %1$d রিলীজ ওইরি — %2$d লাক্লে অমসুং %3$d %4$s লাক্কনি হায়না থাজই।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">ঙসি নহাক্কী এপিসোদ %1$d রিলীজ ওইরি — %2$d লাক্লে অমসুং %3$d হৌজিক ফাওবা থাজরি।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">ঙসি নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই — হৌজিক ফাওবা অমত্তা লাক্তৃ, পুম্নমক %2$s লাক্কনি হায়না থাজই।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">ঙসি নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই — হৌজিক ফাওবা অমত্তা লাক্তৃ।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">ঙসি থাজখিবা এপিসোদ %1$d পুম্নমক লাক্লে।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">হয়েং নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই, %2$s মনাক্তগী হৌগনি।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">হয়েং নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s নুমিত্তা নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই, %3$s মনাক্তগী হৌগনি।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s নুমিত্তা নহাক্কী এপিসোদ %1$d লাক্কনি হায়না থাজই।</item>
+    </plurals>
+    <string name="brink_p15_now">হৌজিক · %1$s</string>
+    <string name="brink_p15_delayed">মতম্দা লাক্তে</string>
+    <string name="brink_p15_new_daily">নুমিৎ খুদিংগী অনৌবা এপিসোদ</string>
+    <string name="brink_p15_usually_drops">মতম পুম্বদা %1$s নুমিত্তা রিলীজ ওই</string>
+    <string name="brink_p15_surprise_drop">থাজদবা রিলীজ</string>
+    <string name="brink_p15_back_after">%1$s তুম্লবা মতুংদা হল্লক্লে</string>
+    <string name="brink_p15_span_pair">%1$s অমসুং %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">নুমিৎ %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">থা %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">চহি %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">থাজবা অমত্তা লৈতে</string>
+    <string name="brink_p15_nothing_expected_on">নহাক্না ফোলো তৌবা শো অমত্তা %1$s নুমিত্তা রিলীজ ওইদে।</string>
+    <string name="brink_p15_cadence_daily">নুমিৎ খুদিংগী</string>
+    <string name="brink_p15_cadence_every">হপ্তা খুদিংগী: %1$s</string>
+    <string name="brink_p15_cadence_weekly">হপ্তা খুদিংগী</string>
+    <string name="brink_p15_cadence_biweekly">হপ্তা অনি অনিদা</string>
+    <string name="brink_p15_cadence_monthly">থা খুদিংগী</string>
+    <string name="brink_p15_cadence_occasional">মতম মতম্দা</string>
+    <string name="brink_p15_mark_as_played">তাখ্রে হায়না মার্ক তৌবা</string>
+    <string name="brink_p15_mark_at_the_end">অরোইবদা</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">মিনিত %d লেপ্লি</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">মিনিত %d লেপ্লিঙৈদা লোইশিন্খ্রে হায়না লৌবিয়ু, মসিনা অরোইবগী শরুক্শিংনা এপিসোদ লোইশিন্দনা থম্লোই। পোজ তৌবদি কদাইদসু লোইশিন্বা ওইদে। মিনিত 10 খক্তগী য়াম্নদবা এপিসোদ্শিংদা, 90%% প্লে তৌরবদি লোইশিন্খ্রে হায়না লৌই।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">অরোইবা মতম্দা খক্তা লোইশিন্খ্রে হায়না লৌবিয়ু।</string>
+    <string name="brink_p15_rewind_on_resume">হন্না হৌদোক্পদা মতুং থংবা</string>
+    <string name="brink_p15_rewind_on_resume_help">মতম খরা লাপ্না লৈরম্লবা মতুংদা, ৱারী মথং খঙ্নবা অডিও খরা হন্না প্লে তৌবিয়ু।</string>
+    <string name="brink_p15_rewind_amounts_footer">কয়া হন্না প্লে তৌগনিনো হায়বসি নহাক্না কয়া রুম্না পোজ তৌখিবগী মথক্তা লৈ।</string>
+    <string name="brink_p15_rewind_right_away">মতুং ইন্না</string>
+    <string name="brink_p15_rewind_after_30_minutes">মিনিত 30 গী মতুংদা</string>
+    <string name="brink_p15_rewind_more_than_a_day">পুং 24 হেনবা</string>
+    <string name="brink_p15_rewind_none">অমত্তা নত্তে</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">সেকেন্দ %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">মিনিত %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink দা অনৌবা এপিসোদ অমা হৌদোক্পা মতম্দা মপুং ফাবা প্লেয়র উত্লু।</string>
+    <string name="brink_p15_bookmarks">বুকমার্ক্শিং</string>
+    <string name="brink_p15_one_tap_bookmark">নম্বা অমদা বুকমার্ক</string>
+    <string name="brink_p15_one_tap_bookmark_help">প্লেয়র্দা বুকমার্ক নম্লবা খক্তা বুকমার্ক সেভ তৌ। নোত অমা হাপ্নবা বতন অদু নম্লগা পাইরম্মু।</string>
+    <string name="brink_p15_bookmark_chime">বুকমার্ক্কী খোনজেল</string>
+    <string name="brink_p15_bookmark_chime_help">বুকমার্ক সেভ তৌবা খুদিংদা খোনজেল অপিক্পা অমা প্লে তৌ।</string>
+    <string name="brink_p15_bookmark_saved">বুকমার্ক সেভ তৌখ্রে</string>
+    <string name="brink_p15_bookmark_with_note">নোত্গা লোয়ননা বুকমার্ক হাপ্পা</string>
+    <string name="brink_p15_download_upcoming">লাক্লিবা এপিসোদ্শিং দাউনলোদ তৌ</string>
+    <string name="brink_p15_no_upcoming_downloads">দাউনলোদ তৌগদবা লাক্লিবা এপিসোদ অমত্তা লৈতে।</string>
+    <string name="brink_p15_mark_up_next_played">অপ নেক্সত তাখ্রে হায়না মার্ক তৌবা</string>
+    <string name="brink_p15_mark_up_next_played_title">অপ নেক্সত তাখ্রে হায়না মার্ক তৌগদ্রা?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">ঙাইরিবা এপিসোদ %d তাখ্রে হায়না মার্ক তৌরগা অপ নেক্সতদগী থোক্কনি। অপ নেক্সতকী হিস্ত্রিদগী মথং হন্না পুরক্পা ঙম্মি।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">পুম্নমক তাখ্রে হায়না মার্ক তৌবা</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s স্পীদ</string>
+    <string name="brink_p15_history_search">এপিসোদ অমসুং শোশিং থিয়ু</string>
+    <string name="brink_p15_history_all">পুম্নমক</string>
+    <string name="brink_p15_history_in_progress">তারিবা</string>
+    <string name="brink_p15_history_played">প্লে তৌরবা</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">খন্দোক্পা</string>
+    <string name="brink_p15_history_sort_recent">অনৌবা অহান্বদা</string>
+    <string name="brink_p15_history_sort_oldest">অরিবা অহান্বদা</string>
+    <string name="brink_p15_history_sort_show">শোগী মমিং</string>
+    <string name="brink_p15_history_sort_length">এপিসোদ্কী শাংবা</string>
+    <string name="brink_p15_history_this_week">হপ্তা অসিদা মমাংদা</string>
+    <string name="brink_p15_history_this_month">থা অসি</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% তাখ্রে</string>
+    <string name="brink_p15_history_none_in_progress">তারিবা এপিসোদ অমত্তা লৈতে</string>
+    <string name="brink_p15_history_none_played">প্লে তৌরবা এপিসোদ অমত্তা লৈতে</string>
+    <string name="brink_p15_history_show_all">পুম্নমক উত্লু</string>
+    <string name="brink_p15_history_remove_selected">হিস্ত্রিদগী লৌথোকউ</string>
+    <string name="brink_p15_history_remove_detail">সেভ তৌরবা মফম্শিং, প্লে তৌরবা মার্ক্শিং অমসুং তাবগী স্তেতিস্তিক্শিং লৈরিগনি।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">এপিসোদ %d হিস্ত্রিদগী লৌথোক্প্রা?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">এপিসোদ %d লৌথোকউ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">অনৌবা থবক্শিং</string>
+    <string name="brink_p15_stats_share">স্তেতিস্তিক্শিং শেয়র তৌ</string>
+    <string name="brink_p15_privacy_permissions">Android সেতিংশিংদা Brink কী অয়াবশিং</string>
+    <string name="brink_p15_privacy_permissions_detail">নোতিফিকেশন, স্তোরেজ অমসুং অতোপ্পা চংবগী অয়াবশিং</string>
+    <string name="brink_p15_privacy_how_title">Brink না দেতা করম্না য়েংশিন্বগে</string>
+    <string name="brink_p15_privacy_no_tracking">এপ্শিংগী মরক্তা ত্রেকিং তৌদে</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink না অতোপ্পা কম্পানীশিংগী এপ নত্ত্রগা ৱেবসাইত্শিংদা নহাক্পু ত্রেক তৌদে।</string>
+</resources>

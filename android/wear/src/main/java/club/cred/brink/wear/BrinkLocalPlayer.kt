@@ -81,13 +81,16 @@ class BrinkLocalPlayer(context: Context) {
 
     fun play(episode: BrinkWatchEpisode) = play(episode.id, episode.resumeMs, episode.replica)
 
-    fun play(id: String, positionMs: Long, replica: String? = null) = withController { player ->
+    fun play(id: String, positionMs: Long, replica: String? = null, exact: Boolean = false) = withController { player ->
         val current = player.currentMediaItem
         if (current?.mediaId != id || current.mediaMetadata.extras?.getString("brink.watch.replica") != replica) {
             player.setMediaItem(MediaItem.Builder().setMediaId(id).build(), positionMs)
             player.prepare()
-        } else if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
-        else if (player.playbackState == Player.STATE_IDLE) player.prepare()
+        } else {
+            if (exact) player.seekTo(positionMs)
+            else if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+        }
         player.play()
     }
 
@@ -109,7 +112,12 @@ class BrinkLocalPlayer(context: Context) {
             player.seekTo(positionMs.coerceIn(0, player.duration))
         }
     }
-    fun pauseIfPlaying(id: String) = withController { if (it.currentMediaItem?.mediaId == id) it.pause() }
+    fun pauseForHandoff(id: String, fallback: Long): Long {
+        val player = controller ?: return fallback
+        if (player.currentMediaItem?.mediaId != id) return fallback
+        player.pause()
+        return player.currentPosition.coerceAtLeast(0)
+    }
     fun speed(value: Float) = withController { if (value.isFinite() && value in .5f..3f) it.setPlaybackSpeed(value) }
     fun effects(trim: Boolean, boost: Boolean) = withController { controller ->
         controller.sendCustomCommand(BrinkWatchControls.effectsCommand, BrinkWatchControls.effectsArgs(trim, boost))

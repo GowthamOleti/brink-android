@@ -44,20 +44,47 @@ internal object BrinkOnboardingPolicy {
             catalog.filterNot { it.name in featured }.sortedBy(BrinkOnboardingTopic::name)
     }
 
-    // Topics can't be skipped: Continue waits for [MinimumTopics]. Replay can still be dismissed without saving changes.
+    val allTopics = topics + listOf(
+        BrinkOnboardingTopic("History", "history", listOf(1487)),
+        BrinkOnboardingTopic("Comedy", "comedy", listOf(1303)),
+        BrinkOnboardingTopic("Music", "music", listOf(1310)),
+        BrinkOnboardingTopic("News", "news", listOf(1489)),
+    )
+
+    // Editorial starting points, independent of the listener's country. Keep selected
+    // extras visible after a language change so the listener can still remove them.
+    fun topicsFor(language: String, selected: Collection<String> = emptyList()): List<BrinkOnboardingTopic> {
+        val featured = when (language) {
+            "en" -> emptyList()
+            "hi", "mr", "gu", "pa", "ur" -> listOf("Comedy", "News", "Business", "Sports", "History")
+            "te", "ta", "kn", "ml" -> listOf("Entertainment", "Music", "Comedy", "History", "News")
+            "bn", "as", "or", "ne" -> listOf("History", "Music", "News", "Entertainment")
+            "es", "pt" -> listOf("Comedy", "Sports", "Music", "True Crime", "News")
+            "fr", "it" -> listOf("History", "News", "Comedy", "Science")
+            "de", "nl" -> listOf("News", "True Crime", "Science", "History")
+            "ja", "ko", "zh", "yue" -> listOf("Music", "Gaming", "Tech", "Entertainment", "Comedy")
+            "ar", "fa", "tr" -> listOf("History", "News", "Business", "Health", "Music")
+            else -> listOf("News", "Music", "History", "Comedy")
+        }
+        val first = featured.map { name -> allTopics.first { it.name == name } }
+        return first + allTopics.filter { it.name !in featured && (it in topics || it.name in selected) }
+    }
+
+    fun directoryQuery(topic: BrinkOnboardingTopic, languageName: String, label: String): String =
+        if (languageName.isEmpty()) topic.query else "$languageName ${label.ifBlank { topic.query }}"
 
     fun followTarget(replay: Boolean) = if (replay) PersonalizationFollows else RequiredFollows
 
-    /** [skippedFollows]: first run with no suggestions to pick from (offline or unavailable) may finish with fewer follows. */
-    fun canFinish(replay: Boolean, followedCount: Int, skippedFollows: Boolean = false) =
-        replay || skippedFollows || followedCount >= RequiredFollows
+    /** Like iOS since 12-12, neither topics nor follows have a minimum: setup can finish with an empty library. */
+    @Suppress("UNUSED_PARAMETER")
+    fun canFinish(replay: Boolean, followedCount: Int, skippedFollows: Boolean = false) = true
 
     /** First run offers "Continue without following" only when nothing can be picked: offline, or no suggestions loaded. */
     fun offersFollowSkip(replay: Boolean, offline: Boolean, loading: Boolean, hasSuggestions: Boolean) =
         !replay && !loading && (offline || !hasSuggestions)
 
-    fun suggestionTopics(selected: List<String>): List<BrinkOnboardingTopic> =
-        topics.filter { it.name in selected }.ifEmpty { topics.take(4) }
+    fun suggestionTopics(selected: List<String>, choices: List<BrinkOnboardingTopic> = topics): List<BrinkOnboardingTopic> =
+        choices.filter { it.name in selected }.ifEmpty { choices.take(4) }
 
     fun firstPage(replay: Boolean, signedInWithGoogle: Boolean) = when {
         replay -> BrinkOnboardingPage.Topics
@@ -73,8 +100,8 @@ internal object BrinkOnboardingPolicy {
         BrinkOnboardingPage.Welcome, BrinkOnboardingPage.Setup -> null
     }
 
-    fun mergeTopics(previous: Set<String>, selected: List<String>, replay: Boolean): Set<String> =
-        (if (replay) previous - topics.map { it.name }.toSet() else previous) + selected
+    fun mergeTopics(previous: Set<String>, selected: List<String>, replay: Boolean, choices: List<BrinkOnboardingTopic> = topics): Set<String> =
+        (if (replay) previous - choices.map { it.name }.toSet() else previous) + selected
 
     fun candidates(shows: Sequence<Show>, limit: Int): List<Show> = shows
         .filter { (it.feedUrl.startsWith("https://") || it.feedUrl.startsWith("http://")) && it.title.isNotBlank() }

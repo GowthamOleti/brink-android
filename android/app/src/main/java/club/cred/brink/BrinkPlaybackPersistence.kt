@@ -32,6 +32,7 @@ internal class BrinkPlaybackPersistence(context: Context,
                 if (!canDrain()) throw ColdAutoQueueOwnershipLost()
                 result
             } } catch (_: ColdAutoQueueOwnershipLost) { null }
+            cold?.addedIds?.let { BrinkAutoQueueOwnership.added(app, it) }
             if (cold?.handledTokens?.isNotEmpty() == true) BrinkLauncherShortcuts.refresh(app)
         }
         while (true) {
@@ -103,6 +104,7 @@ internal class BrinkPlaybackPersistence(context: Context,
             if (!isCurrent()) throw ColdAutoQueueOwnershipLost()
             cold
         } } catch (_: ColdAutoQueueOwnershipLost) { null }
+        result?.addedIds?.let { BrinkAutoQueueOwnership.added(app, it) }
         if (result?.handledTokens?.isNotEmpty() == true) BrinkLauncherShortcuts.refresh(app)
         result
     }
@@ -116,10 +118,10 @@ internal class BrinkPlaybackPersistence(context: Context,
 
     fun replay(epoch: Long, id: String): CompletableFuture<Boolean> = enqueue { mutate(epoch) { progress.replay(id) } }
     fun complete(epoch: Long, id: String, positionMs: Long, elapsedMs: Long = 0): CompletableFuture<Boolean> = enqueue {
-        mutate(epoch) { progress.record(id, positionMs, elapsedMs, completed = true) }
+        mutate(epoch) { progress.record(id, positionMs, elapsedMs, completed = true); BrinkKeptPlayed.record(app, listOf(id)) }
     }
     fun clearSleepTimer(epoch: Long): CompletableFuture<Boolean> = enqueue {
-        mutate(epoch) { BrinkStorage.preferences(app, "brink-native").edit().remove("sleepUntil").commit() }
+        mutate(epoch) { BrinkStorage.preferences(app, "brink-native").commitChanges { remove("sleepUntil") } }
     }
 
     private fun mutate(epoch: Long, receipt: PlaybackAutoQueueReceipt? = null, action: () -> Unit): Boolean {

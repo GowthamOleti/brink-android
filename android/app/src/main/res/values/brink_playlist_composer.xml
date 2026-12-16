@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Genres</string>
+    <string name="brink_composer_any_genre">All Genres</string>
+    <string name="brink_composer_search_genres">Search genres</string>
+    <string name="brink_composer_edit">Edit Playlist</string>
+    <string name="brink_composer_duration_min">At least %1$s</string>
+    <string name="brink_composer_duration_max">At most %1$s</string>
+    <string name="brink_composer_on">On</string>
+    <string name="brink_composer_show_genre_excluded">Outside this playlist’s genres</string>
+    <string name="brink_playlist_under_an_hour">Under 1 Hour</string>
+</resources>

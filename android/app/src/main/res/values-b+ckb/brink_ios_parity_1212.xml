@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«هەمیشە داهاتوو تێکەڵ بکە» چالاکە. ئەڵقەی دواتر بە هەڕەمەکی هەڵدەبژێردرێت.</string>
+    <string name="brink_p12_after_up_next_list">دوای داهاتوو: ئەو لیستەی دەستت پێکرد بەردەوام بکە</string>
+    <string name="brink_p12_after_up_next_show">دوای داهاتوو: ئەگەر هەبێت، خۆکارانە لەم بەرنامەیە لێبدە</string>
+    <string name="brink_p12_after_up_next_stops">دوای داهاتوو: لێدان ڕادەوەستێت</string>
+    <string name="brink_p12_up_next_settings">ڕێکخستنەکانی داهاتوو</string>
+    <string name="brink_p12_shuffle_order_once">ڕیزبەندی یەک جار تێکەڵ بکە</string>
+    <string name="brink_p12_auto_added">بە خۆکاری زیادکراو</string>
+    <string name="brink_p12_manually_queued">بە دەستی خراوەتە ڕیز</string>
+    <string name="brink_p12_not_downloaded">دانەبەزێنراوە</string>
+    <string name="brink_p12_playlist_save_limit">تا 1,000 ئەڵقە لە لیستێکی لێداندا پاشەکەوت بکە.</string>
+    <string name="brink_p12_unliked">بەدڵبوون لابرا</string>
+    <string name="brink_p12_manage_playlists">بەڕێوەبردنی پلەی لیستەکان</string>
+    <string name="brink_p12_manage_playlists_hint">لە لیستێکی لێدان بدە بۆ زیادکردنی ئەم ئەڵقەیە. لە لیستێکی نیشانەکراو بدە بۆ لابردنی.</string>
+    <string name="brink_p12_removed_from_playlist">لە %1$s لابرا</string>
+    <string name="brink_p12_playlist_no_changes">هیچ گۆڕانکارییەک پاشەکەوت نەکرا. دڵنیابە کە ئەڵقەکە بەردەستە و لیستی لێدانەکە شوێنی تێدایە.</string>
+    <string name="brink_p12_playlist_play_title">ئەم لیستی لێدانە چۆن لێبدرێت؟</string>
+    <string name="brink_p12_playlist_play_body">«دوای ئەمە لێبدە» و «لە کۆتاییدا لێبدە» تەنها ئەڵقە ونبووەکان زیاد دەکەن و ڕیزی ئێستات دەهێڵنەوە. جێگرتنەوە ئێستا لێدان دەست پێدەکات و %1$s لادەبات. ڕیزی پێشووت لە مێژووی داهاتوودا پاشەکەوت دەکرێت.</string>
+    <string name="brink_p12_replace_and_play">داهاتوو جێگرەوە بکە و لێبدە</string>
+    <string name="brink_p12_playlist_type">جۆری لیستی لێدان</string>
+    <string name="brink_p12_playlist_type_manual">دەستی</string>
+    <string name="brink_p12_playlist_type_smart">زیرەک</string>
+    <string name="brink_p12_smart_rule_guide">یاسایەک هەڵبژێرە بۆ ئەوەی ئەڵقە گونجاوەکان خۆکارانە زیاد بکرێن.</string>
+    <string name="brink_p12_smart_footer">ئەڵقە گونجاوەکان خۆکارانە دەردەکەون.</string>
+    <string name="brink_p12_manual_footer">خۆت ئەڵقەکان لە مینیوی هەر ئەڵقەیەکەوە هەڵبژێرە.</string>
+    <string name="brink_p12_create_smart_playlist">دروستکردنی لیستی لێدانی زیرەک</string>
+    <string name="brink_p12_filters_daily_limit">فلتەرەکان و سنووری ڕۆژانە</string>
+    <string name="brink_p12_custom_filters_daily_limit">فلتەری تایبەت و سنووری ڕۆژانە</string>
+    <string name="brink_p12_auto_add_front">ئەڵقە نوێیەکان دەچنە سەرەتای داهاتوو.</string>
+    <string name="brink_p12_auto_add_end">ئەڵقە نوێیەکان دەچنە کۆتایی داهاتوو.</string>
+    <string name="brink_p12_auto_add_starts_newest">چالاککردنی ئەمە بە نوێترین ئەڵقەی بەردەست دەست پێدەکات، پاشان بڵاوکراوەکانی داهاتوو زیاد دەکات.</string>
+    <string name="brink_p12_episode_filters">فلتەرەکانی ئەڵقە</string>
+    <string name="brink_p12_any_length">هەر درێژییەک</string>
+    <string name="brink_p12_unknown_length_passes">ئەو ئەڵقانەی درێژییان نەزانراوە بە فلتەرەکانی درێژیدا تێدەپەڕن.</string>
+    <string name="brink_p12_minimum_length">کەمترین درێژی</string>
+    <string name="brink_p12_maximum_length">زۆرترین درێژی</string>
+    <string name="brink_p12_episode_title">ناونیشانی ئەڵقە</string>
+    <string name="brink_p12_title_includes">ناونیشان لەخۆدەگرێت</string>
+    <string name="brink_p12_title_excludes">ناونیشان لەخۆناگرێت</string>
+    <string name="brink_p12_any_of_these_words">هەر یەکێک لەم وشانە</string>
+    <string name="brink_p12_none_of_these_words">هیچ یەکێک لەم وشانە</string>
+    <string name="brink_p12_daily_queue_limit">سنووری ڕۆژانەی ڕیز</string>
+    <string name="brink_p12_daily_limit_footer">زیادکردنە خۆکارەکانی ئەم بەرنامەیە لەسەر ئەم ئامێرە دەژمێرێت. لێدان یان لابردنی ئەڵقەیەک شوێن چۆڵ ناکات. لە نیوەشەودا ڕێکدەخرێتەوە.</string>
+    <string name="brink_p12_filters_future_only">گۆڕانکارییەکان لەسەر بڵاوکراوەکانی داهاتوو جێبەجێ دەبن. ئەو ئەڵقانەی پێشتر تێپەڕێنراون دووبارە زیاد ناکرێنەوە.</string>
+    <string name="brink_p12_reset_filters">ڕێکخستنەوەی فلتەرەکان</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d خولەک</item>
+        <item quantity="other">%d خولەک</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d لە ڕۆژێکدا</item>
+        <item quantity="other">%d لە ڕۆژێکدا</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">بە خۆکاری دابەزێنرا</string>
+    <string name="brink_p12_download_settings">ڕێکخستنەکانی دابەزاندن</string>
+    <string name="brink_p12_library_search_catalog">بە هەمان وشەکان لە کەتەلۆگی پۆدکاستەکاندا بگەڕێ.</string>
+    <string name="brink_p12_search_all_podcasts">گەڕان لە هەموو پۆدکاستەکان</string>
+    <string name="brink_p12_search_your_library">گەڕان لە کتێبخانەکەت</string>
+    <string name="brink_p12_following_status">شوێنی دەکەویت. %1$s</string>
+    <string name="brink_p12_alerts_on">ئاگادارکردنەوەی ئەڵقەی نوێ چالاکە.</string>
+    <string name="brink_p12_alerts_off">ئاگادارکردنەوەی ئەڵقەی نوێ ناچالاکە.</string>
+    <string name="brink_p12_alerts_allow">ڕێگە بە ئاگادارکردنەوەکان بدە بۆ وەرگرتنی ئاگاداری ئەڵقەی نوێ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">کاتژمێری خەو بۆ %d خولەک دانرا</item>
+        <item quantity="other">کاتژمێری خەو بۆ %d خولەک دانرا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">کاتژمێری خەو بۆ کۆتایی ئەم ئەڵقەیە دانرا</item>
+        <item quantity="other">کاتژمێری خەو بۆ کۆتایی %d ئەڵقە دانرا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">کاتژمێری خەو بۆ کۆتایی ئەم بەشە دانرا</item>
+        <item quantity="other">کاتژمێری خەو بۆ کۆتایی %d بەش دانرا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">کاتژمێری خەو %d خولەک درێژکرایەوە</item>
+        <item quantity="other">کاتژمێری خەو %d خولەک درێژکرایەوە</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">کاتژمێری خەو ناچالاکە</string>
+    <string name="brink_p12_now_playing_label">ئێستا لێدەدرێت: %1$s، لە %2$s</string>
+    <string name="brink_p12_open_full_player">کردنەوەی لێدەری تەواو</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">گوازرایەوە بۆ شوێنی %1$d لە %2$d</item>
+        <item quantity="other">گوازرایەوە بۆ شوێنی %1$d لە %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">لە YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">زۆرترین ئەڵقە لە داهاتوو</string>
+    <string name="brink_podcast_settings_archive_help">«ئەرشیفکردنی ناچالاک» ئەو کاتە دەژمێرێت کە لە دوایین لێدان، دابەزاندن یان پشکنینی ئەڵقەیەکەوە تێپەڕیوە. «نوێترینەکان بهێڵەوە» ئەڵقە کۆنترەکانی دوای ئەو ژمارەیە ئەرشیف دەکات و ئەڵقەی ئێستا، داهاتوو و نیشانەکان دەهێڵێتەوە.</string>
+    <string name="brink_p12_sleep_set_this_episode">کاتژمێری خەو بۆ کۆتایی ئەم ئەڵقەیە دانرا</string>
+    <string name="brink_p12_sleep_set_this_chapter">کاتژمێری خەو بۆ کۆتایی ئەم بەشە دانرا</string>
+</resources>

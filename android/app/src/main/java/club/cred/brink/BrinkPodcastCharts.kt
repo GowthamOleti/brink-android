@@ -74,13 +74,15 @@ internal object BrinkPodcastCharts {
         interestCategories.ifEmpty { popularPills.take(3).map { BrinkChartCategory(it, mainCategories.getValue(it)) } }
 
     fun category(genre: Int): BrinkChartCategory? = categoryNames[genre]?.let { BrinkChartCategory(genre, it) }
+    /** A main category's narrower Apple genres, for the category page's "Narrower topics". */
+    fun subcategoriesOf(genre: Int): List<BrinkChartCategory> =
+        subcategories[genre].orEmpty().map { (id, name) -> BrinkChartCategory(id, name) }
 
     fun categories(interests: Set<String>, likedGenres: Map<Int, Int> = emptyMap()): List<BrinkChartCategory> {
-        val selected = (BrinkOnboardingPolicy.topics.filter { it.name in interests }.flatMap {
+        val selected = (BrinkOnboardingPolicy.allTopics.filter { it.name in interests }.flatMap {
             if (it.name == "Gaming") listOf(1509) else it.genres
         } + listOfNotNull(
-            1318.takeIf { "AI" in interests }, 1487.takeIf { "History" in interests },
-            1303.takeIf { "Comedy" in interests },
+            1318.takeIf { "AI" in interests },
         )).toSet()
         val inferred = likedGenres.entries.asSequence()
             .filter { (genre, count) -> count > 0 && genre in categoryNames && genre !in selected }

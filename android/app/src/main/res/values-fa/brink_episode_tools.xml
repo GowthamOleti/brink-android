@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">متن رونوشت را انتخاب کنید</string>
+    <string name="brink_use_passage">از انتخاب استفاده کنید</string>
+    <string name="brink_passage_missing">رونوشت زمان‌بندی‌شده نزدیک این نشانک وجود ندارد. متن قسمت را باز کنید یا نقل قول را به صورت دستی وارد کنید.</string>
+    <string name="brink_metered_paused">پخش در داده‌های اندازه‌گیری شده متوقف شد</string>
+    <string name="brink_play_linked_clip">پخش کلیپ · %1$s–%2$s</string>
+</resources>

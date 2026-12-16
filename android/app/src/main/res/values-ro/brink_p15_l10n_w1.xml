@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Pornire</string>
+    <string name="brink_p15_open_brink_to">Deschide Brink la</string>
+    <string name="brink_p15_open_brink_to_help">Alege prima pagină pe care o vezi când se deschide Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Bibliotecă</string>
+    <string name="brink_p15_page_search">Căutare</string>
+    <string name="brink_p15_inbox_search">Caută episoade noi</string>
+    <string name="brink_p15_inbox_no_matches">Niciun rezultat</string>
+    <string name="brink_p15_inbox_no_matches_body">Încearcă alt titlu, altă emisiune sau o expresie din descrierea unui episod.</string>
+    <string name="brink_p15_inbox_caught_up">Ești la zi</string>
+    <string name="brink_p15_inbox_caught_up_body">Episoadele adăugate la coadă, terminate sau arhivate ies din Inbox. Caută-le în Urmează, Istoric de ascultare sau Arhivă.</string>
+    <string name="brink_p15_inbox_check_new">Caută episoade noi</string>
+    <string name="brink_p15_inbox_heading_tip">Atinge un titlu de secțiune pentru a-i restrânge sau extinde episoadele.</string>
+    <string name="brink_p15_pill_show_first">Mută la început</string>
+    <string name="brink_p15_pill_open_here">Setează ca implicit în Inbox</string>
+    <string name="brink_p15_pill_hide">Ascunde filtrul</string>
+    <string name="brink_p15_group_collapsed">Restrâns</string>
+    <string name="brink_p15_group_expanded">Extins</string>
+    <string name="brink_p15_group_by_genre">După gen</string>
+    <string name="brink_p15_group_other">Altele</string>
+    <string name="brink_p15_episodes_per_show">Episoade per emisiune</string>
+    <string name="brink_p15_home_layout">Aspectul paginii Acasă</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Simplu</string>
+    <string name="brink_p15_home_standard_help">Începe cu caruselul și secțiunile Acasă alese de tine.</string>
+    <string name="brink_p15_home_simple_help">Începe cu Continuă ascultarea și Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Se deschide direct în Inbox.</string>
+    <string name="brink_p15_expected_card">Lansări așteptate</string>
+    <string name="brink_p15_expected_card_help">Cardul care arată ce emisiuni sunt așteptate azi. Programul complet rămâne în meniul Inbox.</string>
+    <string name="brink_p15_carousel_source">Afișează în carusel</string>
+    <string name="brink_p15_carousel_cards">Carduri</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d card</item>
+        <item quantity="few">%d carduri</item>
+        <item quantity="other">%d de carduri</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episoade noi</string>
+    <string name="brink_p15_carousel_starred">Din emisiunile tale preferate</string>
+    <string name="brink_p15_carousel_new_help">Tot ce e nou de la emisiunile pe care le urmărești.</string>
+    <string name="brink_p15_carousel_up_next_help">Episoadele adăugate la coadă, în ordinea redării.</string>
+    <string name="brink_p15_carousel_starred_help">Episoade noi de la emisiunile pe care le asculți cel mai mult.</string>
+    <string name="brink_p15_carousel_empty_new">Nimic nou deocamdată</string>
+    <string name="brink_p15_carousel_empty_new_body">Urmărește o emisiune, iar episoadele ei noi vor apărea aici, gata de redare.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nimic în coadă încă</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Adaugă un episod la coadă și va apărea aici.</string>
+    <string name="brink_p15_carousel_empty_starred">Încă nicio preferată</string>
+    <string name="brink_p15_carousel_empty_starred_body">Ascultă o emisiune o vreme, iar episoadele ei noi vor deschide acest carusel.</string>
+    <string name="brink_p15_carousel_show_new">Afișează episoadele noi</string>
+    <string name="brink_p15_auto_added_up_next">Adăugat automat în Urmează</string>
+    <string name="brink_p15_releases_stale">Lansările pot fi neactualizate</string>
+    <string name="brink_p15_releases_stale_body">Ultima actualizare: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Glisare completă spre stânga</string>
+    <string name="brink_p15_show_limits">Limite pe emisiune</string>
+    <string name="brink_p15_show_limits_help">Stabilește pentru o emisiune propriul număr de episoade pe zi.</string>
+    <string name="brink_p15_search_followed_shows">Caută în emisiunile urmărite</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d emisiune are propria limită</item>
+        <item quantity="few">%d emisiuni au propria limită</item>
+        <item quantity="other">%d de emisiuni au propria limită</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">O glisare completă execută acțiunea cea mai din exterior. Glisarea spre dreapta adaugă episodul la coadă; glisarea spre stânga îl arhivează sau îl marchează ca redat.</string>
+    <string name="brink_p15_your_schedule">Programul tău</string>
+    <string name="brink_p15_good_morning">Bună dimineața</string>
+    <string name="brink_p15_good_afternoon">Bună ziua</string>
+    <string name="brink_p15_good_evening">Bună seara</string>
+    <string name="brink_p15_tomorrow">Mâine</string>
+    <string name="brink_p15_next_hour">următoarea oră</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">următoarea %d oră</item>
+        <item quantity="few">următoarele %d ore</item>
+        <item quantity="other">următoarele %d de ore</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Ai %1$d episod care apare azi: %2$d deja lansate și %3$d așteptate în %4$s.</item>
+        <item quantity="few">Ai %1$d episoade care apar azi: %2$d deja lansate și %3$d așteptate în %4$s.</item>
+        <item quantity="other">Ai %1$d de episoade care apar azi: %2$d deja lansate și %3$d așteptate în %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Ai %1$d episod care apare azi: %2$d deja lansate și %3$d încă așteptate.</item>
+        <item quantity="few">Ai %1$d episoade care apar azi: %2$d deja lansate și %3$d încă așteptate.</item>
+        <item quantity="other">Ai %1$d de episoade care apar azi: %2$d deja lansate și %3$d încă așteptate.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Ai %1$d episod așteptat azi. Încă nu a apărut; e așteptat în %2$s.</item>
+        <item quantity="few">Ai %1$d episoade așteptate azi. Niciunul nu a apărut încă; toate sunt așteptate în %2$s.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate azi. Niciunul nu a apărut încă; toate sunt așteptate în %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Ai %1$d episod așteptat azi. Încă nu a apărut.</item>
+        <item quantity="few">Ai %1$d episoade așteptate azi. Niciunul nu a apărut încă.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate azi. Niciunul nu a apărut încă.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Episodul așteptat azi (%1$d) a apărut deja.</item>
+        <item quantity="few">Toate cele %1$d episoade așteptate azi au apărut deja.</item>
+        <item quantity="other">Toate cele %1$d de episoade așteptate azi au apărut deja.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ai %1$d episod așteptat mâine, în jurul orei %2$s.</item>
+        <item quantity="few">Ai %1$d episoade așteptate mâine, începând în jurul orei %2$s.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate mâine, începând în jurul orei %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ai %1$d episod așteptat mâine.</item>
+        <item quantity="few">Ai %1$d episoade așteptate mâine.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate mâine.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Ai %1$d episod așteptat %2$s, în jurul orei %3$s.</item>
+        <item quantity="few">Ai %1$d episoade așteptate %2$s, începând în jurul orei %3$s.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate %2$s, începând în jurul orei %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Ai %1$d episod așteptat %2$s.</item>
+        <item quantity="few">Ai %1$d episoade așteptate %2$s.</item>
+        <item quantity="other">Ai %1$d de episoade așteptate %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Acum · %1$s</string>
+    <string name="brink_p15_delayed">Întârziat</string>
+    <string name="brink_p15_new_daily">Episoade noi zilnic</string>
+    <string name="brink_p15_usually_drops">De obicei apare %1$s</string>
+    <string name="brink_p15_surprise_drop">Lansare surpriză</string>
+    <string name="brink_p15_back_after">Revine după %1$s</string>
+    <string name="brink_p15_span_pair">%1$s și %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d zi</item>
+        <item quantity="few">%d zile</item>
+        <item quantity="other">%d de zile</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d lună</item>
+        <item quantity="few">%d luni</item>
+        <item quantity="other">%d de luni</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d an</item>
+        <item quantity="few">%d ani</item>
+        <item quantity="other">%d de ani</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nimic așteptat</string>
+    <string name="brink_p15_nothing_expected_on">Nicio emisiune urmărită nu apare de obicei %1$s.</string>
+    <string name="brink_p15_cadence_daily">Zilnic</string>
+    <string name="brink_p15_cadence_every">La fiecare %1$s</string>
+    <string name="brink_p15_cadence_weekly">Săptămânal</string>
+    <string name="brink_p15_cadence_biweekly">La două săptămâni</string>
+    <string name="brink_p15_cadence_monthly">Lunar</string>
+    <string name="brink_p15_cadence_occasional">Ocazional</string>
+    <string name="brink_p15_mark_as_played">Marchează ca redat</string>
+    <string name="brink_p15_mark_at_the_end">La final</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min rămas</item>
+        <item quantity="few">%d min rămase</item>
+        <item quantity="other">%d min rămase</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Se consideră terminat când mai rămâne %d minut, ca finalurile să nu-l lase neterminat. O pauză nu contează niciodată. Sub 10 minute, contează redarea a 90%%.</item>
+        <item quantity="few">Se consideră terminat când mai rămân %d minute, ca finalurile să nu-l lase neterminat. O pauză nu contează niciodată. Sub 10 minute, contează redarea a 90%%.</item>
+        <item quantity="other">Se consideră terminat când mai rămân %d de minute, ca finalurile să nu-l lase neterminat. O pauză nu contează niciodată. Sub 10 minute, contează redarea a 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Se consideră terminat doar la final.</string>
+    <string name="brink_p15_rewind_on_resume">Derulare înapoi la reluare</string>
+    <string name="brink_p15_rewind_on_resume_help">Redă din nou puțin audio după ce ai lipsit, ca să-ți amintești contextul.</string>
+    <string name="brink_p15_rewind_amounts_footer">Cât se redă din nou depinde de cât timp ai pus pauză.</string>
+    <string name="brink_p15_rewind_right_away">Imediat</string>
+    <string name="brink_p15_rewind_after_30_minutes">După 30 de minute</string>
+    <string name="brink_p15_rewind_more_than_a_day">Peste 24 de ore</string>
+    <string name="brink_p15_rewind_none">Deloc</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d secundă</item>
+        <item quantity="few">%d secunde</item>
+        <item quantity="other">%d de secunde</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="few">%d minute</item>
+        <item quantity="other">%d de minute</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Afișează playerul complet când pornești un episod nou în Brink.</string>
+    <string name="brink_p15_bookmarks">Marcaje</string>
+    <string name="brink_p15_one_tap_bookmark">Marcaj dintr-o atingere</string>
+    <string name="brink_p15_one_tap_bookmark_help">Salvează un marcaj imediat când atingi Marcaj în player. Ține apăsat butonul pentru a adăuga o notă.</string>
+    <string name="brink_p15_bookmark_chime">Sunet la marcaj</string>
+    <string name="brink_p15_bookmark_chime_help">Redă un sunet scurt de fiecare dată când se salvează un marcaj.</string>
+    <string name="brink_p15_bookmark_saved">Marcaj salvat</string>
+    <string name="brink_p15_bookmark_with_note">Adaugă un marcaj cu notă</string>
+    <string name="brink_p15_download_upcoming">Descarcă episoadele următoare</string>
+    <string name="brink_p15_no_upcoming_downloads">Niciun episod următor nu trebuie descărcat.</string>
+    <string name="brink_p15_mark_up_next_played">Marchează Urmează ca redat</string>
+    <string name="brink_p15_mark_up_next_played_title">Marchezi Urmează ca redat?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d episod în așteptare va fi marcat ca redat și va ieși din Urmează. Poți restaura ordinea din Istoric Urmează.</item>
+        <item quantity="few">%d episoade în așteptare vor fi marcate ca redate și vor ieși din Urmează. Poți restaura ordinea din Istoric Urmează.</item>
+        <item quantity="other">%d de episoade în așteptare vor fi marcate ca redate și vor ieși din Urmează. Poți restaura ordinea din Istoric Urmează.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Marchează toate ca redate</string>
+    <string name="brink_p15_queue_at_speed">%1$s · la %2$s</string>
+    <string name="brink_p15_history_search">Caută episoade și emisiuni</string>
+    <string name="brink_p15_history_all">Toate</string>
+    <string name="brink_p15_history_in_progress">În curs</string>
+    <string name="brink_p15_history_played">Redate</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sortare</string>
+    <string name="brink_p15_history_sort_recent">Cele mai recente întâi</string>
+    <string name="brink_p15_history_sort_oldest">Cele mai vechi întâi</string>
+    <string name="brink_p15_history_sort_show">Numele emisiunii</string>
+    <string name="brink_p15_history_sort_length">Durata episodului</string>
+    <string name="brink_p15_history_this_week">Mai devreme în această săptămână</string>
+    <string name="brink_p15_history_this_month">Luna aceasta</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ascultat</string>
+    <string name="brink_p15_history_none_in_progress">Niciun episod în curs</string>
+    <string name="brink_p15_history_none_played">Niciun episod redat</string>
+    <string name="brink_p15_history_show_all">Afișează tot</string>
+    <string name="brink_p15_history_remove_selected">Elimină din istoric</string>
+    <string name="brink_p15_history_remove_detail">Pozițiile salvate, marcajele de redare și statisticile de ascultare rămân.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Elimini %d episod din istoric?</item>
+        <item quantity="few">Elimini %d episoade din istoric?</item>
+        <item quantity="other">Elimini %d de episoade din istoric?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Elimină %d episod</item>
+        <item quantity="few">Elimină %d episoade</item>
+        <item quantity="other">Elimină %d de episoade</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Activitate recentă</string>
+    <string name="brink_p15_stats_share">Partajează statisticile</string>
+    <string name="brink_p15_privacy_permissions">Permisiunile Brink în setările Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notificări, stocare și alte accesări</string>
+    <string name="brink_p15_privacy_how_title">Cum gestionează Brink datele</string>
+    <string name="brink_p15_privacy_no_tracking">Fără urmărire între aplicații</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink nu te urmărește în aplicațiile sau site-urile altor companii.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">دسترس‌پذیری</string>
+    <string name="brink_a11y_high_contrast">کنتراست را افزایش دهید</string>
+    <string name="brink_a11y_high_contrast_help">متن و حاشیه ها را واضح تر کنید. از حداکثر کنتراست برای رونوشت استفاده کنید.</string>
+    <string name="brink_a11y_bold_text">متن‌های درشت</string>
+    <string name="brink_a11y_bold_text_help">از حروف ضخیم تر برای عنوان، برچسب و متن استفاده کنید.</string>
+    <string name="brink_a11y_manual_transcript">رونوشت ها را به صورت دستی پیمایش کنید</string>
+    <string name="brink_a11y_manual_transcript_help">هنگام گوش دادن مکان خود را حفظ کنید. برای اسکرول خودکار مجدد، «پخش را دنبال کنید» را انتخاب کنید.</string>
+    <string name="brink_a11y_extended_undo">زمان بیشتری برای لغو</string>
+    <string name="brink_a11y_extended_undo_help">واگرد را حداقل برای 30 ثانیه در دسترس نگه دارید.</string>
+    <string name="brink_a11y_system">تنظیمات دسترس‌پذیری اندروید</string>
+    <string name="brink_a11y_system_help">اندازه متن، بزرگنمایی، خوانندگان صفحه و سایر تنظیمات را تنظیم کنید.</string>
+    <string name="brink_a11y_time">%1$s از %2$s</string>
+</resources>

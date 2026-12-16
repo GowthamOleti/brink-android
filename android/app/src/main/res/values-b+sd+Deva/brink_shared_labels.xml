@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">नईं एपिसोड चेतावनी</string>
+    <string name="brink_p15_au_alerts">नईं एपिसोड चेतावनी</string>
+    <string name="brink_p15_au_links_title">एपिसोड जूं हदूं ऐं लिंक</string>
+    <string name="brink_p15_au_bedtime_not_now">न हाणे</string>
+    <string name="brink_p15_au_folder_restore">बहाली</string>
+    <string name="brink_p15_ex_walk_1_title">स्वागत आहे Brink</string>
+    <string name="brink_p15_ex_walk_3_title">अध्याय</string>
+    <string name="brink_p15_ex_walk_next">अॻियों</string>
+    <string name="brink_p15_ex_walk_done">सुणु शुरू कर्यो</string>
+    <string name="brink_p15_ex_walk_skip">छडियो</string>
+    <string name="brink_p15_ex_walk_page">सफ़ो %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">एपिसोड जे तफ़सील</string>
+    <string name="brink_p15_ex_tap_play">हलायो</string>
+    <string name="brink_p15_ex_tap_download">डाउनलोड कर्यो</string>
+    <string name="brink_p15_ex_compact">नंढा एपिसोड कार्ड</string>
+    <string name="brink_p15_ex_preview">प्रीव्यू</string>
+    <string name="brink_p15_ex_whats_new_unread">नईं</string>
+    <string name="brink_p15_ex_topic_home">होम</string>
+    <string name="brink_p15_ex_topic_up_next">ईंदड़ कतार</string>
+    <string name="brink_p15_ex_topic_library">लाइबरेरी</string>
+    <string name="brink_p15_ex_topic_search">खोजु</string>
+    <string name="brink_p15_ex_search_settings">सैटिन्ग</string>
+    <string name="brink_p15_un_expanded">खुलियल</string>
+    <string name="brink_p15_un_collapsed">समेटियल</string>
+    <string name="brink_p15_un_like">पसंद कयो</string>
+    <string name="brink_settings_reminders">याददास्तूं सुणु</string>
+</resources>

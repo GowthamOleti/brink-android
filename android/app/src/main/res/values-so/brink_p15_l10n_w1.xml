@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Bilowga</string>
+    <string name="brink_p15_open_brink_to">Ku fur Brink</string>
+    <string name="brink_p15_open_brink_to_help">Dooro bogga ugu horreeya ee aad aragto marka Brink furmo.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Maktabadda</string>
+    <string name="brink_p15_page_search">Raadi</string>
+    <string name="brink_p15_inbox_search">Raadi qaybo cusub</string>
+    <string name="brink_p15_inbox_no_matches">Wax u dhigma ma jiraan</string>
+    <string name="brink_p15_inbox_no_matches_body">Isku day cinwaan kale, barnaamij kale, ama weedh ka mid ah sharaxaadda qayb.</string>
+    <string name="brink_p15_inbox_caught_up">Wax walba waad dhammaysay</string>
+    <string name="brink_p15_inbox_caught_up_body">Qaybaha aad safka geliso, dhammayso ama kaydka geliso waxay ka baxaan Inbox. Eeg Safka Dhageysiga, Taariikhda dhageysiga ama Kaydka.</string>
+    <string name="brink_p15_inbox_check_new">Hubi qaybo cusub</string>
+    <string name="brink_p15_inbox_heading_tip">Taabo cinwaan si aad u laabto ama u fidiso qaybihiisa.</string>
+    <string name="brink_p15_pill_show_first">U dhaqaaji hore</string>
+    <string name="brink_p15_pill_open_here">Ku bilow Inbox shaandhadan</string>
+    <string name="brink_p15_pill_hide">Qari shaandhada</string>
+    <string name="brink_p15_group_collapsed">La laabay</string>
+    <string name="brink_p15_group_expanded">La fidiyay</string>
+    <string name="brink_p15_group_by_genre">Nooc ahaan</string>
+    <string name="brink_p15_group_other">Kuwo kale</string>
+    <string name="brink_p15_episodes_per_show">Qaybaha barnaamij kasta</string>
+    <string name="brink_p15_home_layout">Qaabka Bogga hore</string>
+    <string name="brink_p15_home_standard">Caadi</string>
+    <string name="brink_p15_home_simple">Fudud</string>
+    <string name="brink_p15_home_standard_help">Ku bilow karuusalka iyo qaybaha Bogga hore ee aad dooratay.</string>
+    <string name="brink_p15_home_simple_help">Ku bilow Sii wad Dhageysiga iyo Inbox-kaaga.</string>
+    <string name="brink_p15_home_simple_inbox_help">Si toos ah ugu fur Inbox-kaaga.</string>
+    <string name="brink_p15_expected_card">Siidaynta la filayo</string>
+    <string name="brink_p15_expected_card_help">Kaarka muujinaya barnaamijyada la filayo maanta. Jadwalka buuxa wuxuu ku jiraa liiska Inbox.</string>
+    <string name="brink_p15_carousel_source">Ka muuji karuusalka</string>
+    <string name="brink_p15_carousel_cards">Kaararka</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kaar</item>
+        <item quantity="other">%d kaar</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Qaybo cusub</string>
+    <string name="brink_p15_carousel_starred">Barnaamijyadaada xiddigta leh</string>
+    <string name="brink_p15_carousel_new_help">Wax kasta oo cusub oo ka yimid barnaamijyada aad raacdo.</string>
+    <string name="brink_p15_carousel_up_next_help">Qaybaha aad safka gelisay, sida ay u dhacayaan.</string>
+    <string name="brink_p15_carousel_starred_help">Qaybo cusub oo ka yimid barnaamijyada aad ugu badan dhageysato.</string>
+    <string name="brink_p15_carousel_empty_new">Hadda wax cusub ma jiraan</string>
+    <string name="brink_p15_carousel_empty_new_body">Raac barnaamij, qaybihiisa cusubna halkan ayay ka soo muuqan doonaan, diyaar u ah dhageysi.</string>
+    <string name="brink_p15_carousel_empty_up_next">Weli wax safka ku jira ma jiraan</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Ku dar qayb safkaaga, halkan ayayna ka soo safan doontaa.</string>
+    <string name="brink_p15_carousel_empty_starred">Weli wax la jecel yahay ma jiraan</string>
+    <string name="brink_p15_carousel_empty_starred_body">Muddo dhageyso barnaamij, qaybihiisa cusubna waxay hoggaamin doonaan karuusalkan.</string>
+    <string name="brink_p15_carousel_show_new">Muuji qaybaha cusub</string>
+    <string name="brink_p15_auto_added_up_next">Si toos ah loogu daray Safka Dhageysiga</string>
+    <string name="brink_p15_releases_stale">Siidaynta waxaa laga yaabaa inay duugowday</string>
+    <string name="brink_p15_releases_stale_body">Markii ugu dambeysay la cusbooneysiiyay %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Jiid buuxa bidix</string>
+    <string name="brink_p15_show_limits">Xadka barnaamijyada</string>
+    <string name="brink_p15_show_limits_help">Barnaamij sii tiro u gaar ah oo qaybo ah maalintii.</string>
+    <string name="brink_p15_search_followed_shows">Raadi barnaamijyada aad raacdo</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d barnaamij ayaa leh xad u gaar ah</item>
+        <item quantity="other">%d barnaamij ayaa leh xad u gaar ah</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Jiidis buuxda waxay fulisaa ficilka ugu fog. Jiidista midig waxay qaybta gelisaa safka; jiidista bidix waxay geliyaa kaydka ama u calaamadeysaa la dhegeystay.</string>
+    <string name="brink_p15_your_schedule">Jadwalkaaga</string>
+    <string name="brink_p15_good_morning">Subax wanaagsan</string>
+    <string name="brink_p15_good_afternoon">Galab wanaagsan</string>
+    <string name="brink_p15_good_evening">Fiid wanaagsan</string>
+    <string name="brink_p15_tomorrow">Berri</string>
+    <string name="brink_p15_next_hour">saacadda soo socota</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">%d saacad ee soo socota</item>
+        <item quantity="other">%d saacadood ee soo socda</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo maanta soo baxaysa — %2$d horay ayay u soo baxday, %3$d na waxaa la filayaa %4$s.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo maanta soo baxaya — %2$d horay ayay u soo baxeen, %3$d na waxaa la filayaa %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo maanta soo baxaysa — %2$d horay ayay u soo baxday, %3$d na weli waa la filayaa.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo maanta soo baxaya — %2$d horay ayay u soo baxeen, %3$d na weli waa la filayaa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo maanta la filayo — weli ma soo bixin, waxaa la filayaa %2$s.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo maanta la filayo — weli midna ma soo bixin, dhammaan waxaa la filayaa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo maanta la filayo — weli ma soo bixin.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo maanta la filayo — weli midna ma soo bixin.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">%1$d qaybtaada maanta la filayay horay ayay u soo baxday.</item>
+        <item quantity="other">Dhammaan %1$d qaybood ee maanta la filayay horay ayay u soo baxeen.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo berri la filayo, qiyaastii %2$s.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo berri la filayo, laga bilaabo qiyaastii %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo berri la filayo.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo berri la filayo.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo la filayo maalinta %2$s, qiyaastii %3$s.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo la filayo maalinta %2$s, laga bilaabo qiyaastii %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Waxaad leedahay %1$d qayb oo la filayo maalinta %2$s.</item>
+        <item quantity="other">Waxaad leedahay %1$d qaybood oo la filayo maalinta %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Hadda · %1$s</string>
+    <string name="brink_p15_delayed">Dib u dhacay</string>
+    <string name="brink_p15_new_daily">Qaybo cusub maalin kasta</string>
+    <string name="brink_p15_usually_drops">Badanaa wuxuu soo baxaa maalinta %1$s</string>
+    <string name="brink_p15_surprise_drop">Siidayn lama filaan ah</string>
+    <string name="brink_p15_back_after">Wuu soo laabtay kadib %1$s</string>
+    <string name="brink_p15_span_pair">%1$s iyo %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d maalin</item>
+        <item quantity="other">%d maalmood</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d bil</item>
+        <item quantity="other">%d bilood</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d sano</item>
+        <item quantity="other">%d sano</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Waxba lama filayo</string>
+    <string name="brink_p15_nothing_expected_on">Ma jiro barnaamij aad raacdo oo badanaa soo baxa maalinta %1$s.</string>
+    <string name="brink_p15_cadence_daily">Maalin kasta</string>
+    <string name="brink_p15_cadence_every">%1$s kasta</string>
+    <string name="brink_p15_cadence_weekly">Toddobaad kasta</string>
+    <string name="brink_p15_cadence_biweekly">Labadii toddobaadba</string>
+    <string name="brink_p15_cadence_monthly">Bil kasta</string>
+    <string name="brink_p15_cadence_occasional">Mararka qaarkood</string>
+    <string name="brink_p15_mark_as_played">U calaamadee la dhegeystay</string>
+    <string name="brink_p15_mark_at_the_end">Dhammaadka</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d daq ayaa haray</item>
+        <item quantity="other">%d daq ayaa haray</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Dhammaystir marka %d daqiiqo ay hadhay, si gabagabada qaybtu aanay uga tagin iyadoo aan dhammaan. Hakintu marna lama tiriyo. Wixii ka yar 10 daqiiqo, dhageysiga 90%% waa la tiriyaa.</item>
+        <item quantity="other">Dhammaystir marka %d daqiiqo ay hadhaan, si gabagabada qaybtu aanay uga tagin iyadoo aan dhammaan. Hakintu marna lama tiriyo. Wixii ka yar 10 daqiiqo, dhageysiga 90%% waa la tiriyaa.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Dhammaystir kaliya dhammaadka saxda ah.</string>
+    <string name="brink_p15_rewind_on_resume">Dib u celi marka dib loo bilaabo</string>
+    <string name="brink_p15_rewind_on_resume_help">Dib u shid cod yar kadib markaad maqnayd, si aad u xasuusato macnaha.</string>
+    <string name="brink_p15_rewind_amounts_footer">Inta dib loo shido waxay ku xiran tahay inta aad hakisay.</string>
+    <string name="brink_p15_rewind_right_away">Isla markiiba</string>
+    <string name="brink_p15_rewind_after_30_minutes">Kadib 30 daqiiqo</string>
+    <string name="brink_p15_rewind_more_than_a_day">In ka badan 24 saacadood</string>
+    <string name="brink_p15_rewind_none">Midna</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ilbiriqsi</item>
+        <item quantity="other">%d ilbiriqsi</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d daqiiqo</item>
+        <item quantity="other">%d daqiiqo</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Muuji ciyaariyaha buuxa markaad bilowdo qayb cusub oo Brink ah.</string>
+    <string name="brink_p15_bookmarks">Calaamadaha</string>
+    <string name="brink_p15_one_tap_bookmark">Calaamad hal taabasho ah</string>
+    <string name="brink_p15_one_tap_bookmark_help">Isla markiiba kaydi calaamad markaad taabato Calaamad ee ciyaariyaha. Ku hay badhanka si aad xusuusin ugu darto.</string>
+    <string name="brink_p15_bookmark_chime">Codka calaamadda</string>
+    <string name="brink_p15_bookmark_chime_help">Shid cod gaaban mar kasta oo calaamad la kaydiyo.</string>
+    <string name="brink_p15_bookmark_saved">Calaamadda waa la kaydiyay</string>
+    <string name="brink_p15_bookmark_with_note">Ku dar calaamad leh xusuusin</string>
+    <string name="brink_p15_download_upcoming">Soo deji qaybaha soo socda</string>
+    <string name="brink_p15_no_upcoming_downloads">Ma jiraan qaybo soo socda oo u baahan soo dejin.</string>
+    <string name="brink_p15_mark_up_next_played">U calaamadee Safka Dhageysiga la dhegeystay</string>
+    <string name="brink_p15_mark_up_next_played_title">Ma u calaamadeynaysaa Safka Dhageysiga la dhegeystay?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d qayb oo sugaysa waxaa loo calaamadeyn doonaa la dhegeystay, waxayna ka bixi doontaa Safka Dhageysiga. Waxaad ka soo celin kartaa habka Taariikhda Safka Dhageysiga.</item>
+        <item quantity="other">%d qaybood oo sugaya waxaa loo calaamadeyn doonaa la dhegeystay, waxayna ka bixi doonaan Safka Dhageysiga. Waxaad ka soo celin kartaa habka Taariikhda Safka Dhageysiga.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">U calaamadee dhammaan la dhegeystay</string>
+    <string name="brink_p15_queue_at_speed">%1$s · xawaare %2$s</string>
+    <string name="brink_p15_history_search">Raadi qaybo iyo barnaamijyo</string>
+    <string name="brink_p15_history_all">Dhammaan</string>
+    <string name="brink_p15_history_in_progress">Socda</string>
+    <string name="brink_p15_history_played">La dhegeystay</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Kala sooc</string>
+    <string name="brink_p15_history_sort_recent">Kuwa ugu dambeeyay marka hore</string>
+    <string name="brink_p15_history_sort_oldest">Ugu duugga marka hore</string>
+    <string name="brink_p15_history_sort_show">Magaca barnaamijka</string>
+    <string name="brink_p15_history_sort_length">Dhererka qaybta</string>
+    <string name="brink_p15_history_this_week">Horraantii toddobaadkan</string>
+    <string name="brink_p15_history_this_month">Bishan</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% la dhegeystay</string>
+    <string name="brink_p15_history_none_in_progress">Ma jiraan qaybo socda</string>
+    <string name="brink_p15_history_none_played">Ma jiraan qaybo la dhegeystay</string>
+    <string name="brink_p15_history_show_all">Muuji dhammaan</string>
+    <string name="brink_p15_history_remove_selected">Ka saar taariikhda</string>
+    <string name="brink_p15_history_remove_detail">Meelaha la kaydiyay, calaamadaha la dhegeystay iyo tirakoobka dhageysiga way sii jiri doonaan.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Ma ka saartaa %d qayb taariikhda?</item>
+        <item quantity="other">Ma ka saartaa %d qaybood taariikhda?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Ka saar %d qayb</item>
+        <item quantity="other">Ka saar %d qaybood</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Dhaqdhaqaaqa dhowaan</string>
+    <string name="brink_p15_stats_share">La wadaag tirakoobka</string>
+    <string name="brink_p15_privacy_permissions">Ogolaanshaha Brink ee dejinta Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Ogeysiisyada, kaydinta iyo helitaanka kale</string>
+    <string name="brink_p15_privacy_how_title">Sida Brink u maareeyo xogta</string>
+    <string name="brink_p15_privacy_no_tracking">Raadraac u dhexeeya apps ma jiro</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink kuma raadraacdo apps-ka ama shabakadaha shirkadaha kale.</string>
+</resources>

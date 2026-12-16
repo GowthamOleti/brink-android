@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">رسائي</string>
+    <string name="brink_a11y_high_contrast">تضاد وڌايو</string>
+    <string name="brink_a11y_high_contrast_help">متن ۽ سرحدون صاف ڪريو. ٽرانسڪرپشن لاء وڌ کان وڌ برعڪس استعمال ڪريو.</string>
+    <string name="brink_a11y_bold_text">ٿلها اکر</string>
+    <string name="brink_a11y_bold_text_help">عنوانن، ليبلز ۽ متن لاءِ گھڻا اکر استعمال ڪريو.</string>
+    <string name="brink_a11y_manual_transcript">دستي طور ٽرانسڪرپٽ اسڪرال ڪريو</string>
+    <string name="brink_a11y_manual_transcript_help">پاڻمرادو اسڪرول لاءِ «پلے بیک جي تابعداري ڪريو» چونڊيو.</string>
+    <string name="brink_a11y_extended_undo">واپس ڪرڻ لاء وڌيڪ وقت</string>
+    <string name="brink_a11y_extended_undo_help">«واپس ڪريو» گهٽ ۾ گهٽ 30 سيڪنڊن لاءِ ڏيکاريو.</string>
+    <string name="brink_a11y_system">Android · رسائي · سيٽنگون</string>
+    <string name="brink_a11y_system_help">متن جي سائيز، ميگنيفڪيشن، اسڪرين ريڊرز ۽ ٻيون سيٽنگون ترتيب ڏيو.</string>
+    <string name="brink_a11y_time">%2$s مان %1$s</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Start</string>
+    <string name="brink_p15_open_brink_to">Brink opmaache mat</string>
+    <string name="brink_p15_open_brink_to_help">Wielt déi éischt Säit, déi Dir gesitt, wann Brink opgeet.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Bibliothéik</string>
+    <string name="brink_p15_page_search">Sichen</string>
+    <string name="brink_p15_inbox_search">Nei Episode sichen</string>
+    <string name="brink_p15_inbox_no_matches">Keng Treffer</string>
+    <string name="brink_p15_inbox_no_matches_body">Probéiert en aneren Titel, Podcast oder e Saz aus enger Episodebeschreiwung.</string>
+    <string name="brink_p15_inbox_caught_up">Alles erleedegt</string>
+    <string name="brink_p15_inbox_caught_up_body">Episoden, déi Dir an d\'Schlaang setzt, fäerdeg lauschtert oder archivéiert, verloossen d\'Inbox. Kuckt an Up Next, am Lauschterverlaf oder am Archiv.</string>
+    <string name="brink_p15_inbox_check_new">No neien Episode sichen</string>
+    <string name="brink_p15_inbox_heading_tip">Tippt op eng Iwwerschrëft, fir hir Episoden zou- oder opzeklappen.</string>
+    <string name="brink_p15_pill_show_first">Un den Ufank réckelen</string>
+    <string name="brink_p15_pill_open_here">Als Standard an der Inbox</string>
+    <string name="brink_p15_pill_hide">Filter verstoppen</string>
+    <string name="brink_p15_group_collapsed">Zougeklappt</string>
+    <string name="brink_p15_group_expanded">Opgeklappt</string>
+    <string name="brink_p15_group_by_genre">No Genre</string>
+    <string name="brink_p15_group_other">Anescht</string>
+    <string name="brink_p15_episodes_per_show">Episoden pro Podcast</string>
+    <string name="brink_p15_home_layout">Layout vun Home</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Einfach</string>
+    <string name="brink_p15_home_standard_help">Fänkt mam Karussell an an mat de Home-Sektiounen, déi Dir gewielt hutt.</string>
+    <string name="brink_p15_home_simple_help">Fänkt mat Weiderlauschteren an Ärer Inbox un.</string>
+    <string name="brink_p15_home_simple_inbox_help">Mécht direkt Är Inbox op.</string>
+    <string name="brink_p15_expected_card">Erwaart Verëffentlechungen</string>
+    <string name="brink_p15_expected_card_help">D\'Kaart weist, wéi eng Podcasten haut fälleg sinn. De ganze Plang bleift am Inbox-Menü.</string>
+    <string name="brink_p15_carousel_source">Am Karussell weisen</string>
+    <string name="brink_p15_carousel_cards">Kaarten</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d Kaart</item>
+        <item quantity="other">%d Kaarten</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nei Episoden</string>
+    <string name="brink_p15_carousel_starred">Vun Äre Liblingspodcasten</string>
+    <string name="brink_p15_carousel_new_help">Alles Neies vu Podcasten, deenen Dir follegt.</string>
+    <string name="brink_p15_carousel_up_next_help">D\'Episoden an Ärer Schlaang, an der Ofspillreiefolleg.</string>
+    <string name="brink_p15_carousel_starred_help">Nei Episoden vun de Podcasten, déi Dir am meeschte lauschtert.</string>
+    <string name="brink_p15_carousel_empty_new">Am Moment näischt Neies</string>
+    <string name="brink_p15_carousel_empty_new_body">Follegt engem Podcast, da erschéngen hir nei Episoden hei, prett fir ofzespillen.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nach näischt an der Schlaang</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Setzt eng Episod an Är Schlaang, da stellt se sech hei op.</string>
+    <string name="brink_p15_carousel_empty_starred">Nach keng Favoritten</string>
+    <string name="brink_p15_carousel_empty_starred_body">Lauschtert eng Zäit laang e Podcast, da féieren seng nei Episoden dëse Karussell un.</string>
+    <string name="brink_p15_carousel_show_new">Nei Episode weisen</string>
+    <string name="brink_p15_auto_added_up_next">Automatesch an Up Next gesat</string>
+    <string name="brink_p15_releases_stale">Verëffentlechunge sinn eventuell net aktuell</string>
+    <string name="brink_p15_releases_stale_body">Lescht Aktualiséierung: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Ganz no lénks wëschen</string>
+    <string name="brink_p15_show_limits">Limitte pro Podcast</string>
+    <string name="brink_p15_show_limits_help">Gitt engem Podcast seng eegen Unzuel un Episoden pro Dag.</string>
+    <string name="brink_p15_search_followed_shows">Gefollegt Podcasten duerchsichen</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d Podcast huet en eegene Limit</item>
+        <item quantity="other">%d Podcasten hunn en eegene Limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ganz duerchwëschen féiert déi baussenzeg Aktioun aus. No riets wëschen setzt d\'Episod an d\'Schlaang; no lénks wëschen archivéiert se oder markéiert se als gespillt.</string>
+    <string name="brink_p15_your_schedule">Äre Plang</string>
+    <string name="brink_p15_good_morning">Gudde Moien</string>
+    <string name="brink_p15_good_afternoon">Gudde Mëtteg</string>
+    <string name="brink_p15_good_evening">Gudden Owend</string>
+    <string name="brink_p15_tomorrow">Muer</string>
+    <string name="brink_p15_next_hour">an der nächster Stonn</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">an den nächsten %d Stonnen</item>
+        <item quantity="other">an den nächsten %d Stonnen</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Haut kënnt %1$d Episod eraus – %2$d schonn do, %3$d %4$s erwaart.</item>
+        <item quantity="other">Haut kommen %1$d Episoden eraus – %2$d schonn do, %3$d %4$s erwaart.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Haut kënnt %1$d Episod eraus – %2$d schonn do, %3$d nach erwaart.</item>
+        <item quantity="other">Haut kommen %1$d Episoden eraus – %2$d schonn do, %3$d nach erwaart.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Haut gëtt %1$d Episod erwaart – nach net do, viraussiichtlech %2$s.</item>
+        <item quantity="other">Haut ginn %1$d Episoden erwaart – nach keng do, all viraussiichtlech %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Haut gëtt %1$d Episod erwaart – nach net do.</item>
+        <item quantity="other">Haut ginn %1$d Episoden erwaart – nach keng do.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Är %1$d fir haut erwaart Episod ass schonn do.</item>
+        <item quantity="other">All %1$d fir haut erwaart Episode sinn schonn do.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Muer gëtt %1$d Episod erwaart, géint %2$s.</item>
+        <item quantity="other">Muer ginn %1$d Episoden erwaart, ab ongeféier %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Muer gëtt %1$d Episod erwaart.</item>
+        <item quantity="other">Muer ginn %1$d Episoden erwaart.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%1$d Episod gëtt erwaart (%2$s), géint %3$s.</item>
+        <item quantity="other">%1$d Episode ginn erwaart (%2$s), ab ongeféier %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%1$d Episod gëtt erwaart (%2$s).</item>
+        <item quantity="other">%1$d Episode ginn erwaart (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Elo · %1$s</string>
+    <string name="brink_p15_delayed">Verspéit</string>
+    <string name="brink_p15_new_daily">All Dag nei Episoden</string>
+    <string name="brink_p15_usually_drops">Kënnt meeschtens eraus: %1$s</string>
+    <string name="brink_p15_surprise_drop">Iwwerraschungsepisod</string>
+    <string name="brink_p15_back_after">Zréck no %1$s</string>
+    <string name="brink_p15_span_pair">%1$s an %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d Dag</item>
+        <item quantity="other">%d Deeg</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d Mount</item>
+        <item quantity="other">%d Méint</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d Joer</item>
+        <item quantity="other">%d Joer</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Näischt erwaart</string>
+    <string name="brink_p15_nothing_expected_on">Keen Podcast, deem Dir follegt, kënnt normalerweis un dësem Dag eraus (%1$s).</string>
+    <string name="brink_p15_cadence_daily">All Dag</string>
+    <string name="brink_p15_cadence_every">All Woch: %1$s</string>
+    <string name="brink_p15_cadence_weekly">All Woch</string>
+    <string name="brink_p15_cadence_biweekly">All zwou Wochen</string>
+    <string name="brink_p15_cadence_monthly">All Mount</string>
+    <string name="brink_p15_cadence_occasional">Heiansdo</string>
+    <string name="brink_p15_mark_as_played">Als gespillt markéieren</string>
+    <string name="brink_p15_mark_at_the_end">Um Enn</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Nach %d Min.</item>
+        <item quantity="other">Nach %d Min.</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Gëllt als fäerdeg, wann nach %d Minutt iwwreg ass, fir datt Outroen d\'Episod net onfäerdeg loossen. Paus zielt ni. Ënner 10 Minutten zielen 90 %% als fäerdeg.</item>
+        <item quantity="other">Gëllt als fäerdeg, wann nach %d Minutten iwwreg sinn, fir datt Outroen d\'Episod net onfäerdeg loossen. Paus zielt ni. Ënner 10 Minutten zielen 90 %% als fäerdeg.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Gëllt eréischt ganz um Enn als fäerdeg.</string>
+    <string name="brink_p15_rewind_on_resume">Beim Weiderspillen zréckspulen</string>
+    <string name="brink_p15_rewind_on_resume_help">Spillt no enger Paus e klengt Stéck nach eng Kéier of, fir datt Dir de Fuedem erëmfannt.</string>
+    <string name="brink_p15_rewind_amounts_footer">Wéi wäit zréckgespult gëtt, hänkt dovun of, wéi laang Dir Paus gemaach hutt.</string>
+    <string name="brink_p15_rewind_right_away">Direkt</string>
+    <string name="brink_p15_rewind_after_30_minutes">No 30 Minutten</string>
+    <string name="brink_p15_rewind_more_than_a_day">Méi wéi 24 Stonnen</string>
+    <string name="brink_p15_rewind_none">Keng</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d Sekonn</item>
+        <item quantity="other">%d Sekonnen</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d Minutt</item>
+        <item quantity="other">%d Minutten</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Weist de ganze Player, wann Dir an Brink eng nei Episod start.</string>
+    <string name="brink_p15_bookmarks">Lieszeechen</string>
+    <string name="brink_p15_one_tap_bookmark">Lieszeechen mat engem Tipp</string>
+    <string name="brink_p15_one_tap_bookmark_help">Späichert direkt e Lieszeechen, wann Dir am Player op Lieszeechen tippt. Haalt de Knäppchen gedréckt, fir eng Notiz derbäizesetzen.</string>
+    <string name="brink_p15_bookmark_chime">Lieszeechen-Toun</string>
+    <string name="brink_p15_bookmark_chime_help">Spillt e kuerzen Toun of, all Kéier wann e Lieszeechen gespäichert gëtt.</string>
+    <string name="brink_p15_bookmark_saved">Lieszeechen gespäichert</string>
+    <string name="brink_p15_bookmark_with_note">Lieszeechen mat Notiz derbäisetzen</string>
+    <string name="brink_p15_download_upcoming">Nächst Episoden eroflueden</string>
+    <string name="brink_p15_no_upcoming_downloads">Et mussen keng nächst Episoden erofgeluede ginn.</string>
+    <string name="brink_p15_mark_up_next_played">Up Next als gespillt markéieren</string>
+    <string name="brink_p15_mark_up_next_played_title">Up Next als gespillt markéieren?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d waardend Episod gëtt als gespillt markéiert a verléisst Up Next. Dir kënnt d\'Reiefolleg am Up-Next-Verlaf erëmhierstellen.</item>
+        <item quantity="other">%d waardend Episode ginn als gespillt markéiert a verloossen Up Next. Dir kënnt d\'Reiefolleg am Up-Next-Verlaf erëmhierstellen.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">All als gespillt markéieren</string>
+    <string name="brink_p15_queue_at_speed">%1$s · mat %2$s</string>
+    <string name="brink_p15_history_search">Episoden a Podcaste sichen</string>
+    <string name="brink_p15_history_all">All</string>
+    <string name="brink_p15_history_in_progress">Ugefaangen</string>
+    <string name="brink_p15_history_played">Gespillt</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Zortéieren</string>
+    <string name="brink_p15_history_sort_recent">Neist als éischt</string>
+    <string name="brink_p15_history_sort_oldest">Eelst als éischt</string>
+    <string name="brink_p15_history_sort_show">Podcastnumm</string>
+    <string name="brink_p15_history_sort_length">Episodelängt</string>
+    <string name="brink_p15_history_this_week">Méi fréi dës Woch</string>
+    <string name="brink_p15_history_this_month">Dëse Mount</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% gelauschtert</string>
+    <string name="brink_p15_history_none_in_progress">Keng ugefaangen Episoden</string>
+    <string name="brink_p15_history_none_played">Keng gespillt Episoden</string>
+    <string name="brink_p15_history_show_all">All weisen</string>
+    <string name="brink_p15_history_remove_selected">Aus dem Verlaf ewechhuelen</string>
+    <string name="brink_p15_history_remove_detail">Gespäichert Positiounen, Gespillt-Markéierungen a Lauschterstatistike bleiwen erhalen.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d Episod aus dem Verlaf ewechhuelen?</item>
+        <item quantity="other">%d Episoden aus dem Verlaf ewechhuelen?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d Episod ewechhuelen</item>
+        <item quantity="other">%d Episoden ewechhuelen</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Lescht Aktivitéit</string>
+    <string name="brink_p15_stats_share">Statistik deelen</string>
+    <string name="brink_p15_privacy_permissions">Brink-Autorisatiounen an den Android-Astellungen</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifikatiounen, Späicher an aneren Accès</string>
+    <string name="brink_p15_privacy_how_title">Wéi Brink mat Daten ëmgeet</string>
+    <string name="brink_p15_privacy_no_tracking">Keen App-iwwergräifend Tracking</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink verfollegt Iech net iwwer Appen oder Websäite vun anere Firmen.</string>
+</resources>

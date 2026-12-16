@@ -30,6 +30,15 @@ class BrinkShowPreferencesTest {
         assertEquals(1, BrinkShowPreferencesStore.encodeMap(mapOf("a" to off)).length())
         assertEquals(0, BrinkShowPreferencesStore.encodeMap(mapOf("a" to off.copy(notifications = true))).length())
     }
+    @Test fun inboxDailyOverrideDistinguishesUseAppDefaultFromUnlimited() {
+        assertNull(BrinkShowPreferences.decode(JSONObject()).inboxDailyReleaseLimit)
+        val values = mapOf("unlimited" to BrinkShowPreferences(inboxDailyReleaseLimit = BrinkInboxDailyLimit.Unlimited),
+            "five" to BrinkShowPreferences(inboxDailyReleaseLimit = BrinkInboxDailyLimit.Five))
+        assertEquals(values, BrinkShowPreferencesStore.decodeMap(BrinkShowPreferencesStore.encodeMap(values)))
+        assertThrows(IllegalArgumentException::class.java) {
+            BrinkShowPreferences.decode(JSONObject().put("inboxDailyReleaseLimit", 6))
+        }
+    }
     @Test fun customEffectsOverrideOnlyWhenEnabledAndBehaviorRemainsPerShow() {
         val settings = BrinkShowPreferences(speed = 2f, skipSilence = true, volumeBoost = true, skipBackSeconds = 15)
         val inherited = BrinkShowPlaybackPolicy.effective(settings, 1.25f, false, false)

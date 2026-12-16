@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Isku xidhka maktabadda Google lagama heli karo dhismahan.</string>
+    <string name="brink_car_sync_description">Isticmaal isla koontada Google-ka ee talefankaaga si aad isugu habayso podcasts-yadaada, liisaska-ciyaaraha iyo horumarka dhegaysiga.</string>
+    <string name="brink_car_opml_link">HTTPS ku xidhidhiyaha faylka OPML</string>
+    <string name="brink_car_section_sync">Isku-dubarid maktabadda</string>
+    <string name="brink_car_library_load_failed">Maktabadaada lama furi karo Xir dejinta oo isku day mar kale.</string>
+    <string name="brink_car_search_no_results">Ma jiro podcasts oo u dhigma \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Raadi podcast si aad u raacdo</string>
+    <string name="brink_car_refresh_episodes">Dib u cusboonaysii qaybaha</string>
+    <string name="brink_car_library_empty">Weli ma aadan daba socon wax muuqaal ah Ku dar qaar, ka dibna ka baadho shaashadda warbaahinta.</string>
+    <string name="brink_car_speed">Xawaaraha</string>
+    <string name="brink_car_trim_silence_detail">Waxa ay gaabinaysaa hakadyada hadalka</string>
+    <string name="brink_car_volume_boost">Kordhinta codka</string>
+    <string name="brink_car_volume_boost_detail">Codad ka sii dheer sawaxanka wadada</string>
+    <string name="brink_car_show_played">Muuji qaybaha la ciyaaray</string>
+    <string name="brink_car_show_played_detail">Ku dar qaybaha la ciyaaray markaad baadhayso podcast</string>
+    <string name="brink_car_metered_downloads">Ku soo deji xogta moobilka</string>
+    <string name="brink_car_metered_downloads_detail">Off waxay ilaalisaa soodejinta qaybta Wi-Fi</string>
+    <string name="brink_car_downloads_note">Qaybaha la soo dejiyey waxay ka muuqdaan maktabadda → Soo dejisyada shaashadda warbaahinta oo ciyaar bilaa xiriir.</string>
+    <string name="brink_car_notices">Ogeysiisyada</string>
+    <string name="brink_car_library_notices">%1$s ogeysiisyo</string>
+    <string name="brink_car_document_load_failed">Dukumeentigan lama rari karo</string>
+    <string name="brink_car_about_version">Qarka u saaran baabuurta %1$s</string>
+    <string name="brink_car_about_guest">Dhagayso marti ahaan ama ku xidh koontadaada Google ee isku xidhka maktabadda.</string>
+    <string name="brink_car_open_source_licences">Shatiyada isha furan</string>
+</resources>

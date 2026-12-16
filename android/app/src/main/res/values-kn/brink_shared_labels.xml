@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ಹೊಸ ಸಂಚಿಕೆ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="brink_p15_au_alerts">ಹೊಸ ಸಂಚಿಕೆ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="brink_p15_au_links_title">ಸಂಚಿಕೆ ಮಿತಿಗಳು ಮತ್ತು ಲಿಂಕ್‌ಗಳು</string>
+    <string name="brink_p15_au_bedtime_not_now">ಈಗಲ್ಲ</string>
+    <string name="brink_p15_au_folder_restore">ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink ಗೆ ಸುಸ್ವಾಗತ</string>
+    <string name="brink_p15_ex_walk_3_title">ಅಧ್ಯಾಯಗಳು</string>
+    <string name="brink_p15_ex_walk_next">ಮುಂದೆ</string>
+    <string name="brink_p15_ex_walk_done">ಕೇಳಲು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="brink_p15_ex_walk_skip">ಸ್ಕಿಪ್ ಮಾಡಿ</string>
+    <string name="brink_p15_ex_walk_page">ಪುಟ %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">ಸಂಚಿಕೆ ವಿವರಗಳು</string>
+    <string name="brink_p15_ex_tap_play">ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="brink_p15_ex_tap_download">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="brink_p15_ex_compact">ಸಂಕ್ಷಿಪ್ತ ಸಂಚಿಕೆ ಕಾರ್ಡ್‌ಗಳು</string>
+    <string name="brink_p15_ex_preview">ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="brink_p15_ex_whats_new_unread">ಹೊಸದು</string>
+    <string name="brink_p15_ex_topic_home">ಮುಖಪುಟ</string>
+    <string name="brink_p15_ex_topic_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್</string>
+    <string name="brink_p15_ex_topic_library">ಲೈಬ್ರರಿ</string>
+    <string name="brink_p15_ex_topic_search">ಹುಡುಕು</string>
+    <string name="brink_p15_ex_search_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="brink_p15_un_expanded">ವಿಸ್ತರಿಸಲಾಗಿದೆ</string>
+    <string name="brink_p15_un_collapsed">ಮಡಚಲಾಗಿದೆ</string>
+    <string name="brink_p15_un_like">ಇಷ್ಟ</string>
+    <string name="brink_settings_reminders">ಆಲಿಸುವ ಜ್ಞಾಪನೆಗಳು</string>
+</resources>

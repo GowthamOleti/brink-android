@@ -65,7 +65,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
     }
     val backToList: (() -> Unit)? = if (selected != null) ({ selected = null }) else null
     BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_queue_history_4a7178), onDismiss,
-        centeredTitle = true, onBack = backToList, fullHeight = true) { dismiss ->
+        headerIcon = BrinkSymbols.History, onBack = backToList, fullHeight = true) { dismiss ->
         if (selected == null && page?.entries?.isNotEmpty() == true) item {
             Text(stringResource(R.string.brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -121,7 +121,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                 if (currentPage?.entries.isNullOrEmpty()) item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_queue_changes_saved_yet_e2e739),
                         stringResource(R.string.brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67),
-                        BrinkSymbols.History, BrinkEmptyStyle.Queue, compact = true)
+                        icon = BrinkSymbols.History, style = BrinkEmptyStyle.Queue, compact = true)
                 } else {
                     val days = DateFormat.getDateInstance(DateFormat.LONG, locale)
                     val times = DateFormat.getTimeInstance(DateFormat.SHORT, locale)

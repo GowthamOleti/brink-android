@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ନୂତନ ଏପିସୋଡ୍ ଆଲର୍ଟ</string>
+    <string name="brink_p15_au_alerts">ନୂତନ ଏପିସୋଡ୍ ଆଲର୍ଟ</string>
+    <string name="brink_p15_au_links_title">ଏପିସୋଡ୍ ସୀମା ଓ ଲିଙ୍କ୍</string>
+    <string name="brink_p15_au_bedtime_not_now">ବର୍ତ୍ତମାନ ନୁହେଁ</string>
+    <string name="brink_p15_au_folder_restore">ପୁନରୁଦ୍ଧାର କରନ୍ତୁ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink କୁ ସ୍ୱାଗତ</string>
+    <string name="brink_p15_ex_walk_3_title">ଅଧ୍ୟାୟଗୁଡ଼ିକ</string>
+    <string name="brink_p15_ex_walk_next">ପରବର୍ତ୍ତୀ</string>
+    <string name="brink_p15_ex_walk_done">ଶୁଣିବା ଆରମ୍ଭ କର</string>
+    <string name="brink_p15_ex_walk_skip">ଛାଡ଼ନ୍ତୁ</string>
+    <string name="brink_p15_ex_walk_page">ପୃଷ୍ଠା %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">ଏପିସୋଡ୍ ବିବରଣୀ</string>
+    <string name="brink_p15_ex_tap_play">ଚଲାନ୍ତୁ</string>
+    <string name="brink_p15_ex_tap_download">ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
+    <string name="brink_p15_ex_compact">ଛୋଟ ଏପିସୋଡ୍ କାର୍ଡ</string>
+    <string name="brink_p15_ex_preview">ପୂର୍ବାବଲୋକନ</string>
+    <string name="brink_p15_ex_whats_new_unread">ନୂତନ</string>
+    <string name="brink_p15_ex_topic_home">ହୋମ୍</string>
+    <string name="brink_p15_ex_topic_up_next">ଆଗାମୀ ତାଲିକା</string>
+    <string name="brink_p15_ex_topic_library">ଲାଇବ୍ରେରୀ</string>
+    <string name="brink_p15_ex_search_settings">ସେଟିଂସମୂହ</string>
+    <string name="brink_p15_un_expanded">ପ୍ରସାରିତ</string>
+    <string name="brink_p15_un_collapsed">ସଙ୍କୁଚିତ</string>
+    <string name="brink_p15_un_like">ପସନ୍ଦ କରନ୍ତୁ</string>
+    <string name="brink_settings_reminders">ସ୍ମାରକପତ୍ର ଶୁଣିବା</string>
+</resources>

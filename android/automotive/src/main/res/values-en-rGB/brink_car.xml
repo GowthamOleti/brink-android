@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_sync_unavailable">Google library sync is unavailable in this build.</string>
+    <string name="brink_car_sync_description">Use the same Google account as on your phone to sync your podcasts, playlists and listening progress.</string>
+    <string name="brink_car_opml_link">HTTPS link to an OPML file</string>
+    <string name="brink_car_section_sync">Library sync</string>
+    <string name="brink_car_library_load_failed">Your library could not be opened. Close settings and try again.</string>
+    <string name="brink_car_search_no_results">No podcasts match \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Search for a podcast to follow.</string>
+    <string name="brink_car_refresh_episodes">Refresh episodes</string>
+    <string name="brink_car_library_empty">You aren\'t following any podcasts yet. Add some, then browse them from the media screen.</string>
+    <string name="brink_car_speed">Speed</string>
+    <string name="brink_car_trim_silence_detail">Shortens pauses in speech</string>
+    <string name="brink_car_volume_boost">Volume boost</string>
+    <string name="brink_car_volume_boost_detail">Louder voices over road noise</string>
+    <string name="brink_car_show_played">Show played episodes</string>
+    <string name="brink_car_show_played_detail">Include played episodes when browsing a podcast</string>
+    <string name="brink_car_metered_downloads">Download on mobile data</string>
+    <string name="brink_car_metered_downloads_detail">Off keeps episode downloads to Wi-Fi</string>
+    <string name="brink_car_downloads_note">Downloaded episodes appear under Library → Downloads on the media screen and play without a connection.</string>
+    <string name="brink_car_notices">Notices</string>
+    <string name="brink_car_library_notices">%1$s notices</string>
+    <string name="brink_car_document_load_failed">This document could not be loaded.</string>
+    <string name="brink_car_about_version">Brink for cars %1$s</string>
+    <string name="brink_car_about_guest">Listen as a guest or connect your Google account in Library sync.</string>
+    <string name="brink_car_open_source_licences">Open source licences</string>
+</resources>

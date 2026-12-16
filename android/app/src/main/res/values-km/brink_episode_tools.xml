@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ជ្រើសរើសអត្ថបទចម្លង</string>
+    <string name="brink_use_passage">ប្រើការជ្រើសរើស</string>
+    <string name="brink_passage_missing">មិនមានប្រតិចារឹកកំណត់ពេលនៅជិតចំណាំនេះទេ។ បើកប្រតិចារឹកវគ្គ ឬបញ្ចូលសម្រង់ដោយដៃ។</string>
+    <string name="brink_metered_paused">ការចាក់សារថ្មីបានផ្អាកនៅលើទិន្នន័យដែលបានវាស់</string>
+    <string name="brink_play_linked_clip">ចាក់ឃ្លីប · %1$s–%2$s</string>
+</resources>

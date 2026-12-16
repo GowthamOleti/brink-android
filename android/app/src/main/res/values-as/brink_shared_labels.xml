@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">নতুন খণ্ডৰ সতৰ্কবাণী</string>
+    <string name="brink_p15_au_alerts">নতুন খণ্ডৰ সতৰ্কবাণী</string>
+    <string name="brink_p15_au_links_title">পৰ্বৰ সীমা আৰু লিংক</string>
+    <string name="brink_p15_au_bedtime_not_now">এতিয়া নহয়</string>
+    <string name="brink_p15_au_folder_restore">পুনৰুদ্ধাৰ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink লৈ আপোনাক স্বাগতম</string>
+    <string name="brink_p15_ex_walk_3_title">অধ্যায়সমূহ</string>
+    <string name="brink_p15_ex_walk_next">পৰৱৰ্তী</string>
+    <string name="brink_p15_ex_walk_done">শুনিবলৈ আৰম্ভ কৰক</string>
+    <string name="brink_p15_ex_walk_skip">এৰি যাওক</string>
+    <string name="brink_p15_ex_walk_page">পৃষ্ঠা %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">খণ্ডটোৰ সবিশেষ</string>
+    <string name="brink_p15_ex_tap_play">বজাওক</string>
+    <string name="brink_p15_ex_tap_download">ডাউনল’ড</string>
+    <string name="brink_p15_ex_compact">সৰু পৰ্ব কাৰ্ড</string>
+    <string name="brink_p15_ex_preview">পূৰ্বদৰ্শন</string>
+    <string name="brink_p15_ex_whats_new_unread">নতুন</string>
+    <string name="brink_p15_ex_topic_home">গৃহ</string>
+    <string name="brink_p15_ex_topic_up_next">আগন্তুক তালিকা</string>
+    <string name="brink_p15_ex_topic_library">পুথিভঁৰাল</string>
+    <string name="brink_p15_ex_topic_search">সন্ধান</string>
+    <string name="brink_p15_ex_search_settings">ছেটিংছ</string>
+    <string name="brink_p15_un_expanded">সম্প্ৰসাৰিত</string>
+    <string name="brink_p15_un_collapsed">সংকুচিত</string>
+    <string name="brink_p15_un_like">পছন্দ কৰক</string>
+    <string name="brink_settings_reminders">শুনা সোঁৱৰণী</string>
+</resources>

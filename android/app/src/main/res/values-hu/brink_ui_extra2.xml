@@ -14,14 +14,12 @@
     <string name="brink_ui2_topic_lame_jokes">Gyenge poénok</string>
     <string name="brink_ui2_topic_history">Történelem</string>
     <string name="brink_download_filter_title">Letöltés állapota</string>
-    <string name="brink_playlist_new_smart">Új intelligens lejátszási lista</string>
     <string name="brink_shortcut_no_downloads">Még nincs letöltött elem</string>
     <string name="brink_shortcut_no_likes">Még nincs semmi, amit kéznél tartanál</string>
     <string name="brink_shortcut_no_bookmarks">Még nincsenek megjelölt pillanatok</string>
     <string name="brink_search_liked">Keresés a kedvelt epizódok között</string>
     <string name="brink_collection_liked_episodes">Kedvelt epizódok</string>
     <string name="brink_collection_favourites">KEDVENCEID</string>
-    <string name="brink_bookmark_note_unsaved">Mented a módosításokat?</string>
     <string name="brink_bookmark_note_play_clip">Klip lejátszása</string>
     <string name="brink_collection_offline">OFFLINE MENTVE</string>
     <string name="brink_collection_cleanup">Tisztítás</string>

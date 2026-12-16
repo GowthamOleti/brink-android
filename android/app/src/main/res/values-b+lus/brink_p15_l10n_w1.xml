@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Hawn tirh</string>
+    <string name="brink_p15_open_brink_to">Brink hawn hian lan tir hmasak tur</string>
+    <string name="brink_p15_open_brink_to_help">Brink i hawn hian phek i hmuh hmasak tur thlang rawh.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Library</string>
+    <string name="brink_p15_page_search">Zawng</string>
+    <string name="brink_p15_inbox_search">Episode thar zawng rawh</string>
+    <string name="brink_p15_inbox_no_matches">Inmil a awm lo</string>
+    <string name="brink_p15_inbox_no_matches_body">Title dang, show, emaw episode sawifiahna chhunga thumal dang chhin rawh.</string>
+    <string name="brink_p15_inbox_caught_up">Engkim i en zo vek</string>
+    <string name="brink_p15_inbox_caught_up_body">Episode i queue, i ngaithla zo, emaw i archive te chu Inbox atangin a bo ang. Up Next, Ngaihthlak tawhte emaw Archive-ah en rawh.</string>
+    <string name="brink_p15_inbox_check_new">Episode thar a awm em en rawh</string>
+    <string name="brink_p15_inbox_heading_tip">Heading a episode te khuh emaw pharh nan heading chu hmet rawh.</string>
+    <string name="brink_p15_pill_show_first">Hmasa berah dah rawh</string>
+    <string name="brink_p15_pill_open_here">Inbox hi he filter-ah hian tan rawh</string>
+    <string name="brink_p15_pill_hide">Filter thup rawh</string>
+    <string name="brink_p15_group_collapsed">Khuh a ni</string>
+    <string name="brink_p15_group_expanded">Pharh a ni</string>
+    <string name="brink_p15_group_by_genre">Genre angin</string>
+    <string name="brink_p15_group_other">A dang</string>
+    <string name="brink_p15_episodes_per_show">Show tin episode zat</string>
+    <string name="brink_p15_home_layout">Home ruhrel</string>
+    <string name="brink_p15_home_standard">Pangngai</string>
+    <string name="brink_p15_home_simple">Awlsam</string>
+    <string name="brink_p15_home_standard_help">Carousel leh Home section i thlan te nen tan rawh.</string>
+    <string name="brink_p15_home_simple_help">Ngaihthlak Chhunzawm leh i Inbox nen tan rawh.</string>
+    <string name="brink_p15_home_simple_inbox_help">I Inbox-ah tlang takin hawng rawh.</string>
+    <string name="brink_p15_expected_card">Release beisei te</string>
+    <string name="brink_p15_expected_card_help">Vawiin show eng te nge chhuak tura beisei an nih lantirna card. Schedule famkim chu Inbox menu-ah a awm reng ang.</string>
+    <string name="brink_p15_carousel_source">Carousel-a lan tir tur</string>
+    <string name="brink_p15_carousel_cards">Card-te</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Card %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episode thar</string>
+    <string name="brink_p15_carousel_starred">I star show te atangin</string>
+    <string name="brink_p15_carousel_new_help">Show i zui te atanga thil thar zawng zawng.</string>
+    <string name="brink_p15_carousel_up_next_help">Episode i queue te, play indawt dan angin.</string>
+    <string name="brink_p15_carousel_starred_help">Show i ngaihthlak ber te atanga episode thar.</string>
+    <string name="brink_p15_carousel_empty_new">Tunah thil thar a awm lo</string>
+    <string name="brink_p15_carousel_empty_new_body">Show pakhat zui la, a episode thar te chu play tur a inpeih in hetah a lang ang.</string>
+    <string name="brink_p15_carousel_empty_up_next">Queue-ah engmah a la awm lo</string>
+    <string name="brink_p15_carousel_empty_up_next_body">I queue-ah episode pakhat belh la, hetah hian a indawt ang.</string>
+    <string name="brink_p15_carousel_empty_starred">Duhsak bik a la awm lo</string>
+    <string name="brink_p15_carousel_empty_starred_body">Show pakhat rei lote ngaithla la, a episode thar te chuan he carousel hi an hruai ang.</string>
+    <string name="brink_p15_carousel_show_new">Episode thar lan tir rawh</string>
+    <string name="brink_p15_auto_added_up_next">Up Next-ah amah in a belh</string>
+    <string name="brink_p15_releases_stale">Release te a hlui tawh mai thei</string>
+    <string name="brink_p15_releases_stale_body">Update hnuhnung ber: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Veilam panga swipe famkim</string>
+    <string name="brink_p15_show_limits">Show tin tihtawpna</string>
+    <string name="brink_p15_show_limits_help">Show pakhat chu ni khatah amah bik episode zat pe rawh.</string>
+    <string name="brink_p15_search_followed_shows">Show i zui te zawng rawh</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Show %d-in mahni bik tihtawpna an nei</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Swipe famkim chuan a tawp bera hnathawh a ti ang. Ding lam panga swipe chuan episode a queue ang; vei lam panga swipe chuan a archive ang emaw ngaihthlak tawh angin a mark ang.</string>
+    <string name="brink_p15_your_schedule">I schedule</string>
+    <string name="brink_p15_good_morning">Zing chibai</string>
+    <string name="brink_p15_good_afternoon">Chawhnu chibai</string>
+    <string name="brink_p15_good_evening">Tlai chibai</string>
+    <string name="brink_p15_tomorrow">Naktuk</string>
+    <string name="brink_p15_next_hour">darkar khat chhung</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">darkar %d chhung</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Vawiin episode %1$d i nei a chhuak dawn — %2$d a chhuak tawh a, %3$d chu %4$s chhuak turin a beisei a ni.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Vawiin episode %1$d i nei a chhuak dawn — %2$d a chhuak tawh a, %3$d chu a la beisei a ni.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Vawiin episode %1$d i nei beisei — pakhat mah a la chhuak lo, %2$s chhuak turin a beisei a ni.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Vawiin episode %1$d i nei beisei — pakhat mah a la chhuak lo.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Vawiin episode beisei %1$d zawng zawng a chhuak vek tawh.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Naktuk episode %1$d i nei beisei, %2$s velah a tan ang.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Naktuk episode %1$d i nei beisei.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s-ah episode %1$d i nei beisei, %3$s velah a tan ang.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s-ah episode %1$d i nei beisei.</item>
+    </plurals>
+    <string name="brink_p15_now">Tunah · %1$s</string>
+    <string name="brink_p15_delayed">A tlai</string>
+    <string name="brink_p15_new_daily">Ni tin episode thar</string>
+    <string name="brink_p15_usually_drops">%1$s-ah a chhuak thin</string>
+    <string name="brink_p15_surprise_drop">Beisei loh chhuahna</string>
+    <string name="brink_p15_back_after">%1$s hnuah a lo kir leh</string>
+    <string name="brink_p15_span_pair">%1$s leh %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">Ni %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">Thla %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">Kum %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Beisei engmah a awm lo</string>
+    <string name="brink_p15_nothing_expected_on">Show i zui pakhat mah %1$s-ah a chhuak ngai lo.</string>
+    <string name="brink_p15_cadence_daily">Ni tin</string>
+    <string name="brink_p15_cadence_every">%1$s tin</string>
+    <string name="brink_p15_cadence_weekly">Kar tin</string>
+    <string name="brink_p15_cadence_biweekly">Kar hnih danah</string>
+    <string name="brink_p15_cadence_monthly">Thla tin</string>
+    <string name="brink_p15_cadence_occasional">A chang changin</string>
+    <string name="brink_p15_mark_as_played">Ngaihthlak tawh angin mark rawh</string>
+    <string name="brink_p15_mark_at_the_end">A tawpah</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Minute %d a la bang</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Minute %d a la ban laiin zo angin ngai rawh, chuti chuan a tawp lama thil te avangin episode a zo lo angin a awm lo ang. Pause chu a chhiar ngai lo. Minute 10 aia tlem chuan, 90%% play chu a tawk.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">A tawp ber takah chauh zo angin ngai rawh.</string>
+    <string name="brink_p15_rewind_on_resume">Chhunzawm hunah hnung lam kir</string>
+    <string name="brink_p15_rewind_on_resume_help">Rei vak lo i kal bo hnuah, thu kal zel hriat thar leh theih nan audio tlemte play nawn rawh.</string>
+    <string name="brink_p15_rewind_amounts_footer">Play nawn zat chu rei zawng i pause a zirin a ni.</string>
+    <string name="brink_p15_rewind_right_away">Nghal</string>
+    <string name="brink_p15_rewind_after_30_minutes">Minute 30 hnuah</string>
+    <string name="brink_p15_rewind_more_than_a_day">Darkar 24 aia rei</string>
+    <string name="brink_p15_rewind_none">Engmah lo</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">Second %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">Minute %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-ah episode thar i tan hian player famkim lan tir rawh.</string>
+    <string name="brink_p15_bookmarks">Bookmarks</string>
+    <string name="brink_p15_one_tap_bookmark">Hmet khatah bookmark</string>
+    <string name="brink_p15_one_tap_bookmark_help">Player-ah Bookmark i hmet veleh bookmark dah nghal rawh. Note belh nan button chu hmet chung reng rawh.</string>
+    <string name="brink_p15_bookmark_chime">Bookmark ri</string>
+    <string name="brink_p15_bookmark_chime_help">Bookmark dah apiangin ri tawi te play rawh.</string>
+    <string name="brink_p15_bookmark_saved">Bookmark dah a ni</string>
+    <string name="brink_p15_bookmark_with_note">Note nen bookmark belh rawh</string>
+    <string name="brink_p15_download_upcoming">Episode lo awm tur te download rawh</string>
+    <string name="brink_p15_no_upcoming_downloads">Download ngai episode lo awm tur a awm lo.</string>
+    <string name="brink_p15_mark_up_next_played">Up Next chu ngaihthlak tawh angin mark rawh</string>
+    <string name="brink_p15_mark_up_next_played_title">Up Next chu ngaihthlak tawh angin mark nem?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Episode nghak lai %d chu ngaihthlak tawh angin mark a ni ang a, Up Next atangin a bo ang. Up Next chanchin atangin indawtna i siam that leh thei.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">A zavaiin ngaihthlak tawh angin mark rawh</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s-ah</string>
+    <string name="brink_p15_history_search">Episode leh show zawng rawh</string>
+    <string name="brink_p15_history_all">Zavai</string>
+    <string name="brink_p15_history_in_progress">Ngaihthlak mek</string>
+    <string name="brink_p15_history_played">Ngaihthlak tawh</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Thliar</string>
+    <string name="brink_p15_history_sort_recent">Thar ber hmasa</string>
+    <string name="brink_p15_history_sort_oldest">Hlui ber hmasa</string>
+    <string name="brink_p15_history_sort_show">Show hming</string>
+    <string name="brink_p15_history_sort_length">Episode sei zawng</string>
+    <string name="brink_p15_history_this_week">He kar chhung hmain</string>
+    <string name="brink_p15_history_this_month">He thla</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ngaihthlak tawh</string>
+    <string name="brink_p15_history_none_in_progress">Episode ngaihthlak mek a awm lo</string>
+    <string name="brink_p15_history_none_played">Episode ngaihthlak tawh a awm lo</string>
+    <string name="brink_p15_history_show_all">Zavai lan tir rawh</string>
+    <string name="brink_p15_history_remove_selected">Chanchin atangin paih rawh</string>
+    <string name="brink_p15_history_remove_detail">Hmun dah te, ngaihthlak tawh chhinchhiahna te leh ngaihthlak stats te chu a awm reng ang.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Episode %d chu chanchin atangin paih nem?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Episode %d paih rawh</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Tun hnaia hnathawh</string>
+    <string name="brink_p15_stats_share">Stats intawm rawh</string>
+    <string name="brink_p15_privacy_permissions">Android Settings-a Brink phalna te</string>
+    <string name="brink_p15_privacy_permissions_detail">Hriattirna, storage leh luhna dang te</string>
+    <string name="brink_p15_privacy_how_title">Brink-in data a enkawl dan</string>
+    <string name="brink_p15_privacy_no_tracking">App inkara tracking a awm lo</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink-in company dang app emaw website-ah a track lo che.</string>
+</resources>

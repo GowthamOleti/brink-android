@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Alertis di gnûfs episodi</string>
+    <string name="brink_p15_au_alerts">Alertis di gnûfs episodi</string>
+    <string name="brink_p15_au_links_title">Limits di episodis e colegaments</string>
+    <string name="brink_p15_au_bedtime_not_now">no cumò</string>
+    <string name="brink_p15_au_folder_restore">Ripristinâ</string>
+    <string name="brink_p15_ex_walk_1_title">Benvignût a Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Cjapitui</string>
+    <string name="brink_p15_ex_walk_next">Indenant</string>
+    <string name="brink_p15_ex_walk_done">Scomencia a scoltâ</string>
+    <string name="brink_p15_ex_walk_skip">Salte</string>
+    <string name="brink_p15_ex_walk_page">Pagjine %1$d di %2$d</string>
+    <string name="brink_p15_ex_tap_details">Detais dal episodi</string>
+    <string name="brink_p15_ex_tap_play">Riprodusi</string>
+    <string name="brink_p15_ex_tap_download">Scjamâ</string>
+    <string name="brink_p15_ex_compact">Schedis dai episodis compatis</string>
+    <string name="brink_p15_ex_preview">Anteprime</string>
+    <string name="brink_p15_ex_whats_new_unread">Gnûf</string>
+    <string name="brink_p15_ex_topic_home">Inizi</string>
+    <string name="brink_p15_ex_topic_up_next">In code</string>
+    <string name="brink_p15_ex_topic_library">Biblioteche</string>
+    <string name="brink_p15_ex_topic_search">Ricercje</string>
+    <string name="brink_p15_ex_search_settings">Impostazions</string>
+    <string name="brink_p15_un_expanded">Viert</string>
+    <string name="brink_p15_un_collapsed">Sierât</string>
+    <string name="brink_p15_un_like">Mi plâs</string>
+    <string name="brink_settings_reminders">Ricordadôrs di ascultâ</string>
+</resources>

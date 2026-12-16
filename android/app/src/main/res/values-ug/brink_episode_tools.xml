@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">خاتىرىلەنگەن بۆلەكنى تاللاڭ</string>
+    <string name="brink_use_passage">تاللاشنى ئىشلىتىڭ</string>
+    <string name="brink_passage_missing">بۇ خەتكۈچنىڭ يېنىدا ۋاقىت خاتىرىسى يوق. بۆلەك خاتىرىسىنى ئېچىڭ ياكى قولدا نەقىل كىرگۈزۈڭ.</string>
+    <string name="brink_metered_paused">قويۇش سانلىق مەلۇماتتا توختاپ قالدى</string>
+    <string name="brink_play_linked_clip">كلىپنى قويۇش · %1$s–%2$s</string>
+</resources>

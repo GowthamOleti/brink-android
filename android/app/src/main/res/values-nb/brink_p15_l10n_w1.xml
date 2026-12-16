@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Oppstart</string>
+    <string name="brink_p15_open_brink_to">Åpne Brink på</string>
+    <string name="brink_p15_open_brink_to_help">Velg den første siden du ser når Brink åpnes.</string>
+    <string name="brink_p15_page_inbox">Innboks</string>
+    <string name="brink_p15_page_library">Bibliotek</string>
+    <string name="brink_p15_page_search">Søk</string>
+    <string name="brink_p15_inbox_search">Søk i nye episoder</string>
+    <string name="brink_p15_inbox_no_matches">Ingen treff</string>
+    <string name="brink_p15_inbox_no_matches_body">Prøv en annen tittel, et annet program eller en frase fra en episodebeskrivelse.</string>
+    <string name="brink_p15_inbox_caught_up">Du er à jour</string>
+    <string name="brink_p15_inbox_caught_up_body">Episoder du setter i kø, fullfører eller arkiverer, forsvinner fra Innboks. Se i Neste, Lyttehistorikk eller Arkiv.</string>
+    <string name="brink_p15_inbox_check_new">Se etter nye episoder</string>
+    <string name="brink_p15_inbox_heading_tip">Trykk på en overskrift for å skjule eller vise episodene under den.</string>
+    <string name="brink_p15_pill_show_first">Flytt først</string>
+    <string name="brink_p15_pill_open_here">Gjør til standard i Innboks</string>
+    <string name="brink_p15_pill_hide">Skjul filter</string>
+    <string name="brink_p15_group_collapsed">Skjult</string>
+    <string name="brink_p15_group_expanded">Utvidet</string>
+    <string name="brink_p15_group_by_genre">Etter sjanger</string>
+    <string name="brink_p15_group_other">Annet</string>
+    <string name="brink_p15_episodes_per_show">Episoder per program</string>
+    <string name="brink_p15_home_layout">Oppsett for Hjem</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Enkel</string>
+    <string name="brink_p15_home_standard_help">Start med karusellen og de valgte Hjem-seksjonene dine.</string>
+    <string name="brink_p15_home_simple_help">Start med Fortsett å lytte og Innboksen din.</string>
+    <string name="brink_p15_home_simple_inbox_help">Åpne rett i Innboksen din.</string>
+    <string name="brink_p15_expected_card">Forventede utgivelser</string>
+    <string name="brink_p15_expected_card_help">Kortet som viser hvilke programmer som kommer i dag. Hele timeplanen finnes fortsatt i Innboks-menyen.</string>
+    <string name="brink_p15_carousel_source">Vis i karusellen</string>
+    <string name="brink_p15_carousel_cards">Kort</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kort</item>
+        <item quantity="other">%d kort</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nye episoder</string>
+    <string name="brink_p15_carousel_starred">Fra programmene du har stjernemerket</string>
+    <string name="brink_p15_carousel_new_help">Alt nytt fra programmer du følger.</string>
+    <string name="brink_p15_carousel_up_next_help">Episodene du har satt i kø, i avspillingsrekkefølge.</string>
+    <string name="brink_p15_carousel_starred_help">Nye episoder fra programmene du lytter mest til.</string>
+    <string name="brink_p15_carousel_empty_new">Ingenting nytt akkurat nå</string>
+    <string name="brink_p15_carousel_empty_new_body">Følg et program, så vises de nye episodene her, klare til avspilling.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ingenting i kø ennå</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Legg til en episode i køen, så stiller den seg opp her.</string>
+    <string name="brink_p15_carousel_empty_starred">Ingen favoritter ennå</string>
+    <string name="brink_p15_carousel_empty_starred_body">Lytt til et program en stund, så kommer de nye episodene først i denne karusellen.</string>
+    <string name="brink_p15_carousel_show_new">Vis nye episoder</string>
+    <string name="brink_p15_auto_added_up_next">Automatisk lagt til i Neste</string>
+    <string name="brink_p15_releases_stale">Utgivelsene kan være utdaterte</string>
+    <string name="brink_p15_releases_stale_body">Sist oppdatert %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Helt sveip til venstre</string>
+    <string name="brink_p15_show_limits">Grenser per program</string>
+    <string name="brink_p15_show_limits_help">Gi et program sitt eget antall episoder per dag.</string>
+    <string name="brink_p15_search_followed_shows">Søk i fulgte programmer</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d program har sin egen grense</item>
+        <item quantity="other">%d programmer har sin egen grense</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Et helt sveip utfører den ytterste handlingen. Sveip til høyre setter episoden i kø; sveip til venstre arkiverer den eller markerer den som avspilt.</string>
+    <string name="brink_p15_your_schedule">Din timeplan</string>
+    <string name="brink_p15_good_morning">God morgen</string>
+    <string name="brink_p15_good_afternoon">God ettermiddag</string>
+    <string name="brink_p15_good_evening">God kveld</string>
+    <string name="brink_p15_tomorrow">I morgen</string>
+    <string name="brink_p15_next_hour">den neste timen</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">den neste %d timen</item>
+        <item quantity="other">de neste %d timene</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Du har %1$d episode som kommer i dag – %2$d er allerede ute og %3$d ventes i løpet av %4$s.</item>
+        <item quantity="other">Du har %1$d episoder som kommer i dag – %2$d er allerede ute og %3$d ventes i løpet av %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Du har %1$d episode som kommer i dag – %2$d er allerede ute og %3$d ventes fortsatt.</item>
+        <item quantity="other">Du har %1$d episoder som kommer i dag – %2$d er allerede ute og %3$d ventes fortsatt.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Du har %1$d episode som ventes i dag – ingen er ute ennå, den ventes i løpet av %2$s.</item>
+        <item quantity="other">Du har %1$d episoder som ventes i dag – ingen er ute ennå, alle ventes i løpet av %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Du har %1$d episode som ventes i dag – ingen er ute ennå.</item>
+        <item quantity="other">Du har %1$d episoder som ventes i dag – ingen er ute ennå.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Den %1$d episoden som var ventet i dag, er allerede ute.</item>
+        <item quantity="other">Alle %1$d episodene som var ventet i dag, er allerede ute.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Du har %1$d episode som ventes i morgen, rundt %2$s.</item>
+        <item quantity="other">Du har %1$d episoder som ventes i morgen, fra rundt %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Du har %1$d episode som ventes i morgen.</item>
+        <item quantity="other">Du har %1$d episoder som ventes i morgen.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Du har %1$d episode som ventes på %2$s, rundt %3$s.</item>
+        <item quantity="other">Du har %1$d episoder som ventes på %2$s, fra rundt %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Du har %1$d episode som ventes på %2$s.</item>
+        <item quantity="other">Du har %1$d episoder som ventes på %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Nå · %1$s</string>
+    <string name="brink_p15_delayed">Forsinket</string>
+    <string name="brink_p15_new_daily">Nye episoder hver dag</string>
+    <string name="brink_p15_usually_drops">Kommer vanligvis på %1$s</string>
+    <string name="brink_p15_surprise_drop">Overraskelsesutgivelse</string>
+    <string name="brink_p15_back_after">Tilbake etter %1$s</string>
+    <string name="brink_p15_span_pair">%1$s og %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dager</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d måned</item>
+        <item quantity="other">%d måneder</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d år</item>
+        <item quantity="other">%d år</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ingenting ventet</string>
+    <string name="brink_p15_nothing_expected_on">Ingen programmer du følger, kommer vanligvis på %1$s.</string>
+    <string name="brink_p15_cadence_daily">Daglig</string>
+    <string name="brink_p15_cadence_every">Hver %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ukentlig</string>
+    <string name="brink_p15_cadence_biweekly">Annenhver uke</string>
+    <string name="brink_p15_cadence_monthly">Månedlig</string>
+    <string name="brink_p15_cadence_occasional">Av og til</string>
+    <string name="brink_p15_mark_as_played">Marker som avspilt</string>
+    <string name="brink_p15_mark_at_the_end">På slutten</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min igjen</item>
+        <item quantity="other">%d min igjen</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Fullfør når det er %d minutt igjen, så outroer ikke lar episoden stå uferdig. Pause teller aldri. Under 10 minutter teller 90 %% avspilt.</item>
+        <item quantity="other">Fullfør når det er %d minutter igjen, så outroer ikke lar episoden stå uferdig. Pause teller aldri. Under 10 minutter teller 90 %% avspilt.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Fullfør bare helt på slutten.</string>
+    <string name="brink_p15_rewind_on_resume">Spol tilbake ved gjenopptak</string>
+    <string name="brink_p15_rewind_on_resume_help">Spill av litt lyd på nytt når du har vært borte, så du finner tilbake til sammenhengen.</string>
+    <string name="brink_p15_rewind_amounts_footer">Hvor mye som spilles av på nytt, avhenger av hvor lenge du pauset.</string>
+    <string name="brink_p15_rewind_right_away">Med en gang</string>
+    <string name="brink_p15_rewind_after_30_minutes">Etter 30 minutter</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mer enn 24 timer</string>
+    <string name="brink_p15_rewind_none">Ingen</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minutt</item>
+        <item quantity="other">%d minutter</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Vis hele avspilleren når du starter en ny episode i Brink.</string>
+    <string name="brink_p15_bookmarks">Bokmerker</string>
+    <string name="brink_p15_one_tap_bookmark">Bokmerke med ett trykk</string>
+    <string name="brink_p15_one_tap_bookmark_help">Lagre et bokmerke med en gang når du trykker på Bokmerke i avspilleren. Trykk og hold på knappen for å legge til et notat.</string>
+    <string name="brink_p15_bookmark_chime">Bokmerkelyd</string>
+    <string name="brink_p15_bookmark_chime_help">Spill av en kort lyd hver gang et bokmerke lagres.</string>
+    <string name="brink_p15_bookmark_saved">Bokmerke lagret</string>
+    <string name="brink_p15_bookmark_with_note">Legg til et bokmerke med notat</string>
+    <string name="brink_p15_download_upcoming">Last ned kommende episoder</string>
+    <string name="brink_p15_no_upcoming_downloads">Ingen kommende episoder må lastes ned.</string>
+    <string name="brink_p15_mark_up_next_played">Marker Neste som avspilt</string>
+    <string name="brink_p15_mark_up_next_played_title">Vil du markere Neste som avspilt?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d ventende episode markeres som avspilt og forlater Neste. Du kan gjenopprette rekkefølgen fra Historikk for Neste.</item>
+        <item quantity="other">%d ventende episoder markeres som avspilt og forlater Neste. Du kan gjenopprette rekkefølgen fra Historikk for Neste.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Marker alle som avspilt</string>
+    <string name="brink_p15_queue_at_speed">%1$s · på %2$s</string>
+    <string name="brink_p15_history_search">Søk i episoder og programmer</string>
+    <string name="brink_p15_history_all">Alle</string>
+    <string name="brink_p15_history_in_progress">Pågår</string>
+    <string name="brink_p15_history_played">Avspilt</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sorter</string>
+    <string name="brink_p15_history_sort_recent">Nyeste først</string>
+    <string name="brink_p15_history_sort_oldest">Eldste først</string>
+    <string name="brink_p15_history_sort_show">Programnavn</string>
+    <string name="brink_p15_history_sort_length">Episodelengde</string>
+    <string name="brink_p15_history_this_week">Tidligere denne uken</string>
+    <string name="brink_p15_history_this_month">Denne måneden</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% lyttet</string>
+    <string name="brink_p15_history_none_in_progress">Ingen påbegynte episoder</string>
+    <string name="brink_p15_history_none_played">Ingen avspilte episoder</string>
+    <string name="brink_p15_history_show_all">Vis alle</string>
+    <string name="brink_p15_history_remove_selected">Fjern fra historikken</string>
+    <string name="brink_p15_history_remove_detail">Lagrede posisjoner, avspilt-markeringer og lyttestatistikk beholdes.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Vil du fjerne %d episode fra historikken?</item>
+        <item quantity="other">Vil du fjerne %d episoder fra historikken?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Fjern %d episode</item>
+        <item quantity="other">Fjern %d episoder</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nylig aktivitet</string>
+    <string name="brink_p15_stats_share">Del statistikk</string>
+    <string name="brink_p15_privacy_permissions">Brink-tillatelser i Android-innstillinger</string>
+    <string name="brink_p15_privacy_permissions_detail">Varslinger, lagring og annen tilgang</string>
+    <string name="brink_p15_privacy_how_title">Slik håndterer Brink data</string>
+    <string name="brink_p15_privacy_no_tracking">Ingen sporing på tvers av apper</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink sporer deg ikke på tvers av andre selskapers apper eller nettsteder.</string>
+</resources>

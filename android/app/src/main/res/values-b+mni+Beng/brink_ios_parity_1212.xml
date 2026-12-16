@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">মতম পুম্বদা অপ নেক্সত শফল তৌবা অন ওই। মথংগী এপিসোদ অদু খুদম লৈতনা খল্লি।</string>
+    <string name="brink_p12_after_up_next_list">অপ নেক্সতকী মতুংদা: নহাক্না হৌদোকখিবা লিস্ত অদু মখা চত্থরক্লগনি</string>
+    <string name="brink_p12_after_up_next_show">অপ নেক্সতকী মতুংদা: ফংলবদি শো অসিদগী মশাগনা প্লে তৌগনি</string>
+    <string name="brink_p12_after_up_next_stops">অপ নেক্সতকী মতুংদা: প্লেব্যাক লেপ্লগনি</string>
+    <string name="brink_p12_up_next_settings">অপ নেক্সত সেতিংশিং</string>
+    <string name="brink_p12_shuffle_order_once">অমুক্তং ওইনা শফল তৌ</string>
+    <string name="brink_p12_auto_added">মশাগনা হাপখিবা</string>
+    <string name="brink_p12_manually_queued">মশানা কিউদা হাপখিবা</string>
+    <string name="brink_p12_not_downloaded">ডাউনলোড তৌদ্রিবা</string>
+    <string name="brink_p12_playlist_save_limit">প্লেলিস্ত অমদা এপিসোদ ১,০০০ ফাওবা সেভ তৌ।</string>
+    <string name="brink_p12_unliked">লাইক লৌথোকখ্রে</string>
+    <string name="brink_p12_manage_playlists">প্লেলিস্তশিং লেংদোকউ</string>
+    <string name="brink_p12_manage_playlists_hint">এপিসোদ অসি হাপনবা প্লেলিস্ত অমদা তেপ তৌ। লৌথোকনবা চেক তৌরবা প্লেলিস্ত অমদা তেপ তৌ।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s দগী লৌথোকখ্রে</string>
+    <string name="brink_p12_playlist_no_changes">অহোংবা করিসু সেভ তৌদ্রে। এপিসোদ অদু ফংবরা অমসুং প্লেলিস্ততা মফম লৈবরা য়েংবিয়ু।</string>
+    <string name="brink_p12_playlist_play_title">প্লেলিস্ত অসি করম্না প্লে তৌগদগে?</string>
+    <string name="brink_p12_playlist_play_body">মসিগী মতুংদা প্লে তৌ অমসুং অরোইবদা প্লে তৌনা লৈতবা এপিসোদশিং খক্তমক হাপই অমসুং হৌজিক্কী কিউ অদু থম্মি। হোংদোকপনা হৌজিক্তা প্লেব্যাক হৌদোকই অমসুং %1$s লৌথোকই। নহাক্কী হান্নগী কিউ অদু অপ নেক্সতকী হিস্ত্রিদা সেভ তৌই।</string>
+    <string name="brink_p12_replace_and_play">অপ নেক্সত হোংদোকপা অমসুং প্লে তৌ</string>
+    <string name="brink_p12_playlist_type">প্লেলিস্তকী মখল</string>
+    <string name="brink_p12_playlist_type_manual">মশানা</string>
+    <string name="brink_p12_playlist_type_smart">স্মার্ত</string>
+    <string name="brink_p12_smart_rule_guide">চান্নবা এপিসোদশিং মশাগনা হাপনবা নিয়ম অমা খনবিয়ু।</string>
+    <string name="brink_p12_smart_footer">চান্নবা এপিসোদশিং মশাগনা উৎলি।</string>
+    <string name="brink_p12_manual_footer">কনাগুম্বা এপিসোদ অমগী মেনুদগী নহাক মশানা এপিসোদশিং খনবিয়ু।</string>
+    <string name="brink_p12_create_smart_playlist">স্মার্ত প্লেলিস্ত শেম্মু</string>
+    <string name="brink_p12_filters_daily_limit">ফিল্তরশিং অমসুং নুমিৎ খুদিংগী লিমিত</string>
+    <string name="brink_p12_custom_filters_daily_limit">কস্তম ফিল্তরশিং অমসুং নুমিৎ খুদিংগী লিমিত</string>
+    <string name="brink_p12_auto_add_front">অনৌবা এপিসোদশিং অপ নেক্সতকী অহানবদা চংই।</string>
+    <string name="brink_p12_auto_add_end">অনৌবা এপিসোদশিং অপ নেক্সতকী অরোইবদা চংই।</string>
+    <string name="brink_p12_auto_add_starts_newest">মসি অন তৌবদা হৌজিক ফংবা খ্বাইদগী অনৌবা এপিসোদনা হৌদোকই, মতুংদা লাককদৌরিবা রিলীজশিং হাপই।</string>
+    <string name="brink_p12_episode_filters">এপিসোদ ফিল্তরশিং</string>
+    <string name="brink_p12_any_length">কনাগুম্বা অশাংবা</string>
+    <string name="brink_p12_unknown_length_passes">অশাংবা খংদবা এপিসোদশিংনা অশাংবগী ফিল্তরশিং পাস তৌই।</string>
+    <string name="brink_p12_minimum_length">খ্বাইদগী নাইবা অশাংবা</string>
+    <string name="brink_p12_maximum_length">খ্বাইদগী শাংবা অশাংবা</string>
+    <string name="brink_p12_episode_title">এপিসোদকী মমিং</string>
+    <string name="brink_p12_title_includes">মমিংদা য়াওবা</string>
+    <string name="brink_p12_title_excludes">মমিংদা য়াওদবা</string>
+    <string name="brink_p12_any_of_these_words">ৱাহৈ অসিশিংগী কনাগুম্বা অমা</string>
+    <string name="brink_p12_none_of_these_words">ৱাহৈ অসিশিংগী অমত্তা নত্তবা</string>
+    <string name="brink_p12_daily_queue_limit">নুমিৎ খুদিংগী কিউ লিমিত</string>
+    <string name="brink_p12_daily_limit_footer">দিভাইস অসিদা শো অসিদগী মশাগনা হাপখিবা মশিং থী। এপিসোদ অমা প্লে তৌবনা নত্রগা লৌথোকপনা মফম অমা থাদোকপা নত্তে। য়ুমথাংদা রিসেত তৌই।</string>
+    <string name="brink_p12_filters_future_only">অহোংবশিং মতুংদা লাকপা রিলীজশিংদা চংই। হান্নদা স্কিপ তৌখিবা এপিসোদশিং অমুক হন্না হাপলরোই।</string>
+    <string name="brink_p12_reset_filters">ফিল্তরশিং রিসেত তৌ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">মিনিত %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">নুমিৎ অমদা %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">মশাগনা ডাউনলোড তৌখিবা</string>
+    <string name="brink_p12_download_settings">ডাউনলোড সেতিংশিং</string>
+    <string name="brink_p12_library_search_catalog">ৱাহৈ অদুমক শিজিন্নদুনা পোদকাস্ত কেতলোগতা থিয়ু।</string>
+    <string name="brink_p12_search_all_podcasts">পোদকাস্ত পুম্নমক থিয়ু</string>
+    <string name="brink_p12_search_your_library">নহাক্কী লাইব্রেরীদা থিয়ু</string>
+    <string name="brink_p12_following_status">ফোলো তৌরি। %1$s</string>
+    <string name="brink_p12_alerts_on">অনৌবা এপিসোদকী খংহনবশিং অন ওই।</string>
+    <string name="brink_p12_alerts_off">অনৌবা এপিসোদকী খংহনবশিং অফ ওই।</string>
+    <string name="brink_p12_alerts_allow">অনৌবা এপিসোদকী খংহনবশিং ফংনবা নোতিফিকেসন য়াবিয়ু।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">স্লীপ তাইমর মিনিত %d গী দমক সেত তৌখ্রে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">স্লীপ তাইমর এপিসোদ %d গী অরোইবদা সেত তৌখ্রে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">স্লীপ তাইমর চেপ্তর %d গী অরোইবদা সেত তৌখ্রে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">স্লীপ তাইমর মিনিত %d হেনগৎলে</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">স্লীপ তাইমর অফ</string>
+    <string name="brink_p12_now_playing_label">হৌজিক প্লে তৌরি: %1$s, %2$s দগী</string>
+    <string name="brink_p12_open_full_player">মপুং ফাবা প্লেয়র হাংদোকউ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d গী মফম %1$d দা থোংখ্রে</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube দগী</string>
+    <string name="brink_podcast_settings_queue_limit">অপ নেক্সততা খ্বাইদগী য়াম্বা এপিসোদ</string>
+    <string name="brink_podcast_settings_archive_help">আর্কাইভ ইনএক্তিভনা এপিসোদ অমা অরোইবা ওইনা প্লে তৌখিবা, ডাউনলোড তৌখিবা নত্রগা স্কেন তৌখিবদগী মতম থী। কীপ লেতেস্তনা মশিং অদুগী মথক্তা লৈবা অরিবা এপিসোদশিং আর্কাইভ তৌই, হৌজিক্কী এপিসোদ, অপ নেক্সত অমসুং বুকমার্কশিং থম্মি।</string>
+    <string name="brink_p12_sleep_set_this_episode">স্লীপ তাইমর এপিসোদ 1 গী অরোইবদা সেত তৌখ্রে</string>
+    <string name="brink_p12_sleep_set_this_chapter">স্লীপ তাইমর চেপ্তর 1 গী অরোইবদা সেত তৌখ্রে</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">थुगु बिल्डय् गुगल लाइब्रेरि सिंक उपलब्ध मजू ।</string>
+    <string name="brink_car_sync_description">थःगु पोडकास्ट, प्लेलिस्ट व न्यनेगु प्रगतियात सिंक यायेत थःगु फोनय् दुगु गुगल एकाउन्ट हे छ्यलादिसँ ।</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">सफूकुथि सिंक</string>
+    <string name="brink_car_library_load_failed">छिगु सफूकुथि चायेके मफुत । सेटिङ्ग बन्द या अले हानं कुतः या ।</string>
+    <string name="brink_car_search_no_results">\"%1$s\" नापं छुं नं पोडकास्ट ज्वःलाःगु मदु ।</string>
+    <string name="brink_car_search_prompt">अनुसरण यायेत पोडकास्ट मालादिसँ ।</string>
+    <string name="brink_car_refresh_episodes">श्रृंखलायात न्हूधाः या</string>
+    <string name="brink_car_library_empty">छिं आःतकं छुं नं पोडकास्ट फलो यानाच्वनादीगु मदुनि । छुं भचा तनादिसँ, अले मिडिया स्क्रिनं ब्राउज यानादिसँ ।</string>
+    <string name="brink_car_speed">गति</string>
+    <string name="brink_car_trim_silence_detail">न्ववायेगुली पजयात चीहाकः याइ ।</string>
+    <string name="brink_car_volume_boost">भोलुम बूस्ट</string>
+    <string name="brink_car_volume_boost_detail">लँया हल्लाया हुनिं तच्वःगु सः</string>
+    <string name="brink_car_show_played">म्हितूगु ब्व क्यँ ।</string>
+    <string name="brink_car_show_played_detail">पोडकास्ट ब्राउज यायेबलय् म्हितूगु ब्वयात दुथ्याकि ।</string>
+    <string name="brink_car_metered_downloads">मोबाइल डाटाय् डाउनलोड यानादिसँ ।</string>
+    <string name="brink_car_metered_downloads_detail">वाइफाइइ एपिसोड डाउनलोडयात बन्द यानातइ ।</string>
+    <string name="brink_car_downloads_note">डाउनलोड यानातःगु एपिसोड लाइब्रेरी → डाउनलोड अन्तर्गत मिडिया स्क्रीनय् खनेदइ व कनेक्सन मदयेक म्हिती ।</string>
+    <string name="brink_car_notices">सुचं</string>
+    <string name="brink_car_library_notices">%1$s सुचं</string>
+    <string name="brink_car_document_load_failed">थ्व डकुमेन्ट लोड याये मफुत ।</string>
+    <string name="brink_car_about_version">कारया निंतिं ब्रिंक %1$s</string>
+    <string name="brink_car_about_guest">पाहांकथं न्यँ बाय् छंगु गुगल एकाउन्टयात लाइब्रेरि सिंकय् स्वाकि ।</string>
+    <string name="brink_car_open_source_licences">खुल्ला स्रोत लाइसेन्स</string>
+</resources>

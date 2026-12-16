@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Είδη</string>
+    <string name="brink_composer_any_genre">Όλα τα είδη</string>
+    <string name="brink_composer_search_genres">Αναζήτηση ειδών</string>
+    <string name="brink_composer_edit">Επεξεργασία λίστας αναπαραγωγής</string>
+    <string name="brink_composer_on">Ενεργό</string>
+    <string name="brink_playlist_under_an_hour">Κάτω από 1 ώρα</string>
+</resources>

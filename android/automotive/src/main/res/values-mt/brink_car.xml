@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Is-sinkronizzazzjoni tal-librerija ta\' Google mhix disponibbli f\'din il-bini.</string>
+    <string name="brink_car_sync_description">Uża l-istess kont Google bħal fuq it-telefon tiegħek biex tissinkronizza l-podcasts, il-playlists u l-progress tas-smigħ tiegħek.</string>
+    <string name="brink_car_opml_link">Link HTTPS għal fajl OPML</string>
+    <string name="brink_car_section_sync">Sinkronizzazzjoni tal-librerija</string>
+    <string name="brink_car_library_load_failed">Il-librerija tiegħek ma setgħetx tinfetaħ. Agħlaq is-settings u erġa\' pprova.</string>
+    <string name="brink_car_search_no_results">L-ebda podcasts ma jaqblu ma\' \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Fittex podcast li ssegwi.</string>
+    <string name="brink_car_refresh_episodes">Aġġorna l-episodji</string>
+    <string name="brink_car_library_empty">Għad m\'int qed issegwi l-ebda podcasts. Żid ftit, imbagħad ibbrawżjahom mill-iskrin tal-midja.</string>
+    <string name="brink_car_speed">Veloċità</string>
+    <string name="brink_car_trim_silence_detail">Tqassar il-pawżi fid-diskors</string>
+    <string name="brink_car_volume_boost">Spinta tal-volum</string>
+    <string name="brink_car_volume_boost_detail">Ilħna aktar qawwijin fuq l-istorbju tat-triq</string>
+    <string name="brink_car_show_played">Uri episodji milgħuba</string>
+    <string name="brink_car_show_played_detail">Inkludi episodji milgħuba meta tibbrawżja podcast</string>
+    <string name="brink_car_metered_downloads">Niżżel fuq data mobbli</string>
+    <string name="brink_car_metered_downloads_detail">Mitfija żżomm it-tniżżil tal-episodji fuq Wi-Fi</string>
+    <string name="brink_car_downloads_note">Episodji mniżżla jidhru taħt Librerija → Tniżżil fuq l-iskrin tal-midja u jilagħbu mingħajr konnessjoni.</string>
+    <string name="brink_car_notices">Avviżi</string>
+    <string name="brink_car_library_notices">%1$s avviżi</string>
+    <string name="brink_car_document_load_failed">Dan id-dokument ma setax jitgħabba.</string>
+    <string name="brink_car_about_version">Brink għall-karozzi %1$s</string>
+    <string name="brink_car_about_guest">Isma\' bħala mistieden jew qabbad il-kont Google tiegħek fis-sinkronizzazzjoni tal-Librerija.</string>
+    <string name="brink_car_open_source_licences">Liċenzji ta\' sors miftuħ</string>
+</resources>

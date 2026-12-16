@@ -2,106 +2,91 @@
 <resources>
     <!-- Brink launch UI. Existing native resources take precedence. -->
     <plurals name="brink_bedtime_chapters">
-        <item quantity="other">%d章</item>
+        <item quantity="other">%d 个章节</item>
     </plurals>
     <plurals name="brink_bedtime_episodes">
-        <item quantity="other">%d集</item>
+        <item quantity="other">%d 集</item>
     </plurals>
     <plurals name="brink_bedtime_minutes">
-        <item quantity="other">%d分钟</item>
-    </plurals>
-    <plurals name="brink_library_followed_shows">
-        <item quantity="other">%d 个关注的节目</item>
+        <item quantity="other">%d 分钟</item>
     </plurals>
     <plurals name="brink_library_podcast_count">
         <item quantity="other">%d 个播客</item>
     </plurals>
-    <plurals name="brink_onboarding_follow_more">
-        <item quantity="other">关注另外 %d 个播客</item>
-    </plurals>
     <plurals name="brink_onboarding_import_count">
         <item quantity="other">导入 %d 个播客</item>
-    </plurals>
-    <plurals name="brink_onboarding_pick_more">
-        <item quantity="other">再选%d个主题</item>
     </plurals>
     <plurals name="brink_onboarding_review_count">
         <item quantity="other">查看此文件中找到的 %d 个播客。</item>
     </plurals>
     <plurals name="brink_onboarding_screenshot_skipped">
-        <item quantity="other">%1$d张截图无法读取。</item>
+        <item quantity="other">%1$d 张屏幕截图无法读取。</item>
     </plurals>
     <plurals name="brink_queue_episodes">
-        <item quantity="other">%d集</item>
+        <item quantity="other">%d 集</item>
     </plurals>
     <string name="brink_adaptive_close_sheet">关闭面板</string>
     <string name="brink_apple_access_active">Brink+ 已恢复</string>
-    <string name="brink_apple_access_check">检查 Brink+ 访问权限</string>
     <string name="brink_apple_access_checking">正在检查 Brink+…</string>
-    <string name="brink_apple_access_detail">使用您在 iPhone 上登录 Brink 时使用的同一 Apple 帐户。</string>
-    <string name="brink_apple_access_no_purchase">未找到此 Apple 账户的 Brink+ 购买记录。请在 iPhone 上以此账户登录并打开 Brink，然后在账户设置中轻点“恢复购买”，再回到这里重新检查。</string>
-    <string name="brink_apple_access_sign_out">在 Brink 中注销 Apple</string>
-    <string name="brink_apple_access_title">Brink+ 来自 iPhone</string>
+    <string name="brink_apple_access_detail">请使用您在 iPhone 上登录 Brink 时所用的 Apple 账户。</string>
+    <string name="brink_apple_access_no_purchase">未找到此 Apple 账户的 Brink+ 购买记录。请在 iPhone 上用此账户登录并打开 Brink，在“账户”设置中点按“恢复购买”，然后回到这里再次检查。</string>
+    <string name="brink_apple_access_sign_out">在 Brink 中退出 Apple 登录</string>
+    <string name="brink_apple_access_title">来自 iPhone 的 Brink+</string>
     <string name="brink_apple_access_reason">曾在 iPhone 上使用 Brink？使用 Apple 登录，即可保留 Brink+ 并将资料库迁移过来。</string>
-    <string name="brink_apple_access_unavailable">Brink 无法检查您的购买。在线时重试。</string>
+    <string name="brink_apple_access_unavailable">Brink 无法检查您的购买记录。请在联网后重试。</string>
     <string name="brink_apple_check_sign_in">检查 Apple 登录情况</string>
     <string name="brink_apple_check_transfer_and_access">检查资料库和 Brink+</string>
-    <string name="brink_apple_checking_sign_in">正在检查 Apple 登录...</string>
+    <string name="brink_apple_checking_sign_in">正在检查 Apple 登录…</string>
     <string name="brink_apple_sign_in">使用 Apple 登录</string>
-    <string name="brink_apple_sign_in_expired">您的 Brink 登录已过期。再次使用 Apple 登录。</string>
+    <string name="brink_apple_sign_in_expired">您的 Brink 登录已过期。请重新使用 Apple 登录。</string>
     <string name="brink_apple_sign_in_retry">Apple 登录未完成。请再试一次。</string>
     <string name="brink_apple_sign_in_unavailable">Apple 登录目前不可用。请再试一次。</string>
-    <string name="brink_apple_sign_in_waiting">在浏览器中完成 Apple 登录，然后返回到 Brink。</string>
+    <string name="brink_apple_sign_in_waiting">请在浏览器中完成 Apple 登录，然后返回 Brink。</string>
     <string name="brink_apple_signed_in">已通过 Apple 登录</string>
-    <string name="brink_assistant_description">在 Brink 中查找剧集、管理待播清单、保存下载和书签、控制播放以及设置睡眠定时器。</string>
+    <string name="brink_assistant_description">在 Brink 中查找单集、管理待播清单、保存下载内容和书签、控制播放，以及设置睡眠定时器。</string>
     <string name="brink_assistant_playback_channel">播放请求</string>
-    <string name="brink_assistant_playback_message">点击 Brink 通知以打开该剧集，然后按“播放”。</string>
-    <string name="brink_assistant_playback_title">在Brink中打开剧集</string>
-    <string name="brink_backup_cloud_included">Google Drive 会保留您关注的节目、点赞、待播清单、播放列表、书签、收听进度和统计数据、个人资料及偏好设置的私人副本。恢复后，剧集的节目注释会从各播客的源重新获取，您也可以重新下载剧集。打开导入音频备份即可保存您自己的文件。</string>
+    <string name="brink_assistant_playback_message">点按 Brink 通知打开该单集，然后点按“播放”。</string>
+    <string name="brink_assistant_playback_title">在 Brink 中打开单集</string>
+    <string name="brink_backup_cloud_included">Google Drive 会私密保存您关注的节目、喜欢的内容、待播清单、播放列表、书签、收听进度和统计数据、个人资料及偏好设置的副本。恢复后，单集的节目简介会从各播客的订阅源重新获取，您也可以重新下载单集。开启导入音频备份即可保存您自己的文件。</string>
     <string name="brink_backup_google_drive">Google Drive</string>
     <string name="brink_backup_include_audio">备份导入的音频</string>
-    <string name="brink_backup_include_audio_detail">将您导入的文件上传到您的私人 Google Drive 存储。如果您关闭此功能，现有备份版本将保留其副本。</string>
+    <string name="brink_backup_include_audio_detail">将您导入的文件上传到您私人的 Google Drive 存储空间。关闭此功能后，现有备份版本会保留其中的副本。</string>
     <string name="brink_backup_restore_section">恢复</string>
     <string name="brink_backup_save_section">备份</string>
-    <string name="brink_bedtime_auto_restart">当我恢复时重新启动</string>
-    <string name="brink_bedtime_auto_restart_help">当您在就寝时间结束后一分钟内恢复播放时重新启动。</string>
-    <string name="brink_bedtime_change_timer">改变定时器</string>
+    <string name="brink_bedtime_auto_restart">恢复播放时重新计时</string>
+    <string name="brink_bedtime_auto_restart_help">如果在睡前定时结束后一分钟内恢复播放，则重新开始计时。</string>
+    <string name="brink_bedtime_change_timer">更改定时</string>
     <string name="brink_bedtime_chapter">章节</string>
     <string name="brink_bedtime_chapter_count">章节数</string>
-    <string name="brink_bedtime_custom_duration">自定义时间</string>
     <string name="brink_bedtime_decrease">减少 %1$s</string>
-    <string name="brink_bedtime_duration_range">1至240分钟</string>
-    <string name="brink_bedtime_enter_chapters">章节数 (1–240)</string>
-    <string name="brink_bedtime_enter_episodes">集数 (1–240)</string>
-    <string name="brink_bedtime_enter_minutes">分钟 (1–240)</string>
-    <string name="brink_bedtime_episode">剧集数</string>
+    <string name="brink_bedtime_episode">单集</string>
     <string name="brink_bedtime_episode_count">集数</string>
     <string name="brink_bedtime_extend">+%1$d 分钟</string>
-    <string name="brink_bedtime_increase">增加%1$s</string>
+    <string name="brink_bedtime_increase">增加 %1$s</string>
     <string name="brink_bedtime_minutes">分钟</string>
-    <string name="brink_bedtime_no_chapters">当该剧集有章节时，章节计时器可用。</string>
-    <string name="brink_bedtime_no_episode">选择一集开始就寝时间。</string>
+    <string name="brink_bedtime_no_chapters">此单集有章节时，才可使用章节定时。</string>
+    <string name="brink_bedtime_no_episode">请选择一个单集以开始睡前定时。</string>
     <string name="brink_bedtime_options">定时器选项</string>
-    <string name="brink_bedtime_pause_after">之后暂停播放</string>
+    <string name="brink_bedtime_pause_after">多久后暂停播放</string>
     <string name="brink_bedtime_preset">%1$d 分钟</string>
-    <string name="brink_bedtime_remaining">%1$s 剩余</string>
-    <string name="brink_bedtime_restart_current">重新启动当前计时器</string>
-    <string name="brink_bedtime_shake">摇一摇重新启动</string>
-    <string name="brink_bedtime_shake_help">通过摇动手机将活动倒计时重置为其原始持续时间。</string>
-    <string name="brink_bedtime_shake_unavailable">此设备上不支持摇动重启。</string>
-    <string name="brink_bedtime_start">启动定时器</string>
-    <string name="brink_bedtime_timer_running">定时器运行</string>
-    <string name="brink_bedtime_turn_off">关</string>
-    <string name="brink_bedtime_update">更新计时器</string>
+    <string name="brink_bedtime_remaining">剩余 %1$s</string>
+    <string name="brink_bedtime_restart_current">重新开始当前定时</string>
+    <string name="brink_bedtime_shake">摇一摇重新计时</string>
+    <string name="brink_bedtime_shake_help">摇动手机，即可将正在进行的倒计时重置为初始时长。</string>
+    <string name="brink_bedtime_shake_unavailable">此设备不支持摇一摇重新计时。</string>
+    <string name="brink_bedtime_start">开始定时</string>
+    <string name="brink_bedtime_timer_running">定时器运行中</string>
+    <string name="brink_bedtime_turn_off">关闭</string>
+    <string name="brink_bedtime_update">更新定时</string>
     <string name="brink_bottom_player">底部导航</string>
-    <string name="brink_car_download_episode">下载剧集</string>
+    <string name="brink_car_download_episode">下载单集</string>
     <string name="brink_car_queue_last">添加到待播清单末尾</string>
     <string name="brink_car_queue_next">插播</string>
     <string name="brink_card_cover">封面</string>
     <string name="brink_card_editorial">杂志风</string>
     <string name="brink_card_format">格式</string>
     <string name="brink_card_minimal">极简</string>
-    <string name="brink_card_preparing">正在准备预览...</string>
+    <string name="brink_card_preparing">正在准备预览…</string>
     <string name="brink_card_preview">分享卡片预览</string>
     <string name="brink_card_retry_preview">重试预览</string>
     <string name="brink_card_split">分栏</string>
@@ -110,111 +95,99 @@
     <string name="brink_continue_empty_support">一旦您转到其他内容，您开始的剧集就会出现在此处。</string>
     <string name="brink_continue_in_progress">进行中</string>
     <string name="brink_continue_remove">从继续收听中删除</string>
-    <string name="brink_design_about_show">关于这个节目</string>
+    <string name="brink_design_about_show">关于此节目</string>
     <string name="brink_design_all_categories">所有类别</string>
-    <string name="brink_design_clear_category">清除过滤器：%1$s</string>
-    <string name="brink_design_discover_podcasts">发现播客</string>
+    <string name="brink_design_clear_category">清除筛选条件：%1$s</string>
     <string name="brink_design_listening_time">收听时间</string>
     <string name="brink_design_open_show_details">打开节目详情</string>
-    <string name="brink_design_retry_artwork">重试图稿</string>
+    <string name="brink_design_retry_artwork">重新加载封面</string>
     <string name="brink_design_search_options">搜索选项</string>
     <string name="brink_design_search_placeholder">搜索播客或剧集</string>
     <string name="brink_design_search_shows">节目</string>
-    <string name="brink_design_waiting">等待</string>
-    <string name="brink_design_welcome">欢迎来到Brink</string>
-    <string name="brink_design_welcome_detail">发现您喜欢的播客，关注您最喜爱的节目，让每一次收听都属于您自己。</string>
-    <string name="brink_empty_archived">没有存档的剧集</string>
-    <string name="brink_empty_archived_support">从菜单中存档剧集以在此处查找。</string>
+    <string name="brink_design_waiting">等待中</string>
+    <string name="brink_design_welcome">欢迎使用 Brink</string>
+    <string name="brink_design_welcome_detail">发现您会喜爱的播客，紧跟喜爱节目的更新，让每一次收听都属于您。</string>
+    <string name="brink_empty_archived">没有已归档的单集</string>
+    <string name="brink_empty_archived_support">从单集菜单中将其归档，即可在这里找到。</string>
     <string name="brink_empty_bookmarks">还没有书签</string>
-    <string name="brink_empty_bookmarks_search_support">尝试另一集、笔记、摘录或过滤器。</string>
-    <string name="brink_empty_bookmarks_support">在播放器中添加书签以返回到该时刻。</string>
-    <string name="brink_empty_clear_filters">清除过滤器</string>
-    <string name="brink_empty_completed">没有完成的剧集</string>
-    <string name="brink_empty_completed_support">您完成或标记为已听的剧集将显示在此处。</string>
+    <string name="brink_empty_bookmarks_search_support">试试其他单集、笔记、摘录或筛选条件。</string>
+    <string name="brink_empty_bookmarks_support">在播放器中添加书签，即可回到那一刻。</string>
+    <string name="brink_empty_clear_filters">清除筛选条件</string>
+    <string name="brink_empty_completed">没有已听完的单集</string>
+    <string name="brink_empty_completed_support">您听完或标记为已播放的单集会显示在这里。</string>
     <string name="brink_empty_discover">没有可显示的播客</string>
-    <string name="brink_empty_discover_support">刷新以检查播客，或按名称搜索节目。</string>
-    <string name="brink_empty_downloads">还没有下载</string>
+    <string name="brink_empty_downloads">还没有下载内容</string>
     <string name="brink_empty_downloads_active">没有正在进行的下载</string>
-    <string name="brink_empty_downloads_all">显示所有下载</string>
+    <string name="brink_empty_downloads_all">显示所有下载内容</string>
     <string name="brink_empty_downloads_failed">没有失败的下载</string>
-    <string name="brink_empty_downloads_offline">没有离线保存剧集</string>
-    <string name="brink_empty_downloads_search">没有匹配的下载</string>
-    <string name="brink_empty_downloads_support">在线时点击下载剧集可将其保存以供离线收听。</string>
-    <string name="brink_empty_expected_releases">没有即将发布的剧集</string>
-    <string name="brink_empty_files">没有导入音频</string>
-    <string name="brink_empty_files_support">导入音频文件以在Brink中收听。</string>
-    <string name="brink_empty_in_progress">没有正在进行中的剧集</string>
-    <string name="brink_empty_in_progress_support">您开始收听的剧集将显示在此处。</string>
-    <string name="brink_empty_inbox_checking">检查您关注的节目...</string>
-    <string name="brink_empty_inbox_filters">没有符合这些过滤器的剧集</string>
-    <string name="brink_empty_inbox_priority">优先节目没有发布</string>
-    <string name="brink_empty_inbox_priority_support">将已关注的节目标记为优先，以便在此处查看其新剧集。</string>
-    <string name="brink_empty_inbox_today">今天没有发布</string>
-    <string name="brink_empty_inbox_week">本周没有发布</string>
-    <string name="brink_empty_inbox_window">最近没有新发布</string>
-    <string name="brink_empty_inbox_window_support">您关注的播客中的新剧集会显示在此处。</string>
-    <string name="brink_empty_inbox_yesterday">昨天没有发布</string>
-    <string name="brink_empty_internet_settings">互联网设置</string>
-    <string name="brink_empty_liked">没有喜欢的剧集</string>
-    <string name="brink_empty_liked_support">喜欢的剧集可以在这里找到。</string>
-    <string name="brink_empty_offline">没有互联网连接</string>
-    <string name="brink_empty_offline_chapters">连接到互联网以加载本集的章节标记。</string>
-    <string name="brink_empty_offline_inbox">连接以检查您关注的播客是否有新剧集。</string>
-    <string name="brink_empty_offline_onboarding">连接到互联网以搜索播客或加载建议。</string>
+    <string name="brink_empty_downloads_offline">没有离线保存的单集</string>
+    <string name="brink_empty_downloads_search">没有匹配的下载内容</string>
+    <string name="brink_empty_downloads_support">在单集上点按“下载”即可离线收听，也可以设置自动下载。</string>
+    <string name="brink_empty_expected_releases">没有即将发布的单集</string>
+    <string name="brink_empty_files">没有导入的音频</string>
+    <string name="brink_empty_files_support">导入音频文件，即可在 Brink 中收听。</string>
+    <string name="brink_empty_in_progress">没有正在收听的单集</string>
+    <string name="brink_empty_in_progress_support">您开始收听的单集会显示在这里。</string>
+    <string name="brink_empty_inbox_filters">没有符合这些筛选条件的单集</string>
+    <string name="brink_empty_inbox_priority">优先节目暂无新单集</string>
+    <string name="brink_empty_inbox_priority_support">将已关注的节目标记为优先，即可在这里查看其新单集。</string>
+    <string name="brink_empty_inbox_today">今天没有新单集</string>
+    <string name="brink_empty_inbox_week">本周没有新单集</string>
+    <string name="brink_empty_inbox_window">最近没有新单集</string>
+    <string name="brink_empty_inbox_window_support">您关注的播客的新单集会显示在这里。</string>
+    <string name="brink_empty_inbox_yesterday">昨天没有新单集</string>
+    <string name="brink_empty_internet_settings">网络设置</string>
+    <string name="brink_empty_liked">没有喜欢的单集</string>
+    <string name="brink_empty_liked_support">喜欢某个单集后，即可在这里找到它。</string>
+    <string name="brink_empty_offline">没有网络连接</string>
+    <string name="brink_empty_offline_chapters">请连接到互联网以加载本单集的章节标记。</string>
+    <string name="brink_empty_offline_inbox">联网后即可检查您关注的播客有无新单集。</string>
+    <string name="brink_empty_offline_onboarding">请连接到互联网以搜索播客或加载推荐。</string>
     <string name="brink_empty_offline_saved_results">正在显示已保存和之前加载的结果。联网以获取更多结果。</string>
-    <string name="brink_empty_offline_search">连接到互联网以搜索更多播客和剧集。您仍然可以搜索已保存的库。</string>
-    <string name="brink_empty_offline_show">连接到互联网以加载此播客中的剧集。</string>
-    <string name="brink_empty_offline_show_saved">连接以刷新此播客。保存的剧集仍然可用。</string>
-    <string name="brink_empty_offline_transcript">连接到互联网以加载此文字记录。</string>
-    <string name="brink_empty_offline_youtube">连接到互联网以加载 YouTube 中的视频。</string>
-    <string name="brink_empty_onboarding_support">按名称搜索播客或尝试再次加载建议。</string>
+    <string name="brink_empty_offline_search">请连接到互联网以搜索更多播客和单集。您仍可搜索已保存的资料库。</string>
+    <string name="brink_empty_offline_show">请连接到互联网以加载此播客的单集。</string>
+    <string name="brink_empty_offline_show_saved">联网后即可刷新此播客。已保存的单集仍可收听。</string>
+    <string name="brink_empty_offline_transcript">请连接到互联网以加载此文字稿。</string>
+    <string name="brink_empty_onboarding_support">请按名称搜索播客，或尝试重新加载推荐。</string>
     <string name="brink_empty_onboarding_unavailable">没有推荐的播客</string>
-    <string name="brink_empty_playlist">该播放列表为空</string>
-    <string name="brink_empty_playlist_support">使用剧集的菜单将其添加到此播放列表。</string>
+    <string name="brink_empty_playlist">此播放列表为空</string>
+    <string name="brink_empty_playlist_support">通过单集菜单将其添加到此播放列表。</string>
     <string name="brink_empty_playlists">还没有播放列表</string>
     <string name="brink_empty_queue">待播清单为空</string>
-    <string name="brink_empty_queue_search">待播清单中没有匹配的剧集</string>
-    <string name="brink_empty_recent_listening">最近没有收听</string>
-    <string name="brink_empty_recent_listening_support">在此处收听一集以查看过去 30 天的活动。</string>
-    <string name="brink_empty_search_support">尝试不同的搜索或清除搜索字段。</string>
+    <string name="brink_empty_queue_search">待播清单中没有匹配的单集</string>
+    <string name="brink_empty_search_support">请尝试其他搜索词，或清除搜索框。</string>
     <string name="brink_empty_settings">没有匹配的设置</string>
-    <string name="brink_empty_show_episodes">没有可用的剧集</string>
-    <string name="brink_empty_show_load_failed">无法加载剧集</string>
-    <string name="brink_empty_show_refresh_failed">无法刷新剧集</string>
-    <string name="brink_empty_smart_playlist">没有符合这些规则的剧集</string>
-    <string name="brink_empty_smart_playlist_support">编辑规则或关注更多节目。匹配的剧集会自动出现。</string>
-    <string name="brink_empty_youtube_unavailable">无法加载视频</string>
+    <string name="brink_empty_show_episodes">没有可用的单集</string>
+    <string name="brink_empty_show_load_failed">无法加载单集</string>
+    <string name="brink_empty_show_refresh_failed">无法刷新单集</string>
+    <string name="brink_empty_smart_playlist">没有符合这些规则的单集</string>
+    <string name="brink_empty_smart_playlist_support">编辑规则或关注更多节目。符合条件的单集会自动显示。</string>
     <string name="brink_episode_listening_progress">剧集收听进度</string>
     <string name="brink_episode_play_from">从 %1$s 开始播放</string>
     <string name="brink_episode_season_number">第 %1$d 季</string>
-    <string name="brink_history_empty_detail">您开始收听后，剧集会出现在此处。</string>
-    <string name="brink_history_episodes">历史记录中的剧集</string>
-    <string name="brink_history_more">加载更多·%1$d / %2$d</string>
+    <string name="brink_history_empty_detail">开始收听后，单集会显示在这里。</string>
+    <string name="brink_history_episodes">历史记录中的单集</string>
+    <string name="brink_history_more">加载更多 · %1$d / %2$d</string>
     <string name="brink_history_no_episodes">还没有收听历史记录</string>
-    <string name="brink_history_search_empty">尝试使用剧集标题或播客名称。</string>
+    <string name="brink_history_search_empty">试试输入单集标题或播客名称。</string>
     <string name="brink_history_search_failed">无法加载收听历史记录。</string>
     <string name="brink_history_undated">收听日期未知</string>
     <string name="brink_history_yesterday">昨天</string>
     <string name="brink_home_filter_priority">优先节目</string>
-    <string name="brink_home_filter_releases">筛选新发布</string>
     <string name="brink_home_filter_this_week">本星期</string>
     <string name="brink_home_filter_yesterday">昨天</string>
-    <string name="brink_inbox_expected_empty">预计今天和明天都没有新剧集发布。</string>
-    <string name="brink_inbox_expected_explanation">估算使用您关注的节目的最新发布历史记录。</string>
-    <string name="brink_inbox_expected_no_follows">关注播客即可查看其即将发布的剧集。</string>
+    <string name="brink_inbox_expected_empty">预计今天和明天都没有新单集发布。</string>
+    <string name="brink_inbox_expected_explanation">预估依据您关注的节目近期的发布记录。</string>
+    <string name="brink_inbox_expected_no_follows">关注播客即可查看其即将发布的单集。</string>
     <string name="brink_inbox_expected_releases">预计发布</string>
-    <string name="brink_inbox_expected_today">预计今天</string>
-    <string name="brink_inbox_expected_tomorrow">预计明天</string>
     <string name="brink_inbox_released_today">今天发布</string>
-    <string name="brink_iphone_backup_confirm">导入这个iPhone库？</string>
-    <string name="brink_iphone_backup_detail">选择 iPhone 版 Brink 导出的 .brinkbackup 文件。</string>
-    <string name="brink_iphone_backup_import">导入iPhone备份</string>
-    <string name="brink_iphone_backup_reading">正在阅读 iPhone 备份...</string>
-    <string name="brink_iphone_backup_summary">此备份包含 %1$d 个节目、%2$d 个剧集、%3$d 个播放列表和 %4$d 个书签。导入的项目将添加到您当前的库中。可以再次下载音频文件。</string>
-    <string name="brink_iphone_transfer_check">检查iPhone库</string>
+    <string name="brink_iphone_backup_confirm">要导入这个 iPhone 资料库吗？</string>
+    <string name="brink_iphone_backup_import">导入 iPhone 备份</string>
+    <string name="brink_iphone_backup_reading">正在读取 iPhone 备份…</string>
+    <string name="brink_iphone_backup_summary">"节目  %1$d   ·   单集  %2$d\n播放列表  %3$d   ·   书签  %4$d\n\n导入的项目将添加到您当前的资料库中。音频文件可以重新下载。"</string>
     <string name="brink_iphone_transfer_import">从 iPhone 导入</string>
     <string name="brink_iphone_transfer_missing">请在 iPhone 上打开“App 设置”→“导入与导出”→“Move to Android”以保存资料库文件。将文件复制到这部手机，然后在这里选择。</string>
-    <string name="brink_iphone_transfer_unavailable">Brink 无法检查您的 iPhone 库。在线时重试。</string>
+    <string name="brink_iphone_transfer_unavailable">Brink 无法查找您的 iPhone 资料库。请在联网后重试。</string>
     <string name="brink_label_add_at">在 %1$s 处添加</string>
     <string name="brink_label_archive_all">全部存档 (%1$d)</string>
     <string name="brink_label_archive_episodes">存档 %1$d 集？</string>
@@ -226,12 +199,8 @@
     <string name="brink_label_delete">删除%1$s？</string>
     <string name="brink_bookmark_delete_title">要删除此书签吗？</string>
     <string name="brink_label_downloaded">%1$d已下载</string>
-    <string name="brink_label_episode_artwork">剧集封面：%1$s</string>
-    <string name="brink_label_episodes">%1$d 集</string>
-    <string name="brink_label_episodes_2">%1$s 集</string>
     <string name="brink_label_filters">过滤器</string>
     <string name="brink_label_group">分组</string>
-    <string name="brink_label_hide_played">隐藏已播放</string>
     <string name="brink_label_hide_show_from_inbox">隐藏收件箱中的节目</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s 未下载。流媒体使用移动数据。</string>
     <string name="brink_label_length_genre_filters">长度和类型过滤器</string>
@@ -241,13 +210,9 @@
     <string name="brink_label_load_more_of">加载更多·%1$d / %2$d</string>
     <string name="brink_label_load_more_of_shown">加载更多 · 已显示 %1$d / %2$d</string>
     <string name="brink_label_load_more_releases_of">加载更多新发布 · %1$d / %2$s</string>
-    <string name="brink_label_min">%1$s 分钟</string>
     <string name="brink_label_move_to_bottom">移至底部</string>
     <string name="brink_label_move_to_top">移至顶部</string>
     <string name="brink_label_new">新的</string>
-    <string name="brink_label_of_checked_followed_unavailable">%2$d 的 %1$d 已检查 · %3$d 已关注 · %4$d 不可用</string>
-    <string name="brink_label_page">页码 %1$d</string>
-    <string name="brink_label_played_inactive">已播放：%1$s · 不活动：%2$s</string>
     <string name="brink_label_podcast_import">播客导入</string>
     <string name="brink_label_preview_of_the_first_episodes">前 %1$d 集预览</string>
     <string name="brink_label_releases_from">发布自</string>
@@ -255,30 +220,24 @@
     <string name="brink_label_remove_from">从 %1$s 中删除</string>
     <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">移除最多 %1$d 个所选剧集的离线副本。正在播放或在待播清单中的副本会保留。剧集和保存的时刻仍保留在您的资料库中。</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">删除 %1$d 等待剧集。正在播放的剧集会继续播放，您可以从队列历史记录中恢复列表。</string>
-    <string name="brink_label_rows">行数</string>
     <string name="brink_label_saved_at">保存于%1$s</string>
     <string name="brink_label_saved_moments">%1$d 保存的时刻</string>
-    <string name="brink_label_seconds">%1$s – %2$s · %3$s 秒</string>
     <string name="brink_label_select_episodes">选择剧集</string>
     <string name="brink_label_selected">%1$d 已选择</string>
-    <string name="brink_label_share_podcasts">分享 %1$d 播客</string>
     <string name="brink_label_show">展示</string>
-    <string name="brink_label_shuffle_up_next">随机排列待播清单</string>
+    <string name="brink_label_shuffle_up_next">始终随机播放待播清单</string>
     <string name="brink_label_sort">排序</string>
     <string name="brink_label_stop_import">停止导入</string>
     <string name="brink_label_unhide">取消隐藏</string>
     <string name="brink_label_use_mobile_data">使用移动数据</string>
     <string name="brink_library_add_shows">编辑文件夹以选择此处显示的播客。</string>
-    <string name="brink_library_add_suggested">添加建议文件夹</string>
     <string name="brink_library_badge_latest">新剧集</string>
     <string name="brink_library_badge_unfinished">未完成剧集：%1$s</string>
     <string name="brink_library_badge_unplayed">未播放剧集：%1$s</string>
     <string name="brink_library_caught_up">全部都追上了</string>
     <string name="brink_library_caught_up_detail">当他们有新的剧集时，节目就会回来。</string>
     <string name="brink_library_compact_grid">紧凑网格</string>
-    <string name="brink_library_create_all_folders">创建所有%1$d</string>
     <string name="brink_library_create_folder">创建文件夹</string>
-    <string name="brink_library_create_group">将您关注的播客分组到一个文件夹中。</string>
     <string name="brink_library_default_view">默认视图</string>
     <string name="brink_library_delete_named_folder">删除“%1$s”？</string>
     <string name="brink_library_display_options">播客布局、排序和徽章选项</string>
@@ -296,30 +255,25 @@
     <string name="brink_library_no_folders">还没有文件夹</string>
     <string name="brink_library_no_follows">没有关注的节目</string>
     <string name="brink_library_no_matches">没有匹配项</string>
-    <string name="brink_library_no_suggestions">没有新文件夹建议</string>
     <string name="brink_library_reorder_folders">重新排序文件夹</string>
     <string name="brink_library_reorder_shows">重新排序节目</string>
-    <string name="brink_library_search_empty">没有与“%1$s”匹配的已关注节目或文件夹。</string>
     <string name="brink_library_selected">已选择</string>
     <string name="brink_library_share_shows">分享节目</string>
     <string name="brink_library_show_played">显示已播放的节目</string>
     <string name="brink_library_sort_by">排序方式</string>
-    <string name="brink_library_suggestions_empty">当未放入文件夹的节目属于同一类别时，会显示建议。</string>
     <string name="brink_library_your_podcasts">你的播客</string>
-    <string name="brink_link_accounts">关联 Apple 和 Google 帐户</string>
-    <string name="brink_link_already_linked">其中一个帐户已有资料库关联。请先断开该关联，再选择其他帐户。</string>
-    <string name="brink_link_apple_account">Apple 账户</string>
+    <string name="brink_link_accounts">关联 Apple 和 Google 账户</string>
+    <string name="brink_link_already_linked">其中一个账户已关联资料库。请先断开该关联，再选择其他账户。</string>
     <string name="brink_link_apple_signed_in">已通过 Apple 登录</string>
-    <string name="brink_link_checking_apple">正在检查 Apple 登录...</string>
-    <string name="brink_link_disconnect">断开库链接</string>
-    <string name="brink_link_disconnect_detail">Android和iPhone将停止共享更改。您保存的库和备份仍然可用。</string>
-    <string name="brink_link_open_iphone">帐户已关联。在 iPhone 上，打开 Brink 帐户设置并选择与 Android 同步。</string>
-    <string name="brink_link_sign_in_both">登录 Google 和 Apple，与 iPhone 共享您的 Brink 库。</string>
-    <string name="brink_link_title">与iPhone同步</string>
+    <string name="brink_link_disconnect">断开资料库关联</string>
+    <string name="brink_link_disconnect_detail">Android 和 iPhone 将停止同步更改。您保存的资料库和备份仍然可用。</string>
+    <string name="brink_link_open_iphone">账户已关联。请在 iPhone 上打开 Brink 的“账户”设置，然后选择“与 Android 同步”。</string>
+    <string name="brink_link_sign_in_both">登录 Google 和 Apple，即可与 iPhone 共享您的 Brink 资料库。</string>
+    <string name="brink_link_title">与 iPhone 同步</string>
     <string name="brink_link_unavailable">Brink 无法检查您的资料库关联。请在联网时重试。</string>
     <string name="brink_link_verify_apple">检查 Apple 登录情况</string>
     <string name="brink_local_network_allow">允许本地网络访问</string>
-    <string name="brink_local_network_description">连接到 Sonos 扬声器和托管在 Wi-Fi 上的播客。</string>
+    <string name="brink_local_network_description">连接托管在您 Wi-Fi 网络中的播客。</string>
     <string name="brink_nav_inbox">收件箱</string>
     <string name="brink_notification_refresh_channel">播客刷新</string>
     <string name="brink_notification_refresh_progress">已检查 %1$d / %2$d 个播客</string>
@@ -329,94 +283,85 @@
     <string name="brink_notification_reminder_title">是时候好好聆听一下了</string>
     <string name="brink_onboarding_brand">Brink</string>
     <string name="brink_onboarding_cancel">取消</string>
-    <string name="brink_onboarding_catalog_unavailable">Brink 找不到足够的节目。重新连接再试一次。</string>
-    <string name="brink_onboarding_choose">上传OPML文件</string>
-    <string name="brink_onboarding_choose_different">选择不同的文件</string>
+    <string name="brink_onboarding_choose">上传 OPML 文件</string>
+    <string name="brink_onboarding_choose_different">选择其他文件</string>
     <string name="brink_onboarding_clear_search">清除搜索</string>
-    <string name="brink_onboarding_continue_empty">继续而不关注</string>
-    <string name="brink_onboarding_continue_library">继续当前库</string>
+    <string name="brink_onboarding_continue_empty">不关注，直接继续</string>
+    <string name="brink_onboarding_continue_library">继续使用当前资料库</string>
     <string name="brink_onboarding_dismiss">关闭</string>
-    <string name="brink_onboarding_done">完毕</string>
-    <string name="brink_onboarding_error">出了点问题。再试一次。</string>
+    <string name="brink_onboarding_error">出了点问题。请重试。</string>
     <string name="brink_onboarding_following">已关注</string>
     <string name="brink_onboarding_google">使用 Google 登录</string>
-    <string name="brink_onboarding_guest">继续以访客身份</string>
-    <string name="brink_onboarding_import_action">导入</string>
+    <string name="brink_onboarding_guest">以访客身份继续</string>
     <string name="brink_onboarding_import_detail">导入您已在 Pocket Casts 和其他播客应用中关注的播客。</string>
-    <string name="brink_onboarding_import_progress">%2$d 中的 %1$d 已检查</string>
+    <string name="brink_onboarding_import_progress">已检查 %1$d/%2$d 个</string>
     <string name="brink_onboarding_import_skip">暂时跳过</string>
     <string name="brink_onboarding_import_summary">已关注 %1$d 个 · 之前已关注 %2$d 个 · %3$d 个不可用</string>
-    <string name="brink_onboarding_import_title">将您的节目带到 Brink</string>
-    <string name="brink_onboarding_importing">正在导入播客...</string>
+    <string name="brink_onboarding_import_title">将您的节目迁移到 Brink</string>
+    <string name="brink_onboarding_importing">正在导入播客…</string>
     <string name="brink_onboarding_intro_detail">Brink 可帮助您更好地聆听、用笔记保存重要时刻，并根据您的兴趣发现接下来要播放的内容。</string>
     <string name="brink_onboarding_intro_title">播客，尽在一处。</string>
-    <string name="brink_onboarding_no_feeds_saved">有些播客无法关注。再试一次或选择其他节目。</string>
+    <string name="brink_onboarding_no_feeds_saved">部分播客无法关注。请重试，或选择其他节目。</string>
     <string name="brink_onboarding_opml_card_detail">选择从 Pocket Casts 导出的订阅文件。</string>
     <string name="brink_onboarding_opml_help">如何获取 OPML 文件？</string>
     <string name="brink_onboarding_opml_help_footnote">OPML 文件会导入您关注的节目。已播放的剧集和收听位置不会一并导入。</string>
     <string name="brink_onboarding_opml_help_title">导出 OPML 文件</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
-    <string name="brink_onboarding_pocket_opml">点击导入和导出 OPML。</string>
-    <string name="brink_onboarding_pocket_profile">打开 Pocket Casts 并点击个人资料。</string>
-    <string name="brink_onboarding_pocket_return">返回Brink并点击上传OPML文件。</string>
-    <string name="brink_onboarding_pocket_save">选择保存文件并将 OPML 文件保留在您的设备上。</string>
-    <string name="brink_onboarding_pocket_settings">点击设置齿轮。</string>
+    <string name="brink_onboarding_pocket_opml">点按“导入和导出 OPML”。</string>
+    <string name="brink_onboarding_pocket_profile">打开 Pocket Casts，然后点按“个人资料”。</string>
+    <string name="brink_onboarding_pocket_return">返回 Brink，然后点按“上传 OPML 文件”。</string>
+    <string name="brink_onboarding_pocket_save">选择“保存文件”，将 OPML 文件保存在您的设备上。</string>
+    <string name="brink_onboarding_pocket_settings">点按设置齿轮图标。</string>
     <string name="brink_onboarding_reading">正在读取订阅…</string>
     <string name="brink_onboarding_replay_detail">选择您的兴趣并查找要关注的新播客。</string>
     <string name="brink_onboarding_results">搜索结果</string>
-    <string name="brink_onboarding_retry">再试一次</string>
+    <string name="brink_onboarding_retry">重试</string>
     <string name="brink_onboarding_return_to_picks">返回播客精选</string>
     <string name="brink_onboarding_review">查看订阅</string>
-    <string name="brink_onboarding_saving">保存您的选择...</string>
-    <string name="brink_onboarding_screenshot_card_detail">从 Pocket Casts 库的屏幕截图中查找节目。</string>
+    <string name="brink_onboarding_screenshot_card_detail">从 Pocket Casts 资料库的屏幕截图中查找节目。</string>
     <string name="brink_onboarding_screenshot_choose">选择屏幕截图</string>
-    <string name="brink_onboarding_screenshot_choose_again">选择不同的截图</string>
+    <string name="brink_onboarding_screenshot_choose_again">选择其他屏幕截图</string>
     <string name="brink_onboarding_screenshot_heading">从屏幕截图导入</string>
-    <string name="brink_onboarding_screenshot_instructions">选择您的 Pocket Casts 库的屏幕截图。 Brink 查找它可以读取的节目标题。</string>
-    <string name="brink_onboarding_screenshot_no_matches">没有匹配的节目。尝试使用可见的完整节目名称的屏幕截图。</string>
-    <string name="brink_onboarding_screenshot_read_as">读作 %1$s</string>
-    <string name="brink_onboarding_screenshot_read_failed">Brink 无法读取这些屏幕截图。选择不同的图像并重试。</string>
+    <string name="brink_onboarding_screenshot_instructions">选择您的 Pocket Casts 资料库屏幕截图。Brink 会查找它能识别的节目名称。</string>
+    <string name="brink_onboarding_screenshot_no_matches">没有匹配的节目。请使用能完整显示节目名称的屏幕截图重试。</string>
+    <string name="brink_onboarding_screenshot_read_as">识别为 %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink 无法读取这些屏幕截图。请选择其他图片后重试。</string>
     <string name="brink_onboarding_screenshot_review">查看匹配结果</string>
     <string name="brink_onboarding_screenshot_review_detail">选择您想要关注的节目。</string>
-    <string name="brink_onboarding_screenshot_scanning">正在寻找播客名称...</string>
-    <string name="brink_onboarding_screenshot_tip_library">在 Pocket Casts 中，打开播客，点击三点菜单，然后选择“布局”下的“列表”。</string>
-    <string name="brink_onboarding_screenshot_tip_names">保持节目名称完全可见。您最多可以选择 10 张屏幕截图。</string>
-    <string name="brink_onboarding_screenshot_tip_privacy">Brink 读取该设备上的图像并使用可能的节目名称进行目录搜索。</string>
+    <string name="brink_onboarding_screenshot_scanning">正在查找播客名称…</string>
+    <string name="brink_onboarding_screenshot_tip_library">在 Pocket Casts 中打开“播客”，点按三点菜单，然后选择“布局”下的“列表”。</string>
+    <string name="brink_onboarding_screenshot_tip_names">请确保节目名称完整可见。您最多可以选择 10 张屏幕截图。</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink 会在此设备上读取图片，并用识别出的节目名称在目录中搜索。</string>
     <string name="brink_onboarding_screenshot_tip_review">查看匹配结果并选择要关注的节目。</string>
-    <string name="brink_onboarding_screenshot_title">上传截图</string>
-    <string name="brink_onboarding_screenshot_unavailable">播客搜索不可用。重新连接并重试。</string>
+    <string name="brink_onboarding_screenshot_title">上传屏幕截图</string>
+    <string name="brink_onboarding_screenshot_unavailable">播客搜索不可用。请重新联网后重试。</string>
     <string name="brink_onboarding_search">搜索播客</string>
-    <string name="brink_onboarding_search_empty">未找到播客。尝试另一个搜索。</string>
     <string name="brink_onboarding_see_all">查看全部</string>
-    <string name="brink_onboarding_setup">设置您的播客</string>
-    <string name="brink_onboarding_signing_in">正在登录...</string>
-    <string name="brink_onboarding_start">开始聆听</string>
+    <string name="brink_onboarding_setup">正在设置您的播客</string>
+    <string name="brink_onboarding_signing_in">正在登录…</string>
+    <string name="brink_onboarding_start">开始收听</string>
     <string name="brink_onboarding_suggestions">选择要关注的播客</string>
-    <string name="brink_onboarding_suggestions_detail">关注几个节目即可开始。您的动态内容会以这些节目为基础不断丰富。</string>
-    <string name="brink_onboarding_follow_requirement">至少关注 %1$d 个播客即可完成 Brink 设置。</string>
+    <string name="brink_onboarding_suggestions_detail">关注您喜欢的任何节目。新单集会显示在收件箱中。</string>
     <string name="brink_onboarding_follow_progress">%1$d/%2$d 个播客</string>
-    <string name="brink_onboarding_tap_to_continue">点击任意位置继续</string>
     <string name="brink_onboarding_top_chart">%1$s 热门</string>
-    <string name="brink_onboarding_topics">选择你所爱的</string>
-    <string name="brink_onboarding_topics_detail">点击符合您兴趣的主题。Brink 会在您收听时不断学习。</string>
+    <string name="brink_onboarding_topics">选择您喜爱的内容</string>
+    <string name="brink_onboarding_topics_detail">选择任意主题以获取节目推荐。您可以在“设置”中更改兴趣。</string>
     <string name="brink_open_show">打开节目</string>
     <string name="brink_playback_audio">速度和声音</string>
-    <string name="brink_playback_autoplay">待播清单播完后继续播放</string>
+    <string name="brink_playback_autoplay">待播清单结束后继续播放</string>
     <string name="brink_playback_custom_audio">自定义速度和声音</string>
-    <string name="brink_playback_custom_skip">自定义跳过按钮</string>
-    <string name="brink_playback_defaults_summary">由遵循应用程序默认设置的播客使用。</string>
+    <string name="brink_playback_custom_skip">自定义快进/快退按钮</string>
+    <string name="brink_playback_defaults_summary">适用于沿用应用默认设置的播客。</string>
     <string name="brink_playback_episode_boundaries">每集内</string>
-    <string name="brink_playback_interruptions">打扰</string>
-    <string name="brink_playback_notifications">当通知播放时</string>
+    <string name="brink_playback_interruptions">中断</string>
+    <string name="brink_playback_notifications">播放通知提示音时</string>
     <string name="brink_playback_player_display">播放器显示</string>
-    <string name="brink_playback_podcast_scope">这个播客</string>
-    <string name="brink_playback_resume">暂停后快退</string>
-    <string name="brink_playback_resume_help">暂停 5 分钟或更长时间后重播一段音频。</string>
+    <string name="brink_playback_podcast_scope">此播客</string>
     <string name="brink_playback_resume_rewind">恢复时快退</string>
     <string name="brink_playback_seconds">%1$d 秒</string>
-    <string name="brink_playback_start_resume">启动和恢复</string>
-    <string name="brink_playback_using_audio_defaults">使用应用程序的速度、静音修剪和语音增强。</string>
-    <string name="brink_playback_using_skip_defaults">应用程序默认值：后退 %1$d 秒，前进 %2$d 秒。</string>
+    <string name="brink_playback_start_resume">开始和继续播放</string>
+    <string name="brink_playback_using_audio_defaults">使用应用的播放速度、缩短静音和人声增强设置。</string>
+    <string name="brink_playback_using_skip_defaults">应用默认值：快退 %1$d 秒，快进 %2$d 秒。</string>
     <string name="brink_player_classic">经典的</string>
     <string name="brink_player_classic_description">导航栏上方浮动的迷你播放器。</string>
     <string name="brink_player_episode_notes">剧集笔记</string>
@@ -430,44 +375,43 @@
     <string name="brink_player_speed_description">播放速度，%1$s 倍</string>
     <string name="brink_player_strip">播放器条</string>
     <string name="brink_player_strip_description">以紧凑的纵向布局停靠在导航栏下方。</string>
-    <string name="brink_podcast_settings_alerts">新剧集提醒</string>
-    <string name="brink_podcast_settings_archive_rules">要存档哪些剧集</string>
-    <string name="brink_podcast_settings_archive_summary">隐藏已播放或较旧的剧集</string>
-    <string name="brink_podcast_settings_custom_list">自定义剧集列表</string>
-    <string name="brink_podcast_settings_display_summary">对剧集进行排序和分组</string>
-    <string name="brink_podcast_settings_downloads_summary">自动下载和剧集限制</string>
-    <string name="brink_podcast_settings_episode_list">剧集列表</string>
-    <string name="brink_podcast_settings_list_defaults">应用程序默认值：%1$s·%2$s</string>
+    <string name="brink_podcast_settings_alerts">新单集提醒</string>
+    <string name="brink_podcast_settings_archive_rules">要归档哪些单集</string>
+    <string name="brink_podcast_settings_archive_summary">隐藏已播放或较早的单集</string>
+    <string name="brink_podcast_settings_custom_list">自定义单集列表</string>
+    <string name="brink_podcast_settings_display_summary">对单集进行排序和分组</string>
+    <string name="brink_podcast_settings_downloads_summary">自动下载和单集数量上限</string>
+    <string name="brink_podcast_settings_episode_list">单集列表</string>
+    <string name="brink_podcast_settings_list_defaults">应用默认值：%1$s · %2$s</string>
     <string name="brink_podcast_settings_pin">添加播客快捷方式</string>
     <string name="brink_podcast_settings_pin_summary">从主屏幕打开此播客</string>
-    <string name="brink_podcast_settings_playback_summary">速度、声音和跳跃</string>
-    <string name="brink_podcast_settings_playlists_summary">将此播客包含在智能播放列表中</string>
+    <string name="brink_podcast_settings_playback_summary">速度、声音和跳过设置</string>
+    <string name="brink_podcast_settings_playlists_summary">在智能播放列表中包含此播客</string>
     <string name="brink_podcast_settings_priority">在首页优先显示</string>
-    <string name="brink_podcast_settings_queue_summary">将新剧集添加到待播清单</string>
+    <string name="brink_podcast_settings_queue_summary">将新单集添加到待播清单</string>
     <string name="brink_podcast_settings_sort_group">排序和分组</string>
     <string name="brink_podcast_settings_title">播客设置</string>
     <string name="brink_preview_show">预览节目</string>
     <string name="brink_profile_choose_photo">选择照片</string>
     <string name="brink_profile_edit_photo">编辑个人资料照片</string>
     <string name="brink_profile_listened_for">您已收听</string>
-    <string name="brink_profile_photo_failed">无法保存您的个人资料照片。使用您图库中的照片重试。</string>
-    <string name="brink_profile_photo_picker_failed">照片选择器无法打开。再试一次。</string>
-    <string name="brink_profile_remove_photo">删除照片</string>
+    <string name="brink_profile_photo_failed">无法保存您的个人资料照片。请从图库中选择照片重试。</string>
+    <string name="brink_profile_photo_picker_failed">无法打开照片选择器。请重试。</string>
+    <string name="brink_profile_remove_photo">移除照片</string>
     <string name="brink_profile_system_notifications">系统通知</string>
     <string name="brink_profile_backup_account_detail">管理备份并浏览已保存的版本。</string>
-    <string name="brink_account_delete">删除帐户</string>
-    <string name="brink_account_delete_detail">永久删除您的 Brink 帐户及其数据</string>
-    <string name="brink_account_delete_title">要删除您的 Brink 帐户吗？</string>
-    <string name="brink_account_delete_body">Brink 会永久删除该帐户以及 Brink 服务器上为该帐户保存的内容：您已同步的资料库、收听进度、与 iPhone 资料库的关联以及登录会话。此操作无法撤消。</string>
+    <string name="brink_account_delete">删除账户</string>
+    <string name="brink_account_delete_detail">永久删除您的 Brink 账户及其数据</string>
+    <string name="brink_account_delete_title">要删除您的 Brink 账户吗？</string>
+    <string name="brink_account_delete_body">Brink 会永久删除该账户以及 Brink 服务器上为其保存的内容：您已同步的资料库、收听进度、iPhone 资料库关联以及登录信息。此操作无法撤销。</string>
     <string name="brink_account_delete_kept">此手机上的资料库和您 Google Drive 中的备份会保留。Google Play 订阅不会被取消；请在 Google Play 中管理。</string>
-    <string name="brink_account_delete_google">Google 帐户 %1$s</string>
-    <string name="brink_account_delete_apple">“使用 Apple 登录”帐户</string>
-    <string name="brink_account_delete_apple_detail">iPhone 上的 Brink 也使用此帐户。删除后，该帐户在 iPhone 上也会被删除。</string>
-    <string name="brink_account_deleted">您的 Brink 帐户已删除。您已在此手机上登出。</string>
-    <string name="brink_account_delete_pending">已请求删除。Brink 正在移除您的其余数据，您已在此手机上登出。</string>
-    <string name="brink_account_delete_sign_in_again">Brink 无法确认您的登录状态。请重新登录，然后删除帐户。</string>
-    <string name="brink_account_delete_failed">Brink 无法删除您的帐户。请检查网络连接，然后重试。</string>
-    <string name="brink_profile_theme">明暗模式</string>
+    <string name="brink_account_delete_google">Google 账号 %1$s</string>
+    <string name="brink_account_delete_apple">通过 Apple 登录的账户</string>
+    <string name="brink_account_delete_apple_detail">iPhone 上的 Brink 也使用此账户。删除后，该账户在 iPhone 上也会被删除。</string>
+    <string name="brink_account_deleted">您的 Brink 账户已删除。您已在此手机上退出登录。</string>
+    <string name="brink_account_delete_pending">已请求删除。Brink 正在移除您的其余数据，您已在此手机上退出登录。</string>
+    <string name="brink_account_delete_sign_in_again">Brink 无法确认您的登录状态。请重新登录，然后删除账户。</string>
+    <string name="brink_account_delete_failed">Brink 无法删除您的账户。请检查网络连接，然后重试。</string>
     <string name="brink_profile_view_stats">查看收听统计数据</string>
     <string name="brink_publisher_ad_skip">跳过发布商标记的广告</string>
     <string name="brink_publisher_ad_undo">撤消广告跳过</string>
@@ -475,23 +419,23 @@
     <string name="brink_publisher_ad_auto_help">跳过发布商标记为广告的章节。未标记的广告仍会播放。</string>
     <string name="brink_publisher_ad_skipped">已跳过发布商标记的广告</string>
     <string name="brink_queue_hide_search">隐藏搜索</string>
-    <string name="brink_queue_history_add_missing">添加缺失的剧集</string>
+    <string name="brink_queue_history_add_missing">添加缺失的单集</string>
     <string name="brink_queue_history_replace">替换待播清单</string>
-    <string name="brink_queue_history_replace_description">保存的剧集将取代等待的剧集。您正在播放的剧集将保留在原处。</string>
-    <string name="brink_queue_history_replace_title">要替换您的待播清单吗？</string>
+    <string name="brink_queue_history_replace_description">保存的单集将替换等待播放的单集。正在播放的单集会保留在原位。</string>
+    <string name="brink_queue_history_replace_title">要替换待播清单吗？</string>
     <string name="brink_queue_open_inbox">打开收件箱</string>
-    <string name="brink_queue_play_time">播放·%1$s</string>
+    <string name="brink_queue_play_time">播放 · %1$s</string>
     <string name="brink_queue_row_time_left">剩余 %1$s</string>
     <string name="brink_queue_search">搜索待播清单</string>
     <string name="brink_queue_search_count">%2$d 集中有 %1$d 集匹配</string>
     <string name="brink_queue_search_failed">无法搜索待播清单</string>
-    <string name="brink_queue_search_hint">节目、剧集或注释</string>
+    <string name="brink_queue_search_hint">搜索待播清单</string>
     <string name="brink_queue_searching">正在搜索待播清单…</string>
-    <string name="brink_queue_time_known">%1$s·%2$s已知</string>
+    <string name="brink_queue_time_known">%1$s · 已知 %2$s</string>
     <string name="brink_queue_time_left">%1$s · 剩余 %2$s</string>
     <string name="brink_search_bookmarks">搜索书签</string>
     <string name="brink_search_collection">搜索剧集</string>
-    <string name="brink_search_downloads">搜索下载</string>
+    <string name="brink_search_downloads">搜索下载内容</string>
     <string name="brink_search_languages">搜索语言</string>
     <string name="brink_search_settings">搜索设置</string>
     <string name="brink_select_shown">选择显示的项目</string>
@@ -499,11 +443,11 @@
     <string name="brink_settings_update_preferences">更新偏好设置</string>
     <string name="brink_show_listened">已收听 %1$s / %2$s</string>
     <string name="brink_show_listened_unknown_duration">已收听 %1$s</string>
-    <string name="brink_sleep_timer_notification">Brink睡眠计时器</string>
+    <string name="brink_sleep_timer_notification">Brink 睡眠定时器</string>
     <string name="brink_sleep_timer_remaining">剩余时间</string>
-    <string name="brink_stats_all_time">所有时间</string>
+    <string name="brink_stats_all_time">全部时间</string>
     <string name="brink_stats_load_failed">无法加载收听统计数据。</string>
-    <string name="brink_stats_since">自从%1$s</string>
+    <string name="brink_stats_since">自 %1$s 起</string>
     <string name="brink_stats_this_year">今年</string>
     <string name="brink_strip_loading">加载播放</string>
     <string name="brink_strip_more_actions">更多播放动作</string>
@@ -515,277 +459,210 @@
     <string name="brink_sync_checking">正在 Google Drive 中查找您的资料库…</string>
     <string name="brink_sync_continue_offline">Brink 检查期间继续使用</string>
     <string name="brink_sync_recovery_waiting">正在等待资料库准备好恢复</string>
-    <string name="brink_sync_recovery_review">在此 Google 帐户中找到了备份</string>
+    <string name="brink_sync_recovery_review">在此 Google 账号中找到了备份</string>
     <string name="brink_sync_recovery_permission">允许访问 Google Drive 以查找您的 Brink 备份</string>
     <string name="brink_sync_recovery_failed">Brink 无法检查备份。您的资料库仍安全保存在此手机上。</string>
     <string name="brink_sync_recovery_retry">查找备份</string>
     <string name="brink_sync_failed">Google 同步未能完成。您的本地资料库已保存在此手机上。</string>
-    <string name="brink_sync_no_backup">此 Google 帐户中还没有已保存的库</string>
+    <string name="brink_sync_no_backup">此 Google 账号中还没有已保存的资料库</string>
     <string name="brink_sync_now">立即同步</string>
-    <string name="brink_sync_off">Google 库同步已关闭</string>
+    <string name="brink_sync_off">Google 资料库同步已关闭</string>
     <string name="brink_sync_reconnect">重新登录以恢复 Google 同步</string>
     <string name="brink_sync_restored">已从 Google Drive 恢复资料库</string>
-    <string name="brink_sync_saved">库已同步</string>
+    <string name="brink_sync_saved">资料库已同步</string>
     <string name="brink_sync_title">Google 资料库同步</string>
     <string name="brink_sync_waiting">有更改等待同步</string>
-    <string name="brink_sync_wifi">等待 Wi-Fi 同步您的资料库</string>
-    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
-    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 天前</string>
-    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">属于你自己的收藏</string>
-    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink 检查播客时的安静通知。需要允许通知。</string>
+    <string name="brink_sync_wifi">正在等待 Wi-Fi 以同步您的资料库</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink 检查播客时显示一条静默通知。需要允许通知。</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">一个节目只能放在一个文件夹中。</string>
     <string name="brink_ui_about_4efca0" formatted="false">关于</string>
-    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">考虑播放器剩余时间中的播放速度</string>
-    <string name="brink_ui_actions_ff8059" formatted="false">行动</string>
-    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">添加书签以返回其确切时间戳或保存注释。</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">从剧集菜单中将剧集添加到待播清单。</string>
-    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">添加所选播客今后发布的剧集。启用规则时不会添加现有剧集。</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">播放器的剩余时间按播放速度计算</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">操作</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">添加书签，即可回到确切的时间点或保存笔记。</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">在单集上选择“插播”或“最后播放”即可将其放到这里。</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">添加所选播客今后发布的单集。启用规则时不会添加现有单集。</string>
     <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">将导入的文件添加到待播清单</string>
-    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">添加新剧集</string>
-    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">添加播放控件并直接路由到您的资料库。</string>
-    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">将节目添加到主屏幕</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">添加新单集</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">添加播放控件和直达资料库的入口。</string>
     <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">添加到待播清单末尾</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">添加到播放列表</string>
-    <string name="brink_ui_add_to_queue_34b25c" formatted="false">添加到队列</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">最后播放</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">调整剩余时间</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">高级</string>
     <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 小时后。保留手动副本、喜欢的项目、书签和待播清单。</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 小时后。保留手动下载、喜欢的项目、书签和待播清单中的剧集。</string>
     <string name="brink_ui_all_a52ace" formatted="false">全部</string>
-    <string name="brink_ui_all_followed_shows_de3968" formatted="false">所有关注的节目</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">所有已关注的节目</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">所有播客</string>
-    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">允许自动存档以包含您喜欢的剧集</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">允许自动归档包括您喜欢的单集</string>
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">允许后台下载规则</string>
-    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">已经在使用 Brink？恢复您的资料库</string>
-    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">更改默认值时还会重置自定义剧集列表设置</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">更改默认值时，同时重置自定义单集列表设置</string>
     <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">始终以深色显示待播清单</string>
-    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">不选择任何节目即包括所有已关注的节目。</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">此手机上的可选提醒；Android 电池管理可能会延迟提醒送达。</string>
-    <string name="brink_ui_any_folder_2d5692" formatted="false">任何文件夹</string>
-    <string name="brink_ui_app_0d04bf" formatted="false">应用程序</string>
-    <string name="brink_ui_app_icon_56244b" formatted="false">应用程序图标</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">任意文件夹</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">应用图标</string>
     <string name="brink_ui_app_language_b8352b" formatted="false">应用语言</string>
-    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">应用程序版本、设备、设置和最近的应用程序日志。没有播客或收听历史记录。</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">应用版本、设备、设置和最近的应用日志。不包含播客或收听历史记录。</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">外观</string>
-    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">应用于没有自定义设置的播客</string>
     <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">适用于自动下载</string>
     <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">适用于新的手动下载</string>
-    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">适用于媒体通知、锁定屏幕和Android Auto。</string>
-    <string name="brink_ui_apply_31e392" formatted="false">应用</string>
-    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">将更改应用到</string>
-    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">适用于现有播客</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">适用于媒体通知、锁屏和 Android Auto。</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">应用于现有播客</string>
     <string name="brink_ui_archive_534112" formatted="false">归档…</string>
     <string name="brink_ui_archive_66f480" formatted="false">归档</string>
-    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">存档所有播放过的剧集...</string>
-    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">归档和保留</string>
-    <string name="brink_ui_archive_episode_c9b729" formatted="false">存档剧集？</string>
-    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">存档隐藏剧集并删除离线副本。聆听历史记录和保存的时刻会保留下来。</string>
-    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">存档非活动剧集</string>
-    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">存档已播放剧集</string>
-    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">存档的剧集在您的源中隐藏。脱机副本和待处理队列条目被删除；收听历史记录、喜欢和书签均会保存。</string>
-    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">存档正在播放的剧集并播放下一集</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">调整自定义排序…</string>
-    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">图稿和播放控件</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">归档所有已播放的单集…</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">要归档单集吗？</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">归档会隐藏单集并删除离线副本。收听历史记录和保存的时刻会保留。</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">归档长期未播放的单集</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">归档已播放的单集</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">归档正在播放的单集并播放下一集</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">封面和播放控件</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">锁屏上的封面</string>
-    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">在播放未下载的剧集之前询问</string>
-    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">音频和视频剪辑在这部手机上生成，流式播放的剧集可能需要稍等片刻。</string>
-    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">音频效果</string>
-    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">音频在最后五秒内逐渐减弱。</string>
-    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">自动添加限制</string>
-    <string name="brink_ui_auto_archive_eca6b8" formatted="false">自动存档</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">播放未下载的单集前询问</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">音频和视频片段在此手机上生成，在线播放的单集可能需要稍等片刻。</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">自动添加上限</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">自动归档</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">自动下载</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">自动归档会保留当前剧集、待播清单和书签。恢复的剧集不受剧集数量上限影响。</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">自动备份使用不限流量的连接</string>
-    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">自动备份将停止。您现有的云备份和本地库将保留。</string>
-    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">每个节目的自动下载限制</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">自动备份将停止。您现有的云端备份和本地资料库会保留。</string>
     <string name="brink_ui_automatic_downloads_349326" formatted="false">自动下载</string>
-    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">仅在 Wi-Fi 上自动下载</string>
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">此手机上的 Google Drive 自动备份将停止。您在此处的资料库和 Google Drive 中的备份都会保留。</string>
-    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">自动播放列表下载</string>
-    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">无法加载自动队列设置。</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">自动规则会保留当前剧集、待播清单和书签。除非在上方启用，否则喜欢的剧集会被保留。取消归档会恢复显示，无需重新下载。</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">自动下载播放列表</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">无法加载自动待播清单设置。</string>
     <string name="brink_ui_automatic_up_next_2f8376" formatted="false">自动加入待播清单</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">自动加入待播清单的播客</string>
-    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">自动工作等待充足的电池和存储空间。 Android可能会延迟。流缓存是临时的；使用下载来保存离线副本。</string>
-    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">当您播放播客的某一集时自动关注该播客</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">播放某个播客的单集时自动关注该播客</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">自动播放</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">您关注的节目中可收听的新发布剧集。</string>
-    <string name="brink_ui_back_76900f" formatted="false">后退</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">返回播放器</string>
-    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">返回播放列表</string>
-    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">返回队列历史记录</string>
-    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">返回设置</string>
-    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">返回设置</string>
-    <string name="brink_ui_back_to_welcome_69855b" formatted="false">返回欢迎页</string>
+    <string name="brink_ui_back_76900f" formatted="false">返回</string>
     <string name="brink_ui_back_up_automatically_83f381" formatted="false">自动备份</string>
     <string name="brink_ui_back_up_now_02a284" formatted="false">立即备份</string>
     <string name="brink_ui_badges_185d8e" formatted="false">徽章</string>
-    <string name="brink_ui_bedtime_57f8d3" formatted="false">就寝时间</string>
-    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">资料库正在加载或恢复时，就寝时间控制不可用。</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">睡前定时</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">资料库正在加载或恢复时，无法使用睡前定时控件。</string>
     <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">书签确认音</string>
-    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">书签注释</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">书签笔记</string>
     <string name="brink_ui_bookmarks_96316f" formatted="false">书签</string>
-    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink 会将每个已保存的剧集重新下载到新位置并删除旧副本。在新副本下载完成前，剧集将以流式方式播放。</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink 会将每个已保存的单集重新下载到新位置，并删除旧副本。新副本下载完成前，这些单集将在线播放。</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink Android 版</string>
-    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink 没有帐户、广告、分析或跟踪。您的资料库、收听历史记录和统计数据都保留在这部手机上；</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink 保持黑、白、灰三色；色彩来自封面图。</string>
-    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink网站</string>
-    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">流式传输时缓存整个剧集</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink 网站</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">在线播放时缓存整个单集</string>
     <string name="brink_ui_cancel_19766e" formatted="false">取消</string>
-    <string name="brink_ui_cancel_episode_43d785" formatted="false">取消剧集</string>
-    <string name="brink_ui_caption_optional_a56653" formatted="false">标题（可选）</string>
-    <string name="brink_ui_card_and_video_format_a46170" formatted="false">卡和视频格式</string>
-    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">卡片、二维码或剪辑</string>
-    <string name="brink_ui_change_timer_0a3f68" formatted="false">改变定时器</string>
-    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">更改适用于此播客</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">取消单集</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">说明文字（可选）</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">卡片和视频格式</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">卡片、二维码或片段</string>
     <string name="brink_ui_chapters_983137" formatted="false">章节</string>
     <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">检查新剧集，用于提醒、自动加入待播清单和下载。打开节目时总会刷新该节目。</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">选择 Brink Android 备份</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">从资料库中选择一个合集。</string>
-    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">选择新的时长或结束</string>
-    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">选择预设或设置自定义倒计时。</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">选择文件夹</string>
-    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">选择就寝时间重新开始的方式。</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">选择播放器向后和向前跳转的幅度。</string>
-    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">选择此播客的时间间隔</string>
-    <string name="brink_ui_choose_opml_file_086551" formatted="false">选择OPML文件</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">选择 OPML 文件</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">选择播客</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">选择快捷方式及其顺序。其他快捷方式保留在“更多”中。</string>
-    <string name="brink_ui_choose_shows_0e0376" formatted="false">选择节目</string>
-    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">从节目设置中选择节目。当此限制更改时，将保留现有下载。</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">选择行内主按钮和队列中的第一个滑动操作。单独的“播放”和队列操作仍保留在“更多”中。</string>
-    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">在Android设置中选择新剧集的声音和振动</string>
-    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">选择主题以个性化发现</string>
-    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">最多选择 100 个播客。收件人可以导入此OPML文件；它包含提要链接并且没有收听历史记录。</string>
-    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">在新剧集通知上最多选择三个按钮。</string>
-    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">选择此播客今后发布的剧集显示在哪里。</string>
-    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">选择哪些智能播放列表包含该节目的剧集。</string>
-    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">清理已播放的自动下载</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">在 Android 设置中选择新单集的提示音和振动</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">为新单集通知选择最多三个按钮。</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">选择此播客今后发布的单集显示在哪里。</string>
     <string name="brink_ui_clear_83b12c" formatted="false">清除</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">全部清除</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">清除封面缓存</string>
-    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">清除书签搜索</string>
     <string name="brink_ui_clear_history_496121" formatted="false">清除历史记录</string>
-    <string name="brink_ui_clear_queue_history_1702de" formatted="false">清除队列历史记录</string>
-    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">清除队列历史记录？</string>
-    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">清除最近的搜索吗？</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">清除待播清单历史记录</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">要清除待播清单历史记录吗？</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">要清除最近的搜索记录吗？</string>
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">清除搜索</string>
-    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">清除流媒体缓存</string>
-    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">清除文字记录搜索</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">清除在线播放缓存</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">清除文字稿搜索</string>
     <string name="brink_ui_clear_up_next_c7598e" formatted="false">清空待播清单</string>
     <string name="brink_ui_clear_up_next_d4dec0" formatted="false">要清空待播清单吗？</string>
     <string name="brink_ui_close_bookmarks_da0800" formatted="false">关闭书签</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">关闭播放器</string>
     <string name="brink_ui_close_search_55656b" formatted="false">关闭搜索</string>
-    <string name="brink_ui_close_selection_737c4e" formatted="false">关闭选择</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">关闭节目书签</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">退出选择</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">颜色</string>
-    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">紧凑型播放器小部件</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">紧凑型播放器小组件</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">连接 Google Drive</string>
     <string name="brink_ui_continue_31fbef" formatted="false">继续</string>
     <string name="brink_ui_continue_listening_7d9d58" formatted="false">继续收听</string>
-    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">继续当前剧集</string>
-    <string name="brink_ui_continuous_playback_75efaf" formatted="false">连续播放</string>
-    <string name="brink_ui_create_475949" formatted="false">创造</string>
-    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">首先在库中创建一个文件夹。</string>
-    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">首先在库中创建手动播放列表。</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">继续收听当前单集</string>
+    <string name="brink_ui_create_475949" formatted="false">创建</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">请先在资料库中创建文件夹。</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">请先在资料库中创建手动播放列表。</string>
     <string name="brink_ui_create_and_add_1f0cce" formatted="false">创建并添加</string>
-    <string name="brink_ui_create_clip_6cc23f" formatted="false">创建剪辑</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">创建片段</string>
     <string name="brink_ui_current_chapter_50309f" formatted="false">当前章节</string>
-    <string name="brink_ui_current_episode_5e9ebc" formatted="false">当前剧集</string>
-    <string name="brink_ui_current_timer_9f9a34" formatted="false">当前定时器</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">当前单集</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">自定义媒体操作</string>
     <string name="brink_ui_custom_order_8c750b" formatted="false">自定义排序</string>
-    <string name="brink_ui_custom_playback_9b4675" formatted="false">自定义播放</string>
-    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">自定义跳过间隔</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">每日收听提醒</string>
-    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">更改后大约 15 分钟，加上每天，当 Android 允许后台工作时</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">更改后约 15 分钟，以及每天一次（在 Android 允许后台任务时）</string>
     <string name="brink_ui_dark_up_next_f0c399" formatted="false">深色待播清单</string>
-    <string name="brink_ui_data_usage_437c5e" formatted="false">数据使用情况</string>
-    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">按收听状态删除下载</string>
-    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">删除以下下载</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">数据用量</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">按收听状态删除下载内容</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">删除以下状态的下载内容</string>
     <string name="brink_ui_delete_e2d0a5" formatted="false">删除</string>
     <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">播放后删除文件</string>
     <string name="brink_ui_delete_folder_39f35f" formatted="false">删除文件夹</string>
-    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">删除这个文件吗？</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">要删除此文件吗？</string>
     <string name="brink_ui_device_language_1dd661" formatted="false">设备语言</string>
-    <string name="brink_ui_disconnect_acfc5b" formatted="false">断开</string>
-    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">断开连接 Google Drive</string>
-    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">断开连接Google Drive？</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">断开连接</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">断开与 Google Drive 的连接</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">要断开与 Google Drive 的连接吗？</string>
     <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">发现和搜索所用的地区</string>
-    <string name="brink_ui_display_34e108" formatted="false">展示</string>
-    <string name="brink_ui_done_11a676" formatted="false">完毕</string>
-    <string name="brink_ui_download_all_0e1635" formatted="false">下载全部...</string>
+    <string name="brink_ui_display_34e108" formatted="false">显示</string>
+    <string name="brink_ui_done_11a676" formatted="false">完成</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">全部下载…</string>
     <string name="brink_ui_download_d6eafe" formatted="false">下载</string>
-    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">关注后即可下载最新剧集</string>
-    <string name="brink_ui_download_limit_d9bd35" formatted="false">下载限制</string>
-    <string name="brink_ui_download_new_episodes_648c76" formatted="false">下载新剧集</string>
-    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">立即下载·允许移动数据</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">下载上限</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">下载新单集</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">自动下载播放列表</string>
-    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">再次下载播客和剧集插图</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">自动下载待播清单</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">重新下载播客和单集封面</string>
     <string name="brink_ui_download_up_next_ba42ff" formatted="false">下载待播清单</string>
-    <string name="brink_ui_download_when_following_89693a" formatted="false">关注后即可下载</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">下载</string>
-    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">移动数据下载</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">使用移动数据下载</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">下载快捷方式</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">时长</string>
     <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">按时长排序时会考虑已收听的时间。</string>
-    <string name="brink_ui_edit_name_308b88" formatted="false">编辑姓名</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">结束播放</string>
-    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">剧集动作</string>
-    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">剧集和章节结束时</string>
-    <string name="brink_ui_episode_details_8476bd" formatted="false">剧集详情</string>
-    <string name="brink_ui_episode_limit_a8e22c" formatted="false">剧集限制</string>
-    <string name="brink_ui_episode_link_e94fca" formatted="false">剧集链接</string>
-    <string name="brink_ui_episode_lists_ebb746" formatted="false">剧集列表</string>
-    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">剧集笔记</string>
-    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">无法加载剧集注释。您保存的库未更改。</string>
-    <string name="brink_ui_episode_row_button_a28a06" formatted="false">剧集行按钮</string>
-    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">剧集不可用</string>
-    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">该库中不提供剧集。您的时间戳和注释将被保留。</string>
-    <string name="brink_ui_episodes_83f972" formatted="false">剧集</string>
-    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">所有播客的剧集</string>
-    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">剧集会随着资料库的变化自动更新。</string>
-    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">选择剧集时展开播放器</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">单集操作</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">单集详情</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">单集数量上限</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">单集链接</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">单集列表</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">无法加载单集简介。您保存的资料库未受影响。</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">单集行按钮</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">单集不可用</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">单集</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">所有播客的单集</string>
     <string name="brink_ui_export_and_backup_7979b1" formatted="false">导出和备份</string>
     <string name="brink_ui_export_backup_file_41bb93" formatted="false">导出备份文件</string>
     <string name="brink_ui_feedback_aac77d" formatted="false">反馈</string>
-    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">在选择、播放和保存时刻时提供振动反馈</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">在选择、播放和保存时刻时振动</string>
     <string name="brink_ui_file_check_78d6ed" formatted="false">文件检查</string>
-    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">查找关注的播客</string>
-    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">查找已完成的文件并恢复离线链接</string>
-    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">在文字记录中查找</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">查找已关注的播客</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">查找已下载完成的文件并恢复离线链接</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">在文字稿中查找</string>
     <string name="brink_ui_find_podcasts_6701cc" formatted="false">查找播客</string>
-    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">查找已完成的播客文件并恢复其离线链接。音频保存在此设备上；没有下载或删除任何内容。</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">查找已下载完成的播客文件并恢复其离线链接。音频保留在此设备上；不会下载或删除任何内容。</string>
     <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">播完本集后播放待播清单中的下一集</string>
     <string name="brink_ui_fix_downloads_81b6c2" formatted="false">修复下载</string>
     <string name="brink_ui_folder_name_14d34e" formatted="false">文件夹名称</string>
     <string name="brink_ui_folders_c4d6bb" formatted="false">文件夹</string>
     <string name="brink_ui_follow_641d1e" formatted="false">关注</string>
-    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">关注播客即可在收件箱中查看其发布的内容。</string>
-    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">关注节目将其添加到此文件夹中。</string>
-    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">关注 RSS 源</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">关注播客即可在收件箱中查看其新单集。</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">关注节目后即可将其添加到此文件夹。</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">关注 RSS 订阅源</string>
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">关注导出的订阅文件中的每个播客</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">跟随播放</string>
     <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">关注您播放的节目</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">关注的节目、喜欢的项目、待播清单、播放列表、书签、收听进度、个人资料和偏好设置。音频下载和导入的音频文件保留在您的手机上。备份是存放在您 Google Drive 中的私人应用数据；它们不会与 iCloud 同步，也不会在设备之间合并更改。</string>
     <string name="brink_ui_following_344b42" formatted="false">已关注</string>
-    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">当该节目发布剧集时收到提醒</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">前往节目</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive 备份和便携式恢复文件</string>
     <string name="brink_ui_group_episodes_8c107f" formatted="false">对剧集进行分组</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">将属于同一类别、未放入文件夹的节目分组。在您创建文件夹之前不会有任何更改。</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">指南和联系方式</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">触觉反馈</string>
-    <string name="brink_ui_having_trouble_446322" formatted="false">有麻烦吗？</string>
-    <string name="brink_ui_headphone_controls_47293c" formatted="false">耳机控制</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">遇到问题？</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">耳机控件</string>
     <string name="brink_ui_help_b79cac" formatted="false">帮助</string>
-    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">网络帮助</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">在线帮助</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">暂停时隐藏通知</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">隐藏所选剧集，移除其离线副本，并将其从待播清单中移除。当前剧集会保留。喜欢的项目、书签和收听历史记录仍会保存。取消归档不会重新下载。</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">隐藏此剧集，并移除其下载和待播清单中的待播条目。收听状态、喜欢的项目和书签仍会保存。当前剧集会保留。</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">隐藏此剧集，移除其离线副本并将其从待播清单中移除。当前剧集会保留。喜欢的项目、书签和收听历史记录仍会保存。</string>
     <string name="brink_ui_history_0e7696" formatted="false">历史</string>
     <string name="brink_ui_home_3a7869" formatted="false">首页</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">主屏幕</string>
@@ -793,251 +670,203 @@
     <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
     <string name="brink_ui_import_2cff9b" formatted="false">导入</string>
     <string name="brink_ui_import_audio_77fd62" formatted="false">导入音频</string>
-    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">从另一个应用程序导入</string>
-    <string name="brink_ui_import_opml_file_379300" formatted="false">导入OPML文件</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">从其他应用导入</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">导入 OPML 文件</string>
     <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">从链接导入 OPML</string>
     <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">导入播客列表</string>
     <string name="brink_ui_import_podcasts_1449e5" formatted="false">导入播客</string>
-    <string name="brink_ui_in_progress_c1f88e" formatted="false">进行中</string>
-    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">包括存档的剧集</string>
-    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">默认情况下，将存档的剧集包含在每个节目的剧集列表中</string>
-    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">包括喜欢的剧集</string>
-    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">在 Android Auto 或汽车中浏览节目剧集时包括播放的剧集</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">正在收听</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">包括已归档的单集</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">默认在每个节目的单集列表中包括已归档的单集</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">包括喜欢的单集</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">在 Android Auto 或车载系统中浏览节目单集时包括已播放的单集</string>
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">继承默认的排序顺序和分组</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">智能断点续播</string>
     <string name="brink_ui_interests_756aae" formatted="false">兴趣</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">片头、片尾和继续播放</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">将当前剧集和待播清单复制为播放列表。待播清单本身不会改变。</string>
-    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">保留文件副本</string>
-    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">保留最新剧集</string>
-    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">保持屏幕唤醒</string>
-    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">保持本集的聆听位置</string>
-    <string name="brink_ui_keep_this_moment_648c95" formatted="false">留住这一刻</string>
-    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">随身携带您的资料库</string>
-    <string name="brink_ui_last_30_days_f8f03f" formatted="false">过去 30 天</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">保留最新单集</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">保持屏幕常亮</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">保留本集的收听位置</string>
     <string name="brink_ui_last_successful_backup_60d18c" formatted="false">上次成功备份</string>
     <string name="brink_ui_layout_a51190" formatted="false">布局</string>
     <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">在 Google Play 上发表评论</string>
-    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">让某人扫描一下这一集</string>
-    <string name="brink_ui_library_backup_3bc589" formatted="false">库备份</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">让他人扫码收听本集</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">资料库备份</string>
     <string name="brink_ui_library_dc20b3" formatted="false">资料库</string>
-    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink 中包含开源软件的许可和声明。下面提供了包含的源文件。</string>
-    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">许可和来源确认</string>
-    <string name="brink_ui_like_selected_2ca063" formatted="false">将所选项标为喜欢</string>
-    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">仅喜欢的剧集</string>
-    <string name="brink_ui_limit_per_show_480ff0" formatted="false">每个节目的限制</string>
-    <string name="brink_ui_list_name_6c1247" formatted="false">名单名称</string>
-    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">听几集，您的热门节目就会出现在这里。</string>
-    <string name="brink_ui_listened_320591" formatted="false">听过</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink 中所含开源软件的许可和声明。所含源文件可在下方获取。</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">许可和来源致谢</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">将所选项标记为喜欢</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">每个节目的上限</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">列表名称</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">收听几集后，您最常听的节目就会显示在这里。</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">收听提醒时间</string>
     <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">收听时间包括此手机的收听历史记录。节省的时间从开始统计时算起。统计数据包含在备份中；恢复备份会替换此手机上的统计数据。</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">收听总时长、节省的时间和年度回顾将从零开始。收听历史记录会保留。</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">加载更多播客</string>
-    <string name="brink_ui_loading_chapters_487177" formatted="false">正在加载章节...</string>
-    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">正在加载发布者文字记录…</string>
-    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">手动制作播放列表，或使用规则使播放列表保持最新。</string>
-    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">让安静的声音更容易被听到</string>
-    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">让更安静的声音更容易被听到</string>
-    <string name="brink_ui_manage_downloads_db077d" formatted="false">管理下载</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">正在加载章节…</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">让轻柔的人声更清晰</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">管理下载内容</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">手动清理</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">手动下载使用上面的移动数据设置</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">手动下载使用“存储和数据”中的移动数据设置</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">手动下载遵循“存储与数据”中的移动数据设置</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">标记为已播放</string>
     <string name="brink_ui_mark_played_ec3643" formatted="false">标记为已播放</string>
     <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">标记为未播放</string>
     <string name="brink_ui_max_minutes_b561b3" formatted="false">最长分钟数</string>
     <string name="brink_ui_media_action_order_8d5fb9" formatted="false">媒体操作顺序</string>
     <string name="brink_ui_min_minutes_e7bfeb" formatted="false">最短分钟数</string>
-    <string name="brink_ui_more_actions_f8d46c" formatted="false">更多行动</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">更多操作</string>
     <string name="brink_ui_more_d47d7c" formatted="false">更多</string>
-    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">更多的剧集信息空间</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">为单集信息留出更多空间</string>
     <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">大多数播客应用都可以导出列出您所关注节目的 OPML 文件。Brink 会关注其中的每个节目。</string>
     <string name="brink_ui_move_6ecc3d" formatted="false">移动</string>
     <string name="brink_ui_move_earlier_736612" formatted="false">前移</string>
-    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">移动现有下载</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">移动现有下载内容</string>
     <string name="brink_ui_move_later_d6e856" formatted="false">后移</string>
     <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">上下移动节目。新节目会排在末尾。</string>
-    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">将节目移至此处会将其从之前的文件夹中删除。</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">将节目移至此处后，它会从之前的文件夹中移除。</string>
     <string name="brink_ui_name_dcd1d5" formatted="false">名称</string>
     <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">原生 Material 3 Expressive · 0.1.0</string>
-    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">新剧集动作</string>
-    <string name="brink_ui_new_episodes_de4d2c" formatted="false">新剧集</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">新单集操作</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">新单集</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">新建文件夹</string>
-    <string name="brink_ui_new_playlist_b5db70" formatted="false">新播放列表</string>
-    <string name="brink_ui_new_releases_136dfb" formatted="false">新发布</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">新建播放列表</string>
     <string name="brink_ui_newer_718c45" formatted="false">较新</string>
-    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">新导入的音频将加入队列末尾</string>
-    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">新闻和帮助</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">新导入的音频会加到待播清单末尾</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">动态和帮助</string>
     <string name="brink_ui_next_button_415c1d" formatted="false">“下一个”按钮</string>
     <string name="brink_ui_next_episode_a38c4e" formatted="false">下一集</string>
-    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">没有提供章节</string>
-    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">没有匹配的剧集。</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">未提供章节</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">没有匹配的单集。</string>
     <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">没有匹配的书签</string>
-    <string name="brink_ui_no_matching_text_37256f" formatted="false">没有匹配的文字</string>
-    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">没有发布者文字记录</string>
-    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">尚未保存队列更改</string>
-    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">没有可读的文字记录</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">发布者未提供文字稿</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">尚未保存任何待播清单更改</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">没有可读的文字稿</string>
     <string name="brink_ui_no_results_a43619" formatted="false">没有结果</string>
-    <string name="brink_ui_none_dc937b" formatted="false">没有任何</string>
-    <string name="brink_ui_not_now_a0e63d" formatted="false">现在不要</string>
+    <string name="brink_ui_none_dc937b" formatted="false">无</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">以后再说</string>
     <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">这里还什么都没有</string>
     <string name="brink_ui_notifications_788011" formatted="false">通知</string>
-    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">通知和媒体控制</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">通知和媒体控件</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">正在播放</string>
-    <string name="brink_ui_of_listening_a4d615" formatted="false">倾听的</string>
-    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">关闭会保留您喜欢的剧集的下载</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">关闭时会保留您喜欢的单集的下载内容</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">离线收听</string>
     <string name="brink_ui_older_03281c" formatted="false">较早</string>
     <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">在线结果不可用</string>
-    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">仅在 Wi-Fi</string>
-    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">仅删除已保存的快照；您当前的队列保持不变。</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">仅限 Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">仅删除已保存的快照；您当前的待播清单保持不变。</string>
     <string name="brink_ui_only_while_charging_06587d" formatted="false">仅在充电时</string>
-    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">打开此设备上保存的剧集</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">打开此设备上保存的单集</string>
     <string name="brink_ui_open_library_11e903" formatted="false">打开资料库</string>
     <string name="brink_ui_open_player" formatted="false">打开播放器</string>
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">播放开始时打开播放器</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">开源许可证</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">打开待播清单</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">正在打开剧集…</string>
     <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">在 Brink 中从这个时间点打开</string>
-    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">可选。Brink 没有服务器：您的帐户保留在此手机上，备份仅保存到您 Google Drive 中的私人文件夹。</string>
     <string name="brink_ui_order_6be090" formatted="false">顺序</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">粘贴提供 OPML 文件的网址</string>
     <string name="brink_ui_pause_858e4b" formatted="false">暂停</string>
-    <string name="brink_ui_personalize_again_a06941" formatted="false">再次个性化</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">重新个性化设置</string>
     <string name="brink_ui_play_436e61" formatted="false">播放</string>
-    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">保存耳机书签时播放短音</string>
-    <string name="brink_ui_play_episode_b717b4" formatted="false">播放剧集</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">通过耳机保存书签时播放提示音</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">播放单集</string>
     <string name="brink_ui_play_last_2b8d5b" formatted="false">最后播放</string>
-    <string name="brink_ui_play_latest_146143" formatted="false">播放最新内容</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">播放最新单集</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">插播</string>
-    <string name="brink_ui_play_over_notifications_91001f" formatted="false">通知时继续播放</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">点按待播清单中的项目即播放</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">收到通知时继续播放</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">将视频作为音频播放</string>
-    <string name="brink_ui_playback_2db1db" formatted="false">回放</string>
-    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">播放方式改变了。尝试再次打开这些操作。</string>
-    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">播放、下载和首选项</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">播放</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">播放状态已更改。请重新打开这些操作。</string>
     <string name="brink_ui_playback_problems_6c25a4" formatted="false">播放问题</string>
-    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">加载或恢复库时，播放设置不可用。</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">资料库正在加载或恢复时，无法使用播放设置。</string>
     <string name="brink_ui_playback_settings_b62622" formatted="false">播放设置</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">播放速度</string>
-    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">当计时器结束时，播放自动停止。</string>
     <string name="brink_ui_played_900b1e" formatted="false">已播放</string>
     <string name="brink_ui_player_64aee8" formatted="false">播放器</string>
-    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">播放器快捷键</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">播放列表名称</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">播放列表</string>
     <string name="brink_ui_podcast_show" formatted="false">播客节目</string>
     <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">在首页轮播中优先显示此播客</string>
     <string name="brink_ui_preview_324b13" formatted="false">预览</string>
-    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">耳机、汽车和 Bluetooth 设备上的上一个和下一个按钮</string>
-    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">上一个和下一个命令适用于每个播客，包括 Bluetooth 设备。</string>
-    <string name="brink_ui_previous_button_45460c" formatted="false">上一个按钮</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">耳机、汽车和蓝牙设备上的“上一个”和“下一个”按钮</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">“上一个”按钮</string>
     <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">优先保证跳转精度</string>
-    <string name="brink_ui_priority_show_cf2e34" formatted="false">优先节目</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">隐私</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">隐私政策</string>
     <string name="brink_ui_profile_d696a3" formatted="false">个人资料</string>
     <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">发布者链接和 Brink 链接</string>
-    <string name="brink_ui_publisher_network_55541f" formatted="false">出版商网络</string>
-    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR 代码</string>
-    <string name="brink_ui_queue_history_4a7178" formatted="false">队列历史记录</string>
-    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">无法加载队列历史记录。您当前的队列没有改变。</string>
-    <string name="brink_ui_queue_order_9da795" formatted="false">排队顺序</string>
-    <string name="brink_ui_rate_brink_caf818" formatted="false">评分 Brink</string>
-    <string name="brink_ui_recent_changes_f66a12" formatted="false">最近的变化</string>
-    <string name="brink_ui_recent_searches_228c84" formatted="false">最近的搜索</string>
-    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">本期节目推荐</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">发布者网络</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">二维码</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">待播清单历史记录</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">无法加载待播清单历史记录。您当前的待播清单未受影响。</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">待播顺序</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">为 Brink 评分</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">最近搜索</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">此节目推荐</string>
     <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">记录详细的收听统计数据</string>
-    <string name="brink_ui_recording_80e8dd" formatted="false">记录</string>
-    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">恢复以前的库</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">录制中</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">恢复之前的资料库</string>
     <string name="brink_ui_refresh_0e9161" formatted="false">刷新</string>
     <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">刷新所有封面</string>
     <string name="brink_ui_refresh_now_148677" formatted="false">立即刷新</string>
     <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">在后台刷新播客</string>
     <string name="brink_ui_refresh_show_8afdef" formatted="false">刷新节目</string>
     <string name="brink_ui_refresh_shows_05a228" formatted="false">刷新节目</string>
-    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">刷新以检查此帐户是否有已保存的 Brink 库。</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">刷新以检查此账户中是否有已保存的 Brink 资料库。</string>
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">提醒时间</string>
-    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">删除下载</string>
-    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">删除下载...</string>
-    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">删除所有等待的剧集。正在播放的剧集会保留，并且队列历史记录会保留一份副本。</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">移除下载内容</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">移除下载内容…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">移除所有等待中的单集。正在播放的单集会保留，待播清单历史记录也会保存一份副本。</string>
     <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">从待播清单中移除</string>
-    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">导入的音频播放完后将其删除</string>
-    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">删除选定的下载？</string>
-    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">播放暂停时删除媒体通知</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">导入的音频播放完毕后将其移除</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">要移除所选下载内容吗？</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">播放暂停时移除媒体通知</string>
     <string name="brink_ui_rename_file_e3526a" formatted="false">重命名文件</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">重命名播放列表</string>
-    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">对等待的剧集重新排序，同时保持当前剧集和播放状态。相等或未知的值保持其队列顺序。</string>
-    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">重复欢迎和主题设置</string>
-    <string name="brink_ui_replace_up_next_59007e" formatted="false">要替换待播清单吗？</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">对等待播放的单集重新排序，同时保留当前单集和播放状态。值相同或未知的单集保持原有顺序。</string>
     <string name="brink_ui_reset_daee76" formatted="false">重置</string>
     <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">重置收听统计数据？</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">重置为默认值</string>
-    <string name="brink_ui_restart_options_b11f88" formatted="false">重新启动选项</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">重新启动之前的计时器</string>
     <string name="brink_ui_restore_a_library_backup_727877" formatted="false">恢复库备份</string>
     <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">恢复备份文件</string>
     <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">从 Google Drive 恢复</string>
     <string name="brink_ui_restore_library_213b17" formatted="false">恢复库</string>
-    <string name="brink_ui_restore_queue_695e62" formatted="false">恢复队列</string>
-    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">恢复您的资料库</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">正在恢复您的资料库…</string>
     <string name="brink_ui_resume_listening" formatted="false">继续收听</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">继续收听快捷方式</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">继续播放时回退</string>
-    <string name="brink_ui_retention_3b1f58" formatted="false">保留</string>
     <string name="brink_ui_retry_942087" formatted="false">重试</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">重试剧集详细信息</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">重试加载剧集</string>
-    <string name="brink_ui_retry_online_search_9ef373" formatted="false">重试在线搜索</string>
     <string name="brink_ui_retry_playback_090c88" formatted="false">重试播放</string>
-    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">暂停 5 分钟后倒带 10 秒，一小时后倒带 15 秒，一天后倒带 30 秒</string>
-    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">暂停超过 30 秒后快退 5 秒</string>
-    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS 源</string>
     <string name="brink_ui_save_1509f5" formatted="false">保存</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">保存副本</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">另存为播放列表</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">将新下载保存到</string>
     <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">自动保存新发布的剧集。现有剧集保持不变。</string>
     <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">保存排队的剧集以供离线收听</string>
-    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">关注节目时保存最新剧集</string>
-    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">关注节目时保存最新剧集</string>
     <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">将流式传输剧集的其余部分保存到临时存储中，以便更流畅地收听。除非打开移动数据下载，否则使用 Wi-Fi。</string>
-    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">保存到您的 Google Drive 并在您更换 Android 电话时恢复。 Brink 保留您的三个最新备份。</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">保存的下载内容保留在此设备上。流缓存是临时的。</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">保存的时刻</string>
     <string name="brink_ui_search_49c266" formatted="false">搜索</string>
     <string name="brink_ui_search_folders_b2132d" formatted="false">搜索文件夹</string>
-    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">搜索在线播客和您的资料库</string>
-    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">搜索笔记、摘录或剧集</string>
     <string name="brink_ui_search_shows_b67257" formatted="false">搜索节目</string>
     <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">搜索以查找更多文件夹。</string>
     <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">搜索以查找更多节目。</string>
-    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">搜索您的播客</string>
     <string name="brink_ui_select_2a7802" formatted="false">选择</string>
     <string name="brink_ui_select_episode_1060cc" formatted="false">选择剧集</string>
-    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">选择显示的（最多 100 个）</string>
     <string name="brink_ui_settings_74a883" formatted="false">设置</string>
     <string name="brink_ui_share_29887a" formatted="false">分享</string>
     <string name="brink_ui_share_audio_f3a243" formatted="false">分享音频</string>
     <string name="brink_ui_share_card_61f132" formatted="false">分享卡片</string>
-    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">共享诊断信息</string>
     <string name="brink_ui_share_episode_5a0321" formatted="false">分享剧集</string>
-    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">共享文件夹播客</string>
     <string name="brink_ui_share_link_712a48" formatted="false">分享链接</string>
-    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">分享播客列表</string>
     <string name="brink_ui_share_qr_code_6423eb" formatted="false">分享QR代码</string>
     <string name="brink_ui_share_video_401c5c" formatted="false">分享视频</string>
-    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">缩短停顿时间，让更安静的声音更容易被听到。</string>
-    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">缩短聆听时的静音停顿</string>
     <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">在播放控件旁边显示速度和标记为已播放等操作</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">显示已存档</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">显示已存档的剧集</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">在媒体通知、锁屏和车载显示屏中显示剧集封面。从下一集开始生效。</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">节目、主持人、嘉宾或主题</string>
     <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">显示更多播客</string>
-    <string name="brink_ui_show_on_the_player_c54867" formatted="false">在播放器上显示</string>
     <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">在车载界面中显示已播放的剧集</string>
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">显示刷新进度</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">显示设置</string>
@@ -1047,31 +876,23 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">已使用 Google 登录</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">跳回</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">跳过按钮</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">跳转控制</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">跳过视频播客中的视频解码以节省数据和电池</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">向前跳</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">跳过介绍</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">跳过片尾</string>
-    <string name="brink_ui_skip_silence_cf24c6" formatted="false">跳过沉默</string>
     <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">在部分 MP3 文件中跳转较慢但更精确。从下一个加载的剧集开始生效。</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">智能播放列表</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">队列更改前保存的快照。恢复会替换待播清单，同时保留当前剧集及其播放状态。</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">无法验证某些文件是否完整。它们保持不变。</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">对剧集进行排序</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">声音和振动</string>
-    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">速度和音频效果</string>
-    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">可以为每个播客定制速度和音频效果。</string>
-    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">速度和效果</string>
     <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">方形、竖版快拍或横版图片</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">从当前位置开始</string>
-    <string name="brink_ui_start_listening_4c1510" formatted="false">开始聆听</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts、Spotify、Pocket Casts 等的步骤</string>
     <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">停止并关闭这一集。待播清单保持不变。</string>
-    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">在自然休息时停止，而不是在规定的时间停止。</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">存储</string>
     <string name="brink_ui_stream_1eec30" formatted="false">流式播放</string>
     <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">使用移动数据流？</string>
-    <string name="brink_ui_suggested_folders_557d63" formatted="false">建议的文件夹</string>
     <string name="brink_ui_support_be9194" formatted="false">支持</string>
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">现在就这样了</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">无法加载该剧集。您的资料库未更改。</string>
@@ -1082,7 +903,6 @@
     <string name="brink_ui_theme_efb52e" formatted="false">主题</string>
     <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">您的资料库中不再提供此剧集。</string>
     <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">这是一个很长的列表。Brink 一次导入一个播客。如果您中途停止，已完成的订阅会保留；重新打开文件即可重试未完成的条目。</string>
-    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">该出版商未在其 Feed 中提供文字记录。您仍然可以阅读剧集注释。</string>
     <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">该出版商尚未包含本集的章节标记。</string>
     <string name="brink_ui_this_show_f6a43d" formatted="false">这个节目</string>
     <string name="brink_ui_time_saved_ae8bfe" formatted="false">节省时间</string>
@@ -1096,25 +916,19 @@
     <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">文字摘录</string>
     <string name="brink_ui_trim_silence_f521df" formatted="false">修剪沉默</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">尝试其他节目、嘉宾或话题。</string>
-    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">关闭以打开剧集详细信息。在任一模式下按住一行即可重新排序。</string>
-    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">关闭后改为显示播客封面</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">取消存档所有剧集</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">取消存档</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">未放入文件夹</string>
     <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">取消喜欢所选项目</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">未播放</string>
-    <string name="brink_ui_up_next_e31da5" formatted="false">接下来</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">待播清单</string>
     <string name="brink_ui_up_next_order_53c42f" formatted="false">待播清单顺序</string>
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">待播清单滑动操作</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">最多五分钟的音频、视频、卡片或链接</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">使用链接</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">最大值不能小于最小值。</string>
-    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">使用应用程序默认值</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">使用应用程序默认设置或选择该节目的规则。</string>
-    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">对此播客使用不同的速度和效果</string>
     <string name="brink_ui_use_library_order_3b7603" formatted="false">使用资料库顺序</string>
-    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">使用最后一个就寝计时器</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">使用您的自动下载网络和电池设置</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">语音增强</string>
     <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">小部件的壁纸颜色</string>
@@ -1130,31 +944,22 @@
     <string name="brink_ui_widget_compact_label" formatted="false">Brink · 紧凑型播放器</string>
     <string name="brink_ui_widget_description" formatted="false">恢复、暂停或跳过播客而不打开 Brink。</string>
     <string name="brink_ui_widget_wide_label" formatted="false">Brink · 播放控件</string>
-    <string name="brink_ui_with_notes_7f1c11" formatted="false">带注释</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">正在处理 Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">检查进行期间，您可以关闭此面板。</string>
     <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">您当前的播放、待播清单、下载和收听历史记录保持不变。</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">您的剧集、下载、书签和收听历史记录都保留在库中。</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">您关注的节目、剧集和下载内容会保留在您的资料库中。必须首先编辑使用此文件夹的智能播放列表。</string>
-    <string name="brink_ui_your_inbox_a114f6" formatted="false">您的收件箱</string>
     <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">您的库无法加载。您保存的时刻将被保留。</string>
     <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">您的资料库存储在此设备上。在 Google Drive 中保存备份，以便在另一部 Android 手机上恢复。</string>
-    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">您的资料库可离线使用。在“库备份”中连接 Google Drive，即可为另一部 Android 手机保存恢复副本。</string>
     <string name="brink_ui_your_name_2c6b2e" formatted="false">你的名字</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">您的下一次美妙聆听从这里开始</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">删除、清除、排序或替换剧集后，您之前的队列将显示在此处。</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">您的队列已清空</string>
-    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">您保存的剧集将显示在此处。</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">您在此手机上的搜索历史记录将被删除。</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">您的热门节目</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">您的主题</string>
-    <string name="brink_youtube_empty">此来源没有经过验证的视频。</string>
-    <string name="brink_youtube_link_label">YouTube 频道、播放列表或视频链接</string>
     <string name="brink_youtube_lookup">查找</string>
-    <string name="brink_youtube_open">在YouTube中打开</string>
-    <string name="brink_youtube_open_link">打开 YouTube 链接</string>
+    <string name="brink_youtube_open">在 YouTube 中打开</string>
     <string name="brink_youtube_podcasts">YouTube 上的播客</string>
     <string name="brink_youtube_see_all">查看全部</string>
-    <string name="brink_youtube_show_less">显示较少</string>
-    <string name="brink_youtube_unavailable">视频目录目前不可用。</string>
+    <string name="brink_youtube_show_less">收起</string>
 </resources>

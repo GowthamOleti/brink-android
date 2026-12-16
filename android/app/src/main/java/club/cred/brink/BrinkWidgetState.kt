@@ -13,12 +13,15 @@ internal data class BrinkWidgetLiveState(
     val error: Boolean = false, val restoreEpoch: Long = BrinkStorage.restoreEpoch(),
     val isPlaying: Boolean = playWhenReady && playbackState == Player.STATE_READY,
     val playbackSpeed: Float = 1f,
+    val upcoming: List<String> = emptyList(),
 )
 internal enum class BrinkWidgetPhase { Empty, Paused, Playing, Buffering, Error, Restoring }
+internal data class BrinkWidgetEpisode(val id: String, val title: String, val remainingMs: Long)
 internal data class BrinkWidgetState(
     val episodeId: String? = null, val title: String = "Ready when you are", val showTitle: String = "Choose an episode in Brink",
     val artworkUrl: String = "", val artworkRes: Int = 0, val positionMs: Long = 0, val durationMs: Long = 0,
     val phase: BrinkWidgetPhase = BrinkWidgetPhase.Empty, val offline: Boolean = false,
+    val upcoming: List<BrinkWidgetEpisode> = emptyList(),
 ) {
     val enabled: Boolean get() = episodeId != null && phase != BrinkWidgetPhase.Restoring
     val pause: Boolean get() = phase == BrinkWidgetPhase.Playing || phase == BrinkWidgetPhase.Buffering
@@ -56,8 +59,10 @@ internal object BrinkWidgetStateReader {
         playWhenReady && state == Player.STATE_READY -> BrinkWidgetPhase.Playing
         else -> BrinkWidgetPhase.Paused
     }
-    /** Read only the small session record and its one preview, never the legacy whole-library fallback. */
-    fun read(context: Context, live: BrinkWidgetLiveState?, forceRestoring: Boolean = false): BrinkWidgetState = BrinkStorage.transaction(context) {
+    fun rows(height: Int) = ((height - 184) / 48).coerceIn(0, 3)
+
+    /** Resolve at most three extra previews, only for an expanded widget. */
+    fun read(context: Context, live: BrinkWidgetLiveState?, forceRestoring: Boolean = false, rowCount: Int = 0): BrinkWidgetState = BrinkStorage.transaction(context) {
         if (forceRestoring || BrinkStorage.restoring) return@transaction BrinkWidgetState(title = "Brink", showTitle = "", phase = BrinkWidgetPhase.Restoring)
         val current = live?.takeIf { it.restoreEpoch == BrinkStorage.restoreEpoch() }
         val saved = if (current == null) BrinkPlaybackStore(context).existingSnapshot() else null
@@ -70,11 +75,20 @@ internal object BrinkWidgetStateReader {
             val network = manager.activeNetwork
             network == null || manager.getNetworkCapabilities(network)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) != true
         } catch (_: SecurityException) { false }
+        val upcoming = if (rowCount <= 0) emptyList() else {
+            val ids = (current?.upcoming ?: saved?.queue.orEmpty()).asSequence()
+                .filter { it != id }.take(rowCount.coerceAtMost(3)).toList()
+            val progress = BrinkProgress(context)
+            BrinkCatalogStore.previews(context, ids).filterNotNull().map {
+                val duration = it.durationSeconds.coerceIn(0, Long.MAX_VALUE / 1000) * 1000
+                BrinkWidgetEpisode(it.id, it.title.take(160), (duration - progress.widgetPosition(it.id)).coerceAtLeast(0))
+            }
+        }
         BrinkWidgetState(id, (current?.title?.ifBlank { null } ?: preview?.title.orEmpty()).take(200),
             (current?.showTitle?.ifBlank { null } ?: preview?.showTitle.orEmpty()).take(160),
             current?.artworkUrl?.ifBlank { null } ?: preview?.artworkUrl.orEmpty(), current?.artworkRes?.takeIf { it != 0 } ?: preview?.artwork ?: 0,
             (current?.positionMs ?: saved?.positionMs ?: 0).coerceAtLeast(0),
             (current?.durationMs?.takeIf { it > 0 } ?: preview?.durationSeconds?.let { it.coerceIn(0, Long.MAX_VALUE / 1000) * 1000 } ?: 0).coerceAtLeast(0),
-            phase(id, current?.playbackState ?: Player.STATE_IDLE, current?.playWhenReady == true, current?.error == true, false), offline)
+            phase(id, current?.playbackState ?: Player.STATE_IDLE, current?.playWhenReady == true, current?.error == true, false), offline, upcoming)
     }
 }

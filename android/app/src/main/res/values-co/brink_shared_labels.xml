@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Novi avvisi di episodiu</string>
+    <string name="brink_p15_au_alerts">Novi avvisi di episodiu</string>
+    <string name="brink_p15_au_links_title">Limiti d’episodii è liami</string>
+    <string name="brink_p15_au_bedtime_not_now">Micca avà</string>
+    <string name="brink_p15_au_folder_restore">Risturà</string>
+    <string name="brink_p15_ex_walk_1_title">Benvenuti à Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Capituli</string>
+    <string name="brink_p15_ex_walk_next">Dopu</string>
+    <string name="brink_p15_ex_walk_done">Cumincià à sente</string>
+    <string name="brink_p15_ex_walk_skip">Saltà</string>
+    <string name="brink_p15_ex_walk_page">Pagina %1$d di %2$d</string>
+    <string name="brink_p15_ex_tap_details">Dettagli di l\'episodi</string>
+    <string name="brink_p15_ex_tap_play">Ripruduce</string>
+    <string name="brink_p15_ex_tap_download">Scaricate</string>
+    <string name="brink_p15_ex_compact">Carte d’episodiu cumpatte</string>
+    <string name="brink_p15_ex_preview">Anteprima</string>
+    <string name="brink_p15_ex_whats_new_unread">Novu</string>
+    <string name="brink_p15_ex_topic_home">Accolta</string>
+    <string name="brink_p15_ex_topic_up_next">In fila</string>
+    <string name="brink_p15_ex_topic_library">Biblioteca</string>
+    <string name="brink_p15_ex_topic_search">Ricerca</string>
+    <string name="brink_p15_ex_search_settings">Parametri</string>
+    <string name="brink_p15_un_expanded">Spiegatu</string>
+    <string name="brink_p15_un_collapsed">Ripiegatu</string>
+    <string name="brink_p15_un_like">Piace</string>
+    <string name="brink_settings_reminders">Ricordi à sente</string>
+</resources>

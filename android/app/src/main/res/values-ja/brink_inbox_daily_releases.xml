@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">受信ボックスの1日の上限</string>
+    <string name="brink_inbox_releases_per_day">1日%1$d件</string>
+    <string name="brink_inbox_more_daily_releases">%2$sからあと%1$d件</string>
+    <string name="brink_inbox_fewer_daily_releases">%1$sの配信の表示を減らす</string>
+</resources>

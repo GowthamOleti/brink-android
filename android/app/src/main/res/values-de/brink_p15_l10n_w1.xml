@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Start</string>
+    <string name="brink_p15_open_brink_to">Brink öffnen mit</string>
+    <string name="brink_p15_open_brink_to_help">Wähle die erste Seite, die du beim Öffnen von Brink siehst.</string>
+    <string name="brink_p15_page_inbox">Posteingang</string>
+    <string name="brink_p15_page_library">Bibliothek</string>
+    <string name="brink_p15_page_search">Suche</string>
+    <string name="brink_p15_inbox_search">Neue Folgen durchsuchen</string>
+    <string name="brink_p15_inbox_no_matches">Keine Treffer</string>
+    <string name="brink_p15_inbox_no_matches_body">Versuche einen anderen Titel, Podcast oder einen Begriff aus einer Folgenbeschreibung.</string>
+    <string name="brink_p15_inbox_caught_up">Alles erledigt</string>
+    <string name="brink_p15_inbox_caught_up_body">Folgen, die du einreihst, beendest oder archivierst, verlassen den Posteingang. Schau in der Warteschlange, im Hörverlauf oder im Archiv nach.</string>
+    <string name="brink_p15_inbox_check_new">Nach neuen Folgen suchen</string>
+    <string name="brink_p15_inbox_heading_tip">Tippe auf eine Überschrift, um ihre Folgen ein- oder auszuklappen.</string>
+    <string name="brink_p15_pill_show_first">An den Anfang verschieben</string>
+    <string name="brink_p15_pill_open_here">Als Standard im Posteingang</string>
+    <string name="brink_p15_pill_hide">Filter ausblenden</string>
+    <string name="brink_p15_group_collapsed">Eingeklappt</string>
+    <string name="brink_p15_group_expanded">Ausgeklappt</string>
+    <string name="brink_p15_group_by_genre">Nach Genre</string>
+    <string name="brink_p15_group_other">Sonstiges</string>
+    <string name="brink_p15_episodes_per_show">Folgen pro Podcast</string>
+    <string name="brink_p15_home_layout">Layout der Startseite</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Einfach</string>
+    <string name="brink_p15_home_standard_help">Beginnt mit dem Karussell und deinen gewählten Bereichen der Startseite.</string>
+    <string name="brink_p15_home_simple_help">Beginnt mit „Weiterhören“ und deinem Posteingang.</string>
+    <string name="brink_p15_home_simple_inbox_help">Öffnet direkt deinen Posteingang.</string>
+    <string name="brink_p15_expected_card">Erwartete Veröffentlichungen</string>
+    <string name="brink_p15_expected_card_help">Die Karte zeigt, welche Podcasts heute fällig sind. Der vollständige Zeitplan bleibt im Menü des Posteingangs.</string>
+    <string name="brink_p15_carousel_source">Im Karussell anzeigen</string>
+    <string name="brink_p15_carousel_cards">Karten</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d Karte</item>
+        <item quantity="other">%d Karten</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Neue Folgen</string>
+    <string name="brink_p15_carousel_starred">Aus deinen Lieblingspodcasts</string>
+    <string name="brink_p15_carousel_new_help">Alles Neue aus den Podcasts, die du abonniert hast.</string>
+    <string name="brink_p15_carousel_up_next_help">Die Folgen in deiner Warteschlange, in Abspielreihenfolge.</string>
+    <string name="brink_p15_carousel_starred_help">Neue Folgen der Podcasts, die du am meisten hörst.</string>
+    <string name="brink_p15_carousel_empty_new">Gerade nichts Neues</string>
+    <string name="brink_p15_carousel_empty_new_body">Abonniere einen Podcast, dann erscheinen seine neuen Folgen hier, bereit zum Abspielen.</string>
+    <string name="brink_p15_carousel_empty_up_next">Noch nichts eingereiht</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Füge eine Folge zur Warteschlange hinzu, dann reiht sie sich hier ein.</string>
+    <string name="brink_p15_carousel_empty_starred">Noch keine Favoriten</string>
+    <string name="brink_p15_carousel_empty_starred_body">Höre einen Podcast eine Weile, dann führen seine neuen Folgen dieses Karussell an.</string>
+    <string name="brink_p15_carousel_show_new">Neue Folgen anzeigen</string>
+    <string name="brink_p15_auto_added_up_next">Automatisch zur Warteschlange hinzugefügt</string>
+    <string name="brink_p15_releases_stale">Veröffentlichungen sind eventuell nicht aktuell</string>
+    <string name="brink_p15_releases_stale_body">Zuletzt aktualisiert: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Ganz nach links wischen</string>
+    <string name="brink_p15_show_limits">Limits pro Podcast</string>
+    <string name="brink_p15_show_limits_help">Lege für einen Podcast eine eigene Anzahl Folgen pro Tag fest.</string>
+    <string name="brink_p15_search_followed_shows">Abonnierte Podcasts durchsuchen</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d Podcast hat ein eigenes Limit</item>
+        <item quantity="other">%d Podcasts haben ein eigenes Limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ganz durchwischen führt die äußerste Aktion aus. Nach rechts wischen reiht die Folge ein; nach links wischen archiviert sie oder markiert sie als angehört.</string>
+    <string name="brink_p15_your_schedule">Dein Zeitplan</string>
+    <string name="brink_p15_good_morning">Guten Morgen</string>
+    <string name="brink_p15_good_afternoon">Guten Tag</string>
+    <string name="brink_p15_good_evening">Guten Abend</string>
+    <string name="brink_p15_tomorrow">Morgen</string>
+    <string name="brink_p15_next_hour">in der nächsten Stunde</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">in der nächsten %d Stunde</item>
+        <item quantity="other">in den nächsten %d Stunden</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Heute erscheint %1$d Folge – %2$d schon verfügbar, %3$d %4$s erwartet.</item>
+        <item quantity="other">Heute erscheinen %1$d Folgen – %2$d schon verfügbar, %3$d %4$s erwartet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Heute erscheint %1$d Folge – %2$d schon verfügbar, %3$d noch erwartet.</item>
+        <item quantity="other">Heute erscheinen %1$d Folgen – %2$d schon verfügbar, %3$d noch erwartet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Heute wird %1$d Folge erwartet – noch nicht verfügbar, voraussichtlich %2$s.</item>
+        <item quantity="other">Heute werden %1$d Folgen erwartet – noch keine verfügbar, alle voraussichtlich %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Heute wird %1$d Folge erwartet – noch nicht verfügbar.</item>
+        <item quantity="other">Heute werden %1$d Folgen erwartet – noch keine verfügbar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Deine %1$d für heute erwartete Folge ist schon da.</item>
+        <item quantity="other">Alle %1$d für heute erwarteten Folgen sind schon da.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Morgen wird %1$d Folge erwartet, gegen %2$s.</item>
+        <item quantity="other">Morgen werden %1$d Folgen erwartet, ab etwa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Morgen wird %1$d Folge erwartet.</item>
+        <item quantity="other">Morgen werden %1$d Folgen erwartet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Am %2$s wird %1$d Folge erwartet, gegen %3$s.</item>
+        <item quantity="other">Am %2$s werden %1$d Folgen erwartet, ab etwa %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Am %2$s wird %1$d Folge erwartet.</item>
+        <item quantity="other">Am %2$s werden %1$d Folgen erwartet.</item>
+    </plurals>
+    <string name="brink_p15_now">Jetzt · %1$s</string>
+    <string name="brink_p15_delayed">Verspätet</string>
+    <string name="brink_p15_new_daily">Täglich neue Folgen</string>
+    <string name="brink_p15_usually_drops">Erscheint meist am %1$s</string>
+    <string name="brink_p15_surprise_drop">Überraschungsfolge</string>
+    <string name="brink_p15_back_after">Zurück nach %1$s</string>
+    <string name="brink_p15_span_pair">%1$s und %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tagen</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d Monat</item>
+        <item quantity="other">%d Monaten</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahren</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nichts erwartet</string>
+    <string name="brink_p15_nothing_expected_on">Keiner deiner abonnierten Podcasts erscheint normalerweise am %1$s.</string>
+    <string name="brink_p15_cadence_daily">Täglich</string>
+    <string name="brink_p15_cadence_every">Jeden %1$s</string>
+    <string name="brink_p15_cadence_weekly">Wöchentlich</string>
+    <string name="brink_p15_cadence_biweekly">Alle zwei Wochen</string>
+    <string name="brink_p15_cadence_monthly">Monatlich</string>
+    <string name="brink_p15_cadence_occasional">Gelegentlich</string>
+    <string name="brink_p15_mark_as_played">Als angehört markieren</string>
+    <string name="brink_p15_mark_at_the_end">Am Ende</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Noch %d Min.</item>
+        <item quantity="other">Noch %d Min.</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Gilt als beendet, wenn noch %d Minute übrig ist, damit Outros die Folge nicht unfertig lassen. Pausieren zählt nie. Unter 10 Minuten zählen 90 %% als beendet.</item>
+        <item quantity="other">Gilt als beendet, wenn noch %d Minuten übrig sind, damit Outros die Folge nicht unfertig lassen. Pausieren zählt nie. Unter 10 Minuten zählen 90 %% als beendet.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Gilt erst ganz am Ende als beendet.</string>
+    <string name="brink_p15_rewind_on_resume">Beim Fortsetzen zurückspulen</string>
+    <string name="brink_p15_rewind_on_resume_help">Spielt nach einer Pause ein kurzes Stück erneut ab, damit du wieder in den Zusammenhang findest.</string>
+    <string name="brink_p15_rewind_amounts_footer">Wie weit zurückgespult wird, hängt von der Länge der Pause ab.</string>
+    <string name="brink_p15_rewind_right_away">Sofort</string>
+    <string name="brink_p15_rewind_after_30_minutes">Nach 30 Minuten</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mehr als 24 Stunden</string>
+    <string name="brink_p15_rewind_none">Keine</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d Sekunde</item>
+        <item quantity="other">%d Sekunden</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Zeigt den Vollbild-Player, wenn du in Brink eine neue Folge startest.</string>
+    <string name="brink_p15_bookmarks">Lesezeichen</string>
+    <string name="brink_p15_one_tap_bookmark">Lesezeichen mit einem Tipp</string>
+    <string name="brink_p15_one_tap_bookmark_help">Speichert sofort ein Lesezeichen, wenn du im Player auf „Lesezeichen“ tippst. Halte die Taste gedrückt, um eine Notiz hinzuzufügen.</string>
+    <string name="brink_p15_bookmark_chime">Lesezeichen-Ton</string>
+    <string name="brink_p15_bookmark_chime_help">Spielt einen kurzen Ton ab, wenn ein Lesezeichen gespeichert wird.</string>
+    <string name="brink_p15_bookmark_saved">Lesezeichen gespeichert</string>
+    <string name="brink_p15_bookmark_with_note">Lesezeichen mit Notiz hinzufügen</string>
+    <string name="brink_p15_download_upcoming">Anstehende Folgen herunterladen</string>
+    <string name="brink_p15_no_upcoming_downloads">Es müssen keine anstehenden Folgen heruntergeladen werden.</string>
+    <string name="brink_p15_mark_up_next_played">Warteschlange als angehört markieren</string>
+    <string name="brink_p15_mark_up_next_played_title">Warteschlange als angehört markieren?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d wartende Folge wird als angehört markiert und verlässt die Warteschlange. Du kannst die Reihenfolge im Warteschlangenverlauf wiederherstellen.</item>
+        <item quantity="other">%d wartende Folgen werden als angehört markiert und verlassen die Warteschlange. Du kannst die Reihenfolge im Warteschlangenverlauf wiederherstellen.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Alle als angehört markieren</string>
+    <string name="brink_p15_queue_at_speed">%1$s · bei %2$s</string>
+    <string name="brink_p15_history_search">Folgen und Podcasts durchsuchen</string>
+    <string name="brink_p15_history_all">Alle</string>
+    <string name="brink_p15_history_in_progress">Unfertig</string>
+    <string name="brink_p15_history_played">Angehört</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sortieren</string>
+    <string name="brink_p15_history_sort_recent">Neueste zuerst</string>
+    <string name="brink_p15_history_sort_oldest">Älteste zuerst</string>
+    <string name="brink_p15_history_sort_show">Podcastname</string>
+    <string name="brink_p15_history_sort_length">Folgenlänge</string>
+    <string name="brink_p15_history_this_week">Früher in dieser Woche</string>
+    <string name="brink_p15_history_this_month">Diesen Monat</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% angehört</string>
+    <string name="brink_p15_history_none_in_progress">Keine unfertigen Folgen</string>
+    <string name="brink_p15_history_none_played">Keine angehörten Folgen</string>
+    <string name="brink_p15_history_show_all">Alle anzeigen</string>
+    <string name="brink_p15_history_remove_selected">Aus dem Verlauf entfernen</string>
+    <string name="brink_p15_history_remove_detail">Gespeicherte Positionen, Angehört-Markierungen und Hörstatistiken bleiben erhalten.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d Folge aus dem Verlauf entfernen?</item>
+        <item quantity="other">%d Folgen aus dem Verlauf entfernen?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d Folge entfernen</item>
+        <item quantity="other">%d Folgen entfernen</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Letzte Aktivität</string>
+    <string name="brink_p15_stats_share">Statistik teilen</string>
+    <string name="brink_p15_privacy_permissions">Brink-Berechtigungen in den Android-Einstellungen</string>
+    <string name="brink_p15_privacy_permissions_detail">Benachrichtigungen, Speicher und weitere Zugriffe</string>
+    <string name="brink_p15_privacy_how_title">So geht Brink mit Daten um</string>
+    <string name="brink_p15_privacy_no_tracking">Kein App-übergreifendes Tracking</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink verfolgt dich nicht über Apps oder Websites anderer Unternehmen hinweg.</string>
+</resources>

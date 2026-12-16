@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google գրադարանի համաժամեցումն անհասանելի է այս նախագծում:</string>
+    <string name="brink_car_sync_description">Օգտագործեք նույն Google հաշիվը, ինչ ձեր հեռախոսում՝ ձեր փոդքաստները, երգացանկերը և լսելու առաջընթացը համաժամացնելու համար:</string>
+    <string name="brink_car_opml_link">HTTPS հղում դեպի OPML ֆայլ</string>
+    <string name="brink_car_section_sync">Գրադարանի համաժամացում</string>
+    <string name="brink_car_library_load_failed">Ձեր գրադարանը չհաջողվեց բացել: Փակեք կարգավորումները և նորից փորձեք:</string>
+    <string name="brink_car_search_no_results">«%1$s»-ին համապատասխան փոդքասթներ չկան:</string>
+    <string name="brink_car_search_prompt">Որոնեք փոդքաստ, որին հետևեք:</string>
+    <string name="brink_car_refresh_episodes">Թարմացրեք դրվագները</string>
+    <string name="brink_car_library_empty">Դուք դեռ չեք հետևում որևէ փոդքասթի: Ավելացրեք մի քանիսը, ապա թերթեք դրանք մեդիա էկրանից:</string>
+    <string name="brink_car_speed">Արագություն</string>
+    <string name="brink_car_trim_silence_detail">Կրճատում է խոսքի դադարները</string>
+    <string name="brink_car_volume_boost">Ծավալի բարձրացում</string>
+    <string name="brink_car_volume_boost_detail">Ավելի բարձր ձայներ ճանապարհի աղմուկի վրա</string>
+    <string name="brink_car_show_played">Ցուցադրել խաղացված դրվագները</string>
+    <string name="brink_car_show_played_detail">Ներառեք նվագարկված դրվագները փոդքասթ դիտելիս</string>
+    <string name="brink_car_metered_downloads">Ներբեռնեք բջջային տվյալների վրա</string>
+    <string name="brink_car_metered_downloads_detail">Անջատված պահում է դրվագների ներբեռնումը Wi-Fi-ում</string>
+    <string name="brink_car_downloads_note">Ներբեռնված դրվագները հայտնվում են Գրադարան → Ներբեռնումներ մեդիա էկրանին և նվագարկվում են առանց կապի:</string>
+    <string name="brink_car_notices">Ծանուցումներ</string>
+    <string name="brink_car_library_notices">%1$s ծանուցումներ</string>
+    <string name="brink_car_document_load_failed">Այս փաստաթուղթը չհաջողվեց բեռնել:</string>
+    <string name="brink_car_about_version">Շրջապատ մեքենաների համար %1$s</string>
+    <string name="brink_car_about_guest">Լսեք որպես հյուր կամ միացրեք ձեր Google հաշիվը Գրադարանի համաժամացման միջոցով:</string>
+    <string name="brink_car_open_source_licences">Բաց կոդով լիցենզիաներ</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">دەستڕاگەیشتن</string>
+    <string name="brink_a11y_high_contrast">زیادکردنی کۆنتراست</string>
+    <string name="brink_a11y_high_contrast_help">دەق و سنوورەکان ڕوونتر بکەنەوە. زۆرترین کۆنتراست بۆ وەرگێڕانەکان بەکاربهێنە.</string>
+    <string name="brink_a11y_bold_text">دەقی ئەستوور</string>
+    <string name="brink_a11y_bold_text_help">بۆ سەردێڕ و لیبێڵ و دەق پیتی ئەستوورتر بەکاربهێنە.</string>
+    <string name="brink_a11y_manual_transcript">بە دەستی وەرگێڕانەکان بچۆ</string>
+    <string name="brink_a11y_manual_transcript_help">بۆ جوڵاندنی خۆکار «فۆڵۆوی پەخشکردن بکە» هەڵبژێرە.</string>
+    <string name="brink_a11y_extended_undo">کاتێکی زیاتر بۆ پاشەکشەکردن</string>
+    <string name="brink_a11y_extended_undo_help">«گەڕانەوە» بۆ ماوەی لانیکەم 30 چرکە پیشان بدە.</string>
+    <string name="brink_a11y_system">Android · دەستڕاگەیشتن · ڕێکخستنەکان</string>
+    <string name="brink_a11y_system_help">قەبارەی دەق و گەورەکردن و خوێنەری شاشە و ڕێکخستنەکانی تر ڕێکبخە.</string>
+    <string name="brink_a11y_time">%1$s لە %2$s</string>
+</resources>

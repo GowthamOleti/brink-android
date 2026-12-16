@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Hindi available ang Google library sync sa build na ito.</string>
+    <string name="brink_car_sync_description">Gamitin ang parehong Google account tulad ng sa iyong telepono upang i-sync ang iyong mga podcast, playlist at progreso sa pakikinig.</string>
+    <string name="brink_car_opml_link">HTTPS link sa isang OPML file</string>
+    <string name="brink_car_section_sync">Pag-sync ng library</string>
+    <string name="brink_car_library_load_failed">Hindi mabuksan ang iyong library. Isara ang mga setting at subukang muli.</string>
+    <string name="brink_car_search_no_results">Walang mga podcast na tumutugma sa \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Maghanap ng podcast na susundan.</string>
+    <string name="brink_car_refresh_episodes">I-refresh ang mga episode</string>
+    <string name="brink_car_library_empty">Hindi ka pa sumusunod sa anumang mga podcast. Magdagdag ng ilan, pagkatapos ay i-browse ang mga ito mula sa screen ng media.</string>
+    <string name="brink_car_speed">Bilis</string>
+    <string name="brink_car_trim_silence_detail">Pinaikli ang mga paghinto sa pagsasalita</string>
+    <string name="brink_car_volume_boost">Pagtaas ng volume</string>
+    <string name="brink_car_volume_boost_detail">Mas malakas na boses sa ingay ng kalsada</string>
+    <string name="brink_car_show_played">Ipakita ang mga na-play na episode</string>
+    <string name="brink_car_show_played_detail">Isama ang mga na-play na episode kapag nagba-browse ng podcast</string>
+    <string name="brink_car_metered_downloads">Mag-download sa mobile data</string>
+    <string name="brink_car_metered_downloads_detail">Pinapanatili ng Off ang pag-download ng episode sa Wi-Fi</string>
+    <string name="brink_car_downloads_note">Ang mga na-download na episode ay lilitaw sa ilalim ng Library → Mga download sa media screen at nagpe-play nang walang koneksyon.</string>
+    <string name="brink_car_notices">Mga paunawa</string>
+    <string name="brink_car_library_notices">%1$s mga abiso</string>
+    <string name="brink_car_document_load_failed">Hindi ma-load ang dokumentong ito.</string>
+    <string name="brink_car_about_version">bingit para sa mga kotse %1$s</string>
+    <string name="brink_car_about_guest">Makinig bilang bisita o ikonekta ang iyong Google account sa pag-sync ng Library.</string>
+    <string name="brink_car_open_source_licences">Mga lisensyang open source</string>
+</resources>

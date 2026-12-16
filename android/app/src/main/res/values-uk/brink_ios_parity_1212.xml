@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Увімкнено «Завжди перемішувати чергу». Наступний епізод вибирається випадково.</string>
+    <string name="brink_p12_after_up_next_list">Після черги: продовжити розпочатий список</string>
+    <string name="brink_p12_after_up_next_show">Після черги: автовідтворення цього подкасту, якщо доступно</string>
+    <string name="brink_p12_after_up_next_stops">Після черги: відтворення зупиниться</string>
+    <string name="brink_p12_up_next_settings">Налаштування черги</string>
+    <string name="brink_p12_shuffle_order_once">Перемішати порядок один раз</string>
+    <string name="brink_p12_auto_added">Додано автоматично</string>
+    <string name="brink_p12_manually_queued">Додано вручну</string>
+    <string name="brink_p12_not_downloaded">Не завантажено</string>
+    <string name="brink_p12_playlist_save_limit">У плейлист можна зберегти до 1000 епізодів.</string>
+    <string name="brink_p12_unliked">Вподобання скасовано</string>
+    <string name="brink_p12_manage_playlists">Керувати плейлистами</string>
+    <string name="brink_p12_manage_playlists_hint">Торкніться плейлиста, щоб додати до нього цей епізод. Торкніться позначеного плейлиста, щоб вилучити епізод із нього.</string>
+    <string name="brink_p12_removed_from_playlist">Вилучено з %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Зміни не збережено. Переконайтеся, що епізод доступний, а в плейлисті є місце.</string>
+    <string name="brink_p12_playlist_play_title">Як відтворювати цей плейлист?</string>
+    <string name="brink_p12_playlist_play_body">«Відтворити наступним» і «Відтворити останнім» додають лише відсутні епізоди й зберігають поточну чергу. Заміна одразу запускає відтворення та вилучає %1$s. Попередня черга зберігається в історії черги.</string>
+    <string name="brink_p12_replace_and_play">Замінити чергу й відтворити</string>
+    <string name="brink_p12_playlist_type">Тип плейлиста</string>
+    <string name="brink_p12_playlist_type_manual">Ручний</string>
+    <string name="brink_p12_playlist_type_smart">Розумний</string>
+    <string name="brink_p12_smart_rule_guide">Виберіть правило, щоб відповідні епізоди додавалися автоматично.</string>
+    <string name="brink_p12_smart_footer">Відповідні епізоди з’являються автоматично.</string>
+    <string name="brink_p12_manual_footer">Вибирайте епізоди самі через меню будь-якого епізоду.</string>
+    <string name="brink_p12_create_smart_playlist">Створити розумний плейлист</string>
+    <string name="brink_p12_filters_daily_limit">Фільтри та денний ліміт</string>
+    <string name="brink_p12_custom_filters_daily_limit">Власні фільтри та денний ліміт</string>
+    <string name="brink_p12_auto_add_front">Нові епізоди потрапляють на початок черги.</string>
+    <string name="brink_p12_auto_add_end">Нові епізоди потрапляють у кінець черги.</string>
+    <string name="brink_p12_auto_add_starts_newest">Після ввімкнення спершу додається найновіший доступний епізод, а потім майбутні випуски.</string>
+    <string name="brink_p12_episode_filters">Фільтри епізодів</string>
+    <string name="brink_p12_any_length">Будь-яка тривалість</string>
+    <string name="brink_p12_unknown_length_passes">Епізоди з невідомою тривалістю проходять фільтри за тривалістю.</string>
+    <string name="brink_p12_minimum_length">Мінімальна тривалість</string>
+    <string name="brink_p12_maximum_length">Максимальна тривалість</string>
+    <string name="brink_p12_episode_title">Назва епізоду</string>
+    <string name="brink_p12_title_includes">Назва містить</string>
+    <string name="brink_p12_title_excludes">Назва не містить</string>
+    <string name="brink_p12_any_of_these_words">Будь-яке з цих слів</string>
+    <string name="brink_p12_none_of_these_words">Жодне з цих слів</string>
+    <string name="brink_p12_daily_queue_limit">Денний ліміт черги</string>
+    <string name="brink_p12_daily_limit_footer">Враховує автоматичні додавання з цього подкасту на цьому пристрої. Відтворення чи вилучення епізоду не звільняє місце. Скидається опівночі.</string>
+    <string name="brink_p12_filters_future_only">Зміни застосовуються до майбутніх випусків. Уже пропущені епізоди не буде додано знову.</string>
+    <string name="brink_p12_reset_filters">Скинути фільтри</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d хв</item>
+        <item quantity="few">%d хв</item>
+        <item quantity="many">%d хв</item>
+        <item quantity="other">%d хв</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d на день</item>
+        <item quantity="few">%d на день</item>
+        <item quantity="many">%d на день</item>
+        <item quantity="other">%d на день</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Завантажено автоматично</string>
+    <string name="brink_p12_download_settings">Налаштування завантажень</string>
+    <string name="brink_p12_library_search_catalog">Шукати в каталозі подкастів за тими самими словами.</string>
+    <string name="brink_p12_search_all_podcasts">Шукати в усіх подкастах</string>
+    <string name="brink_p12_search_your_library">Шукати в медіатеці</string>
+    <string name="brink_p12_following_status">Підписки. %1$s</string>
+    <string name="brink_p12_alerts_on">Сповіщення про нові епізоди ввімкнено.</string>
+    <string name="brink_p12_alerts_off">Сповіщення про нові епізоди вимкнено.</string>
+    <string name="brink_p12_alerts_allow">Дозвольте сповіщення, щоб отримувати повідомлення про нові епізоди.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Таймер сну встановлено на %d хвилину</item>
+        <item quantity="few">Таймер сну встановлено на %d хвилини</item>
+        <item quantity="many">Таймер сну встановлено на %d хвилин</item>
+        <item quantity="other">Таймер сну встановлено на %d хвилини</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Таймер сну встановлено на кінець %d епізоду</item>
+        <item quantity="few">Таймер сну встановлено на кінець %d епізодів</item>
+        <item quantity="many">Таймер сну встановлено на кінець %d епізодів</item>
+        <item quantity="other">Таймер сну встановлено на кінець %d епізоду</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Таймер сну встановлено на кінець %d розділу</item>
+        <item quantity="few">Таймер сну встановлено на кінець %d розділів</item>
+        <item quantity="many">Таймер сну встановлено на кінець %d розділів</item>
+        <item quantity="other">Таймер сну встановлено на кінець %d розділу</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Таймер сну подовжено на %d хвилину</item>
+        <item quantity="few">Таймер сну подовжено на %d хвилини</item>
+        <item quantity="many">Таймер сну подовжено на %d хвилин</item>
+        <item quantity="other">Таймер сну подовжено на %d хвилини</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Таймер сну вимкнено</string>
+    <string name="brink_p12_now_playing_label">Зараз відтворюється: %1$s, з %2$s</string>
+    <string name="brink_p12_open_full_player">відкрити повний плеєр</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Переміщено на позицію %1$d з %2$d</item>
+        <item quantity="few">Переміщено на позицію %1$d з %2$d</item>
+        <item quantity="many">Переміщено на позицію %1$d з %2$d</item>
+        <item quantity="other">Переміщено на позицію %1$d з %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">з YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Макс. епізодів у черзі</string>
+    <string name="brink_podcast_settings_archive_help">«Архівувати неактивні» відлічує час від останнього відтворення, завантаження чи сканування епізоду. «Зберігати останні» архівує старіші епізоди понад цю кількість, зберігаючи поточний епізод, чергу й закладки.</string>
+    <string name="brink_p12_sleep_set_this_episode">Таймер сну встановлено на кінець 1 епізоду</string>
+    <string name="brink_p12_sleep_set_this_chapter">Таймер сну встановлено на кінець 1 розділу</string>
+</resources>

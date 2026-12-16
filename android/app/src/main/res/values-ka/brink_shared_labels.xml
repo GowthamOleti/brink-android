@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ახალი ეპიზოდის გაფრთხილებები</string>
+    <string name="brink_p15_au_alerts">ახალი ეპიზოდის გაფრთხილებები</string>
+    <string name="brink_p15_au_links_title">ეპიზოდების ლიმიტები და ბმულები</string>
+    <string name="brink_p15_au_bedtime_not_now">ახლა არა</string>
+    <string name="brink_p15_au_folder_restore">აღდგენა</string>
+    <string name="brink_p15_ex_walk_1_title">კეთილი იყოს თქვენი მობრძანება Brink-ში</string>
+    <string name="brink_p15_ex_walk_3_title">თავები</string>
+    <string name="brink_p15_ex_walk_next">შემდეგი</string>
+    <string name="brink_p15_ex_walk_done">დაიწყე მოსმენა</string>
+    <string name="brink_p15_ex_walk_skip">გამოტოვება</string>
+    <string name="brink_p15_ex_walk_page">გვერდი %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">ეპიზოდის დეტალები</string>
+    <string name="brink_p15_ex_tap_play">დაკვრა</string>
+    <string name="brink_p15_ex_tap_download">ჩამოტვირთვა</string>
+    <string name="brink_p15_ex_compact">ეპიზოდების კომპაქტური ბარათები</string>
+    <string name="brink_p15_ex_preview">გადახედვა</string>
+    <string name="brink_p15_ex_whats_new_unread">ახალი</string>
+    <string name="brink_p15_ex_topic_home">მთავარი</string>
+    <string name="brink_p15_ex_topic_up_next">შემდეგი</string>
+    <string name="brink_p15_ex_topic_library">ბიბლიოთეკა</string>
+    <string name="brink_p15_ex_topic_search">ძიება</string>
+    <string name="brink_p15_ex_search_settings">პარამეტრები</string>
+    <string name="brink_p15_un_expanded">გაშლილი</string>
+    <string name="brink_p15_un_collapsed">ჩაკეცილი</string>
+    <string name="brink_p15_un_like">მოწონება</string>
+    <string name="brink_settings_reminders">შეხსენებების მოსმენა</string>
+</resources>

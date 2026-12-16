@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Ufikivu</string>
+    <string name="brink_a11y_high_contrast">Ongeza utofautishaji</string>
+    <string name="brink_a11y_high_contrast_help">Fanya maandishi na mipaka iwe wazi zaidi. Tumia utofautishaji wa juu zaidi kwa manukuu.</string>
+    <string name="brink_a11y_bold_text">Maandishi mazito</string>
+    <string name="brink_a11y_bold_text_help">Tumia herufi nene kwa vichwa, lebo na maandishi.</string>
+    <string name="brink_a11y_manual_transcript">Sogeza manukuu wewe mwenyewe</string>
+    <string name="brink_a11y_manual_transcript_help">Fanya kazi yako wakati wa kusikia. Chagua \"Fuata uchezaji\" ili kurejesha kusuraa kwa ufupi.</string>
+    <string name="brink_a11y_extended_undo">Muda zaidi wa kutendua</string>
+    <string name="brink_a11y_extended_undo_help">Fanya kurejesa iwe tayari kwa muda wa kati 30 sekunde.</string>
+    <string name="brink_a11y_system">Mipangilio ya uwezeko ya Android</string>
+    <string name="brink_a11y_system_help">Rekebisha ukubwa wa maandishi, ukuzaji, visoma skrini na mipangilio mingineyo.</string>
+    <string name="brink_a11y_time">%1$s kati ya %2$s</string>
+</resources>

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Kezdisaripe</string>
+    <string name="brink_p15_open_brink_to">Putar Brink pe</string>
+    <string name="brink_p15_open_brink_to_help">Alosar o angluno patrin so dikhes kana putardol o Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Bibliotèka</string>
+    <string name="brink_p15_page_search">Rodel</string>
+    <string name="brink_p15_inbox_search">Rode neve epizòde</string>
+    <string name="brink_p15_inbox_no_matches">Khanči na arakhlo</string>
+    <string name="brink_p15_inbox_no_matches_body">Zumav aver anav, emìsia vaj vorba katar o deskripcia e epizòdaqi.</string>
+    <string name="brink_p15_inbox_caught_up">Sa si gata</string>
+    <string name="brink_p15_inbox_caught_up_body">E epizòde save thos ande lista, agorisares vaj arhivisares ikljon katar o Inbox. Rode len ande Avutne, Istòria e ašunipnasqi vaj Arhìva.</string>
+    <string name="brink_p15_inbox_check_new">Dikh te si neve epizòde</string>
+    <string name="brink_p15_inbox_heading_tip">Dabav jekh šero te phandes vaj te putres lesqe epizòde.</string>
+    <string name="brink_p15_pill_show_first">Thov angluno</string>
+    <string name="brink_p15_pill_open_here">Putar o Inbox sagda kadale filtrosa</string>
+    <string name="brink_p15_pill_hide">Garav o filtro</string>
+    <string name="brink_p15_group_collapsed">Phandado</string>
+    <string name="brink_p15_group_expanded">Putardo</string>
+    <string name="brink_p15_group_by_genre">Pe žanrura</string>
+    <string name="brink_p15_group_other">Aver</string>
+    <string name="brink_p15_episodes_per_show">Epizòde pe emìsia</string>
+    <string name="brink_p15_home_layout">Kerdipe e Śerutne patrinaqo</string>
+    <string name="brink_p15_home_standard">Standàrdo</string>
+    <string name="brink_p15_home_simple">Sado</string>
+    <string name="brink_p15_home_standard_help">Kezdisar e karuselaça thaj e sekciurença e Śerutne patrinaqe save alosardan.</string>
+    <string name="brink_p15_home_simple_help">Kezdisar katar “Ažutar te ašunes” thaj tiro Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Putar sigo tiro Inbox.</string>
+    <string name="brink_p15_expected_card">Aźukerde avridimata</string>
+    <string name="brink_p15_expected_card_help">E karta so sikavel save emìsie trubul te aven avdĭves. O pherdo plano ačhol ando menu e Inboxosqo.</string>
+    <string name="brink_p15_carousel_source">Sikav ande karusela</string>
+    <string name="brink_p15_carousel_cards">Kàrte</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Kàrte: %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Neve epizòde</string>
+    <string name="brink_p15_carousel_starred">Katar tire kamle emìsie</string>
+    <string name="brink_p15_carousel_new_help">Sa so si nevo katar e emìsie palal save ʒas.</string>
+    <string name="brink_p15_carousel_up_next_help">E epizòde save thodan ande lista, ando rèndo e bašavipnasqo.</string>
+    <string name="brink_p15_carousel_starred_help">Neve epizòde katar e emìsie save maj but ašunes.</string>
+    <string name="brink_p15_carousel_empty_new">Akana khanči nevo</string>
+    <string name="brink_p15_carousel_empty_new_body">Ʒa palal jekh emìsia thaj laqe neve epizòde sikavdona kathe, gata te bašaven.</string>
+    <string name="brink_p15_carousel_empty_up_next">Inke khanči ande lista</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Thav jekh epizòda ande tiri lista thaj voj avela kathe.</string>
+    <string name="brink_p15_carousel_empty_starred">Inke naj kamle</string>
+    <string name="brink_p15_carousel_empty_starred_body">Ašun jekh emìsia varekiti vrama thaj laqe neve epizòde avena angle ande kadaj karusela.</string>
+    <string name="brink_p15_carousel_show_new">Sikav neve epizòde</string>
+    <string name="brink_p15_auto_added_up_next">Thodino automatikane ande Avutne</string>
+    <string name="brink_p15_releases_stale">E avridimata šaj te naj nevarde</string>
+    <string name="brink_p15_releases_stale_body">Palutno nevaripe: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Pherdo cirdipe ki stingo rig</string>
+    <string name="brink_p15_show_limits">Limìte e emìsienqe</string>
+    <string name="brink_p15_show_limits_help">De jekha emìsiake piro numero epizòdenqo pe dives.</string>
+    <string name="brink_p15_search_followed_shows">Rode e emìsie palal save ʒas</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Emìsie peske limìtaça: %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Jekh pherdo cirdipe kerel i maj avrutni akcia. Cirdipe ki čači rig thol e epizòda ande lista; cirdipe ki stingo rig arhivisarel la vaj thol la semno sar ašundi.</string>
+    <string name="brink_p15_your_schedule">Tiro plano</string>
+    <string name="brink_p15_good_morning">Laćho detehara</string>
+    <string name="brink_p15_good_afternoon">Laćho dives</string>
+    <string name="brink_p15_good_evening">Laćhi rat</string>
+    <string name="brink_p15_tomorrow">Tehara</string>
+    <string name="brink_p15_next_hour">ande avutni ora</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">ande avutne %d ore</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Avdĭves avridon epizòde: %1$d — %2$d već avrijale thaj %3$d aźukerdon %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Avdĭves avridon epizòde: %1$d — %2$d već avrijale thaj %3$d inke aźukerdon.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Avdĭves aźukerdon epizòde: %1$d — inke nisavi naj avri, sa aźukerdon %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Avdĭves aźukerdon epizòde: %1$d — inke nisavi naj avri.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Sa e epizòde aźukerde avdĭves već avrijale: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Tehara aźukerdon epizòde: %1$d, kezdisarindoj pa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Tehara aźukerdon epizòde: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Aźukerde epizòde (%2$s): %1$d, kezdisarindoj pa %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Aźukerde epizòde (%2$s): %1$d.</item>
+    </plurals>
+    <string name="brink_p15_now">Akana · %1$s</string>
+    <string name="brink_p15_delayed">Zabavisardo</string>
+    <string name="brink_p15_new_daily">Neve epizòde svako dives</string>
+    <string name="brink_p15_usually_drops">Butivar avrijol: %1$s</string>
+    <string name="brink_p15_surprise_drop">Avridipe bi aźukerdo</string>
+    <string name="brink_p15_back_after">Palem pala i pauza: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s thaj %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d dives</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d čhon</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d berš</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Khanči na aźukerdol</string>
+    <string name="brink_p15_nothing_expected_on">Nisavi emìsia palal savi ʒas na avrijol butivar: %1$s.</string>
+    <string name="brink_p15_cadence_daily">Svako dives</string>
+    <string name="brink_p15_cadence_every">Svako kurko: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Svako kurko</string>
+    <string name="brink_p15_cadence_biweekly">Svako duj kurke</string>
+    <string name="brink_p15_cadence_monthly">Svako čhon</string>
+    <string name="brink_p15_cadence_occasional">Varekana</string>
+    <string name="brink_p15_mark_as_played">Thav semno sar ašundo</string>
+    <string name="brink_p15_mark_at_the_end">Ko agor</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Ačhile %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Agorisar kana ačhen %d min, kaj e outrură te na mukhen la bi agorisardi. I pauza nikana na ginendol. Tela 10 minùte, 90%% ašundo ginendol.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Agorisar numa ko pherdo agor.</string>
+    <string name="brink_p15_rewind_on_resume">Ćhiv palpale kana ʒas maj dur</string>
+    <string name="brink_p15_rewind_on_resume_help">Bašav palem cira audio kana sanas dur, kaj te aves palem ando konteksto.</string>
+    <string name="brink_p15_rewind_amounts_footer">Kozom bašavdol palem si pa sode vrama sas i pauza.</string>
+    <string name="brink_p15_rewind_right_away">Akana</string>
+    <string name="brink_p15_rewind_after_30_minutes">Pala 30 minùte</string>
+    <string name="brink_p15_rewind_more_than_a_day">Maj but sar 24 ore</string>
+    <string name="brink_p15_rewind_none">Khanči</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d sek</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Sikav o pherdo bašavno kana kezdisares nevi epizòda ando Brink.</string>
+    <string name="brink_p15_bookmarks">Semnura</string>
+    <string name="brink_p15_one_tap_bookmark">Semnura jekhe dabaça</string>
+    <string name="brink_p15_one_tap_bookmark_help">Arakh semnura sigo kana dabes “Semnura” ando bašavno. Dabav thaj inker o butono te thos jekh notica.</string>
+    <string name="brink_p15_bookmark_chime">Glaso e semnurasqo</string>
+    <string name="brink_p15_bookmark_chime_help">Bašav jekh cikno glaso kana arakhlol jekh semnura.</string>
+    <string name="brink_p15_bookmark_saved">Semnura arakhli</string>
+    <string name="brink_p15_bookmark_with_note">Thav semnura notiçaça</string>
+    <string name="brink_p15_download_upcoming">Teleśar e avutne epizòde</string>
+    <string name="brink_p15_no_upcoming_downloads">Nisavi avutni epizòda na trubul teleśaripe.</string>
+    <string name="brink_p15_mark_up_next_played">Thav semno sar ašundo pe Avutne</string>
+    <string name="brink_p15_mark_up_next_played_title">Te thav semno sar ašundo pe Avutne?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">E epizòde so užaren (%d) avena semnadi sar ašunde thaj ikljona katar Avutne. Šaj irines o rèndo katar e Istòria Avutne.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Thav semno sar ašunde pe sa</string>
+    <string name="brink_p15_queue_at_speed">%1$s · pe %2$s</string>
+    <string name="brink_p15_history_search">Rode epizòde thaj emìsie</string>
+    <string name="brink_p15_history_all">Sa</string>
+    <string name="brink_p15_history_in_progress">Kezdisarde</string>
+    <string name="brink_p15_history_played">Ašunde</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sortisar</string>
+    <string name="brink_p15_history_sort_recent">Maj neve angle</string>
+    <string name="brink_p15_history_sort_oldest">Maj purane angle</string>
+    <string name="brink_p15_history_sort_show">Anav e emìsiaqo</string>
+    <string name="brink_p15_history_sort_length">Lungipe e epizòdaqo</string>
+    <string name="brink_p15_history_this_week">Maj anglal kava kurko</string>
+    <string name="brink_p15_history_this_month">Kava čhon</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ašundo</string>
+    <string name="brink_p15_history_none_in_progress">Naj kezdisarde epizòde</string>
+    <string name="brink_p15_history_none_played">Naj ašunde epizòde</string>
+    <string name="brink_p15_history_show_all">Sikav sa</string>
+    <string name="brink_p15_history_remove_selected">Ikal katar i istòria</string>
+    <string name="brink_p15_history_remove_detail">E arakhle thana, e semnura ašunipnasqe thaj e statistike ačhon.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Te ikalav epizòde katar i istòria (%d)?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Ikal epizòde: %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Neve aktivitètură</string>
+    <string name="brink_p15_stats_share">Ulav e statistike</string>
+    <string name="brink_p15_privacy_permissions">Autorizàcie Brinkoske ande paramètrură Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifikàcie, than thaj aver resipe</string>
+    <string name="brink_p15_privacy_how_title">Sar kerel o Brink e datença</string>
+    <string name="brink_p15_privacy_no_tracking">Naj śerdipen maškar aplikàcie</string>
+    <string name="brink_p15_privacy_no_tracking_detail">O Brink na ʒal palal tute ande aplikàcie vaj veb-thana aver kompanienqe.</string>
+</resources>

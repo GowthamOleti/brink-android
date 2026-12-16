@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Riproduci sempre In coda in ordine casuale è attivo. Il prossimo episodio viene scelto a caso.</string>
+    <string name="brink_p12_after_up_next_list">Dopo In coda: continua l’elenco che hai iniziato</string>
+    <string name="brink_p12_after_up_next_show">Dopo In coda: riproduzione automatica da questo programma, se disponibile</string>
+    <string name="brink_p12_after_up_next_stops">Dopo In coda: la riproduzione si ferma</string>
+    <string name="brink_p12_up_next_settings">Impostazioni di In coda</string>
+    <string name="brink_p12_shuffle_order_once">Ordine casuale una volta</string>
+    <string name="brink_p12_auto_added">Aggiunto automaticamente</string>
+    <string name="brink_p12_manually_queued">Aggiunto manualmente</string>
+    <string name="brink_p12_not_downloaded">Non scaricato</string>
+    <string name="brink_p12_playlist_save_limit">Salva fino a 1000 episodi in una playlist.</string>
+    <string name="brink_p12_unliked">Mi piace rimosso</string>
+    <string name="brink_p12_manage_playlists">Gestisci playlist</string>
+    <string name="brink_p12_manage_playlists_hint">Tocca una playlist per aggiungere questo episodio. Tocca una playlist selezionata per rimuoverlo.</string>
+    <string name="brink_p12_removed_from_playlist">Rimosso da %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nessuna modifica salvata. Verifica che l’episodio sia disponibile e che la playlist abbia spazio.</string>
+    <string name="brink_p12_playlist_play_title">Come vuoi riprodurre questa playlist?</string>
+    <string name="brink_p12_playlist_play_body">Riproduci subito dopo e Riproduci per ultimo aggiungono solo gli episodi mancanti e mantengono la coda attuale. Sostituisci avvia subito la riproduzione e rimuove %1$s. La coda precedente viene salvata nella cronologia di In coda.</string>
+    <string name="brink_p12_replace_and_play">Sostituisci In coda e riproduci</string>
+    <string name="brink_p12_playlist_type">Tipo di playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manuale</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Scegli una regola per aggiungere automaticamente gli episodi corrispondenti.</string>
+    <string name="brink_p12_smart_footer">Gli episodi corrispondenti vengono aggiunti automaticamente.</string>
+    <string name="brink_p12_manual_footer">Scegli tu gli episodi dal menu di qualsiasi episodio.</string>
+    <string name="brink_p12_create_smart_playlist">Crea playlist smart</string>
+    <string name="brink_p12_filters_daily_limit">Filtri e limite giornaliero</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtri personalizzati e limite giornaliero</string>
+    <string name="brink_p12_auto_add_front">I nuovi episodi vanno all’inizio di In coda.</string>
+    <string name="brink_p12_auto_add_end">I nuovi episodi vanno alla fine di In coda.</string>
+    <string name="brink_p12_auto_add_starts_newest">Attivando questa opzione si parte dall’episodio disponibile più recente, poi si aggiungono le uscite future.</string>
+    <string name="brink_p12_episode_filters">Filtri episodi</string>
+    <string name="brink_p12_any_length">Qualsiasi durata</string>
+    <string name="brink_p12_unknown_length_passes">Gli episodi con durata sconosciuta superano i filtri di durata.</string>
+    <string name="brink_p12_minimum_length">Durata minima</string>
+    <string name="brink_p12_maximum_length">Durata massima</string>
+    <string name="brink_p12_episode_title">Titolo dell’episodio</string>
+    <string name="brink_p12_title_includes">Il titolo contiene</string>
+    <string name="brink_p12_title_excludes">Il titolo esclude</string>
+    <string name="brink_p12_any_of_these_words">Una qualsiasi di queste parole</string>
+    <string name="brink_p12_none_of_these_words">Nessuna di queste parole</string>
+    <string name="brink_p12_daily_queue_limit">Limite giornaliero della coda</string>
+    <string name="brink_p12_daily_limit_footer">Conta le aggiunte automatiche da questo programma su questo dispositivo. Riprodurre o rimuovere un episodio non libera un posto. Si azzera a mezzanotte.</string>
+    <string name="brink_p12_filters_future_only">Le modifiche si applicano alle uscite future. Gli episodi già saltati non verranno aggiunti di nuovo.</string>
+    <string name="brink_p12_reset_filters">Reimposta filtri</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="many">%d min</item>
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="many">%d al giorno</item>
+        <item quantity="one">%d al giorno</item>
+        <item quantity="other">%d al giorno</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Scaricato automaticamente</string>
+    <string name="brink_p12_download_settings">Impostazioni di download</string>
+    <string name="brink_p12_library_search_catalog">Cerca le stesse parole nel catalogo dei podcast.</string>
+    <string name="brink_p12_search_all_podcasts">Cerca in tutti i podcast</string>
+    <string name="brink_p12_search_your_library">Cerca nella tua libreria</string>
+    <string name="brink_p12_following_status">Stai seguendo. %1$s</string>
+    <string name="brink_p12_alerts_on">Gli avvisi per i nuovi episodi sono attivi.</string>
+    <string name="brink_p12_alerts_off">Gli avvisi per i nuovi episodi sono disattivati.</string>
+    <string name="brink_p12_alerts_allow">Consenti le notifiche per ricevere avvisi sui nuovi episodi.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="many">Timer di spegnimento impostato su %d minuti</item>
+        <item quantity="one">Timer di spegnimento impostato su %d minuto</item>
+        <item quantity="other">Timer di spegnimento impostato su %d minuti</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="many">Timer di spegnimento impostato alla fine di %d episodi</item>
+        <item quantity="one">Timer di spegnimento impostato alla fine di questo episodio</item>
+        <item quantity="other">Timer di spegnimento impostato alla fine di %d episodi</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="many">Timer di spegnimento impostato alla fine di %d capitoli</item>
+        <item quantity="one">Timer di spegnimento impostato alla fine di questo capitolo</item>
+        <item quantity="other">Timer di spegnimento impostato alla fine di %d capitoli</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="many">Timer di spegnimento prolungato di %d minuti</item>
+        <item quantity="one">Timer di spegnimento prolungato di %d minuto</item>
+        <item quantity="other">Timer di spegnimento prolungato di %d minuti</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Timer di spegnimento disattivato</string>
+    <string name="brink_p12_now_playing_label">In riproduzione: %1$s, da %2$s</string>
+    <string name="brink_p12_open_full_player">apri il player completo</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="many">Spostato in posizione %1$d di %2$d</item>
+        <item quantity="one">Spostato in posizione %1$d di %2$d</item>
+        <item quantity="other">Spostato in posizione %1$d di %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">da YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Massimo episodi in In coda</string>
+    <string name="brink_podcast_settings_archive_help">Archivia inattivi conta il tempo dall’ultima volta che un episodio è stato riprodotto, scaricato o analizzato. Mantieni gli ultimi archivia gli episodi più vecchi oltre quel numero, mantenendo l’episodio corrente, In coda e i segnalibri.</string>
+    <string name="brink_p12_sleep_set_this_episode">Timer di spegnimento impostato alla fine di questo episodio</string>
+    <string name="brink_p12_sleep_set_this_chapter">Timer di spegnimento impostato alla fine di questo capitolo</string>
+</resources>

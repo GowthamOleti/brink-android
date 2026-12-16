@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">هەموو ئەپیزۆدە لێدراوەکانی کاتالۆگی پاشەکەوتکراوی %1$s ئەرشیف دەکات. کۆپییە ئۆفلاینەکان و تۆمارە چاوەڕێکراوەکانی ڕیز لادەبرێن. ئەپیزۆدی ئێستا، بەدڵبووەکان، ئاماژەکان و مێژووی گوێگرتن دەمێننەوە.</string>
     <string name="brink_ui_archive_selected_d70bea">ئەرشیفکردنی دیاریکراو</string>
     <string name="brink_ui_archived_eddc81">ئەرشیفکراو</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">لە سنوور، «دواتر لێبدە» دەتوانێت وەشانی «دواتر لێبدە»ی هەمان نوێکردنەوە بگۆڕێت. ئەو ئەپیزۆدانەی لە «داهاتوو»دان لە ڕیزدا دەمێننەوە.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">لە سنووردا، «دوای ئەمە لێبدە» دەتوانێت جێی بڵاوکراوەیەکی «لە کۆتاییدا لێبدە» لە هەمان نوێکردنەوە بگرێتەوە. ئەو ئەڵقانەی پێشتر لە داهاتوودان لە ڕیزدا دەمێننەوە.</string>
     <string name="brink_ui_audio_and_video_0b7345">دەنگ و ڤیدیۆ</string>
     <string name="brink_ui_audio_only_bdba76">تەنها دەنگ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">دابەزاندنی ئۆتۆماتیکی لە ڕێکخستنەکان → دابەزاندنەکان کوژاوەتەوە؛ بۆ کارکردنی ئەمە داگیرسێنە.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">کاتێک کتێبخانە بار دەکرێت یان دەگەڕێنرێتەوە ڕێکخستنەکانی ڕیزی ئۆتۆماتیکی بەردەست نین.</string>
     <string name="brink_ui_available_offline_3e5798">لە ئۆفلاین بەردەستە</string>
-    <string name="brink_ui_best_day_16161d">باشترین ڕۆژ %1$s</string>
     <string name="brink_ui_black_b406fb">ڕەش</string>
     <string name="brink_ui_bookmark_441da1">ئاماژە</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ئاماژەکردن بۆ شوێنی ئێستا</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">کولتوور و هونەر</string>
     <string name="brink_ui_current_folder_5aeab2">فۆڵدەری ئێستا</string>
     <string name="brink_ui_cycle_playback_speed_0405db">گۆڕینی خێرایی لێدان</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">گوێگرتنی ڕۆژانە لە ٣٠ ڕۆژی ڕابردوو</string>
     <string name="brink_ui_dark_ae1ef0">تاریک</string>
     <string name="brink_ui_date_followed_462d1d">بەرواری شوێنکەوتن</string>
     <string name="brink_ui_days_listened_817604">ڕۆژانی گوێگرتن</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">پۆدکاستە شاردراوەکان</string>
     <string name="brink_ui_hide_transcript_53025e">شاردنەوەی دەقی نووسراو</string>
     <string name="brink_ui_ideas_interviews_6a9add">بیرۆکە و چاوپێکەوتن</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s بە گشتی</string>
     <string name="brink_ui_in_up_next_102205">لە داهاتوو</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">لە داهاتوو. لابردن لە داهاتوو</string>
-    <string name="brink_ui_inactive_episodes_010081">ئەپیزۆدە ناچالاکەکان</string>
     <string name="brink_ui_inbox_options_2cfaa5">هەڵبژاردەکانی سندوقی هاتوو</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">هەموو پۆدکاستە شوێنکەوتووەکان لەخۆ دەگرێت</string>
     <string name="brink_ui_intro_and_outro_32444e">دەستپێک و کۆتایی</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">لێدان وەستا · بۆ دووبارە هەوڵدانەوە لێدان دابگرە</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ئەپیزۆدە لێدراوەکان لە ژێر «تەواوبوو»دان.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ئەپیزۆدە لێدراوەکان لە ژێر «تەواوبوو»دان، ئەرشیفکراوەکان لە ژێر «ئەرشیفکراو».</string>
-    <string name="brink_ui_played_episodes_fcf595">ئەپیزۆدە لێدراوەکان</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">لێدەر و بچووکە لێدەر</string>
     <string name="brink_ui_playing_298c39">دەلێدرێت</string>
     <string name="brink_ui_playing_now_885700">ئێستا دەلێدرێت</string>
@@ -355,10 +350,6 @@
         <item quantity="one">پێش بەشی ١ · %1$d بەش</item>
         <item quantity="other">پێش بەشی ١ · %1$d بەش</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ڕۆژ گوێی لێگیرا · باشترین ڕۆژ %2$s</item>
-        <item quantity="other">%1$d ڕۆژ گوێی لێگیرا · باشترین ڕۆژ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">سڕینەوەی %1$d دابەزێنراو · %2$s</item>
         <item quantity="other">سڕینەوەی %1$d دابەزێنراو · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">نوێترین %1$d ئەپیزۆدی لێنەدراوی %2$s بۆ گوێگرتنی ئۆفلاین پاشەکەوت بکە. دابەزاندنەکان ڕێکخستنی داتای مۆبایل دەگرنەبەر.</item>
         <item quantity="other">نوێترین %1$d ئەپیزۆدی لێنەدراوی %2$s بۆ گوێگرتنی ئۆفلاین پاشەکەوت بکە. دابەزاندنەکان ڕێکخستنی داتای مۆبایل دەگرنەبەر.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">هەڵبژاردنی %1$d ی یەکەم</item>
-        <item quantity="other">هەڵبژاردنی %1$d ی یەکەم</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%1$d ی یەکەم لە %2$d ئەپیزۆد پیشان دەدرێت.</item>

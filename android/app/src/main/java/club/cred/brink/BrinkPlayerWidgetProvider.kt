@@ -44,7 +44,7 @@ internal object BrinkPlayerWidgets {
     @Volatile private var live: Live? = null
     @Volatile private var blocked = false
     @Volatile private var commandFailed = false
-    @Volatile private var app: Context? = null
+    @Volatile private var app: android.app.Application? = null
     private val render = Runnable { gate.consume(); app?.let(::flush) }
     private val tick = Runnable { app?.let(::updateProgress) }
 
@@ -69,7 +69,7 @@ internal object BrinkPlayerWidgets {
         refresh(context)
     }
     fun refresh(context: Context) {
-        app = context.applicationContext
+        app = context.applicationContext as? android.app.Application
         revision.incrementAndGet()
         main.removeCallbacks(tick)
         gate.request { main.postDelayed(render, 100) }
@@ -120,9 +120,11 @@ internal object BrinkPlayerWidgets {
                     val compact = manager.getAppWidgetIds(ComponentName(context, BrinkCompactPlayerWidgetProvider::class.java))
                     val wide = manager.getAppWidgetIds(ComponentName(context, BrinkWidePlayerWidgetProvider::class.java))
                     if (compact.isEmpty() && wide.isEmpty()) { completed = ticket; break }
+                    val sizes = wide.associateWith { widgetSizeDp(context, manager.getAppWidgetOptions(it)) }
+                    val rows = sizes.values.maxOfOrNull { BrinkWidgetStateReader.rows(it.second) } ?: 0
                     val latest = live
                     val captured = latest?.state?.copy(positionMs = projectedPosition(latest.state, SystemClock.elapsedRealtime() - latest.at))
-                    val state = try { BrinkWidgetStateReader.read(context, captured, blocked).let { if (commandFailed && it.enabled) it.copy(phase = BrinkWidgetPhase.Error) else it } }
+                    val state = try { BrinkWidgetStateReader.read(context, captured, blocked, rows).let { if (commandFailed && it.enabled) it.copy(phase = BrinkWidgetPhase.Error) else it } }
                         catch (_: Exception) { BrinkWidgetState(title = context.getString(R.string.brink_ui_open_brink_e18465),
                             showTitle = context.getString(R.string.brink_ui2_widget_player_unavailable), phase = BrinkWidgetPhase.Error) }
                     val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
@@ -136,12 +138,13 @@ internal object BrinkPlayerWidgets {
                         }
                     }
                     wide.forEach { id ->
-                        val (width, height) = widgetSizeDp(context, manager.getAppWidgetOptions(id))
+                        val (width, height) = sizes.getValue(id)
                         val tall = height >= 160
                         if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) {
                             val showArt = tall || width >= 300
                             updateWidget(manager, id, (shaped ?: art).takeIf { showArt }) { bitmap ->
                                 views(context, id, state, bitmap, compact = false, tall = tall, palette = palette).apply {
+                                    if (tall) bindQueue(context, id, state.upcoming.take(BrinkWidgetStateReader.rows(height)), palette)
                                     if (!showArt) setViewVisibility(R.id.widget_art, View.GONE)
                                 }
                             }
@@ -163,6 +166,27 @@ internal object BrinkPlayerWidgets {
      * MIN_HEIGHT alone took the landscape height, so a 3×2 widget on a portrait home screen drew the one-row layout,
      * centred in empty space, with no cover.
      */
+    private fun RemoteViews.bindQueue(context: Context, id: Int, episodes: List<BrinkWidgetEpisode>, palette: BrinkWidgetPalette?) {
+        removeAllViews(R.id.widget_queue)
+        setViewVisibility(R.id.widget_queue_header, if (episodes.isEmpty()) View.GONE else View.VISIBLE)
+        val colors = palette?.takeIf { android.os.Build.VERSION.SDK_INT >= 31 }
+        colors?.let { setTextColor(R.id.widget_queue_header, it.muted) }
+        episodes.forEach { episode ->
+            val row = RemoteViews(context.packageName, R.layout.brink_widget_queue_row).apply {
+                setTextViewText(R.id.queue_widget_title, episode.title)
+                setTextViewText(R.id.queue_widget_remaining, if (episode.remainingMs > 0) timeLeft(context, 0, episode.remainingMs) else "")
+                setContentDescription(R.id.queue_widget_row, context.getString(R.string.brink_ui_play_9507b9, episode.title))
+                setOnClickPendingIntent(R.id.queue_widget_row, BrinkWidgetIntents.target(context, id, BrinkWidgetAction.Queue, episode.id))
+                colors?.let {
+                    setTextColor(R.id.queue_widget_title, it.ink)
+                    setTextColor(R.id.queue_widget_remaining, it.muted)
+                    setInt(R.id.queue_widget_play, "setColorFilter", it.ink)
+                }
+            }
+            addView(R.id.widget_queue, row)
+        }
+    }
+
     private fun widgetSizeDp(context: Context, options: Bundle): Pair<Int, Int> {
         val landscape = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
         val width = options.getInt(if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320)

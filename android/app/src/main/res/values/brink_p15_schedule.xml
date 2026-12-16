@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Expected releases: Your schedule (iPhone ExpectedReleasesTodaySection) -->
+    <string name="brink_p15_your_schedule">Your schedule</string>
+    <string name="brink_p15_good_morning">Good morning</string>
+    <string name="brink_p15_good_afternoon">Good afternoon</string>
+    <string name="brink_p15_good_evening">Good evening</string>
+    <string name="brink_p15_tomorrow">Tomorrow</string>
+    <string name="brink_p15_next_hour">next hour</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">next %d hour</item>
+        <item quantity="other">next %d hours</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">You have %1$d episode releasing today — %2$d already out and %3$d expected in the %4$s.</item>
+        <item quantity="other">You have %1$d episodes releasing today — %2$d already out and %3$d expected in the %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">You have %1$d episode releasing today — %2$d already out and %3$d still expected.</item>
+        <item quantity="other">You have %1$d episodes releasing today — %2$d already out and %3$d still expected.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">You have %1$d episode expected today — none out yet, expected in the %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected today — none out yet, all expected in the %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">You have %1$d episode expected today — none out yet.</item>
+        <item quantity="other">You have %1$d episodes expected today — none out yet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Your %1$d episode expected today is already out.</item>
+        <item quantity="other">All %1$d episodes expected today are already out.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">You have %1$d episode expected tomorrow, around %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected tomorrow, starting around %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">You have %1$d episode expected tomorrow.</item>
+        <item quantity="other">You have %1$d episodes expected tomorrow.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">You have %1$d episode expected on %2$s, around %3$s.</item>
+        <item quantity="other">You have %1$d episodes expected on %2$s, starting around %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">You have %1$d episode expected on %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected on %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Now · %1$s</string>
+    <string name="brink_p15_delayed">Delayed</string>
+    <string name="brink_p15_new_daily">New episodes daily</string>
+    <string name="brink_p15_usually_drops">Usually drops on %1$s</string>
+    <string name="brink_p15_surprise_drop">Surprise drop</string>
+    <string name="brink_p15_back_after">Back after %1$s</string>
+    <string name="brink_p15_span_pair">%1$s and %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nothing expected</string>
+    <string name="brink_p15_nothing_expected_on">No show you follow usually drops on %1$s.</string>
+    <!-- Show page release rhythm -->
+    <string name="brink_p15_cadence_daily">Daily</string>
+    <string name="brink_p15_cadence_every">Every %1$s</string>
+    <string name="brink_p15_cadence_weekly">Weekly</string>
+    <string name="brink_p15_cadence_biweekly">Biweekly</string>
+    <string name="brink_p15_cadence_monthly">Monthly</string>
+    <string name="brink_p15_cadence_occasional">Occasional</string>
+</resources>

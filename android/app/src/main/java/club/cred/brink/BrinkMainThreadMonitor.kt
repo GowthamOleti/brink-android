@@ -34,9 +34,9 @@ internal object BrinkMainThreadMonitor {
         val worker = Executors.newSingleThreadScheduledExecutor { work ->
             Thread(work, "BrinkMainMonitor").apply { isDaemon = true }
         }
-        worker.scheduleAtFixedRate({
+        worker.scheduleWithFixedDelay({
             val now = SystemClock.uptimeMillis()
-            if (now - started > 30_000) { worker.shutdown(); return@scheduleAtFixedRate }
+            if (now - started > 30_000) { worker.shutdown(); return@scheduleWithFixedDelay }
             val blocked = now - acknowledged.get()
             if (blocked >= 250 && now - lastSample >= 300) {
                 lastSample = now

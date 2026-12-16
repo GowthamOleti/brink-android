@@ -179,7 +179,10 @@ internal object BrinkBackupSnapshot {
         val showDisplay = BrinkShowDisplayStore.export(context)
         val autoQueue = BrinkAutoQueueStore.portableRules(context).let { rules ->
             val decoded = BrinkAutoQueueStore.decodeRules(rules)
-            BrinkAutoQueueStore.encodeRules(decoded.copy(modes = decoded.modes.filterKeys(::portableShow)))
+            BrinkAutoQueueStore.encodeRules(decoded.copy(
+                modes = decoded.modes.filterKeys(::portableShow),
+                showLimits = decoded.showLimits.filterKeys(::portableShow),
+            ))
         }
         fun portable(id: String) = BrinkCatalogStore.containsEpisode(context, id, excludeLocalFiles = id !in audioIds)
         val archive = BrinkArchiveStore(context).export(
@@ -229,7 +232,7 @@ internal object BrinkBackupSnapshot {
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
             .put("liked", JSONArray(prefs.getStringSet("liked", emptySet()).orEmpty().filter(::portable)))
             .put("followed", JSONArray(prefs.getStringSet("followed", emptySet()).orEmpty().filter(::portableShow)))
-            .put("queue", JSONArray(queue)).put("bookmarks", bookmarks).put("playlists", playlists).put("progress", progress)
+            .put("queue", JSONArray(queue)).put(BrinkKeptPlayed.FIELD, BrinkKeptPlayed.export(context, ::portable)).put("bookmarks", bookmarks).put("playlists", playlists).put("progress", progress)
             .put(BrinkBookmarkFolderStore.DOCUMENT_FIELD, BrinkBookmarkFolderStore.encodeFolders(bookmarkFolders))
             .put("playback", PlaybackSnapshot(current, queue.filter { it != current }, if (current != null) saved.positionMs else 0).json())
             .put("haptics", prefs.getBoolean("haptics", true)).put("dynamicColor", prefs.getBoolean("dynamicColor", false))

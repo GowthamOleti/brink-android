@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">اس بلڈ وچ گوگل لائبریری دی مطابقت پذیری دستیاب نئیں اے۔</string>
+    <string name="brink_car_sync_description">اپنے پوڈ کاسٹ، پلے لسٹاں تے سنن دی پیشرفت نو مطابقت پذیر کرن دے لیی اپنے فون تے موجود گوگل اکاؤنٹ دا استعمال کرو۔</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">لائبریری مطابقت پذیری</string>
+    <string name="brink_car_library_load_failed">تواڈی لائبریری نئیں کھولی جا سکی۔ ترتیبات بند کرو تے دوبارہ کوشش کرو۔</string>
+    <string name="brink_car_search_no_results">کوئی وی پوڈ کاسٹ \"%1$s\" نال میل نئیں کھاندا۔</string>
+    <string name="brink_car_search_prompt">پیروی کرن لئی اک پوڈ کاسٹ لبھو۔</string>
+    <string name="brink_car_refresh_episodes">قسطاں نو تازہ کرو</string>
+    <string name="brink_car_library_empty">تسی ہلے تیکر کوئی پوڈ کاسٹ فالو نئیں کر رئے۔ کجھ شامل کرو، فیر اوہناں نو میڈیا سکرین توں براؤز کرو۔</string>
+    <string name="brink_car_speed">رفتار</string>
+    <string name="brink_car_trim_silence_detail">تقریر وچ رکاوٹاں نو گھٹ کردا اے</string>
+    <string name="brink_car_volume_boost">حجم ودھانا</string>
+    <string name="brink_car_volume_boost_detail">سڑک دے رولے تے اُچی آوازاں</string>
+    <string name="brink_car_show_played">چلائیاں گئیاں قسطاں وکھاؤ</string>
+    <string name="brink_car_show_played_detail">پوڈ کاسٹ براؤز کردے ویلے چلائیاں گئیاں قسطاں نوں شامل کرو</string>
+    <string name="brink_car_metered_downloads">موبائل ڈیٹا تے ڈاؤن لوڈ کرو</string>
+    <string name="brink_car_metered_downloads_detail">آف وائی فائی تے قسط ڈاؤن لوڈ رکھدا اے</string>
+    <string name="brink_car_downloads_note">ڈاؤن لوڈ کیتیاں گئیاں قسطاں میڈیا سکرین تے لائبریری → ڈاؤن لوڈز دے تحت نظر آندیاں نیں تے بغیر کنکشن دے چلدیاں نیں۔</string>
+    <string name="brink_car_notices">نوٹس</string>
+    <string name="brink_car_library_notices">%1$s نوٹس</string>
+    <string name="brink_car_document_load_failed">اے دستاویز لوڈ نئیں ہو سکی۔</string>
+    <string name="brink_car_about_version">گڈیاں لئی برینک %1$s</string>
+    <string name="brink_car_about_guest">مہمان دے طور تے سنو یا لائبریری مطابقت پذیری چ اپنا گوگل اکاؤنٹ جوڑو۔</string>
+    <string name="brink_car_open_source_licences">اوپن سورس لائسنس</string>
+</resources>

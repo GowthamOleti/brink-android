@@ -42,6 +42,81 @@ class BrinkLinkedLibraryTest {
     private fun page(cursor: Int, vararg rows: JSONObject) =
         JSONObject().put("cursor", cursor).put("changes", JSONArray(rows.toList()))
 
+    @Test fun googleOnlyQueueMergesOfflineRemovalAndConcurrentWatchAdditionWithoutDrive() {
+        val scope = "google:account"
+        val store = BrinkPlaybackStore(context)
+        fun row(url: String, rev: String): JSONObject {
+            val key = BrinkQueueDelta.key(url)
+            val wire = JSONObject().put("audioURL", url).put("title", rev).put("feedURL", feed).put("podcastTitle", "Show")
+            return change("queue", "item:$key", "upsert", rev, BrinkQueueDelta.edit(key, "last", wire))
+        }
+        pass(scope) {
+            apply(page(1, row(audio, "watch")), JSONArray())
+            val initial = requireNotNull(pendingQueue())
+            store.save(PlaybackSnapshot(queue = initial.episodes))
+            didApplyQueue(initial.revision)
+            capture(queueOnly = true)
+            assertEquals(0, pending().length())
+            store.detachedQueue(emptyList())
+            capture(queueOnly = true)
+        }
+        val sent = pass(scope) { pending() }
+        val removal = sent.getJSONObject(0)
+        assertEquals("remove", removal.getJSONObject("payload").getString("after"))
+        pass(scope) {
+            capture(queueOnly = true)
+            assertEquals(sent.toString(), pending().toString())
+            val echo = change("queue", removal.getString("entityID"), "upsert", removal.getString("id"), removal.getJSONObject("payload"))
+            apply(page(3, row(audio + "2", "other"), echo), sent)
+            val result = requireNotNull(pendingQueue())
+            assertEquals(audio + "2", BrinkCatalogStore.preview(context, result.episodes.single())?.audio)
+            assertEquals(0, pending().length())
+        }
+    }
+
+    @Test fun initialGoogleQueueSendsPublicItemsOnceAndReordersWithoutSendingMetadata() {
+        val scope = "google:account"
+        val store = BrinkPlaybackStore(context)
+        fun episode(id: String, url: String) = Episode(id, "show", id, "Show", "", url, 60, "",
+            R.drawable.brink_podcast_placeholder, feedUrl = feed)
+        val items = listOf(episode("a", audio), episode("b", audio + "2"), episode("private", audio + "?token=secret"))
+        BrinkCatalogStore.save(context, listOf(Show("show", "Show", "", "", "", R.drawable.brink_podcast_placeholder, items, feed)))
+        store.save(PlaybackSnapshot(queue = items.map { it.id }))
+        pass(scope) {
+            capture(queueOnly = true)
+            val sent = pending()
+            assertEquals(2, sent.length())
+            assertFalse(sent.toString().contains("secret"))
+            val rows = List(2) { i -> sent.getJSONObject(i).let {
+                change("queue", it.getString("entityID"), "upsert", it.getString("id"), it.getJSONObject("payload"))
+            } }
+            apply(page(2, *rows.toTypedArray()), sent)
+            val queue = requireNotNull(pendingQueue())
+            assertEquals(listOf("a", "b"), queue.episodes)
+            didApplyQueue(queue.revision)
+            capture(queueOnly = true)
+            assertEquals(0, pending().length())
+            store.detachedQueue(listOf("b", "a", "private"))
+            capture(queueOnly = true)
+            assertEquals(1, pending().length())
+            assertFalse(pending().toString().contains("audioURL"))
+        }
+    }
+
+    @Test fun queueDiffPreservesOtherDevicesAdditionsAndNeverMovesADeletedEpisodeBack() {
+        val original = listOf("a", "b", "c")
+        val local = listOf("c", "a", "d")
+        val server = mutableListOf("a", "b", "other")
+        val replay = original.toMutableList()
+        BrinkQueueDelta.diff(original, local) { id, after, add ->
+            val edit = BrinkQueueDelta.edit(id, after, if (add) JSONObject() else null)
+            BrinkQueueDelta.apply(server, edit)
+            BrinkQueueDelta.apply(replay, edit)
+        }
+        assertEquals(local, replay)
+        assertEquals(listOf("a", "other", "d"), server)
+    }
+
     @Test fun followsUseDurableCursorAndLocalUnfollowIsRetriedWithTheSameIdentity() {
         val follow = JSONObject().put("kind", "follow").put("feedURL", feed).put("title", "A Show")
         pass { apply(page(1, change("follow", feed, "upsert", "remote-follow", follow)), JSONArray()) }
@@ -137,6 +212,32 @@ class BrinkLinkedLibraryTest {
         progress.acceptLinkedResume(episode, 12000, Instant.parse(time).plusSeconds(60).toEpochMilli())
         pass { apply(page(2, change("history", id, "upsert", "late-delivery", payload)), JSONArray()) }
         assertEquals(12000L, progress.position(episode))
+    }
+
+    @Test fun newerHandoffCanRewindAndCompleteWithoutReplacingTheQueueOrCountingListening() {
+        val playback = BrinkPlaybackStore(context)
+        val progress = BrinkProgress(context)
+        val initial = PlaybackSnapshot("a", listOf("b", "c"), 70000)
+        playback.save(initial)
+        val stamp = System.currentTimeMillis() + 1000
+        progress.acceptLinkedResume("a", 5000, stamp, false)
+        progress.acceptLinkedResume("a", 80000, stamp - 1, false)
+        progress.acceptLinkedResume("b", 22000, stamp + 1, false)
+        assertEquals(initial.copy(positionMs = 5000), playback.snapshot())
+        progress.acceptLinkedResume("a", 90000, stamp + 2, true)
+        assertEquals(initial.copy(positionMs = 0), playback.snapshot())
+        assertTrue("a" in progress.completedIds())
+        assertEquals(0L, progress.snapshot().totalMs)
+        playback.save(PlaybackSnapshot(null, listOf("b")))
+        assertFalse(playback.acceptHandoff("a", 20000))
+        assertNull(playback.positionFor("a"))
+    }
+
+    @Test fun deferredQueueRebasesEditsAndSkipsTheEpisodeThatStartedInTheMeantime() {
+        val before = PlaybackSnapshot("playing", listOf("added", "stay", "private", "gone"))
+        assertEquals(listOf("added", "stay", "new", "private"), BrinkLinkedLibrary.queueTarget(
+            listOf("stay", "private", "removed", "gone"), listOf("new", "playing", "stay", "removed"), before, listOf("private")))
+        assertEquals(listOf("private"), BrinkLinkedLibrary.queueTarget(before.queue, emptyList(), before, listOf("private")))
     }
 
     @Test fun theGoogleWatchScopeAppliesFollowsAndCompletedListeningHistory() {

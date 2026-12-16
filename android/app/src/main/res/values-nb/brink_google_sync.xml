@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink kunne ikke kontrollere bibliotektilkoblingen. Prøv igjen når du er på nett.</string>
     <string name="brink_link_disconnect">Koble fra biblioteket</string>
     <string name="brink_link_disconnect_detail">Android og iPhone slutter å dele endringer. Lagrede biblioteker og sikkerhetskopier er fortsatt tilgjengelige.</string>
-    <string name="brink_link_apple_account">Apple-konto</string>
     <string name="brink_link_apple_signed_in">Logget på med Apple</string>
-    <string name="brink_link_checking_apple">Kontrollerer påloggingen med Apple…</string>
     <string name="brink_link_verify_apple">Kontroller påloggingen med Apple</string>
 </resources>

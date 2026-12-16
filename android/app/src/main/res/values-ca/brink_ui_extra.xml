@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arxiva tots els episodis reproduïts del catàleg desat de %1$s. S’eliminen les còpies sense connexió i les entrades pendents de Tot seguit. Es conserven l’episodi actual, els M’agrada, els marcadors i l’historial d’escolta.</string>
     <string name="brink_ui_archive_selected_d70bea">Arxiva la selecció</string>
     <string name="brink_ui_archived_eddc81">Arxivat</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al límit, Reprodueix després pot substituir una novetat de Reprodueix més tard de la mateixa actualització. Els episodis que ja són a Tot seguit hi continuen.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">En arribar al límit, Reprodueix a continuació pot substituir una estrena de Reprodueix al final de la mateixa actualització. Els episodis que ja són a Tot seguit es queden a la cua.</string>
     <string name="brink_ui_audio_and_video_0b7345">Àudio i vídeo</string>
     <string name="brink_ui_audio_only_bdba76">Només àudio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Les descàrregues automàtiques estan desactivades a Configuració → Descàrregues; activa-les perquè funcioni.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">La configuració de la cua automàtica no està disponible mentre es carrega o es restaura la biblioteca.</string>
     <string name="brink_ui_available_offline_3e5798">Disponible sense connexió</string>
-    <string name="brink_ui_best_day_16161d">Millor dia: %1$s</string>
     <string name="brink_ui_black_b406fb">Negre</string>
     <string name="brink_ui_bookmark_441da1">Marcador</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Afegeix un marcador a la posició actual</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultura i arts</string>
     <string name="brink_ui_current_folder_5aeab2">Carpeta actual</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Canvia la velocitat de reproducció</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Escolta diària dels darrers 30 dies</string>
     <string name="brink_ui_dark_ae1ef0">Fosc</string>
     <string name="brink_ui_date_followed_462d1d">Data de seguiment</string>
     <string name="brink_ui_days_listened_817604">Dies d’escolta</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Pòdcasts amagats</string>
     <string name="brink_ui_hide_transcript_53025e">Amaga la transcripció</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idees i entrevistes</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s en total</string>
     <string name="brink_ui_in_up_next_102205">A Tot seguit</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">A Tot seguit. Treu de Tot seguit</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodis inactius</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opcions de la safata d’entrada</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Inclou tots els pòdcasts que segueixes</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro i outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Reproducció aturada · toca reprodueix per tornar-ho a provar</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Els episodis reproduïts són a Completats.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Els episodis reproduïts són a Completats i els arxivats a Arxivats.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodis reproduïts</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Reproductor i minireproductor</string>
     <string name="brink_ui_playing_298c39">Reproduint</string>
     <string name="brink_ui_playing_now_885700">Reproduint ara</string>
@@ -357,11 +352,6 @@
         <item quantity="many">Abans del capítol 1 · %1$d de capítols</item>
         <item quantity="other">Abans del capítol 1 · %1$d capítols</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d dia d’escolta · millor dia: %2$s</item>
-        <item quantity="many">%1$d de dies d’escolta · millor dia: %2$s</item>
-        <item quantity="other">%1$d dies d’escolta · millor dia: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Elimina %1$d descàrrega · %2$s</item>
         <item quantity="many">Elimina %1$d de descàrregues · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">Desa l’últim episodi sense reproduir de %2$s (%1$d) per escoltar-lo sense connexió. Les descàrregues segueixen la configuració de dades mòbils.</item>
         <item quantity="many">Desa els %1$d últims episodis sense reproduir de %2$s per escoltar-los sense connexió. Les descàrregues segueixen la configuració de dades mòbils.</item>
         <item quantity="other">Desa els %1$d últims episodis sense reproduir de %2$s per escoltar-los sense connexió. Les descàrregues segueixen la configuració de dades mòbils.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Selecciona els %1$d primers</item>
-        <item quantity="many">Selecciona els %1$d primers</item>
-        <item quantity="other">Selecciona els %1$d primers</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Es mostren els primers %1$d de %2$d episodis.</item>

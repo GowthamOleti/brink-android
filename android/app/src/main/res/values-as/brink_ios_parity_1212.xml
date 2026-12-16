@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">সদায় আগন্তুক তালিকা শ্বাফল কৰা অন আছে। পিছৰ পৰ্বটো যাদৃচ্ছিকভাৱে বাছি লোৱা হয়।</string>
+    <string name="brink_p12_after_up_next_list">আগন্তুক তালিকাৰ পিছত: আপুনি আৰম্ভ কৰা তালিকাখন চলি থাকিব</string>
+    <string name="brink_p12_after_up_next_show">আগন্তুক তালিকাৰ পিছত: উপলব্ধ হ\'লে এই শ্ব\'ৰ পৰা স্বয়ংক্ৰিয়ভাৱে বাজিব</string>
+    <string name="brink_p12_after_up_next_stops">আগন্তুক তালিকাৰ পিছত: প্লেবেক বন্ধ হ\'ব</string>
+    <string name="brink_p12_up_next_settings">আগন্তুক তালিকাৰ ছেটিংছ</string>
+    <string name="brink_p12_shuffle_order_once">এবাৰ ক্ৰম শ্বাফল কৰক</string>
+    <string name="brink_p12_auto_added">স্বয়ংক্ৰিয়ভাৱে যোগ কৰা</string>
+    <string name="brink_p12_manually_queued">নিজে শাৰীত যোগ কৰা</string>
+    <string name="brink_p12_not_downloaded">ডাউনলোড কৰা হোৱা নাই</string>
+    <string name="brink_p12_playlist_save_limit">এখন প্লেলিষ্টত ১,০০০টালৈকে পৰ্ব ছেভ কৰক।</string>
+    <string name="brink_p12_unliked">পছন্দ আঁতৰোৱা হ\'ল</string>
+    <string name="brink_p12_manage_playlists">প্লেলিষ্ট পৰিচালনা কৰক</string>
+    <string name="brink_p12_manage_playlists_hint">এই পৰ্বটো যোগ কৰিবলৈ এখন প্লেলিষ্টত টিপক। আঁতৰাবলৈ টিক চিহ্ন থকা প্লেলিষ্টত টিপক।</string>
+    <string name="brink_p12_removed_from_playlist">%1$sৰ পৰা আঁতৰোৱা হ\'ল</string>
+    <string name="brink_p12_playlist_no_changes">কোনো সলনি ছেভ হোৱা নাই। পৰ্বটো উপলব্ধ নে আৰু প্লেলিষ্টত ঠাই আছে নে পৰীক্ষা কৰক।</string>
+    <string name="brink_p12_playlist_play_title">এই প্লেলিষ্টখন কেনেকৈ বাজিব?</string>
+    <string name="brink_p12_playlist_play_body">ইয়াৰ পিছত বজাওক আৰু শেষত বজাওকে কেৱল বাদ পৰা পৰ্বসমূহ যোগ কৰে আৰু আপোনাৰ বৰ্তমানৰ শাৰীটো ৰাখে। সলনি কৰিলে এতিয়াই প্লেবেক আৰম্ভ হয় আৰু %1$s আঁতৰায়। আপোনাৰ আগৰ শাৰীটো আগন্তুক তালিকাৰ ইতিহাসত ছেভ হৈ থাকে।</string>
+    <string name="brink_p12_replace_and_play">আগন্তুক তালিকা সলনি কৰি বজাওক</string>
+    <string name="brink_p12_playlist_type">প্লেলিষ্টৰ প্ৰকাৰ</string>
+    <string name="brink_p12_playlist_type_manual">মেনুৱেল</string>
+    <string name="brink_p12_playlist_type_smart">স্মাৰ্ট</string>
+    <string name="brink_p12_smart_rule_guide">মিল থকা পৰ্বসমূহ স্বয়ংক্ৰিয়ভাৱে যোগ কৰিবলৈ এটা নিয়ম বাছক।</string>
+    <string name="brink_p12_smart_footer">মিল থকা পৰ্বসমূহ স্বয়ংক্ৰিয়ভাৱে দেখা যায়।</string>
+    <string name="brink_p12_manual_footer">যিকোনো পৰ্বৰ মেনুৰ পৰা নিজেই পৰ্ব বাছক।</string>
+    <string name="brink_p12_create_smart_playlist">স্মাৰ্ট প্লেলিষ্ট সৃষ্টি কৰক</string>
+    <string name="brink_p12_filters_daily_limit">ফিল্টাৰ আৰু দৈনিক সীমা</string>
+    <string name="brink_p12_custom_filters_daily_limit">কাষ্টম ফিল্টাৰ আৰু দৈনিক সীমা</string>
+    <string name="brink_p12_auto_add_front">নতুন পৰ্বসমূহ আগন্তুক তালিকাৰ আৰম্ভণিত যায়।</string>
+    <string name="brink_p12_auto_add_end">নতুন পৰ্বসমূহ আগন্তুক তালিকাৰ শেষত যায়।</string>
+    <string name="brink_p12_auto_add_starts_newest">এইটো অন কৰিলে আটাইতকৈ নতুন উপলব্ধ পৰ্বৰে আৰম্ভ হয়, তাৰ পিছত ভৱিষ্যতৰ ৰিলিজসমূহ যোগ কৰে।</string>
+    <string name="brink_p12_episode_filters">পৰ্বৰ ফিল্টাৰ</string>
+    <string name="brink_p12_any_length">যিকোনো দৈৰ্ঘ্য</string>
+    <string name="brink_p12_unknown_length_passes">অজ্ঞাত দৈৰ্ঘ্যৰ পৰ্বসমূহে দৈৰ্ঘ্যৰ ফিল্টাৰ পাৰ হয়।</string>
+    <string name="brink_p12_minimum_length">নূন্যতম দৈৰ্ঘ্য</string>
+    <string name="brink_p12_maximum_length">সৰ্বাধিক দৈৰ্ঘ্য</string>
+    <string name="brink_p12_episode_title">পৰ্বৰ শিৰোনাম</string>
+    <string name="brink_p12_title_includes">শিৰোনামত আছে</string>
+    <string name="brink_p12_title_excludes">শিৰোনামত নাই</string>
+    <string name="brink_p12_any_of_these_words">এই শব্দবোৰৰ যিকোনো এটা</string>
+    <string name="brink_p12_none_of_these_words">এই শব্দবোৰৰ এটাও নহয়</string>
+    <string name="brink_p12_daily_queue_limit">দৈনিক শাৰীৰ সীমা</string>
+    <string name="brink_p12_daily_limit_footer">এই ডিভাইচত এই শ্ব\'ৰ পৰা হোৱা স্বয়ংক্ৰিয় সংযোজনসমূহ গণনা কৰে। কোনো পৰ্ব বজালে বা আঁতৰালে ঠাই খালী নহয়। মাজনিশা ৰিছেট হয়।</string>
+    <string name="brink_p12_filters_future_only">সলনিসমূহ ভৱিষ্যতৰ ৰিলিজত প্ৰযোজ্য। ইতিমধ্যে বাদ পৰা পৰ্বসমূহ পুনৰ যোগ কৰা নহ\'ব।</string>
+    <string name="brink_p12_reset_filters">ফিল্টাৰ ৰিছেট কৰক</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">দিনে %dটা</item>
+        <item quantity="other">দিনে %dটা</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">স্বয়ংক্ৰিয়ভাৱে ডাউনলোড কৰা</string>
+    <string name="brink_p12_download_settings">ডাউনলোড ছেটিংছ</string>
+    <string name="brink_p12_library_search_catalog">একেই শব্দৰে পডকাষ্ট কেটালগত সন্ধান কৰক।</string>
+    <string name="brink_p12_search_all_podcasts">সকলো পডকাষ্টত সন্ধান কৰক</string>
+    <string name="brink_p12_search_your_library">আপোনাৰ পুথিভঁৰালত সন্ধান কৰক</string>
+    <string name="brink_p12_following_status">অনুসৰণ কৰি আছে। %1$s</string>
+    <string name="brink_p12_alerts_on">নতুন পৰ্বৰ সতৰ্কবাণী অন আছে।</string>
+    <string name="brink_p12_alerts_off">নতুন পৰ্বৰ সতৰ্কবাণী অফ আছে।</string>
+    <string name="brink_p12_alerts_allow">নতুন পৰ্বৰ সতৰ্কবাণী পাবলৈ জাননীৰ অনুমতি দিয়ক।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">শ্লীপ টাইমাৰ %d মিনিটৰ বাবে ছেট কৰা হ\'ল</item>
+        <item quantity="other">শ্লীপ টাইমাৰ %d মিনিটৰ বাবে ছেট কৰা হ\'ল</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">শ্লীপ টাইমাৰ %dটা পৰ্বৰ শেষলৈ ছেট কৰা হ\'ল</item>
+        <item quantity="other">শ্লীপ টাইমাৰ %dটা পৰ্বৰ শেষলৈ ছেট কৰা হ\'ল</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">শ্লীপ টাইমাৰ %dটা অধ্যায়ৰ শেষলৈ ছেট কৰা হ\'ল</item>
+        <item quantity="other">শ্লীপ টাইমাৰ %dটা অধ্যায়ৰ শেষলৈ ছেট কৰা হ\'ল</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">শ্লীপ টাইমাৰ %d মিনিট বঢ়োৱা হ\'ল</item>
+        <item quantity="other">শ্লীপ টাইমাৰ %d মিনিট বঢ়োৱা হ\'ল</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">শ্লীপ টাইমাৰ অফ</string>
+    <string name="brink_p12_now_playing_label">এতিয়া বাজি আছে: %1$s, %2$sৰ পৰা</string>
+    <string name="brink_p12_open_full_player">সম্পূৰ্ণ প্লেয়াৰ খোলক</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$dৰ ভিতৰত %1$d নম্বৰ স্থানলৈ নিয়া হ\'ল</item>
+        <item quantity="other">%2$dৰ ভিতৰত %1$d নম্বৰ স্থানলৈ নিয়া হ\'ল</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTubeৰ পৰা</string>
+    <string name="brink_podcast_settings_queue_limit">আগন্তুক তালিকাত সৰ্বাধিক পৰ্ব</string>
+    <string name="brink_podcast_settings_archive_help">নিষ্ক্ৰিয় পৰ্ব পুৰালেখে কোনো পৰ্ব শেষবাৰ বজোৱা, ডাউনলোড বা স্কেন কৰাৰ পিছৰ সময় গণনা কৰে। শেহতীয়াখিনি ৰাখকে সেই সংখ্যাৰ বাহিৰৰ পুৰণি পৰ্বসমূহ পুৰালেখ কৰে, কিন্তু বৰ্তমানৰ পৰ্ব, আগন্তুক তালিকা আৰু বুকমাৰ্ক ৰাখে।</string>
+    <string name="brink_p12_sleep_set_this_episode">শ্লীপ টাইমাৰ এই পৰ্বৰ শেষলৈ ছেট কৰা হ\'ল</string>
+    <string name="brink_p12_sleep_set_this_chapter">শ্লীপ টাইমাৰ এই অধ্যায়ৰ শেষলৈ ছেট কৰা হ\'ল</string>
+</resources>

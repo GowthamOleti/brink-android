@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">شروعات</string>
+    <string name="brink_p15_open_brink_to">Brink هتي کوليو</string>
+    <string name="brink_p15_open_brink_to_help">اهو پهريون صفحو چونڊيو جيڪو Brink کلڻ تي ڏسو.</string>
+    <string name="brink_p15_page_inbox">انباڪس</string>
+    <string name="brink_p15_page_library">لائبريري</string>
+    <string name="brink_p15_page_search">ڳولا</string>
+    <string name="brink_p15_inbox_search">نيون قسطون ڳوليو</string>
+    <string name="brink_p15_inbox_no_matches">ڪو ميلاپ نه مليو</string>
+    <string name="brink_p15_inbox_no_matches_body">ٻيو عنوان، شو يا ڪنهن قسط جي وضاحت مان ڪو جملو آزمايو.</string>
+    <string name="brink_p15_inbox_caught_up">سڀ ڏسي ورتو</string>
+    <string name="brink_p15_inbox_caught_up_body">جيڪي قسطون توهان قطار ۾ وجهو، پوريون ڪريو يا آرڪائيو ڪريو، اهي انباڪس مان نڪري وڃن ٿيون. انهن کي ايندڙ قطار، ٻڌڻ جي تاريخ يا آرڪائيو ۾ ڏسو.</string>
+    <string name="brink_p15_inbox_check_new">نيون قسطون چيڪ ڪريو</string>
+    <string name="brink_p15_inbox_heading_tip">ڪنهن سرخي تي ٽيپ ڪريو ته جيئن ان جون قسطون سمٽجن يا پکڙجن.</string>
+    <string name="brink_p15_pill_show_first">سڀ کان اڳيان رکو</string>
+    <string name="brink_p15_pill_open_here">انباڪس هن فلٽر سان شروع ڪريو</string>
+    <string name="brink_p15_pill_hide">فلٽر لڪايو</string>
+    <string name="brink_p15_group_collapsed">سمٽيل</string>
+    <string name="brink_p15_group_expanded">پکڙيل</string>
+    <string name="brink_p15_group_by_genre">صنف مطابق</string>
+    <string name="brink_p15_group_other">ٻيا</string>
+    <string name="brink_p15_episodes_per_show">هر شو جون قسطون</string>
+    <string name="brink_p15_home_layout">هوم جي ترتيب</string>
+    <string name="brink_p15_home_standard">معياري</string>
+    <string name="brink_p15_home_simple">سادو</string>
+    <string name="brink_p15_home_standard_help">ڪيروسل ۽ پنهنجي چونڊيل هوم سيڪشنن سان شروع ڪريو.</string>
+    <string name="brink_p15_home_simple_help">ٻڌڻ جاري رکو ۽ پنهنجي انباڪس سان شروع ڪريو.</string>
+    <string name="brink_p15_home_simple_inbox_help">سڌو پنهنجي انباڪس تي کوليو.</string>
+    <string name="brink_p15_expected_card">متوقع رليز</string>
+    <string name="brink_p15_expected_card_help">اهو ڪارڊ جيڪو ڏيکاري ٿو ته اڄ ڪهڙا شو متوقع آهن. مڪمل شيڊول انباڪس مينيو ۾ رهي ٿو.</string>
+    <string name="brink_p15_carousel_source">ڪيروسل ۾ ڏيکاريو</string>
+    <string name="brink_p15_carousel_cards">ڪارڊ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ڪارڊ</item>
+        <item quantity="other">%d ڪارڊ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">نيون قسطون</string>
+    <string name="brink_p15_carousel_starred">توهان جي تارو لڳل شوز مان</string>
+    <string name="brink_p15_carousel_new_help">توهان جي فالو ڪيل شوز جي هر نئين شيءِ.</string>
+    <string name="brink_p15_carousel_up_next_help">توهان جون قطار ۾ وڌل قسطون، هلڻ جي ترتيب ۾.</string>
+    <string name="brink_p15_carousel_starred_help">انهن شوز جون نيون قسطون جيڪي توهان سڀ کان وڌيڪ ٻڌو ٿا.</string>
+    <string name="brink_p15_carousel_empty_new">هن وقت ڪجهه نئون ناهي</string>
+    <string name="brink_p15_carousel_empty_new_body">ڪو شو فالو ڪريو ۽ ان جون نيون قسطون هتي هلڻ لاءِ تيار نظر اينديون.</string>
+    <string name="brink_p15_carousel_empty_up_next">اڃا قطار ۾ ڪجهه ناهي</string>
+    <string name="brink_p15_carousel_empty_up_next_body">پنهنجي قطار ۾ ڪا قسط شامل ڪريو ۽ اها هتي ترتيب ۾ لڳي ويندي.</string>
+    <string name="brink_p15_carousel_empty_starred">اڃا ڪي پسنديده ناهن</string>
+    <string name="brink_p15_carousel_empty_starred_body">ڪجهه عرصو ڪو شو ٻڌو ۽ ان جون نيون قسطون هن ڪيروسل ۾ سڀ کان اڳيان هونديون.</string>
+    <string name="brink_p15_carousel_show_new">نيون قسطون ڏيکاريو</string>
+    <string name="brink_p15_auto_added_up_next">ايندڙ قطار ۾ پاڻمرادو شامل ٿيل</string>
+    <string name="brink_p15_releases_stale">رليز شايد پراڻا هجن</string>
+    <string name="brink_p15_releases_stale_body">آخري تازگي %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">کاٻي پاسي مڪمل سوائيپ</string>
+    <string name="brink_p15_show_limits">شو جون حدون</string>
+    <string name="brink_p15_show_limits_help">ڪنهن شو کي روزانو قسطن جو پنهنجو تعداد ڏيو.</string>
+    <string name="brink_p15_search_followed_shows">فالو ڪيل شوز ڳوليو</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d شو جي پنهنجي حد آهي</item>
+        <item quantity="other">%d شوز جي پنهنجي حد آهي</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">مڪمل سوائيپ سڀ کان ٻاهرين عمل کي هلائي ٿو. ساڄي سوائيپ قسط کي قطار ۾ وجهي ٿو؛ کاٻي سوائيپ ان کي آرڪائيو ڪري ٿو يا هلايل طور نشان لڳائي ٿو.</string>
+    <string name="brink_p15_your_schedule">توهان جو شيڊول</string>
+    <string name="brink_p15_good_morning">صبح بخير</string>
+    <string name="brink_p15_good_afternoon">منجهند بخير</string>
+    <string name="brink_p15_good_evening">شام بخير</string>
+    <string name="brink_p15_tomorrow">سڀاڻي</string>
+    <string name="brink_p15_next_hour">ايندڙ ڪلاڪ</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ايندڙ %d ڪلاڪن</item>
+        <item quantity="other">ايندڙ %d ڪلاڪن</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">اڄ توهان جي %1$d قسط رليز ٿي رهي آهي — %2$d اچي چڪي آهي ۽ %3$d %4$s ۾ متوقع آهي.</item>
+        <item quantity="other">اڄ توهان جون %1$d قسطون رليز ٿي رهيون آهن — %2$d اچي چڪيون آهن ۽ %3$d %4$s ۾ متوقع آهن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">اڄ توهان جي %1$d قسط رليز ٿي رهي آهي — %2$d اچي چڪي آهي ۽ %3$d اڃا متوقع آهي.</item>
+        <item quantity="other">اڄ توهان جون %1$d قسطون رليز ٿي رهيون آهن — %2$d اچي چڪيون آهن ۽ %3$d اڃا متوقع آهن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">اڄ توهان جي %1$d قسط متوقع آهي — اڃا نه آئي آهي، %2$s ۾ متوقع آهي.</item>
+        <item quantity="other">اڄ توهان جون %1$d قسطون متوقع آهن — اڃا ڪا به نه آئي آهي، سڀ %2$s ۾ متوقع آهن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">اڄ توهان جي %1$d قسط متوقع آهي — اڃا نه آئي آهي.</item>
+        <item quantity="other">اڄ توهان جون %1$d قسطون متوقع آهن — اڃا ڪا به نه آئي آهي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">اڄ متوقع توهان جي %1$d قسط اچي چڪي آهي.</item>
+        <item quantity="other">اڄ متوقع سڀ %1$d قسطون اچي چڪيون آهن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">سڀاڻي توهان جي %1$d قسط متوقع آهي، اٽڪل %2$s.</item>
+        <item quantity="other">سڀاڻي توهان جون %1$d قسطون متوقع آهن، اٽڪل %2$s کان شروع.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">سڀاڻي توهان جي %1$d قسط متوقع آهي.</item>
+        <item quantity="other">سڀاڻي توهان جون %1$d قسطون متوقع آهن.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s تي توهان جي %1$d قسط متوقع آهي، اٽڪل %3$s.</item>
+        <item quantity="other">%2$s تي توهان جون %1$d قسطون متوقع آهن، اٽڪل %3$s کان شروع.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s تي توهان جي %1$d قسط متوقع آهي.</item>
+        <item quantity="other">%2$s تي توهان جون %1$d قسطون متوقع آهن.</item>
+    </plurals>
+    <string name="brink_p15_now">هاڻي · %1$s</string>
+    <string name="brink_p15_delayed">دير سان</string>
+    <string name="brink_p15_new_daily">روزانو نيون قسطون</string>
+    <string name="brink_p15_usually_drops">عام طور تي %1$s تي اچي ٿي</string>
+    <string name="brink_p15_surprise_drop">اوچتو رليز</string>
+    <string name="brink_p15_back_after">%1$s کان پوءِ واپسي</string>
+    <string name="brink_p15_span_pair">%1$s ۽ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ڏينهن</item>
+        <item quantity="other">%d ڏينهن</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d مهينو</item>
+        <item quantity="other">%d مهينا</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d سال</item>
+        <item quantity="other">%d سال</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ڪجهه به متوقع ناهي</string>
+    <string name="brink_p15_nothing_expected_on">توهان جو فالو ڪيل ڪو به شو عام طور تي %1$s تي نه ٿو اچي.</string>
+    <string name="brink_p15_cadence_daily">روزانو</string>
+    <string name="brink_p15_cadence_every">هر %1$s</string>
+    <string name="brink_p15_cadence_weekly">هفتيوار</string>
+    <string name="brink_p15_cadence_biweekly">هر ٻن هفتن ۾</string>
+    <string name="brink_p15_cadence_monthly">مهينيوار</string>
+    <string name="brink_p15_cadence_occasional">ڪڏهن ڪڏهن</string>
+    <string name="brink_p15_mark_as_played">هلايل طور نشان لڳايو</string>
+    <string name="brink_p15_mark_at_the_end">آخر ۾</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d منٽ باقي</item>
+        <item quantity="other">%d منٽ باقي</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d منٽ باقي هجڻ تي مڪمل ٿئي ٿي، ته جيئن آخري حصا ان کي اڌورو نه ڇڏين. روڪڻ ڪڏهن به نه ڳڻبو. 10 منٽن کان ننڍين قسطن ۾ 90%% هلڻ ڪافي آهي.</item>
+        <item quantity="other">%d منٽ باقي هجڻ تي مڪمل ٿئي ٿي، ته جيئن آخري حصا ان کي اڌورو نه ڇڏين. روڪڻ ڪڏهن به نه ڳڻبو. 10 منٽن کان ننڍين قسطن ۾ 90%% هلڻ ڪافي آهي.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">صرف بلڪل آخر ۾ مڪمل ٿئي.</string>
+    <string name="brink_p15_rewind_on_resume">ٻيهر شروع ڪرڻ تي پوئتي ڪريو</string>
+    <string name="brink_p15_rewind_on_resume_help">ڪجهه دير پري رهڻ کان پوءِ ٿوري آڊيو ٻيهر هلايو، ته جيئن توهان کي ڳالهه ياد اچي وڃي.</string>
+    <string name="brink_p15_rewind_amounts_footer">ٻيهر هلندڙ حصو ان تي منحصر آهي ته توهان ڪيتري دير روڪيو.</string>
+    <string name="brink_p15_rewind_right_away">فوري طور</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 منٽن کان پوءِ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 ڪلاڪن کان وڌيڪ</string>
+    <string name="brink_p15_rewind_none">ڪجهه به نه</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d سيڪنڊ</item>
+        <item quantity="other">%d سيڪنڊ</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d منٽ</item>
+        <item quantity="other">%d منٽ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink ۾ نئين قسط شروع ڪرڻ تي مڪمل پليئر ڏيکاريو.</string>
+    <string name="brink_p15_bookmarks">بک مارڪ</string>
+    <string name="brink_p15_one_tap_bookmark">هڪ ٽيپ سان بک مارڪ</string>
+    <string name="brink_p15_one_tap_bookmark_help">پليئر ۾ بک مارڪ تي ٽيپ ڪندي ئي بک مارڪ فوري محفوظ ڪريو. نوٽ شامل ڪرڻ لاءِ بٽڻ دٻائي رکو.</string>
+    <string name="brink_p15_bookmark_chime">بک مارڪ جو آواز</string>
+    <string name="brink_p15_bookmark_chime_help">جڏهن به بک مارڪ محفوظ ٿئي، هڪ مختصر آواز هلايو.</string>
+    <string name="brink_p15_bookmark_saved">بک مارڪ محفوظ ٿيو</string>
+    <string name="brink_p15_bookmark_with_note">نوٽ سان بک مارڪ شامل ڪريو</string>
+    <string name="brink_p15_download_upcoming">ايندڙ قسطون ڊائون لوڊ ڪريو</string>
+    <string name="brink_p15_no_upcoming_downloads">ڪنهن به ايندڙ قسط کي ڊائون لوڊ جي ضرورت ناهي.</string>
+    <string name="brink_p15_mark_up_next_played">ايندڙ قطار کي هلايل طور نشان لڳايو</string>
+    <string name="brink_p15_mark_up_next_played_title">ايندڙ قطار کي هلايل طور نشان لڳايو؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">انتظار ۾ %d قسط هلايل طور نشان لڳي ايندڙ قطار مان نڪري ويندي. توهان ترتيب ايندڙ قطار جي تاريخ مان بحال ڪري سگهو ٿا.</item>
+        <item quantity="other">انتظار ۾ %d قسطون هلايل طور نشان لڳي ايندڙ قطار مان نڪري وينديون. توهان ترتيب ايندڙ قطار جي تاريخ مان بحال ڪري سگهو ٿا.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">سڀني کي هلايل طور نشان لڳايو</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s رفتار تي</string>
+    <string name="brink_p15_history_search">قسطون ۽ شوز ڳوليو</string>
+    <string name="brink_p15_history_all">سڀ</string>
+    <string name="brink_p15_history_in_progress">جاري</string>
+    <string name="brink_p15_history_played">هلايل</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ترتيب</string>
+    <string name="brink_p15_history_sort_recent">تازيون پهريان</string>
+    <string name="brink_p15_history_sort_oldest">پراڻيون پهريان</string>
+    <string name="brink_p15_history_sort_show">شو جو نالو</string>
+    <string name="brink_p15_history_sort_length">قسط جي ڊگهائي</string>
+    <string name="brink_p15_history_this_week">هن هفتي اڳ ۾</string>
+    <string name="brink_p15_history_this_month">هن مهيني</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ٻڌل</string>
+    <string name="brink_p15_history_none_in_progress">ڪا به جاري قسط ناهي</string>
+    <string name="brink_p15_history_none_played">ڪا به هلايل قسط ناهي</string>
+    <string name="brink_p15_history_show_all">سڀ ڏيکاريو</string>
+    <string name="brink_p15_history_remove_selected">تاريخ مان هٽايو</string>
+    <string name="brink_p15_history_remove_detail">محفوظ جايون، هلايل نشان ۽ ٻڌڻ جا انگ اکر رهن ٿا.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قسط تاريخ مان هٽايو؟</item>
+        <item quantity="other">%d قسطون تاريخ مان هٽايو؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d قسط هٽايو</item>
+        <item quantity="other">%d قسطون هٽايو</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">تازي سرگرمي</string>
+    <string name="brink_p15_stats_share">انگ اکر شيئر ڪريو</string>
+    <string name="brink_p15_privacy_permissions">Android سيٽنگن ۾ Brink جون اجازتون</string>
+    <string name="brink_p15_privacy_permissions_detail">نوٽيفڪيشن، اسٽوريج ۽ ٻي رسائي</string>
+    <string name="brink_p15_privacy_how_title">Brink ڊيٽا کي ڪيئن سنڀالي ٿو</string>
+    <string name="brink_p15_privacy_no_tracking">ايپس جي وچ ۾ ڪا ٽريڪنگ ناهي</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ٻين ڪمپنين جي ايپس يا ويب سائيٽن تي توهان کي ٽريڪ نٿو ڪري.</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Startup</string>
+    <string name="brink_p15_open_brink_to">Open Brink to</string>
+    <string name="brink_p15_open_brink_to_help">Choose the first page you see when Brink opens.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Library</string>
+    <string name="brink_p15_page_search">Search</string>
+    <string name="brink_p15_inbox_search">Search new episodes</string>
+    <string name="brink_p15_inbox_no_matches">No matches</string>
+    <string name="brink_p15_inbox_no_matches_body">Try another title, show, or phrase from an episode description.</string>
+    <string name="brink_p15_inbox_caught_up">All caught up</string>
+    <string name="brink_p15_inbox_caught_up_body">Episodes you queue, finish or archive leave Inbox. Look in Up Next, Listening History or Archive.</string>
+    <string name="brink_p15_inbox_check_new">Check for new episodes</string>
+    <string name="brink_p15_inbox_heading_tip">Tap a heading to collapse or expand its episodes.</string>
+    <string name="brink_p15_pill_show_first">Show first</string>
+    <string name="brink_p15_pill_open_here">Open Inbox here</string>
+    <string name="brink_p15_pill_hide">Hide filter</string>
+    <string name="brink_p15_group_collapsed">Collapsed</string>
+    <string name="brink_p15_group_expanded">Expanded</string>
+    <string name="brink_p15_group_by_genre">By genre</string>
+    <string name="brink_p15_group_other">Other</string>
+    <string name="brink_p15_episodes_per_show">Episodes per show</string>
+    <string name="brink_p15_home_layout">Home layout</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Simple</string>
+    <string name="brink_p15_home_standard_help">Start with the carousel and your chosen Home sections.</string>
+    <string name="brink_p15_home_simple_help">Start with Continue Listening and your Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Open straight to your Inbox.</string>
+    <string name="brink_p15_expected_card">Expected releases</string>
+    <string name="brink_p15_expected_card_help">The card showing which shows are due today. The full schedule stays in the Inbox menu.</string>
+    <string name="brink_p15_carousel_source">Show in the carousel</string>
+    <string name="brink_p15_carousel_cards">Cards</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">New episodes</string>
+    <string name="brink_p15_carousel_starred">From your starred shows</string>
+    <string name="brink_p15_carousel_new_help">Everything new from shows you follow.</string>
+    <string name="brink_p15_carousel_up_next_help">The episodes you queued, in play order.</string>
+    <string name="brink_p15_carousel_starred_help">New episodes from the shows you listen to most.</string>
+    <string name="brink_p15_carousel_empty_new">Nothing new right now</string>
+    <string name="brink_p15_carousel_empty_new_body">Follow a show and its new episodes will appear here, ready to play.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nothing queued yet</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Add an episode to your queue and it will line up here.</string>
+    <string name="brink_p15_carousel_empty_starred">No favourites yet</string>
+    <string name="brink_p15_carousel_empty_starred_body">Listen to a show for a while and its new episodes lead this carousel.</string>
+    <string name="brink_p15_carousel_show_new">Show new episodes</string>
+    <string name="brink_p15_auto_added_up_next">Auto-added to Up Next</string>
+    <string name="brink_p15_releases_stale">Releases may be out of date</string>
+    <string name="brink_p15_releases_stale_body">Last updated %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Full swipe left</string>
+    <string name="brink_p15_show_limits">Show limits</string>
+    <string name="brink_p15_show_limits_help">Give a show its own number of episodes per day.</string>
+    <string name="brink_p15_search_followed_shows">Search followed shows</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d show has its own limit</item>
+        <item quantity="other">%d shows have their own limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">A full swipe runs the outermost action. Swipe right queues the episode; swipe left archives it or marks it played.</string>
+    <string name="brink_p15_your_schedule">Your schedule</string>
+    <string name="brink_p15_good_morning">Good morning</string>
+    <string name="brink_p15_good_afternoon">Good afternoon</string>
+    <string name="brink_p15_good_evening">Good evening</string>
+    <string name="brink_p15_tomorrow">Tomorrow</string>
+    <string name="brink_p15_next_hour">next hour</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">next %d hour</item>
+        <item quantity="other">next %d hours</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">You have %1$d episode releasing today — %2$d already out and %3$d expected in the %4$s.</item>
+        <item quantity="other">You have %1$d episodes releasing today — %2$d already out and %3$d expected in the %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">You have %1$d episode releasing today — %2$d already out and %3$d still expected.</item>
+        <item quantity="other">You have %1$d episodes releasing today — %2$d already out and %3$d still expected.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">You have %1$d episode expected today — none out yet, expected in the %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected today — none out yet, all expected in the %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">You have %1$d episode expected today — none out yet.</item>
+        <item quantity="other">You have %1$d episodes expected today — none out yet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Your %1$d episode expected today is already out.</item>
+        <item quantity="other">All %1$d episodes expected today are already out.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">You have %1$d episode expected tomorrow, around %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected tomorrow, starting around %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">You have %1$d episode expected tomorrow.</item>
+        <item quantity="other">You have %1$d episodes expected tomorrow.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">You have %1$d episode expected on %2$s, around %3$s.</item>
+        <item quantity="other">You have %1$d episodes expected on %2$s, starting around %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">You have %1$d episode expected on %2$s.</item>
+        <item quantity="other">You have %1$d episodes expected on %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Now · %1$s</string>
+    <string name="brink_p15_delayed">Delayed</string>
+    <string name="brink_p15_new_daily">New episodes daily</string>
+    <string name="brink_p15_usually_drops">Usually drops on %1$s</string>
+    <string name="brink_p15_surprise_drop">Surprise drop</string>
+    <string name="brink_p15_back_after">Back after %1$s</string>
+    <string name="brink_p15_span_pair">%1$s and %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nothing expected</string>
+    <string name="brink_p15_nothing_expected_on">No show you follow usually drops on %1$s.</string>
+    <string name="brink_p15_cadence_daily">Daily</string>
+    <string name="brink_p15_cadence_every">Every %1$s</string>
+    <string name="brink_p15_cadence_weekly">Weekly</string>
+    <string name="brink_p15_cadence_biweekly">Biweekly</string>
+    <string name="brink_p15_cadence_monthly">Monthly</string>
+    <string name="brink_p15_cadence_occasional">Occasional</string>
+    <string name="brink_p15_mark_as_played">Mark as played</string>
+    <string name="brink_p15_mark_at_the_end">At the end</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min left</item>
+        <item quantity="other">%d min left</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Complete with %d minute left, so outros don\'t leave it unfinished. Pausing never counts. Under 10 minutes, 90%% played counts.</item>
+        <item quantity="other">Complete with %d minutes left, so outros don\'t leave it unfinished. Pausing never counts. Under 10 minutes, 90%% played counts.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Complete only at the very end.</string>
+    <string name="brink_p15_rewind_on_resume">Rewind on resume</string>
+    <string name="brink_p15_rewind_on_resume_help">Replay a little audio after you have been away, so you can recover the context.</string>
+    <string name="brink_p15_rewind_amounts_footer">The amount replayed depends on how long you paused.</string>
+    <string name="brink_p15_rewind_right_away">Right away</string>
+    <string name="brink_p15_rewind_after_30_minutes">After 30 minutes</string>
+    <string name="brink_p15_rewind_more_than_a_day">More than 24 hours</string>
+    <string name="brink_p15_rewind_none">None</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Show the full player when you start a new episode in Brink.</string>
+    <string name="brink_p15_bookmarks">Bookmarks</string>
+    <string name="brink_p15_one_tap_bookmark">One-tap bookmark</string>
+    <string name="brink_p15_one_tap_bookmark_help">Save a bookmark immediately when you tap Bookmark in the player. Touch and hold the button to add a note.</string>
+    <string name="brink_p15_bookmark_chime">Bookmark chime</string>
+    <string name="brink_p15_bookmark_chime_help">Play a short sound whenever a bookmark is saved.</string>
+    <string name="brink_p15_bookmark_saved">Bookmark saved</string>
+    <string name="brink_p15_bookmark_with_note">Add a bookmark with a note</string>
+    <string name="brink_p15_download_upcoming">Download upcoming episodes</string>
+    <string name="brink_p15_no_upcoming_downloads">No upcoming episodes need downloading.</string>
+    <string name="brink_p15_mark_up_next_played">Mark Up Next as played</string>
+    <string name="brink_p15_mark_up_next_played_title">Mark Up Next as played?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d waiting episode will be marked played and leave Up Next. You can restore the order from Up Next history.</item>
+        <item quantity="other">%d waiting episodes will be marked played and leave Up Next. You can restore the order from Up Next history.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Mark all as played</string>
+    <string name="brink_p15_queue_at_speed">%1$s · at %2$s</string>
+    <string name="brink_p15_history_search">Search episodes and shows</string>
+    <string name="brink_p15_history_all">All</string>
+    <string name="brink_p15_history_in_progress">In progress</string>
+    <string name="brink_p15_history_played">Played</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sort</string>
+    <string name="brink_p15_history_sort_recent">Recent first</string>
+    <string name="brink_p15_history_sort_oldest">Oldest first</string>
+    <string name="brink_p15_history_sort_show">Show name</string>
+    <string name="brink_p15_history_sort_length">Episode length</string>
+    <string name="brink_p15_history_this_week">Earlier this week</string>
+    <string name="brink_p15_history_this_month">This month</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% listened</string>
+    <string name="brink_p15_history_none_in_progress">No episodes in progress</string>
+    <string name="brink_p15_history_none_played">No played episodes</string>
+    <string name="brink_p15_history_show_all">Show all</string>
+    <string name="brink_p15_history_remove_selected">Remove from history</string>
+    <string name="brink_p15_history_remove_detail">Saved places, played marks and listening stats stay.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Remove %d episode from history?</item>
+        <item quantity="other">Remove %d episodes from history?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Remove %d episode</item>
+        <item quantity="other">Remove %d episodes</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Recent activity</string>
+    <string name="brink_p15_stats_share">Share stats</string>
+    <string name="brink_p15_privacy_permissions">Brink permissions in Android settings</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifications, storage and other access</string>
+    <string name="brink_p15_privacy_how_title">How Brink handles data</string>
+    <string name="brink_p15_privacy_no_tracking">No cross-app tracking</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink does not track you across other companies’ apps or websites.</string>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Možnost Vedno premešaj Sledi je vklopljena. Naslednja epizoda je izbrana naključno.</string>
+    <string name="brink_p12_after_up_next_list">Po Sledi: nadaljuj začeti seznam</string>
+    <string name="brink_p12_after_up_next_show">Po Sledi: samodejno predvajaj iz te oddaje, če je na voljo</string>
+    <string name="brink_p12_after_up_next_stops">Po Sledi: predvajanje se ustavi</string>
+    <string name="brink_p12_up_next_settings">Nastavitve Sledi</string>
+    <string name="brink_p12_shuffle_order_once">Enkrat premešaj vrstni red</string>
+    <string name="brink_p12_auto_added">Samodejno dodano</string>
+    <string name="brink_p12_manually_queued">Ročno dodano v vrsto</string>
+    <string name="brink_p12_not_downloaded">Ni preneseno</string>
+    <string name="brink_p12_playlist_save_limit">Na seznam predvajanja shrani do 1000 epizod.</string>
+    <string name="brink_p12_unliked">Všeček odstranjen</string>
+    <string name="brink_p12_manage_playlists">Upravljaj sezname predvajanja</string>
+    <string name="brink_p12_manage_playlists_hint">Tapni seznam predvajanja, da mu dodaš to epizodo. Tapni označen seznam, da jo odstraniš z njega.</string>
+    <string name="brink_p12_removed_from_playlist">Odstranjeno iz: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Spremembe niso shranjene. Preveri, ali je epizoda na voljo in ali je na seznamu predvajanja prostor.</string>
+    <string name="brink_p12_playlist_play_title">Kako naj se ta seznam predvajanja predvaja?</string>
+    <string name="brink_p12_playlist_play_body">Predvajaj naslednje in Predvajaj zadnje dodata le manjkajoče epizode in ohranita trenutno vrsto. Zamenjava takoj začne predvajanje in odstrani %1$s. Prejšnja vrsta se shrani v zgodovino Sledi.</string>
+    <string name="brink_p12_replace_and_play">Zamenjaj Sledi in predvajaj</string>
+    <string name="brink_p12_playlist_type">Vrsta seznama predvajanja</string>
+    <string name="brink_p12_playlist_type_manual">Ročni</string>
+    <string name="brink_p12_playlist_type_smart">Pametni</string>
+    <string name="brink_p12_smart_rule_guide">Izberi pravilo, da se ustrezne epizode dodajajo samodejno.</string>
+    <string name="brink_p12_smart_footer">Ustrezne epizode se prikažejo samodejno.</string>
+    <string name="brink_p12_manual_footer">Epizode izbiraj sam v meniju katere koli epizode.</string>
+    <string name="brink_p12_create_smart_playlist">Ustvari pametni seznam predvajanja</string>
+    <string name="brink_p12_filters_daily_limit">Filtri in dnevna omejitev</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtri po meri in dnevna omejitev</string>
+    <string name="brink_p12_auto_add_front">Nove epizode gredo na začetek Sledi.</string>
+    <string name="brink_p12_auto_add_end">Nove epizode gredo na konec Sledi.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ko to vklopiš, se najprej doda najnovejša razpoložljiva epizoda, nato prihodnje izdaje.</string>
+    <string name="brink_p12_episode_filters">Filtri epizod</string>
+    <string name="brink_p12_any_length">Poljubna dolžina</string>
+    <string name="brink_p12_unknown_length_passes">Epizode z neznano dolžino gredo skozi filtre dolžine.</string>
+    <string name="brink_p12_minimum_length">Najmanjša dolžina</string>
+    <string name="brink_p12_maximum_length">Največja dolžina</string>
+    <string name="brink_p12_episode_title">Naslov epizode</string>
+    <string name="brink_p12_title_includes">Naslov vsebuje</string>
+    <string name="brink_p12_title_excludes">Naslov ne vsebuje</string>
+    <string name="brink_p12_any_of_these_words">Katera koli od teh besed</string>
+    <string name="brink_p12_none_of_these_words">Nobena od teh besed</string>
+    <string name="brink_p12_daily_queue_limit">Dnevna omejitev vrste</string>
+    <string name="brink_p12_daily_limit_footer">Šteje samodejna dodajanja iz te oddaje v tej napravi. Predvajanje ali odstranitev epizode ne sprosti mesta. Ponastavi se ob polnoči.</string>
+    <string name="brink_p12_filters_future_only">Spremembe veljajo za prihodnje izdaje. Že preskočene epizode ne bodo znova dodane.</string>
+    <string name="brink_p12_reset_filters">Ponastavi filtre</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="two">%d min</item>
+        <item quantity="few">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d na dan</item>
+        <item quantity="two">%d na dan</item>
+        <item quantity="few">%d na dan</item>
+        <item quantity="other">%d na dan</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Samodejno preneseno</string>
+    <string name="brink_p12_download_settings">Nastavitve prenosov</string>
+    <string name="brink_p12_library_search_catalog">Z enakimi besedami poišči v katalogu podcastov.</string>
+    <string name="brink_p12_search_all_podcasts">Išči v vseh podcastih</string>
+    <string name="brink_p12_search_your_library">Išči v knjižnici</string>
+    <string name="brink_p12_following_status">Spremljano. %1$s</string>
+    <string name="brink_p12_alerts_on">Obvestila o novih epizodah so vklopljena.</string>
+    <string name="brink_p12_alerts_off">Obvestila o novih epizodah so izklopljena.</string>
+    <string name="brink_p12_alerts_allow">Dovoli obvestila, da prejemaš opozorila o novih epizodah.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Časovnik za spanje nastavljen na %d minuto</item>
+        <item quantity="two">Časovnik za spanje nastavljen na %d minuti</item>
+        <item quantity="few">Časovnik za spanje nastavljen na %d minute</item>
+        <item quantity="other">Časovnik za spanje nastavljen na %d minut</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Časovnik za spanje nastavljen na konec %d epizode</item>
+        <item quantity="two">Časovnik za spanje nastavljen na konec %d epizod</item>
+        <item quantity="few">Časovnik za spanje nastavljen na konec %d epizod</item>
+        <item quantity="other">Časovnik za spanje nastavljen na konec %d epizod</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Časovnik za spanje nastavljen na konec %d poglavja</item>
+        <item quantity="two">Časovnik za spanje nastavljen na konec %d poglavij</item>
+        <item quantity="few">Časovnik za spanje nastavljen na konec %d poglavij</item>
+        <item quantity="other">Časovnik za spanje nastavljen na konec %d poglavij</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Časovnik za spanje podaljšan za %d minuto</item>
+        <item quantity="two">Časovnik za spanje podaljšan za %d minuti</item>
+        <item quantity="few">Časovnik za spanje podaljšan za %d minute</item>
+        <item quantity="other">Časovnik za spanje podaljšan za %d minut</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Časovnik za spanje izklopljen</string>
+    <string name="brink_p12_now_playing_label">Zdaj se predvaja: %1$s, iz oddaje %2$s</string>
+    <string name="brink_p12_open_full_player">odpri celoten predvajalnik</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Premaknjeno na mesto %1$d od %2$d</item>
+        <item quantity="two">Premaknjeno na mesto %1$d od %2$d</item>
+        <item quantity="few">Premaknjeno na mesto %1$d od %2$d</item>
+        <item quantity="other">Premaknjeno na mesto %1$d od %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">z YouTuba</string>
+    <string name="brink_podcast_settings_queue_limit">Največ epizod v Sledi</string>
+    <string name="brink_podcast_settings_archive_help">Arhiviraj neaktivne šteje čas od zadnjega predvajanja, prenosa ali pregleda epizode. Obdrži najnovejše arhivira starejše epizode nad tem številom, pri tem pa ohrani trenutno epizodo, Sledi in zaznamke.</string>
+    <string name="brink_p12_sleep_set_this_episode">Časovnik za spanje nastavljen na konec 1 epizode</string>
+    <string name="brink_p12_sleep_set_this_chapter">Časovnik za spanje nastavljen na konec 1 poglavja</string>
+</resources>

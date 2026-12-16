@@ -86,6 +86,7 @@ internal object BrinkDownloadCopyStore {
             require(encoded.length <= 32 * 1024) { "Download receipt exceeds metadata limit" }
             BrinkStorage.write(context, key(id), encoded)
             BrinkStorage.write(context, HEADER, encodeHeader(old))
+            BrinkStorage.onCommit { BrinkDownloadDuration.schedule(context, copy) }
             copy
         }
 

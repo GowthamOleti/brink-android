@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">अप नेक्स्ट नेहमी शफल करा चालू आहे. पुढील एपिसोड यादृच्छिकपणे निवडला जातो.</string>
+    <string name="brink_p12_after_up_next_list">अप नेक्स्टनंतर: तुम्ही सुरू केलेली सूची पुढे सुरू राहील</string>
+    <string name="brink_p12_after_up_next_show">अप नेक्स्टनंतर: उपलब्ध असल्यास याच शोमधून ऑटोप्ले</string>
+    <string name="brink_p12_after_up_next_stops">अप नेक्स्टनंतर: प्लेबॅक थांबेल</string>
+    <string name="brink_p12_up_next_settings">अप नेक्स्ट सेटिंग्ज</string>
+    <string name="brink_p12_shuffle_order_once">क्रम एकदा शफल करा</string>
+    <string name="brink_p12_auto_added">आपोआप जोडले</string>
+    <string name="brink_p12_manually_queued">स्वतः रांगेत जोडले</string>
+    <string name="brink_p12_not_downloaded">डाउनलोड केलेले नाही</string>
+    <string name="brink_p12_playlist_save_limit">एका प्लेलिस्टमध्ये 1,000 पर्यंत एपिसोड सेव्ह करा.</string>
+    <string name="brink_p12_unliked">आवड काढली</string>
+    <string name="brink_p12_manage_playlists">प्लेलिस्ट व्यवस्थापित करा</string>
+    <string name="brink_p12_manage_playlists_hint">हा एपिसोड जोडण्यासाठी प्लेलिस्टवर टॅप करा. काढण्यासाठी निवडलेल्या प्लेलिस्टवर टॅप करा.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s मधून काढले</string>
+    <string name="brink_p12_playlist_no_changes">कोणतेही बदल सेव्ह झाले नाहीत. एपिसोड उपलब्ध आहे आणि प्लेलिस्टमध्ये जागा आहे का ते तपासा.</string>
+    <string name="brink_p12_playlist_play_title">ही प्लेलिस्ट कशी प्ले व्हावी?</string>
+    <string name="brink_p12_playlist_play_body">यानंतर प्ले करा आणि शेवटी प्ले करा फक्त नसलेले एपिसोड जोडतात आणि तुमची सध्याची रांग तशीच ठेवतात. बदलल्यास प्लेबॅक आत्ताच सुरू होतो आणि %1$s काढले जातात. तुमची आधीची रांग अप नेक्स्ट इतिहासात सेव्ह केली जाते.</string>
+    <string name="brink_p12_replace_and_play">अप नेक्स्ट बदला आणि प्ले करा</string>
+    <string name="brink_p12_playlist_type">प्लेलिस्टचा प्रकार</string>
+    <string name="brink_p12_playlist_type_manual">मॅन्युअल</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट</string>
+    <string name="brink_p12_smart_rule_guide">जुळणारे एपिसोड आपोआप जोडण्यासाठी एक नियम निवडा.</string>
+    <string name="brink_p12_smart_footer">जुळणारे एपिसोड आपोआप दिसतात.</string>
+    <string name="brink_p12_manual_footer">कोणत्याही एपिसोडच्या मेनूमधून एपिसोड स्वतः निवडा.</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट प्लेलिस्ट तयार करा</string>
+    <string name="brink_p12_filters_daily_limit">फिल्टर आणि दैनिक मर्यादा</string>
+    <string name="brink_p12_custom_filters_daily_limit">कस्टम फिल्टर आणि दैनिक मर्यादा</string>
+    <string name="brink_p12_auto_add_front">नवीन एपिसोड अप नेक्स्टच्या सुरुवातीला जातात.</string>
+    <string name="brink_p12_auto_add_end">नवीन एपिसोड अप नेक्स्टच्या शेवटी जातात.</string>
+    <string name="brink_p12_auto_add_starts_newest">हे चालू केल्यावर सर्वात नवीन उपलब्ध एपिसोडपासून सुरुवात होते, नंतर पुढील रिलीज जोडले जातात.</string>
+    <string name="brink_p12_episode_filters">एपिसोड फिल्टर</string>
+    <string name="brink_p12_any_length">कोणतीही लांबी</string>
+    <string name="brink_p12_unknown_length_passes">अज्ञात लांबीचे एपिसोड लांबीचे फिल्टर पार करतात.</string>
+    <string name="brink_p12_minimum_length">किमान लांबी</string>
+    <string name="brink_p12_maximum_length">कमाल लांबी</string>
+    <string name="brink_p12_episode_title">एपिसोडचे शीर्षक</string>
+    <string name="brink_p12_title_includes">शीर्षकात आहे</string>
+    <string name="brink_p12_title_excludes">शीर्षकात नाही</string>
+    <string name="brink_p12_any_of_these_words">यापैकी कोणताही शब्द</string>
+    <string name="brink_p12_none_of_these_words">यापैकी एकही शब्द नाही</string>
+    <string name="brink_p12_daily_queue_limit">दैनिक रांग मर्यादा</string>
+    <string name="brink_p12_daily_limit_footer">या डिव्हाइसवर या शोमधून आपोआप जोडलेले एपिसोड मोजले जातात. एपिसोड प्ले केल्याने किंवा काढल्याने जागा मोकळी होत नाही. मध्यरात्री रीसेट होते.</string>
+    <string name="brink_p12_filters_future_only">बदल पुढील रिलीजना लागू होतात. आधीच वगळलेले एपिसोड पुन्हा जोडले जाणार नाहीत.</string>
+    <string name="brink_p12_reset_filters">फिल्टर रीसेट करा</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d मिनिट</item>
+        <item quantity="other">%d मिनिटे</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">दिवसाला %d</item>
+        <item quantity="other">दिवसाला %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">आपोआप डाउनलोड झाले</string>
+    <string name="brink_p12_download_settings">डाउनलोड सेटिंग्ज</string>
+    <string name="brink_p12_library_search_catalog">याच शब्दांनी पॉडकास्ट कॅटलॉगमध्ये शोधा.</string>
+    <string name="brink_p12_search_all_podcasts">सर्व पॉडकास्टमध्ये शोधा</string>
+    <string name="brink_p12_search_your_library">तुमच्या लायब्ररीत शोधा</string>
+    <string name="brink_p12_following_status">फॉलो करत आहात. %1$s</string>
+    <string name="brink_p12_alerts_on">नवीन एपिसोड सूचना चालू आहेत.</string>
+    <string name="brink_p12_alerts_off">नवीन एपिसोड सूचना बंद आहेत.</string>
+    <string name="brink_p12_alerts_allow">नवीन एपिसोड सूचना मिळवण्यासाठी नोटिफिकेशनना परवानगी द्या.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">स्लीप टायमर %d मिनिटासाठी सेट केला</item>
+        <item quantity="other">स्लीप टायमर %d मिनिटांसाठी सेट केला</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">स्लीप टायमर या एपिसोडच्या शेवटापर्यंत सेट केला</item>
+        <item quantity="other">स्लीप टायमर %d एपिसोडच्या शेवटापर्यंत सेट केला</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">स्लीप टायमर या चॅप्टरच्या शेवटापर्यंत सेट केला</item>
+        <item quantity="other">स्लीप टायमर %d चॅप्टरच्या शेवटापर्यंत सेट केला</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">स्लीप टायमर %d मिनिटाने वाढवला</item>
+        <item quantity="other">स्लीप टायमर %d मिनिटांनी वाढवला</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">स्लीप टायमर बंद</string>
+    <string name="brink_p12_now_playing_label">आता प्ले होत आहे: %1$s, %2$s मधून</string>
+    <string name="brink_p12_open_full_player">पूर्ण प्लेयर उघडा</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d पैकी %1$d स्थानावर हलवले</item>
+        <item quantity="other">%2$d पैकी %1$d स्थानावर हलवले</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube वरून</string>
+    <string name="brink_podcast_settings_queue_limit">अप नेक्स्टमधील कमाल एपिसोड</string>
+    <string name="brink_podcast_settings_archive_help">निष्क्रिय संग्रहित करा हे एपिसोड शेवटचा प्ले, डाउनलोड किंवा स्कॅन झाल्यापासूनचा वेळ मोजते. नवीनतम ठेवा त्या संख्येपेक्षा जुने एपिसोड संग्रहित करते, आणि सध्याचा एपिसोड, अप नेक्स्ट व बुकमार्क ठेवते.</string>
+    <string name="brink_p12_sleep_set_this_episode">स्लीप टायमर या एपिसोडच्या शेवटापर्यंत सेट केला</string>
+    <string name="brink_p12_sleep_set_this_chapter">स्लीप टायमर या चॅप्टरच्या शेवटापर्यंत सेट केला</string>
+</resources>

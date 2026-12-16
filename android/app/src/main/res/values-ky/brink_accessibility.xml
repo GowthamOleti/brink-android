@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Атайын мүмкүнчүлүктөр</string>
+    <string name="brink_a11y_high_contrast">Контрастты жогорулатуу</string>
+    <string name="brink_a11y_high_contrast_help">Текстти жана чек араларды тактоо. Транскрипттер үчүн максималдуу контрастты колдонуңуз.</string>
+    <string name="brink_a11y_bold_text">Текстти калыңдандыруу</string>
+    <string name="brink_a11y_bold_text_help">Башаттар, энбелгилер жана текст үчүн жоон тамгаларды колдонуңуз.</string>
+    <string name="brink_a11y_manual_transcript">Транскрипттерди кол менен жылдырыңыз</string>
+    <string name="brink_a11y_manual_transcript_help">Угуу учурунда жерин сактоо. Кайра автоматтык жылдыруу үчүн \"Ойнотууга көз салуу\" бөлүгүн тандаңыз.</string>
+    <string name="brink_a11y_extended_undo">Артка кайтарууга көбүрөөк убакыт</string>
+    <string name="brink_a11y_extended_undo_help">\"Кайра жасоо\" 30 секунддан ашык убакыт бою сакталат.</string>
+    <string name="brink_a11y_system">Android эригилик параметрлери</string>
+    <string name="brink_a11y_system_help">Тексттин өлчөмүн, чоңойтууну, экранды окугучтарды жана башка орнотууларды тууралаңыз.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

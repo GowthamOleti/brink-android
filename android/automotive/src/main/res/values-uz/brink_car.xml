@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Ushbu tuzilmada Google kutubxonasini sinxronlash imkonsiz.</string>
+    <string name="brink_car_sync_description">Podkastlaringizni, pleylistlaringizni va tinglash jarayonini sinxronlashtirish uchun telefoningizdagi kabi Google hisob qaydnomasidan foydalaning.</string>
+    <string name="brink_car_opml_link">OPML fayliga HTTPS havolasi</string>
+    <string name="brink_car_section_sync">Kutubxonani sinxronlash</string>
+    <string name="brink_car_library_load_failed">Kutubxonangizni ochib bo‘lmadi. Sozlamalarni yoping va qaytadan urining.</string>
+    <string name="brink_car_search_no_results">Hech qanday podkast “%1$s” belgisiga mos kelmaydi.</string>
+    <string name="brink_car_search_prompt">Kuzatiladigan podkastni qidiring.</string>
+    <string name="brink_car_refresh_episodes">Epizodlarni yangilash</string>
+    <string name="brink_car_library_empty">Siz hali biror podkastni kuzatmayapsiz. Ba\'zilarini qo\'shing, keyin ularni media ekranidan ko\'rib chiqing.</string>
+    <string name="brink_car_speed">Tezlik</string>
+    <string name="brink_car_trim_silence_detail">Nutqdagi pauzalarni qisqartiradi</string>
+    <string name="brink_car_volume_boost">Ovoz balandligini oshirish</string>
+    <string name="brink_car_volume_boost_detail">Yo\'l shovqini ustidan balandroq ovozlar</string>
+    <string name="brink_car_show_played">O‘ynalgan epizodlarni ko‘rsatish</string>
+    <string name="brink_car_show_played_detail">Podkastni ko‘rayotganda ijro etilgan epizodlarni qo‘shing</string>
+    <string name="brink_car_metered_downloads">Mobil internet orqali yuklab olish</string>
+    <string name="brink_car_metered_downloads_detail">Oʻchirish epizodlarni Wi-Fi tarmogʻiga yuklab olishni davom ettiradi</string>
+    <string name="brink_car_downloads_note">Yuklab olingan epizodlar media ekranida Kutubxona → Yuklashlar ostida paydo bo‘ladi va ulanishsiz o‘ynaladi.</string>
+    <string name="brink_car_notices">Notices</string>
+    <string name="brink_car_library_notices">%1$s xabarlar</string>
+    <string name="brink_car_document_load_failed">Bu hujjatni yuklab bo‘lmadi.</string>
+    <string name="brink_car_about_version">Avtomobillar uchun Brink %1$s</string>
+    <string name="brink_car_about_guest">Mehmon sifatida tinglang yoki kutubxona bilan sinxronlashda Google hisobingizni ulang.</string>
+    <string name="brink_car_open_source_licences">Ochiq kodli litsenziyalar</string>
+</resources>

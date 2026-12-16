@@ -1,0 +1,28 @@
+<resources>
+    <string name="watch_up_next">Up Next</string>
+    <string name="watch_local_queue">On this watch</string>
+    <string name="watch_phone_queue">On your phone</string>
+    <string name="watch_queue_empty">Open a download and choose Play next or Play last.</string>
+    <string name="watch_queue_count">%1$d on watch · %2$d on phone</string>
+    <string name="watch_play_next">Play next</string>
+    <string name="watch_play_last">Play last</string>
+    <string name="watch_queue_remove">Remove from Up Next</string>
+    <string name="watch_topics">Browse topics</string>
+    <string name="watch_top_shows">Top podcasts</string>
+    <string name="watch_unplayed">Hide finished episodes</string>
+    <string name="watch_all">Show all episodes</string>
+    <string name="watch_switch_target">Tap to change playback device</string>
+    <string name="watch_save_play">Save or play on watch</string>
+    <string-array name="watch_topic_names">
+        <item>News</item>
+        <item>Comedy</item>
+        <item>Science</item>
+        <item>Sports</item>
+        <item>History</item>
+        <item>Business</item>
+        <item>True crime</item>
+        <item>Technology</item>
+    </string-array>
+    <string name="watch_shared_queue">Across devices</string>
+    <string name="watch_shared_empty">Choose Play next or Play last on an episode to queue it across devices.</string>
+</resources>

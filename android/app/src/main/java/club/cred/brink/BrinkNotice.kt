@@ -10,7 +10,10 @@ import androidx.annotation.StringRes
  * Parts are joined with " · ", for messages such as "3 downloads updated · protected downloads kept". An argument that is
  * itself a [Part] is resolved first, so a sentence can hold counted phrases ("imported: 3 shows, 2 playlists and 1 bookmark").
  */
-data class BrinkNotice(val parts: List<Part>) {
+data class BrinkNotice(val parts: List<Part>, val action: Action? = null) {
+    /** One snackbar button, such as "Manage"; [run] is called on the main thread if the listener taps it. */
+    class Action(@StringRes val label: Int, val run: () -> Unit)
+    fun withAction(@StringRes label: Int, run: () -> Unit) = copy(action = Action(label, run))
     sealed interface Part {
         fun resolve(context: Context): String
     }
@@ -28,7 +31,7 @@ data class BrinkNotice(val parts: List<Part>) {
             BrinkNotice(listOf(Plural(plural, quantity, if (args.isEmpty()) listOf(quantity) else args.toList())))
     }
     /** A null [other] adds nothing, for optional clauses: `done + skipped.takeIf { count > 0 }`. */
-    operator fun plus(other: BrinkNotice?) = if (other == null) this else BrinkNotice(parts + other.parts)
+    operator fun plus(other: BrinkNotice?) = if (other == null) this else BrinkNotice(parts + other.parts, action ?: other.action)
 }
 
 private fun List<Any>.resolved(context: Context): Array<Any> = Array(size) { (this[it] as? BrinkNotice.Part)?.resolve(context) ?: this[it] }
@@ -71,8 +74,12 @@ internal fun brinkFail(@StringRes text: Int, vararg args: Any): Nothing = throw 
 internal fun Throwable.brinkNotice(): BrinkNotice? =
     generateSequence(this) { it.cause }.take(8).firstNotNullOfOrNull { (it as? BrinkLocalizedFailure)?.notice }
 
-/** The text to show for this failure: its notice in the app language, else its own message (service text, kept as written). */
-internal fun Throwable.userMessage(context: Context): String? = brinkNotice()?.resolve(context) ?: message
+/**
+ * The text to show for this failure: its notice in the app language, else null so the caller shows its own fallback
+ * resource. [Throwable.message] is never shown: it is English (or a Kotlin built-in such as "Check failed.") and kept
+ * for logs only.
+ */
+internal fun Throwable.userMessage(context: Context): String? = brinkNotice()?.resolve(context)
 
 /**
  * Text kept in preferences and shown later (a backup problem). A notice is stored by resource name, so it reads in the

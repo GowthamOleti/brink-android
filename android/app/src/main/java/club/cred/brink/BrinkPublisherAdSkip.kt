@@ -52,11 +52,12 @@ internal class BrinkPublisherAdAutoSkip(private val spans: List<BrinkAdSpan>) {
 
 /** Rewind is a one-use capability bound to this exact transport, seek revision and item. */
 internal class BrinkPublisherAdUndo {
-    private data class Receipt(val key: String, val source: String, val seek: Long, val start: Long, val destination: Long, val expiry: Long)
+    private data class Receipt(val key: String, val source: String, val seek: Long, val start: Long, val destination: Long, val expiry: Long, val tolerance: Long)
     private var receipt: Receipt? = null
-    fun offer(source: String, seek: Long, start: Long, destination: Long, now: Long): String {
+    fun offer(source: String, seek: Long, start: Long, destination: Long, now: Long, windowMs: Long = 10_000): String {
         val key = UUID.randomUUID().toString()
-        receipt = Receipt(key, source, seek, start, destination, now + 10_000)
+        // At up to 5x speed a longer accessible timeout also permits more audio to elapse.
+        receipt = Receipt(key, source, seek, start, destination, now + windowMs, windowMs * 5 + 5_000)
         return key
     }
     fun consume(key: String, source: String, seek: Long, position: Long, now: Long): Long? {
@@ -64,7 +65,7 @@ internal class BrinkPublisherAdUndo {
         if (entry.key != key) return null
         receipt = null
         return entry.start.takeIf { entry.source == source && entry.seek == seek && now < entry.expiry &&
-            position in (entry.destination - 300)..(entry.destination + 55_000) }
+            position in (entry.destination - 300)..(entry.destination + entry.tolerance) }
     }
 }
 

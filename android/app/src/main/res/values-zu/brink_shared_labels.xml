@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Izexwayiso zesiqephu esisha</string>
+    <string name="brink_p15_au_alerts">Izexwayiso zesiqephu esisha</string>
+    <string name="brink_p15_au_links_title">Imikhawulo yeziqephu nezixhumanisi</string>
+    <string name="brink_p15_au_bedtime_not_now">Hhayi manje</string>
+    <string name="brink_p15_au_folder_restore">Buyisela</string>
+    <string name="brink_p15_ex_walk_1_title">Siyakwamukela ku-Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Izahluko</string>
+    <string name="brink_p15_ex_walk_next">Okulandelayo</string>
+    <string name="brink_p15_ex_walk_done">Qala ukulalela</string>
+    <string name="brink_p15_ex_walk_skip">Yeqa</string>
+    <string name="brink_p15_ex_walk_page">Ikhasi %1$d kwangu-%2$d</string>
+    <string name="brink_p15_ex_tap_details">Imininingwane yesiqephu</string>
+    <string name="brink_p15_ex_tap_play">Dlala</string>
+    <string name="brink_p15_ex_tap_download">Landa</string>
+    <string name="brink_p15_ex_compact">Amakhadi esiqephu amancane</string>
+    <string name="brink_p15_ex_preview">Buka kuqala</string>
+    <string name="brink_p15_ex_whats_new_unread">Okusha</string>
+    <string name="brink_p15_ex_topic_home">Ikhaya</string>
+    <string name="brink_p15_ex_topic_up_next">Okulandelayo</string>
+    <string name="brink_p15_ex_topic_library">Umtapowolwazi</string>
+    <string name="brink_p15_ex_topic_search">Sesha</string>
+    <string name="brink_p15_ex_search_settings">Izilungiselelo</string>
+    <string name="brink_p15_un_expanded">Kuvuliwe</string>
+    <string name="brink_p15_un_collapsed">Kugoqiwe</string>
+    <string name="brink_p15_un_like">Thanda</string>
+    <string name="brink_settings_reminders">Izikhumbuzo zokulalela</string>
+</resources>

@@ -106,7 +106,7 @@ class BrinkDuplicateFollowStoreTest {
         val progress = BrinkProgress(context).snapshot()
         assertEquals(42_000, progress.resumes.getValue(k(2)).positionMs)
         assertFalse(d(2) in progress.resumes)
-        assertEquals(listOf(Bookmark(k(1), 5_000, "a note")), BrinkBookmarksStore(context).snapshot())
+        assertEquals(listOf(Bookmark(k(1), 5_000, "a note")), BrinkBookmarksStore(context).snapshot().map { it.copy(createdAt = 0) })
         assertEquals(setOf(k(3)), BrinkArchiveStore(context).snapshot())
         val playlist = JSONArray(BrinkStorage.preferences(context, "brink-native").getString("playlists", "[]")).getJSONObject(0).getJSONArray("episodes")
         assertEquals(listOf(k(3), k(1)), List(playlist.length(), playlist::getString))
@@ -125,7 +125,7 @@ class BrinkDuplicateFollowStoreTest {
         assertEquals(revision, BrinkStorage.googleSyncState(context).revision)
         assertEquals(setOf(k(1)), BrinkStorage.stringSet(context, "brink-native", "liked"))
         assertEquals(42_000, BrinkProgress(context).snapshot().resumes.getValue(k(2)).positionMs)
-        assertEquals(listOf(Bookmark(k(1), 5_000, "a note")), BrinkBookmarksStore(context).snapshot())
+        assertEquals(listOf(Bookmark(k(1), 5_000, "a note")), BrinkBookmarksStore(context).snapshot().map { it.copy(createdAt = 0) })
         assertNotNull(downloads.completedCopy(k(1)))
     }
 

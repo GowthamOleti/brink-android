@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Propera publicació</string>
+    <string name="brink_inbox_release_time_unconfirmed">Avui · hora sense confirmar</string>
+    <string name="brink_inbox_release_today_around">S\'esperava al voltant de %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Normalment cap a les %1$s</string>
+</resources>

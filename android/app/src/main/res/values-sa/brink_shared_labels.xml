@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">नवीन प्रकरण अलर्ट</string>
+    <string name="brink_p15_au_alerts">नवीन प्रकरण अलर्ट</string>
+    <string name="brink_p15_au_links_title">एपिसोड्-सीमाः लिङ्क्स् च</string>
+    <string name="brink_p15_au_bedtime_not_now">इदानीं न</string>
+    <string name="brink_p15_au_folder_restore">पुनर्स्थापनम्</string>
+    <string name="brink_p15_ex_walk_1_title">Brink इत्यत्र स्वागतम्</string>
+    <string name="brink_p15_ex_walk_3_title">अध्यायाः</string>
+    <string name="brink_p15_ex_walk_next">अग्रिमम्</string>
+    <string name="brink_p15_ex_walk_done">श्रोतुं आरभत</string>
+    <string name="brink_p15_ex_walk_skip">त्यजन्तु</string>
+    <string name="brink_p15_ex_walk_page">पृष्ठम् %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">प्रकरणस्य विवरणम्</string>
+    <string name="brink_p15_ex_tap_play">वादयतु</string>
+    <string name="brink_p15_ex_tap_download">अवाहरन</string>
+    <string name="brink_p15_ex_compact">सङ्क्षिप्ताः एपिसोड्-पत्रिकाः</string>
+    <string name="brink_p15_ex_preview">पूर्वावलोकनम्</string>
+    <string name="brink_p15_ex_whats_new_unread">नूतनम्‌</string>
+    <string name="brink_p15_ex_topic_home">गृहम्‌</string>
+    <string name="brink_p15_ex_topic_up_next">आगामिसूची</string>
+    <string name="brink_p15_ex_topic_library">पुस्तकालय</string>
+    <string name="brink_p15_ex_search_settings">सेटिंग्स्</string>
+    <string name="brink_p15_un_expanded">विस्तारितम्</string>
+    <string name="brink_p15_un_collapsed">संकुचितम्</string>
+    <string name="brink_p15_un_like">रोचयन्तु</string>
+    <string name="brink_settings_reminders">श्रवण स्मरण</string>
+</resources>

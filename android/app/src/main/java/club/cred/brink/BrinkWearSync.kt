@@ -49,7 +49,7 @@ internal object BrinkWearSyncStore {
         val generation = generation(context)
         val entry = snapshot.resumes[id]
         val position = (entry?.positionMs ?: 0).coerceIn(0, BrinkWearPeerProtocol.MAX_TIME_MS)
-        val completed = id in snapshot.completed
+        val completed = id in snapshot.completed && id !in BrinkProgress(context).replayingIds()
         return BrinkPeerStamp(generation, hash("$generation\n$id\n$position\n$completed\n${entry?.lastPlayedAt ?: 0}\n${entry?.listenedMs ?: 0}"), position, completed)
     }
     fun exchange(context: Context, node: String, request: BrinkPeerRequest.Sync, busy: Set<String>,
@@ -74,6 +74,7 @@ internal object BrinkWearSyncStore {
                 val elapsed = (change.listenedMs - maxOf(change.baseListenedMs, prior?.listenedMs ?: 0)).coerceAtLeast(0)
                 val target = duration?.let { position.coerceAtMost(it) } ?: position
                 progress.applyPaired(change.id, target, elapsed, complete, System.currentTimeMillis())
+                BrinkPlaybackStore(context).acceptHandoff(change.id, if (complete) 0 else target)
                 acknowledge(context, key, generation, change.sequence, change.listenedMs)
             }
             BrinkPeerProgress(change.id, change.replica, change.sequence, status, stamp(context, change.id, progress.snapshot()), BrinkWearRemoteMapping.episode(episode))

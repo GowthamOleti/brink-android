@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Mga alerto sa bag-ong yugto</string>
+    <string name="brink_p15_au_alerts">Mga alerto sa bag-ong yugto</string>
+    <string name="brink_p15_au_links_title">Mga limitasyon ug link sa yugto</string>
+    <string name="brink_p15_au_bedtime_not_now">Dili karon</string>
+    <string name="brink_p15_au_folder_restore">Iuli</string>
+    <string name="brink_p15_ex_walk_1_title">Welcome sa Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Mga kapitulo</string>
+    <string name="brink_p15_ex_walk_next">Sunod</string>
+    <string name="brink_p15_ex_walk_done">Pagsugod sa pagpaminaw</string>
+    <string name="brink_p15_ex_walk_skip">Laktawi</string>
+    <string name="brink_p15_ex_walk_page">Panid %1$d sa %2$d</string>
+    <string name="brink_p15_ex_tap_details">Mga detalye sa episode</string>
+    <string name="brink_p15_ex_tap_play">I-play</string>
+    <string name="brink_p15_ex_tap_download">Pag-download</string>
+    <string name="brink_p15_ex_compact">Compact nga mga card sa yugto</string>
+    <string name="brink_p15_ex_whats_new_unread">Bag-o</string>
+    <string name="brink_p15_ex_topic_home">Panimalay</string>
+    <string name="brink_p15_ex_topic_up_next">Sunod</string>
+    <string name="brink_p15_ex_topic_search">Pangitaa</string>
+    <string name="brink_p15_ex_search_settings">Mga setting</string>
+    <string name="brink_p15_un_expanded">Na-expand</string>
+    <string name="brink_p15_un_collapsed">Na-collapse</string>
+    <string name="brink_p15_un_like">Gusto</string>
+    <string name="brink_settings_reminders">Mga pahinumdom sa pagpamati</string>
+</resources>

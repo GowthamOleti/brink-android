@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Ukuqalisa</string>
+    <string name="brink_p15_open_brink_to">Ikhasi lokuvula i-Brink</string>
+    <string name="brink_p15_open_brink_to_help">Khetha ikhasi lokuqala ozolibona lapho i-Brink ivuleka.</string>
+    <string name="brink_p15_page_inbox">Ibhokisi lokungenayo</string>
+    <string name="brink_p15_page_library">Umtapowolwazi</string>
+    <string name="brink_p15_page_search">Sesha</string>
+    <string name="brink_p15_inbox_search">Sesha iziqephu ezintsha</string>
+    <string name="brink_p15_inbox_no_matches">Akukho okufanayo</string>
+    <string name="brink_p15_inbox_no_matches_body">Zama esinye isihloko, olunye uhlelo, noma umusho ovela encazelweni yesiqephu.</string>
+    <string name="brink_p15_inbox_caught_up">Usuqede konke</string>
+    <string name="brink_p15_inbox_caught_up_body">Iziqephu ozifaka emgqeni, oziqedayo noma ozifaka kungobo yomlando ziyaphuma kuBhokisi lokungenayo. Bheka ku-Okulandelayo, kuMlando wokulalela noma kuNgobo yomlando.</string>
+    <string name="brink_p15_inbox_check_new">Hlola iziqephu ezintsha</string>
+    <string name="brink_p15_inbox_heading_tip">Thepha isihloko ukuze ugoqe noma uvule iziqephu zaso.</string>
+    <string name="brink_p15_pill_show_first">Yisa phambili</string>
+    <string name="brink_p15_pill_open_here">Qala iBhokisi lokungenayo ngalesi sihlungi</string>
+    <string name="brink_p15_pill_hide">Fihla isihlungi</string>
+    <string name="brink_p15_group_collapsed">Kugoqiwe</string>
+    <string name="brink_p15_group_expanded">Kuvuliwe</string>
+    <string name="brink_p15_group_by_genre">Ngohlobo</string>
+    <string name="brink_p15_group_other">Okunye</string>
+    <string name="brink_p15_episodes_per_show">Iziqephu ohlelweni ngalunye</string>
+    <string name="brink_p15_home_layout">Isakhiwo sekhaya</string>
+    <string name="brink_p15_home_standard">Okujwayelekile</string>
+    <string name="brink_p15_home_simple">Okulula</string>
+    <string name="brink_p15_home_standard_help">Qala ngekharuseli nezigaba zeKhaya ozikhethile.</string>
+    <string name="brink_p15_home_simple_help">Qala nge-Qhubeka Ulalela neBhokisi lakho lokungenayo.</string>
+    <string name="brink_p15_home_simple_inbox_help">Vula ngqo eBhokisini lakho lokungenayo.</string>
+    <string name="brink_p15_expected_card">Ukukhishwa okulindelekile</string>
+    <string name="brink_p15_expected_card_help">Ikhadi elibonisa ukuthi yiziphi izinhlelo okulindeleke ukuthi ziphume namuhla. Uhlelo lwesikhathi oluphelele luhlala kumenyu yeBhokisi lokungenayo.</string>
+    <string name="brink_p15_carousel_source">Okuboniswa kukharuseli</string>
+    <string name="brink_p15_carousel_cards">Amakhadi</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">ikhadi eli-%d</item>
+        <item quantity="other">amakhadi angu-%d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Iziqephu ezintsha</string>
+    <string name="brink_p15_carousel_starred">Kusukela ezinhlelweni zakho ezinenkanyezi</string>
+    <string name="brink_p15_carousel_new_help">Konke okusha okuvela ezinhlelweni ozilandelayo.</string>
+    <string name="brink_p15_carousel_up_next_help">Iziqephu ozifake emgqeni, ngokulandelana kokudlala.</string>
+    <string name="brink_p15_carousel_starred_help">Iziqephu ezintsha ezivela ezinhlelweni ozilalela kakhulu.</string>
+    <string name="brink_p15_carousel_empty_new">Akukho okusha njengamanje</string>
+    <string name="brink_p15_carousel_empty_new_body">Landela uhlelo futhi iziqephu zalo ezintsha zizovela lapha, zilungele ukudlalwa.</string>
+    <string name="brink_p15_carousel_empty_up_next">Akukho okusemgqeni okwamanje</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Engeza isiqephu emgqeni wakho futhi sizohlelwa lapha.</string>
+    <string name="brink_p15_carousel_empty_starred">Azikho izintandokazi okwamanje</string>
+    <string name="brink_p15_carousel_empty_starred_body">Lalela uhlelo isikhashana futhi iziqephu zalo ezintsha zizohola le kharuseli.</string>
+    <string name="brink_p15_carousel_show_new">Bonisa iziqephu ezintsha</string>
+    <string name="brink_p15_auto_added_up_next">Kungezwe ngokuzenzakalela ku-Okulandelayo</string>
+    <string name="brink_p15_releases_stale">Ukukhishwa kungase kuphelelwe yisikhathi</string>
+    <string name="brink_p15_releases_stale_body">Kugcine ukubuyekezwa ngo-%1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Ukuswayiphela kwesobunxele ngokugcwele</string>
+    <string name="brink_p15_show_limits">Imikhawulo yezinhlelo</string>
+    <string name="brink_p15_show_limits_help">Nikeza uhlelo inani lalo leziqephu ngosuku.</string>
+    <string name="brink_p15_search_followed_shows">Sesha izinhlelo ozilandelayo</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Uhlelo olu-%d lunomkhawulo walo</item>
+        <item quantity="other">Izinhlelo ezingu-%d zinomkhawulo wazo</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ukuswayipha ngokugcwele kwenza isenzo esisekugcineni. Ukuswayiphela kwesokudla kufaka isiqephu emgqeni; ukuswayiphela kwesobunxele kusifaka kungobo yomlando noma kusimaka njengokudlaliwe.</string>
+    <string name="brink_p15_your_schedule">Uhlelo lwakho lwesikhathi</string>
+    <string name="brink_p15_good_morning">Sawubona ekuseni</string>
+    <string name="brink_p15_good_afternoon">Sawubona ntambama</string>
+    <string name="brink_p15_good_evening">Sawubona kusihlwa</string>
+    <string name="brink_p15_tomorrow">Kusasa</string>
+    <string name="brink_p15_next_hour">ihora elizayo</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ihora eli-%d elizayo</item>
+        <item quantity="other">amahora angu-%d azayo</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Unesiqephu esi-%1$d esiphuma namuhla — esingu-%2$d sesiphumile futhi esingu-%3$d silindeleke ku-%4$s.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d eziphuma namuhla — ezingu-%2$d sezivele ziphumile futhi ezingu-%3$d zilindeleke ku-%4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Unesiqephu esi-%1$d esiphuma namuhla — esingu-%2$d sesiphumile futhi esingu-%3$d sisalindelekile.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d eziphuma namuhla — ezingu-%2$d sezivele ziphumile futhi ezingu-%3$d zisalindelekile.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke namuhla — asikaphumi, silindeleke ku-%2$s.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke namuhla — akukho esesiphumile, zonke zilindeleke ku-%2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke namuhla — asikaphumi.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke namuhla — akukho esesiphumile.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Isiqephu sakho esi-%1$d ebesilindeleke namuhla sesiphumile.</item>
+        <item quantity="other">Zonke iziqephu ezingu-%1$d ebezilindeleke namuhla sezivele ziphumile.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke kusasa, cishe ngo-%2$s.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke kusasa, kusukela cishe ngo-%2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke kusasa.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke kusasa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke ngo-%2$s, cishe ngo-%3$s.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke ngo-%2$s, kusukela cishe ngo-%3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Unesiqephu esi-%1$d esilindeleke ngo-%2$s.</item>
+        <item quantity="other">Uneziqephu ezingu-%1$d ezilindeleke ngo-%2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Manje · %1$s</string>
+    <string name="brink_p15_delayed">Kubambezelekile</string>
+    <string name="brink_p15_new_daily">Iziqephu ezintsha nsuku zonke</string>
+    <string name="brink_p15_usually_drops">Ngokuvamile siphuma ngo-%1$s</string>
+    <string name="brink_p15_surprise_drop">Ukukhishwa okungalindelekile</string>
+    <string name="brink_p15_back_after">Lubuyile ngemva kuka-%1$s</string>
+    <string name="brink_p15_span_pair">%1$s no-%2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">usuku olu-%d</item>
+        <item quantity="other">izinsuku ezingu-%d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">inyanga e-%d</item>
+        <item quantity="other">izinyanga ezingu-%d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">unyaka o-%d</item>
+        <item quantity="other">iminyaka engu-%d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Akukho okulindelekile</string>
+    <string name="brink_p15_nothing_expected_on">Alukho uhlelo olulandelayo oluvame ukuphuma ngo-%1$s.</string>
+    <string name="brink_p15_cadence_daily">Nsuku zonke</string>
+    <string name="brink_p15_cadence_every">Njalo ngo-%1$s</string>
+    <string name="brink_p15_cadence_weekly">Masonto onke</string>
+    <string name="brink_p15_cadence_biweekly">Njalo emasontweni amabili</string>
+    <string name="brink_p15_cadence_monthly">Nyanga zonke</string>
+    <string name="brink_p15_cadence_occasional">Ngezikhathi ezithile</string>
+    <string name="brink_p15_mark_as_played">Maka njengokudlaliwe</string>
+    <string name="brink_p15_mark_at_the_end">Ekugcineni</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">kusele umzuzu o-%d</item>
+        <item quantity="other">kusele imizuzu engu-%d</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Qedela uma kusele umzuzu o-%d, ukuze iziphetho zingasishiyi singaqediwe. Ukumisa isikhashana akubalwa neze. Ngaphansi kwemizuzu eyi-10, ukudlala okungu-90%% kuyabalwa.</item>
+        <item quantity="other">Qedela uma kusele imizuzu engu-%d, ukuze iziphetho zingasishiyi singaqediwe. Ukumisa isikhashana akubalwa neze. Ngaphansi kwemizuzu eyi-10, ukudlala okungu-90%% kuyabalwa.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Qedela kuphela ekugcineni ngqo.</string>
+    <string name="brink_p15_rewind_on_resume">Hlehlisa uma uqhubeka</string>
+    <string name="brink_p15_rewind_on_resume_help">Phinda udlale umsindo omncane ngemva kokuba ubungekho, ukuze ukhumbule umongo.</string>
+    <string name="brink_p15_rewind_amounts_footer">Inani eliphindwa ukudlalwa lincike ekutheni umise isikhashana isikhathi esingakanani.</string>
+    <string name="brink_p15_rewind_right_away">Ngokushesha</string>
+    <string name="brink_p15_rewind_after_30_minutes">Ngemva kwemizuzu engu-30</string>
+    <string name="brink_p15_rewind_more_than_a_day">Ngaphezu kwamahora angu-24</string>
+    <string name="brink_p15_rewind_none">Lutho</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">isekhondi eli-%d</item>
+        <item quantity="other">amasekhondi angu-%d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">umzuzu o-%d</item>
+        <item quantity="other">imizuzu engu-%d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Bonisa isidlali esigcwele uma uqala isiqephu esisha ku-Brink.</string>
+    <string name="brink_p15_bookmarks">Amabhukumaka</string>
+    <string name="brink_p15_one_tap_bookmark">Ibhukumaka ngokuthepha kanye</string>
+    <string name="brink_p15_one_tap_bookmark_help">Londoloza ibhukumaka ngokushesha uma uthepha u-Ibhukumaka esidlalini. Thinta futhi ubambe inkinobho ukuze wengeze inothi.</string>
+    <string name="brink_p15_bookmark_chime">Umsindo webhukumaka</string>
+    <string name="brink_p15_bookmark_chime_help">Dlala umsindo omfushane njalo uma ibhukumaka ilondoloziwe.</string>
+    <string name="brink_p15_bookmark_saved">Ibhukumaka ilondoloziwe</string>
+    <string name="brink_p15_bookmark_with_note">Engeza ibhukumaka enenothi</string>
+    <string name="brink_p15_download_upcoming">Landa iziqephu ezizayo</string>
+    <string name="brink_p15_no_upcoming_downloads">Azikho iziqephu ezizayo ezidinga ukulandwa.</string>
+    <string name="brink_p15_mark_up_next_played">Maka i-Okulandelayo njengokudlaliwe</string>
+    <string name="brink_p15_mark_up_next_played_title">Maka i-Okulandelayo njengokudlaliwe?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Isiqephu esi-%d esilindile sizomakwa njengokudlaliwe futhi siphume ku-Okulandelayo. Ungabuyisela ukulandelana kusuka kuMlando we-Okulandelayo.</item>
+        <item quantity="other">Iziqephu ezingu-%d ezilindile zizomakwa njengokudlaliwe futhi ziphume ku-Okulandelayo. Ungabuyisela ukulandelana kusuka kuMlando we-Okulandelayo.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Maka konke njengokudlaliwe</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ku-%2$s</string>
+    <string name="brink_p15_history_search">Sesha iziqephu nezinhlelo</string>
+    <string name="brink_p15_history_all">Konke</string>
+    <string name="brink_p15_history_in_progress">Kuyaqhubeka</string>
+    <string name="brink_p15_history_played">Kudlaliwe</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Hlunga</string>
+    <string name="brink_p15_history_sort_recent">Okwakamuva kuqala</string>
+    <string name="brink_p15_history_sort_oldest">Okudala kuqala</string>
+    <string name="brink_p15_history_sort_show">Igama lohlelo</string>
+    <string name="brink_p15_history_sort_length">Ubude besiqephu</string>
+    <string name="brink_p15_history_this_week">Ekuqaleni kwaleli sonto</string>
+    <string name="brink_p15_history_this_month">Le nyanga</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% kulalelwe</string>
+    <string name="brink_p15_history_none_in_progress">Azikho iziqephu eziqhubekayo</string>
+    <string name="brink_p15_history_none_played">Azikho iziqephu ezidlaliwe</string>
+    <string name="brink_p15_history_show_all">Bonisa konke</string>
+    <string name="brink_p15_history_remove_selected">Susa emlandweni</string>
+    <string name="brink_p15_history_remove_detail">Izindawo ezilondoloziwe, amamaki okudlaliwe nezibalo zokulalela ziyahlala.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Susa isiqephu esi-%d emlandweni?</item>
+        <item quantity="other">Susa iziqephu ezingu-%d emlandweni?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Susa isiqephu esi-%d</item>
+        <item quantity="other">Susa iziqephu ezingu-%d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Umsebenzi wakamuva</string>
+    <string name="brink_p15_stats_share">Yabelana ngezibalo</string>
+    <string name="brink_p15_privacy_permissions">Izimvume ze-Brink kuzilungiselelo ze-Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Izaziso, isitoreji nokunye ukufinyelela</string>
+    <string name="brink_p15_privacy_how_title">Indlela i-Brink ephatha ngayo idatha</string>
+    <string name="brink_p15_privacy_no_tracking">Akukho ukulandelela phakathi kwama-app</string>
+    <string name="brink_p15_privacy_no_tracking_detail">I-Brink ayikulandeleli kuma-app noma kumawebhusayithi ezinye izinkampani.</string>
+</resources>

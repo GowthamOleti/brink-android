@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ئېرىشىشچانلىق</string>
+    <string name="brink_a11y_high_contrast">سېلىشتۇرۇشنى ئاشۇرۇش</string>
+    <string name="brink_a11y_high_contrast_help">تېكىست ۋە چېگرانى تېخىمۇ ئېنىق قىلىڭ. خاتىرىگە ئەڭ چوڭ سېلىشتۇرما ئىشلىتىڭ.</string>
+    <string name="brink_a11y_bold_text">مەزمۇنلارنى قېلىن قىلىڭ</string>
+    <string name="brink_a11y_bold_text_help">ماۋزۇ ، بەلگە ۋە تېكىست ئۈچۈن قېلىن ھەرپلەرنى ئىشلىتىڭ.</string>
+    <string name="brink_a11y_manual_transcript">قوليازمىلارنى قولدا يۆتكەڭ</string>
+    <string name="brink_a11y_manual_transcript_help">ئاڭلاش جەريانىدا ئورنىڭىزنى ساقلاڭ. قايتىدىن ئاپتوماتىك كۆچۈرۈشنى ئىشلىتىش ئۈچۈن «ئويناشقا ئەگىشىڭ» نى تاللاڭ.</string>
+    <string name="brink_a11y_extended_undo">ئەمەلدىن قالدۇرۇشقا تېخىمۇ كۆپ ۋاقىت</string>
+    <string name="brink_a11y_extended_undo_help">قايتىرىشنى كەم دېگەندە 30 سېكۇنت ئىشلىتىشكە رۇخسەت قىلىڭ</string>
+    <string name="brink_a11y_system">Android ئېرىشىشچانلىق تەڭشەكلىرى</string>
+    <string name="brink_a11y_system_help">تېكىست چوڭلۇقى ، چوڭايتىش ، ئېكران ئوقۇرمەنلىرى ۋە باشقا تەڭشەكلەرنى تەڭشەڭ.</string>
+    <string name="brink_a11y_time">%2$s دىن %1$s</string>
+</resources>

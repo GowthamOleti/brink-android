@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">نقلُک حصّہٕ ژٲرِو</string>
+    <string name="brink_use_passage">ژارنہٕ آمُت حصّہٕ کٔرِو استعمال</string>
+    <string name="brink_passage_missing">یِتھ وَقتُک نشان وال نقل چھُنہٕ۔ نقل ژھوٚلِو یا اقتباس لِکھِو۔</string>
+    <string name="brink_metered_paused">محدود ڈیٹاہس پؠٹھ رُکۍ پلیٖبیک</string>
+    <string name="brink_play_linked_clip">کلپ پلے کٔرِو · %1$s–%2$s</string>
+</resources>

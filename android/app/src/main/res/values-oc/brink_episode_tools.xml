@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Causissètz lo passatge de transcripcion</string>
+    <string name="brink_use_passage">Utilizar la seleccion</string>
+    <string name="brink_passage_missing">Cap de transcripcion cronometrada près d\'aqueste signet. Dobritz la transcripcion de l\'episòdi o picatz la citacion manualament.</string>
+    <string name="brink_metered_paused">La lectura pausada sus de donadas mesuradas</string>
+    <string name="brink_play_linked_clip">Legir l’extrach · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Kisegítő lehetőségek</string>
+    <string name="brink_a11y_high_contrast">Növelje a kontrasztot</string>
+    <string name="brink_a11y_high_contrast_help">Tegye világosabbá a szöveget és a szegélyeket. Használjon maximális kontrasztot az átiratokhoz.</string>
+    <string name="brink_a11y_bold_text">Félkövér szöveg</string>
+    <string name="brink_a11y_bold_text_help">Használjon vastagabb betűket fejlécekhez, címkékhez és szövegekhez.</string>
+    <string name="brink_a11y_manual_transcript">Az átiratok manuális görgetése</string>
+    <string name="brink_a11y_manual_transcript_help">Helye maradjon a hallgatás közben. Válassza a \"Kövesse a lejátszást\" opciót, hogy automatikusan lapozz.</string>
+    <string name="brink_a11y_extended_undo">Több idő a visszavonásra</string>
+    <string name="brink_a11y_extended_undo_help">A Visszavonás legalább 30 másodpercig elérhető.</string>
+    <string name="brink_a11y_system">Android hozzáférhetőségi beállítások</string>
+    <string name="brink_a11y_system_help">Módosítsa a szöveg méretét, a nagyítást, a képernyőolvasókat és egyéb beállításokat.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

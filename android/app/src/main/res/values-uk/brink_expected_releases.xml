@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Наступний випуск</string>
+    <string name="brink_inbox_release_time_unconfirmed">Сьогодні · час не підтверджено</string>
+    <string name="brink_inbox_release_today_around">Очікується близько %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Зазвичай до %1$s</string>
+</resources>

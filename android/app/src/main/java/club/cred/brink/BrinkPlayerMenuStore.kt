@@ -23,14 +23,18 @@ internal object BrinkPlayerMenuStore {
         } ?: 0
         val completed = mutation.action == BrinkPlayerMenuAction.MarkPlayed
         var nextPosition = 0L
+        val replayNext = nextId != null && nextId in progress.completedIds() && nextId !in progress.replayingIds()
         progress.update { listening ->
             nextPosition = if (nextId == null) 0L else BrinkShowPlaybackPolicy.initialPosition(BrinkProgressPolicy.position(listening, nextId), intro)
             val now = System.currentTimeMillis()
             val after = BrinkProgressPolicy.record(listening, mutation.id,
                 if (completed) maxOf(mutation.position, mutation.duration).coerceAtLeast(0) else mutation.position.coerceAtLeast(0),
                 mutation.elapsed.coerceAtLeast(0), completed, now)
-            if (nextId != null && nextId in listening.completed) BrinkProgressPolicy.replay(after, nextId, now) else after
+            // One progress write: a played next episode replays from the start but stays played (iPhone 12-12).
+            if (replayNext) BrinkProgressPolicy.replay(after, nextId!!, now) else after
         }
+        if (replayNext) progress.markReplaying(nextId!!)
+        if (completed) BrinkKeptPlayed.record(context, listOf(mutation.id))
         val snapshot = PlaybackSnapshot(nextId, mutation.pending.drop(1), nextPosition)
         if (receipt == null) BrinkPlaybackStore(context).save(snapshot)
         else check(BrinkAutoQueueStore.commitSnapshotAndAck(context, snapshot, receipt.generation, receipt.tokens, mutation.epoch)) { "Automatic queue changed" }

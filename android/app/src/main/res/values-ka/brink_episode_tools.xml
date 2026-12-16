@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">აირჩიეთ ტრანსკრიპტის პასაჟი</string>
+    <string name="brink_use_passage">გამოიყენეთ შერჩევა</string>
+    <string name="brink_passage_missing">არ არის დროული ტრანსკრიპტი ამ სანიშნესთან ახლოს. გახსენით ეპიზოდის ტრანსკრიპტი ან შეიყვანეთ ციტატა ხელით.</string>
+    <string name="brink_metered_paused">დაკვრა შეჩერებულია მრიცხველ მონაცემებზე</string>
+    <string name="brink_play_linked_clip">კლიპის დაკვრა · %1$s–%2$s</string>
+</resources>

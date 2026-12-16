@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Іске қосу</string>
+    <string name="brink_p15_open_brink_to">Brink ашылатын бет</string>
+    <string name="brink_p15_open_brink_to_help">Brink ашылғанда алдымен көретін бетті таңдаңыз.</string>
+    <string name="brink_p15_page_inbox">Кіріс жәшігі</string>
+    <string name="brink_p15_page_library">Кітапхана</string>
+    <string name="brink_p15_page_search">Іздеу</string>
+    <string name="brink_p15_inbox_search">Жаңа эпизодтардан іздеу</string>
+    <string name="brink_p15_inbox_no_matches">Сәйкестік жоқ</string>
+    <string name="brink_p15_inbox_no_matches_body">Басқа атауды, подкастты немесе эпизод сипаттамасындағы тіркесті көріңіз.</string>
+    <string name="brink_p15_inbox_caught_up">Бәрін көрдіңіз</string>
+    <string name="brink_p15_inbox_caught_up_body">Кезекке қосқан, аяқтаған немесе мұрағатқа жіберген эпизодтар Кіріс жәшігінен шығады. Оларды Келесі, Тыңдау тарихы немесе Мұрағаттан қараңыз.</string>
+    <string name="brink_p15_inbox_check_new">Жаңа эпизодтарды тексеру</string>
+    <string name="brink_p15_inbox_heading_tip">Эпизодтарын жию немесе жаю үшін тақырыпты түртіңіз.</string>
+    <string name="brink_p15_pill_show_first">Басына жылжыту</string>
+    <string name="brink_p15_pill_open_here">Кіріс жәшігінде әдепкі ету</string>
+    <string name="brink_p15_pill_hide">Сүзгіні жасыру</string>
+    <string name="brink_p15_group_collapsed">Жиылған</string>
+    <string name="brink_p15_group_expanded">Жайылған</string>
+    <string name="brink_p15_group_by_genre">Жанр бойынша</string>
+    <string name="brink_p15_group_other">Басқа</string>
+    <string name="brink_p15_episodes_per_show">Бір подкасттағы эпизодтар</string>
+    <string name="brink_p15_home_layout">Басты бет орналасуы</string>
+    <string name="brink_p15_home_standard">Стандартты</string>
+    <string name="brink_p15_home_simple">Қарапайым</string>
+    <string name="brink_p15_home_standard_help">Карусельден және өзіңіз таңдаған Басты бет бөлімдерінен бастаңыз.</string>
+    <string name="brink_p15_home_simple_help">Тыңдауды жалғастыру мен Кіріс жәшігінен бастаңыз.</string>
+    <string name="brink_p15_home_simple_inbox_help">Бірден Кіріс жәшігінде ашылады.</string>
+    <string name="brink_p15_expected_card">Күтілетін шығарылымдар</string>
+    <string name="brink_p15_expected_card_help">Бүгін қай подкасттар күтілетінін көрсететін карта. Толық кесте Кіріс жәшігі мәзірінде қалады.</string>
+    <string name="brink_p15_carousel_source">Каруселде көрсету</string>
+    <string name="brink_p15_carousel_cards">Карталар</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d карта</item>
+        <item quantity="other">%d карта</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Жаңа эпизодтар</string>
+    <string name="brink_p15_carousel_starred">Жұлдызша қойылған подкасттарыңыздан</string>
+    <string name="brink_p15_carousel_new_help">Жазылған подкасттардағы барлық жаңалық.</string>
+    <string name="brink_p15_carousel_up_next_help">Кезекке қосқан эпизодтарыңыз, ойнату ретімен.</string>
+    <string name="brink_p15_carousel_starred_help">Ең көп тыңдайтын подкасттарыңыздың жаңа эпизодтары.</string>
+    <string name="brink_p15_carousel_empty_new">Әзірге жаңа ештеңе жоқ</string>
+    <string name="brink_p15_carousel_empty_new_body">Подкастқа жазылыңыз, оның жаңа эпизодтары осында ойнатуға дайын болып шығады.</string>
+    <string name="brink_p15_carousel_empty_up_next">Кезекте әлі ештеңе жоқ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Кезегіңізге эпизод қосыңыз, ол осында реттеліп тұрады.</string>
+    <string name="brink_p15_carousel_empty_starred">Әзірге таңдаулылар жоқ</string>
+    <string name="brink_p15_carousel_empty_starred_body">Подкастты біраз уақыт тыңдаңыз, оның жаңа эпизодтары осы каруселдің басында болады.</string>
+    <string name="brink_p15_carousel_show_new">Жаңа эпизодтарды көрсету</string>
+    <string name="brink_p15_auto_added_up_next">Келесіге автоматты қосылды</string>
+    <string name="brink_p15_releases_stale">Шығарылымдар ескірген болуы мүмкін</string>
+    <string name="brink_p15_releases_stale_body">Соңғы жаңарту: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Солға толық сырғыту</string>
+    <string name="brink_p15_show_limits">Подкаст шектеулері</string>
+    <string name="brink_p15_show_limits_help">Подкастқа күніне өз эпизод санын беріңіз.</string>
+    <string name="brink_p15_search_followed_shows">Жазылған подкасттардан іздеу</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d подкасттың өз шектеуі бар</item>
+        <item quantity="other">%d подкасттың өз шектеуі бар</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Толық сырғыту ең шеткі әрекетті орындайды. Оңға сырғыту эпизодты кезекке қосады; солға сырғыту оны мұрағатқа жібереді немесе ойнатылды деп белгілейді.</string>
+    <string name="brink_p15_your_schedule">Кестеңіз</string>
+    <string name="brink_p15_good_morning">Қайырлы таң</string>
+    <string name="brink_p15_good_afternoon">Қайырлы күн</string>
+    <string name="brink_p15_good_evening">Қайырлы кеш</string>
+    <string name="brink_p15_tomorrow">Ертең</string>
+    <string name="brink_p15_next_hour">келесі бір сағат</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">келесі %d сағат</item>
+        <item quantity="other">келесі %d сағат</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Бүгін %1$d эпизод шығады — %2$d эпизод шықты, %3$d эпизод %4$s ішінде күтілуде.</item>
+        <item quantity="other">Бүгін %1$d эпизод шығады — %2$d эпизод шықты, %3$d эпизод %4$s ішінде күтілуде.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Бүгін %1$d эпизод шығады — %2$d эпизод шықты, %3$d эпизод әлі күтілуде.</item>
+        <item quantity="other">Бүгін %1$d эпизод шығады — %2$d эпизод шықты, %3$d эпизод әлі күтілуде.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Бүгін %1$d эпизод күтілуде — әлі шықпады, %2$s ішінде күтілуде.</item>
+        <item quantity="other">Бүгін %1$d эпизод күтілуде — әлі біреуі де шықпады, барлығы %2$s ішінде күтілуде.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Бүгін %1$d эпизод күтілуде — әлі шықпады.</item>
+        <item quantity="other">Бүгін %1$d эпизод күтілуде — әлі біреуі де шықпады.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Бүгін күтілген %1$d эпизод шығып қойды.</item>
+        <item quantity="other">Бүгін күтілген %1$d эпизодтың барлығы шығып қойды.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ертең %1$d эпизод күтілуде, шамамен %2$s.</item>
+        <item quantity="other">Ертең %1$d эпизод күтілуде, алғашқысы шамамен %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ертең %1$d эпизод күтілуде.</item>
+        <item quantity="other">Ертең %1$d эпизод күтілуде.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s күні %1$d эпизод күтілуде, шамамен %3$s.</item>
+        <item quantity="other">%2$s күні %1$d эпизод күтілуде, алғашқысы шамамен %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s күні %1$d эпизод күтілуде.</item>
+        <item quantity="other">%2$s күні %1$d эпизод күтілуде.</item>
+    </plurals>
+    <string name="brink_p15_now">Қазір · %1$s</string>
+    <string name="brink_p15_delayed">Кешікті</string>
+    <string name="brink_p15_new_daily">Күн сайын жаңа эпизодтар</string>
+    <string name="brink_p15_usually_drops">Әдетте %1$s күні шығады</string>
+    <string name="brink_p15_surprise_drop">Күтпеген шығарылым</string>
+    <string name="brink_p15_back_after">%1$s үзілістен кейін оралды</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d күн</item>
+        <item quantity="other">%d күн</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ай</item>
+        <item quantity="other">%d ай</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d жыл</item>
+        <item quantity="other">%d жыл</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ештеңе күтілмейді</string>
+    <string name="brink_p15_nothing_expected_on">Жазылған подкасттардың ешқайсысы әдетте %1$s күні шықпайды.</string>
+    <string name="brink_p15_cadence_daily">Күн сайын</string>
+    <string name="brink_p15_cadence_every">Әр %1$s</string>
+    <string name="brink_p15_cadence_weekly">Апта сайын</string>
+    <string name="brink_p15_cadence_biweekly">Екі апта сайын</string>
+    <string name="brink_p15_cadence_monthly">Ай сайын</string>
+    <string name="brink_p15_cadence_occasional">Анда-санда</string>
+    <string name="brink_p15_mark_as_played">Ойнатылды деп белгілеу</string>
+    <string name="brink_p15_mark_at_the_end">Соңында</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d мин қалды</item>
+        <item quantity="other">%d мин қалды</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d минут қалғанда аяқталады, сонда соңғы бөлігі эпизодты аяқталмаған күйде қалдырмайды. Кідірту ешқашан есептелмейді. 10 минуттан қысқа эпизодтарда 90%% ойнатылса жеткілікті.</item>
+        <item quantity="other">%d минут қалғанда аяқталады, сонда соңғы бөлігі эпизодты аяқталмаған күйде қалдырмайды. Кідірту ешқашан есептелмейді. 10 минуттан қысқа эпизодтарда 90%% ойнатылса жеткілікті.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Тек ең соңында аяқталады.</string>
+    <string name="brink_p15_rewind_on_resume">Жалғастырғанда кері айналдыру</string>
+    <string name="brink_p15_rewind_on_resume_help">Біраз уақыт болмағаннан кейін мәнмәтінді еске түсіру үшін аудионың аз бөлігін қайта ойнатады.</string>
+    <string name="brink_p15_rewind_amounts_footer">Қайта ойнатылатын бөлік қанша уақыт кідірткеніңізге байланысты.</string>
+    <string name="brink_p15_rewind_right_away">Бірден</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 минуттан кейін</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 сағаттан көп</string>
+    <string name="brink_p15_rewind_none">Жоқ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-те жаңа эпизодты бастағанда толық ойнатқышты көрсету.</string>
+    <string name="brink_p15_bookmarks">Бетбелгілер</string>
+    <string name="brink_p15_one_tap_bookmark">Бір түртумен бетбелгі</string>
+    <string name="brink_p15_one_tap_bookmark_help">Ойнатқыштағы «Бетбелгі» түймесін түрткенде бетбелгіні бірден сақтайды. Ескертпе қосу үшін түймені басып тұрыңыз.</string>
+    <string name="brink_p15_bookmark_chime">Бетбелгі дыбысы</string>
+    <string name="brink_p15_bookmark_chime_help">Бетбелгі сақталған сайын қысқа дыбыс ойнатады.</string>
+    <string name="brink_p15_bookmark_saved">Бетбелгі сақталды</string>
+    <string name="brink_p15_bookmark_with_note">Ескертпесі бар бетбелгі қосу</string>
+    <string name="brink_p15_download_upcoming">Алдағы эпизодтарды жүктеп алу</string>
+    <string name="brink_p15_no_upcoming_downloads">Жүктеп алуды қажет ететін алдағы эпизод жоқ.</string>
+    <string name="brink_p15_mark_up_next_played">Келесіні ойнатылды деп белгілеу</string>
+    <string name="brink_p15_mark_up_next_played_title">Келесі ойнатылды деп белгіленсін бе?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Күтудегі %d эпизод ойнатылды деп белгіленіп, Келесіден шығады. Ретті Келесі тарихынан қалпына келтіре аласыз.</item>
+        <item quantity="other">Күтудегі %d эпизод ойнатылды деп белгіленіп, Келесіден шығады. Ретті Келесі тарихынан қалпына келтіре аласыз.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Барлығын ойнатылды деп белгілеу</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s жылдамдықпен</string>
+    <string name="brink_p15_history_search">Эпизодтар мен подкасттардан іздеу</string>
+    <string name="brink_p15_history_all">Барлығы</string>
+    <string name="brink_p15_history_in_progress">Тыңдалуда</string>
+    <string name="brink_p15_history_played">Ойнатылған</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Сұрыптау</string>
+    <string name="brink_p15_history_sort_recent">Алдымен жаңалары</string>
+    <string name="brink_p15_history_sort_oldest">Алдымен ескілері</string>
+    <string name="brink_p15_history_sort_show">Подкаст атауы</string>
+    <string name="brink_p15_history_sort_length">Эпизод ұзақтығы</string>
+    <string name="brink_p15_history_this_week">Осы аптаның басында</string>
+    <string name="brink_p15_history_this_month">Осы ай</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% тыңдалды</string>
+    <string name="brink_p15_history_none_in_progress">Тыңдалып жатқан эпизод жоқ</string>
+    <string name="brink_p15_history_none_played">Ойнатылған эпизод жоқ</string>
+    <string name="brink_p15_history_show_all">Барлығын көрсету</string>
+    <string name="brink_p15_history_remove_selected">Тарихтан жою</string>
+    <string name="brink_p15_history_remove_detail">Сақталған орындар, ойнатылды белгілері және тыңдау статистикасы сақталады.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d эпизод тарихтан жойылсын ба?</item>
+        <item quantity="other">%d эпизод тарихтан жойылсын ба?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d эпизодты жою</item>
+        <item quantity="other">%d эпизодты жою</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Соңғы әрекеттер</string>
+    <string name="brink_p15_stats_share">Статистиканы бөлісу</string>
+    <string name="brink_p15_privacy_permissions">Android параметрлеріндегі Brink рұқсаттары</string>
+    <string name="brink_p15_privacy_permissions_detail">Хабарландырулар, жад және басқа рұқсаттар</string>
+    <string name="brink_p15_privacy_how_title">Brink деректерді қалай өңдейді</string>
+    <string name="brink_p15_privacy_no_tracking">Қолданбааралық бақылау жоқ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink сізді басқа компаниялардың қолданбалары немесе веб-сайттары арқылы бақыламайды.</string>
+</resources>

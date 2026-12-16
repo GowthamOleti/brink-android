@@ -1,7 +1,6 @@
 package club.cred.brink
 
 import android.app.Activity
-import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 
@@ -9,9 +8,8 @@ import android.os.Bundle
 class BrinkLauncherActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val launch = Intent.makeMainActivity(ComponentName(this, MainActivity::class.java))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-        startActivity(launch)
+        // Stay in the launcher task. MainActivity is singleTop, so reuse it if it is already here.
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
         finish()
     }
 }

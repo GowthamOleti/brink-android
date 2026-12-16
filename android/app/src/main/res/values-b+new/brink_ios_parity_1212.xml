@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">अप नेक्स्ट सदां शफल या चालु दु। लिपाया एपिसोड छुं नं क्रम मदयेक ल्ययी।</string>
+    <string name="brink_p12_after_up_next_list">अप नेक्स्ट लिपा: छिं न्ह्याकूगु सूची न्ह्याइ</string>
+    <string name="brink_p12_after_up_next_show">अप नेक्स्ट लिपा: दत धाःसा थ्व हे शोयागु अटोप्ले</string>
+    <string name="brink_p12_after_up_next_stops">अप नेक्स्ट लिपा: प्लेब्याक दिनी</string>
+    <string name="brink_p12_up_next_settings">अप नेक्स्ट सेटिङ्ग</string>
+    <string name="brink_p12_shuffle_order_once">क्रम छकः शफल या</string>
+    <string name="brink_p12_auto_added">थःथवं तनातःगु</string>
+    <string name="brink_p12_manually_queued">थःम्हं लाइनय् तनातःगु</string>
+    <string name="brink_p12_not_downloaded">डाउनलोड मजूनि</string>
+    <string name="brink_p12_playlist_save_limit">छगू प्लेलिस्टय् 1,000 तक एपिसोड मुंकि।</string>
+    <string name="brink_p12_unliked">यःगु लिकाल</string>
+    <string name="brink_p12_manage_playlists">प्लेलिस्ट व्यवस्थापन या</string>
+    <string name="brink_p12_manage_playlists_hint">थ्व एपिसोड तनेत प्लेलिस्टय् ट्याप या। लिकायेत चिं तयातःगु प्लेलिस्टय् ट्याप या।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s नं लिकाल</string>
+    <string name="brink_p12_playlist_no_changes">छुं हिउपा मुंके मफुत। एपिसोड दु व प्लेलिस्टय् थाय् दु धकाः स्वया।</string>
+    <string name="brink_p12_playlist_play_title">थ्व प्लेलिस्ट गथे प्ले जुइमाः?</string>
+    <string name="brink_p12_playlist_play_body">थ्व धुंकाः प्ले या व अन्तय् प्ले या नं मदुगु एपिसोड जक तनी व छिगु आःयागु लाइन अथें तइ। हिलेबलय् प्लेब्याक आः हे न्ह्याइ व %1$s लिकाइ। छिगु न्हापायागु लाइन अप नेक्स्टया इतिहासय् मुंकी।</string>
+    <string name="brink_p12_replace_and_play">अप नेक्स्ट हिला प्ले या</string>
+    <string name="brink_p12_playlist_type">प्लेलिस्टया प्रकार</string>
+    <string name="brink_p12_playlist_type_manual">म्यानुअल</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट</string>
+    <string name="brink_p12_smart_rule_guide">ज्वःलाःगु एपिसोड थःथवं तनेत छगू नियम ल्यया।</string>
+    <string name="brink_p12_smart_footer">ज्वःलाःगु एपिसोड थःथवं खनेदइ।</string>
+    <string name="brink_p12_manual_footer">गुगुं नं एपिसोडया मेनुं थःम्हं एपिसोड ल्यया।</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट प्लेलिस्ट दयेकि</string>
+    <string name="brink_p12_filters_daily_limit">फिल्टर व न्हिन्हिंया सीमा</string>
+    <string name="brink_p12_custom_filters_daily_limit">कस्टम फिल्टर व न्हिन्हिंया सीमा</string>
+    <string name="brink_p12_auto_add_front">न्हूगु एपिसोड अप नेक्स्टया न्ह्यःने वनी।</string>
+    <string name="brink_p12_auto_add_end">न्हूगु एपिसोड अप नेक्स्टया अन्तय् वनी।</string>
+    <string name="brink_p12_auto_add_starts_newest">थ्व चालु यायेवं दक्ले न्हूगु दुगु एपिसोडं न्ह्याइ, अले लिपा वइगु रिलिज तनी।</string>
+    <string name="brink_p12_episode_filters">एपिसोड फिल्टर</string>
+    <string name="brink_p12_any_length">गुलि नं ताःहाकः</string>
+    <string name="brink_p12_unknown_length_passes">ताःहाकः मसियागु एपिसोड ताःहाकःया फिल्टर पार जुइ।</string>
+    <string name="brink_p12_minimum_length">म्हो दक्ले ताःहाकः</string>
+    <string name="brink_p12_maximum_length">अप्व दक्ले ताःहाकः</string>
+    <string name="brink_p12_episode_title">एपिसोडया शीर्षक</string>
+    <string name="brink_p12_title_includes">शीर्षकय् दु</string>
+    <string name="brink_p12_title_excludes">शीर्षकय् मदु</string>
+    <string name="brink_p12_any_of_these_words">थुपिं मध्ये गुगुं नं खँग्वः</string>
+    <string name="brink_p12_none_of_these_words">थुपिं मध्ये छगू नं खँग्वः मदु</string>
+    <string name="brink_p12_daily_queue_limit">न्हिन्हिंया लाइन सीमा</string>
+    <string name="brink_p12_daily_limit_footer">थ्व डिभाइसय् थ्व शोयागु थःथवं तनातःगु एपिसोड ल्याः खाइ। एपिसोड प्ले यानां वा लिकयानां थाय् खाली जुइमखु। बाछिचा रात्रिइ रिसेट जुइ।</string>
+    <string name="brink_p12_filters_future_only">हिउपा लिपा वइगु रिलिजय् लागु जुइ। न्हापां हे त्वःतूगु एपिसोड हानं तनीमखु।</string>
+    <string name="brink_p12_reset_filters">फिल्टर रिसेट या</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d मिनेट</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">न्हिछिया %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">थःथवं डाउनलोड जुल</string>
+    <string name="brink_p12_download_settings">डाउनलोड सेटिङ्ग</string>
+    <string name="brink_p12_library_search_catalog">थ्व हे खँग्वःतयसं पडकास्ट क्याटलगय् माला।</string>
+    <string name="brink_p12_search_all_podcasts">फुक्क पडकास्टय् माला</string>
+    <string name="brink_p12_search_your_library">थःगु सफ़ूधुकुली माला</string>
+    <string name="brink_p12_following_status">लिसु। %1$s</string>
+    <string name="brink_p12_alerts_on">न्हूगु एपिसोडया सूचना चालु दु।</string>
+    <string name="brink_p12_alerts_off">न्हूगु एपिसोडया सूचना बन्द दु।</string>
+    <string name="brink_p12_alerts_allow">न्हूगु एपिसोडया सूचना कायेत नोटिफिकेसनयात अनुमति बिया।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">स्लिप टाइमर %d मिनेटया निंतिं सेट जुल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">स्लिप टाइमर %d एपिसोडया अन्ततक सेट जुल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">स्लिप टाइमर %d अध्यायया अन्ततक सेट जुल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">स्लिप टाइमर %d मिनेट तनाबिल</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">स्लिप टाइमर बन्द</string>
+    <string name="brink_p12_now_playing_label">आः प्ले जुयाच्वंगु: %1$s, %2$s पाखें</string>
+    <string name="brink_p12_open_full_player">पूवंगु प्लेयर चायेकि</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d मध्ये %1$d थासय् सारेयात</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube पाखें</string>
+    <string name="brink_podcast_settings_queue_limit">अप नेक्स्टय् अप्व दक्ले एपिसोड</string>
+    <string name="brink_podcast_settings_archive_help">निष्क्रिययात लेखागारय् तया धाःगुलिं एपिसोड लिपांगु पलाः प्ले, डाउनलोड वा स्क्यान जूगुलिं निसें या ई ल्याः खाइ। दक्ले न्हूगु तया धाःगुलिं उगु ल्याखं पुलांगु एपिसोड लेखागारय् तइ, आःयागु एपिसोड, अप नेक्स्ट व बुकमार्क तयातइ।</string>
+    <string name="brink_p12_sleep_set_this_episode">स्लिप टाइमर 1 एपिसोडया अन्ततक सेट जुल</string>
+    <string name="brink_p12_sleep_set_this_chapter">स्लिप टाइमर 1 अध्यायया अन्ततक सेट जुल</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Changanya Foleni ya Kucheza kila wakati imewashwa. Kipindi kinachofuata kinachaguliwa kwa nasibu.</string>
+    <string name="brink_p12_after_up_next_list">Baada ya Foleni ya Kucheza: endelea na orodha uliyoanzisha</string>
+    <string name="brink_p12_after_up_next_show">Baada ya Foleni ya Kucheza: cheza kiotomatiki kutoka onyesho hili ikiwa kinapatikana</string>
+    <string name="brink_p12_after_up_next_stops">Baada ya Foleni ya Kucheza: uchezaji unasimama</string>
+    <string name="brink_p12_up_next_settings">Mipangilio ya Foleni ya Kucheza</string>
+    <string name="brink_p12_shuffle_order_once">Changanya mpangilio mara moja</string>
+    <string name="brink_p12_auto_added">Kimeongezwa kiotomatiki</string>
+    <string name="brink_p12_manually_queued">Kimewekwa kwenye foleni na wewe</string>
+    <string name="brink_p12_not_downloaded">Hakijapakuliwa</string>
+    <string name="brink_p12_playlist_save_limit">Hifadhi hadi vipindi 1,000 katika orodha ya kucheza.</string>
+    <string name="brink_p12_unliked">Umeondoa kupenda</string>
+    <string name="brink_p12_manage_playlists">Dhibiti orodha za kucheza</string>
+    <string name="brink_p12_manage_playlists_hint">Gusa orodha ya kucheza ili kuongeza kipindi hiki. Gusa orodha ya kucheza iliyowekwa alama ili kukiondoa.</string>
+    <string name="brink_p12_removed_from_playlist">Kimeondolewa kwenye %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Hakuna mabadiliko yaliyohifadhiwa. Hakikisha kipindi kinapatikana na orodha ya kucheza ina nafasi.</string>
+    <string name="brink_p12_playlist_play_title">Orodha hii ya kucheza ichezwe vipi?</string>
+    <string name="brink_p12_playlist_play_body">Cheza inayofuata na Cheza mwishoni huongeza vipindi vinavyokosekana tu na huhifadhi foleni yako ya sasa. Kubadilisha huanza kucheza sasa na huondoa %1$s. Foleni yako ya awali huhifadhiwa katika Historia ya Foleni ya Kucheza.</string>
+    <string name="brink_p12_replace_and_play">Badilisha Foleni ya Kucheza na ucheze</string>
+    <string name="brink_p12_playlist_type">Aina ya orodha ya kucheza</string>
+    <string name="brink_p12_playlist_type_manual">Ya kuchagua mwenyewe</string>
+    <string name="brink_p12_playlist_type_smart">Mahiri</string>
+    <string name="brink_p12_smart_rule_guide">Chagua kanuni ili kuongeza vipindi vinavyolingana kiotomatiki.</string>
+    <string name="brink_p12_smart_footer">Vipindi vinavyolingana huonekana kiotomatiki.</string>
+    <string name="brink_p12_manual_footer">Chagua vipindi mwenyewe kutoka kwenye menyu ya kipindi chochote.</string>
+    <string name="brink_p12_create_smart_playlist">Unda orodha mahiri ya kucheza</string>
+    <string name="brink_p12_filters_daily_limit">Vichujio na kikomo cha kila siku</string>
+    <string name="brink_p12_custom_filters_daily_limit">Vichujio maalum na kikomo cha kila siku</string>
+    <string name="brink_p12_auto_add_front">Vipindi vipya huenda mwanzoni mwa Foleni ya Kucheza.</string>
+    <string name="brink_p12_auto_add_end">Vipindi vipya huenda mwishoni mwa Foleni ya Kucheza.</string>
+    <string name="brink_p12_auto_add_starts_newest">Kuwasha hiki huanza na kipindi kipya zaidi kinachopatikana, kisha huongeza vipindi vitakavyotolewa baadaye.</string>
+    <string name="brink_p12_episode_filters">Vichujio vya vipindi</string>
+    <string name="brink_p12_any_length">Urefu wowote</string>
+    <string name="brink_p12_unknown_length_passes">Vipindi visivyojulikana urefu wake hupita vichujio vya urefu.</string>
+    <string name="brink_p12_minimum_length">Urefu wa chini</string>
+    <string name="brink_p12_maximum_length">Urefu wa juu</string>
+    <string name="brink_p12_episode_title">Kichwa cha kipindi</string>
+    <string name="brink_p12_title_includes">Kichwa kina</string>
+    <string name="brink_p12_title_excludes">Kichwa hakina</string>
+    <string name="brink_p12_any_of_these_words">Neno lolote kati ya haya</string>
+    <string name="brink_p12_none_of_these_words">Hakuna neno kati ya haya</string>
+    <string name="brink_p12_daily_queue_limit">Kikomo cha kila siku cha foleni</string>
+    <string name="brink_p12_daily_limit_footer">Huhesabu nyongeza za kiotomatiki kutoka onyesho hili kwenye kifaa hiki. Kucheza au kuondoa kipindi hakuachi nafasi wazi. Huwekwa upya saa sita usiku.</string>
+    <string name="brink_p12_filters_future_only">Mabadiliko yanatumika kwa vipindi vitakavyotolewa baadaye. Vipindi vilivyorukwa tayari havitaongezwa tena.</string>
+    <string name="brink_p12_reset_filters">Weka upya vichujio</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">Dak %d</item>
+        <item quantity="other">Dak %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d kwa siku</item>
+        <item quantity="other">%d kwa siku</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Kimepakuliwa kiotomatiki</string>
+    <string name="brink_p12_download_settings">Mipangilio ya upakuaji</string>
+    <string name="brink_p12_library_search_catalog">Tafuta katalogi ya podikasti kwa maneno yale yale.</string>
+    <string name="brink_p12_search_all_podcasts">Tafuta podikasti zote</string>
+    <string name="brink_p12_search_your_library">Tafuta kwenye maktaba yako</string>
+    <string name="brink_p12_following_status">Unafuata. %1$s</string>
+    <string name="brink_p12_alerts_on">Arifa za vipindi vipya zimewashwa.</string>
+    <string name="brink_p12_alerts_off">Arifa za vipindi vipya zimezimwa.</string>
+    <string name="brink_p12_alerts_allow">Ruhusu arifa ili upate arifa za vipindi vipya.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Kipima muda cha kulala kimewekwa kwa dakika %d</item>
+        <item quantity="other">Kipima muda cha kulala kimewekwa kwa dakika %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Kipima muda cha kulala kimewekwa hadi mwisho wa kipindi hiki</item>
+        <item quantity="other">Kipima muda cha kulala kimewekwa hadi mwisho wa vipindi %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Kipima muda cha kulala kimewekwa hadi mwisho wa sura hii</item>
+        <item quantity="other">Kipima muda cha kulala kimewekwa hadi mwisho wa sura %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Kipima muda cha kulala kimeongezwa kwa dakika %d</item>
+        <item quantity="other">Kipima muda cha kulala kimeongezwa kwa dakika %d</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Kipima muda cha kulala kimezimwa</string>
+    <string name="brink_p12_now_playing_label">Kinachocheza sasa: %1$s, kutoka %2$s</string>
+    <string name="brink_p12_open_full_player">fungua kicheza sauti kamili</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Kimehamishwa hadi nafasi ya %1$d kati ya %2$d</item>
+        <item quantity="other">Kimehamishwa hadi nafasi ya %1$d kati ya %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">kutoka YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Idadi ya juu ya vipindi kwenye Foleni ya Kucheza</string>
+    <string name="brink_podcast_settings_archive_help">Hifadhi visivyotumika huhesabu muda tangu kipindi kilipochezwa, kupakuliwa au kuchanganuliwa mara ya mwisho. Weka vya karibuni huhifadhi kwenye kumbukumbu vipindi vya zamani zaidi ya idadi hiyo huku kikiweka kipindi cha sasa, Foleni ya Kucheza na alamisho.</string>
+    <string name="brink_p12_sleep_set_this_episode">Kipima muda cha kulala kimewekwa hadi mwisho wa kipindi hiki</string>
+    <string name="brink_p12_sleep_set_this_chapter">Kipima muda cha kulala kimewekwa hadi mwisho wa sura hii</string>
+</resources>

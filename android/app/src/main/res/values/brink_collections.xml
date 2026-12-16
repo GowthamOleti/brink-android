@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Unused; kept out of the translation set. -->
-    <string translatable="false" name="brink_playlist_manual">Manual playlist</string>
-    <string translatable="false" name="brink_playlist_manual_description">Choose and arrange episodes yourself.</string>
     <string translatable="false" name="brink_collection_count_and_detail">%1$s · %2$s</string>
 </resources>

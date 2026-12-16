@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Šajipe te xas</string>
+    <string name="brink_a11y_high_contrast">Vazdel o kontrasto</string>
+    <string name="brink_a11y_high_contrast_help">Keren o teksto thaj e granice maj klaro. Utilizisar o maj baro kontrasto vaś e transkriptură.</string>
+    <string name="brink_a11y_bold_text">Thule litere</string>
+    <string name="brink_a11y_bold_text_help">Ker buti e maj thule lila vaś e titlora, e etikete thaj o tèksto.</string>
+    <string name="brink_a11y_manual_transcript">Xramosar e transkriptură manualo</string>
+    <string name="brink_a11y_manual_transcript_help">Alosar «Palal o khelipe» te džal pale korkoro.</string>
+    <string name="brink_a11y_extended_undo">Maj but vrama te ćhines</string>
+    <string name="brink_a11y_extended_undo_help">Sikav “Undo” 30 sekundi vaj maj but.</string>
+    <string name="brink_a11y_system">Android · Šajipe te xas · Paramètrură</string>
+    <string name="brink_a11y_system_help">Keren o barodipen e tekstosqo, o barjaripe, e ekranesqe ginavne thaj aver paramètrură.</string>
+    <string name="brink_a11y_time">%1$s katar %2$s</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Сінхранізацыя бібліятэкі Google недаступная ў гэтай зборцы.</string>
+    <string name="brink_car_sync_description">Выкарыстоўвайце той жа ўліковы запіс Google, што і на вашым тэлефоне, каб сінхранізаваць падкасты, спісы прайгравання і ход праслухоўвання.</string>
+    <string name="brink_car_opml_link">Спасылка HTTPS на файл OPML</string>
+    <string name="brink_car_section_sync">Сінхранізацыя бібліятэкі</string>
+    <string name="brink_car_library_load_failed">Не ўдалося адкрыць вашу бібліятэку. Зачыніце налады і паўтарыце спробу.</string>
+    <string name="brink_car_search_no_results">Няма падкастаў, якія адпавядаюць \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Шукайце падкаст для падпіскі.</string>
+    <string name="brink_car_refresh_episodes">Абнавіць серыі</string>
+    <string name="brink_car_library_empty">Вы яшчэ не падпісаліся ні на адзін падкаст. Дадайце некалькі, а затым праглядзіце іх з медыяэкрана.</string>
+    <string name="brink_car_speed">хуткасць</string>
+    <string name="brink_car_trim_silence_detail">Скарачае паўзы ў прамове</string>
+    <string name="brink_car_volume_boost">Павышэнне гучнасці</string>
+    <string name="brink_car_volume_boost_detail">Гучныя галасы над шумам дарогі</string>
+    <string name="brink_car_show_played">Паказаць прайграныя эпізоды</string>
+    <string name="brink_car_show_played_detail">Уключыць прайграваныя эпізоды пры праглядзе падкаста</string>
+    <string name="brink_car_metered_downloads">Спампаваць па мабільнай перадачы дадзеных</string>
+    <string name="brink_car_metered_downloads_detail">Выключана, спампоўка серыялаў не спыняецца праз Wi-Fi</string>
+    <string name="brink_car_downloads_note">Спампаваныя эпізоды з\'яўляюцца ў Бібліятэцы → Загрузкі на экране мультымедыя і прайграваюцца без падключэння.</string>
+    <string name="brink_car_notices">Заўвагі</string>
+    <string name="brink_car_library_notices">%1$s апавяшчэнне</string>
+    <string name="brink_car_document_load_failed">Не ўдалося загрузіць гэты дакумент.</string>
+    <string name="brink_car_about_version">Брынк для аўтамабіляў %1$s</string>
+    <string name="brink_car_about_guest">Слухайце ў якасці госця або падключыце свой уліковы запіс Google у сінхранізацыі бібліятэкі.</string>
+    <string name="brink_car_open_source_licences">Ліцэнзіі з адкрытым зыходным кодам</string>
+</resources>

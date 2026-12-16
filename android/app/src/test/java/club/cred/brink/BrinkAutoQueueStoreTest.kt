@@ -17,6 +17,7 @@ class BrinkAutoQueueStoreTest {
         var finished = emptySet<String>()
         var archived = emptySet<String>()
         var unavailable = emptySet<String>()
+        val episodeShows = linkedMapOf<String, String>()
         var failAfter: Int? = null
         private var depth = 0
         private fun writing() { failAfter?.let { if (it == 0) error("Disk full") else failAfter = it - 1 } }
@@ -33,6 +34,7 @@ class BrinkAutoQueueStoreTest {
         override fun completed() = finished
         override fun archived(id: String) = id in archived
         override fun available(id: String) = id !in unavailable
+        override fun showIdOf(episodeId: String) = episodeShows[episodeId]
         override fun <T> transaction(action: () -> T): T {
             if (depth > 0) return action()
             val before = LinkedHashMap(values); val rules = ruleJson; val playback = saved
@@ -54,6 +56,10 @@ class BrinkAutoQueueStoreTest {
     private fun refresh(store: BrinkAutoQueueStore.Repository, episodes: List<Episode>, state: BrinkAutoQueueStore.State = store.state(), epoch: Long = 1): BrinkAutoQueueStore.AdmissionResult? =
         store.baselineAndEnqueue("show", episodes, BrinkAutoQueueEligibility(setOf("show"), emptySet(), emptySet(), episodes.mapTo(HashSet()) { it.id }),
             epoch, state.generation, state.rulesRevision, 10_000)
+    private fun refresh(memory: Memory, store: BrinkAutoQueueStore.Repository, episodes: List<Episode>): BrinkAutoQueueStore.AdmissionResult? {
+        episodes.forEach { memory.episodeShows[it.id] = it.showId }
+        return refresh(store, episodes)
+    }
     private fun baseline(store: BrinkAutoQueueStore.Repository) = refresh(store, listOf(episode("old", 100)))
 
     @Test fun firstSuccessfulRefreshOnlyBaselinesAndRetryDoesNotDuplicate() {
@@ -220,5 +226,23 @@ class BrinkAutoQueueStoreTest {
         val rules = BrinkAutoQueueStore.encodeRules(BrinkAutoQueueStore.Rules())
         assertThrows(IllegalArgumentException::class.java) { BrinkAutoQueueStore.decodeRules(JSONObject(rules.toString()).put("limit", 1.5)) }
         assertThrows(IllegalArgumentException::class.java) { BrinkAutoQueueStore.decodeRules(JSONObject(rules.toString()).put("modes", JSONObject().put("show", "Unexpected"))) }
+    }
+    @Test fun perShowLimitCapsSameDayBurstAndRoundTripsPortableRules() {
+        val memory = Memory(); val store = setup(memory)
+        assertTrue(store.setShowLimit("show", 1, 1))
+        refresh(memory, store, listOf(episode("old", 100)))
+        val burst = listOf(episode("old", 100), episode("r1", 200), episode("r2", 200), episode("r3", 300), episode("r4", 400))
+        val first = refresh(memory, store, burst)!!
+        assertEquals(1, first.acceptedTokens.size)
+        assertEquals(listOf("r4"), store.readBatch().commands.map { it.episodeId })
+        val drained = store.drainCold(1)!!
+        assertEquals(listOf("r4"), drained.snapshot.queue)
+        // With 1 episode already in Up Next for this show, another new release must not be added.
+        assertTrue(refresh(memory, store, burst + episode("r5", 500))!!.acceptedTokens.isEmpty())
+        val rules = BrinkAutoQueueStore.Rules(store.state().settings, store.state().modes, store.state().showLimits)
+        val encoded = BrinkAutoQueueStore.encodeRules(rules)
+        assertEquals(rules, BrinkAutoQueueStore.decodeRules(encoded))
+        assertTrue(store.setShowLimit("show", null, 1))
+        assertNull(store.state().showLimits["show"])
     }
 }

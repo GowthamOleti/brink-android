@@ -14,13 +14,11 @@
     <string name="brink_ui2_topic_entertainment">エンターテインメント</string>
     <string name="brink_ui2_topic_lame_jokes">くだらないジョーク</string>
     <string name="brink_ui2_topic_history">履歴</string>
-    <string name="brink_playlist_new_smart">新規スマートプレイリスト</string>
     <string name="brink_shortcut_no_downloads">まだ何もダウンロードしていません</string>
     <string name="brink_shortcut_no_likes">まだ何も保存されていません</string>
     <string name="brink_shortcut_no_bookmarks">まだマークされた瞬間がありません</string>
     <string name="brink_search_liked">お気に入りのエピソードを検索</string>
     <string name="brink_collection_liked_episodes">お気に入りのエピソード</string>
-    <string name="brink_bookmark_note_unsaved">変更を保存しますか？</string>
     <string name="brink_bookmark_note_play_clip">クリップを再生</string>
     <string name="brink_collection_cleanup">整理</string>
     <string name="brink_collection_ready_offline">オフラインで再生可能</string>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Fi gbogbo ẹya ti a ti ṣe sinu ile-ipamọ ninu katalọgi %1$s ti a fipamọ. A o yọ awọn ẹda aisinipo ati awọn ohun ti n duro ninu Atẹle kuro. Ẹya lọwọlọwọ, awọn ti o fẹran, awọn bukumaaki ati itan gbigbọ wa bi wọn ṣe wa.</string>
     <string name="brink_ui_archive_selected_d70bea">Fi awọn ti a yan sinu ile-ipamọ</string>
     <string name="brink_ui_archived_eddc81">A ti fi sinu ile-ipamọ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Nigbati a ba de opin, Mu Atẹle Ṣiṣẹ le rọpo Mu Ṣiṣẹ Nigbamii lati imudojuiwọn kanna. Awọn ẹya ti o wa ninu Atẹle wa bi wọn ṣe wa.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ní òdiwọ̀n, Mu ṣiṣẹ tókàn lè rọ́pò ìtújáde Mu ṣiṣẹ kẹ́yìn láti inú ìsọdọ̀tun kan náà. Àwọn iṣẹ́lẹ̀ tó ti wà nínú Atẹle yóò wà ní ìlà.</string>
     <string name="brink_ui_audio_and_video_0b7345">Ohun ati fidio</string>
     <string name="brink_ui_audio_only_bdba76">Ohun nikan</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Awọn igbasilẹ aifọwọyi wa ni pipa ninu Eto → Awọn igbasilẹ; tan an ki eyi le ṣiṣẹ.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Awọn eto isinyi aifọwọyi ko si nigba ti ile-ikawe n ṣe ikojọpọ tabi n pada.</string>
     <string name="brink_ui_available_offline_3e5798">Wa laisi intanẹẹti</string>
-    <string name="brink_ui_best_day_16161d">Ọjọ ti o dara julọ %1$s</string>
     <string name="brink_ui_black_b406fb">Dudu</string>
     <string name="brink_ui_bookmark_441da1">Bukumaaki</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Fi bukumaaki si ipo lọwọlọwọ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Aṣa ati Iṣẹ ọna</string>
     <string name="brink_ui_current_folder_5aeab2">Folda lọwọlọwọ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Yi iyara ṣiṣe pada</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Gbigbọ ojoojumọ fun ọjọ 30 sẹhin</string>
     <string name="brink_ui_dark_ae1ef0">Dudu</string>
     <string name="brink_ui_date_followed_462d1d">Ọjọ ti a tẹle</string>
     <string name="brink_ui_days_listened_817604">Awọn ọjọ gbigbọ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Awọn ètò ti a fi pamọ</string>
     <string name="brink_ui_hide_transcript_53025e">Fi akọsilẹ ohun pamọ</string>
     <string name="brink_ui_ideas_interviews_6a9add">Awọn imọran ati Awọn ifọrọwanilẹnuwo</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s lapapọ</string>
     <string name="brink_ui_in_up_next_102205">Ninu Atẹle</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Ninu Atẹle. Yọ kuro ninu Atẹle</string>
-    <string name="brink_ui_inactive_episodes_010081">Awọn ẹya ti kò ṣiṣẹ</string>
     <string name="brink_ui_inbox_options_2cfaa5">Awọn aṣayan Apo-iwọle</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Pẹlu gbogbo awọn ètò ti a tẹle</string>
     <string name="brink_ui_intro_and_outro_32444e">Ifihan ati ipari</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ṣiṣe duro · tẹ ṣiṣẹ lati tun gbiyanju</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Awọn ẹya ti a ti ṣe wa labẹ Ti pari.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Awọn ẹya ti a ti ṣe wa labẹ Ti pari, awọn ti a fi sinu ile-ipamọ labẹ Ti a fi sinu ile-ipamọ.</string>
-    <string name="brink_ui_played_episodes_fcf595">Awọn ẹya ti a ti ṣe</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Ẹrọ orin ati ẹrọ orin kekere</string>
     <string name="brink_ui_playing_298c39">N ṣiṣẹ</string>
     <string name="brink_ui_playing_now_885700">N ṣiṣẹ lọwọlọwọ</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Ṣaaju ori 1 · awọn ori %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">Awọn ọjọ %1$d gbigbọ · ọjọ ti o dara julọ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Pa awọn igbasilẹ %1$d rẹ · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Fi awọn ẹya tuntun %1$d ti a ko ti ṣe ti %2$s pamọ fun gbigbọ aisinipo. Awọn igbasilẹ tẹle eto data alagbeka rẹ.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Yan %1$d akọkọ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">N fi awọn ẹya %1$d akọkọ han ninu %2$d.</item>

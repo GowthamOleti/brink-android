@@ -14,7 +14,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -36,7 +35,7 @@ internal fun BrinkPlayerBookmarkSheet(
         val entries = remember(episode.id, state.bookmarks, sort) {
             val matching = state.bookmarks.withIndex().filter { it.value.episodeId == episode.id }
             when (sort) {
-                BrinkBookmarkSort.Timestamp -> matching.sortedBy { it.value.positionMs }
+                BrinkBookmarkSort.Timestamp, BrinkBookmarkSort.Episode -> matching.sortedBy { it.value.positionMs }
                 BrinkBookmarkSort.Newest -> matching.asReversed()
                 BrinkBookmarkSort.Oldest -> matching
             }
@@ -51,16 +50,16 @@ internal fun BrinkPlayerBookmarkSheet(
         var deleting by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
         var moving by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
         val saved = savedPosition?.let { position -> entries.firstOrNull { it.value.positionMs == position }?.value }
-        val fillsHeight = LocalBrinkFoldingFeature.current != null || LocalConfiguration.current.screenHeightDp < 480
+        val fillsHeight = LocalBrinkFoldingFeature.current != null || brinkWindowSizeDp().height < 480
         BrinkSheet(onDismiss, tonalElevation = 0.dp) { dismiss ->
-            Box(Modifier.fillMaxWidth().fillMaxHeight(if (fillsHeight) 1f else .88f), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.fillMaxWidth().fillMaxHeight(if (fillsHeight) 1f else .88f), horizontalAlignment = Alignment.CenterHorizontally) {
+                BrinkSheetHeader(stringResource(R.string.brink_ui_bookmarks_96316f), dismiss, headerIcon = BrinkSymbols.BookmarkBorder)
                 LazyColumn(
                     Modifier.brinkReadableWidth(640.dp),
                     contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200, bottom = BrinkSpacing.space300),
                     verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
                 ) {
                     item(key = "header") {
-                        BrinkBookmarkHeader(subtitle = null, onClose = dismiss)
                         BrinkBookmarkEpisodeContext(episode, Modifier.padding(vertical = BrinkSpacing.space50))
                     }
                     if (canAdd) item(key = "capture") {
@@ -73,7 +72,10 @@ internal fun BrinkPlayerBookmarkSheet(
                                 saving = false
                                 saveFailed = bookmark == null
                                 savedPosition = bookmark?.positionMs
-                                if (bookmark != null) feedback(BrinkHaptic.Confirm)
+                                if (bookmark != null) {
+                                    feedback(BrinkHaptic.Confirm)
+                                    if (state.playbackSettings.bookmarkConfirmationSound) BrinkBookmarkChime.play()
+                                }
                             }
                         }, onNote = { editing = it })
                     }
@@ -88,7 +90,7 @@ internal fun BrinkPlayerBookmarkSheet(
                                 stringResource(R.string.brink_empty_bookmarks),
                                 stringResource(if (canAdd) R.string.brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0
                                     else R.string.brink_empty_bookmarks_support),
-                                Icons.Default.BookmarkBorder,
+                                icon = Icons.Default.BookmarkBorder,
                                 compact = true,
                             )
                         }
@@ -107,7 +109,7 @@ internal fun BrinkPlayerBookmarkSheet(
                             onEdit = { editing = bookmark },
                             onDelete = { deleting = bookmark },
                             onShare = { model.shareBookmark(episode, bookmark) },
-                            modifier = brinkAnimateItem(),
+                            modifier = Modifier.brinkAnimateItem(this),
                         )
                     }
                 }
@@ -122,7 +124,8 @@ internal fun BrinkPlayerBookmarkSheet(
                     onShare = if (BrinkBookmarkSharing.canShare(episode)) ({ latest -> model.shareBookmark(episode, latest) }) else null,
                     onMove = { latest -> moving = latest },
                     onDelete = { latest -> deleting = latest },
-                    onDismiss = { editing = null })
+                    onDismiss = { editing = null },
+                    extras = remember(episode.id, position) { model.bookmarkNoteExtras(episode, position) })
             }
             deleting?.let { bookmark ->
                 BrinkBookmarkDeleteDialog(bookmark, writable && bookmark in state.bookmarks,

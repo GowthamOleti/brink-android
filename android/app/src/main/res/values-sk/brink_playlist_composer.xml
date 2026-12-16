@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Žánre</string>
+    <string name="brink_composer_any_genre">Všetky žánre</string>
+    <string name="brink_composer_search_genres">Vyhľadaj žánre</string>
+    <string name="brink_composer_edit">Uprav playlist</string>
+    <string name="brink_composer_on">Zapnuté</string>
+    <string name="brink_playlist_under_an_hour">Kratšie ako 1 hodina</string>
+</resources>

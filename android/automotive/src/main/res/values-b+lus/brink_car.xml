@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">He build ah hian Google library sync a awm lo.</string>
+    <string name="brink_car_sync_description">I phone-a Google account ang chiah kha hmang la, i podcast, playlist leh listening progress te chu sync rawh.</string>
+    <string name="brink_car_opml_link">HTTPS link chu OPML file a ni</string>
+    <string name="brink_car_section_sync">Library sync a ni</string>
+    <string name="brink_car_library_load_failed">I library chu a hawng thei lo. Settings kha khar la, han try leh rawh.</string>
+    <string name="brink_car_search_no_results">Podcast engmah \"%1$s\" nen a inmil lo.</string>
+    <string name="brink_car_search_prompt">Podcast zawm tur zawng rawh.</string>
+    <string name="brink_car_refresh_episodes">Episode hrang hrang refresh rawh</string>
+    <string name="brink_car_library_empty">Podcast engmah i la follow lo. A then add la, media screen atang chuan browse rawh.</string>
+    <string name="brink_car_speed">Speed a ni</string>
+    <string name="brink_car_trim_silence_detail">Thusawinaah chawlh hahdamna a ti tawi</string>
+    <string name="brink_car_volume_boost">Volume tihsan a ni</string>
+    <string name="brink_car_volume_boost_detail">Kawngpui thawm aia aw ri nasa zawk</string>
+    <string name="brink_car_show_played">Show played episode hrang hrang</string>
+    <string name="brink_car_show_played_detail">Podcast i browse dawnin played episode te pawh telh bawk ang che</string>
+    <string name="brink_car_metered_downloads">Mobile data ah download theih a ni</string>
+    <string name="brink_car_metered_downloads_detail">Off hian episode download te chu Wi-Fi ah a vawng reng thin</string>
+    <string name="brink_car_downloads_note">Episode download tawhte chu Media screen-ah Library → Downloads hnuaiah a lang a, connection awm lovin a play bawk.</string>
+    <string name="brink_car_notices">Hriattirna</string>
+    <string name="brink_car_library_notices">%1$s hriattirna</string>
+    <string name="brink_car_document_load_failed">He document hi load theih a ni lo.</string>
+    <string name="brink_car_about_version">Car tan brink %1$s .</string>
+    <string name="brink_car_about_guest">Guest angin ngaithla la, Library sync hmangin Google account kha connect rawh.</string>
+    <string name="brink_car_open_source_licences">Open source licenses te pawh a awm bawk</string>
+</resources>

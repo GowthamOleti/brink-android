@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">نو ایپیسوڈ الرٹ</string>
+    <string name="brink_p15_au_alerts">نو ایپیسوڈ الرٹ</string>
+    <string name="brink_p15_au_links_title">قسطن ہٕنٛز حد تہٕ لنک</string>
+    <string name="brink_p15_au_bedtime_not_now">وۄنۍ چھنہٕ ۔</string>
+    <string name="brink_p15_au_folder_restore">بحال کر ۔</string>
+    <string name="brink_p15_ex_walk_1_title">خوش آمدید Brink</string>
+    <string name="brink_p15_ex_walk_3_title">بابن</string>
+    <string name="brink_p15_ex_walk_next">برونٛہہ</string>
+    <string name="brink_p15_ex_walk_done">بوزن شروع کر ۔</string>
+    <string name="brink_p15_ex_walk_skip">سکپ کٔرِو</string>
+    <string name="brink_p15_ex_walk_page">صفحہ %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">قسطک تفصیل</string>
+    <string name="brink_p15_ex_tap_play">پلے</string>
+    <string name="brink_p15_ex_tap_download">ڈاؤن لوڈ کر ۔</string>
+    <string name="brink_p15_ex_compact">لۄکٹۍ قسط کارڈ</string>
+    <string name="brink_p15_ex_preview">پیش نظارہ</string>
+    <string name="brink_p15_ex_whats_new_unread">نو ۔</string>
+    <string name="brink_p15_ex_topic_home">ہوم</string>
+    <string name="brink_p15_ex_topic_up_next">اپ نیکسٹ</string>
+    <string name="brink_p15_ex_search_settings">ترتیبات</string>
+    <string name="brink_p15_un_expanded">کھولمُت</string>
+    <string name="brink_p15_un_collapsed">بنٛد</string>
+    <string name="brink_p15_un_like">پسند کرو</string>
+    <string name="brink_settings_reminders">یاد دہانہٕ بوزن ۔</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ईंदड़ कतार हमेशा शफ़ल करियो चालू आहे। अगियों एपिसोड बेतरतीब चूंडियो वेंदो आहे।</string>
+    <string name="brink_p12_after_up_next_list">ईंदड़ कतार खां पोइ: अव्हां जी शुरू कयल लिस्ट जारी रहंदी</string>
+    <string name="brink_p12_after_up_next_show">ईंदड़ कतार खां पोइ: मिलण ते हिन ई शो मां ऑटोप्ले</string>
+    <string name="brink_p12_after_up_next_stops">ईंदड़ कतार खां पोइ: प्लेबैक बंद थी वेंदो</string>
+    <string name="brink_p12_up_next_settings">ईंदड़ कतार सैटिन्ग</string>
+    <string name="brink_p12_shuffle_order_once">तरतीब हिक दफ़ो शफ़ल करियो</string>
+    <string name="brink_p12_auto_added">पाण ई जोड़ियल</string>
+    <string name="brink_p12_manually_queued">पाण कतार में जोड़ियल</string>
+    <string name="brink_p12_not_downloaded">डाउनलोड न थियल</string>
+    <string name="brink_p12_playlist_save_limit">हिक प्लेलिस्ट में 1,000 एपिसोड तांई सेव करियो।</string>
+    <string name="brink_p12_unliked">पसंद हटाई वई</string>
+    <string name="brink_p12_manage_playlists">प्लेलिस्ट संभालियो</string>
+    <string name="brink_p12_manage_playlists_hint">हीउ एपिसोड जोड़ण लाइ कंहिं प्लेलिस्ट ते टैप करियो। हटाइण लाइ चूंडियल प्लेलिस्ट ते टैप करियो।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s मां हटायो वियो</string>
+    <string name="brink_p12_playlist_no_changes">का तबदीली सेव न थी। जांचियो त एपिसोड मौजूद आहे ऐं प्लेलिस्ट में जगह आहे।</string>
+    <string name="brink_p12_playlist_play_title">हीअ प्लेलिस्ट कीअं हले?</string>
+    <string name="brink_p12_playlist_play_body">हिन खां पोइ हलायो ऐं आख़िर में हलायो सिर्फ़ रहियल एपिसोड जोड़ींदा आहिनि ऐं अव्हां जी मौजूदा कतार क़ाइम रखंदा आहिनि। बदलाइण ते प्लेबैक हाणे ई शुरू थींदो आहे ऐं %1$s हटाया वेंदा आहिनि। अव्हां जी पोयों कतार ईंदड़ कतार जे इतिहास में सेव थींदी आहे।</string>
+    <string name="brink_p12_replace_and_play">ईंदड़ कतार बदलायो ऐं हलायो</string>
+    <string name="brink_p12_playlist_type">प्लेलिस्ट जो क़िस्म</string>
+    <string name="brink_p12_playlist_type_manual">मैनुअल</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट</string>
+    <string name="brink_p12_smart_rule_guide">मिलंदड़ एपिसोड पाण ई जोड़ण लाइ हिकु नियमु चूंडियो।</string>
+    <string name="brink_p12_smart_footer">मिलंदड़ एपिसोड पाण ई नज़र ईंदा आहिनि।</string>
+    <string name="brink_p12_manual_footer">कंहिं बि एपिसोड जे मेन्यू मां पाण एपिसोड चूंडियो।</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट प्लेलिस्ट ठाहियो</string>
+    <string name="brink_p12_filters_daily_limit">फ़िल्टर ऐं रोज़ानी हद</string>
+    <string name="brink_p12_custom_filters_daily_limit">कस्टम फ़िल्टर ऐं रोज़ानी हद</string>
+    <string name="brink_p12_auto_add_front">नवां एपिसोड ईंदड़ कतार जे शुरूअ में वेंदा आहिनि।</string>
+    <string name="brink_p12_auto_add_end">नवां एपिसोड ईंदड़ कतार जे आख़िर में वेंदा आहिनि।</string>
+    <string name="brink_p12_auto_add_starts_newest">हिन खे चालू करण सां सभ खां नएं मौजूद एपिसोड खां शुरूआत थींदी आहे, पोइ ईंदड़ रिलीज़ जोड़िया वेंदा आहिनि।</string>
+    <string name="brink_p12_episode_filters">एपिसोड फ़िल्टर</string>
+    <string name="brink_p12_any_length">का बि डिघ</string>
+    <string name="brink_p12_unknown_length_passes">अणजातल डिघ वारा एपिसोड डिघ जा फ़िल्टर पार कंदा आहिनि।</string>
+    <string name="brink_p12_minimum_length">घटि में घटि डिघ</string>
+    <string name="brink_p12_maximum_length">वधि में वधि डिघ</string>
+    <string name="brink_p12_episode_title">एपिसोड जो उनवान</string>
+    <string name="brink_p12_title_includes">उनवान में शामिल आहे</string>
+    <string name="brink_p12_title_excludes">उनवान में शामिल न आहे</string>
+    <string name="brink_p12_any_of_these_words">हिननि मां को बि लफ़्ज़</string>
+    <string name="brink_p12_none_of_these_words">हिननि मां को बि लफ़्ज़ न</string>
+    <string name="brink_p12_daily_queue_limit">रोज़ानी कतार हद</string>
+    <string name="brink_p12_daily_limit_footer">हिन डिवाइस ते हिन शो मां पाण ई जोड़ियल एपिसोड ग़णिया वेंदा आहिनि। एपिसोड हलाइण या हटाइण सां स्लॉट ख़ाली न थींदो आहे। अध रात जो रीसेट थींदो आहे।</string>
+    <string name="brink_p12_filters_future_only">तबदीलियूं ईंदड़ रिलीज़ ते लागू थींदियूं। अगु ई छडियल एपिसोड वरी न जोड़िया वेंदा।</string>
+    <string name="brink_p12_reset_filters">फ़िल्टर रीसेट करियो</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">रोज़ %d</item>
+        <item quantity="other">रोज़ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">पाण ई डाउनलोड थियो</string>
+    <string name="brink_p12_download_settings">डाउनलोड सैटिन्ग</string>
+    <string name="brink_p12_library_search_catalog">इन्हनि ई लफ़्ज़नि सां पॉडकास्ट कैटलॉग में गोल्हियो।</string>
+    <string name="brink_p12_search_all_podcasts">सभिनी पॉडकास्ट में गोल्हियो</string>
+    <string name="brink_p12_search_your_library">पंहिंजी लाइबरेरी में गोल्हियो</string>
+    <string name="brink_p12_following_status">फॉलो कयल। %1$s</string>
+    <string name="brink_p12_alerts_on">नवनि एपिसोडनि जा अलर्ट चालू आहिनि।</string>
+    <string name="brink_p12_alerts_off">नवनि एपिसोडनि जा अलर्ट बंद आहिनि।</string>
+    <string name="brink_p12_alerts_allow">नवनि एपिसोडनि जा अलर्ट हासिल करण लाइ नोटिफ़िकेशन जी इजाज़त डियो।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">स्लीप टाइमर %d मिनट लाइ सेट थियो</item>
+        <item quantity="other">स्लीप टाइमर %d मिनटनि लाइ सेट थियो</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">स्लीप टाइमर हिन एपिसोड जे आख़िर तांई सेट थियो</item>
+        <item quantity="other">स्लीप टाइमर %d एपिसोडनि जे आख़िर तांई सेट थियो</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">स्लीप टाइमर हिन चैप्टर जे आख़िर तांई सेट थियो</item>
+        <item quantity="other">स्लीप टाइमर %d चैप्टरनि जे आख़िर तांई सेट थियो</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">स्लीप टाइमर %d मिनट वधायो वियो</item>
+        <item quantity="other">स्लीप टाइमर %d मिनट वधायो वियो</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">स्लीप टाइमर बंद</string>
+    <string name="brink_p12_now_playing_label">हाणे हली रहियो आहे: %1$s, %2$s मां</string>
+    <string name="brink_p12_open_full_player">पूरो प्लेयर खोलियो</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d मां जगह %1$d ते मटायो वियो</item>
+        <item quantity="other">%2$d मां जगह %1$d ते मटायो वियो</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube मां</string>
+    <string name="brink_podcast_settings_queue_limit">ईंदड़ कतार में वधि में वधि एपिसोड</string>
+    <string name="brink_podcast_settings_archive_help">ग़ैर-सरगर्म आर्काइव करियो उन वक़्त खे ग़णे थो जडहिं को एपिसोड आख़िरी दफ़ो हलायो, डाउनलोड या स्कैन कयो वियो हो। नवां रखो उन ग़िणप खां पुराणा एपिसोड आर्काइव करे थो, ऐं मौजूदा एपिसोड, ईंदड़ कतार ऐं बुकमार्क रखे थो।</string>
+    <string name="brink_p12_sleep_set_this_episode">स्लीप टाइमर हिन एपिसोड जे आख़िर तांई सेट थियो</string>
+    <string name="brink_p12_sleep_set_this_chapter">स्लीप टाइमर हिन चैप्टर जे आख़िर तांई सेट थियो</string>
+</resources>

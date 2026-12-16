@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">次の配信</string>
+    <string name="brink_inbox_release_time_unconfirmed">今日 · 時刻未確定</string>
+    <string name="brink_inbox_release_today_around">%1$s頃の予定</string>
+    <string name="brink_inbox_release_usually_out_by">通常は %1$s までに配信</string>
+</resources>

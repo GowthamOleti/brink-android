@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">இந்த கட்டமைப்பில் Google நூலக ஒத்திசைவு இல்லை.</string>
+    <string name="brink_car_sync_description">உங்கள் பாட்காஸ்ட்கள், பிளேலிஸ்ட்கள் மற்றும் கேட்கும் முன்னேற்றம் ஆகியவற்றை ஒத்திசைக்க, உங்கள் ஃபோனில் உள்ள அதே Google கணக்கைப் பயன்படுத்தவும்.</string>
+    <string name="brink_car_opml_link">OPML கோப்பிற்கான HTTPS இணைப்பு</string>
+    <string name="brink_car_section_sync">நூலக ஒத்திசைவு</string>
+    <string name="brink_car_library_load_failed">உங்கள் நூலகத்தைத் திறக்க முடியவில்லை. அமைப்புகளை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_car_search_no_results">\"%1$s\" உடன் எந்த பாட்காஸ்ட்களும் பொருந்தவில்லை.</string>
+    <string name="brink_car_search_prompt">பின்தொடர ஒரு பாட்காஸ்ட்டைத் தேடுங்கள்.</string>
+    <string name="brink_car_refresh_episodes">அத்தியாயங்களைப் புதுப்பிக்கவும்</string>
+    <string name="brink_car_library_empty">நீங்கள் இதுவரை எந்த பாட்காஸ்ட்களையும் பின்தொடரவில்லை. சிலவற்றைச் சேர்த்து, அவற்றை மீடியா திரையில் இருந்து உலாவவும்.</string>
+    <string name="brink_car_speed">வேகம்</string>
+    <string name="brink_car_trim_silence_detail">பேச்சில் இடைநிறுத்தங்களை குறைக்கிறது</string>
+    <string name="brink_car_volume_boost">தொகுதி அதிகரிப்பு</string>
+    <string name="brink_car_volume_boost_detail">சாலை இரைச்சல் மீது உரத்த குரல்கள்</string>
+    <string name="brink_car_show_played">விளையாடிய எபிசோட்களைக் காட்டு</string>
+    <string name="brink_car_show_played_detail">பாட்காஸ்டில் உலாவும்போது விளையாடிய எபிசோட்களைச் சேர்க்கவும்</string>
+    <string name="brink_car_metered_downloads">மொபைல் டேட்டாவில் பதிவிறக்கவும்</string>
+    <string name="brink_car_metered_downloads_detail">வைஃபையில் எபிசோட் பதிவிறக்கங்களை முடக்குகிறது</string>
+    <string name="brink_car_downloads_note">பதிவிறக்கம் செய்யப்பட்ட எபிசோடுகள் மீடியா திரையில் லைப்ரரி → பதிவிறக்கங்களின் கீழ் தோன்றும் மற்றும் இணைப்பு இல்லாமல் இயங்கும்.</string>
+    <string name="brink_car_notices">அறிவிப்புகள்</string>
+    <string name="brink_car_library_notices">%1$s அறிவிப்புகள்</string>
+    <string name="brink_car_document_load_failed">இந்த ஆவணத்தை ஏற்ற முடியவில்லை.</string>
+    <string name="brink_car_about_version">கார்களுக்கான விளிம்பு %1$s</string>
+    <string name="brink_car_about_guest">விருந்தினராகக் கேளுங்கள் அல்லது உங்கள் Google கணக்கை நூலக ஒத்திசைவில் இணைக்கவும்.</string>
+    <string name="brink_car_open_source_licences">திறந்த மூல உரிமங்கள்</string>
+</resources>

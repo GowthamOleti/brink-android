@@ -5,7 +5,6 @@
     <string name="brink_apple_access_detail">Gebruik dezelfde Apple Account waarmee je op je iPhone bij Brink inlogt.</string>
     <string name="brink_apple_access_active">Brink+ hersteld</string>
     <string name="brink_apple_access_no_purchase">Geen Brink+-aankoop gevonden voor deze Apple Account. Open Brink op je iPhone terwijl je ermee bent ingelogd en tik in de accountinstellingen op ‘Aankopen terugzetten’. Controleer het daarna hier opnieuw.</string>
-    <string name="brink_apple_access_check">Toegang tot Brink+ controleren</string>
     <string name="brink_apple_access_checking">Brink+ controleren…</string>
     <string name="brink_apple_access_sign_out">Uitloggen bij Apple in Brink</string>
     <string name="brink_apple_sign_in_waiting">Rond het inloggen met Apple af in je browser en ga terug naar Brink.</string>
@@ -15,7 +14,6 @@
     <string name="brink_apple_access_unavailable">Brink kon je aankoop niet controleren. Probeer het opnieuw wanneer je online bent.</string>
     <string name="brink_iphone_backup_reading">iPhone-reservekopie lezen…</string>
     <string name="brink_iphone_backup_import">iPhone-reservekopie importeren</string>
-    <string name="brink_iphone_backup_detail">Kies het .brinkbackup-bestand dat je vanuit Brink op je iPhone hebt geëxporteerd.</string>
     <string name="brink_iphone_backup_confirm">Deze iPhone-bibliotheek importeren?</string>
     <string name="brink_iphone_backup_summary">Inhoud van de reservekopie – podcasts: %1$d, afleveringen: %2$d, afspeellijsten: %3$d, bladwijzers: %4$d. Geïmporteerde items worden aan je bibliotheek toegevoegd. Je kunt audiobestanden opnieuw downloaden.</string>
     <string name="brink_apple_signed_in">Ingelogd met Apple</string>

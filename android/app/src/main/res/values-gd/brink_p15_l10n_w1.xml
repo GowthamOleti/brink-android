@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Tòiseachadh</string>
+    <string name="brink_p15_open_brink_to">Fosgail Brink air</string>
+    <string name="brink_p15_open_brink_to_help">Tagh a’ chiad duilleag a chì thu nuair a dh’fhosglas Brink.</string>
+    <string name="brink_p15_page_inbox">Bogsa a-steach</string>
+    <string name="brink_p15_page_library">Leabharlann</string>
+    <string name="brink_p15_page_search">Rannsaich</string>
+    <string name="brink_p15_inbox_search">Rannsaich episodan ùra</string>
+    <string name="brink_p15_inbox_no_matches">Gun toradh</string>
+    <string name="brink_p15_inbox_no_matches_body">Feuch tiotal eile, pod-chraoladh eile no abairt à tuairisgeul episoid.</string>
+    <string name="brink_p15_inbox_caught_up">Tha thu suas ri làimh</string>
+    <string name="brink_p15_inbox_caught_up_body">Fàgaidh episodan a chuireas tu sa chiudha, a chrìochnaicheas tu no a chuireas tu san tasglann am Bogsa a-steach. Seall ann an Ri thighinn, Eachdraidh èisteachd no san tasglann.</string>
+    <string name="brink_p15_inbox_check_new">Thoir sùil airson episodan ùra</string>
+    <string name="brink_p15_inbox_heading_tip">Thoir gnogag air ceann-sgrìobhadh gus na h-episodan aige a cho-theannadh no a leudachadh.</string>
+    <string name="brink_p15_pill_show_first">Gluais dhan toiseach</string>
+    <string name="brink_p15_pill_open_here">Tòisich am Bogsa a-steach air a’ chriathrag seo</string>
+    <string name="brink_p15_pill_hide">Falaich a’ chriathrag</string>
+    <string name="brink_p15_group_collapsed">Co-theannaichte</string>
+    <string name="brink_p15_group_expanded">Leudaichte</string>
+    <string name="brink_p15_group_by_genre">A rèir gnè</string>
+    <string name="brink_p15_group_other">Eile</string>
+    <string name="brink_p15_episodes_per_show">Episodan gach pod-chraolaidh</string>
+    <string name="brink_p15_home_layout">Co-dhealbhachd na Dachaigh</string>
+    <string name="brink_p15_home_standard">Àbhaisteach</string>
+    <string name="brink_p15_home_simple">Simplidh</string>
+    <string name="brink_p15_home_standard_help">Tòisich leis an timcheallan agus na h-earrannan Dachaigh a thagh thu.</string>
+    <string name="brink_p15_home_simple_help">Tòisich le Lean ort ag èisteachd agus am Bogsa a-steach agad.</string>
+    <string name="brink_p15_home_simple_inbox_help">Fosgail dìreach dhan Bhogsa a-steach agad.</string>
+    <string name="brink_p15_expected_card">Foillseachaidhean ris a bheil dùil</string>
+    <string name="brink_p15_expected_card_help">A’ chairt a sheallas dè na pod-chraolaidhean ris a bheil dùil an-diugh. Bidh an clàr-ama slàn fhathast ann an clàr-taice a’ Bhogsa a-steach.</string>
+    <string name="brink_p15_carousel_source">Seall san timcheallan</string>
+    <string name="brink_p15_carousel_cards">Cairtean</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d chairt</item>
+        <item quantity="two">%d chairt</item>
+        <item quantity="few">%d cairtean</item>
+        <item quantity="other">%d chairt</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episodan ùra</string>
+    <string name="brink_p15_carousel_starred">O na pod-chraolaidhean le rionnag agad</string>
+    <string name="brink_p15_carousel_new_help">Gach rud ùr o phod-chraolaidhean a leanas tu.</string>
+    <string name="brink_p15_carousel_up_next_help">Na h-episodan a chuir thu sa chiudha, ann an òrdugh cluich.</string>
+    <string name="brink_p15_carousel_starred_help">Episodan ùra o na pod-chraolaidhean ris an èist thu as motha.</string>
+    <string name="brink_p15_carousel_empty_new">Chan eil dad ùr an-dràsta</string>
+    <string name="brink_p15_carousel_empty_new_body">Lean pod-chraoladh agus nochdaidh na h-episodan ùra aige an-seo, deiseil airson an cluich.</string>
+    <string name="brink_p15_carousel_empty_up_next">Chan eil dad sa chiudha fhathast</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Cuir episod ris a’ chiudha agad agus nochdaidh e an-seo.</string>
+    <string name="brink_p15_carousel_empty_starred">Gun annsachdan fhathast</string>
+    <string name="brink_p15_carousel_empty_starred_body">Èist ri pod-chraoladh greis agus bidh na h-episodan ùra aige air thoiseach san timcheallan seo.</string>
+    <string name="brink_p15_carousel_show_new">Seall episodan ùra</string>
+    <string name="brink_p15_auto_added_up_next">Air a chur ri Ri thighinn gu fèin-obrachail</string>
+    <string name="brink_p15_releases_stale">Dh’fhaoidte nach eil na foillseachaidhean ùraichte</string>
+    <string name="brink_p15_releases_stale_body">Air ùrachadh mu dheireadh %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Grad-shlaighdeadh slàn gu clì</string>
+    <string name="brink_p15_show_limits">Crìochan gach pod-chraolaidh</string>
+    <string name="brink_p15_show_limits_help">Thoir àireamh fhèin de dh’episodan gach latha do phod-chraoladh.</string>
+    <string name="brink_p15_search_followed_shows">Rannsaich na pod-chraolaidhean a leanas tu</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Tha a chrìoch fhèin aig %d phod-chraoladh</item>
+        <item quantity="two">Tha a chrìoch fhèin aig %d phod-chraoladh</item>
+        <item quantity="few">Tha an crìoch fhèin aig %d pod-chraolaidhean</item>
+        <item quantity="other">Tha a chrìoch fhèin aig %d phod-chraoladh</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Nì grad-shlaighdeadh slàn an gnìomh as fhaide a-muigh. Cuiridh grad-shlaighdeadh gu deas an episod sa chiudha; cuiridh grad-shlaighdeadh gu clì e san tasglann no comharraichidh e mar air a chluich e.</string>
+    <string name="brink_p15_your_schedule">An clàr-ama agad</string>
+    <string name="brink_p15_good_morning">Madainn mhath</string>
+    <string name="brink_p15_good_afternoon">Feasgar math</string>
+    <string name="brink_p15_good_evening">Oidhche mhath</string>
+    <string name="brink_p15_tomorrow">A-màireach</string>
+    <string name="brink_p15_next_hour">san ath uair a thìde</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">san ath %d uair a thìde</item>
+        <item quantity="two">san ath %d uair a thìde</item>
+        <item quantity="few">anns na %d uairean a thìde seo tighinn</item>
+        <item quantity="other">san ath %d uair a thìde</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d %4$s.</item>
+        <item quantity="two">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d %4$s.</item>
+        <item quantity="few">Tha %1$d episodan gam foillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d %4$s.</item>
+        <item quantity="other">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d fhathast.</item>
+        <item quantity="two">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d fhathast.</item>
+        <item quantity="few">Tha %1$d episodan gam foillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d fhathast.</item>
+        <item quantity="other">Tha %1$d episod ga fhoillseachadh an-diugh – %2$d a-muigh mu thràth agus dùil ri %3$d fhathast.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Tha dùil ri %1$d episod an-diugh – chan eil e a-muigh fhathast, tha dùil ris %2$s.</item>
+        <item quantity="two">Tha dùil ri %1$d episod an-diugh – chan eil gin a-muigh fhathast, tha dùil riutha uile %2$s.</item>
+        <item quantity="few">Tha dùil ri %1$d episodan an-diugh – chan eil gin a-muigh fhathast, tha dùil riutha uile %2$s.</item>
+        <item quantity="other">Tha dùil ri %1$d episod an-diugh – chan eil gin a-muigh fhathast, tha dùil riutha uile %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Tha dùil ri %1$d episod an-diugh – chan eil e a-muigh fhathast.</item>
+        <item quantity="two">Tha dùil ri %1$d episod an-diugh – chan eil gin a-muigh fhathast.</item>
+        <item quantity="few">Tha dùil ri %1$d episodan an-diugh – chan eil gin a-muigh fhathast.</item>
+        <item quantity="other">Tha dùil ri %1$d episod an-diugh – chan eil gin a-muigh fhathast.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Tha an %1$d episod ris an robh dùil an-diugh a-muigh mu thràth.</item>
+        <item quantity="two">Tha an %1$d episod uile ris an robh dùil an-diugh a-muigh mu thràth.</item>
+        <item quantity="few">Tha na %1$d episodan uile ris an robh dùil an-diugh a-muigh mu thràth.</item>
+        <item quantity="other">Tha na %1$d episod uile ris an robh dùil an-diugh a-muigh mu thràth.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Tha dùil ri %1$d episod a-màireach, mu %2$s.</item>
+        <item quantity="two">Tha dùil ri %1$d episod a-màireach, mu %2$s.</item>
+        <item quantity="few">Tha dùil ri %1$d episodan a-màireach, a’ tòiseachadh mu %2$s.</item>
+        <item quantity="other">Tha dùil ri %1$d episod a-màireach, mu %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Tha dùil ri %1$d episod a-màireach.</item>
+        <item quantity="two">Tha dùil ri %1$d episod a-màireach.</item>
+        <item quantity="few">Tha dùil ri %1$d episodan a-màireach.</item>
+        <item quantity="other">Tha dùil ri %1$d episod a-màireach.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: tha dùil ri %1$d episod, mu %3$s.</item>
+        <item quantity="two">%2$s: tha dùil ri %1$d episod, mu %3$s.</item>
+        <item quantity="few">%2$s: tha dùil ri %1$d episodan, a’ tòiseachadh mu %3$s.</item>
+        <item quantity="other">%2$s: tha dùil ri %1$d episod, mu %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: tha dùil ri %1$d episod.</item>
+        <item quantity="two">%2$s: tha dùil ri %1$d episod.</item>
+        <item quantity="few">%2$s: tha dùil ri %1$d episodan.</item>
+        <item quantity="other">%2$s: tha dùil ri %1$d episod.</item>
+    </plurals>
+    <string name="brink_p15_now">An-dràsta · %1$s</string>
+    <string name="brink_p15_delayed">Air dàil</string>
+    <string name="brink_p15_new_daily">Episodan ùra gach latha</string>
+    <string name="brink_p15_usually_drops">Mar as àbhaist a’ nochdadh: %1$s</string>
+    <string name="brink_p15_surprise_drop">Foillseachadh gun dùil</string>
+    <string name="brink_p15_back_after">Air ais an dèidh beàrn: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s agus %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d latha</item>
+        <item quantity="two">%d latha</item>
+        <item quantity="few">%d làithean</item>
+        <item quantity="other">%d latha</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mhìos</item>
+        <item quantity="two">%d mhìos</item>
+        <item quantity="few">%d mìosan</item>
+        <item quantity="other">%d mhìos</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d bliadhna</item>
+        <item quantity="two">%d bliadhna</item>
+        <item quantity="few">%d bliadhna</item>
+        <item quantity="other">%d bliadhna</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Chan eil dùil ri dad</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: mar as àbhaist, cha bhi pod-chraoladh sam bith a leanas tu a’ foillseachadh air an latha sin.</string>
+    <string name="brink_p15_cadence_daily">Gach latha</string>
+    <string name="brink_p15_cadence_every">Gach seachdain: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Gach seachdain</string>
+    <string name="brink_p15_cadence_biweekly">Gach cola-deug</string>
+    <string name="brink_p15_cadence_monthly">Gach mìos</string>
+    <string name="brink_p15_cadence_occasional">Corra uair</string>
+    <string name="brink_p15_mark_as_played">Comharraich mar air a chluich</string>
+    <string name="brink_p15_mark_at_the_end">Aig an deireadh</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d mion air fhàgail</item>
+        <item quantity="two">%d mion air fhàgail</item>
+        <item quantity="few">%d mion air fhàgail</item>
+        <item quantity="other">%d mion air fhàgail</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Crìochnaich nuair a bhios %d mhionaid air fhàgail, gus nach fhàg crìochnachaidhean e gun chrìochnachadh. Cha chunntar stad idir. Fo 10 mionaidean, cunntar 90 %% air a chluich.</item>
+        <item quantity="two">Crìochnaich nuair a bhios %d mhionaid air fhàgail, gus nach fhàg crìochnachaidhean e gun chrìochnachadh. Cha chunntar stad idir. Fo 10 mionaidean, cunntar 90 %% air a chluich.</item>
+        <item quantity="few">Crìochnaich nuair a bhios %d mionaidean air fhàgail, gus nach fhàg crìochnachaidhean e gun chrìochnachadh. Cha chunntar stad idir. Fo 10 mionaidean, cunntar 90 %% air a chluich.</item>
+        <item quantity="other">Crìochnaich nuair a bhios %d mhionaid air fhàgail, gus nach fhàg crìochnachaidhean e gun chrìochnachadh. Cha chunntar stad idir. Fo 10 mionaidean, cunntar 90 %% air a chluich.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Crìochnaich dìreach aig an fhìor dheireadh.</string>
+    <string name="brink_p15_rewind_on_resume">Thoir air ais nuair a leanar air</string>
+    <string name="brink_p15_rewind_on_resume_help">Cluich beagan fuaime a-rithist às dèidh dhut a bhith air falbh, gus an lorg thu an co-theacsa a-rithist.</string>
+    <string name="brink_p15_rewind_amounts_footer">Tha na thèid a chluich a-rithist an urra ri dè cho fada ’s a stad thu.</string>
+    <string name="brink_p15_rewind_right_away">Sa bhad</string>
+    <string name="brink_p15_rewind_after_30_minutes">Às dèidh 30 mionaid</string>
+    <string name="brink_p15_rewind_more_than_a_day">Barrachd air 24 uair a thìde</string>
+    <string name="brink_p15_rewind_none">Chan eil gin</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d diog</item>
+        <item quantity="two">%d diog</item>
+        <item quantity="few">%d diogan</item>
+        <item quantity="other">%d diog</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d mhionaid</item>
+        <item quantity="two">%d mhionaid</item>
+        <item quantity="few">%d mionaidean</item>
+        <item quantity="other">%d mhionaid</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Seall an cluicheadair slàn nuair a thòisicheas tu episod ùr ann am Brink.</string>
+    <string name="brink_p15_bookmarks">Comharran-leabhair</string>
+    <string name="brink_p15_one_tap_bookmark">Comharra-leabhair le aon ghnogag</string>
+    <string name="brink_p15_one_tap_bookmark_help">Sàbhail comharra-leabhair sa bhad nuair a bheir thu gnogag air Comharra-leabhair sa chluicheadair. Cùm do chorrag air a’ phutan gus nòta a chur ris.</string>
+    <string name="brink_p15_bookmark_chime">Fuaim comharra-leabhair</string>
+    <string name="brink_p15_bookmark_chime_help">Cluich fuaim ghoirid gach turas a thèid comharra-leabhair a shàbhaladh.</string>
+    <string name="brink_p15_bookmark_saved">Comharra-leabhair air a shàbhaladh</string>
+    <string name="brink_p15_bookmark_with_note">Cuir comharra-leabhair le nòta ris</string>
+    <string name="brink_p15_download_upcoming">Luchdaich sìos episodan ri thighinn</string>
+    <string name="brink_p15_no_upcoming_downloads">Chan fheumar episod ri thighinn sam bith a luchdadh sìos.</string>
+    <string name="brink_p15_mark_up_next_played">Comharraich Ri thighinn mar air a chluich</string>
+    <string name="brink_p15_mark_up_next_played_title">A bheil thu airson Ri thighinn a chomharrachadh mar air a chluich?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Thèid %d episod a tha a’ feitheamh a chomharrachadh mar air a chluich agus fàgaidh e Ri thighinn. ’S urrainn dhut an t-òrdugh aiseag o Eachdraidh Ri thighinn.</item>
+        <item quantity="two">Thèid %d episod a tha a’ feitheamh a chomharrachadh mar air a chluich agus fàgaidh e Ri thighinn. ’S urrainn dhut an t-òrdugh aiseag o Eachdraidh Ri thighinn.</item>
+        <item quantity="few">Thèid %d episodan a tha a’ feitheamh a chomharrachadh mar air an cluich agus fàgaidh iad Ri thighinn. ’S urrainn dhut an t-òrdugh aiseag o Eachdraidh Ri thighinn.</item>
+        <item quantity="other">Thèid %d episod a tha a’ feitheamh a chomharrachadh mar air a chluich agus fàgaidh e Ri thighinn. ’S urrainn dhut an t-òrdugh aiseag o Eachdraidh Ri thighinn.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Comharraich na h-uile mar air an cluich</string>
+    <string name="brink_p15_queue_at_speed">%1$s · aig %2$s</string>
+    <string name="brink_p15_history_search">Rannsaich episodan is pod-chraolaidhean</string>
+    <string name="brink_p15_history_all">Uile</string>
+    <string name="brink_p15_history_in_progress">A’ dol</string>
+    <string name="brink_p15_history_played">Air a chluich</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Seòrsaich</string>
+    <string name="brink_p15_history_sort_recent">As ùire an toiseach</string>
+    <string name="brink_p15_history_sort_oldest">As sine an toiseach</string>
+    <string name="brink_p15_history_sort_show">Ainm a’ phod-chraolaidh</string>
+    <string name="brink_p15_history_sort_length">Faid an episoid</string>
+    <string name="brink_p15_history_this_week">Na bu tràithe an t-seachdain seo</string>
+    <string name="brink_p15_history_this_month">Am mìos seo</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% air èisteachd</string>
+    <string name="brink_p15_history_none_in_progress">Chan eil episod a’ dol</string>
+    <string name="brink_p15_history_none_played">Chan eil episod air a chluich</string>
+    <string name="brink_p15_history_show_all">Seall na h-uile</string>
+    <string name="brink_p15_history_remove_selected">Thoir air falbh on eachdraidh</string>
+    <string name="brink_p15_history_remove_detail">Fuirichidh ionadan sàbhailte, comharran cluich is stadastaireachd èisteachd.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">A bheil thu airson %d episod a thoirt air falbh on eachdraidh?</item>
+        <item quantity="two">A bheil thu airson %d episod a thoirt air falbh on eachdraidh?</item>
+        <item quantity="few">A bheil thu airson %d episodan a thoirt air falbh on eachdraidh?</item>
+        <item quantity="other">A bheil thu airson %d episod a thoirt air falbh on eachdraidh?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Thoir air falbh %d episod</item>
+        <item quantity="two">Thoir air falbh %d episod</item>
+        <item quantity="few">Thoir air falbh %d episodan</item>
+        <item quantity="other">Thoir air falbh %d episod</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Gnìomhachd o chionn ghoirid</string>
+    <string name="brink_p15_stats_share">Co-roinn an stadastaireachd</string>
+    <string name="brink_p15_privacy_permissions">Ceadan Brink ann an roghainnean Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Brathan, stòras agus inntrigeadh eile</string>
+    <string name="brink_p15_privacy_how_title">Mar a làimhsicheas Brink dàta</string>
+    <string name="brink_p15_privacy_no_tracking">Gun tracadh thar aplacaidean</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Cha dèan Brink tracadh ort thar aplacaidean no làraichean-lìn chompanaidhean eile.</string>
+</resources>

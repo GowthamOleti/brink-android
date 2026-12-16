@@ -94,8 +94,8 @@
     <string name="brink_msg_up_next_is_already_in_this_order_574c59">Черга вже в такому порядку</string>
     <string name="brink_msg_queue_sorted_saving_will_retry_747997">Чергу відсортовано. Збереження буде повторено.</string>
     <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Чергу відсортовано. Не вдалося зберегти історію скасування.</string>
-    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Чергу відсортовано · Скасування в історії черги</string>
-    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Чергу змінено. Знову відкрийте історію черги й спробуйте ще раз.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Чергу відсортовано · Скасувати в історії черги</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">Черга змінилася. Знову відкрийте історію черги й спробуйте ще раз.</string>
     <string name="brink_msg_up_next_restored_4bc669">Чергу відновлено</string>
     <string name="brink_msg_no_episodes_to_add_46f603">Немає епізодів для додавання</string>
     <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Не вдалося зберегти історію скасування</string>

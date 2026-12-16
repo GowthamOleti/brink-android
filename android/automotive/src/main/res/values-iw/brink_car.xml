@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">סנכרון ספריית Google אינו זמין בגירסה זו.</string>
+    <string name="brink_car_sync_description">השתמש באותו חשבון Google כמו בטלפון שלך כדי לסנכרן את הפודקאסטים, רשימות ההשמעה והתקדמות ההאזנה שלך.</string>
+    <string name="brink_car_opml_link">קישור HTTPS לקובץ OPML</string>
+    <string name="brink_car_section_sync">סנכרון ספרייה</string>
+    <string name="brink_car_library_load_failed">לא ניתן היה לפתוח את הספרייה שלך. סגור את ההגדרות ונסה שוב.</string>
+    <string name="brink_car_search_no_results">אין פודקאסטים תואמים ל-\"%1$s\".</string>
+    <string name="brink_car_search_prompt">חפש פודקאסט לעקוב.</string>
+    <string name="brink_car_refresh_episodes">רענן פרקים</string>
+    <string name="brink_car_library_empty">אתה עדיין לא עוקב אחר פודקאסטים. הוסף כמה ואז דפדף בהם ממסך המדיה.</string>
+    <string name="brink_car_speed">מהירות</string>
+    <string name="brink_car_trim_silence_detail">מקצר הפסקות בדיבור</string>
+    <string name="brink_car_volume_boost">הגברת ווליום</string>
+    <string name="brink_car_volume_boost_detail">קולות חזקים יותר על רעשי הכביש</string>
+    <string name="brink_car_show_played">הצג פרקים שהושמעו</string>
+    <string name="brink_car_show_played_detail">כלול פרקים שהושמעו בעת גלישה בפודקאסט</string>
+    <string name="brink_car_metered_downloads">הורדה בנתונים ניידים</string>
+    <string name="brink_car_metered_downloads_detail">כבוי שומר הורדות פרקים ל-Wi-Fi</string>
+    <string name="brink_car_downloads_note">פרקים שהורדת מופיעים תחת ספרייה ← הורדות במסך המדיה ומופעלים ללא חיבור.</string>
+    <string name="brink_car_notices">הודעות</string>
+    <string name="brink_car_library_notices">%1$s הודעות</string>
+    <string name="brink_car_document_load_failed">לא ניתן היה לטעון את המסמך הזה.</string>
+    <string name="brink_car_about_version">ברינק למכוניות %1$s</string>
+    <string name="brink_car_about_guest">האזן כאורח או חבר את חשבון Google שלך בסנכרון הספרייה.</string>
+    <string name="brink_car_open_source_licences">רישיונות קוד פתוח</string>
+</resources>

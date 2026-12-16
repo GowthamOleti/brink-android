@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Weka kwenye kumbukumbu kila kipindi kilichochezwa katika katalogi iliyohifadhiwa ya %1$s. Nakala za nje ya mtandao na vipengee vinavyosubiri kwenye foleni vitaondolewa. Kipindi cha sasa, vilivyopendwa, alamisho na historia ya usikilizaji vitabaki.</string>
     <string name="brink_ui_archive_selected_d70bea">Weka kwenye kumbukumbu vilivyochaguliwa</string>
     <string name="brink_ui_archived_eddc81">Imewekwa kwenye kumbukumbu</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Wakati kikomo kimefikiwa, Cheza Inayofuata inaweza kuchukua nafasi ya Cheza Baadaye kutoka usasishaji uleule. Vipindi vilivyo tayari kwenye Foleni ya Kucheza vinabaki.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Kikomo kikifikiwa, Cheza inayofuata inaweza kuchukua nafasi ya kipindi cha Cheza mwishoni kutoka uonyeshaji upya uleule. Vipindi vilivyo tayari kwenye Foleni ya Kucheza vinabaki kwenye foleni.</string>
     <string name="brink_ui_audio_and_video_0b7345">Sauti na video</string>
     <string name="brink_ui_audio_only_bdba76">Sauti pekee</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Upakuaji kiotomatiki umezimwa katika Mipangilio → Vipakuliwa; uwashe ili hili lifanye kazi.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Mipangilio ya foleni otomatiki haipatikani wakati maktaba inapakia au kurejeshwa.</string>
     <string name="brink_ui_available_offline_3e5798">Inapatikana nje ya mtandao</string>
-    <string name="brink_ui_best_day_16161d">Siku bora %1$s</string>
     <string name="brink_ui_black_b406fb">Nyeusi</string>
     <string name="brink_ui_bookmark_441da1">Alamisho</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Weka alamisho kwenye nafasi ya sasa</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Utamaduni na Sanaa</string>
     <string name="brink_ui_current_folder_5aeab2">Folda ya sasa</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Badilisha kasi ya uchezaji</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Usikilizaji wa kila siku kwa siku 30 zilizopita</string>
     <string name="brink_ui_dark_ae1ef0">Meusi</string>
     <string name="brink_ui_date_followed_462d1d">Tarehe ya kufuata</string>
     <string name="brink_ui_days_listened_817604">Siku za kusikiliza</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podikasti zilizofichwa</string>
     <string name="brink_ui_hide_transcript_53025e">Ficha nakala</string>
     <string name="brink_ui_ideas_interviews_6a9add">Mawazo na Mahojiano</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s kwa jumla</string>
     <string name="brink_ui_in_up_next_102205">Kwenye Foleni ya Kucheza</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Kwenye Foleni ya Kucheza. Ondoa kwenye Foleni ya Kucheza</string>
-    <string name="brink_ui_inactive_episodes_010081">Vipindi visivyotumika</string>
     <string name="brink_ui_inbox_options_2cfaa5">Chaguo za Kikasha</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Inajumuisha podikasti zote unazofuata</string>
     <string name="brink_ui_intro_and_outro_32444e">Utangulizi na hitimisho</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Uchezaji umesimama · gusa cheza ujaribu tena</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Vipindi vilivyochezwa viko chini ya Vilivyokamilika.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Vipindi vilivyochezwa viko chini ya Vilivyokamilika, vilivyowekwa kwenye kumbukumbu chini ya Vilivyohifadhiwa.</string>
-    <string name="brink_ui_played_episodes_fcf595">Vipindi vilivyochezwa</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Kicheza na kicheza kidogo</string>
     <string name="brink_ui_playing_298c39">Inacheza</string>
     <string name="brink_ui_playing_now_885700">Inacheza sasa</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Kabla ya sura ya 1 · sura %1$d</item>
         <item quantity="other">Kabla ya sura ya 1 · sura %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Siku %1$d ya kusikiliza · siku bora %2$s</item>
-        <item quantity="other">Siku %1$d za kusikiliza · siku bora %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Futa upakuaji %1$d · %2$s</item>
         <item quantity="other">Futa vipakuliwa %1$d · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Hifadhi kipindi kipya zaidi %1$d ambacho hakijachezwa cha %2$s kwa kusikiliza nje ya mtandao. Upakuaji hufuata mpangilio wako wa data ya simu.</item>
         <item quantity="other">Hifadhi vipindi vipya zaidi %1$d ambavyo havijachezwa vya %2$s kwa kusikiliza nje ya mtandao. Upakuaji hufuata mpangilio wako wa data ya simu.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Chagua wa kwanza %1$d</item>
-        <item quantity="other">Chagua %1$d za kwanza</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Inaonyesha kipindi cha kwanza %1$d kati ya %2$d.</item>

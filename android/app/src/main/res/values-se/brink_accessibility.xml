@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Heiveheapmi</string>
+    <string name="brink_a11y_high_contrast">Lasihit kontrasta</string>
+    <string name="brink_a11y_high_contrast_help">Daga teavstta ja rájáid čielgaseabbon. Geavat stuorámus kontrasta transkripšuvnnaide.</string>
+    <string name="brink_a11y_bold_text">Buoidde bustávat</string>
+    <string name="brink_a11y_bold_text_help">Geavat assás bustávaid bajilgovaide, merkemiidda ja teavsttaide.</string>
+    <string name="brink_a11y_manual_transcript">Scrolla transkripšuvnnaid gieđaiguin</string>
+    <string name="brink_a11y_manual_transcript_help">Vállje «Čuovo čuojaheami» vai teáksta rulle automáhtalaččat fas.</string>
+    <string name="brink_a11y_extended_undo">Eanet áigi heaittihit</string>
+    <string name="brink_a11y_extended_undo_help">Čájet «Ceahkit» unnimusat 30 sekundda.</string>
+    <string name="brink_a11y_system">Android · Heiveheapmi · Ásahusat</string>
+    <string name="brink_a11y_system_help">Heive teavstta sturrodaga, stuorideami, čájáhuslohkkiid ja eará njuolggadusaid.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

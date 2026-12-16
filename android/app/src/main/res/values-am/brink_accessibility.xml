@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ተደራሽነት</string>
+    <string name="brink_a11y_high_contrast">ንፅፅርን ጨምር</string>
+    <string name="brink_a11y_high_contrast_help">ጽሑፍ እና ድንበሮችን የበለጠ ግልጽ ያድርጉ። ለትራንስክሪፕቶች ከፍተኛውን ንፅፅር ተጠቀም።</string>
+    <string name="brink_a11y_bold_text">ደማቅ ጽሑፍ</string>
+    <string name="brink_a11y_bold_text_help">ለአርእስቶች፣ መለያዎች እና ጽሑፎች ወፍራም ፊደላትን ተጠቀም።</string>
+    <string name="brink_a11y_manual_transcript">ግልባጮችን በእጅ ያሸብልሉ።</string>
+    <string name="brink_a11y_manual_transcript_help">በራስ ለማሸብለል «መልሶ ማጫወትን ተከተል» ይምረጡ።</string>
+    <string name="brink_a11y_extended_undo">ለመቀልበስ ተጨማሪ ጊዜ</string>
+    <string name="brink_a11y_extended_undo_help">“ቀልብስ” ቢያንስ ለ30 ሰከንዶች ይታይ።</string>
+    <string name="brink_a11y_system">Android · ተደራሽነት · ቅንብሮች</string>
+    <string name="brink_a11y_system_help">የጽሑፍ መጠንን፣ ማጉላትን፣ ስክሪን አንባቢዎችን እና ሌሎች ቅንብሮችን ያስተካክሉ።</string>
+    <string name="brink_a11y_time">%1$s ከ%2$s</string>
+</resources>

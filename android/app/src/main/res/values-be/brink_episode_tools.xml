@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Выберыце ўрывак стэнаграмы</string>
+    <string name="brink_use_passage">Выкарыстоўвайце выбар</string>
+    <string name="brink_passage_missing">Побач з гэтай закладкай няма прымеркаванай стэнаграмы. Адкрыйце стэнаграму выпуску або ўвядзіце цытату ўручную.</string>
+    <string name="brink_metered_paused">Прайграванне прыпынена на вымераных дадзеных</string>
+    <string name="brink_play_linked_clip">Прайграць кліп · %1$s–%2$s</string>
+</resources>

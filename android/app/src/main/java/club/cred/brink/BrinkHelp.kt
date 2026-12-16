@@ -23,7 +23,7 @@ internal object BrinkDiagnostics {
         appendLine("Brink for Android ${info?.versionName ?: "?"} (${info?.let { androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(it) } ?: 0})")
         appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         appendLine("Low-memory profile: ${BrinkDeviceProfile.from(app).constrained}")
-        appendLine("Free storage: ${(app.getExternalFilesDir(null) ?: app.filesDir).usableSpace / (1024 * 1024)} MB")
+        appendLine("Free storage: ${(app.getExternalFilesDir(null) ?: app.filesDir).brinkFreeBytes() / (1024 * 1024)} MB")
         appendLine("Network metered: ${BrinkStreamingPolicy.metered(app)}")
         appendLine()
         appendLine("Followed shows: ${state.followed.size} · Up Next: ${state.queue.size} · Playlists: ${state.playlists.size + state.smartPlaylists.size}")
@@ -87,5 +87,5 @@ internal fun BrinkHelpContent(state: BrinkState, model: BrinkViewModel) {
 
 @Composable
 internal fun BrinkPlaybackHelpSheet(state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_having_trouble_446322), onDismiss) { _ -> item { BrinkHelpContent(state, model) } }
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_having_trouble_446322), onDismiss, headerIcon = BrinkSymbols.HelpOutline) { _ -> item { BrinkHelpContent(state, model) } }
 }

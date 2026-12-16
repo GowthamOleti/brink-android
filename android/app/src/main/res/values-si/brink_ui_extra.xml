@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ගේ සුරැකි ලැයිස්තුවේ වාදනය කළ සෑම කථාංගයක්ම සංරක්ෂණය කෙරේ. නොබැඳි පිටපත් සහ පොරොත්තු පෝලිම් ඇතුළත් කිරීම් ඉවත් කෙරේ. වත්මන් කථාංගය, ප්‍රියතම, පිටු සලකුණු සහ සවන්දීමේ ඉතිහාසය තබා ගැනේ.</string>
     <string name="brink_ui_archive_selected_d70bea">තෝරාගත් ඒවා සංරක්ෂණය කරන්න</string>
     <string name="brink_ui_archived_eddc81">සංරක්ෂණය කළා</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">සීමාවට පැමිණි විට, “පසුව වාදනය” කථාංගයක් වෙනුවට එම නැවුම් කිරීමේම “ඊළඟට වාදනය” කථාංගයක් ආදේශ විය හැක. දැනටමත් ඊළඟට පෝලිමේ ඇති කථාංග පෝලිමේම පවතී.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">සීමාවේදී, ඊළඟට වාදනය කරන්න මඟින් එම නැවුම් කිරීමේම අවසානයට වාදනය කරන්න නිකුතුවක් ප්‍රතිස්ථාපනය කළ හැක. දැනටමත් ඊළඟට ලැයිස්තුවහි ඇති කථාංග පෙළේම රැඳේ.</string>
     <string name="brink_ui_audio_and_video_0b7345">ශ්‍රව්‍ය සහ දෘශ්‍ය</string>
     <string name="brink_ui_audio_only_bdba76">ශ්‍රව්‍ය පමණි</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">සැකසීම් → බාගැනීම් හි ස්වයංක්‍රීය බාගැනීම් අක්‍රියයි; මෙය ක්‍රියා කිරීමට ඒවා සක්‍රිය කරන්න.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ඔබගේ පුස්තකාලය පූරණය වන විට හෝ ප්‍රතිස්ථාපනය වන විට ස්වයංක්‍රීය පෝලිම් සැකසීම් නොලැබේ.</string>
     <string name="brink_ui_available_offline_3e5798">නොබැඳිව ලබාගත හැක</string>
-    <string name="brink_ui_best_day_16161d">හොඳම දිනය %1$s</string>
     <string name="brink_ui_black_b406fb">කළු</string>
     <string name="brink_ui_bookmark_441da1">පිටු සලකුණ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">වත්මන් ස්ථානය පිටු සලකුණු කරන්න</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">සංස්කෘතිය සහ කලා</string>
     <string name="brink_ui_current_folder_5aeab2">වත්මන් ෆෝල්ඩරය</string>
     <string name="brink_ui_cycle_playback_speed_0405db">වාදන වේගය මාරු කරන්න</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">පසුගිය දින 30 ක දෛනික සවන්දීම</string>
     <string name="brink_ui_dark_ae1ef0">අඳුරු</string>
     <string name="brink_ui_date_followed_462d1d">අනුගමනය කළ දිනය</string>
     <string name="brink_ui_days_listened_817604">සවන් දුන් දින</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">සඟවා ඇති ප්‍රසංග</string>
     <string name="brink_ui_hide_transcript_53025e">පිටපත සඟවන්න</string>
     <string name="brink_ui_ideas_interviews_6a9add">අදහස් සහ සම්මුඛ සාකච්ඡා</string>
-    <string name="brink_ui_in_total_9fdc22">මුළුමනින්ම %1$s</string>
     <string name="brink_ui_in_up_next_102205">ඊළඟට පෝලිමේ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">ඊළඟට පෝලිමේ ඇත. ඊළඟට පෝලිමෙන් ඉවත් කරන්න</string>
-    <string name="brink_ui_inactive_episodes_010081">අක්‍රිය කථාංග</string>
     <string name="brink_ui_inbox_options_2cfaa5">එන ලිපි විකල්ප</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">අනුගමනය කරන සියලු ප්‍රසංග ඇතුළත් වේ</string>
     <string name="brink_ui_intro_and_outro_32444e">හැඳින්වීම සහ අවසානය</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">වාදනය නතර විය · නැවත උත්සාහ කිරීමට වාදනය තට්ටු කරන්න</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">වාදනය කළ කථාංග “සම්පූර්ණ කළ” යටතේ ඇත.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">වාදනය කළ කථාංග “සම්පූර්ණ කළ” යටතේත්, සංරක්ෂණය කළ ඒවා “සංරක්ෂණය කළ” යටතේත් ඇත.</string>
-    <string name="brink_ui_played_episodes_fcf595">වාදනය කළ කථාංග</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">වාදකය සහ කුඩා වාදකය</string>
     <string name="brink_ui_playing_298c39">වාදනය වෙමින්</string>
     <string name="brink_ui_playing_now_885700">දැන් වාදනය වෙමින්</string>
@@ -355,10 +350,6 @@
         <item quantity="one">පරිච්ඡේදය 1ට පෙර · පරිච්ඡේද %1$d</item>
         <item quantity="other">පරිච්ඡේදය 1ට පෙර · පරිච්ඡේද %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">දින %1$d ක් සවන් දුන් · හොඳම දිනය %2$s</item>
-        <item quantity="other">දින %1$d ක් සවන් දුන් · හොඳම දිනය %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">බාගැනීම් %1$d ක් මකන්න · %2$s</item>
         <item quantity="other">බාගැනීම් %1$d ක් මකන්න · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s හි නවතම වාදනය නොකළ කථාංග %1$d නොබැඳි සවන්දීමට සුරකින්න. බාගැනීම් ඔබගේ ජංගම දත්ත සැකසීම අනුගමනය කරයි.</item>
         <item quantity="other">%2$s හි නවතම වාදනය නොකළ කථාංග %1$d නොබැඳි සවන්දීමට සුරකින්න. බාගැනීම් ඔබගේ ජංගම දත්ත සැකසීම අනුගමනය කරයි.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">පළමු %1$d තෝරන්න</item>
-        <item quantity="other">පළමු %1$d තෝරන්න</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">කථාංග %2$d න් පළමු %1$d පෙන්වයි.</item>

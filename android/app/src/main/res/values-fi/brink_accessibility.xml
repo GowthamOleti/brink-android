@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Esteettömyys</string>
+    <string name="brink_a11y_high_contrast">Lisää kontrastia</string>
+    <string name="brink_a11y_high_contrast_help">Tee tekstistä ja reunoista selkeämpiä. Käytä transkriptioissa maksimaalista kontrastia.</string>
+    <string name="brink_a11y_bold_text">Rasvasta tekstiä</string>
+    <string name="brink_a11y_bold_text_help">Käytä paksumpia kirjaimia otsikoissa, tarroissa ja tekstissä.</string>
+    <string name="brink_a11y_manual_transcript">Selaa transkriptioita manuaalisesti</string>
+    <string name="brink_a11y_manual_transcript_help">Pidä paikkaasi kuunnellessa. Valitse Seuraa toistoa, jotta käännäskäyrä kääntyy automaattisesti uudelleen.</string>
+    <string name="brink_a11y_extended_undo">Enemmän aikaa perua</string>
+    <string name="brink_a11y_extended_undo_help">Pidä peruutus saatavana vähintään 30 sekunnin ajan.</string>
+    <string name="brink_a11y_system">Androidin saavutettavuusasetukset</string>
+    <string name="brink_a11y_system_help">Säädä tekstin kokoa, suurennusta, näytönlukuohjelmia ja muita asetuksia.</string>
+    <string name="brink_a11y_time">%1$s/%2$s</string>
+</resources>

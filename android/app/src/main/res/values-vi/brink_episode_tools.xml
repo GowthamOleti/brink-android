@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Chọn đoạn ghi chép</string>
+    <string name="brink_use_passage">Sử dụng lựa chọn</string>
+    <string name="brink_passage_missing">Không có bảng ghi thời gian gần dấu trang này. Mở bản ghi tập hoặc nhập trích dẫn theo cách thủ công.</string>
+    <string name="brink_metered_paused">Phát lại bị tạm dừng trên dữ liệu được đo</string>
+    <string name="brink_play_linked_clip">Phát đoạn trích · %1$s–%2$s</string>
+</resources>

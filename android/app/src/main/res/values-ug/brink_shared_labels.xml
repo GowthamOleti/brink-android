@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">يېڭى بۆلۈم ئاگاھلاندۇرۇشى</string>
+    <string name="brink_p15_au_alerts">يېڭى بۆلۈم ئاگاھلاندۇرۇشى</string>
+    <string name="brink_p15_au_links_title">قىسىم چەكلىمىلىرى ۋە ئۇلانمىلار</string>
+    <string name="brink_p15_au_bedtime_not_now">ھازىر ئەمەس</string>
+    <string name="brink_p15_au_folder_restore">ئەسلىگە كەلتۈرۈش</string>
+    <string name="brink_p15_ex_walk_1_title">خۇش كەپسىز Brink</string>
+    <string name="brink_p15_ex_walk_3_title">باب</string>
+    <string name="brink_p15_ex_walk_next">كېيىنكىسى</string>
+    <string name="brink_p15_ex_walk_done">ئاڭلاشنى باشلاڭ</string>
+    <string name="brink_p15_ex_walk_skip">ئاتلاش</string>
+    <string name="brink_p15_ex_walk_page">%2$d بەتتىن %1$d-بەت</string>
+    <string name="brink_p15_ex_tap_details">بۆلەك تەپسىلاتلىرى</string>
+    <string name="brink_p15_ex_tap_play">قويۇش</string>
+    <string name="brink_p15_ex_tap_download">چۈشۈرۈش</string>
+    <string name="brink_p15_ex_compact">ئىخچام قىسىم كارتىلىرى</string>
+    <string name="brink_p15_ex_preview">ئالدىن كۆرۈش</string>
+    <string name="brink_p15_ex_whats_new_unread">يېڭى</string>
+    <string name="brink_p15_ex_topic_home">باش بەت</string>
+    <string name="brink_p15_ex_topic_up_next">كېيىنكى</string>
+    <string name="brink_p15_ex_topic_library">كۈتۈپخانا</string>
+    <string name="brink_p15_ex_topic_search">ئىزدەش</string>
+    <string name="brink_p15_ex_search_settings">تەڭشەك</string>
+    <string name="brink_p15_un_expanded">يېيىلغان</string>
+    <string name="brink_p15_un_collapsed">يىغىلغان</string>
+    <string name="brink_p15_un_like">ياقتۇرۇش</string>
+    <string name="brink_settings_reminders">ئەسكەرتىش</string>
+</resources>

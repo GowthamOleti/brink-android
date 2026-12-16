@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s-এর সংরক্ষিত তালিকার প্রতিটি শোনা পর্ব আর্কাইভ করুন। অফলাইন কপি এবং আপ নেক্সটের মুলতুবি এন্ট্রি সরানো হয়। বর্তমান পর্ব, পছন্দ, বুকমার্ক এবং শোনার ইতিহাস থাকে।</string>
     <string name="brink_ui_archive_selected_d70bea">নির্বাচিত আর্কাইভ করুন</string>
     <string name="brink_ui_archived_eddc81">আর্কাইভ করা</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">সীমায় পৌঁছালে, “পরেরটি চালান” একই রিফ্রেশের “পরে চালান” রিলিজ প্রতিস্থাপন করতে পারে। আপ নেক্সটে আগে থেকে থাকা পর্ব সারিতেই থাকে।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">সীমায় পৌঁছালে, এরপর চালান একই রিফ্রেশের একটি শেষে চালান রিলিজকে প্রতিস্থাপন করতে পারে। আপ নেক্সটে আগে থেকে থাকা পর্বগুলো সারিতেই থাকে।</string>
     <string name="brink_ui_audio_and_video_0b7345">অডিও এবং ভিডিও</string>
     <string name="brink_ui_audio_only_bdba76">শুধু অডিও</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">সেটিংস → ডাউনলোডে স্বয়ংক্রিয় ডাউনলোড বন্ধ আছে; এটি কাজ করতে সেগুলি চালু করুন।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">আপনার লাইব্রেরি লোড বা রিস্টোর হওয়ার সময় স্বয়ংক্রিয় সারির সেটিংস পাওয়া যায় না।</string>
     <string name="brink_ui_available_offline_3e5798">অফলাইনে উপলব্ধ</string>
-    <string name="brink_ui_best_day_16161d">সেরা দিন %1$s</string>
     <string name="brink_ui_black_b406fb">কালো</string>
     <string name="brink_ui_bookmark_441da1">বুকমার্ক</string>
     <string name="brink_ui_bookmark_current_position_1a8553">বর্তমান অবস্থান বুকমার্ক করুন</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">সংস্কৃতি ও শিল্পকলা</string>
     <string name="brink_ui_current_folder_5aeab2">বর্তমান ফোল্ডার</string>
     <string name="brink_ui_cycle_playback_speed_0405db">প্লেব্যাক গতি পরিবর্তন করুন</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">গত ৩০ দিনের দৈনিক শোনা</string>
     <string name="brink_ui_dark_ae1ef0">গাঢ়</string>
     <string name="brink_ui_date_followed_462d1d">অনুসরণের তারিখ</string>
     <string name="brink_ui_days_listened_817604">শোনার দিন</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">লুকানো শো</string>
     <string name="brink_ui_hide_transcript_53025e">ট্রান্সক্রিপ্ট লুকান</string>
     <string name="brink_ui_ideas_interviews_6a9add">ভাবনা ও সাক্ষাৎকার</string>
-    <string name="brink_ui_in_total_9fdc22">মোট %1$s</string>
     <string name="brink_ui_in_up_next_102205">আপ নেক্সটে</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">আপ নেক্সটে আছে। আপ নেক্সট থেকে সরান</string>
-    <string name="brink_ui_inactive_episodes_010081">নিষ্ক্রিয় পর্ব</string>
     <string name="brink_ui_inbox_options_2cfaa5">ইনবক্সের বিকল্প</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">সব অনুসরণ করা শো অন্তর্ভুক্ত</string>
     <string name="brink_ui_intro_and_outro_32444e">ইন্ট্রো ও আউট্রো</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">প্লেব্যাক থেমে গেছে · আবার চেষ্টা করতে চালান ট্যাপ করুন</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">শোনা পর্ব “সম্পন্ন”-এ আছে।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">শোনা পর্ব “সম্পন্ন”-এ এবং আর্কাইভ করা পর্ব “আর্কাইভ করা”-য় আছে।</string>
-    <string name="brink_ui_played_episodes_fcf595">শোনা পর্ব</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">প্লেয়ার ও মিনি-প্লেয়ার</string>
     <string name="brink_ui_playing_298c39">চলছে</string>
     <string name="brink_ui_playing_now_885700">এখন চলছে</string>
@@ -355,10 +350,6 @@
         <item quantity="one">অধ্যায় ১-এর আগে · %1$d অধ্যায়</item>
         <item quantity="other">অধ্যায় ১-এর আগে · %1$d অধ্যায়</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d দিন শোনা · সেরা দিন %2$s</item>
-        <item quantity="other">%1$d দিন শোনা · সেরা দিন %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ডাউনলোড মুছুন · %2$s</item>
         <item quantity="other">%1$d ডাউনলোড মুছুন · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s-এর সবচেয়ে নতুন %1$d না-শোনা পর্ব অফলাইনে শোনার জন্য সংরক্ষণ করুন। ডাউনলোড আপনার মোবাইল-ডেটা সেটিং অনুসরণ করে।</item>
         <item quantity="other">%2$s-এর সবচেয়ে নতুন %1$d না-শোনা পর্ব অফলাইনে শোনার জন্য সংরক্ষণ করুন। ডাউনলোড আপনার মোবাইল-ডেটা সেটিং অনুসরণ করে।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">প্রথম %1$d বেছে নিন</item>
-        <item quantity="other">প্রথম %1$d বেছে নিন</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d-এর মধ্যে প্রথম %1$d পর্ব দেখানো হচ্ছে।</item>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibility</string>
+    <string name="brink_a11y_high_contrast">Dagdagan ang contrast</string>
+    <string name="brink_a11y_high_contrast_help">Gawing mas malinaw ang teksto at mga gilid. Gamitin ang pinakamataas na contrast para sa mga transcript.</string>
+    <string name="brink_a11y_bold_text">Makapal na teksto</string>
+    <string name="brink_a11y_bold_text_help">Gumamit ng mas makakapal na titik sa mga pamagat, label at teksto.</string>
+    <string name="brink_a11y_manual_transcript">Manu-manong i-scroll ang transcript</string>
+    <string name="brink_a11y_manual_transcript_help">Panatilihin ang binabasa mo habang nakikinig. Piliin ang “Sundin ang pag-playback” para awtomatikong mag-scroll muli.</string>
+    <string name="brink_a11y_extended_undo">Mas mahabang oras para mag-undo</string>
+    <string name="brink_a11y_extended_undo_help">Ipakita ang “I-undo” nang hindi bababa sa 30 segundo.</string>
+    <string name="brink_a11y_system">Mga setting ng accessibility sa Android</string>
+    <string name="brink_a11y_system_help">Baguhin ang laki ng teksto, pag-magnify, mga screen reader at iba pang setting.</string>
+    <string name="brink_a11y_time">%1$s ng %2$s</string>
+</resources>

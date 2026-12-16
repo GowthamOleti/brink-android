@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">פתיחה</string>
+    <string name="brink_p15_open_brink_to">פתיחת Brink ב-</string>
+    <string name="brink_p15_open_brink_to_help">בחר את הדף הראשון שיוצג כש-Brink נפתח.</string>
+    <string name="brink_p15_page_inbox">תיבת הדואר</string>
+    <string name="brink_p15_page_library">ספרייה</string>
+    <string name="brink_p15_page_search">חיפוש</string>
+    <string name="brink_p15_inbox_search">חיפוש בפרקים חדשים</string>
+    <string name="brink_p15_inbox_no_matches">אין התאמות</string>
+    <string name="brink_p15_inbox_no_matches_body">נסה כותרת, תוכנית או ביטוי אחרים מתיאור של פרק.</string>
+    <string name="brink_p15_inbox_caught_up">אין חדש</string>
+    <string name="brink_p15_inbox_caught_up_body">פרקים שהוספת לתור, סיימת או העברת לארכיון יוצאים מתיבת הדואר. חפש אותם בתור השמעה, בהיסטוריית האזנה או בארכיון.</string>
+    <string name="brink_p15_inbox_check_new">בדיקת פרקים חדשים</string>
+    <string name="brink_p15_inbox_heading_tip">הקש על כותרת כדי לכווץ או להרחיב את הפרקים שלה.</string>
+    <string name="brink_p15_pill_show_first">העברה להתחלה</string>
+    <string name="brink_p15_pill_open_here">ברירת מחדל בתיבת הדואר</string>
+    <string name="brink_p15_pill_hide">הסתרת המסנן</string>
+    <string name="brink_p15_group_collapsed">מכווץ</string>
+    <string name="brink_p15_group_expanded">מורחב</string>
+    <string name="brink_p15_group_by_genre">לפי ז\'אנר</string>
+    <string name="brink_p15_group_other">אחר</string>
+    <string name="brink_p15_episodes_per_show">פרקים לכל תוכנית</string>
+    <string name="brink_p15_home_layout">פריסת מסך הבית</string>
+    <string name="brink_p15_home_standard">רגיל</string>
+    <string name="brink_p15_home_simple">פשוט</string>
+    <string name="brink_p15_home_standard_help">התחל עם הקרוסלה ועם קטעי מסך הבית שבחרת.</string>
+    <string name="brink_p15_home_simple_help">התחל עם המשך האזנה ועם תיבת הדואר.</string>
+    <string name="brink_p15_home_simple_inbox_help">פתיחה ישירה בתיבת הדואר.</string>
+    <string name="brink_p15_expected_card">שחרורים צפויים</string>
+    <string name="brink_p15_expected_card_help">הכרטיס שמראה אילו תוכניות צפויות היום. לוח הזמנים המלא נשאר בתפריט של תיבת הדואר.</string>
+    <string name="brink_p15_carousel_source">מה יוצג בקרוסלה</string>
+    <string name="brink_p15_carousel_cards">כרטיסים</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">כרטיס %d</item>
+        <item quantity="two">%d כרטיסים</item>
+        <item quantity="other">%d כרטיסים</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">פרקים חדשים</string>
+    <string name="brink_p15_carousel_starred">מהתוכניות המסומנות בכוכב</string>
+    <string name="brink_p15_carousel_new_help">כל מה שחדש מתוכניות שאתה עוקב אחריהן.</string>
+    <string name="brink_p15_carousel_up_next_help">הפרקים שהוספת לתור, לפי סדר ההשמעה.</string>
+    <string name="brink_p15_carousel_starred_help">פרקים חדשים מהתוכניות שאתה מאזין להן הכי הרבה.</string>
+    <string name="brink_p15_carousel_empty_new">אין כרגע שום דבר חדש</string>
+    <string name="brink_p15_carousel_empty_new_body">עקוב אחרי תוכנית והפרקים החדשים שלה יופיעו כאן, מוכנים להשמעה.</string>
+    <string name="brink_p15_carousel_empty_up_next">עדיין אין שום דבר בתור</string>
+    <string name="brink_p15_carousel_empty_up_next_body">הוסף פרק לתור והוא יסתדר כאן.</string>
+    <string name="brink_p15_carousel_empty_starred">עדיין אין מועדפים</string>
+    <string name="brink_p15_carousel_empty_starred_body">האזן לתוכנית במשך זמן מה, והפרקים החדשים שלה יובילו את הקרוסלה הזו.</string>
+    <string name="brink_p15_carousel_show_new">הצגת פרקים חדשים</string>
+    <string name="brink_p15_auto_added_up_next">נוסף אוטומטית לתור השמעה</string>
+    <string name="brink_p15_releases_stale">ייתכן שהשחרורים לא מעודכנים</string>
+    <string name="brink_p15_releases_stale_body">עודכן לאחרונה %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">החלקה מלאה שמאלה</string>
+    <string name="brink_p15_show_limits">מגבלות לתוכניות</string>
+    <string name="brink_p15_show_limits_help">קבע לתוכנית מספר פרקים משלה ליום.</string>
+    <string name="brink_p15_search_followed_shows">חיפוש בתוכניות שבמעקב</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">לתוכנית %d יש מגבלה משלה</item>
+        <item quantity="two">ל-%d תוכניות יש מגבלה משלהן</item>
+        <item quantity="other">ל-%d תוכניות יש מגבלה משלהן</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">החלקה מלאה מפעילה את הפעולה החיצונית ביותר. החלקה ימינה מוסיפה את הפרק לתור; החלקה שמאלה מעבירה אותו לארכיון או מסמנת אותו כמושמע.</string>
+    <string name="brink_p15_your_schedule">לוח הזמנים שלך</string>
+    <string name="brink_p15_good_morning">בוקר טוב</string>
+    <string name="brink_p15_good_afternoon">צהריים טובים</string>
+    <string name="brink_p15_good_evening">ערב טוב</string>
+    <string name="brink_p15_tomorrow">מחר</string>
+    <string name="brink_p15_next_hour">השעה הקרובה</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">השעה הקרובה (%d)</item>
+        <item quantity="two">%d השעות הקרובות</item>
+        <item quantity="other">%d השעות הקרובות</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">יש לך היום פרק %1$d שיוצא — %2$d כבר יצא ו-%3$d צפוי ב%4$s.</item>
+        <item quantity="two">יש לך היום %1$d פרקים שיוצאים — %2$d כבר יצאו ו-%3$d צפויים ב%4$s.</item>
+        <item quantity="other">יש לך היום %1$d פרקים שיוצאים — %2$d כבר יצאו ו-%3$d צפויים ב%4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">יש לך היום פרק %1$d שיוצא — %2$d כבר יצא ו-%3$d עדיין צפוי.</item>
+        <item quantity="two">יש לך היום %1$d פרקים שיוצאים — %2$d כבר יצאו ו-%3$d עדיין צפויים.</item>
+        <item quantity="other">יש לך היום %1$d פרקים שיוצאים — %2$d כבר יצאו ו-%3$d עדיין צפויים.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">יש לך פרק %1$d שצפוי היום — עוד לא יצא, צפוי ב%2$s.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים היום — אף אחד עוד לא יצא, כולם צפויים ב%2$s.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים היום — אף אחד עוד לא יצא, כולם צפויים ב%2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">יש לך פרק %1$d שצפוי היום — עוד לא יצא.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים היום — אף אחד עוד לא יצא.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים היום — אף אחד עוד לא יצא.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">הפרק שלך שצפוי היום (%1$d) כבר יצא.</item>
+        <item quantity="two">כל %1$d הפרקים שצפויים היום כבר יצאו.</item>
+        <item quantity="other">כל %1$d הפרקים שצפויים היום כבר יצאו.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">יש לך פרק %1$d שצפוי מחר, בסביבות %2$s.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים מחר, החל מבסביבות %2$s.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים מחר, החל מבסביבות %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">יש לך פרק %1$d שצפוי מחר.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים מחר.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים מחר.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">יש לך פרק %1$d שצפוי ב%2$s, בסביבות %3$s.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים ב%2$s, החל מבסביבות %3$s.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים ב%2$s, החל מבסביבות %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">יש לך פרק %1$d שצפוי ב%2$s.</item>
+        <item quantity="two">יש לך %1$d פרקים שצפויים ב%2$s.</item>
+        <item quantity="other">יש לך %1$d פרקים שצפויים ב%2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">עכשיו · %1$s</string>
+    <string name="brink_p15_delayed">באיחור</string>
+    <string name="brink_p15_new_daily">פרקים חדשים מדי יום</string>
+    <string name="brink_p15_usually_drops">יוצא בדרך כלל ב%1$s</string>
+    <string name="brink_p15_surprise_drop">שחרור מפתיע</string>
+    <string name="brink_p15_back_after">חזרה אחרי %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ו-%2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">יום %d</item>
+        <item quantity="two">%d ימים</item>
+        <item quantity="other">%d ימים</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">חודש %d</item>
+        <item quantity="two">%d חודשים</item>
+        <item quantity="other">%d חודשים</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">שנה %d</item>
+        <item quantity="two">%d שנים</item>
+        <item quantity="other">%d שנים</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">אין שום דבר צפוי</string>
+    <string name="brink_p15_nothing_expected_on">אף תוכנית שאתה עוקב אחריה לא יוצאת בדרך כלל ב%1$s.</string>
+    <string name="brink_p15_cadence_daily">יומי</string>
+    <string name="brink_p15_cadence_every">כל %1$s</string>
+    <string name="brink_p15_cadence_weekly">שבועי</string>
+    <string name="brink_p15_cadence_biweekly">דו-שבועי</string>
+    <string name="brink_p15_cadence_monthly">חודשי</string>
+    <string name="brink_p15_cadence_occasional">מדי פעם</string>
+    <string name="brink_p15_mark_as_played">סימון כמושמע</string>
+    <string name="brink_p15_mark_at_the_end">בסוף</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">נותרו %d דק\'</item>
+        <item quantity="two">נותרו %d דק\'</item>
+        <item quantity="other">נותרו %d דק\'</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">השלמה כשנותרה דקה %d, כדי שקטעי סיום לא ישאירו את הפרק לא גמור. השהיה אף פעם לא נחשבת. בפרקים של פחות מ-10 דקות, השמעה של 90%% נחשבת.</item>
+        <item quantity="two">השלמה כשנותרו %d דקות, כדי שקטעי סיום לא ישאירו את הפרק לא גמור. השהיה אף פעם לא נחשבת. בפרקים של פחות מ-10 דקות, השמעה של 90%% נחשבת.</item>
+        <item quantity="other">השלמה כשנותרו %d דקות, כדי שקטעי סיום לא ישאירו את הפרק לא גמור. השהיה אף פעם לא נחשבת. בפרקים של פחות מ-10 דקות, השמעה של 90%% נחשבת.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">השלמה רק בסוף ממש.</string>
+    <string name="brink_p15_rewind_on_resume">הרצה לאחור בחידוש</string>
+    <string name="brink_p15_rewind_on_resume_help">השמעה חוזרת של קטע שמע קצר אחרי שהיית רחוק, כדי שתוכל להיזכר בהקשר.</string>
+    <string name="brink_p15_rewind_amounts_footer">משך ההשמעה החוזרת תלוי בזמן שההשמעה הייתה מושהית.</string>
+    <string name="brink_p15_rewind_right_away">מיד</string>
+    <string name="brink_p15_rewind_after_30_minutes">אחרי 30 דקות</string>
+    <string name="brink_p15_rewind_more_than_a_day">יותר מ-24 שעות</string>
+    <string name="brink_p15_rewind_none">ללא</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">שנייה %d</item>
+        <item quantity="two">%d שניות</item>
+        <item quantity="other">%d שניות</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">דקה %d</item>
+        <item quantity="two">%d דקות</item>
+        <item quantity="other">%d דקות</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">הצגת הנגן המלא כשמתחילים פרק חדש ב-Brink.</string>
+    <string name="brink_p15_bookmarks">סימניות</string>
+    <string name="brink_p15_one_tap_bookmark">סימנייה בהקשה אחת</string>
+    <string name="brink_p15_one_tap_bookmark_help">שמירת סימנייה מיד כשמקישים על \"סימנייה\" בנגן. גע בלחצן והחזק כדי להוסיף הערה.</string>
+    <string name="brink_p15_bookmark_chime">צליל סימנייה</string>
+    <string name="brink_p15_bookmark_chime_help">השמעת צליל קצר בכל פעם שסימנייה נשמרת.</string>
+    <string name="brink_p15_bookmark_saved">הסימנייה נשמרה</string>
+    <string name="brink_p15_bookmark_with_note">הוספת סימנייה עם הערה</string>
+    <string name="brink_p15_download_upcoming">הורדת הפרקים הבאים</string>
+    <string name="brink_p15_no_upcoming_downloads">אין פרקים קרובים שצריך להוריד.</string>
+    <string name="brink_p15_mark_up_next_played">סימון תור ההשמעה כמושמע</string>
+    <string name="brink_p15_mark_up_next_played_title">לסמן את תור ההשמעה כמושמע?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">פרק %d שממתין יסומן כמושמע ויצא מתור ההשמעה. אפשר לשחזר את הסדר מהיסטוריית תור השמעה.</item>
+        <item quantity="two">%d פרקים שממתינים יסומנו כמושמעים ויצאו מתור ההשמעה. אפשר לשחזר את הסדר מהיסטוריית תור השמעה.</item>
+        <item quantity="other">%d פרקים שממתינים יסומנו כמושמעים ויצאו מתור ההשמעה. אפשר לשחזר את הסדר מהיסטוריית תור השמעה.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">סימון הכול כמושמע</string>
+    <string name="brink_p15_queue_at_speed">%1$s · במהירות %2$s</string>
+    <string name="brink_p15_history_search">חיפוש פרקים ותוכניות</string>
+    <string name="brink_p15_history_all">הכול</string>
+    <string name="brink_p15_history_in_progress">בהאזנה</string>
+    <string name="brink_p15_history_played">הושמעו</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">מיון</string>
+    <string name="brink_p15_history_sort_recent">האחרונים קודם</string>
+    <string name="brink_p15_history_sort_oldest">הישנים קודם</string>
+    <string name="brink_p15_history_sort_show">שם התוכנית</string>
+    <string name="brink_p15_history_sort_length">אורך הפרק</string>
+    <string name="brink_p15_history_this_week">מוקדם יותר השבוע</string>
+    <string name="brink_p15_history_this_month">החודש</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% הושמעו</string>
+    <string name="brink_p15_history_none_in_progress">אין פרקים בהאזנה</string>
+    <string name="brink_p15_history_none_played">אין פרקים שהושמעו</string>
+    <string name="brink_p15_history_show_all">הצגת הכול</string>
+    <string name="brink_p15_history_remove_selected">הסרה מההיסטוריה</string>
+    <string name="brink_p15_history_remove_detail">מיקומים שמורים, סימוני השמעה ונתוני האזנה נשארים.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">להסיר פרק %d מההיסטוריה?</item>
+        <item quantity="two">להסיר %d פרקים מההיסטוריה?</item>
+        <item quantity="other">להסיר %d פרקים מההיסטוריה?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">הסרת פרק %d</item>
+        <item quantity="two">הסרת %d פרקים</item>
+        <item quantity="other">הסרת %d פרקים</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">פעילות אחרונה</string>
+    <string name="brink_p15_stats_share">שיתוף הנתונים</string>
+    <string name="brink_p15_privacy_permissions">הרשאות Brink בהגדרות Android</string>
+    <string name="brink_p15_privacy_permissions_detail">התראות, אחסון וגישה אחרת</string>
+    <string name="brink_p15_privacy_how_title">איך Brink מטפל בנתונים</string>
+    <string name="brink_p15_privacy_no_tracking">ללא מעקב בין אפליקציות</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink לא עוקב אחריך באפליקציות או באתרים של חברות אחרות.</string>
+</resources>

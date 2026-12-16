@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s-ийн хадгалсан каталог дахь тоглуулсан анги бүрийг архивлана. Офлайн хуулбар болон хүлээгдэж буй дарааллын бичлэгийг устгана. Одоогийн анги, таалагдсан, хавчуурга болон сонсголтын түүхийг хадгална.</string>
     <string name="brink_ui_archive_selected_d70bea">Сонгосныг архивлах</string>
     <string name="brink_ui_archived_eddc81">Архивласан</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Хязгаарт хүрэхэд Дараа нь тоглуулах нь ижил шинэчлэлтийн Дараа тоглуулах гарчийг орлуулж болно. Дараагийнх дахь ангиуд дараалалд хэвээр үлдэнэ.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Хязгаарт хүрэхэд “Дараагийнхаар тоглуулах” нь ижил шинэчлэлийн “Сүүлийнхээр тоглуулах” нийтлэлийг орлож болно. Дараагийнхад аль хэдийн байгаа ангиуд дараалалд үлдэнэ.</string>
     <string name="brink_ui_audio_and_video_0b7345">Аудио ба видео</string>
     <string name="brink_ui_audio_only_bdba76">Зөвхөн аудио</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Автомат татан авалт Тохиргоо → Татан авалт хэсэгт унтраалттай байна; ажиллуулахын тулд асаана уу.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Таны номын сан ачаалж эсвэл сэргээж байх үед автомат дарааллын тохиргоо боломжгүй.</string>
     <string name="brink_ui_available_offline_3e5798">Офлайнаар боломжтой</string>
-    <string name="brink_ui_best_day_16161d">Хамгийн сайн өдөр %1$s</string>
     <string name="brink_ui_black_b406fb">Хар</string>
     <string name="brink_ui_bookmark_441da1">Хавчуурга</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Одоогийн байрлалыг хавчуурга болгох</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Соёл ба урлаг</string>
     <string name="brink_ui_current_folder_5aeab2">Одоогийн хавтас</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Тоглуулах хурдыг солих</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Сүүлийн 30 хоногийн өдөр тутмын сонсолт</string>
     <string name="brink_ui_dark_ae1ef0">Бараан</string>
     <string name="brink_ui_date_followed_462d1d">Дагасан огноо</string>
     <string name="brink_ui_days_listened_817604">Сонссон өдрүүд</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Нуусан нэвтрүүлгүүд</string>
     <string name="brink_ui_hide_transcript_53025e">Транскриптийг нуух</string>
     <string name="brink_ui_ideas_interviews_6a9add">Санаа ба ярилцлага</string>
-    <string name="brink_ui_in_total_9fdc22">Нийт %1$s</string>
     <string name="brink_ui_in_up_next_102205">Дараагийнх дотор</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Дараагийнх дотор. Дараагийнхаас хасах</string>
-    <string name="brink_ui_inactive_episodes_010081">Идэвхгүй ангиуд</string>
     <string name="brink_ui_inbox_options_2cfaa5">Ирсэний сонголтууд</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Дагсан бүх нэвтрүүлэг багтана</string>
     <string name="brink_ui_intro_and_outro_32444e">Оршил ба төгсгөл</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Тоглуулалт зогссон · дахин оролдохын тулд тоглуулахыг товшино уу</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Тоглуулсан ангиуд Дууссан хэсэгт байна.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Тоглуулсан ангиуд Дууссан хэсэгт, архивласан нь Архивласан хэсэгт байна.</string>
-    <string name="brink_ui_played_episodes_fcf595">Тоглуулсан ангиуд</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Тоглуулагч ба мини тоглуулагч</string>
     <string name="brink_ui_playing_298c39">Тоглуулж байна</string>
     <string name="brink_ui_playing_now_885700">Одоо тоглуулж байна</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1-р бүлгээс өмнө · %1$d бүлэг</item>
         <item quantity="other">1-р бүлгээс өмнө · %1$d бүлэг</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d өдөр сонссон · хамгийн сайн өдөр %2$s</item>
-        <item quantity="other">%1$d өдөр сонссон · хамгийн сайн өдөр %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d татан авалтыг устгах · %2$s</item>
         <item quantity="other">%1$d татан авалтыг устгах · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s-ийн хамгийн сүүлийн тоглуулаагүй %1$d ангийг офлайнаар сонсохоор хадгална. Татан авалт таны мобайл датаны тохиргоог дагана.</item>
         <item quantity="other">%2$s-ийн хамгийн сүүлийн тоглуулаагүй %1$d ангийг офлайнаар сонсохоор хадгална. Татан авалт таны мобайл датаны тохиргоог дагана.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Эхний %1$d-ийг сонгох</item>
-        <item quantity="other">Эхний %1$d-ийг сонгох</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Нийт %2$d ангийн эхний %1$d-ийг харуулж байна.</item>

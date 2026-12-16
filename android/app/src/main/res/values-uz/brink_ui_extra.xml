@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s shousining saqlangan katalogidagi barcha ijro etilgan epizodlarni arxivlash. Oflayn nusxalar va navbatdagi kutilayotgan yozuvlar o‘chiriladi. Joriy epizod, yoqtirganlar, xatcho‘plar va tinglash tarixi saqlanadi.</string>
     <string name="brink_ui_archive_selected_d70bea">Tanlanganlarni arxivlash</string>
     <string name="brink_ui_archived_eddc81">Arxivlangan</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Chegaraga yetganda «Keyingisini ijro etish» o‘sha yangilanishdagi «Keyinroq ijro etish» chiqarilishini almashtirishi mumkin. Keyingida turgan epizodlar navbatda qoladi.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Limitga yetganda “Keyingi boʻlib ijro etish” shu yangilanishdagi “Oxirgi boʻlib ijro etish” chiqarilishining oʻrnini olishi mumkin. Keyingida allaqachon bor epizodlar navbatda qoladi.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio va video</string>
     <string name="brink_ui_audio_only_bdba76">Faqat audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Avtomatik yuklab olish Sozlamalar → Yuklashlar bo‘limida o‘chiq; bu ishlashi uchun uni yoqing.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Kutubxona yuklanayotganda yoki tiklanayotganda avtomatik navbat sozlamalari mavjud emas.</string>
     <string name="brink_ui_available_offline_3e5798">Oflayn mavjud</string>
-    <string name="brink_ui_best_day_16161d">Eng yaxshi kun: %1$s</string>
     <string name="brink_ui_black_b406fb">Qora</string>
     <string name="brink_ui_bookmark_441da1">Xatcho‘p</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Joriy o‘rinni xatcho‘plash</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Madaniyat va san’at</string>
     <string name="brink_ui_current_folder_5aeab2">Joriy jild</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Ijro tezligini almashtirish</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">So‘nggi 30 kunlik kunlik tinglash</string>
     <string name="brink_ui_dark_ae1ef0">Qorong‘i</string>
     <string name="brink_ui_date_followed_462d1d">Kuzatilgan sana</string>
     <string name="brink_ui_days_listened_817604">Tinglangan kunlar</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Yashirilgan shoular</string>
     <string name="brink_ui_hide_transcript_53025e">Transkriptsiyani yashirish</string>
     <string name="brink_ui_ideas_interviews_6a9add">G‘oyalar va intervyular</string>
-    <string name="brink_ui_in_total_9fdc22">Jami %1$s</string>
     <string name="brink_ui_in_up_next_102205">Keyingida</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Keyingida. Keyingidan olib tashlash</string>
-    <string name="brink_ui_inactive_episodes_010081">Nofaol epizodlar</string>
     <string name="brink_ui_inbox_options_2cfaa5">Kiruvchi quti parametrlari</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Kuzatilayotgan barcha shoularni o‘z ichiga oladi</string>
     <string name="brink_ui_intro_and_outro_32444e">Kirish va yakun</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ijro to‘xtadi · qayta urinish uchun ijro tugmasini bosing</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Ijro etilgan epizodlar «Tugallangan» bo‘limida.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Ijro etilgan epizodlar «Tugallangan» bo‘limida, arxivlanganlari «Arxivlangan» bo‘limida.</string>
-    <string name="brink_ui_played_episodes_fcf595">Ijro etilgan epizodlar</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Pleyer va mini-pleyer</string>
     <string name="brink_ui_playing_298c39">Ijro etilmoqda</string>
     <string name="brink_ui_playing_now_885700">Hozir ijro etilmoqda</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Birinchi bobdan oldin · %1$d bob</item>
         <item quantity="other">Birinchi bobdan oldin · %1$d bob</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d kun tinglandi · eng yaxshi kun: %2$s</item>
-        <item quantity="other">%1$d kun tinglandi · eng yaxshi kun: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d yuklashni o‘chirish · %2$s</item>
         <item quantity="other">%1$d yuklashni o‘chirish · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s shousining eng yangi %1$d ijro etilmagan epizodini oflayn tinglash uchun saqlang. Yuklab olishlar mobil internet sozlamasiga bo‘ysunadi.</item>
         <item quantity="other">%2$s shousining eng yangi %1$d ijro etilmagan epizodini oflayn tinglash uchun saqlang. Yuklab olishlar mobil internet sozlamasiga bo‘ysunadi.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Dastlabki %1$d tasini tanlash</item>
-        <item quantity="other">Dastlabki %1$d tasini tanlash</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d epizoddan dastlabki %1$d tasi ko‘rsatilmoqda.</item>

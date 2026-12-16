@@ -19,7 +19,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -94,15 +93,17 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
     val elapsed = rememberChapterElapsed(episode, state, timeline)
     var sheet by remember(episode.id) { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
+    val skipped = if (state.chaptersEpisodeId == episode.id) state.skippedChapters else emptySet()
+    val (previousTarget, nextTarget) = remember(timeline, progress.index, skipped) { timeline.stepTargets(progress.index, skipped) }
     val untitledChapter = stringResource(R.string.brink_ui_chapter_6c2961, progress.index + 1)
     val title = progress.current?.title?.ifBlank { untitledChapter } ?: episode.title
     val loading = state.chaptersEpisodeId != episode.id || state.chaptersLoading
     val error = state.chaptersError.takeIf { state.chaptersEpisodeId == episode.id }
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-        ChapterArrow(previous = true, enabled = state.connected && progress.previous != null,
-            progress = elapsed, chapter = progress.previous, colors = colors) {
-            progress.previous?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
+        ChapterArrow(previous = true, enabled = state.connected && previousTarget != null,
+            progress = elapsed, chapter = previousTarget, colors = colors) {
+            previousTarget?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
         // Read here, not inside semantics, so playback ticks never re-run a detached button's semantics (see BrinkUpNext).
         val chapterState = if (progress.current != null) stringResource(R.string.brink_ui_chapter_of_b771d8, progress.index + 1, timeline.chapters.size)
@@ -124,9 +125,9 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
                     textAlign = TextAlign.Center)
             }
         }
-        ChapterArrow(previous = false, enabled = state.connected && progress.next != null,
-            progress = elapsed, chapter = progress.next, colors = colors) {
-            progress.next?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
+        ChapterArrow(previous = false, enabled = state.connected && nextTarget != null,
+            progress = elapsed, chapter = nextTarget, colors = colors) {
+            nextTarget?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
     }
     if (sheet) BrinkPlayerChapterSheet(episode, state, model, onDismiss = { sheet = false })
@@ -164,12 +165,13 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
     val error = state.chaptersError.takeIf { state.chaptersEpisodeId == episode.id }
     val scope = rememberCoroutineScope()
     val feedback = LocalBrinkFeedback.current
-    val height = LocalConfiguration.current.screenHeightDp.dp * .8f
+    val height = brinkWindowSizeDp().height.dp * .8f
     var adUndo by remember(episode.id) { mutableStateOf<String?>(null) }
     var adBusy by remember(episode.id) { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(adUndo) {
         if (adUndo != null) {
-            kotlinx.coroutines.delay(10_000)
+            kotlinx.coroutines.delay(BrinkAssistiveTiming.undoWindowMs(context, 10_000) - 500)
             adUndo = null
         }
     }
@@ -187,7 +189,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
     BrinkSheet(onDismiss, tonalElevation = 0.dp) { dismiss ->
         Column(Modifier.fillMaxWidth().heightIn(max = height)) {
-            BrinkSheetHeader(stringResource(R.string.brink_ui_chapters_983137), dismiss)
+            BrinkSheetHeader(stringResource(R.string.brink_ui_chapters_983137), dismiss, headerIcon = BrinkSymbols.ViewList)
             Text(if (state.chaptersEpisodeId == episode.id && state.skippedChapters.isNotEmpty())
                 stringResource(R.string.brink_ui_skipped_clear_a_checkbox_to_skip_a_chapt_06db6d, state.skippedChapters.size)
                 else stringResource(R.string.brink_ui_clear_a_checkbox_to_skip_a_chapter_while_e3a5a8),
@@ -246,7 +248,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                 if (!loading && error == null && timeline.chapters.isEmpty()) item(key = "empty") {
                     EmptyCollection(stringResource(R.string.brink_ui_no_chapters_provided_1d1580),
                         stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f),
-                        Icons.Default.Segment, compact = true)
+                        icon = Icons.Default.Segment, compact = true)
                 }
                 itemsIndexed(timeline.chapters, key = { _, chapter -> chapter.startMs }) { index, chapter ->
                     val chapterTitle = chapter.title.ifBlank { stringResource(R.string.brink_ui_chapter_6c2961, index + 1) }

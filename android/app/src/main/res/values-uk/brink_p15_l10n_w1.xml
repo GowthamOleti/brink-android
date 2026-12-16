@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Запуск</string>
+    <string name="brink_p15_open_brink_to">Відкривати Brink на</string>
+    <string name="brink_p15_open_brink_to_help">Виберіть сторінку, яку ви бачите першою під час відкриття Brink.</string>
+    <string name="brink_p15_page_inbox">Вхідні</string>
+    <string name="brink_p15_page_library">Медіатека</string>
+    <string name="brink_p15_page_search">Пошук</string>
+    <string name="brink_p15_inbox_search">Пошук нових епізодів</string>
+    <string name="brink_p15_inbox_no_matches">Нічого не знайдено</string>
+    <string name="brink_p15_inbox_no_matches_body">Спробуйте іншу назву, подкаст або фразу з опису епізоду.</string>
+    <string name="brink_p15_inbox_caught_up">Ви все прослухали</string>
+    <string name="brink_p15_inbox_caught_up_body">Епізоди, які ви додали в чергу, дослухали або архівували, зникають із «Вхідних». Шукайте їх у черзі, історії прослуховування або архіві.</string>
+    <string name="brink_p15_inbox_check_new">Перевірити нові епізоди</string>
+    <string name="brink_p15_inbox_heading_tip">Торкніться заголовка, щоб згорнути або розгорнути його епізоди.</string>
+    <string name="brink_p15_pill_show_first">Перемістити на початок</string>
+    <string name="brink_p15_pill_open_here">Зробити основним у «Вхідних»</string>
+    <string name="brink_p15_pill_hide">Приховати фільтр</string>
+    <string name="brink_p15_group_collapsed">Згорнуто</string>
+    <string name="brink_p15_group_expanded">Розгорнуто</string>
+    <string name="brink_p15_group_by_genre">За жанрами</string>
+    <string name="brink_p15_group_other">Інше</string>
+    <string name="brink_p15_episodes_per_show">Епізодів на подкаст</string>
+    <string name="brink_p15_home_layout">Вигляд головної</string>
+    <string name="brink_p15_home_standard">Стандартний</string>
+    <string name="brink_p15_home_simple">Простий</string>
+    <string name="brink_p15_home_standard_help">Спершу карусель і вибрані вами розділи головної.</string>
+    <string name="brink_p15_home_simple_help">Спершу «Продовжити прослуховування» і ваші «Вхідні».</string>
+    <string name="brink_p15_home_simple_inbox_help">Одразу відкривати ваші «Вхідні».</string>
+    <string name="brink_p15_expected_card">Очікувані випуски</string>
+    <string name="brink_p15_expected_card_help">Картка з подкастами, які мають вийти сьогодні. Повний розклад залишається в меню «Вхідних».</string>
+    <string name="brink_p15_carousel_source">Показувати в каруселі</string>
+    <string name="brink_p15_carousel_cards">Картки</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d картка</item>
+        <item quantity="few">%d картки</item>
+        <item quantity="many">%d карток</item>
+        <item quantity="other">%d картки</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Нові епізоди</string>
+    <string name="brink_p15_carousel_starred">З улюблених подкастів</string>
+    <string name="brink_p15_carousel_new_help">Усе нове з подкастів, на які ви підписані.</string>
+    <string name="brink_p15_carousel_up_next_help">Епізоди з вашої черги в порядку відтворення.</string>
+    <string name="brink_p15_carousel_starred_help">Нові епізоди подкастів, які ви слухаєте найчастіше.</string>
+    <string name="brink_p15_carousel_empty_new">Поки нічого нового</string>
+    <string name="brink_p15_carousel_empty_new_body">Підпишіться на подкаст, і його нові епізоди з’являться тут, готові до відтворення.</string>
+    <string name="brink_p15_carousel_empty_up_next">Черга поки порожня</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Додайте епізод у чергу, і він з’явиться тут.</string>
+    <string name="brink_p15_carousel_empty_starred">Улюблених поки немає</string>
+    <string name="brink_p15_carousel_empty_starred_body">Послухайте подкаст якийсь час, і його нові епізоди будуть першими в цій каруселі.</string>
+    <string name="brink_p15_carousel_show_new">Показати нові епізоди</string>
+    <string name="brink_p15_auto_added_up_next">Автоматично додано в чергу</string>
+    <string name="brink_p15_releases_stale">Дані про випуски можуть бути застарілими</string>
+    <string name="brink_p15_releases_stale_body">Останнє оновлення: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Повний свайп ліворуч</string>
+    <string name="brink_p15_show_limits">Ліміти подкастів</string>
+    <string name="brink_p15_show_limits_help">Задайте подкасту власну кількість епізодів на день.</string>
+    <string name="brink_p15_search_followed_shows">Пошук у підписках</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Власний ліміт має %d подкаст</item>
+        <item quantity="few">Власний ліміт мають %d подкасти</item>
+        <item quantity="many">Власний ліміт мають %d подкастів</item>
+        <item quantity="other">Власний ліміт мають %d подкасту</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Повний свайп виконує крайню дію. Свайп праворуч додає епізод у чергу, свайп ліворуч архівує його або позначає прослуханим.</string>
+    <string name="brink_p15_your_schedule">Ваш розклад</string>
+    <string name="brink_p15_good_morning">Доброго ранку</string>
+    <string name="brink_p15_good_afternoon">Добрий день</string>
+    <string name="brink_p15_good_evening">Добрий вечір</string>
+    <string name="brink_p15_tomorrow">Завтра</string>
+    <string name="brink_p15_next_hour">найближчої години</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">найближчої %d години</item>
+        <item quantity="few">найближчих %d годин</item>
+        <item quantity="many">найближчих %d годин</item>
+        <item quantity="other">найближчих %d години</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Сьогодні у вас виходить %1$d епізод: уже вийшло — %2$d, очікується протягом %4$s — %3$d.</item>
+        <item quantity="few">Сьогодні у вас виходять %1$d епізоди: уже вийшло — %2$d, очікується протягом %4$s — %3$d.</item>
+        <item quantity="many">Сьогодні у вас виходить %1$d епізодів: уже вийшло — %2$d, очікується протягом %4$s — %3$d.</item>
+        <item quantity="other">Сьогодні у вас виходить %1$d епізоду: уже вийшло — %2$d, очікується протягом %4$s — %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Сьогодні у вас виходить %1$d епізод: уже вийшло — %2$d, ще очікується — %3$d.</item>
+        <item quantity="few">Сьогодні у вас виходять %1$d епізоди: уже вийшло — %2$d, ще очікується — %3$d.</item>
+        <item quantity="many">Сьогодні у вас виходить %1$d епізодів: уже вийшло — %2$d, ще очікується — %3$d.</item>
+        <item quantity="other">Сьогодні у вас виходить %1$d епізоду: уже вийшло — %2$d, ще очікується — %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Сьогодні у вас очікується %1$d епізод — поки нічого не вийшло, очікується протягом %2$s.</item>
+        <item quantity="few">Сьогодні у вас очікуються %1$d епізоди — поки нічого не вийшло, усі очікуються протягом %2$s.</item>
+        <item quantity="many">Сьогодні у вас очікується %1$d епізодів — поки нічого не вийшло, усі очікуються протягом %2$s.</item>
+        <item quantity="other">Сьогодні у вас очікується %1$d епізоду — поки нічого не вийшло, усі очікуються протягом %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Сьогодні у вас очікується %1$d епізод — поки нічого не вийшло.</item>
+        <item quantity="few">Сьогодні у вас очікуються %1$d епізоди — поки нічого не вийшло.</item>
+        <item quantity="many">Сьогодні у вас очікується %1$d епізодів — поки нічого не вийшло.</item>
+        <item quantity="other">Сьогодні у вас очікується %1$d епізоду — поки нічого не вийшло.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Очікуваний сьогодні %1$d епізод уже вийшов.</item>
+        <item quantity="few">Усі %1$d епізоди, очікувані сьогодні, уже вийшли.</item>
+        <item quantity="many">Усі %1$d епізодів, очікуваних сьогодні, уже вийшли.</item>
+        <item quantity="other">Усі %1$d епізоду, очікувані сьогодні, уже вийшли.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Завтра у вас очікується %1$d епізод, близько %2$s.</item>
+        <item quantity="few">Завтра у вас очікуються %1$d епізоди, перший — близько %2$s.</item>
+        <item quantity="many">Завтра у вас очікується %1$d епізодів, перший — близько %2$s.</item>
+        <item quantity="other">Завтра у вас очікується %1$d епізоду, перший — близько %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Завтра у вас очікується %1$d епізод.</item>
+        <item quantity="few">Завтра у вас очікуються %1$d епізоди.</item>
+        <item quantity="many">Завтра у вас очікується %1$d епізодів.</item>
+        <item quantity="other">Завтра у вас очікується %1$d епізоду.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">У вас очікується %1$d епізод (%2$s), близько %3$s.</item>
+        <item quantity="few">У вас очікуються %1$d епізоди (%2$s), перший — близько %3$s.</item>
+        <item quantity="many">У вас очікується %1$d епізодів (%2$s), перший — близько %3$s.</item>
+        <item quantity="other">У вас очікується %1$d епізоду (%2$s), перший — близько %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">У вас очікується %1$d епізод (%2$s).</item>
+        <item quantity="few">У вас очікуються %1$d епізоди (%2$s).</item>
+        <item quantity="many">У вас очікується %1$d епізодів (%2$s).</item>
+        <item quantity="other">У вас очікується %1$d епізоду (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Зараз · %1$s</string>
+    <string name="brink_p15_delayed">Затримується</string>
+    <string name="brink_p15_new_daily">Нові епізоди щодня</string>
+    <string name="brink_p15_usually_drops">Зазвичай виходить: %1$s</string>
+    <string name="brink_p15_surprise_drop">Позаплановий випуск</string>
+    <string name="brink_p15_back_after">Знову виходить після перерви в %1$s</string>
+    <string name="brink_p15_span_pair">%1$s і %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дні</item>
+        <item quantity="many">%d днів</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d місяць</item>
+        <item quantity="few">%d місяці</item>
+        <item quantity="many">%d місяців</item>
+        <item quantity="other">%d місяця</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d рік</item>
+        <item quantity="few">%d роки</item>
+        <item quantity="many">%d років</item>
+        <item quantity="other">%d року</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Нічого не очікується</string>
+    <string name="brink_p15_nothing_expected_on">Жоден із ваших подкастів зазвичай не виходить цього дня (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Щодня</string>
+    <string name="brink_p15_cadence_every">Щотижня: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Щотижня</string>
+    <string name="brink_p15_cadence_biweekly">Раз на два тижні</string>
+    <string name="brink_p15_cadence_monthly">Щомісяця</string>
+    <string name="brink_p15_cadence_occasional">Час від часу</string>
+    <string name="brink_p15_mark_as_played">Позначати прослуханим</string>
+    <string name="brink_p15_mark_at_the_end">У самому кінці</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Залишилася %d хв</item>
+        <item quantity="few">Залишилося %d хв</item>
+        <item quantity="many">Залишилося %d хв</item>
+        <item quantity="other">Залишилося %d хв</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Епізод вважається прослуханим, коли залишається %d хвилина, щоб фінальні титри не залишали його недослуханим. Пауза не враховується. Якщо епізод коротший за 10 хвилин, достатньо прослухати 90%%.</item>
+        <item quantity="few">Епізод вважається прослуханим, коли залишається %d хвилини, щоб фінальні титри не залишали його недослуханим. Пауза не враховується. Якщо епізод коротший за 10 хвилин, достатньо прослухати 90%%.</item>
+        <item quantity="many">Епізод вважається прослуханим, коли залишається %d хвилин, щоб фінальні титри не залишали його недослуханим. Пауза не враховується. Якщо епізод коротший за 10 хвилин, достатньо прослухати 90%%.</item>
+        <item quantity="other">Епізод вважається прослуханим, коли залишається %d хвилини, щоб фінальні титри не залишали його недослуханим. Пауза не враховується. Якщо епізод коротший за 10 хвилин, достатньо прослухати 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Епізод вважається прослуханим лише в самому кінці.</string>
+    <string name="brink_p15_rewind_on_resume">Перемотування під час продовження</string>
+    <string name="brink_p15_rewind_on_resume_help">Повторювати трохи аудіо після перерви, щоб ви пригадали контекст.</string>
+    <string name="brink_p15_rewind_amounts_footer">Тривалість повтору залежить від того, як довго тривала пауза.</string>
+    <string name="brink_p15_rewind_right_away">Одразу</string>
+    <string name="brink_p15_rewind_after_30_minutes">Через 30 хвилин</string>
+    <string name="brink_p15_rewind_more_than_a_day">Понад 24 години</string>
+    <string name="brink_p15_rewind_none">Немає</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунди</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d хвилина</item>
+        <item quantity="few">%d хвилини</item>
+        <item quantity="many">%d хвилин</item>
+        <item quantity="other">%d хвилини</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Відкривати повноекранний плеєр, коли ви запускаєте новий епізод у Brink.</string>
+    <string name="brink_p15_bookmarks">Закладки</string>
+    <string name="brink_p15_one_tap_bookmark">Закладка одним дотиком</string>
+    <string name="brink_p15_one_tap_bookmark_help">Зберігати закладку одразу, коли ви торкаєтеся кнопки «Закладка» в плеєрі. Торкніться й утримуйте кнопку, щоб додати нотатку.</string>
+    <string name="brink_p15_bookmark_chime">Звук закладки</string>
+    <string name="brink_p15_bookmark_chime_help">Відтворювати короткий звук щоразу, коли зберігається закладка.</string>
+    <string name="brink_p15_bookmark_saved">Закладку збережено</string>
+    <string name="brink_p15_bookmark_with_note">Додати закладку з нотаткою</string>
+    <string name="brink_p15_download_upcoming">Завантажити епізоди з черги</string>
+    <string name="brink_p15_no_upcoming_downloads">У черзі немає епізодів, які потрібно завантажити.</string>
+    <string name="brink_p15_mark_up_next_played">Позначити чергу прослуханою</string>
+    <string name="brink_p15_mark_up_next_played_title">Позначити чергу прослуханою?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d епізод у черзі буде позначено прослуханим і вилучено з черги. Порядок можна відновити з історії черги.</item>
+        <item quantity="few">%d епізоди в черзі буде позначено прослуханими й вилучено з черги. Порядок можна відновити з історії черги.</item>
+        <item quantity="many">%d епізодів у черзі буде позначено прослуханими й вилучено з черги. Порядок можна відновити з історії черги.</item>
+        <item quantity="other">%d епізоду в черзі буде позначено прослуханими й вилучено з черги. Порядок можна відновити з історії черги.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Позначити всі прослуханими</string>
+    <string name="brink_p15_queue_at_speed">%1$s · на швидкості %2$s</string>
+    <string name="brink_p15_history_search">Пошук епізодів і подкастів</string>
+    <string name="brink_p15_history_all">Усі</string>
+    <string name="brink_p15_history_in_progress">Розпочаті</string>
+    <string name="brink_p15_history_played">Прослухані</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Сортування</string>
+    <string name="brink_p15_history_sort_recent">Спочатку нові</string>
+    <string name="brink_p15_history_sort_oldest">Спочатку старі</string>
+    <string name="brink_p15_history_sort_show">Назва подкасту</string>
+    <string name="brink_p15_history_sort_length">Тривалість епізоду</string>
+    <string name="brink_p15_history_this_week">Раніше цього тижня</string>
+    <string name="brink_p15_history_this_month">Цього місяця</string>
+    <string name="brink_p15_history_percent_listened">Прослухано %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Немає розпочатих епізодів</string>
+    <string name="brink_p15_history_none_played">Немає прослуханих епізодів</string>
+    <string name="brink_p15_history_show_all">Показати всі</string>
+    <string name="brink_p15_history_remove_selected">Видалити з історії</string>
+    <string name="brink_p15_history_remove_detail">Збережені позиції, позначки про прослуховування й статистика залишаться.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Видалити %d епізод з історії?</item>
+        <item quantity="few">Видалити %d епізоди з історії?</item>
+        <item quantity="many">Видалити %d епізодів з історії?</item>
+        <item quantity="other">Видалити %d епізоду з історії?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Видалити %d епізод</item>
+        <item quantity="few">Видалити %d епізоди</item>
+        <item quantity="many">Видалити %d епізодів</item>
+        <item quantity="other">Видалити %d епізоду</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Нещодавня активність</string>
+    <string name="brink_p15_stats_share">Поділитися статистикою</string>
+    <string name="brink_p15_privacy_permissions">Дозволи Brink у налаштуваннях Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Сповіщення, сховище та інший доступ</string>
+    <string name="brink_p15_privacy_how_title">Як Brink поводиться з даними</string>
+    <string name="brink_p15_privacy_no_tracking">Без стеження між програмами</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink не стежить за вами в програмах і на сайтах інших компаній.</string>
+</resources>

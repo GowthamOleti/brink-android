@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">D\'alèrtas d\'episòdis novèls</string>
+    <string name="brink_p15_au_alerts">D\'alèrtas d\'episòdis novèls</string>
+    <string name="brink_p15_au_links_title">Limits d’episòdis e ligams</string>
+    <string name="brink_p15_au_bedtime_not_now">pas ara</string>
+    <string name="brink_p15_au_folder_restore">Restaurar</string>
+    <string name="brink_p15_ex_walk_1_title">Benvenguda a Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Capítols</string>
+    <string name="brink_p15_ex_walk_next">Seguent</string>
+    <string name="brink_p15_ex_walk_done">Començatz d\'escotar</string>
+    <string name="brink_p15_ex_walk_skip">Passar</string>
+    <string name="brink_p15_ex_walk_page">Pagina %1$d sus %2$d</string>
+    <string name="brink_p15_ex_tap_details">Detalhs de l\'episòdi</string>
+    <string name="brink_p15_ex_tap_play">Legir</string>
+    <string name="brink_p15_ex_tap_download">Descargar</string>
+    <string name="brink_p15_ex_compact">Cartas d’episòdi compactas</string>
+    <string name="brink_p15_ex_preview">Apercebut</string>
+    <string name="brink_p15_ex_whats_new_unread">Novèl</string>
+    <string name="brink_p15_ex_topic_home">Acuèlh</string>
+    <string name="brink_p15_ex_topic_up_next">Seguent</string>
+    <string name="brink_p15_ex_topic_library">Bibliotèca</string>
+    <string name="brink_p15_ex_search_settings">Paramètres</string>
+    <string name="brink_p15_un_expanded">Desplegat</string>
+    <string name="brink_p15_un_collapsed">Plegat</string>
+    <string name="brink_p15_un_like">Agradar</string>
+    <string name="brink_settings_reminders">Rapèls d\'escota</string>
+</resources>

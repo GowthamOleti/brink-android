@@ -1,5 +1,7 @@
 package club.cred.brink.wear
 
+import club.cred.brink.BrinkQueueDelta
+import club.cred.brink.BrinkLinkedPrivacy
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
@@ -23,6 +25,13 @@ internal data class WatchSyncBatch(val cursor: Long, val mutations: JSONArray)
 internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(context, "watch-podcasts.db", null, 1) {
     private val changes = MutableStateFlow(0L)
     val revision = changes.asStateFlow()
+    private val queueChanges = MutableStateFlow(0L)
+    val queueRevision = queueChanges.asStateFlow()
+    private val remoteChanges = MutableStateFlow(0L)
+    val remoteHistory = remoteChanges.asStateFlow()
+
+    fun remotePosition(id: String): WatchPosition? = entity(readableDatabase, "history", id)
+        ?.takeIf { it.device.isNotEmpty() && !it.deleted }?.value?.let(::position)
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("""
@@ -86,7 +95,8 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
 
     fun episode(id: String): WatchPodcastEpisode? {
         val db = readableDatabase
-        return entity(db, "history", id)?.let { WatchPodcastEpisode.fromWire(it.value) } ?: db.rawQuery(
+        return entity(db, "queued", id.removePrefix("resume:"))?.let { WatchPodcastEpisode.fromWire(it.value) }
+            ?: entity(db, "history", id)?.let { WatchPodcastEpisode.fromWire(it.value) } ?: db.rawQuery(
             "SELECT value FROM episode_pins WHERE id=? UNION ALL SELECT value FROM episode_cache WHERE id=? LIMIT 1", arrayOf(id, id),
         ).use { if (it.moveToFirst()) WatchPodcastEpisode.fromWire(JSONObject(it.getString(0))) else null }
     }
@@ -98,6 +108,12 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
         arrayOf((BrinkWatchCatalog.PAGE_SIZE + 1).toString(), offset.toString()),
     ).use { rows -> rows.read { val json = JSONObject(getString(0)); WatchPodcastEpisode.fromWire(json)?.let { WatchContinue(it, position(json)) } } }
 
+    /** A single indexed history page bounds work on Home, including after a large sync. */
+    fun recentUnfinished(currentId: String?): WatchContinue? = listening(0).firstOrNull {
+        it.episode.id != currentId && it.position.resumeMs > 0 &&
+            (it.episode.durationMs <= 0 || it.position.resumeMs < it.episode.durationMs)
+    }
+
     fun record(id: String, positionMs: Long, completed: Boolean, now: Long) = write(publish = true) {
         val old = entity(this, "history", id)
         if (old != null && old.stamp >= now) return@write
@@ -105,6 +121,72 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
         val ms = (if (completed && positionMs == 0L) episode.durationMs else positionMs).coerceIn(0L, 31_536_000_000L)
         if (old != null && position(old.value) == WatchPosition(ms, completed)) return@write
         edit(this, "history", id, episode.wire(ms, completed), deleted = false, now = now)
+    }
+
+    private fun order(db: SQLiteDatabase, name: String): MutableList<String> {
+        val ids = setting(db, name)?.let(::JSONArray) ?: return mutableListOf()
+        return MutableList(ids.length(), ids::getString)
+    }
+
+    fun sharedQueue(offset: Int = 0): List<WatchPodcastEpisode> {
+        val db = readableDatabase
+        return order(db, "queue").asSequence().drop(offset).take(BrinkWatchCatalog.PAGE_SIZE + 1)
+            .mapNotNull { entity(db, "queued", it)?.value?.let(WatchPodcastEpisode::fromWire) }.toList()
+    }
+
+    fun queued(id: String) = id.removePrefix("resume:") in order(readableDatabase, "queue")
+
+    fun editQueue(episode: WatchPodcastEpisode, after: String): Boolean = write(publish = true) {
+        require(after in setOf("first", "last", "remove"))
+        if (!BrinkLinkedPrivacy.canShareFeed(episode.podcast.feed) || !BrinkLinkedPrivacy.canShareMedia(episode.audio))
+            return@write false
+        val key = BrinkQueueDelta.key(episode.audio)
+        val ids = order(this, "queue")
+        if (after == "remove" && key !in ids) return@write false
+        val wire = episode.wire(0, false).apply { remove("kind"); remove("completed"); remove("positionMs") }
+        val change = BrinkQueueDelta.edit(key, after, wire.takeUnless { key in ids })
+        val previous = ids.toList()
+        BrinkQueueDelta.apply(ids, change)
+        if (ids == previous) return@write false
+        val mutation = UUID.randomUUID().toString()
+        val stamp = System.currentTimeMillis()
+        put(this, "queued", key, wire, stamp, mutation, "", false)
+        // Multiple edits of the same episode must keep their original order and retry identity.
+        enqueue(this, "queue", "item:$key", change, false, stamp, mutation)
+        setSetting(this, "queue", JSONArray(ids).toString())
+        true
+    }.also { if (it) queueChanges.update { version -> version + 1 } }
+
+    private fun receiveQueue(db: SQLiteDatabase, rows: JSONArray) {
+        var server: MutableList<String>? = null
+        for (index in 0 until rows.length()) {
+            val row = rows.getJSONObject(index)
+            val edit = BrinkQueueDelta.read(row) ?: continue
+            val key = edit.getString("key")
+            val mutation = row.getString("mutationID")
+            db.delete("outbox", "kind='queue' AND mutation=?", arrayOf(mutation))
+            val episode = edit.optJSONObject("episode")
+            if (episode != null) {
+                if (WatchPodcastEpisode.fromWire(episode) == null) continue
+                put(db, "queued", key, episode, 0, mutation, "", false)
+            }
+            val ids = server ?: order(db, "serverQueue").also { server = it }
+            BrinkQueueDelta.apply(ids, edit)
+        }
+        val ids = server ?: return
+        setSetting(db, "serverQueue", JSONArray(ids).toString())
+        db.rawQuery("SELECT body FROM outbox WHERE kind='queue' ORDER BY rowid", null).use { pending ->
+            while (pending.moveToNext()) BrinkQueueDelta.apply(ids, JSONObject(pending.getString(0)).getJSONObject("payload"))
+        }
+        val keep = ids.toHashSet()
+        val touched = (0 until rows.length()).mapNotNull { index ->
+            val row = rows.getJSONObject(index)
+            if (row.optString("entityType") == "queue") row.optJSONObject("payload")?.optString("key") else null
+        }
+        (order(db, "queue") + touched).distinct().filterNot { it in keep }.forEach {
+            db.delete("entities", "kind='queued' AND id=?", arrayOf(it))
+        }
+        setSetting(db, "queue", JSONArray(ids).toString())
     }
 
     fun bindAccount(id: String): Boolean = write {
@@ -123,12 +205,15 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
         if (old == null) return@write
         // A newly linked library gets live items, never another scope's deletions.
         delete("outbox", null, null)
+        delete("entities", "kind='queued'", null)
+        delete("settings", "key IN ('queue','serverQueue')", null)
         setSetting(this, "seed", "")
+        queueChanges.update { it + 1 }
     }
 
     fun batch(): WatchSyncBatch = write {
         setting(this, "seed")?.let { after ->
-            rawQuery("""SELECT kind,id,value,stamp FROM entities WHERE deleted=0 AND (kind || ':' || id)>?
+            rawQuery("""SELECT kind,id,value,stamp FROM entities WHERE deleted=0 AND kind!='queued' AND (kind || ':' || id)>?
                 ORDER BY kind,id LIMIT ?""", arrayOf(after, SEED_LIMIT.toString())).use { rows ->
                 var last: String? = null
                 while (rows.moveToNext()) {
@@ -149,19 +234,30 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
 
     fun apply(scope: String, requested: WatchSyncBatch, reply: JSONObject) {
         val rows = reply.getJSONArray("changes")
+        var historyChanged = false
+        var queueChanged = false
         write(publish = rows.length() > 0) {
             check(setting(this, "scope") == scope)
             val cursor = reply.getLong("cursor")
             check(cursor >= requested.cursor && requested.cursor == (setting(this, "cursor")?.toLongOrNull() ?: 0L))
-            for (index in 0 until rows.length()) applyChange(this, rows.getJSONObject(index))
+            for (index in 0 until rows.length()) {
+                val row = rows.getJSONObject(index)
+                applyChange(this, row)
+                if (row.optString("entityType") == "history") historyChanged = true
+                if (row.optString("entityType") == "queue") queueChanged = true
+            }
+            receiveQueue(this, rows)
             for (index in 0 until requested.mutations.length()) {
                 val mutation = requested.mutations.getJSONObject(index)
+                if (mutation.getString("entityType") == "queue") continue // wait for the ordered echo
                 // A concurrent local edit has a different UUID and remains queued.
                 delete("outbox", "kind=? AND id=? AND mutation=?", arrayOf(mutation.getString("entityType"),
                     mutation.getString("entityID"), mutation.getString("id")))
             }
             setSetting(this, "cursor", cursor.toString())
         }
+        if (queueChanged) queueChanges.update { it + 1 }
+        if (historyChanged) remoteChanges.update { it + 1 }
     }
 
     fun pending(): Boolean = readableDatabase.rawQuery("SELECT 1 FROM outbox LIMIT 1", null).use { it.moveToFirst() } ||
@@ -211,7 +307,7 @@ internal class BrinkWatchCatalogStore(context: Context) : SQLiteOpenHelper(conte
             .put("clientModifiedAt", Instant.ofEpochMilli(stamp).toString()).put("payload", value)
             .put("operation", if (deleted) "delete" else "upsert")
         val conflict = if (keepExisting) "IGNORE" else "REPLACE"
-        db.execSQL("INSERT OR $conflict INTO outbox VALUES(?,?,?,?)", arrayOf(kind, id, mutation, body.toString()))
+        db.execSQL("INSERT OR $conflict INTO outbox VALUES(?,?,?,?)", arrayOf(kind, if (kind == "queue") mutation else id, mutation, body.toString()))
     }
 
     private fun cache(db: SQLiteDatabase, episode: WatchPodcastEpisode, rank: Int, stamp: Long) {

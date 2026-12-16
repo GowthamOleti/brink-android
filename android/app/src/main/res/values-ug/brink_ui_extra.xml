@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s نىڭ ساقلانغان مۇندەرىجىسىدىكى قويۇلغان بارلىق بۆلەكلەرنى ئارخىپلاش. ئوفلاين نۇسخىلار ۋە ساقلاش ئۇچۇرلىرى چىقىرىۋېتىلىدۇ. نۆۋەتتىكى بۆلەك، ياقتۇرغانلار، خەتكۈچلەر ۋە ئاڭلاش تارىخى ساقلىنىدۇ.</string>
     <string name="brink_ui_archive_selected_d70bea">تاللانغاننى ئارخىپلاش</string>
     <string name="brink_ui_archived_eddc81">ئارخىپلانغان</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">چەككە يەتكەندە «كېيىنكىنى قويۇش» ئوخشاش يېڭىلانغان «كېيىن قويۇش» بۆلىكىنى ئالماشتۇرالايدۇ. «كېيىنكى» دىكى بۆلەكلەر ساقلىنىدۇ.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">چەككە يەتكەندە، «كېيىنكى قىلىپ قويۇش» ئوخشاش يېڭىلاشتىكى «ئاخىرىدا قويۇش» تارقىتىشنىڭ ئورنىنى ئالالايدۇ. كېيىنكىدە ئاللىبۇرۇن بار قىسىملار ئۆچىرەتتە قالىدۇ.</string>
     <string name="brink_ui_audio_and_video_0b7345">ئۈن ۋە سىن</string>
     <string name="brink_ui_audio_only_bdba76">پەقەت ئۈن</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ئاپتوماتىك چۈشۈرۈش تەڭشەك → چۈشۈرۈش دە تاقاقلىق؛ بۇنىڭ ئىشلىشى ئۈچۈن ئۇنى ئېچىڭ.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">كۈتۈپخانا يۈكلىنىۋاتقاندا ياكى ئەسلىگە كەلتۈرۈلۈۋاتقاندا ئاپتوماتىك ساقلاش تەڭشەكلىرى ئىشلەتكىلى بولمايدۇ.</string>
     <string name="brink_ui_available_offline_3e5798">ئوفلاين ئىشلەتكىلى بولىدۇ</string>
-    <string name="brink_ui_best_day_16161d">ئەڭ ياخشى كۈن: %1$s</string>
     <string name="brink_ui_black_b406fb">قارا</string>
     <string name="brink_ui_bookmark_441da1">خەتكۈچ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">نۆۋەتتىكى ئورۇنغا خەتكۈچ قويۇش</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">مەدەنىيەت ۋە سەنئەت</string>
     <string name="brink_ui_current_folder_5aeab2">نۆۋەتتىكى قىسقۇچ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">قويۇش سۈرئىتىنى ئالماشتۇرۇش</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ئاخىرقى 30 كۈندىكى كۈندىلىك ئاڭلاش</string>
     <string name="brink_ui_dark_ae1ef0">قاراڭغۇ</string>
     <string name="brink_ui_date_followed_462d1d">ئەگەشكەن چېسلا</string>
     <string name="brink_ui_days_listened_817604">ئاڭلىغان كۈنلەر</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">يوشۇرۇلغان پروگراممىلار</string>
     <string name="brink_ui_hide_transcript_53025e">ترانسكرىپسىيەنى يوشۇرۇش</string>
     <string name="brink_ui_ideas_interviews_6a9add">ئىدىيە ۋە زىيارەتلەر</string>
-    <string name="brink_ui_in_total_9fdc22">جەمئىي %1$s</string>
     <string name="brink_ui_in_up_next_102205">كېيىنكىدە</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">كېيىنكىدە. كېيىنكىدىن چىقىرىۋېتىش</string>
-    <string name="brink_ui_inactive_episodes_010081">ئاكتىپ بولمىغان بۆلەكلەر</string>
     <string name="brink_ui_inbox_options_2cfaa5">خەت ساندۇقى تاللانمىلىرى</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ئەگەشكەن بارلىق پروگراممىلارنى ئۆز ئىچىگە ئالىدۇ</string>
     <string name="brink_ui_intro_and_outro_32444e">كىرىش ۋە خاتىمە</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">قويۇش توختىدى · قايتا سىناش ئۈچۈن قويۇشنى چېكىڭ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">قويۇلغان بۆلەكلەر «تامامالانغان» ئاستىدا.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">قويۇلغان بۆلەكلەر «تامامالانغان» ئاستىدا، ئارخىپلانغانلىرى «ئارخىپلانغان» ئاستىدا.</string>
-    <string name="brink_ui_played_episodes_fcf595">قويۇلغان بۆلەكلەر</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">قويغۇچ ۋە كىچىك قويغۇچ</string>
     <string name="brink_ui_playing_298c39">قويۇلۇۋاتىدۇ</string>
     <string name="brink_ui_playing_now_885700">ھازىر قويۇلۇۋاتىدۇ</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1-بۆلۈمدىن بۇرۇن · %1$d بۆلۈم</item>
         <item quantity="other">1-بۆلۈمدىن بۇرۇن · %1$d بۆلۈم</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d كۈن ئاڭلاندى · ئەڭ ياخشى كۈن: %2$s</item>
-        <item quantity="other">%1$d كۈن ئاڭلاندى · ئەڭ ياخشى كۈن: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d چۈشۈرۈشنى ئۆچۈرۈش · %2$s</item>
         <item quantity="other">%1$d چۈشۈرۈشنى ئۆچۈرۈش · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s نىڭ ئەڭ يېڭى %1$d قويۇلمىغان بۆلىكىنى ئوفلاين ئاڭلاش ئۈچۈن ساقلاڭ. چۈشۈرۈشلەر كۆچمە سانلىق مەلۇمات تەڭشىكىگە بويسۇنىدۇ.</item>
         <item quantity="other">%2$s نىڭ ئەڭ يېڭى %1$d قويۇلمىغان بۆلىكىنى ئوفلاين ئاڭلاش ئۈچۈن ساقلاڭ. چۈشۈرۈشلەر كۆچمە سانلىق مەلۇمات تەڭشىكىگە بويسۇنىدۇ.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">ئالدىنقى %1$d نى تاللاش</item>
-        <item quantity="other">ئالدىنقى %1$d نى تاللاش</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d بۆلەكنىڭ ئالدىنقى %1$d ى كۆرسىتىلىۋاتىدۇ.</item>

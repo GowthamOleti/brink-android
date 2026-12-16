@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Kveikt er á Stokka alltaf biðröð. Næsti þáttur er valinn af handahófi.</string>
+    <string name="brink_p12_after_up_next_list">Eftir biðröð: halda áfram með listann sem þú byrjaðir á</string>
+    <string name="brink_p12_after_up_next_show">Eftir biðröð: spila sjálfkrafa úr þessu hlaðvarpi ef hægt er</string>
+    <string name="brink_p12_after_up_next_stops">Eftir biðröð: spilun stöðvast</string>
+    <string name="brink_p12_up_next_settings">Stillingar biðraðar</string>
+    <string name="brink_p12_shuffle_order_once">Stokka röðina einu sinni</string>
+    <string name="brink_p12_auto_added">Bætt við sjálfkrafa</string>
+    <string name="brink_p12_manually_queued">Sett í biðröð handvirkt</string>
+    <string name="brink_p12_not_downloaded">Ekki sótt</string>
+    <string name="brink_p12_playlist_save_limit">Vistaðu allt að 1.000 þætti á spilunarlista.</string>
+    <string name="brink_p12_unliked">Hætt að líka við</string>
+    <string name="brink_p12_manage_playlists">Stjórna spilunarlistum</string>
+    <string name="brink_p12_manage_playlists_hint">Ýttu á spilunarlista til að bæta þessum þætti við. Ýttu á merktan spilunarlista til að fjarlægja hann.</string>
+    <string name="brink_p12_removed_from_playlist">Fjarlægt úr %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Engar breytingar vistaðar. Athugaðu hvort þátturinn sé tiltækur og hvort pláss sé á spilunarlistanum.</string>
+    <string name="brink_p12_playlist_play_title">Hvernig á að spila þennan spilunarlista?</string>
+    <string name="brink_p12_playlist_play_body">Spila næst og Spila síðast bæta aðeins við þáttum sem vantar og halda núverandi biðröð. Að skipta út byrjar spilun strax og fjarlægir %1$s. Fyrri biðröðin þín er vistuð í ferli biðraðar.</string>
+    <string name="brink_p12_replace_and_play">Skipta út biðröð og spila</string>
+    <string name="brink_p12_playlist_type">Gerð spilunarlista</string>
+    <string name="brink_p12_playlist_type_manual">Handvirkur</string>
+    <string name="brink_p12_playlist_type_smart">Snjall</string>
+    <string name="brink_p12_smart_rule_guide">Veldu reglu til að bæta samsvarandi þáttum við sjálfkrafa.</string>
+    <string name="brink_p12_smart_footer">Samsvarandi þættir birtast sjálfkrafa.</string>
+    <string name="brink_p12_manual_footer">Veldu þætti sjálf/ur úr valmynd hvaða þáttar sem er.</string>
+    <string name="brink_p12_create_smart_playlist">Búa til snjallspilunarlista</string>
+    <string name="brink_p12_filters_daily_limit">Síur og dagleg mörk</string>
+    <string name="brink_p12_custom_filters_daily_limit">Sérsniðnar síur og dagleg mörk</string>
+    <string name="brink_p12_auto_add_front">Nýir þættir fara fremst í biðröðina.</string>
+    <string name="brink_p12_auto_add_end">Nýir þættir fara aftast í biðröðina.</string>
+    <string name="brink_p12_auto_add_starts_newest">Þegar kveikt er á þessu er byrjað á nýjasta tiltæka þættinum og svo bætt við þáttum sem koma út síðar.</string>
+    <string name="brink_p12_episode_filters">Þáttasíur</string>
+    <string name="brink_p12_any_length">Hvaða lengd sem er</string>
+    <string name="brink_p12_unknown_length_passes">Þættir af óþekktri lengd komast í gegnum lengdarsíurnar.</string>
+    <string name="brink_p12_minimum_length">Lágmarkslengd</string>
+    <string name="brink_p12_maximum_length">Hámarkslengd</string>
+    <string name="brink_p12_episode_title">Heiti þáttar</string>
+    <string name="brink_p12_title_includes">Heiti inniheldur</string>
+    <string name="brink_p12_title_excludes">Heiti inniheldur ekki</string>
+    <string name="brink_p12_any_of_these_words">Eitthvert þessara orða</string>
+    <string name="brink_p12_none_of_these_words">Ekkert þessara orða</string>
+    <string name="brink_p12_daily_queue_limit">Dagleg mörk biðraðar</string>
+    <string name="brink_p12_daily_limit_footer">Telur sjálfvirkar viðbætur úr þessu hlaðvarpi á þessu tæki. Að spila eða fjarlægja þátt losar ekki pláss. Endurstillist á miðnætti.</string>
+    <string name="brink_p12_filters_future_only">Breytingar gilda um þætti sem koma út síðar. Þáttum sem þegar var sleppt verður ekki bætt við aftur.</string>
+    <string name="brink_p12_reset_filters">Endurstilla síur</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d mín.</item>
+        <item quantity="other">%d mín.</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d á dag</item>
+        <item quantity="other">%d á dag</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Sótt sjálfkrafa</string>
+    <string name="brink_p12_download_settings">Stillingar niðurhals</string>
+    <string name="brink_p12_library_search_catalog">Leitaðu í hlaðvarpaskránni með sömu orðum.</string>
+    <string name="brink_p12_search_all_podcasts">Leita í öllum hlaðvörpum</string>
+    <string name="brink_p12_search_your_library">Leita í safninu þínu</string>
+    <string name="brink_p12_following_status">Fylgist með. %1$s</string>
+    <string name="brink_p12_alerts_on">Kveikt er á tilkynningum um nýja þætti.</string>
+    <string name="brink_p12_alerts_off">Slökkt er á tilkynningum um nýja þætti.</string>
+    <string name="brink_p12_alerts_allow">Leyfðu tilkynningar til að fá tilkynningar um nýja þætti.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Svefnteljari stilltur á %d mínútu</item>
+        <item quantity="other">Svefnteljari stilltur á %d mínútur</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Svefnteljari stilltur á lok %d þátta</item>
+        <item quantity="other">Svefnteljari stilltur á lok %d þátta</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Svefnteljari stilltur á lok %d kafla</item>
+        <item quantity="other">Svefnteljari stilltur á lok %d kafla</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Svefnteljari framlengdur um %d mínútu</item>
+        <item quantity="other">Svefnteljari framlengdur um %d mínútur</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Slökkt á svefnteljara</string>
+    <string name="brink_p12_now_playing_label">Í spilun: %1$s, úr %2$s</string>
+    <string name="brink_p12_open_full_player">opna spilarann í fullri stærð</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Fært í sæti %1$d af %2$d</item>
+        <item quantity="other">Fært í sæti %1$d af %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">af YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Hámarksfjöldi þátta í biðröð</string>
+    <string name="brink_podcast_settings_archive_help">Setja óvirka í geymslu telur tímann síðan þáttur var síðast spilaður, sóttur eða skannaður. Halda nýjustu setur eldri þætti umfram þann fjölda í geymslu en heldur núverandi þætti, biðröðinni og bókamerkjum.</string>
+    <string name="brink_p12_sleep_set_this_episode">Svefnteljari stilltur á lok þessa þáttar</string>
+    <string name="brink_p12_sleep_set_this_chapter">Svefnteljari stilltur á lok þessa kafla</string>
+</resources>

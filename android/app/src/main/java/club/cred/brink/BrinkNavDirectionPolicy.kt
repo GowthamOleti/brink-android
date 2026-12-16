@@ -1,5 +1,18 @@
 package club.cred.brink
 
+/** Declaration order is visual order. IDs stay stable for saved navigation and shortcuts. */
+internal enum class BrinkTab(val id: Int, val label: String) {
+    Inbox(0, "Inbox"), UpNext(1, "Up Next"), Playlists(5, "Playlists"),
+    Library(2, "Library"), Search(3, "Search"), Profile(4, "Profile");
+
+    val route = "tab:$id"
+
+    companion object {
+        val primary = entries.filterNot { it == Profile }
+        fun fromId(id: Int): BrinkTab? = entries.firstOrNull { it.id == id }
+    }
+}
+
 /** Navigation direction follows the visited ancestor path, independently of retained page UI state. */
 internal enum class BrinkNavDirection(val logicalSign: Int) { Forward(1), Back(-1), None(0) }
 internal data class BrinkNavDestination(val route: String, val direction: BrinkNavDirection)
@@ -36,11 +49,12 @@ internal class BrinkNavDirectionPolicy(initialRoute: String? = null) {
         return direction
     }
     internal fun snapshot(): List<String> = history.toList()
-    private fun tabIndex(route: String): Int? = route.takeIf { it.startsWith("tab:") }?.removePrefix("tab:")?.toIntOrNull()
+    private fun tabIndex(route: String): Int? = route.takeIf { it.startsWith("tab:") }
+        ?.removePrefix("tab:")?.toIntOrNull()?.let { BrinkTab.fromId(it)?.ordinal ?: it }
     private fun depth(route: String): Int = when {
         route.startsWith("tab:") -> 0
         route.startsWith("collection:") || route == "profile" -> 1
-        route.startsWith("show:") || route == "settings" -> 2
+        route.startsWith("show:") || route == "settings" || route == "schedule" -> 2
         else -> 3
     }
 }

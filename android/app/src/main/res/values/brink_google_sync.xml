@@ -37,8 +37,6 @@
     <string name="brink_link_unavailable">Brink couldn’t check your library link. Try again when you’re online.</string>
     <string name="brink_link_disconnect">Disconnect library link</string>
     <string name="brink_link_disconnect_detail">Android and iPhone will stop sharing changes. Your saved libraries and backups stay available.</string>
-    <string name="brink_link_apple_account">Apple Account</string>
     <string name="brink_link_apple_signed_in">Signed in with Apple</string>
-    <string name="brink_link_checking_apple">Checking Apple sign-in…</string>
     <string name="brink_link_verify_apple">Check Apple sign-in</string>
 </resources>

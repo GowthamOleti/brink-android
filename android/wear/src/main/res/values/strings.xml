@@ -39,7 +39,7 @@
     <string name="brink_watch_downloads">Downloads</string>
     <string name="brink_watch_manage_download">Manage download</string>
     <string name="brink_watch_download_full">Watch storage is full. Remove a saved episode to free up space.</string>
-    <string name="brink_watch_saved_count">%1$d of %2$d saved</string>
+    <string name="brink_watch_saved_count">Saved: %1$d/%2$d</string>
     <string name="brink_watch_previous_page">Previous page</string>
     <string name="brink_watch_next_page">Next page</string>
     <string name="brink_watch_stream_error">Playback stopped. Check your connection, then press Play to retry.</string>
@@ -89,4 +89,5 @@
     <string name="brink_watch_cancel_download">Cancel download</string>
     <string name="brink_watch_mark_played">Mark played on watch</string>
     <string name="brink_watch_mark_unplayed">Mark unplayed on watch</string>
+    <string name="brink_watch_play_here">Play here</string>
 </resources>

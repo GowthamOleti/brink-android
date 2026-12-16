@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">„Google“ bibliotekos sinchronizavimas šiame versijoje nepasiekiamas.</string>
+    <string name="brink_car_sync_description">Norėdami sinchronizuoti podcast\'us, grojaraščius ir klausymo eigą, naudokite tą pačią „Google“ paskyrą kaip ir telefone.</string>
+    <string name="brink_car_opml_link">HTTPS nuoroda į OPML failą</string>
+    <string name="brink_car_section_sync">Bibliotekos sinchronizavimas</string>
+    <string name="brink_car_library_load_failed">Jūsų bibliotekos nepavyko atidaryti. Uždarykite nustatymus ir bandykite dar kartą.</string>
+    <string name="brink_car_search_no_results">Nė viena tinklalaidė neatitinka „%1$s“.</string>
+    <string name="brink_car_search_prompt">Ieškokite tinklalaidės, kurią norite stebėti.</string>
+    <string name="brink_car_refresh_episodes">Atnaujinkite epizodus</string>
+    <string name="brink_car_library_empty">Dar nestebite jokių tinklalaidžių. Pridėkite keletą, tada naršykite juos medijos ekrane.</string>
+    <string name="brink_car_speed">Greitis</string>
+    <string name="brink_car_trim_silence_detail">Sutrumpina kalbos pauzes</string>
+    <string name="brink_car_volume_boost">Garso padidinimas</string>
+    <string name="brink_car_volume_boost_detail">Garsesni balsai virš kelio triukšmo</string>
+    <string name="brink_car_show_played">Rodyti rodomus epizodus</string>
+    <string name="brink_car_show_played_detail">Įtraukite paleistas serijas naršydami podcast\'ą</string>
+    <string name="brink_car_metered_downloads">Parsisiųsti per mobiliuosius duomenis</string>
+    <string name="brink_car_metered_downloads_detail">Išjungta serija toliau atsisiunčiama į „Wi-Fi“.</string>
+    <string name="brink_car_downloads_note">Atsisiųstos serijos rodomos medijos ekrano skiltyje Biblioteka → Atsisiuntimai ir leidžiamos be ryšio.</string>
+    <string name="brink_car_notices">Pranešimai</string>
+    <string name="brink_car_library_notices">%1$s pranešimai</string>
+    <string name="brink_car_document_load_failed">Šio dokumento įkelti nepavyko.</string>
+    <string name="brink_car_about_version">Kraštas automobiliams %1$s</string>
+    <string name="brink_car_about_guest">Klausykitės kaip svečias arba prijunkite „Google“ paskyrą naudodami bibliotekos sinchronizavimą.</string>
+    <string name="brink_car_open_source_licences">Atvirojo kodo licencijos</string>
+</resources>

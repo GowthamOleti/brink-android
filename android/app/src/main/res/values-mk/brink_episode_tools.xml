@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Изберете пасус од препис</string>
+    <string name="brink_use_passage">Користете го изборот</string>
+    <string name="brink_passage_missing">Нема темпиран препис во близина на овој обележувач. Отворете го транскриптот на епизодата или рачно внесете го цитатот.</string>
+    <string name="brink_metered_paused">Репродукцијата е паузирана на измерените податоци</string>
+    <string name="brink_play_linked_clip">Пушти клип · %1$s–%2$s</string>
+</resources>

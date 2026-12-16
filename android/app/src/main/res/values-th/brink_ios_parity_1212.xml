@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">เปิดสุ่มคิวถัดไปเสมออยู่ ระบบจะสุ่มเลือกตอนถัดไป</string>
+    <string name="brink_p12_after_up_next_list">หลังคิวถัดไป: เล่นรายการที่คุณเริ่มไว้ต่อ</string>
+    <string name="brink_p12_after_up_next_show">หลังคิวถัดไป: เล่นอัตโนมัติจากรายการนี้หากมี</string>
+    <string name="brink_p12_after_up_next_stops">หลังคิวถัดไป: หยุดเล่น</string>
+    <string name="brink_p12_up_next_settings">การตั้งค่าคิวถัดไป</string>
+    <string name="brink_p12_shuffle_order_once">สุ่มลำดับหนึ่งครั้ง</string>
+    <string name="brink_p12_auto_added">เพิ่มอัตโนมัติ</string>
+    <string name="brink_p12_manually_queued">เพิ่มเอง</string>
+    <string name="brink_p12_not_downloaded">ยังไม่ได้ดาวน์โหลด</string>
+    <string name="brink_p12_playlist_save_limit">บันทึกได้สูงสุด 1,000 ตอนต่อเพลย์ลิสต์</string>
+    <string name="brink_p12_unliked">เลิกถูกใจแล้ว</string>
+    <string name="brink_p12_manage_playlists">จัดการเพลย์ลิสต์</string>
+    <string name="brink_p12_manage_playlists_hint">แตะเพลย์ลิสต์เพื่อเพิ่มตอนนี้ แตะเพลย์ลิสต์ที่เลือกไว้เพื่อนำออก</string>
+    <string name="brink_p12_removed_from_playlist">นำออกจาก %1$s แล้ว</string>
+    <string name="brink_p12_playlist_no_changes">ไม่มีการบันทึกการเปลี่ยนแปลง ตรวจสอบว่าตอนนี้พร้อมใช้งานและเพลย์ลิสต์ยังมีที่ว่าง</string>
+    <string name="brink_p12_playlist_play_title">ต้องการให้เล่นเพลย์ลิสต์นี้อย่างไร</string>
+    <string name="brink_p12_playlist_play_body">เล่นถัดไปและเล่นท้ายสุดจะเพิ่มเฉพาะตอนที่ยังไม่มีและคงคิวปัจจุบันไว้ การแทนที่จะเริ่มเล่นทันทีและนำ %1$s ออก คิวก่อนหน้าจะบันทึกไว้ในประวัติคิวถัดไป</string>
+    <string name="brink_p12_replace_and_play">แทนที่คิวถัดไปและเล่น</string>
+    <string name="brink_p12_playlist_type">ประเภทเพลย์ลิสต์</string>
+    <string name="brink_p12_playlist_type_manual">กำหนดเอง</string>
+    <string name="brink_p12_playlist_type_smart">อัจฉริยะ</string>
+    <string name="brink_p12_smart_rule_guide">เลือกกฎเพื่อเพิ่มตอนที่ตรงกันโดยอัตโนมัติ</string>
+    <string name="brink_p12_smart_footer">ตอนที่ตรงกันจะแสดงขึ้นโดยอัตโนมัติ</string>
+    <string name="brink_p12_manual_footer">เลือกตอนด้วยตัวเองจากเมนูของตอนใดก็ได้</string>
+    <string name="brink_p12_create_smart_playlist">สร้างเพลย์ลิสต์อัจฉริยะ</string>
+    <string name="brink_p12_filters_daily_limit">ตัวกรองและขีดจำกัดรายวัน</string>
+    <string name="brink_p12_custom_filters_daily_limit">ตัวกรองที่กำหนดเองและขีดจำกัดรายวัน</string>
+    <string name="brink_p12_auto_add_front">ตอนใหม่จะไปอยู่ต้นคิวถัดไป</string>
+    <string name="brink_p12_auto_add_end">ตอนใหม่จะไปอยู่ท้ายคิวถัดไป</string>
+    <string name="brink_p12_auto_add_starts_newest">เมื่อเปิด จะเริ่มจากตอนล่าสุดที่มี แล้วเพิ่มตอนที่เผยแพร่ในอนาคต</string>
+    <string name="brink_p12_episode_filters">ตัวกรองตอน</string>
+    <string name="brink_p12_any_length">ความยาวเท่าใดก็ได้</string>
+    <string name="brink_p12_unknown_length_passes">ตอนที่ไม่ทราบความยาวจะผ่านตัวกรองความยาว</string>
+    <string name="brink_p12_minimum_length">ความยาวขั้นต่ำ</string>
+    <string name="brink_p12_maximum_length">ความยาวสูงสุด</string>
+    <string name="brink_p12_episode_title">ชื่อตอน</string>
+    <string name="brink_p12_title_includes">ชื่อมีคำว่า</string>
+    <string name="brink_p12_title_excludes">ชื่อไม่มีคำว่า</string>
+    <string name="brink_p12_any_of_these_words">คำใดคำหนึ่งต่อไปนี้</string>
+    <string name="brink_p12_none_of_these_words">ไม่มีคำใดต่อไปนี้</string>
+    <string name="brink_p12_daily_queue_limit">ขีดจำกัดคิวรายวัน</string>
+    <string name="brink_p12_daily_limit_footer">นับการเพิ่มอัตโนมัติจากรายการนี้บนอุปกรณ์นี้ การเล่นหรือนำตอนออกจะไม่คืนโควตา รีเซ็ตตอนเที่ยงคืน</string>
+    <string name="brink_p12_filters_future_only">การเปลี่ยนแปลงมีผลกับตอนที่เผยแพร่ในอนาคต ตอนที่ข้ามไปแล้วจะไม่ถูกเพิ่มอีก</string>
+    <string name="brink_p12_reset_filters">รีเซ็ตตัวกรอง</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d นาที</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">วันละ %d ตอน</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ดาวน์โหลดอัตโนมัติแล้ว</string>
+    <string name="brink_p12_download_settings">การตั้งค่าการดาวน์โหลด</string>
+    <string name="brink_p12_library_search_catalog">ค้นหาในแคตตาล็อกพอดแคสต์ด้วยคำเดียวกัน</string>
+    <string name="brink_p12_search_all_podcasts">ค้นหาพอดแคสต์ทั้งหมด</string>
+    <string name="brink_p12_search_your_library">ค้นหาในคลังเสียงของคุณ</string>
+    <string name="brink_p12_following_status">กำลังติดตาม %1$s</string>
+    <string name="brink_p12_alerts_on">การแจ้งเตือนตอนใหม่เปิดอยู่</string>
+    <string name="brink_p12_alerts_off">การแจ้งเตือนตอนใหม่ปิดอยู่</string>
+    <string name="brink_p12_alerts_allow">อนุญาตการแจ้งเตือนเพื่อรับการแจ้งเตือนตอนใหม่</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">ตั้งเวลาหยุดเล่นไว้ %d นาทีแล้ว</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">ตั้งเวลาหยุดเล่นไว้เมื่อจบ %d ตอนแล้ว</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">ตั้งเวลาหยุดเล่นไว้เมื่อจบ %d บทแล้ว</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">ขยายเวลาหยุดเล่นอีก %d นาทีแล้ว</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ปิดตัวตั้งเวลาหยุดเล่นแล้ว</string>
+    <string name="brink_p12_now_playing_label">กำลังเล่น: %1$s จาก %2$s</string>
+    <string name="brink_p12_open_full_player">เปิดเพลเยอร์แบบเต็ม</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">ย้ายไปที่ตำแหน่ง %1$d จาก %2$d แล้ว</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">จาก YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">จำนวนตอนสูงสุดในคิวถัดไป</string>
+    <string name="brink_podcast_settings_archive_help">เก็บถาวรเมื่อไม่ใช้งานจะนับเวลาตั้งแต่ตอนถูกเล่น ดาวน์โหลด หรือสแกนครั้งล่าสุด เก็บรายการล่าสุดจะเก็บถาวรตอนที่เก่ากว่าซึ่งเกินจำนวนนั้น โดยยังคงเก็บตอนปัจจุบัน คิวถัดไป และบุ๊กมาร์กไว้</string>
+    <string name="brink_p12_sleep_set_this_episode">ตั้งเวลาหยุดเล่นไว้เมื่อจบ 1 ตอนแล้ว</string>
+    <string name="brink_p12_sleep_set_this_chapter">ตั้งเวลาหยุดเล่นไว้เมื่อจบ 1 บทแล้ว</string>
+</resources>

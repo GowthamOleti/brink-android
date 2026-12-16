@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Жанры</string>
+    <string name="brink_composer_search_genres">Поиск по жанрам</string>
+    <string name="brink_composer_edit">Изменить плейлист</string>
+    <string name="brink_composer_on">Вкл.</string>
+    <string name="brink_playlist_under_an_hour">Меньше часа</string>
+</resources>

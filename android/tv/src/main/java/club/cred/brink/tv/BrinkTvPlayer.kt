@@ -11,6 +11,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -35,6 +38,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import club.cred.brink.BrinkArtworkSurface
 import club.cred.brink.BrinkSleepMode
+import club.cred.brink.BrinkPlaybackTimeDisplay
 import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkVideoSurface
@@ -42,19 +46,30 @@ import club.cred.brink.BrinkViewModel
 import club.cred.brink.Chapter
 import club.cred.brink.Episode
 import club.cred.brink.brinkEpisodeArtwork
-import club.cred.brink.rememberArtworkColors
+import club.cred.brink.rememberEdgeArtworkTheme
 import kotlinx.coroutines.delay
 
-private val Speeds = listOf(.8f, 1f, 1.2f, 1.5f, 1.8f, 2f)
-private val SleepMinutes = listOf(15, 30, 60)
+private enum class PlayerPanel { Chapters, Speed, Sleep }
+private val Speeds = listOf(.5f, .75f, 1f, 1.1f, 1.2f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
+private fun speedLabel(speed: Float) = speed.toString().removeSuffix(".0") + "×"
+private val SleepMinutes = listOf(10, 15, 30, 45, 60, 90)
 
 @Composable
 internal fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute) -> Unit) {
     val episode = state.current ?: return TvMessage("Nothing is playing. Choose an episode from Home or your Library.")
-    val colors = rememberArtworkColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player))
+    val colors = rememberEdgeArtworkTheme(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player),
+        player = true, holdKey = episode.id).colors
     val video = state.videoWidth > 0 && state.videoHeight > 0
     var fullScreen by rememberSaveable(episode.id) { mutableStateOf(false) }
-    var chaptersOpen by remember(episode.id) { mutableStateOf(false) }
+    var panel by remember(episode.id) { mutableStateOf<PlayerPanel?>(null) }
+    val openers = remember(episode.id) { PlayerPanel.entries.associateWith { FocusRequester() } }
+    var restore by remember(episode.id) { mutableStateOf<PlayerPanel?>(null) }
+    fun closePanel() { restore = panel; panel = null }
+    LaunchedEffect(restore) {
+        val target = restore ?: return@LaunchedEffect
+        openers.getValue(target).focusWhenAttached()
+        restore = null
+    }
     LaunchedEffect(episode.id) { if (state.chaptersEpisodeId != episode.id && !state.chaptersLoading) model.loadChapters(episode) }
     val chapters = if (state.chaptersEpisodeId == episode.id) state.chapters else emptyList()
     val now by produceState(System.currentTimeMillis(), state.sleepTimer) {
@@ -71,10 +86,10 @@ internal fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (T
             TvFullScreenVideo(model, state, episode, exit = { fullScreen = false })
             return@ArtworkTheme
         }
-        BackHandler(enabled = chaptersOpen) { chaptersOpen = false }
+        BackHandler(enabled = panel != null) { closePanel() }
         val page = MaterialTheme.colorScheme.background
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to MaterialTheme.colorScheme.primaryContainer.copy(alpha = .55f), .7f to page))) {
-            Row(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
+            Row(Modifier.fillMaxSize().focusProperties { canFocus = panel == null }.padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space600), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(if (video) 1.2f else .8f), contentAlignment = Alignment.Center) {
                     if (video) BrinkVideoSurface(state, model)
@@ -89,11 +104,9 @@ internal fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (T
                     // Up to six pills (chapters, full screen, Up Next): wrap onto a second line instead of clipping.
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
                         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-                        TvAction("%.1f×".format(state.speed).replace(".0×", "×"), {
-                            model.setSpeed(Speeds.firstOrNull { it > state.speed + .01f } ?: Speeds.first())
-                        })
-                        TvAction(sleepLabel(state, now), { cycleSleep(model, state) })
-                        if (chapters.isNotEmpty()) TvAction("Chapters", { chaptersOpen = true })
+                        TvAction(speedLabel(state.speed), { panel = PlayerPanel.Speed }, Modifier.focusRequester(openers.getValue(PlayerPanel.Speed)))
+                        TvAction(sleepLabel(state, now), { panel = PlayerPanel.Sleep }, Modifier.focusRequester(openers.getValue(PlayerPanel.Sleep)))
+                        if (chapters.isNotEmpty()) TvAction("Chapters", { panel = PlayerPanel.Chapters }, Modifier.focusRequester(openers.getValue(PlayerPanel.Chapters)))
                         if (video) TvAction("Full screen", { fullScreen = true })
                         TvAction("Episode", { navigate(TvRoute.EpisodeDetails(episode.id, episode)) })
                         if (state.queue.any { it != episode.id }) TvAction("Up Next", { navigate(TvRoute.UpNext) })
@@ -105,7 +118,12 @@ internal fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (T
                     }
                 }
             }
-            if (chaptersOpen) TvChapters(model, chapters, close = { chaptersOpen = false }, Modifier.align(Alignment.CenterEnd))
+            panel?.let { selected ->
+                val close = { closePanel() }
+                val modifier = Modifier.align(Alignment.CenterEnd)
+                if (selected == PlayerPanel.Chapters) TvChapters(model, chapters, close, modifier)
+                else TvPlayerChoices(selected, model, state, chapters.isNotEmpty(), close, modifier)
+            }
         }
     }
 }
@@ -119,7 +137,8 @@ private fun TvTransport(model: BrinkViewModel, state: BrinkState, modifier: Modi
     val focus = rememberInitialFocus(state.current?.id ?: Unit)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         val position by model.playbackPosition.collectAsStateWithLifecycle()
-        SeekBar(position, state.durationMs, onSeek = { delta -> model.skip(delta) }, back = back, forward = forward)
+        SeekBar(position, state.durationMs, BrinkPlaybackTimeDisplay.remaining(position, state.durationMs, state.speed, state.playbackSettings),
+            onSeek = { delta -> model.skip(delta) }, back = back, forward = forward)
         Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200), verticalAlignment = Alignment.CenterVertically) {
             TvRoundAction(Icons.Filled.FastRewind, "Skip back $back seconds", { model.skip(-back) }, size = 56.dp)
             TvRoundAction(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (playing) "Pause" else "Play",
@@ -141,14 +160,15 @@ private fun CurrentChapter(model: BrinkViewModel, chapters: List<Chapter>) {
 private fun TvChapters(model: BrinkViewModel, chapters: List<Chapter>, close: () -> Unit, modifier: Modifier) {
     val position by model.playbackPosition.collectAsStateWithLifecycle()
     val active = chapters.indexOfLast { it.startMs <= position }.coerceAtLeast(0)
+    val initial = remember { active }
     val focus = rememberInitialFocus()
     Column(modifier.fillMaxHeight().width(380.dp).background(MaterialTheme.colorScheme.surface.copy(alpha = .96f))
         .padding(horizontal = BrinkSpacing.space300, vertical = TvVerticalMargin), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         Text("Chapters", style = MaterialTheme.typography.headlineSmall)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), contentPadding = PaddingValues(vertical = BrinkSpacing.space100)) {
+        LazyColumn(state = rememberLazyListState(initial), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), contentPadding = PaddingValues(vertical = BrinkSpacing.space100)) {
             itemsIndexed(chapters, key = { index, chapter -> "$index:${chapter.startMs}" }) { index, chapter ->
                 TvTile(onClick = { model.seek(chapter.startMs); close() }, Modifier.fillMaxWidth()
-                    .then(if (index == active) Modifier.focusRequester(focus) else Modifier),
+                    .then(if (index == initial) Modifier.focusRequester(focus) else Modifier),
                     container = if (index == active) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                     focusedScale = 1.02f) {
                     Row(Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space150),
@@ -205,7 +225,7 @@ private fun sleepLabel(state: BrinkState, now: Long): String {
     return when (timer.mode) {
         BrinkSleepMode.Off -> "Sleep timer"
         BrinkSleepMode.Time -> {
-            val left = ((timer.deadlineMs - now) / 60_000).coerceAtLeast(0) + 1
+            val left = ((timer.deadlineMs - now + 59_999) / 60_000).coerceAtLeast(1)
             "Sleep in $left min"
         }
         BrinkSleepMode.Episodes -> "Sleep after episode"
@@ -213,23 +233,41 @@ private fun sleepLabel(state: BrinkState, now: Long): String {
     }
 }
 
-/** Off → 15 → 30 → 60 minutes → end of episode → off. */
-private fun cycleSleep(model: BrinkViewModel, state: BrinkState) {
+@Composable
+private fun TvPlayerChoices(panel: PlayerPanel, model: BrinkViewModel, state: BrinkState, hasChapters: Boolean,
+    close: () -> Unit, modifier: Modifier) {
+    val speed = panel == PlayerPanel.Speed
     val timer = state.sleepTimer
-    when (timer.mode) {
-        BrinkSleepMode.Off -> model.startSleepMinutes(SleepMinutes.first())
-        BrinkSleepMode.Time -> {
-            val minutes = (timer.durationMs / 60_000).toInt()
-            val next = SleepMinutes.firstOrNull { it > minutes }
-            if (next != null) model.startSleepMinutes(next) else model.startSleepEpisodes(1)
+    val choices = if (speed) (Speeds + state.speed).distinct().sorted().map { value ->
+        Triple(speedLabel(value), value == state.speed, { model.setSpeed(value) })
+    } else buildList {
+        add(Triple("Off", timer.mode == BrinkSleepMode.Off, { model.cancelSleepTimer() }))
+        add(Triple("End of episode", timer.mode == BrinkSleepMode.Episodes, { model.startSleepEpisodes(1) }))
+        if (hasChapters) add(Triple("End of chapter", timer.mode == BrinkSleepMode.Chapters, { model.startSleepChapters(1) }))
+        SleepMinutes.forEach { minutes ->
+            add(Triple("$minutes min", timer.mode == BrinkSleepMode.Time && timer.durationMs == minutes * 60_000L,
+                { model.startSleepMinutes(minutes) }))
         }
-        BrinkSleepMode.Episodes, BrinkSleepMode.Chapters -> model.cancelSleepTimer()
+    }
+    val initial = remember { choices.indexOfFirst { it.second }.coerceAtLeast(0) }
+    val focus = rememberInitialFocus()
+    Column(modifier.fillMaxHeight().width(340.dp).background(MaterialTheme.colorScheme.surface)
+        .padding(horizontal = BrinkSpacing.space300, vertical = TvVerticalMargin),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+        Text(if (speed) "Playback speed" else "Sleep timer", style = MaterialTheme.typography.headlineSmall)
+        LazyColumn(state = rememberLazyListState(initial), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+            contentPadding = PaddingValues(BrinkSpacing.space100)) {
+            itemsIndexed(choices) { index, (label, selected, choose) ->
+                TvAction(if (selected) "✓  $label" else label, { choose(); close() },
+                    Modifier.fillMaxWidth().then(if (index == initial) Modifier.focusRequester(focus) else Modifier))
+            }
+        }
     }
 }
 
 /** Focusable progress bar: D-pad left/right skips by the configured intervals. */
 @Composable
-private fun SeekBar(positionMs: Long, durationMs: Long, onSeek: (Int) -> Unit, back: Int, forward: Int) {
+private fun SeekBar(positionMs: Long, durationMs: Long, remainingMs: Long, onSeek: (Int) -> Unit, back: Int, forward: Int) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val fraction = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
@@ -249,7 +287,7 @@ private fun SeekBar(positionMs: Long, durationMs: Long, onSeek: (Int) -> Unit, b
             Text(clock(positionMs), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             if (focused) Text("◀ ▶ to skip", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f))
-            Text(if (durationMs > 0) "-" + clock(durationMs - positionMs) else "", style = MaterialTheme.typography.bodyMedium)
+            Text(if (durationMs > 0) "-" + clock(remainingMs) else "", style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

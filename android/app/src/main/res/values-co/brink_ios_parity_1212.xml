@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Mischjà sempre In fila hè attivatu. U prossimu episodiu hè sceltu à l’azardu.</string>
+    <string name="brink_p12_after_up_next_list">Dopu à In fila: cuntinuà a lista chì avete principiatu</string>
+    <string name="brink_p12_after_up_next_show">Dopu à In fila: lettura autumatica da sta emissione s’ella hè dispunibule</string>
+    <string name="brink_p12_after_up_next_stops">Dopu à In fila: a lettura si ferma</string>
+    <string name="brink_p12_up_next_settings">Paràmetri di In fila</string>
+    <string name="brink_p12_shuffle_order_once">Mischjà l’ordine una volta</string>
+    <string name="brink_p12_auto_added">Aghjuntu autumaticamente</string>
+    <string name="brink_p12_manually_queued">Aghjuntu à manu</string>
+    <string name="brink_p12_not_downloaded">Micca scaricatu</string>
+    <string name="brink_p12_playlist_save_limit">Arregistrate finu à 1000 episodii in una playlist.</string>
+    <string name="brink_p12_unliked">Ùn mi piace più</string>
+    <string name="brink_p12_manage_playlists">Gestisce e playlists</string>
+    <string name="brink_p12_manage_playlists_hint">Toccate una playlist per aghjunghje stu episodiu. Toccate una playlist selezziunata per caccià lu.</string>
+    <string name="brink_p12_removed_from_playlist">Cacciatu da %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nisuna mudificazione arregistrata. Verificate chì l’episodiu hè dispunibule è chì a playlist hà spaziu.</string>
+    <string name="brink_p12_playlist_play_title">Cumu si deve leghje sta playlist?</string>
+    <string name="brink_p12_playlist_play_body">Ripruduce dopu è Ripruduce à l’ultimu aghjunghjenu solu l’episodii chì mancanu è guardanu a vostra fila attuale. Rimpiazzà principia a lettura avà è caccia %1$s. A vostra fila precedente hè arregistrata in a cronolugia di In fila.</string>
+    <string name="brink_p12_replace_and_play">Rimpiazzà In fila è leghje</string>
+    <string name="brink_p12_playlist_type">Tipu di playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manuale</string>
+    <string name="brink_p12_playlist_type_smart">Intelligente</string>
+    <string name="brink_p12_smart_rule_guide">Sceglite una regula per aghjunghje autumaticamente l’episodii currispundenti.</string>
+    <string name="brink_p12_smart_footer">L’episodii currispundenti appariscenu autumaticamente.</string>
+    <string name="brink_p12_manual_footer">Sceglite voi stessi l’episodii da u menù di qualsiasi episodiu.</string>
+    <string name="brink_p12_create_smart_playlist">Creà una playlist intelligente</string>
+    <string name="brink_p12_filters_daily_limit">Filtri è limita cutidiana</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtri persunalizati è limita cutidiana</string>
+    <string name="brink_p12_auto_add_front">I novi episodii vanu à u principiu di In fila.</string>
+    <string name="brink_p12_auto_add_end">I novi episodii vanu à a fine di In fila.</string>
+    <string name="brink_p12_auto_add_starts_newest">Attivendu quessa, si principia cù l’episodiu dispunibule più recente, po s’aghjunghjenu e surtite future.</string>
+    <string name="brink_p12_episode_filters">Filtri d’episodii</string>
+    <string name="brink_p12_any_length">Qualsiasi durata</string>
+    <string name="brink_p12_unknown_length_passes">L’episodii di durata scunnisciuta passanu i filtri di durata.</string>
+    <string name="brink_p12_minimum_length">Durata minima</string>
+    <string name="brink_p12_maximum_length">Durata massima</string>
+    <string name="brink_p12_episode_title">Titulu di l’episodiu</string>
+    <string name="brink_p12_title_includes">U titulu cuntene</string>
+    <string name="brink_p12_title_excludes">U titulu esclude</string>
+    <string name="brink_p12_any_of_these_words">Una di ste parolle</string>
+    <string name="brink_p12_none_of_these_words">Nisuna di ste parolle</string>
+    <string name="brink_p12_daily_queue_limit">Limita cutidiana di a fila</string>
+    <string name="brink_p12_daily_limit_footer">Conta l’aghjunte autumatiche da sta emissione nant’à stu apparechju. Leghje o caccià un episodiu ùn libera micca un postu. Si rimette à zeru à mezanotte.</string>
+    <string name="brink_p12_filters_future_only">I cambiamenti s’applicanu à e surtite future. L’episodii dighjà saltati ùn saranu più aghjunti.</string>
+    <string name="brink_p12_reset_filters">Rimette à zeru i filtri</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d à ghjornu</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Scaricatu autumaticamente</string>
+    <string name="brink_p12_download_settings">Paràmetri di scaricamentu</string>
+    <string name="brink_p12_library_search_catalog">Circate e listesse parolle in u catalogu di podcasts.</string>
+    <string name="brink_p12_search_all_podcasts">Circà in tutti i podcasts</string>
+    <string name="brink_p12_search_your_library">Circà in a vostra biblioteca</string>
+    <string name="brink_p12_following_status">Seguitu. %1$s</string>
+    <string name="brink_p12_alerts_on">L’avertimenti di novi episodii sò attivati.</string>
+    <string name="brink_p12_alerts_off">L’avertimenti di novi episodii sò disattivati.</string>
+    <string name="brink_p12_alerts_allow">Permettite e nutificazioni per riceve l’avertimenti di novi episodii.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Timer di sonnu impostatu per %d minuti</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Timer di sonnu impostatu per a fine di %d episodii</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Timer di sonnu impostatu per a fine di %d capituli</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Timer di sonnu allungatu di %d minuti</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Timer di sonnu disattivatu</string>
+    <string name="brink_p12_now_playing_label">In lettura: %1$s, da %2$s</string>
+    <string name="brink_p12_open_full_player">apre u lettore cumpletu</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Spiazzatu à a pusizione %1$d di %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">da YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Massimu d’episodii in In fila</string>
+    <string name="brink_podcast_settings_archive_help">Archivià l’inattivi conta u tempu dapoi l’ultima lettura, l’ultimu scaricamentu o l’ultima analisi d’un episodiu. Guardà l’ultimi archivia l’episodii più vechji al di là di stu numeru, guardendu l’episodiu attuale, In fila è i segnalibri.</string>
+    <string name="brink_p12_sleep_set_this_episode">Timer di sonnu impostatu per a fine di 1 episodii</string>
+    <string name="brink_p12_sleep_set_this_chapter">Timer di sonnu impostatu per a fine di 1 capituli</string>
+</resources>

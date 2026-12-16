@@ -9,12 +9,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal fun brinkShowSortLabel(value: BrinkShowEpisodeSort): String = when (value) {
-    BrinkShowEpisodeSort.Newest -> "Newest first"
-    BrinkShowEpisodeSort.Oldest -> "Oldest first"
-    BrinkShowEpisodeSort.TitleAscending -> "Title: A–Z"
-    BrinkShowEpisodeSort.TitleDescending -> "Title: Z–A"
-    BrinkShowEpisodeSort.Shortest -> "Shortest first"
-    BrinkShowEpisodeSort.Longest -> "Longest first"
+    // iPhone PodcastEpisodeSortOrder titles, in sentence case.
+    BrinkShowEpisodeSort.Newest -> "Newest to oldest"
+    BrinkShowEpisodeSort.Oldest -> "Oldest to newest"
+    BrinkShowEpisodeSort.TitleAscending -> "Title A to Z"
+    BrinkShowEpisodeSort.TitleDescending -> "Title Z to A"
+    BrinkShowEpisodeSort.Shortest -> "Shortest to longest"
+    BrinkShowEpisodeSort.Longest -> "Longest to shortest"
+    BrinkShowEpisodeSort.Serial -> "Season and episode"
 }
 internal fun brinkShowGroupingLabel(value: BrinkShowEpisodeGrouping): String = when (value) {
     BrinkShowEpisodeGrouping.None -> "No grouping"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Транскрипт үзүндүнү тандаңыз</string>
+    <string name="brink_use_passage">Тандоону колдонуңуз</string>
+    <string name="brink_passage_missing">Бул кыстарма жакын убакытта транскрипт жок. Эпизоддун стенограммасын ачыңыз же цитатаны кол менен киргизиңиз.</string>
+    <string name="brink_metered_paused">Өлчөмдүү дайындар боюнча ойнотуу тындырылды</string>
+    <string name="brink_play_linked_clip">Клипти ойнотуу · %1$s–%2$s</string>
+</resources>

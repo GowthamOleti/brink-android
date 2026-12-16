@@ -2,6 +2,7 @@ package club.cred.brink
 
 import android.app.DownloadManager
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -38,7 +39,7 @@ internal class BrinkDownloadEnqueueJournal(
             latest
         } ?: throw IOException("Android download status is temporarily unavailable")
         val attempt = Attempt(UUID.randomUUID().toString(), afterId, source, uri, path)
-        check(editor(entries + attempt).commit()) { "Could not save the download request" }
+        check(device.commitChanges { writeEntries(entries + attempt) }) { "Could not save the download request" }
         return attempt
     }
 
@@ -55,7 +56,7 @@ internal class BrinkDownloadEnqueueJournal(
             synchronized(BrinkDownloads.operationLock) {
                 inTransaction.removeAll(tokens)
                 // A lost cleanup write is safe. Recovery recognizes already-committed ownership.
-                editor(entries().filterNot { it.token in tokens }).apply()
+                device.edit { writeEntries(entries().filterNot { it.token in tokens }) }
             }
         }
         BrinkStorage.onRollback {
@@ -125,7 +126,7 @@ internal class BrinkDownloadEnqueueJournal(
         }
     }
 
-    private fun editor(entries: List<Attempt>): SharedPreferences.Editor = device.edit().apply {
+    private fun SharedPreferences.Editor.writeEntries(entries: List<Attempt>) {
         if (entries.isEmpty()) remove(KEY) else putString(KEY, JSONArray().apply {
             entries.forEach { row -> put(JSONObject().put("token", row.token).put("afterId", row.afterId)
                 .put("source", row.source).put("uri", row.uri).put("path", row.path)) }

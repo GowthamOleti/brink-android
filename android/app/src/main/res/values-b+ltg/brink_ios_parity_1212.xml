@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Īslēgts “Vysod jaukt Nuokamūs”. Nuokamuo epizode teik izvālēta nejauši.</string>
+    <string name="brink_p12_after_up_next_list">Piec Nuokamūs: turpynuot īsuoktū sarokstu</string>
+    <string name="brink_p12_after_up_next_show">Piec Nuokamūs: automatiski atskaņuot nu ituo raidejuma, ja pīejams</string>
+    <string name="brink_p12_after_up_next_stops">Piec Nuokamūs: atskaņuošona apsastuoj</string>
+    <string name="brink_p12_up_next_settings">Nuokamūs īstatejumi</string>
+    <string name="brink_p12_shuffle_order_once">Vīnreiz sajaukt secineibu</string>
+    <string name="brink_p12_auto_added">Pīlikts automatiski</string>
+    <string name="brink_p12_manually_queued">Īlikts ryndā ar rūku</string>
+    <string name="brink_p12_not_downloaded">Nav lejupluodiets</string>
+    <string name="brink_p12_playlist_save_limit">Atskaņuošonys sarokstā saglabojit leidz 1000 epizožu.</string>
+    <string name="brink_p12_unliked">Atzeime “Patyk” nūjimta</string>
+    <string name="brink_p12_manage_playlists">Puorvaldeit atskaņuošonys sarokstus</string>
+    <string name="brink_p12_manage_playlists_hint">Pīskarit sarokstam, kab pīliktu itū epizodi. Pīskarit atzeimātam sarokstam, kab jū nu tuo nūjimtu.</string>
+    <string name="brink_p12_removed_from_playlist">Nūjimts nu %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Izmainis nav saglabuotys. Puorbaudit, voi epizode ir pīejama i voi sarokstā ir vīta.</string>
+    <string name="brink_p12_playlist_play_title">Kai atskaņuot itū atskaņuošonys sarokstu?</string>
+    <string name="brink_p12_playlist_play_body">“Atskaņuot nuokamū” i “Atskaņuot pādejū” pīlik tikai tryukstūšuos epizodes i saglaboj puošreizejū ryndu. Aizstuošona iz reizi suoc atskaņuošonu i nūjem %1$s. Īprīkšejuo rynda teik saglabuota Nuokamūs viesturē.</string>
+    <string name="brink_p12_replace_and_play">Aizstuot Nuokamūs i atskaņuot</string>
+    <string name="brink_p12_playlist_type">Atskaņuošonys saroksta veids</string>
+    <string name="brink_p12_playlist_type_manual">Ar rūku</string>
+    <string name="brink_p12_playlist_type_smart">Gudrais</string>
+    <string name="brink_p12_smart_rule_guide">Izavielejit nūteikumu, kab atbylstūšuos epizodes tyktu pīliktys automatiski.</string>
+    <string name="brink_p12_smart_footer">Atbylstūšuos epizodes pasaruoda automatiski.</string>
+    <string name="brink_p12_manual_footer">Izavielejit epizodes poši jebkurys epizodes izvielnē.</string>
+    <string name="brink_p12_create_smart_playlist">Izveiduot gudrū atskaņuošonys sarokstu</string>
+    <string name="brink_p12_filters_daily_limit">Filtri i dīnys limits</string>
+    <string name="brink_p12_custom_filters_daily_limit">Pīluogoti filtri i dīnys limits</string>
+    <string name="brink_p12_auto_add_front">Jaunuos epizodes nūnuok Nuokamūs suokumā.</string>
+    <string name="brink_p12_auto_add_end">Jaunuos epizodes nūnuok Nuokamūs beiguos.</string>
+    <string name="brink_p12_auto_add_starts_newest">Īslēdzūt suoc ar jaunuokū pīejamū epizodi, piec tam pīlik nuokūtnis izlaidumus.</string>
+    <string name="brink_p12_episode_filters">Epizožu filtri</string>
+    <string name="brink_p12_any_length">Jebkurs garums</string>
+    <string name="brink_p12_unknown_length_passes">Epizodes ar nazynuomu garumu īt cauri garuma filtrim.</string>
+    <string name="brink_p12_minimum_length">Mozuokais garums</string>
+    <string name="brink_p12_maximum_length">Leluokais garums</string>
+    <string name="brink_p12_episode_title">Epizodes nūsaukums</string>
+    <string name="brink_p12_title_includes">Nūsaukumā ir</string>
+    <string name="brink_p12_title_excludes">Nūsaukumā nav</string>
+    <string name="brink_p12_any_of_these_words">Jebkurs nu itim vuordim</string>
+    <string name="brink_p12_none_of_these_words">Nivīns nu itim vuordim</string>
+    <string name="brink_p12_daily_queue_limit">Rindys dīnys limits</string>
+    <string name="brink_p12_daily_limit_footer">Skaita automatiskūs pīlykumus nu ituo raidejuma itymā īreicē. Epizodes atskaņuošona voi nūjimšona naatbreivoj vītu. Atīstota pusnaktī.</string>
+    <string name="brink_p12_filters_future_only">Izmainis attīcas iz nuokūtnis izlaidumim. Jau izlaistuos epizodes nateiks pīliktys vēlreiz.</string>
+    <string name="brink_p12_reset_filters">Atīstateit filtrus</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d dīnā</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Lejupluodiets automatiski</string>
+    <string name="brink_p12_download_settings">Lejupluodiešonys īstatejumi</string>
+    <string name="brink_p12_library_search_catalog">Mekleit podkastu katalogā ar tim pošim vuordim.</string>
+    <string name="brink_p12_search_all_podcasts">Mekleit vysūs podkastūs</string>
+    <string name="brink_p12_search_your_library">Mekleit bibliotekā</string>
+    <string name="brink_p12_following_status">Sekojūt. %1$s</string>
+    <string name="brink_p12_alerts_on">Paziņuojumi par jaunom epizodem ir īslēgti.</string>
+    <string name="brink_p12_alerts_off">Paziņuojumi par jaunom epizodem ir izslēgti.</string>
+    <string name="brink_p12_alerts_allow">Atļaunit paziņuojumus, kab dabuotu zinis par jaunom epizodem.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Mīga taimers īstateits iz %d minutem</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Mīga taimers īstateits leidz %d epizožu beigom</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Mīga taimers īstateits leidz %d nūdaļu beigom</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Mīga taimers pagarynuots par %d minutem</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Mīga taimers izslēgts</string>
+    <string name="brink_p12_now_playing_label">Niu atskaņoj: %1$s, nu %2$s</string>
+    <string name="brink_p12_open_full_player">attaiseit pylnū atskaņuotuoju</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Puorvītuots iz %1$d. vītu nu %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">nu YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. epizožu Nuokamūs</string>
+    <string name="brink_podcast_settings_archive_help">“Arhivēt naaktivuos” skaita laiku nu epizodes pādejuos atskaņuošonys, lejupluodiešonys voi skenēšonys. “Paturēt jaunuokuos” arhivej vacuokys epizodes virs ituo skaita, saglobojūt puošreizejū epizodi, Nuokamūs i gruomotzeimis.</string>
+    <string name="brink_p12_sleep_set_this_episode">Mīga taimers īstateits leidz 1 epizožu beigom</string>
+    <string name="brink_p12_sleep_set_this_chapter">Mīga taimers īstateits leidz 1 nūdaļu beigom</string>
+</resources>

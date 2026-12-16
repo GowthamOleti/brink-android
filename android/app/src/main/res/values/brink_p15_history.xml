@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Listening History (iPhone ListeningHistoryView) -->
+    <string name="brink_p15_history_search">Search episodes and shows</string>
+    <string name="brink_p15_history_all">All</string>
+    <string name="brink_p15_history_in_progress">In progress</string>
+    <string name="brink_p15_history_played">Played</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sort</string>
+    <string name="brink_p15_history_sort_recent">Recent first</string>
+    <string name="brink_p15_history_sort_oldest">Oldest first</string>
+    <string name="brink_p15_history_sort_show">Show name</string>
+    <string name="brink_p15_history_sort_length">Episode length</string>
+    <string name="brink_p15_history_this_week">Earlier this week</string>
+    <string name="brink_p15_history_this_month">This month</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% listened</string>
+    <string name="brink_p15_history_none_in_progress">No episodes in progress</string>
+    <string name="brink_p15_history_none_played">No played episodes</string>
+    <string name="brink_p15_history_show_all">Show all</string>
+    <string name="brink_p15_history_remove_selected">Remove from history</string>
+    <string name="brink_p15_history_remove_detail">Saved places, played marks and listening stats stay.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Remove %d episode from history?</item>
+        <item quantity="other">Remove %d episodes from history?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Remove %d episode</item>
+        <item quantity="other">Remove %d episodes</item>
+    </plurals>
+    <!-- Listening stats -->
+    <string name="brink_p15_stats_recent_activity">Recent activity</string>
+    <string name="brink_p15_stats_share">Share stats</string>
+    <!-- Privacy -->
+    <string name="brink_p15_privacy_permissions">Brink permissions in Android settings</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifications, storage and other access</string>
+    <string name="brink_p15_privacy_how_title">How Brink handles data</string>
+    <string name="brink_p15_privacy_no_tracking">No cross-app tracking</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink does not track you across other companies’ apps or websites.</string>
+</resources>

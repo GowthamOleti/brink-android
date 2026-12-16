@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Մատչելիություն</string>
+    <string name="brink_a11y_high_contrast">Բարձրացնել հակադրությունը</string>
+    <string name="brink_a11y_high_contrast_help">Տեքստը և եզրագծերը ավելի պարզ դարձրեք: Օգտագործեք առավելագույն հակադրություն սղագրությունների համար:</string>
+    <string name="brink_a11y_bold_text">Թավ տեքստ</string>
+    <string name="brink_a11y_bold_text_help">Օգտագործեք ավելի հաստ տառեր վերնագրերի, պիտակների և տեքստի համար:</string>
+    <string name="brink_a11y_manual_transcript">Ձեռքով ոլորեք տառադարձումները</string>
+    <string name="brink_a11y_manual_transcript_help">Ինքնաշխատ ոլորումը վերսկսելու համար ընտրեք «Հետևեք նվագարկմանը»։</string>
+    <string name="brink_a11y_extended_undo">Ավելի շատ ժամանակ հետարկելու համար</string>
+    <string name="brink_a11y_extended_undo_help">Ցուցադրել «Հետարկել» տարբերակն առնվազն 30 վայրկյան։</string>
+    <string name="brink_a11y_system">Android · Մատչելիություն · Կարգավորումներ</string>
+    <string name="brink_a11y_system_help">Կարգավորել տեքստի չափը, խոշորացումը, էկրանի ընթերցողները և այլ կարգավորումները:</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

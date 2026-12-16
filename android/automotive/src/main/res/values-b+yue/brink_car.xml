@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">呢個版本唔可以用 Google 媒體庫同步。</string>
+    <string name="brink_car_sync_description">用同手機相同嘅 Google 帳戶同步播客、播放清單同埋收聽進度。</string>
+    <string name="brink_car_opml_link">HTTPS 連結去一個 OPML 檔案</string>
+    <string name="brink_car_section_sync">庫同步</string>
+    <string name="brink_car_library_load_failed">你個圖書館開唔到。閂設定，然後試多一次。</string>
+    <string name="brink_car_search_no_results">冇播客匹配「 %1$s 」。</string>
+    <string name="brink_car_search_prompt">搵個播客嚟追蹤。</string>
+    <string name="brink_car_refresh_episodes">刷新劇集</string>
+    <string name="brink_car_library_empty">你仲未追蹤任何播客。加啲，然後喺媒體畫面瀏覽佢哋。</string>
+    <string name="brink_car_speed">速度</string>
+    <string name="brink_car_trim_silence_detail">縮短說話嘅停頓時間</string>
+    <string name="brink_car_volume_boost">音量提升</string>
+    <string name="brink_car_volume_boost_detail">喺路面噪音上面發出更大聲嘅聲音</string>
+    <string name="brink_car_show_played">顯示播放咗嘅劇集</string>
+    <string name="brink_car_show_played_detail">瀏覽播客嗰陣包括播放過嘅劇集</string>
+    <string name="brink_car_metered_downloads">喺流動數據上面下載</string>
+    <string name="brink_car_metered_downloads_detail">閂咗會將劇集下載保留到 Wi-Fi</string>
+    <string name="brink_car_downloads_note">下載咗嘅劇集會喺媒體畫面下面顯示 → 下載，然後喺唔使連線嘅情況下播放。</string>
+    <string name="brink_car_notices">通知</string>
+    <string name="brink_car_library_notices">%1$s 通知</string>
+    <string name="brink_car_document_load_failed">呢份文件加載唔到。</string>
+    <string name="brink_car_about_version">汽車嘅邊緣 %1$s</string>
+    <string name="brink_car_about_guest">以訪客身份收聽，或者喺「媒體庫同步」入面連接你嘅 Google 帳戶。</string>
+    <string name="brink_car_open_source_licences">開放源碼授權</string>
+</resources>

@@ -16,7 +16,10 @@ class BrinkAdaptiveLayoutTest {
     @Test fun settingsUsesTwoPanesOnlyWhenTheContentWindowCanFitBoth() {
         assertEquals(false, BrinkAdaptivePolicy.settingsTwoPane(759f, 720f))
         assertEquals(false, BrinkAdaptivePolicy.settingsTwoPane(960f, 419f))
-        assertEquals(true, BrinkAdaptivePolicy.settingsTwoPane(760f, 420f))
+        assertEquals(false, BrinkAdaptivePolicy.settingsTwoPane(960f, 479f))
+        assertEquals(true, BrinkAdaptivePolicy.settingsTwoPane(760f, 480f))
+        assertEquals(64f, BrinkAdaptivePolicy.shell(915f, 412f, null, false).navigationWidth)
+        assertEquals(96f, BrinkAdaptivePolicy.shell(700f, 600f, null, false).navigationWidth)
         assertEquals(true, BrinkAdaptivePolicy.settingsTwoPane(1120f, 680f))
     }
 

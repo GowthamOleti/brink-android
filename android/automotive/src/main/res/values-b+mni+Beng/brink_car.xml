@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">গুগল লাইব্রেরি সিঙ্ক বন্ধ করা হয়েছে</string>
+    <string name="brink_car_sync_description">গুগল লাইব্রেরি সিঙ্ক</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">গুগল লাইব্রেরি সিঙ্ক</string>
+    <string name="brink_car_library_load_failed">লাইব্রেরীদা পোৎ পুশিল্লকপা ঙমদে । সেভ তৌখ্রবা মতমশিং অদু থমগদবনি ।</string>
+    <string name="brink_car_search_no_results">মেচিনিং নাই · %1$s</string>
+    <string name="brink_car_search_prompt">পোডকাস্টশিং থিবিয়ু</string>
+    <string name="brink_car_refresh_episodes">নৌনা শেম - শাবা</string>
+    <string name="brink_car_library_empty">মখা তাবা শোশিং লৈতে</string>
+    <string name="brink_car_speed">প্লেব্যাক স্পিড</string>
+    <string name="brink_car_trim_silence_detail">চুপ চুপ করে</string>
+    <string name="brink_car_volume_boost">ৱা ঙাংবা</string>
+    <string name="brink_car_volume_boost_detail">ৱা ঙাংবা খোঞ্জেলশিং অদু হেন্না লায়না তাবা ঙমহনবা</string>
+    <string name="brink_car_show_played">কারদা প্লে তৌবা এপিসোদশিং উৎলকউ</string>
+    <string name="brink_car_show_played_detail">কারদা প্লে তৌবা এপিসোদশিং উৎলকউ</string>
+    <string name="brink_car_metered_downloads">মোবাইল দেতা ডাউনলোড করুন</string>
+    <string name="brink_car_metered_downloads_detail">অফ · Wi-Fi শুধুমাত্র</string>
+    <string name="brink_car_downloads_note">ডাউনলোড</string>
+    <string name="brink_car_notices">ওপন সোর্স লাইসেন্স</string>
+    <string name="brink_car_library_notices">%1$s · ওপন সোর্স লাইসেন্স</string>
+    <string name="brink_car_document_load_failed">লাইসেন্স দোকুমেন্ত অসি লোদ তৌবা ঙম্মদে।</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">মীথুংলেন ওইনা মখা চত্থবা · গুগল লাইব্রেরি সিঙ্ক</string>
+    <string name="brink_car_open_source_licences">ওপন সোর্স লাইসেন্স</string>
+</resources>

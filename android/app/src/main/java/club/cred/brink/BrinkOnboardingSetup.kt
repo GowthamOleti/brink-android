@@ -61,16 +61,16 @@ private const val SetupHold = .45f
  * Low-RAM phones and reduced motion get the settled burst without the loop.
  */
 @Composable
-internal fun OnboardingSetup(library: BrinkState, decorative: Boolean, committed: Boolean, onDone: () -> Unit) {
+internal fun OnboardingSetup(library: BrinkState, language: String, decorative: Boolean, committed: Boolean, onDone: () -> Unit) {
     val finish by rememberUpdatedState(onDone)
     val feedback = LocalBrinkFeedback.current
     val gather = remember { Animatable(0f) }
     val pop = remember { Animatable(1f) }
     var animate by remember { mutableStateOf(false) }
     var offerStart by remember { mutableStateOf(false) }
-    val covers by produceState(emptyList<Show>(), library.followed, decorative) {
+    val covers by produceState(emptyList<Show>(), library.followed, decorative, language) {
         if (decorative) value = withContext(Dispatchers.Default) {
-            library.shows.asSequence().filter { it.id in library.followed }.take(BrinkOnboardingPolicy.SetupCoverLimit).toList()
+            library.shows.asSequence().filter { it.id in library.followed && onboardingLanguageMatches(language, it.language) }.take(BrinkOnboardingPolicy.SetupCoverLimit).toList()
         }
     }
     val motion = MaterialTheme.motionScheme

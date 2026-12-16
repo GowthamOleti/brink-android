@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Оғоз</string>
+    <string name="brink_p15_open_brink_to">Brink кушода шавад дар</string>
+    <string name="brink_p15_open_brink_to_help">Саҳифаи аввалеро, ки ҳангоми кушода шудани Brink мебинед, интихоб кунед.</string>
+    <string name="brink_p15_page_inbox">Паёмдони</string>
+    <string name="brink_p15_page_library">Китобхона</string>
+    <string name="brink_p15_page_search">Ҷустуҷӯ</string>
+    <string name="brink_p15_inbox_search">Ҷустуҷӯи қисмҳои нав</string>
+    <string name="brink_p15_inbox_no_matches">Мувофиқат нест</string>
+    <string name="brink_p15_inbox_no_matches_body">Унвон, подкаст ё ибораи дигареро аз тавсифи қисм санҷед.</string>
+    <string name="brink_p15_inbox_caught_up">Ҳамаашро дидед</string>
+    <string name="brink_p15_inbox_caught_up_body">Қисмҳое, ки ба навбат илова мекунед, ба охир мерасонед ё ба бойгонӣ мегузоред, аз Паёмдони мебароянд. Онҳоро дар Навбатӣ, Таърихи шунавоӣ ё Бойгонӣ ҷӯед.</string>
+    <string name="brink_p15_inbox_check_new">Санҷиши қисмҳои нав</string>
+    <string name="brink_p15_inbox_heading_tip">Барои пӯшидан ё кушодани қисмҳо ба сарлавҳа зарба занед.</string>
+    <string name="brink_p15_pill_show_first">Ба аввал гузарондан</string>
+    <string name="brink_p15_pill_open_here">Паёмдониро бо ин филтр оғоз кардан</string>
+    <string name="brink_p15_pill_hide">Пинҳон кардани филтр</string>
+    <string name="brink_p15_group_collapsed">Пӯшида</string>
+    <string name="brink_p15_group_expanded">Кушода</string>
+    <string name="brink_p15_group_by_genre">Аз рӯи жанр</string>
+    <string name="brink_p15_group_other">Дигар</string>
+    <string name="brink_p15_episodes_per_show">Қисмҳо барои ҳар подкаст</string>
+    <string name="brink_p15_home_layout">Тарҳи саҳифаи Асосӣ</string>
+    <string name="brink_p15_home_standard">Стандартӣ</string>
+    <string name="brink_p15_home_simple">Содда</string>
+    <string name="brink_p15_home_standard_help">Бо карусел ва бахшҳои интихобкардаи саҳифаи Асосӣ оғоз кунед.</string>
+    <string name="brink_p15_home_simple_help">Бо Идомаи шунавоӣ ва Паёмдони оғоз кунед.</string>
+    <string name="brink_p15_home_simple_inbox_help">Мустақиман дар Паёмдони кушода мешавад.</string>
+    <string name="brink_p15_expected_card">Нашрҳои интизоршаванда</string>
+    <string name="brink_p15_expected_card_help">Кортест, ки нишон медиҳад кадом подкастҳо имрӯз интизоранд. Ҷадвали пурра дар менюи Паёмдони мемонад.</string>
+    <string name="brink_p15_carousel_source">Дар карусел нишон додан</string>
+    <string name="brink_p15_carousel_cards">Кортҳо</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d корт</item>
+        <item quantity="other">%d корт</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Қисмҳои нав</string>
+    <string name="brink_p15_carousel_starred">Аз подкастҳои ситорадори шумо</string>
+    <string name="brink_p15_carousel_new_help">Ҳама навигариҳо аз подкастҳое, ки пайгирӣ мекунед.</string>
+    <string name="brink_p15_carousel_up_next_help">Қисмҳое, ки ба навбат илова кардед, бо тартиби пахш.</string>
+    <string name="brink_p15_carousel_starred_help">Қисмҳои нав аз подкастҳое, ки бештар аз ҳама гӯш мекунед.</string>
+    <string name="brink_p15_carousel_empty_new">Ҳоло чизи нав нест</string>
+    <string name="brink_p15_carousel_empty_new_body">Подкастеро пайгирӣ кунед ва қисмҳои нави он дар ин ҷо барои пахш омода пайдо мешаванд.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ҳанӯз дар навбат чизе нест</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Қисмеро ба навбати худ илова кунед ва он дар ин ҷо саф мекашад.</string>
+    <string name="brink_p15_carousel_empty_starred">Ҳанӯз дӯстдоштаҳо нестанд</string>
+    <string name="brink_p15_carousel_empty_starred_body">Подкастеро чанд муддат гӯш кунед ва қисмҳои нави он дар сари ин карусел хоҳанд буд.</string>
+    <string name="brink_p15_carousel_show_new">Нишон додани қисмҳои нав</string>
+    <string name="brink_p15_auto_added_up_next">Ба Навбатӣ худкор илова шуд</string>
+    <string name="brink_p15_releases_stale">Шояд нашрҳо кӯҳна бошанд</string>
+    <string name="brink_p15_releases_stale_body">Навсозии охирин: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Лағжиши пурра ба чап</string>
+    <string name="brink_p15_show_limits">Маҳдудиятҳои подкаст</string>
+    <string name="brink_p15_show_limits_help">Ба подкаст шумораи худи қисмҳоро дар як рӯз диҳед.</string>
+    <string name="brink_p15_search_followed_shows">Ҷустуҷӯи подкастҳои пайгиришуда</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d подкаст маҳдудияти худро дорад</item>
+        <item quantity="other">%d подкаст маҳдудияти худро дорад</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Лағжиши пурра амали берунтаринро иҷро мекунад. Лағжиш ба рост қисмро ба навбат илова мекунад; лағжиш ба чап онро ба бойгонӣ мегузорад ё ҳамчун пахшшуда қайд мекунад.</string>
+    <string name="brink_p15_your_schedule">Ҷадвали шумо</string>
+    <string name="brink_p15_good_morning">Субҳ ба хайр</string>
+    <string name="brink_p15_good_afternoon">Рӯз ба хайр</string>
+    <string name="brink_p15_good_evening">Шом ба хайр</string>
+    <string name="brink_p15_tomorrow">Фардо</string>
+    <string name="brink_p15_next_hour">як соати оянда</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">%d соати оянда</item>
+        <item quantity="other">%d соати оянда</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Имрӯз %1$d қисм нашр мешавад — %2$d қисм баромад ва %3$d қисм дар %4$s интизор аст.</item>
+        <item quantity="other">Имрӯз %1$d қисм нашр мешавад — %2$d қисм баромад ва %3$d қисм дар %4$s интизор аст.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Имрӯз %1$d қисм нашр мешавад — %2$d қисм баромад ва %3$d қисм ҳанӯз интизор аст.</item>
+        <item quantity="other">Имрӯз %1$d қисм нашр мешавад — %2$d қисм баромад ва %3$d қисм ҳанӯз интизор аст.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Имрӯз %1$d қисм интизор аст — ҳанӯз набаромадааст, дар %2$s интизор аст.</item>
+        <item quantity="other">Имрӯз %1$d қисм интизор аст — ҳанӯз ягонтааш набаромадааст, ҳама дар %2$s интизоранд.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Имрӯз %1$d қисм интизор аст — ҳанӯз набаромадааст.</item>
+        <item quantity="other">Имрӯз %1$d қисм интизор аст — ҳанӯз ягонтааш набаромадааст.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">%1$d қисме, ки имрӯз интизор буд, аллакай баромад.</item>
+        <item quantity="other">Ҳамаи %1$d қисме, ки имрӯз интизор буданд, аллакай баромаданд.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Фардо %1$d қисм интизор аст, тахминан %2$s.</item>
+        <item quantity="other">Фардо %1$d қисм интизор аст, аз тахминан %2$s сар карда.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Фардо %1$d қисм интизор аст.</item>
+        <item quantity="other">Фардо %1$d қисм интизор аст.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Рӯзи %2$s %1$d қисм интизор аст, тахминан %3$s.</item>
+        <item quantity="other">Рӯзи %2$s %1$d қисм интизор аст, аз тахминан %3$s сар карда.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Рӯзи %2$s %1$d қисм интизор аст.</item>
+        <item quantity="other">Рӯзи %2$s %1$d қисм интизор аст.</item>
+    </plurals>
+    <string name="brink_p15_now">Ҳоло · %1$s</string>
+    <string name="brink_p15_delayed">Дер мондааст</string>
+    <string name="brink_p15_new_daily">Ҳар рӯз қисмҳои нав</string>
+    <string name="brink_p15_usually_drops">Одатан рӯзи %1$s мебарояд</string>
+    <string name="brink_p15_surprise_drop">Нашри ногаҳонӣ</string>
+    <string name="brink_p15_back_after">Пас аз %1$s баргашт</string>
+    <string name="brink_p15_span_pair">%1$s ва %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d рӯз</item>
+        <item quantity="other">%d рӯз</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d моҳ</item>
+        <item quantity="other">%d моҳ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d сол</item>
+        <item quantity="other">%d сол</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Чизе интизор нест</string>
+    <string name="brink_p15_nothing_expected_on">Ҳеҷ подкасте, ки пайгирӣ мекунед, одатан рӯзи %1$s намебарояд.</string>
+    <string name="brink_p15_cadence_daily">Ҳаррӯза</string>
+    <string name="brink_p15_cadence_every">Ҳар %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ҳарҳафтаина</string>
+    <string name="brink_p15_cadence_biweekly">Ҳар ду ҳафта</string>
+    <string name="brink_p15_cadence_monthly">Ҳармоҳа</string>
+    <string name="brink_p15_cadence_occasional">Гоҳ-гоҳ</string>
+    <string name="brink_p15_mark_as_played">Ҳамчун пахшшуда қайд кардан</string>
+    <string name="brink_p15_mark_at_the_end">Дар охир</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d дақ монд</item>
+        <item quantity="other">%d дақ монд</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Вақте %d дақиқа монад, анҷом меёбад, то қисмҳои хотимавӣ онро нотамом нагузоранд. Таваққуф ҳеҷ гоҳ ҳисоб намешавад. Дар қисмҳои кӯтоҳтар аз 10 дақиқа, пахши 90%% кифоя аст.</item>
+        <item quantity="other">Вақте %d дақиқа монад, анҷом меёбад, то қисмҳои хотимавӣ онро нотамом нагузоранд. Таваққуф ҳеҷ гоҳ ҳисоб намешавад. Дар қисмҳои кӯтоҳтар аз 10 дақиқа, пахши 90%% кифоя аст.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Танҳо дар охири охир анҷом ёбад.</string>
+    <string name="brink_p15_rewind_on_resume">Ҳангоми идома ба қафо гардондан</string>
+    <string name="brink_p15_rewind_on_resume_help">Пас аз он ки муддате дур будед, каме аз аудиоро аз нав пахш мекунад, то мавзӯъ ба ёдатон ояд.</string>
+    <string name="brink_p15_rewind_amounts_footer">Миқдори такрор ба он вобаста аст, ки чӣ қадар таваққуф кардед.</string>
+    <string name="brink_p15_rewind_right_away">Фавран</string>
+    <string name="brink_p15_rewind_after_30_minutes">Пас аз 30 дақиқа</string>
+    <string name="brink_p15_rewind_more_than_a_day">Зиёда аз 24 соат</string>
+    <string name="brink_p15_rewind_none">Ҳеҷ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d сония</item>
+        <item quantity="other">%d сония</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d дақиқа</item>
+        <item quantity="other">%d дақиқа</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Ҳангоми оғози қисми нав дар Brink плеери пурраро нишон додан.</string>
+    <string name="brink_p15_bookmarks">Хатчӯбҳо</string>
+    <string name="brink_p15_one_tap_bookmark">Хатчӯб бо як зарба</string>
+    <string name="brink_p15_one_tap_bookmark_help">Ҳангоми зарба задан ба «Хатчӯб» дар плеер хатчӯбро фавран нигоҳ медорад. Барои илова кардани ёддошт тугмаро пахш карда нигоҳ доред.</string>
+    <string name="brink_p15_bookmark_chime">Садои хатчӯб</string>
+    <string name="brink_p15_bookmark_chime_help">Ҳар дафъае, ки хатчӯб нигоҳ дошта мешавад, садои кӯтоҳ пахш мекунад.</string>
+    <string name="brink_p15_bookmark_saved">Хатчӯб нигоҳ дошта шуд</string>
+    <string name="brink_p15_bookmark_with_note">Илова кардани хатчӯб бо ёддошт</string>
+    <string name="brink_p15_download_upcoming">Боргирии қисмҳои оянда</string>
+    <string name="brink_p15_no_upcoming_downloads">Ягон қисми оянда боргириро талаб намекунад.</string>
+    <string name="brink_p15_mark_up_next_played">Навбатиро ҳамчун пахшшуда қайд кардан</string>
+    <string name="brink_p15_mark_up_next_played_title">Навбатӣ ҳамчун пахшшуда қайд карда шавад?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d қисми интизор ҳамчун пахшшуда қайд карда шуда, аз Навбатӣ мебарояд. Тартибро аз Таърихи Навбатӣ барқарор карда метавонед.</item>
+        <item quantity="other">%d қисми интизор ҳамчун пахшшуда қайд карда шуда, аз Навбатӣ мебарояд. Тартибро аз Таърихи Навбатӣ барқарор карда метавонед.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Ҳамаро ҳамчун пахшшуда қайд кардан</string>
+    <string name="brink_p15_queue_at_speed">%1$s · бо суръати %2$s</string>
+    <string name="brink_p15_history_search">Ҷустуҷӯи қисмҳо ва подкастҳо</string>
+    <string name="brink_p15_history_all">Ҳама</string>
+    <string name="brink_p15_history_in_progress">Дар ҷараён</string>
+    <string name="brink_p15_history_played">Пахшшуда</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Тартиб додан</string>
+    <string name="brink_p15_history_sort_recent">Аввал навтаринҳо</string>
+    <string name="brink_p15_history_sort_oldest">Аввал кӯҳнатаринҳо</string>
+    <string name="brink_p15_history_sort_show">Номи подкаст</string>
+    <string name="brink_p15_history_sort_length">Давомнокии қисм</string>
+    <string name="brink_p15_history_this_week">Аввали ҳамин ҳафта</string>
+    <string name="brink_p15_history_this_month">Ҳамин моҳ</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% гӯш карда шуд</string>
+    <string name="brink_p15_history_none_in_progress">Қисмҳои дар ҷараён нестанд</string>
+    <string name="brink_p15_history_none_played">Қисмҳои пахшшуда нестанд</string>
+    <string name="brink_p15_history_show_all">Ҳамаро нишон додан</string>
+    <string name="brink_p15_history_remove_selected">Аз таърих хориҷ кардан</string>
+    <string name="brink_p15_history_remove_detail">Ҷойҳои нигоҳдошташуда, қайдҳои пахш ва омори шунавоӣ боқӣ мемонанд.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d қисм аз таърих хориҷ карда шавад?</item>
+        <item quantity="other">%d қисм аз таърих хориҷ карда шавад?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Хориҷ кардани %d қисм</item>
+        <item quantity="other">Хориҷ кардани %d қисм</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Фаъолияти охирин</string>
+    <string name="brink_p15_stats_share">Мубодилаи омор</string>
+    <string name="brink_p15_privacy_permissions">Иҷозатҳои Brink дар танзимоти Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Огоҳиномаҳо, хотира ва дастрасиҳои дигар</string>
+    <string name="brink_p15_privacy_how_title">Brink бо маълумот чӣ гуна рафтор мекунад</string>
+    <string name="brink_p15_privacy_no_tracking">Бе пайгирии байни барномаҳо</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink шуморо дар барномаҳо ё вебсайтҳои ширкатҳои дигар пайгирӣ намекунад.</string>
+</resources>

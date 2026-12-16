@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">همگام‌سازی کتابخانه Google در این ساختنی در دسترس نیست.</string>
+    <string name="brink_car_sync_description">برای همگام‌سازی پادکست‌ها، فهرست‌های پخش و پیشرفت گوش دادن، از همان حساب Google در تلفن خود استفاده کنید.</string>
+    <string name="brink_car_opml_link">پیوند HTTPS به یک فایل OPML</string>
+    <string name="brink_car_section_sync">همگام سازی کتابخانه</string>
+    <string name="brink_car_library_load_failed">کتابخانه شما باز نشد. تنظیمات را ببندید و دوباره امتحان کنید.</string>
+    <string name="brink_car_search_no_results">هیچ پادکستی با \"%1$s\" مطابقت ندارد.</string>
+    <string name="brink_car_search_prompt">برای دنبال کردن پادکستی جستجو کنید.</string>
+    <string name="brink_car_refresh_episodes">اپیزودها را بازخوانی کنید</string>
+    <string name="brink_car_library_empty">هنوز هیچ پادکستی را دنبال نمی کنید. مقداری اضافه کنید، سپس آنها را از صفحه رسانه مرور کنید.</string>
+    <string name="brink_car_speed">سرعت</string>
+    <string name="brink_car_trim_silence_detail">مکث در گفتار را کوتاه می کند</string>
+    <string name="brink_car_volume_boost">افزایش حجم</string>
+    <string name="brink_car_volume_boost_detail">صدای بلندتر از سر و صدای جاده</string>
+    <string name="brink_car_show_played">نمایش قسمت های پخش شده</string>
+    <string name="brink_car_show_played_detail">هنگام مرور پادکست، اپیزودهای پخش شده را اضافه کنید</string>
+    <string name="brink_car_metered_downloads">دانلود در داده تلفن همراه</string>
+    <string name="brink_car_metered_downloads_detail">خاموش، بارگیری قسمت‌ها را روی Wi-Fi نگه می‌دارد</string>
+    <string name="brink_car_downloads_note">قسمت های دانلود شده در زیر کتابخانه ← دانلودها در صفحه رسانه ظاهر می شوند و بدون اتصال پخش می شوند.</string>
+    <string name="brink_car_notices">اطلاعیه ها</string>
+    <string name="brink_car_library_notices">%1$s اطلاعیه ها</string>
+    <string name="brink_car_document_load_failed">این سند بارگیری نشد.</string>
+    <string name="brink_car_about_version">حاشیه برای ماشین ها %1$s</string>
+    <string name="brink_car_about_guest">به عنوان مهمان گوش کنید یا حساب Google خود را در همگام سازی کتابخانه متصل کنید.</string>
+    <string name="brink_car_open_source_licences">مجوزهای منبع باز</string>
+</resources>

@@ -1,7 +1,8 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 
 package club.cred.brink
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -94,7 +95,7 @@ internal fun BrinkShowBookmarksPage(
     onDismiss: () -> Unit,
 ) {
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
-        BrinkFullScreen(onDismiss) { dismiss ->
+        BrinkFullScreen(onDismiss, paneTitle = stringResource(R.string.brink_ui_bookmarks_96316f)) { dismiss ->
             BrinkBookmarksScreen(state, model, openEpisode = { id -> onDismiss(); openEpisode(id) },
                 show = show, onClose = dismiss, onPlay = dismiss)
         }
@@ -110,10 +111,18 @@ internal fun BrinkBookmarksScreen(
     show: Show? = null,
     onClose: (() -> Unit)? = null,
     onPlay: () -> Unit = {},
+    openSettings: ((BrinkSettingsCategory) -> Unit)? = null,
 ) {
     val showId = show?.id
     var query by rememberSaveable(showId) { mutableStateOf("") }
-    var notesOnly by rememberSaveable(showId) { mutableStateOf(false) }
+    var savedText by rememberSaveable(showId) { mutableStateOf(BrinkSavedTextFilter.All) }
+    var selecting by rememberSaveable(showId) { mutableStateOf(false) }
+    var selectedKeys by rememberSaveable(showId) { mutableStateOf(emptyList<String>()) }
+    var exporting by remember(showId) { mutableStateOf<List<Bookmark>?>(null) }
+    var bulkDelete by remember(showId) { mutableStateOf(false) }
+    var bulkPlaylist by remember(showId) { mutableStateOf(false) }
+    var bulkMenu by remember(showId) { mutableStateOf(false) }
+    var reviewOpen by rememberSaveable(showId) { mutableStateOf(false) }
     var searchOpen by rememberSaveable(showId) { mutableStateOf(false) }
     var focusSearch by remember(showId) { mutableStateOf(false) }
     var menu by remember(showId) { mutableStateOf(false) }
@@ -130,8 +139,8 @@ internal fun BrinkBookmarksScreen(
     val selectedFolder = state.bookmarkFolders.firstOrNull { it.id == selectedFolderId }
     val folderVersion = if (selectedFolder != null) state.bookmarkFoldersVersion else 0L
     val feedback = LocalBrinkFeedback.current
-    val request = remember(showId, query, notesOnly, sort, selectedFolder?.id) {
-        BrinkBookmarkQuery(showId, query, notesOnly, sort, selectedFolder?.id)
+    val request = remember(showId, query, savedText, sort, selectedFolder?.id) {
+        BrinkBookmarkQuery(showId, query, savedText, sort, selectedFolder?.id)
     }
     val writable = state.loaded && !state.restoring && !state.loadFailed
 
@@ -234,10 +243,10 @@ internal fun BrinkBookmarksScreen(
     }
 
     val options: @Composable RowScope.() -> Unit = {
-        if (writable && (state.bookmarks.isNotEmpty() || searchOpen || notesOnly || selectedFolder != null)) {
+        if (writable && (state.bookmarks.isNotEmpty() || searchOpen || savedText != BrinkSavedTextFilter.All || selectedFolder != null)) {
             BrinkCollectionMenu(stringResource(R.string.brink_bookmark_options), menu, { menu = it }) {
                 if (show != null) {
-                    DropdownMenuItem(text = {
+                    BrinkMoreItem(text = {
                         Text(stringResource(if (searchOpen) R.string.brink_queue_hide_search else R.string.brink_ui_search_49c266))
                     }, leadingIcon = { Icon(BrinkSymbols.Search, null) }, onClick = {
                         menu = false
@@ -245,25 +254,41 @@ internal fun BrinkBookmarksScreen(
                         focusSearch = searchOpen
                         if (!searchOpen) query = ""
                     })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
-                        leadingIcon = { Icon(BrinkSymbols.Notes, null) },
-                        trailingIcon = { Checkbox(notesOnly, onCheckedChange = null) },
-                        onClick = { feedback(BrinkHaptic.Selection); menu = false; notesOnly = !notesOnly })
                 }
-                if (show == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
-                    leadingIcon = { Icon(BrinkSymbols.Notes, null) },
-                    trailingIcon = { Checkbox(notesOnly, onCheckedChange = null) },
-                    onClick = { feedback(BrinkHaptic.Selection); menu = false; notesOnly = !notesOnly })
+                BrinkSavedTextFilter.entries.forEach { filter ->
+                    BrinkMoreItem(text = { Text(brinkSavedTextLabel(filter)) },
+                        leadingIcon = { Icon(if (filter == BrinkSavedTextFilter.All) BrinkSymbols.BookmarkBorder else BrinkSymbols.Notes, null) },
+                        trailingIcon = if (savedText == filter) ({ Icon(BrinkSymbols.Check, null) }) else null,
+                        onClick = { feedback(BrinkHaptic.Selection); menu = false; savedText = filter })
+                }
+                HorizontalDivider()
+                if (order?.isNotEmpty() == true) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_select)) },
+                    leadingIcon = { Icon(BrinkSymbols.Checklist, null) },
+                    onClick = { menu = false; selecting = true; selectedKeys = emptyList() })
+                if (state.bookmarks.isNotEmpty()) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_export_all)) },
+                    leadingIcon = { Icon(BrinkSymbols.Share, null) },
+                    onClick = { menu = false; exporting = if (show == null) state.bookmarks else order?.map { bookmarks[it] }.orEmpty() })
+                val filtered = query.isNotBlank() || savedText != BrinkSavedTextFilter.All || selectedFolder != null
+                if (filtered && order?.isNotEmpty() == true) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_export_matching)) },
+                    leadingIcon = { Icon(BrinkSymbols.FilterList, null) },
+                    onClick = { menu = false; exporting = order?.map { bookmarks[it] } })
+                if (show == null && state.bookmarks.isNotEmpty()) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_review_title)) },
+                    leadingIcon = { Icon(BrinkSymbols.AutoAwesome, null) },
+                    onClick = { menu = false; reviewOpen = true })
+                if (openSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_settings)) },
+                    leadingIcon = { Icon(BrinkSymbols.Settings, null) },
+                    onClick = { menu = false; openSettings(BrinkSettingsCategory.Playback) })
+                HorizontalDivider()
                 if (selectedFolder != null) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
                         leadingIcon = { Icon(BrinkSymbols.Edit, null) },
                         onClick = { menu = false; renamingFolder = selectedFolder; folderEditor = true })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
                         leadingIcon = { Icon(BrinkSymbols.DeleteOutline, null) },
                         onClick = { menu = false; deletingFolder = selectedFolder })
                     HorizontalDivider()
                 }
-                DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_sort)) },
+                BrinkMoreItem(text = { Text(stringResource(R.string.brink_label_sort)) },
                     leadingIcon = { Icon(BrinkSymbols.Sort, null) },
                     onClick = { menu = false; choosingSort = true })
             }
@@ -329,11 +354,26 @@ internal fun BrinkBookmarksScreen(
                             }
                         }
                     }
-                    if (notesOnly && writable) InputChip(selected = true, onClick = { notesOnly = false },
-                        shapes = InputChipDefaults.shapes(), label = { Text(stringResource(R.string.brink_ui_with_notes_7f1c11)) },
+                    if (savedText != BrinkSavedTextFilter.All && writable) InputChip(selected = true, onClick = { savedText = BrinkSavedTextFilter.All },
+                        shapes = InputChipDefaults.shapes(), label = { Text(brinkSavedTextLabel(savedText)) },
                         trailingIcon = { Icon(BrinkSymbols.Close, stringResource(R.string.brink_empty_clear_filters),
                             Modifier.size(InputChipDefaults.IconSize)) })
                 }
+            }
+            if (selecting && writable) stickyHeader(key = "bookmark-selection") {
+                val shown = order?.map { bookmarkKey(bookmarks[it]) }.orEmpty()
+                val all = shown.isNotEmpty() && selectedKeys.size >= shown.size && selectedKeys.toSet().containsAll(shown)
+                BrinkBookmarkSelectionBar(selectedKeys.size, all, working = state.bulkWorking, connected = state.connected,
+                    onClose = { selecting = false; selectedKeys = emptyList() },
+                    onToggleAll = { feedback(BrinkHaptic.Selection); selectedKeys = if (all) emptyList() else shown.take(BOOKMARK_SELECTION_LIMIT) },
+                    onExport = { exporting = selectedBookmarks(state.bookmarks, selectedKeys) },
+                    menu = bulkMenu, onMenu = { bulkMenu = it },
+                    onEpisodeAction = { action ->
+                        bulkMenu = false
+                        val ids = selectedBookmarks(state.bookmarks, selectedKeys).map { it.episodeId }.distinct()
+                        if (action == null) bulkPlaylist = true else { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(ids, action) }
+                    },
+                    onDelete = { bulkDelete = true })
             }
             when {
                 state.restoring -> item { Text(stringResource(R.string.brink_ui_restoring_your_library_3400af)) }
@@ -347,23 +387,23 @@ internal fun BrinkBookmarksScreen(
                 order == null -> item(key = "bookmarks-loading") {
                     BrinkRowSkeletons(artworkSize = 44.dp, rowHeight = 80.dp, trailing = true, horizontal = 0.dp)
                 }
-                order.isEmpty() && (query.isNotBlank() || notesOnly) -> item {
+                order.isEmpty() && (query.isNotBlank() || savedText != BrinkSavedTextFilter.All) -> item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_matching_bookmarks_aaf651),
-                        stringResource(R.string.brink_empty_bookmarks_search_support), BrinkSymbols.Search,
-                        BrinkEmptyStyle.Search, centerInList = true) {
-                        BrinkEmptyAction(stringResource(if (notesOnly) R.string.brink_empty_clear_filters else R.string.brink_ui_clear_search_3b7ea5)) {
+                        stringResource(R.string.brink_empty_bookmarks_search_support), icon = BrinkSymbols.Search,
+                        style = BrinkEmptyStyle.Search, centerInList = true) {
+                        BrinkEmptyAction(stringResource(if (savedText != BrinkSavedTextFilter.All) R.string.brink_empty_clear_filters else R.string.brink_ui_clear_search_3b7ea5)) {
                             query = ""
-                            notesOnly = false
+                            savedText = BrinkSavedTextFilter.All
                         }
                     }
                 }
                 order.isEmpty() && selectedFolder != null -> item {
                     EmptyCollection(stringResource(R.string.brink_bookmark_folder_empty),
-                        stringResource(R.string.brink_bookmark_folder_empty_support), BrinkSymbols.Folder, centerInList = true)
+                        stringResource(R.string.brink_bookmark_folder_empty_support), icon = BrinkSymbols.Folder, centerInList = true)
                 }
                 order.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_empty_bookmarks),
-                        stringResource(R.string.brink_empty_bookmarks_support), BrinkSymbols.BookmarkBorder, centerInList = true)
+                        stringResource(R.string.brink_empty_bookmarks_support), icon = BrinkSymbols.BookmarkBorder, centerInList = true)
                 }
                 else -> {
                     items(order.size, key = { result ->
@@ -396,8 +436,15 @@ internal fun BrinkBookmarksScreen(
                         val openPodcast = if (openShow != null && episode != null) ({ openShow(episode.showId) }) else null
                         val playing = episode != null && activeBookmark == bookmark && state.current?.id == episode.id &&
                             (state.playing || state.buffering)
+                        val key = bookmarkKey(bookmark)
                         BrinkLibraryBookmarkRow(
                             bookmark, episode, state.connected && writable, writable, playing, stackActions,
+                            selection = if (selecting) (key in selectedKeys) else null,
+                            onToggle = {
+                                feedback(BrinkHaptic.Selection)
+                                selectedKeys = if (key in selectedKeys) selectedKeys - key
+                                    else if (selectedKeys.size < BOOKMARK_SELECTION_LIMIT) selectedKeys + key else selectedKeys
+                            },
                             onPlay = { if (playing) model.togglePlayback() else playBookmark(bookmarkPlaybackTimeMs(bookmark.positionMs)) },
                             onOpen = { editing = entry },
                             onDelete = { deleting = bookmark },
@@ -405,7 +452,7 @@ internal fun BrinkBookmarksScreen(
                             onShare = shareBookmark,
                             onOpenEpisode = openDetails,
                             onOpenShow = openPodcast,
-                            modifier = brinkAnimateItem(),
+                            modifier = Modifier.brinkAnimateItem(this),
                         )
                     }
                 }
@@ -480,8 +527,46 @@ internal fun BrinkBookmarksScreen(
             onShare = if (episode != null && BrinkBookmarkSharing.canShare(episode)) ({ latest -> model.shareBookmark(episode, latest) }) else null,
             onMove = { latest -> moving = latest },
             onDelete = { latest -> deleting = latest },
-            onDismiss = { editing = null })
+            onDismiss = { editing = null },
+            extras = remember(episode?.id, position) { model.bookmarkNoteExtras(episode, position) })
     }
+    exporting?.let { rows ->
+        BrinkAlertDialog(onDismissRequest = { exporting = null },
+            title = { Text(pluralStringResource(R.plurals.brink_p15_bm_export_title, rows.size, rows.size)) },
+            text = { Text(stringResource(R.string.brink_p15_bm_export_body)) },
+            confirmButton = { Row {
+                TextButton(onClick = { exporting = null; model.exportBookmarks(rows, BrinkBookmarkExport.Format.Json) },
+                    enabled = rows.isNotEmpty() && !state.sharing, shapes = ButtonDefaults.shapes()) { Text("JSON") }
+                TextButton(onClick = { exporting = null; model.exportBookmarks(rows, BrinkBookmarkExport.Format.Markdown) },
+                    enabled = rows.isNotEmpty() && !state.sharing, shapes = ButtonDefaults.shapes()) { Text("Markdown") }
+            } },
+            dismissButton = { TextButton(onClick = { exporting = null }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    }
+    if (bulkDelete) {
+        val doomed = selectedBookmarks(state.bookmarks, selectedKeys)
+        BrinkAlertDialog(onDismissRequest = { bulkDelete = false },
+            title = { Text(pluralStringResource(R.plurals.brink_p15_bm_delete_title, doomed.size, doomed.size)) },
+            text = { Text(stringResource(R.string.brink_p15_bm_delete_body)) },
+            confirmButton = { TextButton(enabled = writable && doomed.isNotEmpty(), onClick = {
+                bulkDelete = false
+                feedback(BrinkHaptic.Confirm)
+                model.removeBookmarks(doomed)
+                selectedKeys = emptyList()
+                selecting = false
+            }, shapes = ButtonDefaults.shapes()) { Text(pluralStringResource(R.plurals.brink_p15_bm_delete_action, doomed.size, doomed.size)) } },
+            dismissButton = { TextButton(onClick = { bulkDelete = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    }
+    if (bulkPlaylist) {
+        val ids = selectedBookmarks(state.bookmarks, selectedKeys).map { it.episodeId }.distinct()
+        BrinkAddToPlaylistSheet(state.playlists, ids.size, ids.isNotEmpty() && !state.bulkWorking,
+            onDismiss = { bulkPlaylist = false }) { id -> model.bulkAddToPlaylist(ids, id) }
+    }
+    if (reviewOpen) BrinkWeeklyReviewPage(state, model, onReplay = { bookmark, episode ->
+        reviewOpen = false
+        activeBookmark = bookmark
+        model.play(episode, bookmarkPlaybackTimeMs(bookmark.positionMs), source = BrinkAutoPlaySource.None)
+        onPlay()
+    }) { reviewOpen = false }
     deleting?.let { bookmark ->
         BrinkBookmarkDeleteDialog(bookmark, writable && bookmark in state.bookmarks,
             onDismiss = { deleting = null }, onDelete = {
@@ -501,6 +586,9 @@ private fun BrinkLibraryBookmarkRow(
     writable: Boolean,
     playing: Boolean,
     stackActions: Boolean,
+    modifier: Modifier = Modifier,
+    selection: Boolean? = null,
+    onToggle: () -> Unit = {},
     onPlay: () -> Unit,
     onOpen: () -> Unit,
     onDelete: () -> Unit,
@@ -508,7 +596,6 @@ private fun BrinkLibraryBookmarkRow(
     onShare: () -> Unit,
     onOpenEpisode: (() -> Unit)?,
     onOpenShow: (() -> Unit)?,
-    modifier: Modifier = Modifier,
 ) {
     var menu by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
@@ -525,11 +612,12 @@ private fun BrinkLibraryBookmarkRow(
         ?: MaterialTheme.colorScheme.primary
     val details: @Composable (Modifier) -> Unit = { width ->
         Row(
-            width.heightIn(min = 48.dp).brinkContextClick(writable) { feedback(BrinkHaptic.Selection); menu = true }.combinedClickable(
-                enabled = writable, role = Role.Button, onClickLabel = detailsLabel,
+            width.heightIn(min = 48.dp).brinkContextClick(writable && selection == null) { feedback(BrinkHaptic.Selection); menu = true }.combinedClickable(
+                enabled = writable, role = if (selection != null) Role.Checkbox else Role.Button,
+                onClickLabel = if (selection != null) null else detailsLabel,
                 onLongClickLabel = stringResource(R.string.brink_bookmark_options),
-                onLongClick = { feedback(BrinkHaptic.Selection); menu = true },
-                onClick = { feedback(BrinkHaptic.Press); onOpen() },
+                onLongClick = { feedback(BrinkHaptic.Selection); if (selection != null) onToggle() else menu = true },
+                onClick = { if (selection != null) onToggle() else { feedback(BrinkHaptic.Press); onOpen() } },
             ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
@@ -538,10 +626,14 @@ private fun BrinkLibraryBookmarkRow(
             Cover(episode?.artwork ?: 0, size = 44.dp, cornerRadius = 10.dp,
                 artworkUrl = artworkUrl, decodeSizePx = decodeSize, sampleColorsFromImage = episode != null)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-                Text(episode?.title ?: stringResource(R.string.brink_ui_episode_unavailable_76c9fe),
+                // A bookmark's own title leads, as on iPhone; the episode moves to the line below it.
+                val episodeTitle = episode?.title ?: stringResource(R.string.brink_ui_episode_unavailable_76c9fe)
+                Text(bookmark.title.ifBlank { episodeTitle },
                     style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (episode != null && episode.showTitle.isNotBlank()) {
-                    Text(episode.showTitle, style = MaterialTheme.typography.bodySmall,
+                val secondary = listOfNotNull(episodeTitle.takeIf { bookmark.title.isNotBlank() },
+                    episode?.showTitle?.takeIf(String::isNotBlank)).joinToString(" · ")
+                if (secondary.isNotEmpty()) {
+                    Text(secondary, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 val preview = bookmark.note.ifBlank { bookmark.excerpt }
@@ -552,7 +644,8 @@ private fun BrinkLibraryBookmarkRow(
         }
     }
     val playback: @Composable () -> Unit = {
-        if (episode != null) {
+        if (selection != null) Checkbox(selection, onCheckedChange = null, Modifier.size(48.dp))
+        else if (episode != null) {
             val interaction = remember { MutableInteractionSource() }
             val pressed by interaction.collectIsPressedAsState()
             Button(
@@ -571,15 +664,15 @@ private fun BrinkLibraryBookmarkRow(
         } else Text(time, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     // A card per moment, as Liked and Downloads show their episodes; the swipe actions stay inside its shape.
-    Surface(modifier, shape = MaterialTheme.shapes.extraLarge, color = card) { Box {
+    Surface(modifier, shape = MaterialTheme.shapes.extraLarge, color = androidx.compose.ui.graphics.Color.Transparent) { Box {
         BrinkEpisodeSwipe(
-            enabled = writable,
+            enabled = writable && selection == null,
             episodeId = bookmark.episodeId,
             epoch = BrinkStorage.restoreEpoch(),
             leading = if (shareAvailable) listOf(BrinkSwipeAction(shareLabel, BrinkSymbols.Share, run = onShare)) else emptyList(),
             trailing = listOf(BrinkSwipeAction(deleteLabel, BrinkSymbols.DeleteOutline, run = onDelete),
                 BrinkSwipeAction(moveLabel, BrinkSymbols.Folder, run = onMove)),
-            containerColor = card,
+            shape = MaterialTheme.shapes.extraLarge, containerColor = card,
         ) {
             if (stackActions) Column(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space125)) {
                 details(Modifier.fillMaxWidth())
@@ -590,16 +683,69 @@ private fun BrinkLibraryBookmarkRow(
                 playback()
             }
         }
-        DropdownMenu(menu, { menu = false }) {
-            DropdownMenuItem(text = { Text(detailsLabel) }, onClick = { menu = false; onOpen() })
-            if (onOpenEpisode != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
+        BrinkMoreMenu(menu, { menu = false }) {
+            BrinkMoreItem(text = { Text(detailsLabel) }, onClick = { menu = false; onOpen() })
+            if (onOpenEpisode != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
                 onClick = { menu = false; onOpenEpisode() })
-            if (onOpenShow != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
+            if (onOpenShow != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
                 onClick = { menu = false; onOpenShow() })
-            if (shareAvailable) DropdownMenuItem(text = { Text(shareLabel) }, onClick = { menu = false; onShare() })
-            DropdownMenuItem(text = { Text(moveLabel) }, leadingIcon = { Icon(BrinkSymbols.Folder, null) },
+            if (shareAvailable) BrinkMoreItem(text = { Text(shareLabel) }, onClick = { menu = false; onShare() })
+            BrinkMoreItem(text = { Text(moveLabel) }, leadingIcon = { Icon(BrinkSymbols.Folder, null) },
                 onClick = { menu = false; onMove() })
-            DropdownMenuItem(text = { Text(deleteLabel) }, onClick = { menu = false; onDelete() })
+            BrinkMoreItem(text = { Text(deleteLabel) }, onClick = { menu = false; onDelete() })
         }
     } }
+}
+
+/** iPhone allows selecting what the page shows; a cap keeps a bulk write and its confirmation bounded. */
+private const val BOOKMARK_SELECTION_LIMIT = 1_000
+
+private fun bookmarkKey(bookmark: Bookmark): String = BrinkWeeklyReviewPolicy.id(bookmark)
+
+private fun selectedBookmarks(bookmarks: List<Bookmark>, keys: List<String>): List<Bookmark> {
+    if (keys.isEmpty()) return emptyList()
+    val wanted = keys.toHashSet()
+    return bookmarks.filter { bookmarkKey(it) in wanted }
+}
+
+@Composable
+internal fun brinkSavedTextLabel(filter: BrinkSavedTextFilter): String = stringResource(when (filter) {
+    BrinkSavedTextFilter.All -> R.string.brink_p15_bm_filter_all
+    BrinkSavedTextFilter.WithText -> R.string.brink_p15_bm_filter_with
+    BrinkSavedTextFilter.WithoutText -> R.string.brink_p15_bm_filter_without
+})
+
+/** "N selected", Select all/Deselect all, then Export, Episode actions and Delete as one connected group. */
+@Composable
+private fun BrinkBookmarkSelectionBar(count: Int, allSelected: Boolean, working: Boolean, connected: Boolean,
+    onClose: () -> Unit, onToggleAll: () -> Unit, onExport: () -> Unit, menu: Boolean, onMenu: (Boolean) -> Unit,
+    onEpisodeAction: (BrinkBulkAction?) -> Unit, onDelete: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    val has = count > 0 && !working
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.extraLarge) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                ActionIcon(BrinkSymbols.Close, stringResource(R.string.brink_ui_close_selection_737c4e), onClick = onClose)
+                Text(stringResource(R.string.brink_label_selected, count), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                if (working) BrinkInlineLoadingIndicator()
+                TextButton(onClick = onToggleAll, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(if (allSelected) R.string.brink_p15_bm_deselect_all else R.string.brink_p15_bm_select_all))
+                }
+            }
+            BrinkIconActionGroup(listOf(
+                BrinkIconAction(BrinkSymbols.Share, stringResource(R.string.brink_p15_bm_export), has) { feedback(BrinkHaptic.Press); onExport() },
+                BrinkIconAction(BrinkSymbols.PlaylistPlay, stringResource(R.string.brink_p15_bm_episode_actions), has) { feedback(BrinkHaptic.Press); onMenu(true) },
+                BrinkIconAction(BrinkSymbols.DeleteOutline, stringResource(R.string.brink_ui_delete_e2d0a5), has) { feedback(BrinkHaptic.Press); onDelete() },
+            ), Modifier.align(Alignment.End), menuAnchor = 1) {
+                BrinkGroupedMenu(menu, { onMenu(false) }, listOf(listOf(
+                    BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), connected, icon = BrinkSymbols.PlaylistPlay) { onEpisodeAction(BrinkBulkAction.PlayNext) },
+                    BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), connected, icon = BrinkSymbols.PlaylistAdd) { onEpisodeAction(BrinkBulkAction.PlayLast) },
+                ), listOf(
+                    BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) { onEpisodeAction(null) },
+                    BrinkMenuEntry(stringResource(R.string.brink_ui_download_d6eafe)) { onEpisodeAction(BrinkBulkAction.Download) },
+                )))
+            }
+        }
+    }
 }

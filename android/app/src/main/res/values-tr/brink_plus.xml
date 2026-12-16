@@ -3,7 +3,7 @@
     <string name="brink_plus_profile_detail">İstatistiklerin, akıllı çalma listelerinin ve dahasının kilidini açın</string>
     <string name="brink_plus_close">Brink+\'ı kapat</string>
     <string name="brink_plus_headline">Meraklı kulaklar için tasarlandı.</string>
-    <string name="brink_plus_description">Dinlemek, takip etmek ve indirmek ücretsiz kalır. Brink+ daha fazlasını isteyen dinleyicilere araçlar ekler ve sıradakileri finanse eder.</string>
+    <string name="brink_plus_description">Dinlemek, takip etmek ve indirmek ücretsiz kalır. Brink+ daha fazlasını isteyen dinleyicilere araçlar ekler ve sonraki geliştirmeleri finanse eder.</string>
     <string name="brink_plus_choose_plan">Bir plan seçin</string>
     <string name="brink_plus_monthly">Aylık</string>
     <string name="brink_plus_yearly">Yıllık</string>
@@ -38,7 +38,7 @@
     <string name="brink_plus_feature_stats">Dinleme istatistikleri Brink+\'ın bir parçasıdır.</string>
     <string name="brink_plus_feature_smart_downloads">Otomatik indirmeler Brink+\'ın bir parçasıdır.</string>
     <string name="brink_plus_feature_smart_playlists">Akıllı çalma listeleri Brink+\'ın bir parçasıdır.</string>
-    <string name="brink_plus_feature_transcripts">Cihazda döküm oluşturma Brink+\'ın bir parçasıdır.</string>
+    <string name="brink_plus_feature_transcripts">Cihazda transkript oluşturma Brink+\'ın bir parçasıdır.</string>
     <string name="brink_plus_feature_effects">Sessizliği kırpma ve ses güçlendirme Brink+\'ın bir parçasıdır.</string>
     <string name="brink_plus_feature_ads">Reklamları atlama Brink+\'ın bir parçasıdır.</string>
     <string name="brink_plus_feature_chapters">Kısımları atlama Brink+\'ın bir parçasıdır.</string>
@@ -46,5 +46,5 @@
     <string name="brink_plus_benefit_stats">Dinleme istatistikleri ve içgörüler</string>
     <string name="brink_plus_benefit_library">Akıllı çalma listeleri ve otomatik indirmeler</string>
     <string name="brink_plus_benefit_listening">Sessizliği kırpma, ses güçlendirme, reklam ve kısım atlama</string>
-    <string name="brink_plus_benefit_icons">Cihazda dökümler ve alternatif uygulama simgeleri</string>
+    <string name="brink_plus_benefit_icons">Cihazda transkriptler ve alternatif uygulama simgeleri</string>
 </resources>

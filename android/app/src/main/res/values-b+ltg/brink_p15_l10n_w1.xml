@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Palaišona</string>
+    <string name="brink_p15_open_brink_to">Atdareit Brink lopā</string>
+    <string name="brink_p15_open_brink_to_help">Izavielejit pyrmū lopu, kuru radzat, kod Brink atsadora.</string>
+    <string name="brink_p15_page_inbox">Īrokstu kaste</string>
+    <string name="brink_p15_page_library">Biblioteka</string>
+    <string name="brink_p15_page_search">Meklēt</string>
+    <string name="brink_p15_inbox_search">Meklēt jaunuos epizodes</string>
+    <string name="brink_p15_inbox_no_matches">Nav atbylstūšu</string>
+    <string name="brink_p15_inbox_no_matches_body">Raugit cytu nūsaukumu, raidejumu voi frazi nu epizodis apraksta.</string>
+    <string name="brink_p15_inbox_caught_up">Vyss apskateits</string>
+    <string name="brink_p15_inbox_caught_up_body">Epizodes, kuras īlīkat ryndā, nūklausotīs leidz golam voi arhivejat, pamat Īrokstu kasti. Meklejit tuos Nuokamūs, Klauseišonys viesturē voi Arhivā.</string>
+    <string name="brink_p15_inbox_check_new">Puorbaudeit jaunuos epizodes</string>
+    <string name="brink_p15_inbox_heading_tip">Pīskarit viersrokstam, kab sakļautu voi izvārstu tuo epizodes.</string>
+    <string name="brink_p15_pill_show_first">Puorceļt iz suokuma</string>
+    <string name="brink_p15_pill_open_here">Suokt Īrokstu kasti ar itū filtru</string>
+    <string name="brink_p15_pill_hide">Nūslēpt filtru</string>
+    <string name="brink_p15_group_collapsed">Sakļauts</string>
+    <string name="brink_p15_group_expanded">Izvārsts</string>
+    <string name="brink_p15_group_by_genre">Pa žanrim</string>
+    <string name="brink_p15_group_other">Cyti</string>
+    <string name="brink_p15_episodes_per_show">Epizodes nu raidejuma</string>
+    <string name="brink_p15_home_layout">Suokuma izkuortuojums</string>
+    <string name="brink_p15_home_standard">Standarta</string>
+    <string name="brink_p15_home_simple">Vīnkuoršs</string>
+    <string name="brink_p15_home_standard_help">Suokt ar karuseli i jūsu izavielātuom Suokuma sadaļom.</string>
+    <string name="brink_p15_home_simple_help">Suokt ar “Turpynuot klauseitīs” i jūsu Īrokstu kasti.</string>
+    <string name="brink_p15_home_simple_inbox_help">Atdareit tīši jūsu Īrokstu kasti.</string>
+    <string name="brink_p15_expected_card">Gaideitī izlaidumi</string>
+    <string name="brink_p15_expected_card_help">Kartiņa ar raidejumim, kurim šudiņ juoizīt. Pylns grafiks palīk Īrokstu kastis izvieļnē.</string>
+    <string name="brink_p15_carousel_source">Paruodeit karuselī</string>
+    <string name="brink_p15_carousel_cards">Kartiņys</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Kartiņu: %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Jaunuos epizodes</string>
+    <string name="brink_p15_carousel_starred">Nu jūsu izlases raidejumu</string>
+    <string name="brink_p15_carousel_new_help">Vyss jaunais nu raidejumu, kurim sekojat.</string>
+    <string name="brink_p15_carousel_up_next_help">Epizodes, kuras īlykat ryndā, atskaņuošonys secineibā.</string>
+    <string name="brink_p15_carousel_starred_help">Jaunuos epizodes nu raidejumu, kurus klausotīs vysvairuok.</string>
+    <string name="brink_p15_carousel_empty_new">Pošlaik nikuo jauna</string>
+    <string name="brink_p15_carousel_empty_new_body">Sekojit raidejumam, i tuo jaunuos epizodes pasaruodeis ite, gatavys atskaņuošonai.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ryndā vēļ nikuo nav</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Pīlīcit epizodi ryndai, i tei nūstuosīs ite.</string>
+    <string name="brink_p15_carousel_empty_starred">Vēļ nav izlases</string>
+    <string name="brink_p15_carousel_empty_starred_body">Paklausitīs raidejumu kaidu laiceņu, i tuo jaunuos epizodes vadeis itū karuseli.</string>
+    <string name="brink_p15_carousel_show_new">Paruodeit jaunuos epizodes</string>
+    <string name="brink_p15_auto_added_up_next">Automatiski pīlikts Nuokamūs</string>
+    <string name="brink_p15_releases_stale">Izlaidumi var byut nūvacojuši</string>
+    <string name="brink_p15_releases_stale_body">Pādejū reizi atjaunuots: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Pylns vylkums pa kreisi</string>
+    <string name="brink_p15_show_limits">Raidejumu limiti</string>
+    <string name="brink_p15_show_limits_help">Īstotit raidejumam sovu epizožu skaitu dīnā.</string>
+    <string name="brink_p15_search_followed_shows">Meklēt raidejumus, kurim sekojat</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Raidejumi ar sovu limitu: %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Pylns vylkums izpylda tuoluokū darbeibu. Vylkums pa labi īlik epizodi ryndā; vylkums pa kreisi tū arhivej voi atzeimej kai nūklauseitu.</string>
+    <string name="brink_p15_your_schedule">Jūsu grafiks</string>
+    <string name="brink_p15_good_morning">Lobs reits</string>
+    <string name="brink_p15_good_afternoon">Laba dīna</string>
+    <string name="brink_p15_good_evening">Lobs vakors</string>
+    <string name="brink_p15_tomorrow">Reit</string>
+    <string name="brink_p15_next_hour">nuokamuos stuņdis laikā</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">nuokamūs %d stuņžu laikā</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Šudiņ izīt epizodes: %1$d — %2$d jau izguojušys, %3$d gaidamys %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Šudiņ izīt epizodes: %1$d — %2$d jau izguojušys, %3$d vēļ gaidamys.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Šudiņ gaidamys epizodes: %1$d — vēļ nivīna nav izguojuse, vysys gaidamys %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Šudiņ gaidamys epizodes: %1$d — vēļ nivīna nav izguojuse.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Vysys šudiņ gaidamuos epizodes jau izguojušys: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Reit gaidamys epizodes: %1$d, suokūt ap %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Reit gaidamys epizodes: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Gaidamys epizodes (%2$s): %1$d, suokūt ap %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Gaidamys epizodes (%2$s): %1$d.</item>
+    </plurals>
+    <string name="brink_p15_now">Tagad · %1$s</string>
+    <string name="brink_p15_delayed">Kavejās</string>
+    <string name="brink_p15_new_daily">Jaunuos epizodes kotru dīnu</string>
+    <string name="brink_p15_usually_drops">Parosti izīt: %1$s</string>
+    <string name="brink_p15_surprise_drop">Negaideits izlaidums</string>
+    <string name="brink_p15_back_after">Atpakaļ piec puorstaukuma: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s i %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d d.</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d mēn.</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d g.</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nikuo nav gaidams</string>
+    <string name="brink_p15_nothing_expected_on">Nivīns raidejums, kuram sekojat, parosti naizīt: %1$s.</string>
+    <string name="brink_p15_cadence_daily">Kotru dīnu</string>
+    <string name="brink_p15_cadence_every">Kotru nedeļu: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Kotru nedeļu</string>
+    <string name="brink_p15_cadence_biweekly">Ik piec divom nedeļom</string>
+    <string name="brink_p15_cadence_monthly">Kotru mienesi</string>
+    <string name="brink_p15_cadence_occasional">Laiku pa laikam</string>
+    <string name="brink_p15_mark_as_played">Atzeimēt kai nūklauseitu</string>
+    <string name="brink_p15_mark_at_the_end">Beiguos</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Palics: %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Pabeigt, kod palics %d min, kab nūslāgumi naatstuotu epizodi nanūklauseitu. Pauze nikod naskaitās. Epizodem, eisuokom par 10 minutem, skaitās 90%% nūklauseišona.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Pabeigt tikai pošuos beiguos.</string>
+    <string name="brink_p15_rewind_on_resume">Attīt atpakaļ, atsuokūt</string>
+    <string name="brink_p15_rewind_on_resume_help">Atkuortuot drusku audio, kod esat bejuši prūjom, kab atguoduotu kontekstu.</string>
+    <string name="brink_p15_rewind_amounts_footer">Atkuortuotais garums atkareigs nu tuo, cik ilgi beja pauze.</string>
+    <string name="brink_p15_rewind_right_away">Iz reizi</string>
+    <string name="brink_p15_rewind_after_30_minutes">Piec 30 minutem</string>
+    <string name="brink_p15_rewind_more_than_a_day">Vairuok kai 24 stuņdis</string>
+    <string name="brink_p15_rewind_none">Nav</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d s</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Paruodeit pylnū atskaņuotuoju, kod Brink suokat jaunu epizodi.</string>
+    <string name="brink_p15_bookmarks">Gruomotzeimis</string>
+    <string name="brink_p15_one_tap_bookmark">Gruomotzeime ar vīnu pīskuorīni</string>
+    <string name="brink_p15_one_tap_bookmark_help">Saglobuot gruomotzeimi iz reizi, kod atskaņuotuojā pīskarat “Gruomotzeime”. Pīskarit i turit pūgu, kab pīliktu pīzeimi.</string>
+    <string name="brink_p15_bookmark_chime">Gruomotzeimis skaņa</string>
+    <string name="brink_p15_bookmark_chime_help">Atskaņuot eisu skaņu, kod gruomotzeime saglobuota.</string>
+    <string name="brink_p15_bookmark_saved">Gruomotzeime saglobuota</string>
+    <string name="brink_p15_bookmark_with_note">Pīlikt gruomotzeimi ar pīzeimi</string>
+    <string name="brink_p15_download_upcoming">Lejupluodēt nuokamuos epizodes</string>
+    <string name="brink_p15_no_upcoming_downloads">Nivīna nuokamuo epizode nav juolejupluodej.</string>
+    <string name="brink_p15_mark_up_next_played">Atzeimēt Nuokamūs kai nūklauseitus</string>
+    <string name="brink_p15_mark_up_next_played_title">Atzeimēt Nuokamūs kai nūklauseitus?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Gaidūšuos epizodes (%d) tiks atzeimātys kai nūklauseitys i pamess Nuokamūs. Secineibu varat atjaunuot nu Nuokamūs viestures.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Atzeimēt vysys kai nūklauseitys</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ar %2$s</string>
+    <string name="brink_p15_history_search">Meklēt epizodes i raidejumus</string>
+    <string name="brink_p15_history_all">Vysys</string>
+    <string name="brink_p15_history_in_progress">Īsuoktys</string>
+    <string name="brink_p15_history_played">Nūklauseitys</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Kuortuot</string>
+    <string name="brink_p15_history_sort_recent">Jaunuokuos vyspyrms</string>
+    <string name="brink_p15_history_sort_oldest">Vacuokuos vyspyrms</string>
+    <string name="brink_p15_history_sort_show">Raidejuma nūsaukums</string>
+    <string name="brink_p15_history_sort_length">Epizodis garums</string>
+    <string name="brink_p15_history_this_week">Agruok itymā nedelē</string>
+    <string name="brink_p15_history_this_month">Itymā mienesī</string>
+    <string name="brink_p15_history_percent_listened">Nūklauseiti %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Nav īsuoktu epizožu</string>
+    <string name="brink_p15_history_none_played">Nav nūklauseitu epizožu</string>
+    <string name="brink_p15_history_show_all">Rūdeit vysu</string>
+    <string name="brink_p15_history_remove_selected">Nūjimt nu viestures</string>
+    <string name="brink_p15_history_remove_detail">Saglobuotuos vītys, nūklauseišonys atzeimis i klauseišonys statistika palīk.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Nūjimt epizodes nu viestures (%d)?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Nūjimt epizodes: %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nasenuo aktivitāte</string>
+    <string name="brink_p15_stats_share">Daleit statistiku</string>
+    <string name="brink_p15_privacy_permissions">Brink atļuojis Android īstatejumūs</string>
+    <string name="brink_p15_privacy_permissions_detail">Paziņuojumi, krātuve i cyta pīkļuve</string>
+    <string name="brink_p15_privacy_how_title">Kai Brink apsīt ar datim</string>
+    <string name="brink_p15_privacy_no_tracking">Nav izsekuošonys storp lītuotnem</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink jūs naizseko cytu kompaneju lītuotnēs voi tīmeklivītnēs.</string>
+</resources>

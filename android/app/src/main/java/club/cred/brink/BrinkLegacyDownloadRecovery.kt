@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.app.DownloadManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -42,7 +44,7 @@ internal class BrinkLegacyDownloadRecovery(
     }
 
     fun invalidate() {
-        device.edit().remove(KEY).apply()
+        device.edit { remove(KEY) }
     }
 
     /** Keeps a bounded page even though the platform cursor is ordered by last modification time. */

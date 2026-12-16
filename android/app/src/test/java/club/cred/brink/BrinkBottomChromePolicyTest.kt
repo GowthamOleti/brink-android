@@ -108,6 +108,76 @@ class BrinkBottomChromePolicyTest {
         assertEquals(0f, brinkBottomChromeTravel(48f, 64f), 0f)
     }
 
+    @Test fun everyTabTravelsContinuouslyIntoTheSameShortcutInEitherLayout() {
+        for (besidePlayer in listOf(false, true)) {
+            for (start in listOf(32f, 98f, 164f, 230f, 296f)) {
+                var last = start
+                for (step in 0..100) {
+                    val fraction = brinkChromeTabFraction(step / 100f, besidePlayer)
+                    val center = brinkChromeTabCenter(start, 64f, fraction)
+                    assertTrue(center in 32f..last)
+                    assertTrue(last - center < 9f)
+                    last = center
+                }
+                assertEquals(32f, last, 0f)
+            }
+        }
+        assertTrue(brinkChromeTabFraction(.5f) > 0f)
+        assertEquals(.5f, brinkChromeTabFraction(.5f, besidePlayer = false), 0f)
+    }
+
+    @Test fun playerAndNavigationStaySeparateThroughCollapseAndReversal() {
+        val diameter = BrinkChromeHeight.value
+        val gap = BrinkSpacing.space100.value
+        val inset = BrinkChromeInset.value
+        val expanded = diameter + gap * 2 + BrinkSpacing.space50.value
+        assertEquals(64f, diameter, 0f)
+        assertEquals(1f, brinkChromeTabFraction(0f), 0f)
+        assertEquals(0f, brinkChromeTabFraction(1f), 0f)
+        assertEquals(0f, brinkChromeSideProgress(0f), 0f)
+        assertEquals(1f, brinkChromeSideProgress(1f), 0f)
+        assertEquals(expanded, brinkChromePlayerBottom(expanded, gap, 0f), 0f)
+        assertEquals(gap, brinkChromePlayerBottom(expanded, gap, 1f), 0f)
+        for (width in listOf(280f, 320f, 412f, BrinkLayout.CHROME_MAX.value)) {
+            val available = width - 2 * inset
+            for (step in 0..100) {
+                val t = step / 100f
+                // The two pills touch if the distance between the nearest cap centres
+                // drops below their shared diameter. A reversal follows the same positions.
+                val navigation = (available - diameter) * brinkChromeTabFraction(t)
+                val player = (diameter + gap) * brinkChromeSideProgress(t)
+                val dx = (player - navigation).coerceAtLeast(0f)
+                val dy = brinkChromePlayerBottom(expanded, gap, t) - gap
+                assertTrue("width=$width t=$t", dx * dx + dy * dy >= diameter * diameter)
+            }
+        }
+    }
+
+    @Test fun largeAddButtonWaitsForHorizontalSpaceBesideCollapsingTabs() {
+        val available = 280f - 2 * BrinkChromeInset.value
+        val diameter = BrinkChromeHeight.value
+        val tabHeight = diameter + 16f
+        for (step in 0..100) {
+            val t = step / 100f
+            val drop = brinkCreateButtonDrop(t, false, true, tabHeight, 72f)
+            val width = diameter + (available - diameter) * brinkChromeTabFraction(t, besidePlayer = false)
+            assertTrue("t=$t", drop <= 16f || available - width >= 96f)
+        }
+        assertEquals(tabHeight, brinkCreateButtonDrop(1f, false, false, tabHeight, 72f), 0f)
+    }
+
+    @Test fun addButtonFollowsInlinePlayerWithoutJumpWhenScaffoldReleasesRow() {
+        for (step in 0..100) {
+            val t = step / 100f
+            val drop = brinkCreateButtonDrop(t, true, true, 80f, 72f)
+            assertEquals(72f * t * t * t, drop, .001f)
+        }
+        val before = 152f - brinkCreateButtonDrop(1f, true, true, 80f, 72f)
+        val after = 80f - brinkCreateButtonDrop(1f, true, false, 80f, 72f)
+        assertEquals(80f, before, 0f)
+        assertEquals(before, after, 0f)
+    }
+
     @Test fun firstStripFrameStartsBelowTheWindowAndStartsLiftingTheExistingNavigation() {
         val hidden = brinkStripPlacement(stripHeight = 96, navigationInset = 24, cornerOverdraw = 36, progress = 0f)
         assertEquals(0, hidden.navigationLift)

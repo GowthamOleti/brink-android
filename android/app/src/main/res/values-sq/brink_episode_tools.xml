@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Zgjidhni fragmentin e transkriptit</string>
+    <string name="brink_use_passage">Përdorni përzgjedhjen</string>
+    <string name="brink_passage_missing">Nuk ka transkript me kohë pranë këtij faqeshënuesi. Hapni transkriptin e episodit ose futni kuotën me dorë.</string>
+    <string name="brink_metered_paused">Riprodhimi u ndal në të dhënat e matura</string>
+    <string name="brink_play_linked_clip">Luaj klipin · %1$s–%2$s</string>
+</resources>

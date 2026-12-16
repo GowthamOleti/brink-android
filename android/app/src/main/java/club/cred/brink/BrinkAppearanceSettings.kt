@@ -3,6 +3,9 @@ package club.cred.brink
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
@@ -36,35 +41,61 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
-/** Appearance, library defaults and region (Pocket Casts Appearance and Discover region settings). */
 @Composable
-internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewModel, enabled: Boolean,
-    parts: Set<String> = setOf("appearance", "library")) {
+internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewModel, enabled: Boolean) {
     val settings = state.librarySettings
-    if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
-        val darkReady = BRINK_DARK_MODE_AVAILABLE
-        if (darkReady) BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries,
-            { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
-        BrinkLanguageSettings(enabled)
-        if (darkReady) BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399),
-            stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5),
-            settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982), stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756), BrinkSymbols.Refresh, enabled) { model.refreshArtwork() }
-        val context = androidx.compose.ui.platform.LocalContext.current
-        if (android.os.Build.VERSION.SDK_INT >= 31) {
-            var widgetColors by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkWidgetColors.enabled(context)) }
-            BrinkSettingsSwitch(stringResource(R.string.brink_ui_wallpaper_colours_for_widgets_585c30), stringResource(R.string.brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97), widgetColors, enabled) { value ->
-                widgetColors = value; BrinkWidgetColors.set(context, value); BrinkPlayerWidgets.refresh(context)
+    val feedback = LocalBrinkFeedback.current
+    if (BRINK_DARK_MODE_AVAILABLE) {
+        val title = stringResource(R.string.brink_ui_theme_efb52e)
+        Column(Modifier.selectableGroup().brinkSettingsTarget(title)) {
+            BrinkSettingsSection(title, stringResource(R.string.brink_p15_ex_appearance_footnote), icon = BrinkSymbols.Palette) {
+                BrinkThemeMode.entries.forEach { mode ->
+                    val checked = settings.theme == mode
+                    ListItem(
+                        selected = checked, enabled = enabled,
+                        onClick = {
+                            if (!checked) {
+                                feedback(BrinkHaptic.Selection)
+                                model.updateLibrarySettings { it.copy(theme = mode) }
+                            }
+                        },
+                        modifier = Modifier.heightIn(min = 72.dp).semantics { role = Role.RadioButton },
+                        leadingContent = { BrinkThemePreview(mode) },
+                        content = { Text(brinkUiLabel(mode.label), style = MaterialTheme.typography.titleMedium) },
+                        trailingContent = { RadioButton(selected = checked, onClick = null, enabled = enabled) },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                    )
+                }
             }
         }
-        BrinkAppIconSetting(enabled, model)
     }
-    if ("library" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_library_dc20b3)) {
-        BrinkSettingsSwitch(stringResource(R.string.brink_ui_show_archived_episodes_3ddea7), stringResource(R.string.brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b), settings.showArchived, enabled) { value ->
-            model.updateLibrarySettings { it.copy(showArchived = value) }
+    BrinkSettingsSection(stringResource(R.string.brink_ui_display_34e108), icon = BrinkSymbols.ViewAgenda) {
+        if (BRINK_DARK_MODE_AVAILABLE) BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399),
+            stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5),
+            settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
+        BrinkAppIconSetting(enabled, model)
+        BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982),
+            stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756),
+            BrinkSymbols.Refresh, enabled) { model.refreshArtwork() }
+    }
+}
+
+@Composable
+private fun BrinkThemePreview(mode: BrinkThemeMode) {
+    Canvas(Modifier.size(width = 52.dp, height = 38.dp)) {
+        val radius = CornerRadius(8.dp.toPx())
+        fun preview(paper: Color, ink: Color) {
+            drawRoundRect(paper, cornerRadius = radius)
+            drawRoundRect(ink.copy(alpha = .35f), cornerRadius = radius, style = Stroke(1.dp.toPx()))
+            drawCircle(ink, 4.dp.toPx(), Offset(11.dp.toPx(), 11.dp.toPx()))
+            drawRoundRect(ink, Offset(19.dp.toPx(), 9.dp.toPx()), Size(25.dp.toPx(), 4.dp.toPx()), radius)
+            drawRoundRect(ink.copy(alpha = .22f), Offset(7.dp.toPx(), 20.dp.toPx()), Size(38.dp.toPx(), 11.dp.toPx()), radius)
         }
-        BrinkSettingsChoice(stringResource(R.string.brink_ui_discover_and_search_region_7c735e), settings.region, listOf("") + BrinkRegions.codes, BrinkRegions::label, enabled) { value ->
-            model.updateLibrarySettings { it.copy(region = value) }
+        if (mode != BrinkThemeMode.Dark) preview(Color.White, Color.Black)
+        if (mode != BrinkThemeMode.Light) {
+            clipRect(left = if (mode == BrinkThemeMode.System) size.width / 2 else 0f) {
+                preview(Color.Black, Color.White)
+            }
         }
     }
 }
@@ -73,12 +104,15 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
 internal fun BrinkBottomPlayerStyleSettings(selected: BrinkBottomPlayerStyle, enabled: Boolean,
     onSelect: (BrinkBottomPlayerStyle) -> Unit) {
     val feedback = LocalBrinkFeedback.current
+    val gestures = brinkHasGestureNavigation()
+    val effectiveStyle = if (gestures) selected else BrinkBottomPlayerStyle.Classic
     Column(Modifier.selectableGroup()) {
-        BrinkSettingsSection(stringResource(R.string.brink_bottom_player)) {
+        BrinkSettingsSection(stringResource(R.string.brink_bottom_player), icon = BrinkSymbols.PlayCircleOutline) {
             BrinkBottomPlayerStyle.entries.forEach { style ->
                 val strip = style == BrinkBottomPlayerStyle.Strip
-                val checked = style == selected
-                ListItem(selected = checked, enabled = enabled,
+                val checked = style == effectiveStyle
+                val available = enabled && (!strip || gestures)
+                ListItem(selected = checked, enabled = available, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     onClick = {
                         if (!checked) {
                             feedback(BrinkHaptic.Selection)
@@ -86,9 +120,13 @@ internal fun BrinkBottomPlayerStyleSettings(selected: BrinkBottomPlayerStyle, en
                         }
                     },
                     content = { Text(stringResource(if (strip) R.string.brink_player_strip else R.string.brink_player_classic)) },
-                    supportingContent = { Text(stringResource(if (strip) R.string.brink_player_strip_description else R.string.brink_player_classic_description)) },
+                    supportingContent = { Text(stringResource(when {
+                        !strip -> R.string.brink_player_classic_description
+                        !gestures -> R.string.brink_player_strip_requires_gestures
+                        else -> R.string.brink_player_strip_description
+                    })) },
                     leadingContent = { BrinkBottomPlayerPreview(style) },
-                    trailingContent = { RadioButton(selected = checked, onClick = null, enabled = enabled) },
+                    trailingContent = { RadioButton(selected = checked, onClick = null, enabled = available) },
                     modifier = Modifier.heightIn(min = 64.dp).semantics { role = Role.RadioButton },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             }
@@ -142,18 +180,20 @@ private fun BrinkAppIconSetting(enabled: Boolean, model: BrinkViewModel) {
 @Composable
 private fun BrinkAppIconPicker(title: String, current: BrinkAppIcon, onDismiss: () -> Unit,
     onChoose: (BrinkAppIcon) -> Unit) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val size = 48.dp
     val pixels = with(LocalDensity.current) { size.roundToPx() }
     val feedback = LocalBrinkFeedback.current
-    BrinkBottomSheet(title, onDismiss) { dismiss ->
-        Column(Modifier.fillMaxWidth().selectableGroup()) {
+    BrinkBottomSheet(title, onDismiss, headerIcon = BrinkSymbols.Palette) { dismiss ->
+        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth().selectableGroup()) {
             BrinkAppIcon.entries.forEach { option ->
                 val selected = option == current
-                val artwork = remember(context, option, pixels) {
-                    requireNotNull(context.getDrawable(option.artwork)).toBitmap(pixels, pixels).asImageBitmap()
+                val artwork = remember(resources, option, pixels) {
+                    requireNotNull(ResourcesCompat.getDrawable(resources, option.artwork, null))
+                        .toBitmap(pixels, pixels).asImageBitmap()
                 }
                 ListItem(
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                     selected = selected,
                     onClick = {
                         if (!selected) {

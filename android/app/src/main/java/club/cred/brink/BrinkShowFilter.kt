@@ -9,6 +9,8 @@ import androidx.annotation.StringRes
  */
 internal enum class BrinkShowFilter(val key: String, @StringRes val label: Int) {
     Episodes("Episodes", R.string.brink_ui_episodes_83f972),
+    /** iPhone's "All Episodes": played and archived too. The show page offers it only when something is hidden. */
+    All("All episodes", R.string.brink_p15_all_episodes),
     InProgress("In progress", R.string.brink_ui_in_progress_c1f88e),
     Liked("Liked", R.string.brink_library_liked),
     Completed("Completed", R.string.brink_ui_completed_1798b3),

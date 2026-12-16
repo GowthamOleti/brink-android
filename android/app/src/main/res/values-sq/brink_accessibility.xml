@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Qasshmëria</string>
+    <string name="brink_a11y_high_contrast">Rritni kontrastin</string>
+    <string name="brink_a11y_high_contrast_help">Bëni tekstin dhe kufijtë më të qartë. Përdorni kontrastin maksimal për transkriptet.</string>
+    <string name="brink_a11y_bold_text">Tekst të fortë</string>
+    <string name="brink_a11y_bold_text_help">Përdorni shkronja më të trasha për titujt, etiketat dhe tekstin.</string>
+    <string name="brink_a11y_manual_transcript">Lëvizni transkriptet me dorë</string>
+    <string name="brink_a11y_manual_transcript_help">Ruaj vendin tuaj gjatë dëgjimit. Zgjidh \"Ndiqni riprodhimin\" për të rrjedhur përsëri automatikisht.</string>
+    <string name="brink_a11y_extended_undo">Më shumë kohë për të zhbërë</string>
+    <string name="brink_a11y_extended_undo_help">Ruaj opsionin \"Anulo\" për të paktën 30 sekonda.</string>
+    <string name="brink_a11y_system">Rregullimet e përdorshmërisë të Android</string>
+    <string name="brink_a11y_system_help">Rregulloni madhësinë e tekstit, zmadhimin, lexuesit e ekranit dhe cilësime të tjera.</string>
+    <string name="brink_a11y_time">%1$s nga %2$s</string>
+</resources>

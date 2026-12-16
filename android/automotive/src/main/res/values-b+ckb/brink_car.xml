@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">هاوکاتکردنی کتێبخانەی گووگڵ لەم دروستکردنەدا بەردەست نییە.</string>
+    <string name="brink_car_sync_description">هەمان ئەکاونتی گووگڵ بەکاربهێنە کە لە مۆبایلەکەتدا هەیە بۆ هاوکاتکردنی پۆدکاستەکان و پلەی لیستەکانت و پێشکەوتنی گوێگرتن.</string>
+    <string name="brink_car_opml_link">بەستەری HTTPS بۆ فایلێکی OPML</string>
+    <string name="brink_car_section_sync">هاوکاتکردنی کتێبخانە</string>
+    <string name="brink_car_library_load_failed">کتێبخانەکەت نەتوانرا بکرێتەوە. ڕێکخستنەکان دابخە و دووبارە هەوڵبدەرەوە.</string>
+    <string name="brink_car_search_no_results">هیچ پۆدکاستێک لەگەڵ \"%1$s\"دا ناگونجێت.</string>
+    <string name="brink_car_search_prompt">بەدوای پۆدکاستێکدا بگەڕێ بۆ ئەوەی فۆڵۆوی بکەیت.</string>
+    <string name="brink_car_refresh_episodes">ئەڵقەکان نوێ بکەرەوە</string>
+    <string name="brink_car_library_empty">هێشتا فۆڵۆوی هیچ پۆدکاستێک ناکەیت. هەندێکیان زیاد بکە، پاشان لە شاشەی میدیاوە بەدوایاندا بگەڕێ.</string>
+    <string name="brink_car_speed">خێرایی</string>
+    <string name="brink_car_trim_silence_detail">وەستانەکان لە قسەکردندا کورت دەکاتەوە</string>
+    <string name="brink_car_volume_boost">بەرزکردنەوەی دەنگ</string>
+    <string name="brink_car_volume_boost_detail">دەنگی بەرزتر لەسەر ژاوەژاوی ڕێگا</string>
+    <string name="brink_car_show_played">نمایش ئەڵقەی یاری پێکراوە</string>
+    <string name="brink_car_show_played_detail">لە کاتی گەڕان بە ناو پۆدکاستێکدا ئەڵقە یاریکراوەکان بخەرە ناوەوە</string>
+    <string name="brink_car_metered_downloads">داگرتن لەسەر داتاکانی مۆبایل</string>
+    <string name="brink_car_metered_downloads_detail">Off دابەزاندنی ئەڵقەکان بۆ وای فای دەهێڵێتەوە</string>
+    <string name="brink_car_downloads_note">ئەڵقە دابەزێنراوەکان لە ژێر Library → Downloads لەسەر شاشەی میدیا دەردەکەون و بەبێ پەیوەندی یاری دەکەن.</string>
+    <string name="brink_car_notices">ئاگادارییەکان</string>
+    <string name="brink_car_library_notices">%1$s ئاگادارییەکان</string>
+    <string name="brink_car_document_load_failed">ئەم بەڵگەنامەیە نەتوانرا باربکرێت.</string>
+    <string name="brink_car_about_version">Brink بۆ ئۆتۆمبێل %1$s</string>
+    <string name="brink_car_about_guest">وەک میوانێک گوێ بگرە یان لە Library sync ئەکاونتی گووگڵەکەت بەیەکەوە ببەستە.</string>
+    <string name="brink_car_open_source_licences">مۆڵەتی سەرچاوە کراوە</string>
+</resources>

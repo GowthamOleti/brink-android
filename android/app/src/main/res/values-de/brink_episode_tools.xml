@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transkriptausschnitt auswählen</string>
+    <string name="brink_use_passage">Auswahl verwenden</string>
+    <string name="brink_passage_missing">Zu diesem Lesezeichen ist kein Transkript mit Zeitmarken gespeichert. Öffne das Transkript der Folge oder gib das Zitat ein.</string>
+    <string name="brink_metered_paused">Wiedergabe bei getakteter Verbindung pausiert</string>
+    <string name="brink_play_linked_clip">Clip abspielen · %1$s–%2$s</string>
+</resources>

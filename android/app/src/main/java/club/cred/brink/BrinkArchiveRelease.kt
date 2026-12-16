@@ -37,6 +37,6 @@ internal object BrinkArchiveRelease {
 
     private fun write(preferences: SharedPreferences, rows: List<Pair<Long, List<String>>>) {
         val json = JSONArray().apply { rows.forEach { (at, ids) -> put(JSONObject().put("at", at).put("ids", JSONArray(ids))) } }
-        check(preferences.edit().putString(KEY, json.toString()).commit())
+        check(preferences.commitChanges { putString(KEY, json.toString()) })
     }
 }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Pasirinkite nuorašo ištrauką</string>
+    <string name="brink_use_passage">Naudokite pasirinkimą</string>
+    <string name="brink_passage_missing">Netoli šios žymės nėra laiko nuorašo. Atidarykite epizodo nuorašą arba įveskite citatą rankiniu būdu.</string>
+    <string name="brink_metered_paused">Matuojamų duomenų atkūrimas pristabdytas</string>
+    <string name="brink_play_linked_clip">Leisk iškarpą · %1$s–%2$s</string>
+</resources>

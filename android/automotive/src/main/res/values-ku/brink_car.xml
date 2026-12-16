@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Hevdengkirina pirtûkxaneya Google di vê çêkirinê de ne berdest e.</string>
+    <string name="brink_car_sync_description">Heman hesabê Google-ê wekî li ser têlefona xwe bikar bînin da ku podcast, lîsteyên lîstikê û pêşkeftina guhdariya xwe hevdeng bikin.</string>
+    <string name="brink_car_opml_link">HTTPS bi pelek OPML ve girêdide</string>
+    <string name="brink_car_section_sync">Hevdemkirina pirtûkxaneyê</string>
+    <string name="brink_car_library_load_failed">Pirtûkxaneya we nehat vekirin. Mîhengan bigire û dîsa biceribîne.</string>
+    <string name="brink_car_search_no_results">Tu podkast bi \"%1$s\" re hev nagirin.</string>
+    <string name="brink_car_search_prompt">Li podcastek bişopînin bigerin.</string>
+    <string name="brink_car_refresh_episodes">Beşên nûve bikin</string>
+    <string name="brink_car_library_empty">Tu hê tu podcastan naşopînî. Hin lê zêde bikin, dûv re wan ji ekrana medyayê bigerin.</string>
+    <string name="brink_car_speed">Speed</string>
+    <string name="brink_car_trim_silence_detail">Di axaftinê de rawestan kurt dike</string>
+    <string name="brink_car_volume_boost">Zêdekirina deng</string>
+    <string name="brink_car_volume_boost_detail">Dengên bilindtir li ser dengê rê</string>
+    <string name="brink_car_show_played">Beşên lîstin nîşan bide</string>
+    <string name="brink_car_show_played_detail">Dema ku li podcastek gerokê beşên lîstinkirî têxin nav xwe</string>
+    <string name="brink_car_metered_downloads">Li ser daneyên mobîl dakêşin</string>
+    <string name="brink_car_metered_downloads_detail">Off dakêşanên beşê li Wi-Fi digire</string>
+    <string name="brink_car_downloads_note">Beşên dakêşandî di bin Pirtûkxane → Daxistin li ser ekrana medyayê xuya dibin û bêyî pêwendiyê dileyzin.</string>
+    <string name="brink_car_notices">Notices</string>
+    <string name="brink_car_library_notices">%1$s notice</string>
+    <string name="brink_car_document_load_failed">Ev belge nehat barkirin.</string>
+    <string name="brink_car_about_version">Bînk ji bo otomobîlan %1$s</string>
+    <string name="brink_car_about_guest">Wekî mêvan guhdarî bikin an hesabê xweya Google-ê di hevdengkirina Pirtûkxaneyê de girêdin.</string>
+    <string name="brink_car_open_source_licences">Lîsansên çavkaniya vekirî</string>
+</resources>

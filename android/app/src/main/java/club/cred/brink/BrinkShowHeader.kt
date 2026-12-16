@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -37,10 +36,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun BrinkShowHeader(show: Show, onShowDetails: () -> Unit, actions: @Composable (sideBySide: Boolean) -> Unit) {
+internal fun BrinkShowHeader(show: Show, onShowDetails: () -> Unit, followed: Boolean = false,
+    actions: @Composable (sideBySide: Boolean) -> Unit) {
     BrinkArtworkDetailHeader(show.artwork, show.artworkUrl, artworkDescription = show.title,
         showPlaceholder = true, sharedShowId = show.id) { modifier, sideBySide ->
-        BrinkShowIdentity(show, modifier, sideBySide, onShowDetails, actions)
+        BrinkShowIdentity(show, modifier, sideBySide, followed, onShowDetails, actions)
     }
 }
 
@@ -51,7 +51,7 @@ internal fun BrinkArtworkDetailToolbar(onBack: () -> Unit, topInset: Dp = 0.dp, 
     val haptic = LocalBrinkHaptic.current
     // The cover's top colour continues full-bleed artwork up under the bar. Beside an inset cover (wide windows)
     // there is no artwork to continue, and it drew a solid band of that colour over the page.
-    val height = LocalConfiguration.current.screenHeightDp.dp
+    val height = brinkWindowSizeDp().height.dp
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
     val insetCover = brinkArtworkDetailCoverWidth(maxWidth, height, fontScale) != null
@@ -84,7 +84,7 @@ internal fun BrinkArtworkDetailToolbar(onBack: () -> Unit, topInset: Dp = 0.dp, 
  */
 @Composable
 internal fun BrinkArtworkTopExtension(height: Dp) {
-    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val screenHeight = brinkWindowSizeDp().height.dp
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val insetCover = brinkArtworkDetailCoverWidth(maxWidth, screenHeight, fontScale) != null
@@ -108,8 +108,8 @@ internal fun brinkTrailingBlendBrush(page: Color, rtl: Boolean, width: Float): B
 }
 
 internal fun brinkArtworkDetailCoverWidth(width: Dp, height: Dp, fontScale: Float): Dp? {
-    if (fontScale >= 1.4f || (width < 600.dp && width <= height * 1.2f)) return null
-    val cover = (width * .42f).coerceAtMost(308.dp)
+    if (width < 520.dp || fontScale >= 1.4f || (width < 600.dp && width <= height * 1.2f)) return null
+    val cover = (width * .42f).coerceAtMost(if (height < 480.dp) height * .48f else 308.dp)
     // Leave a complete identity column, including the show's four connected actions.
     return cover.takeIf { width - it - BrinkSpacing.space300 * 3 >= 224.dp }
 }
@@ -118,7 +118,7 @@ internal fun brinkArtworkDetailCoverWidth(width: Dp, height: Dp, fontScale: Floa
 internal fun BrinkArtworkDetailHeader(artwork: Int, artworkUrl: String, onArtworkClick: (() -> Unit)? = null,
     artworkDescription: String? = null, showPlaceholder: Boolean = false, wideAlignment: Alignment.Vertical = Alignment.CenterVertically,
     sharedShowId: String? = null, loadingArtwork: Boolean = false, identity: @Composable (Modifier, Boolean) -> Unit) {
-    val height = LocalConfiguration.current.screenHeightDp.dp
+    val height = brinkWindowSizeDp().height.dp
     val pageColor = MaterialTheme.colorScheme.background
     val topColor = LocalBrinkCoverTop.current ?: pageColor
     val constrained = rememberBrinkDeviceProfile().constrained
@@ -160,7 +160,7 @@ internal fun BrinkArtworkDetailHeader(artwork: Int, artworkUrl: String, onArtwor
 }
 
 @Composable
-private fun BrinkShowIdentity(show: Show, modifier: Modifier, sideBySide: Boolean, onShowDetails: () -> Unit,
+private fun BrinkShowIdentity(show: Show, modifier: Modifier, sideBySide: Boolean, followed: Boolean, onShowDetails: () -> Unit,
     actions: @Composable (sideBySide: Boolean) -> Unit) {
     val alignment = if (sideBySide) Alignment.Start else Alignment.CenterHorizontally
     val textAlignment = if (sideBySide) TextAlign.Start else TextAlign.Center
@@ -173,6 +173,9 @@ private fun BrinkShowIdentity(show: Show, modifier: Modifier, sideBySide: Boolea
             Text(show.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = textAlignment)
         }
         actions(sideBySide)
+        // iPhone: hosts under the actions; creator support once the listener follows the show.
+        if (show.persons.isNotEmpty()) BrinkPersonStack(show.persons, textAlign = textAlignment)
+        if (followed) BrinkSupportShowButton(show.funding)
         if (show.description.isNotBlank() || show.link.isNotBlank()) {
             Text(show.description.ifBlank { stringResource(R.string.brink_design_about_show) },
                 modifier = Modifier.fillMaxWidth().clickable(
@@ -181,7 +184,8 @@ private fun BrinkShowIdentity(show: Show, modifier: Modifier, sideBySide: Boolea
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = textAlignment, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        val genres = show.genres.ifEmpty { listOfNotNull(BrinkShowGenres.label(show.category)) }
+        val cadence = brinkShowCadenceLabel(show)
+        val genres = show.genres.ifEmpty { listOfNotNull(BrinkShowGenres.label(show.category)) } + listOfNotNull(cadence)
         if (genres.isNotEmpty()) {
             Text(genres.joinToString(" · "), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = textAlignment)
@@ -193,9 +197,10 @@ private fun BrinkShowIdentity(show: Show, modifier: Modifier, sideBySide: Boolea
 internal fun BrinkShowDetailsSheet(show: Show, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val feedback = LocalBrinkFeedback.current
-    BrinkBottomSheet(title = show.title, onDismiss = onDismiss) { _ ->
+    BrinkBottomSheet(title = show.title, onDismiss = onDismiss, headerIcon = BrinkSymbols.Info) { _ ->
         Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             if (show.description.isNotBlank()) Text(show.description, style = MaterialTheme.typography.bodyLarge)
+            BrinkShowDetailFacts(show)
             if (show.link.isNotBlank()) {
                 TextButton(onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, show.link) }, shapes = ButtonDefaults.shapes()) {
                     Icon(BrinkSymbols.Language, contentDescription = null, modifier = Modifier.size(18.dp))

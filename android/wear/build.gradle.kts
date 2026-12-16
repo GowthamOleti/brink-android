@@ -4,7 +4,18 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// The same application IDs use the phone's Firebase registration.
+val wakeConfig = rootProject.file("app/google-services.json")
+if (wakeConfig.exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    tasks.withType<com.google.gms.googleservices.GoogleServicesTask>().configureEach {
+        googleServicesJsonFiles.set(listOf(wakeConfig))
+    }
+}
+
 android {
+    sourceSets.getByName("main").java.srcDir("../app/src/wake/java")
+    sourceSets.getByName("main").java.srcDir("../app/src/main/java/club/cred/brink/queue")
     namespace = "club.cred.brink.wear"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
@@ -53,20 +64,22 @@ android {
 }
 
 dependencies {
-    implementation("androidx.credentials:credentials:1.5.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-    implementation("com.google.android.gms:play-services-auth:22.0.0")
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation(libs.firebase.messaging)
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.google.identity)
+    implementation(libs.google.auth)
+    implementation(libs.appcompat)
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)
-    implementation("androidx.wear:wear-input:1.1.0")
-    implementation("androidx.wear.tiles:tiles:1.6.2")
-    implementation("androidx.wear.protolayout:protolayout:1.4.2")
-    implementation("androidx.wear.protolayout:protolayout-material3:1.4.2")
-    implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
-    implementation("androidx.work:work-runtime-ktx:2.11.1")
+    implementation(libs.androidx.wear.input)
+    implementation(libs.androidx.tiles)
+    implementation(libs.androidx.protolayout)
+    implementation(libs.androidx.protolayout.material3)
+    implementation(libs.androidx.watchface.complications.data.source.ktx)
+    implementation(libs.coroutines.play)
+    implementation(libs.work.runtime)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.compose)
@@ -78,8 +91,8 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.exoplayer.hls)
     implementation(libs.androidx.media3.session)
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
 
 // All distribution targets use the same externally supplied upload identity.

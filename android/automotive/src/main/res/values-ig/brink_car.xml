@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Mmekọrịta ọba akwụkwọ Google adịghị na ụlọ a.</string>
+    <string name="brink_car_sync_description">Jiri otu akaụntụ Google dị ka ọ dị na ekwentị gị iji mekọrịta pọdkastị gị, listi ọkpụkpọ na ọganihu ige ntị.</string>
+    <string name="brink_car_opml_link">Njikọ HTTPS na faịlụ OPML</string>
+    <string name="brink_car_section_sync">Mmekọrịta ụlọ akwụkwọ</string>
+    <string name="brink_car_library_load_failed">Enweghị ike imepe ọba akwụkwọ gị. Mechie ntọala wee nwaa ọzọ.</string>
+    <string name="brink_car_search_no_results">Enweghị pọdkastị dakọtara \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Chọọ pọdkastị ka ị soro.</string>
+    <string name="brink_car_refresh_episodes">Weghachite ihe omume</string>
+    <string name="brink_car_library_empty">Ị na-esobeghị pọdkastị ọ bụla. Tinye ụfọdụ, wee chọgharịa ha na ihuenyo mgbasa ozi.</string>
+    <string name="brink_car_speed">Ọsọ</string>
+    <string name="brink_car_trim_silence_detail">Na-ebelata nkwụsịtụ n\'okwu</string>
+    <string name="brink_car_volume_boost">Nkwalite olu</string>
+    <string name="brink_car_volume_boost_detail">Ụda olu karịa mkpọtụ okporo ụzọ</string>
+    <string name="brink_car_show_played">Gosi ihe ngosi egwu</string>
+    <string name="brink_car_show_played_detail">Tinye ihe ngosi egwu mgbe ị na-achọgharị pọdkastị</string>
+    <string name="brink_car_metered_downloads">Budata na data mkpanaka</string>
+    <string name="brink_car_metered_downloads_detail">Gbanyụọ na-edobe nbudata ihe omume na Wi-Fi</string>
+    <string name="brink_car_downloads_note">Esemokwu ebudatara na-apụta n\'okpuru Library → Nbudata na ihuenyo mgbasa ozi wee kpọọ enweghị njikọ.</string>
+    <string name="brink_car_notices">Ọkwa</string>
+    <string name="brink_car_library_notices">%1$s ọkwa</string>
+    <string name="brink_car_document_load_failed">Enweghị ike ibunye akwụkwọ a.</string>
+    <string name="brink_car_about_version">Brink maka ụgbọ ala %1$s</string>
+    <string name="brink_car_about_guest">Gee ntị dị ka onye ọbịa ma ọ bụ jikọọ akaụntụ Google gị na mmekọrịta Ọbá akwụkwọ.</string>
+    <string name="brink_car_open_source_licences">Mepee ikikere isi mmalite</string>
+</resources>

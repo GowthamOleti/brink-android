@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">پیل</string>
+    <string name="brink_p15_open_brink_to">Brink پرانیستل په</string>
+    <string name="brink_p15_open_brink_to_help">هغه لومړۍ پاڼه وټاکئ چې د Brink له پرانیستلو سره یې وینئ.</string>
+    <string name="brink_p15_page_inbox">انباکس</string>
+    <string name="brink_p15_page_library">کتابتون</string>
+    <string name="brink_p15_page_search">لټون</string>
+    <string name="brink_p15_inbox_search">په نویو قسطونو کې لټون</string>
+    <string name="brink_p15_inbox_no_matches">هېڅ سمون نشته</string>
+    <string name="brink_p15_inbox_no_matches_body">بل سرلیک، خپرونه یا د یوه قسط له تشریح څخه یوه جمله وازمویئ.</string>
+    <string name="brink_p15_inbox_caught_up">ټول مو لیدلي دي</string>
+    <string name="brink_p15_inbox_caught_up_body">هغه قسطونه چې کتار ته یې اضافه کوئ، پای ته یې رسوئ یا یې آرشیفوئ له انباکس څخه وځي. هغوی په راتلونکي، د اورېدلو تاریخ یا آرشیف کې ولټوئ.</string>
+    <string name="brink_p15_inbox_check_new">د نویو قسطونو کتل</string>
+    <string name="brink_p15_inbox_heading_tip">پر یوه سرلیک ټک وکړئ ترڅو یې قسطونه ټول یا پراخ شي.</string>
+    <string name="brink_p15_pill_show_first">لومړي ځای ته یې یوسئ</string>
+    <string name="brink_p15_pill_open_here">انباکس په دې فلټر پیل کړئ</string>
+    <string name="brink_p15_pill_hide">فلټر پټ کړئ</string>
+    <string name="brink_p15_group_collapsed">ټول شوی</string>
+    <string name="brink_p15_group_expanded">پراخ شوی</string>
+    <string name="brink_p15_group_by_genre">د ژانر له مخې</string>
+    <string name="brink_p15_group_other">نور</string>
+    <string name="brink_p15_episodes_per_show">د هرې خپرونې قسطونه</string>
+    <string name="brink_p15_home_layout">د اصلي پاڼې ترتیب</string>
+    <string name="brink_p15_home_standard">معیاري</string>
+    <string name="brink_p15_home_simple">ساده</string>
+    <string name="brink_p15_home_standard_help">له کاروسل او د اصلي پاڼې له ټاکل شوو برخو سره پیل وکړئ.</string>
+    <string name="brink_p15_home_simple_help">له «اورېدل ادامه کړئ» او انباکس سره پیل وکړئ.</string>
+    <string name="brink_p15_home_simple_inbox_help">مستقیم په انباکس کې پرانیستل.</string>
+    <string name="brink_p15_expected_card">تمه شوې خپرونې</string>
+    <string name="brink_p15_expected_card_help">هغه کارت چې ښيي کومې خپرونې نن تمه کېږي. بشپړ مهالوېش د انباکس په مینو کې پاتې کېږي.</string>
+    <string name="brink_p15_carousel_source">په کاروسل کې ښودل</string>
+    <string name="brink_p15_carousel_cards">کارتونه</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d کارت</item>
+        <item quantity="other">%d کارتونه</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">نوي قسطونه</string>
+    <string name="brink_p15_carousel_starred">ستاسو له ستوري لرونکو خپرونو</string>
+    <string name="brink_p15_carousel_new_help">د هغو خپرونو هر نوی شی چې تاسو یې تعقیبوئ.</string>
+    <string name="brink_p15_carousel_up_next_help">هغه قسطونه چې کتار ته مو اضافه کړي، د غږولو په ترتیب.</string>
+    <string name="brink_p15_carousel_starred_help">د هغو خپرونو نوي قسطونه چې تر ټولو ډېر یې اورئ.</string>
+    <string name="brink_p15_carousel_empty_new">اوس هېڅ نوی شی نشته</string>
+    <string name="brink_p15_carousel_empty_new_body">یوه خپرونه تعقیب کړئ او نوي قسطونه به یې دلته د غږولو لپاره چمتو ښکاره شي.</string>
+    <string name="brink_p15_carousel_empty_up_next">تر اوسه په کتار کې هېڅ نشته</string>
+    <string name="brink_p15_carousel_empty_up_next_body">یو قسط خپل کتار ته اضافه کړئ او دلته به په لیکه کې ودرېږي.</string>
+    <string name="brink_p15_carousel_empty_starred">تر اوسه هېڅ خوښې نشته</string>
+    <string name="brink_p15_carousel_empty_starred_body">یوې خپرونې ته څه موده غوږ ونیسئ او نوي قسطونه به یې د دې کاروسل په سر کې وي.</string>
+    <string name="brink_p15_carousel_show_new">نوي قسطونه ښکاره کړئ</string>
+    <string name="brink_p15_auto_added_up_next">په اتوماتیک ډول راتلونکي ته اضافه شو</string>
+    <string name="brink_p15_releases_stale">کېدای شي خپرونې تازه نه وي</string>
+    <string name="brink_p15_releases_stale_body">وروستی تازه کول: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">کیڼ لور ته بشپړ سوایپ</string>
+    <string name="brink_p15_show_limits">د خپرونو حدونه</string>
+    <string name="brink_p15_show_limits_help">یوې خپرونې ته په ورځ کې د قسطونو خپل شمېر ورکړئ.</string>
+    <string name="brink_p15_search_followed_shows">په تعقیب شوو خپرونو کې لټون</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d خپرونه خپل حد لري</item>
+        <item quantity="other">%d خپرونې خپل حد لري</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">بشپړ سوایپ تر ټولو بهرنۍ کړنه ترسره کوي. ښي لور ته سوایپ قسط کتار ته اضافه کوي؛ کیڼ لور ته سوایپ یې آرشیفوي یا یې د غږول شوي په توګه نښه کوي.</string>
+    <string name="brink_p15_your_schedule">ستاسو مهالوېش</string>
+    <string name="brink_p15_good_morning">سهار مو پخیر</string>
+    <string name="brink_p15_good_afternoon">ورځ مو پخیر</string>
+    <string name="brink_p15_good_evening">ماښام مو پخیر</string>
+    <string name="brink_p15_tomorrow">سبا</string>
+    <string name="brink_p15_next_hour">راتلونکی ساعت</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">راتلونکو %d ساعتونو</item>
+        <item quantity="other">راتلونکو %d ساعتونو</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">نن ستاسو %1$d قسط خپرېږي — %2$d خپور شوی او %3$d په %4$s کې تمه کېږي.</item>
+        <item quantity="other">نن ستاسو %1$d قسطونه خپرېږي — %2$d خپاره شوي او %3$d په %4$s کې تمه کېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">نن ستاسو %1$d قسط خپرېږي — %2$d خپور شوی او %3$d لا تمه کېږي.</item>
+        <item quantity="other">نن ستاسو %1$d قسطونه خپرېږي — %2$d خپاره شوي او %3$d لا تمه کېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">نن ستاسو %1$d قسط تمه کېږي — لا نه دی خپور شوی، په %2$s کې تمه کېږي.</item>
+        <item quantity="other">نن ستاسو %1$d قسطونه تمه کېږي — تر اوسه هېڅ یو نه دی خپور شوی، ټول په %2$s کې تمه کېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">نن ستاسو %1$d قسط تمه کېږي — لا نه دی خپور شوی.</item>
+        <item quantity="other">نن ستاسو %1$d قسطونه تمه کېږي — تر اوسه هېڅ یو نه دی خپور شوی.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ستاسو %1$d قسط چې نن تمه کېده خپور شوی دی.</item>
+        <item quantity="other">ټول %1$d قسطونه چې نن تمه کېدل خپاره شوي دي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">سبا ستاسو %1$d قسط تمه کېږي، د %2$s شاوخوا.</item>
+        <item quantity="other">سبا ستاسو %1$d قسطونه تمه کېږي، د %2$s شاوخوا پیلېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">سبا ستاسو %1$d قسط تمه کېږي.</item>
+        <item quantity="other">سبا ستاسو %1$d قسطونه تمه کېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">د %2$s په ورځ ستاسو %1$d قسط تمه کېږي، د %3$s شاوخوا.</item>
+        <item quantity="other">د %2$s په ورځ ستاسو %1$d قسطونه تمه کېږي، د %3$s شاوخوا پیلېږي.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">د %2$s په ورځ ستاسو %1$d قسط تمه کېږي.</item>
+        <item quantity="other">د %2$s په ورځ ستاسو %1$d قسطونه تمه کېږي.</item>
+    </plurals>
+    <string name="brink_p15_now">اوس · %1$s</string>
+    <string name="brink_p15_delayed">ځنډېدلی</string>
+    <string name="brink_p15_new_daily">هره ورځ نوي قسطونه</string>
+    <string name="brink_p15_usually_drops">معمولاً د %1$s په ورځ خپرېږي</string>
+    <string name="brink_p15_surprise_drop">ناڅاپي خپرونه</string>
+    <string name="brink_p15_back_after">له %1$s وروسته بېرته راغله</string>
+    <string name="brink_p15_span_pair">%1$s او %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ورځ</item>
+        <item quantity="other">%d ورځې</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d میاشت</item>
+        <item quantity="other">%d میاشتې</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d کال</item>
+        <item quantity="other">%d کاله</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">هېڅ شی تمه نه کېږي</string>
+    <string name="brink_p15_nothing_expected_on">هېڅ خپرونه چې تاسو یې تعقیبوئ معمولاً د %1$s په ورځ نه خپرېږي.</string>
+    <string name="brink_p15_cadence_daily">ورځنی</string>
+    <string name="brink_p15_cadence_every">هر %1$s</string>
+    <string name="brink_p15_cadence_weekly">اونیز</string>
+    <string name="brink_p15_cadence_biweekly">هرې دوه اونۍ</string>
+    <string name="brink_p15_cadence_monthly">میاشتنی</string>
+    <string name="brink_p15_cadence_occasional">کله ناکله</string>
+    <string name="brink_p15_mark_as_played">د غږول شوي په توګه نښه کول</string>
+    <string name="brink_p15_mark_at_the_end">په پای کې</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d دقیقې پاتې</item>
+        <item quantity="other">%d دقیقې پاتې</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">کله چې %d دقیقه پاتې وي بشپړېږي، ترڅو پای برخې یې نیمګړی پرې نږدي. درول هېڅکله نه شمېرل کېږي. له 10 دقیقو لنډو قسطونو کې، د 90%% غږول بس دي.</item>
+        <item quantity="other">کله چې %d دقیقې پاتې وي بشپړېږي، ترڅو پای برخې یې نیمګړی پرې نږدي. درول هېڅکله نه شمېرل کېږي. له 10 دقیقو لنډو قسطونو کې، د 90%% غږول بس دي.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">یوازې په بشپړ پای کې بشپړ شي.</string>
+    <string name="brink_p15_rewind_on_resume">د بیا پیل پر مهال شاته بېول</string>
+    <string name="brink_p15_rewind_on_resume_help">کله چې څه موده لرې وئ، د غږ یوه لنډه برخه بیا غږوي ترڅو موضوع مو را یاده شي.</string>
+    <string name="brink_p15_rewind_amounts_footer">د بیا غږولو اندازه پر دې پورې اړه لري چې څومره موده مو درولی و.</string>
+    <string name="brink_p15_rewind_right_away">سمدستي</string>
+    <string name="brink_p15_rewind_after_30_minutes">له 30 دقیقو وروسته</string>
+    <string name="brink_p15_rewind_more_than_a_day">له 24 ساعتونو ډېر</string>
+    <string name="brink_p15_rewind_none">هېڅ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ثانیه</item>
+        <item quantity="other">%d ثانیې</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقې</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">کله چې په Brink کې نوی قسط پیلوئ، بشپړ پلیر ښکاره کړئ.</string>
+    <string name="brink_p15_bookmarks">بک مارکونه</string>
+    <string name="brink_p15_one_tap_bookmark">په یوه ټک بک مارک</string>
+    <string name="brink_p15_one_tap_bookmark_help">کله چې په پلیر کې پر «بک مارک» ټک کوئ، بک مارک سمدستي خوندي کړئ. د یادښت اضافه کولو لپاره تڼۍ کېکاږئ او ونیسئ.</string>
+    <string name="brink_p15_bookmark_chime">د بک مارک غږ</string>
+    <string name="brink_p15_bookmark_chime_help">هر ځل چې بک مارک خوندي شي، یو لنډ غږ وغږوئ.</string>
+    <string name="brink_p15_bookmark_saved">بک مارک خوندي شو</string>
+    <string name="brink_p15_bookmark_with_note">د یادښت سره بک مارک اضافه کړئ</string>
+    <string name="brink_p15_download_upcoming">راتلونکي قسطونه ډاونلوډ کړئ</string>
+    <string name="brink_p15_no_upcoming_downloads">هېڅ راتلونکی قسط ډاونلوډ ته اړتیا نه لري.</string>
+    <string name="brink_p15_mark_up_next_played">راتلونکي د غږول شوي په توګه نښه کړئ</string>
+    <string name="brink_p15_mark_up_next_played_title">راتلونکي د غږول شوي په توګه نښه شي؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d انتظار کې قسط به د غږول شوي په توګه نښه شي او له راتلونکي به ووځي. تاسو کولی شئ ترتیب د راتلونکي له تاریخچې بېرته راوړئ.</item>
+        <item quantity="other">%d انتظار کې قسطونه به د غږول شوو په توګه نښه شي او له راتلونکي به ووځي. تاسو کولی شئ ترتیب د راتلونکي له تاریخچې بېرته راوړئ.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ټول د غږول شوو په توګه نښه کړئ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · په %2$s سرعت</string>
+    <string name="brink_p15_history_search">په قسطونو او خپرونو کې لټون</string>
+    <string name="brink_p15_history_all">ټول</string>
+    <string name="brink_p15_history_in_progress">روان</string>
+    <string name="brink_p15_history_played">غږول شوي</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ترتیب</string>
+    <string name="brink_p15_history_sort_recent">لومړی نوي</string>
+    <string name="brink_p15_history_sort_oldest">لومړی زاړه</string>
+    <string name="brink_p15_history_sort_show">د خپرونې نوم</string>
+    <string name="brink_p15_history_sort_length">د قسط اوږدوالی</string>
+    <string name="brink_p15_history_this_week">د همدې اونۍ په پیل کې</string>
+    <string name="brink_p15_history_this_month">همدا میاشت</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% اورېدل شوی</string>
+    <string name="brink_p15_history_none_in_progress">هېڅ روان قسط نشته</string>
+    <string name="brink_p15_history_none_played">هېڅ غږول شوی قسط نشته</string>
+    <string name="brink_p15_history_show_all">ټول ښکاره کړئ</string>
+    <string name="brink_p15_history_remove_selected">له تاریخ څخه لرې کول</string>
+    <string name="brink_p15_history_remove_detail">خوندي شوي ځایونه، د غږولو نښې او د اورېدلو احصایې پاتې کېږي.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قسط له تاریخ څخه لرې شي؟</item>
+        <item quantity="other">%d قسطونه له تاریخ څخه لرې شي؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d قسط لرې کړئ</item>
+        <item quantity="other">%d قسطونه لرې کړئ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">وروستي فعالیت</string>
+    <string name="brink_p15_stats_share">احصایې شریکول</string>
+    <string name="brink_p15_privacy_permissions">د Android په تنظیماتو کې د Brink اجازې</string>
+    <string name="brink_p15_privacy_permissions_detail">خبرتیاوې، زېرمه او نور لاسرسی</string>
+    <string name="brink_p15_privacy_how_title">Brink له معلوماتو سره څنګه چلند کوي</string>
+    <string name="brink_p15_privacy_no_tracking">د اپونو ترمنځ تعقیب نشته</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink تاسو د نورو شرکتونو په اپونو یا وېبپاڼو کې نه تعقیبوي.</string>
+</resources>

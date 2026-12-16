@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Usawazishaji wa maktaba ya Google haupatikani katika muundo huu.</string>
+    <string name="brink_car_sync_description">Tumia akaunti ya Google sawa na kwenye simu yako ili kusawazisha podikasti zako, orodha za kucheza na maendeleo ya usikilizaji.</string>
+    <string name="brink_car_opml_link">Kiungo cha HTTPS kwa faili ya OPML</string>
+    <string name="brink_car_section_sync">Usawazishaji wa maktaba</string>
+    <string name="brink_car_library_load_failed">Maktaba yako haikuweza kufunguliwa. Funga mipangilio na ujaribu tena.</string>
+    <string name="brink_car_search_no_results">Hakuna podikasti zinazolingana na \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Tafuta podikasti ya kufuata.</string>
+    <string name="brink_car_refresh_episodes">Onyesha upya vipindi</string>
+    <string name="brink_car_library_empty">Bado hufuati podikasti zozote. Ongeza baadhi, kisha uzivinjari kutoka skrini ya midia.</string>
+    <string name="brink_car_speed">Kasi</string>
+    <string name="brink_car_trim_silence_detail">Hufupisha mapumziko katika hotuba</string>
+    <string name="brink_car_volume_boost">Kuongeza sauti</string>
+    <string name="brink_car_volume_boost_detail">Sauti kubwa zaidi ya kelele za barabarani</string>
+    <string name="brink_car_show_played">Onyesha vipindi vilivyochezwa</string>
+    <string name="brink_car_show_played_detail">Jumuisha vipindi vilivyochezwa wakati wa kuvinjari podikasti</string>
+    <string name="brink_car_metered_downloads">Pakua kwenye data ya simu</string>
+    <string name="brink_car_metered_downloads_detail">Umezimwa huweka vipakuliwa vya vipindi kwenye Wi-Fi</string>
+    <string name="brink_car_downloads_note">Vipindi vilivyopakuliwa huonekana chini ya Maktaba → Vipakuliwa kwenye skrini ya midia na kucheza bila muunganisho.</string>
+    <string name="brink_car_notices">Matangazo</string>
+    <string name="brink_car_library_notices">%1$s notisi</string>
+    <string name="brink_car_document_load_failed">Hati hii haikuweza kupakiwa.</string>
+    <string name="brink_car_about_version">Ukingo wa magari %1$s</string>
+    <string name="brink_car_about_guest">Sikiliza kama mgeni au unganisha akaunti yako ya Google katika usawazishaji wa Maktaba.</string>
+    <string name="brink_car_open_source_licences">Leseni za chanzo huria</string>
+</resources>

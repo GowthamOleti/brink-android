@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">সবসময় আপ নেক্সট শাফল করা চালু আছে। পরের পর্বটি এলোমেলোভাবে বেছে নেওয়া হয়।</string>
+    <string name="brink_p12_after_up_next_list">আপ নেক্সটের পরে: আপনার শুরু করা তালিকা চলতে থাকবে</string>
+    <string name="brink_p12_after_up_next_show">আপ নেক্সটের পরে: পাওয়া গেলে এই শো থেকে অটোপ্লে হবে</string>
+    <string name="brink_p12_after_up_next_stops">আপ নেক্সটের পরে: প্লেব্যাক থেমে যাবে</string>
+    <string name="brink_p12_up_next_settings">আপ নেক্সট সেটিংস</string>
+    <string name="brink_p12_shuffle_order_once">একবার ক্রম শাফল করুন</string>
+    <string name="brink_p12_auto_added">স্বয়ংক্রিয়ভাবে যোগ হয়েছে</string>
+    <string name="brink_p12_manually_queued">নিজে সারিতে যোগ করা</string>
+    <string name="brink_p12_not_downloaded">ডাউনলোড করা হয়নি</string>
+    <string name="brink_p12_playlist_save_limit">একটি প্লেলিস্টে ১,০০০টি পর্যন্ত পর্ব সেভ করুন।</string>
+    <string name="brink_p12_unliked">পছন্দ সরানো হয়েছে</string>
+    <string name="brink_p12_manage_playlists">প্লেলিস্ট পরিচালনা করুন</string>
+    <string name="brink_p12_manage_playlists_hint">এই পর্বটি যোগ করতে একটি প্লেলিস্টে ট্যাপ করুন। সরাতে টিক দেওয়া প্লেলিস্টে ট্যাপ করুন।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s থেকে সরানো হয়েছে</string>
+    <string name="brink_p12_playlist_no_changes">কোনো পরিবর্তন সেভ হয়নি। পর্বটি উপলব্ধ কিনা এবং প্লেলিস্টে জায়গা আছে কিনা দেখে নিন।</string>
+    <string name="brink_p12_playlist_play_title">এই প্লেলিস্টটি কীভাবে চলবে?</string>
+    <string name="brink_p12_playlist_play_body">এরপর চালান এবং শেষে চালান শুধু বাদ পড়া পর্বগুলো যোগ করে এবং আপনার বর্তমান সারি রেখে দেয়। প্রতিস্থাপন করলে এখনই প্লেব্যাক শুরু হয় এবং %1$s সরিয়ে দেয়। আপনার আগের সারি আপ নেক্সট ইতিহাসে সেভ থাকে।</string>
+    <string name="brink_p12_replace_and_play">আপ নেক্সট প্রতিস্থাপন করে চালান</string>
+    <string name="brink_p12_playlist_type">প্লেলিস্টের ধরন</string>
+    <string name="brink_p12_playlist_type_manual">ম্যানুয়াল</string>
+    <string name="brink_p12_playlist_type_smart">স্মার্ট</string>
+    <string name="brink_p12_smart_rule_guide">মিলে যাওয়া পর্ব স্বয়ংক্রিয়ভাবে যোগ করতে একটি নিয়ম বেছে নিন।</string>
+    <string name="brink_p12_smart_footer">মিলে যাওয়া পর্বগুলো স্বয়ংক্রিয়ভাবে দেখা যায়।</string>
+    <string name="brink_p12_manual_footer">যেকোনো পর্বের মেনু থেকে নিজেই পর্ব বেছে নিন।</string>
+    <string name="brink_p12_create_smart_playlist">স্মার্ট প্লেলিস্ট তৈরি করুন</string>
+    <string name="brink_p12_filters_daily_limit">ফিল্টার এবং দৈনিক সীমা</string>
+    <string name="brink_p12_custom_filters_daily_limit">কাস্টম ফিল্টার এবং দৈনিক সীমা</string>
+    <string name="brink_p12_auto_add_front">নতুন পর্বগুলো আপ নেক্সটের শুরুতে যায়।</string>
+    <string name="brink_p12_auto_add_end">নতুন পর্বগুলো আপ নেক্সটের শেষে যায়।</string>
+    <string name="brink_p12_auto_add_starts_newest">এটি চালু করলে সবচেয়ে নতুন উপলব্ধ পর্ব দিয়ে শুরু হয়, তারপর ভবিষ্যতের রিলিজ যোগ হয়।</string>
+    <string name="brink_p12_episode_filters">পর্বের ফিল্টার</string>
+    <string name="brink_p12_any_length">যেকোনো দৈর্ঘ্য</string>
+    <string name="brink_p12_unknown_length_passes">অজানা দৈর্ঘ্যের পর্বগুলো দৈর্ঘ্যের ফিল্টার পার হয়ে যায়।</string>
+    <string name="brink_p12_minimum_length">সর্বনিম্ন দৈর্ঘ্য</string>
+    <string name="brink_p12_maximum_length">সর্বোচ্চ দৈর্ঘ্য</string>
+    <string name="brink_p12_episode_title">পর্বের শিরোনাম</string>
+    <string name="brink_p12_title_includes">শিরোনামে আছে</string>
+    <string name="brink_p12_title_excludes">শিরোনামে নেই</string>
+    <string name="brink_p12_any_of_these_words">এই শব্দগুলোর যেকোনোটি</string>
+    <string name="brink_p12_none_of_these_words">এই শব্দগুলোর কোনোটিই নয়</string>
+    <string name="brink_p12_daily_queue_limit">দৈনিক সারির সীমা</string>
+    <string name="brink_p12_daily_limit_footer">এই ডিভাইসে এই শো থেকে স্বয়ংক্রিয় যোগগুলো গোনা হয়। কোনো পর্ব চালালে বা সরালে জায়গা খালি হয় না। মাঝরাতে রিসেট হয়।</string>
+    <string name="brink_p12_filters_future_only">পরিবর্তনগুলো ভবিষ্যতের রিলিজে প্রযোজ্য। আগে বাদ পড়া পর্বগুলো আর যোগ করা হবে না।</string>
+    <string name="brink_p12_reset_filters">ফিল্টার রিসেট করুন</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">দিনে %dটি</item>
+        <item quantity="other">দিনে %dটি</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">স্বয়ংক্রিয়ভাবে ডাউনলোড হয়েছে</string>
+    <string name="brink_p12_download_settings">ডাউনলোড সেটিংস</string>
+    <string name="brink_p12_library_search_catalog">একই শব্দ দিয়ে পডকাস্ট ক্যাটালগে খুঁজুন।</string>
+    <string name="brink_p12_search_all_podcasts">সব পডকাস্টে খুঁজুন</string>
+    <string name="brink_p12_search_your_library">আপনার লাইব্রেরিতে খুঁজুন</string>
+    <string name="brink_p12_following_status">অনুসরণ করছেন। %1$s</string>
+    <string name="brink_p12_alerts_on">নতুন পর্বের সতর্কতা চালু আছে।</string>
+    <string name="brink_p12_alerts_off">নতুন পর্বের সতর্কতা বন্ধ আছে।</string>
+    <string name="brink_p12_alerts_allow">নতুন পর্বের সতর্কতা পেতে বিজ্ঞপ্তির অনুমতি দিন।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">স্লিপ টাইমার %d মিনিটের জন্য সেট করা হয়েছে</item>
+        <item quantity="other">স্লিপ টাইমার %d মিনিটের জন্য সেট করা হয়েছে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">স্লিপ টাইমার %dটি পর্বের শেষ পর্যন্ত সেট করা হয়েছে</item>
+        <item quantity="other">স্লিপ টাইমার %dটি পর্বের শেষ পর্যন্ত সেট করা হয়েছে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">স্লিপ টাইমার %dটি অধ্যায়ের শেষ পর্যন্ত সেট করা হয়েছে</item>
+        <item quantity="other">স্লিপ টাইমার %dটি অধ্যায়ের শেষ পর্যন্ত সেট করা হয়েছে</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">স্লিপ টাইমার %d মিনিট বাড়ানো হয়েছে</item>
+        <item quantity="other">স্লিপ টাইমার %d মিনিট বাড়ানো হয়েছে</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">স্লিপ টাইমার বন্ধ</string>
+    <string name="brink_p12_now_playing_label">এখন চলছে: %1$s, %2$s থেকে</string>
+    <string name="brink_p12_open_full_player">সম্পূর্ণ প্লেয়ার খুলুন</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d-এর মধ্যে %1$d নম্বর অবস্থানে সরানো হয়েছে</item>
+        <item quantity="other">%2$d-এর মধ্যে %1$d নম্বর অবস্থানে সরানো হয়েছে</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube থেকে</string>
+    <string name="brink_podcast_settings_queue_limit">আপ নেক্সটে সর্বোচ্চ পর্ব</string>
+    <string name="brink_podcast_settings_archive_help">নিষ্ক্রিয় আর্কাইভ করুন সেটিং গোনে কোনো পর্ব শেষবার চালানো, ডাউনলোড বা স্ক্যান করার পর থেকে কত সময় গেছে। সর্বশেষ রাখুন সেই সংখ্যার বাইরের পুরোনো পর্বগুলো আর্কাইভ করে, তবে বর্তমান পর্ব, আপ নেক্সট এবং বুকমার্ক রেখে দেয়।</string>
+    <string name="brink_p12_sleep_set_this_episode">স্লিপ টাইমার এই পর্বের শেষ পর্যন্ত সেট করা হয়েছে</string>
+    <string name="brink_p12_sleep_set_this_chapter">স্লিপ টাইমার এই অধ্যায়ের শেষ পর্যন্ত সেট করা হয়েছে</string>
+</resources>

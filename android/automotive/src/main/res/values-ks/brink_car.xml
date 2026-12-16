@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">گوگل لائبریری سنک چھ بند ۔</string>
+    <string name="brink_car_sync_description">گوگل لائبریری سنک</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">گوگل لائبریری سنک</string>
+    <string name="brink_car_library_load_failed">تہنٛد لائبریری ہیک نہٕ لوڈ کٔرتھ ۔ تہنٛد محفوظ کرنہٕ آمت لمحات چھ تھاونہٕ یوان ۔</string>
+    <string name="brink_car_search_no_results">کانٛہہ تہ میچ چھنہٕ ۔ · %1$s</string>
+    <string name="brink_car_search_prompt">پوڈ کاسٹ ژھار</string>
+    <string name="brink_car_refresh_episodes">ریفریش کر ۔</string>
+    <string name="brink_car_library_empty">کانٛہہ تہ فالو شٗو نہٕ ۔</string>
+    <string name="brink_car_speed">پلے بیک سپیڈ</string>
+    <string name="brink_car_trim_silence_detail">خاموشی تراو ۔</string>
+    <string name="brink_car_volume_boost">آواز بڑاو ۔</string>
+    <string name="brink_car_volume_boost_detail">خاموش آواز کر بوزن آسان ۔</string>
+    <string name="brink_car_show_played">کار منٛز ہاو پلے کرنہٕ آمٕتہ اقساط ۔</string>
+    <string name="brink_car_show_played_detail">کار منٛز ہاو پلے کرنہٕ آمٕتہ اقساط ۔</string>
+    <string name="brink_car_metered_downloads">موبائل ڈیٹاہس پٮ۪ٹھ کر ڈاؤن لوڈ</string>
+    <string name="brink_car_metered_downloads_detail">بند · صرف Wi-Fi</string>
+    <string name="brink_car_downloads_note">ڈاؤن لوڈ</string>
+    <string name="brink_car_notices">اوپن سورس لائسنس</string>
+    <string name="brink_car_library_notices">%1$s · اوپن سورس لائسنس</string>
+    <string name="brink_car_document_load_failed">یہ لائسنس دستاویز ہیوٚک نہٕ لوڈ گژھِتھ۔</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">بطور مہمان جٲری تھوو ۔ · گوگل لائبریری سنک</string>
+    <string name="brink_car_open_source_licences">اوپن سورس لائسنس</string>
+</resources>

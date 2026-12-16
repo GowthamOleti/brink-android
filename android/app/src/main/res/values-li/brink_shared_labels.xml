@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Nuie aaflevering waarsjuwinge</string>
+    <string name="brink_p15_au_alerts">Nuie aaflevering waarsjuwinge</string>
+    <string name="brink_p15_au_links_title">Aafleveringslimiete en links</string>
+    <string name="brink_p15_au_bedtime_not_now">Neet noe</string>
+    <string name="brink_p15_au_folder_restore">Hersjtille</string>
+    <string name="brink_p15_ex_walk_1_title">Welkom bij Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Hoofstökke</string>
+    <string name="brink_p15_ex_walk_next">Volgende</string>
+    <string name="brink_p15_ex_walk_done">Begin te luistere</string>
+    <string name="brink_p15_ex_walk_skip">Euversjlaon</string>
+    <string name="brink_p15_ex_walk_page">Pagina %1$d van %2$d</string>
+    <string name="brink_p15_ex_tap_details">Details vaan de aaflevering</string>
+    <string name="brink_p15_ex_tap_play">Sjpele</string>
+    <string name="brink_p15_ex_tap_download">Douwnlood</string>
+    <string name="brink_p15_ex_compact">Compacte aafleveringskaarte</string>
+    <string name="brink_p15_ex_preview">Veurbeeld</string>
+    <string name="brink_p15_ex_whats_new_unread">Nuuj</string>
+    <string name="brink_p15_ex_topic_home">Thoeës</string>
+    <string name="brink_p15_ex_topic_up_next">Volgende</string>
+    <string name="brink_p15_ex_topic_library">Biebliotéék</string>
+    <string name="brink_p15_ex_topic_search">Zeuke</string>
+    <string name="brink_p15_ex_search_settings">Instellinge</string>
+    <string name="brink_p15_un_expanded">Oetgeklap</string>
+    <string name="brink_p15_un_collapsed">Ingeklap</string>
+    <string name="brink_p15_un_like">Lik</string>
+    <string name="brink_settings_reminders">Herinneringe aan luustere</string>
+</resources>

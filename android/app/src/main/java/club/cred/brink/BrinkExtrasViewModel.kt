@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
@@ -51,7 +53,7 @@ internal val brinkNewsSources = listOf(
     BrinkNewsSource("BBC Health", "Health", "https://feeds.bbci.co.uk/news/health/rss.xml"),
     BrinkNewsSource("BBC Entertainment", "Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
 )
-internal val brinkTopics = BrinkOnboardingPolicy.topics.map(BrinkOnboardingTopic::name) + listOf("AI", "History", "Comedy")
+internal val brinkTopics = BrinkOnboardingPolicy.allTopics.map(BrinkOnboardingTopic::name) + "AI"
 internal data class BrinkExtrasState(
     val loaded: Boolean = false, val onboardingComplete: Boolean = false, val displayName: String = "", val topics: Set<String> = emptySet(),
     val articles: List<NewsArticle> = emptyList(), val savedArticles: List<NewsArticle> = emptyList(),
@@ -105,7 +107,7 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
                 val epoch = BrinkStorage.restoreEpoch()
                 try {
                     val fresh = withContext(Dispatchers.IO) {
-                        BrinkStorage.transaction(getApplication()) { profileState(prefs.all) }
+                        BrinkStorage.transaction(getApplication()) { profileState(prefs) }
                     }
                     if (epoch == BrinkStorage.restoreEpoch() && generation == mutationGeneration && pendingWrites.isEmpty()) {
                         mutableState.value = fresh.copy(error = writeError)
@@ -151,13 +153,13 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
         val cleaned = name.trim().take(60)
         val selected = topics.toSet()
         mutate(onCommitted = onCommitted) {
-            check(it.edit().putString("displayName", cleaned).putStringSet("topics", selected)
-                .putBoolean("onboardingComplete", true).commit())
+            check(it.commitChanges { putString("displayName", cleaned).putStringSet("topics", selected)
+                .putBoolean("onboardingComplete", true) })
         }
     }
     fun updateName(name: String) {
         val cleaned = name.trim().take(60)
-        mutate(optimistic = { it.copy(displayName = cleaned) }) { it.edit().putString("displayName", cleaned).commit() }
+        mutate(optimistic = { it.copy(displayName = cleaned) }) { it.commitChanges { putString("displayName", cleaned) } }
     }
     internal fun updatePhoto(uri: Uri?, onFailure: () -> Unit) {
         if (!state.value.loaded || importingPhoto.value || BrinkStorage.restoring) return
@@ -167,7 +169,7 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
             try {
                 val photo = if (uri == null) null else withContext(Dispatchers.IO) { BrinkProfilePhoto.import(getApplication(), uri) }
                 mutate(optimistic = { it.copy(photo = photo) }, onFailure = onFailure, epoch = epoch) {
-                    check(it.edit().putString(BrinkProfilePhoto.KEY, photo).commit())
+                    check(it.commitChanges { putString(BrinkProfilePhoto.KEY, photo) })
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch()) onFailure() }
@@ -176,18 +178,18 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     }
     internal fun setTopics(topics: Set<String>) {
         val selected = topics.toSet()
-        mutate(optimistic = { it.copy(topics = selected) }) { it.edit().putStringSet("topics", selected).commit() }
+        mutate(optimistic = { it.copy(topics = selected) }) { it.commitChanges { putStringSet("topics", selected) } }
     }
     internal fun save(article: NewsArticle) {
         // Compatibility only: preserve legacy saved stories without decoding them at launch.
         mutate { prefs ->
             val saved = articlesFrom(prefs.getString("savedArticles", "[]"))
             val next = if (saved.any { it.id == article.id }) saved.filterNot { it.id == article.id } else listOf(article) + saved
-            prefs.edit().putString("savedArticles", JSONArray(next.map { it.json() }).toString()).commit()
+            prefs.commitChanges { putString("savedArticles", JSONArray(next.map { it.json() }).toString()) }
         }
     }
     internal fun followPublisher(name: String) {
-        mutate { prefs -> prefs.edit().putStringSet("publishers", toggle(prefs.getStringSet("publishers", emptySet()).orEmpty(), name)).commit() }
+        mutate { prefs -> prefs.commitChanges { putStringSet("publishers", toggle(prefs.getStringSet("publishers", emptySet()).orEmpty(), name)) } }
     }
     /** News is removed. A legacy refresh entry point now only retries local profile hydration. */
     fun refresh() {
@@ -205,10 +207,19 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     override fun onCleared() {
         cleared = true
         preferences?.unregisterOnSharedPreferenceChangeListener(listener)
-        super.onCleared()
     }
 
     internal companion object {
+        /** Read only profile keys so legacy savedArticles blobs are never copied on reload. */
+        fun profileState(prefs: SharedPreferences): BrinkExtrasState = BrinkExtrasState(
+            loaded = true,
+            onboardingComplete = prefs.getBoolean("onboardingComplete", false),
+            displayName = prefs.getString("displayName", null).orEmpty(),
+            topics = prefs.getStringSet("topics", emptySet()).orEmpty().toSet(),
+            followedPublishers = prefs.getStringSet("publishers", emptySet()).orEmpty().toSet(),
+            refreshedAt = prefs.getLong("refreshedAt", 0L),
+            photo = prefs.getString(BrinkProfilePhoto.KEY, null),
+        )
         /** UI needs profile fields only. Legacy article JSON stays available to backup/export. */
         fun profileState(values: Map<String, *>): BrinkExtrasState {
             @Suppress("UNCHECKED_CAST")
@@ -350,10 +361,9 @@ object BrinkExtrasBackup {
             (0 until array.length()).map { array.getString(it).take(100) }.toSet()
         }.orEmpty()
         val saved = articlesFrom(data.optJSONArray("savedArticles")?.toString())
-        BrinkStorage.preferences(context, "brink-extras").edit()
-            .putString("displayName", data.optString("displayName").take(60)).putStringSet("topics", set("topics"))
+        BrinkStorage.preferences(context, "brink-extras").edit { putString("displayName", data.optString("displayName").take(60)).putStringSet("topics", set("topics"))
             .putString(BrinkProfilePhoto.KEY, photo)
             .putStringSet("publishers", set("publishers")).putString("savedArticles", JSONArray(saved.map { it.json() }).toString())
-            .putBoolean("onboardingComplete", data.optBoolean("onboardingComplete", true)).apply()
+            .putBoolean("onboardingComplete", data.optBoolean("onboardingComplete", true)) }
     }
 }

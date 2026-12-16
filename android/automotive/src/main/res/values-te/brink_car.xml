@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ఈ బిల్డ్‌లో Google లైబ్రరీ సమకాలీకరణ అందుబాటులో లేదు.</string>
+    <string name="brink_car_sync_description">మీ పాడ్‌క్యాస్ట్‌లు, ప్లేజాబితాలు మరియు వినే పురోగతిని సమకాలీకరించడానికి మీ ఫోన్‌లో ఉన్న అదే Google ఖాతాను ఉపయోగించండి.</string>
+    <string name="brink_car_opml_link">OPML ఫైల్‌కి HTTPS లింక్</string>
+    <string name="brink_car_section_sync">లైబ్రరీ సమకాలీకరణ</string>
+    <string name="brink_car_library_load_failed">మీ లైబ్రరీ తెరవబడలేదు. సెట్టింగ్‌లను మూసివేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="brink_car_search_no_results">పాడ్‌క్యాస్ట్‌లు ఏవీ సరిపోలలేదు \"%1$s\".</string>
+    <string name="brink_car_search_prompt">అనుసరించడానికి పాడ్‌క్యాస్ట్ కోసం శోధించండి.</string>
+    <string name="brink_car_refresh_episodes">ఎపిసోడ్‌లను రిఫ్రెష్ చేయండి</string>
+    <string name="brink_car_library_empty">మీరు ఇంకా ఏ పాడ్‌క్యాస్ట్‌లను అనుసరించడం లేదు. కొన్నింటిని జోడించి, ఆపై వాటిని మీడియా స్క్రీన్ నుండి బ్రౌజ్ చేయండి.</string>
+    <string name="brink_car_speed">వేగం</string>
+    <string name="brink_car_trim_silence_detail">ప్రసంగంలో విరామాలను తగ్గిస్తుంది</string>
+    <string name="brink_car_volume_boost">వాల్యూమ్ బూస్ట్</string>
+    <string name="brink_car_volume_boost_detail">రహదారి శబ్దం మీద పెద్ద స్వరాలు</string>
+    <string name="brink_car_show_played">ప్లే చేయబడిన ఎపిసోడ్‌లను చూపించు</string>
+    <string name="brink_car_show_played_detail">పోడ్‌కాస్ట్‌ని బ్రౌజ్ చేస్తున్నప్పుడు ప్లే చేసిన ఎపిసోడ్‌లను చేర్చండి</string>
+    <string name="brink_car_metered_downloads">మొబైల్ డేటాలో డౌన్‌లోడ్ చేయండి</string>
+    <string name="brink_car_metered_downloads_detail">Wi-Fiకి ఎపిసోడ్ డౌన్‌లోడ్‌లను ఆఫ్‌లో ఉంచుతుంది</string>
+    <string name="brink_car_downloads_note">డౌన్‌లోడ్ చేయబడిన ఎపిసోడ్‌లు మీడియా స్క్రీన్‌పై లైబ్రరీ → డౌన్‌లోడ్‌ల క్రింద కనిపిస్తాయి మరియు కనెక్షన్ లేకుండా ప్లే అవుతాయి.</string>
+    <string name="brink_car_notices">నోటీసులు</string>
+    <string name="brink_car_library_notices">%1$s నోటీసులు</string>
+    <string name="brink_car_document_load_failed">ఈ పత్రాన్ని లోడ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="brink_car_about_version">కార్ల కోసం బ్రింక్ %1$s</string>
+    <string name="brink_car_about_guest">అతిథిగా వినండి లేదా లైబ్రరీ సమకాలీకరణలో మీ Google ఖాతాను కనెక్ట్ చేయండి.</string>
+    <string name="brink_car_open_source_licences">ఓపెన్ సోర్స్ లైసెన్స్‌లు</string>
+</resources>

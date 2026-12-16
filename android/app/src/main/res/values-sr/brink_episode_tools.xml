@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Изабери део транскрипта</string>
+    <string name="brink_use_passage">Користи избор</string>
+    <string name="brink_passage_missing">Нема транскрипта са временским ознакама близу овог обележивача. Отвори транскрипт епизоде или ручно унеси цитат.</string>
+    <string name="brink_metered_paused">Репродукција је паузирана на мрежи са ограниченим преносом података</string>
+    <string name="brink_play_linked_clip">Пусти исечак · %1$s–%2$s</string>
+</resources>

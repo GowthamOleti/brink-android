@@ -21,7 +21,7 @@ class BrinkRepository(context: Context) {
     private val chartCache = BrinkDirectoryCache<List<BrinkRankedShow>>(capacity = 24)
     private val fullFeedValidators by lazy { BrinkStorage.preferences(app, "brink-full-feed-validators") }
     private val downloadFeedValidators by lazy { BrinkStorage.preferences(app, "brink-download-feed-validators") }
-    internal fun clearFullFeedValidators() { check(fullFeedValidators.edit().clear().commit()) }
+    internal fun clearFullFeedValidators() { check(fullFeedValidators.commitChanges { clear() }) }
     private fun encoded(value: String) = URLEncoder.encode(value, "UTF-8")
     internal fun normalizedFeedUrl(raw: String): String = https(raw)
     private fun https(raw: String): String {
@@ -30,15 +30,40 @@ class BrinkRepository(context: Context) {
         brinkRequire(!uri.host.isNullOrBlank() && uri.userInfo == null, R.string.brink_ui2_feed_url_invalid)
         return URI("https", null, uri.host, if (uri.port == 80) -1 else uri.port, uri.path, uri.query, null).toASCIIString()
     }
-    private fun fetch(raw: String, register: (HttpURLConnection) -> Unit = {}): String {
+    private fun fetch(raw: String, register: (HttpURLConnection) -> Unit = {}): String =
+        readResponse(raw, register) { connection ->
+            brinkRequire(connection.contentLengthLong <= GENERIC_RESPONSE_BYTES, R.string.brink_ui2_feed_too_large)
+            connection.inputStream.use { input ->
+                BrinkBoundedFeedInputStream(input, GENERIC_RESPONSE_BYTES).reader(Charsets.UTF_8).use { it.readText() }
+            }
+        }
+
+    private val onboardingLanguages = BrinkOnboardingLanguages { url ->
+        cancellablePublisherRequest { register ->
+            val bytes = 32_768L
+            readResponse(url, register, connectMs = 2_000, readMs = 2_000, range = "bytes=0-${bytes - 1}") { connection ->
+                connection.inputStream.use { input ->
+                    BrinkBoundedFeedInputStream(input, bytes, truncate = true).reader(Charsets.UTF_8)
+                        .use(BrinkFeedParser::channelLanguage)
+                }
+            }
+        }
+    }
+
+    internal suspend fun verifiedOnboardingShows(shows: List<Show>, code: String, limit: Int) =
+        onboardingLanguages.filter(shows, code, limit)
+
+    private fun readResponse(raw: String, register: (HttpURLConnection) -> Unit, connectMs: Int = 12_000,
+        readMs: Int = 18_000, range: String? = null, consume: (HttpURLConnection) -> String): String {
         var target = https(raw)
         repeat(6) {
             val connection = URI(target).toURL().openConnection() as HttpURLConnection
-            connection.connectTimeout = 12_000
-            connection.readTimeout = 18_000
+            connection.connectTimeout = connectMs
+            connection.readTimeout = readMs
             connection.instanceFollowRedirects = false
             connection.setRequestProperty("User-Agent", "Brink-Android/1.0")
             connection.setRequestProperty("Accept", "application/json, application/rss+xml, application/atom+xml, text/*;q=0.9, */*;q=0.5")
+            if (range != null) connection.setRequestProperty("Range", range)
             try {
                 register(connection)
                 val status = connection.responseCode
@@ -47,10 +72,7 @@ class BrinkRepository(context: Context) {
                     target = https(URI(target).resolve(location).toString())
                 } else {
                     brinkCheck(status in 200..299, R.string.brink_ui2_feed_http_status, status)
-                    brinkRequire(connection.contentLengthLong <= GENERIC_RESPONSE_BYTES, R.string.brink_ui2_feed_too_large)
-                    return connection.inputStream.use { input ->
-                        BrinkBoundedFeedInputStream(input, GENERIC_RESPONSE_BYTES).reader(Charsets.UTF_8).use { it.readText() }
-                    }
+                    return consume(connection)
                 }
             } finally { connection.disconnect() }
         }
@@ -168,15 +190,16 @@ class BrinkRepository(context: Context) {
     }
     private fun saveFeedValidator(validators: SharedPreferences, key: String, entry: JSONObject) {
         synchronized(feedValidatorLock) {
-            val editor = validators.edit().putString(key, entry.toString())
-            val entries = validators.all
-            // Under the cap nothing is pruned, so don't parse every entry. Over it, read each entry's
-            // age once rather than on every sort comparison.
-            val excess = entries.size - FEED_VALIDATOR_CAP
-            if (excess > 0) entries.entries.asSequence().filter { it.key != key }
-                .map { it.key to (runCatching { JSONObject(it.value as String).optLong("at") }.getOrDefault(0)) }
-                .sortedBy { it.second }.take(excess).forEach { editor.remove(it.first) }
-            check(editor.commit()) { "Feed validators could not be saved" }
+            check(validators.commitChanges {
+                putString(key, entry.toString())
+                val entries = validators.all
+                // Under the cap nothing is pruned, so don't parse every entry. Over it, read each entry's
+                // age once rather than on every sort comparison.
+                val excess = entries.size - FEED_VALIDATOR_CAP
+                if (excess > 0) entries.entries.asSequence().filter { it.key != key }
+                    .map { it.key to (runCatching { JSONObject(it.value as String).optLong("at") }.getOrDefault(0)) }
+                    .sortedBy { it.second }.take(excess).forEach { remove(it.first) }
+            }) { "Feed validators could not be saved" }
         }
     }
     internal fun cachedHeaders(): List<Show> = BrinkStorage.transaction(app) {
@@ -420,13 +443,25 @@ class BrinkRepository(context: Context) {
         val knownByFeed = BrinkFeedIdentity.ids(known).let { ids -> val byId = known.associateBy(Show::id); ids.mapValues { byId.getValue(it.value) } }
         return podcastChart(region, force = force).map { row -> BrinkFeedIdentity.key(row.show.feedUrl)?.let(knownByFeed::get) ?: row.show }
     }
-    internal suspend fun onboardingChart(topic: BrinkOnboardingTopic, expanded: Boolean): List<Show> {
-        val region = storefront()
+    internal suspend fun onboardingChart(topic: BrinkOnboardingTopic, language: BrinkOnboardingLanguage, expanded: Boolean): List<Show> {
+        val region = language.storefront
+        val limit = if (expanded) BrinkOnboardingPolicy.ExpandedShelfSize else BrinkOnboardingPolicy.ShelfSize
         val shows = mutableListOf<Show>()
         suspend fun request(load: suspend () -> List<Show>) {
             try { shows += load() }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { /* A failed chart can still use topic search. */ }
+            catch (_: Exception) { /* Keep any results from the other sources. */ }
+        }
+        fun candidates() = BrinkOnboardingPolicy.candidates(shows.asSequence(), limit)
+        if (language.code != "en") {
+            // A country chart cannot distinguish languages that share a storefront.
+            request { search(topic.query, emptyList(), region) }
+            val original = BrinkOnboardingPolicy.allTopics.first { it.name == topic.name }
+            val fallback = "${language.searchName} ${original.query}"
+            if (!fallback.equals(topic.query, ignoreCase = true) && candidates().size < limit) {
+                request { search(fallback, emptyList(), region) }
+            }
+            return candidates()
         }
         if (topic.pinned.isNotEmpty()) request {
             val key = "onboarding-pinned:$region:${topic.name}"
@@ -437,9 +472,8 @@ class BrinkRepository(context: Context) {
         if (topic.pinned.isEmpty() || expanded) {
             for (genre in topic.genres) request { podcastChart(region, genre).map(BrinkRankedShow::show) }
         }
-        val limit = if (expanded) BrinkOnboardingPolicy.ExpandedShelfSize else BrinkOnboardingPolicy.ShelfSize
-        if (shows.map(Show::feedUrl).distinct().size < limit) request { search(topic.query, emptyList()) }
-        return BrinkOnboardingPolicy.candidates(shows.asSequence(), limit)
+        if (candidates().size < limit) request { search(topic.query, emptyList(), region) }
+        return candidates()
     }
     private fun onboardingLookup(region: String, ids: List<String>, register: (HttpURLConnection) -> Unit): List<Show> {
         if (ids.isEmpty()) return emptyList()
@@ -515,7 +549,29 @@ class BrinkRepository(context: Context) {
         catch (failure: Exception) { fallback().takeIf { it.isNotEmpty() } ?: throw failure }
     }
 
-    suspend fun transcript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->
+    suspend fun transcript(episode: Episode): List<TranscriptCue> = transcript(episode, null)
+
+    internal suspend fun transcript(episode: Episode, onProof: ((BrinkStudioCache.Entry) -> Unit)?): List<TranscriptCue> {
+        var failure: Exception? = null
+        val publisher = try { publisherTranscript(episode) }
+            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) { failure = error; null }
+        if (!publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher)) return publisher
+        val cloud = try { BrinkCloudTranscripts.transcript(app, episode) }
+            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { null }
+        if (cloud?.proof != null) onProof?.invoke(cloud)
+        val reading = if (publisher.isNullOrEmpty() && cloud != null) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                BrinkCloudTranscripts.present(cloud.words, emptyList())
+            }
+        } else null
+        BrinkCloudTranscripts.choose(publisher, reading)?.let { return it }
+        failure?.let { throw it }
+        return publisher.orEmpty()
+    }
+
+    private suspend fun publisherTranscript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->
         val identity = BrinkFeedParser.stableId(episode.id)
         val file = File(app.cacheDir, "transcript-v2-$identity.json")
         val legacy = File(app.cacheDir, "transcript-$identity.json")

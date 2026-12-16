@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Luôn phát ngẫu nhiên Tiếp theo đang bật. Tập tiếp theo được chọn ngẫu nhiên.</string>
+    <string name="brink_p12_after_up_next_list">Sau Tiếp theo: tiếp tục danh sách bạn đã bắt đầu</string>
+    <string name="brink_p12_after_up_next_show">Sau Tiếp theo: tự động phát từ chương trình này nếu có</string>
+    <string name="brink_p12_after_up_next_stops">Sau Tiếp theo: dừng phát</string>
+    <string name="brink_p12_up_next_settings">Cài đặt Tiếp theo</string>
+    <string name="brink_p12_shuffle_order_once">Trộn thứ tự một lần</string>
+    <string name="brink_p12_auto_added">Tự động thêm</string>
+    <string name="brink_p12_manually_queued">Thêm thủ công</string>
+    <string name="brink_p12_not_downloaded">Chưa tải xuống</string>
+    <string name="brink_p12_playlist_save_limit">Lưu tối đa 1.000 tập trong một danh sách phát.</string>
+    <string name="brink_p12_unliked">Đã bỏ thích</string>
+    <string name="brink_p12_manage_playlists">Quản lý danh sách phát</string>
+    <string name="brink_p12_manage_playlists_hint">Nhấn vào một danh sách phát để thêm tập này. Nhấn vào danh sách phát đã đánh dấu để xóa tập khỏi đó.</string>
+    <string name="brink_p12_removed_from_playlist">Đã xóa khỏi %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Chưa lưu thay đổi nào. Hãy kiểm tra xem tập có sẵn không và danh sách phát còn chỗ không.</string>
+    <string name="brink_p12_playlist_play_title">Phát danh sách phát này như thế nào?</string>
+    <string name="brink_p12_playlist_play_body">Phát tiếp theo và Phát sau cùng chỉ thêm các tập còn thiếu và giữ nguyên hàng đợi hiện tại. Thay thế sẽ bắt đầu phát ngay và xóa %1$s. Hàng đợi trước đó được lưu trong Lịch sử Tiếp theo.</string>
+    <string name="brink_p12_replace_and_play">Thay thế Tiếp theo và phát</string>
+    <string name="brink_p12_playlist_type">Loại danh sách phát</string>
+    <string name="brink_p12_playlist_type_manual">Thủ công</string>
+    <string name="brink_p12_playlist_type_smart">Thông minh</string>
+    <string name="brink_p12_smart_rule_guide">Chọn một quy tắc để tự động thêm các tập phù hợp.</string>
+    <string name="brink_p12_smart_footer">Các tập phù hợp sẽ tự động xuất hiện.</string>
+    <string name="brink_p12_manual_footer">Tự chọn tập từ menu của bất kỳ tập nào.</string>
+    <string name="brink_p12_create_smart_playlist">Tạo danh sách phát thông minh</string>
+    <string name="brink_p12_filters_daily_limit">Bộ lọc và giới hạn hằng ngày</string>
+    <string name="brink_p12_custom_filters_daily_limit">Bộ lọc tùy chỉnh và giới hạn hằng ngày</string>
+    <string name="brink_p12_auto_add_front">Tập mới được thêm vào đầu Tiếp theo.</string>
+    <string name="brink_p12_auto_add_end">Tập mới được thêm vào cuối Tiếp theo.</string>
+    <string name="brink_p12_auto_add_starts_newest">Khi bật, tính năng này bắt đầu với tập mới nhất hiện có, rồi thêm các tập phát hành sau này.</string>
+    <string name="brink_p12_episode_filters">Bộ lọc tập</string>
+    <string name="brink_p12_any_length">Mọi độ dài</string>
+    <string name="brink_p12_unknown_length_passes">Các tập không rõ độ dài sẽ vượt qua bộ lọc độ dài.</string>
+    <string name="brink_p12_minimum_length">Độ dài tối thiểu</string>
+    <string name="brink_p12_maximum_length">Độ dài tối đa</string>
+    <string name="brink_p12_episode_title">Tiêu đề tập</string>
+    <string name="brink_p12_title_includes">Tiêu đề có chứa</string>
+    <string name="brink_p12_title_excludes">Tiêu đề không chứa</string>
+    <string name="brink_p12_any_of_these_words">Bất kỳ từ nào trong số này</string>
+    <string name="brink_p12_none_of_these_words">Không từ nào trong số này</string>
+    <string name="brink_p12_daily_queue_limit">Giới hạn hàng đợi hằng ngày</string>
+    <string name="brink_p12_daily_limit_footer">Đếm số tập được tự động thêm từ chương trình này trên thiết bị này. Phát hoặc xóa một tập không giải phóng lượt. Đặt lại lúc nửa đêm.</string>
+    <string name="brink_p12_filters_future_only">Thay đổi áp dụng cho các tập phát hành sau này. Các tập đã bỏ qua sẽ không được thêm lại.</string>
+    <string name="brink_p12_reset_filters">Đặt lại bộ lọc</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d tập mỗi ngày</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Đã tự động tải xuống</string>
+    <string name="brink_p12_download_settings">Cài đặt tải xuống</string>
+    <string name="brink_p12_library_search_catalog">Tìm trong danh mục podcast bằng cùng các từ này.</string>
+    <string name="brink_p12_search_all_podcasts">Tìm tất cả podcast</string>
+    <string name="brink_p12_search_your_library">Tìm trong thư viện của bạn</string>
+    <string name="brink_p12_following_status">Đang theo dõi. %1$s</string>
+    <string name="brink_p12_alerts_on">Thông báo tập mới đang bật.</string>
+    <string name="brink_p12_alerts_off">Thông báo tập mới đang tắt.</string>
+    <string name="brink_p12_alerts_allow">Cho phép thông báo để nhận thông báo tập mới.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Đã hẹn giờ ngủ %d phút</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Đã hẹn giờ ngủ đến hết %d tập</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Đã hẹn giờ ngủ đến hết %d chương</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Đã kéo dài hẹn giờ ngủ thêm %d phút</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Đã tắt hẹn giờ ngủ</string>
+    <string name="brink_p12_now_playing_label">Đang phát: %1$s, từ %2$s</string>
+    <string name="brink_p12_open_full_player">mở trình phát đầy đủ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Đã chuyển đến vị trí %1$d trên %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">từ YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Số tập tối đa trong Tiếp theo</string>
+    <string name="brink_podcast_settings_archive_help">Lưu trữ tập không hoạt động tính thời gian kể từ lần cuối một tập được phát, tải xuống hoặc quét. Giữ tập mới nhất sẽ lưu trữ các tập cũ hơn vượt quá số lượng đó, đồng thời giữ lại tập hiện tại, Tiếp theo và dấu trang.</string>
+    <string name="brink_p12_sleep_set_this_episode">Đã hẹn giờ ngủ đến hết tập này</string>
+    <string name="brink_p12_sleep_set_this_chapter">Đã hẹn giờ ngủ đến hết chương này</string>
+</resources>

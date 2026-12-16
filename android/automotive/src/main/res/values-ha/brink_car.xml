@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Babu daidaitawar laburare na Google a cikin wannan ginin.</string>
+    <string name="brink_car_sync_description">Yi amfani da asusun Google iri ɗaya kamar na wayarka don daidaita fayilolinku, lissafin waƙa da ci gaban sauraron ku.</string>
+    <string name="brink_car_opml_link">HTTPS hanyar haɗi zuwa fayil na OPML</string>
+    <string name="brink_car_section_sync">Daidaita ɗakin karatu</string>
+    <string name="brink_car_library_load_failed">An kasa buɗe ɗakin karatu na ku. Rufe saituna kuma sake gwadawa.</string>
+    <string name="brink_car_search_no_results">Babu kwasfan fayiloli da suka dace da \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Nemo podcast don bi.</string>
+    <string name="brink_car_refresh_episodes">Sake sakin layi</string>
+    <string name="brink_car_library_empty">Ba ku bin kowane kwasfan fayiloli tukuna. Ƙara wasu, sannan bincika su daga allon mai jarida.</string>
+    <string name="brink_car_speed">Gudu</string>
+    <string name="brink_car_trim_silence_detail">Yana rage tsayawa cikin magana</string>
+    <string name="brink_car_volume_boost">Ƙara girma</string>
+    <string name="brink_car_volume_boost_detail">Sauti masu ƙarfi akan hayaniyar hanya</string>
+    <string name="brink_car_show_played">Nuna shirye-shiryen da aka kunna</string>
+    <string name="brink_car_show_played_detail">Haɗa shirye-shiryen da aka kunna lokacin yin lilon kwasfan fayiloli</string>
+    <string name="brink_car_metered_downloads">Zazzage bayanan wayar hannu</string>
+    <string name="brink_car_metered_downloads_detail">A kashe yana kiyaye abubuwan zazzagewa zuwa Wi-Fi</string>
+    <string name="brink_car_downloads_note">Abubuwan da aka sauke suna bayyana a ƙarƙashin Laburare → Zazzagewa akan allon mai jarida kuma kunna ba tare da haɗi ba.</string>
+    <string name="brink_car_notices">Sanarwa</string>
+    <string name="brink_car_library_notices">%1$s sanarwa</string>
+    <string name="brink_car_document_load_failed">Ba za a iya loda wannan takarda ba.</string>
+    <string name="brink_car_about_version">Garin mota %1$s</string>
+    <string name="brink_car_about_guest">Saurari a matsayin baƙo ko haɗa asusunku na Google a daidaitawar Laburare.</string>
+    <string name="brink_car_open_source_licences">Bude lasisin tushe</string>
+</resources>

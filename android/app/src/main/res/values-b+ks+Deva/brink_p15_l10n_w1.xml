@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">शुरुआत</string>
+    <string name="brink_p15_open_brink_to">Brink खोलनस प्यठ हॖविव</string>
+    <string name="brink_p15_open_brink_to_help">चारिव गॊडनिक पेज युस Brink खोलनस प्यठ हावनॖ यियि।</string>
+    <string name="brink_p15_page_inbox">इनबॉक्स</string>
+    <string name="brink_p15_page_library">लाइब्रेरी</string>
+    <string name="brink_p15_page_search">खोज</string>
+    <string name="brink_p15_inbox_search">नॖव्य एपिसोड छांडिव</string>
+    <string name="brink_p15_inbox_no_matches">कांह मेल नॖ</string>
+    <string name="brink_p15_inbox_no_matches_body">ब्याख उनवान, शो या एपिसोडॖक्य तफ़सीलॖ मंज़ कांह जुमलॖ आज़मॖविव।</string>
+    <string name="brink_p15_inbox_caught_up">सोरुय वुछमुत</string>
+    <string name="brink_p15_inbox_caught_up_body">यिम एपिसोड तॊह्य क़तारि मंज़ थवान, ख़तम करान या आर्काइव करान छिव, तिम छि इनबॉक्सॖ मंज़ॖ नेरान। तिम वुछिव अप नेक्स्ट, सुनुन हुंद हिस्ट्री या आर्काइव मंज़।</string>
+    <string name="brink_p15_inbox_check_new">नॖव्य एपिसोड वुछिव</string>
+    <string name="brink_p15_inbox_heading_tip">कुनि उनवानस प्यठ करिव टैप तॖ तमिक्य एपिसोड बंद या खोलिव।</string>
+    <string name="brink_p15_pill_show_first">गॊडॖ थॊविव</string>
+    <string name="brink_p15_pill_open_here">इनबॉक्स यथ फ़िल्टरस सॗत्य शुरू करिव</string>
+    <string name="brink_p15_pill_hide">फ़िल्टर छुपॖविव</string>
+    <string name="brink_p15_group_collapsed">बंद</string>
+    <string name="brink_p15_group_expanded">खुलमुत</string>
+    <string name="brink_p15_group_by_genre">सिन्फ़ि मुताबिक़</string>
+    <string name="brink_p15_group_other">ब्याख</string>
+    <string name="brink_p15_episodes_per_show">प्रथ शोवुक्य एपिसोड</string>
+    <string name="brink_p15_home_layout">होम लेआउट</string>
+    <string name="brink_p15_home_standard">मयॉरी</string>
+    <string name="brink_p15_home_simple">सादॖ</string>
+    <string name="brink_p15_home_standard_help">कैरोसेल तॖ पननि चारमॖतिस होम हिसस सॖत्य करिव शुरू।</string>
+    <string name="brink_p15_home_simple_help">सुनुन जारी रखिव तॖ पननिस इनबॉक्सस सॖत्य करिव शुरू।</string>
+    <string name="brink_p15_home_simple_inbox_help">स्यॊदुय पननिस इनबॉक्सस प्यठ खोलिव।</string>
+    <string name="brink_p15_expected_card">रिलीज़ की आस</string>
+    <string name="brink_p15_expected_card_help">यि कार्ड छु हावान कमन शोवन हॖंद्य एपिसोड अज़ यिन वॖल्य छि। पूरॖ शेड्यूल छु इनबॉक्सॖक्य मेन्यू मंज़ रोज़ान।</string>
+    <string name="brink_p15_carousel_source">कैरोसेलस मंज़ हॖविव</string>
+    <string name="brink_p15_carousel_cards">कार्ड</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d कार्ड</item>
+        <item quantity="other">%d कार्ड</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">नॖव्य एपिसोड</string>
+    <string name="brink_p15_carousel_starred">तुहॖंद्यन पसंदीदॖ शोवन मंज़ॖ</string>
+    <string name="brink_p15_carousel_new_help">तिमन शोवन हुंद सोरुय नोव यिमन तॊह्य फ़ॉलो करान छिव।</string>
+    <string name="brink_p15_carousel_up_next_help">तॊहि क़तारि मंज़ थॖव्यमॖत्य एपिसोड, प्ले करनुक तरतीबस मंज़।</string>
+    <string name="brink_p15_carousel_starred_help">तिमन शोवन हॖंद्य नॖव्य एपिसोड यिम तॊह्य सारिवॖय खॊतॖ ज़्यादॖ बोज़ान छिव।</string>
+    <string name="brink_p15_carousel_empty_new">वुनि केंह नोव नॖ</string>
+    <string name="brink_p15_carousel_empty_new_body">कांह शो करिव फ़ॉलो, तमिक्य नॖव्य एपिसोड यिन यॆति प्ले करनॖ खॖतरॖ तयार।</string>
+    <string name="brink_p15_carousel_empty_up_next">क़तारि मंज़ वुनि केंह नॖ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">कांह एपिसोड पननि क़तारि मंज़ जोड़िव, सु यियि यॆति हावनॖ।</string>
+    <string name="brink_p15_carousel_empty_starred">वुनि कांह पसंदीदॖ नॖ</string>
+    <string name="brink_p15_carousel_empty_starred_body">कुनि शोवस केंचस कालस बोज़िव, पतॖ यिन तमिक्य नॖव्य एपिसोड यथ कैरोसेलस मंज़ गॊडॖ।</string>
+    <string name="brink_p15_carousel_show_new">नॖव्य एपिसोड हॖविव</string>
+    <string name="brink_p15_auto_added_up_next">अप नेक्स्टस मंज़ पानय जोड़नॖ आमुत</string>
+    <string name="brink_p15_releases_stale">रिलीज़न हॖंज़ जानकॉरी हॆकि प्रॖन्य आसिथ</string>
+    <string name="brink_p15_releases_stale_body">आख़री अपडेट %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">खॊवुर किन पूरॖ स्वाइप</string>
+    <string name="brink_p15_show_limits">शो हद</string>
+    <string name="brink_p15_show_limits_help">कुनि शोवस दियिव रोज़ॖक्यन एपिसोडन हॖंज़ पनॖन्य तादाद।</string>
+    <string name="brink_p15_search_followed_shows">फ़ॉलो करनॖ आमॖत्य शो छांडिव</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d शोवस छि पनॖन्य हद</item>
+        <item quantity="other">%d शोवन छि पनॖन्य हद</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">पूरॖ स्वाइप छु सारिवॖय खॊतॖ न्यबरिम काम करान। दॆछिन किन स्वाइप करनॖ सॖत्य छु एपिसोड क़तारि मंज़ गछान; खॊवुर किन स्वाइप करनॖ सॖत्य छु सु आर्काइव गछान या सुनमुत करार दिनॖ यिवान।</string>
+    <string name="brink_p15_your_schedule">तुहुंद शेड्यूल</string>
+    <string name="brink_p15_good_morning">सुबहॖ बख़ैर</string>
+    <string name="brink_p15_good_afternoon">दुपहर बख़ैर</string>
+    <string name="brink_p15_good_evening">शाम बख़ैर</string>
+    <string name="brink_p15_tomorrow">पगाह</string>
+    <string name="brink_p15_next_hour">यिनवॖलिस गंटस</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">यिनवॖलिस %d गंटस</item>
+        <item quantity="other">यिनवॖल्यन %d गंटन</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">अज़ छु तुहुंद %1$d एपिसोड रिलीज़ गछान — %2$d छु आमुत तॖ %3$d छु %4$s मंज़ यिनॖच आस।</item>
+        <item quantity="other">अज़ छि तुहॖंद्य %1$d एपिसोड रिलीज़ गछान — %2$d छि आमॖत्य तॖ %3$d छि %4$s मंज़ यिनॖच आस।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">अज़ छु तुहुंद %1$d एपिसोड रिलीज़ गछान — %2$d छु आमुत तॖ %3$d छु वुनि यिनॖच आस।</item>
+        <item quantity="other">अज़ छि तुहॖंद्य %1$d एपिसोड रिलीज़ गछान — %2$d छि आमॖत्य तॖ %3$d छि वुनि यिनॖच आस।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">अज़ छु तुहुंद %1$d एपिसोड यिनॖच आस — वुनि छुनॖ आमुत, %2$s मंज़ यिनॖच आस।</item>
+        <item quantity="other">अज़ छि तुहॖंद्य %1$d एपिसोड यिनॖच आस — वुनि छुनॖ कांह आमुत, सॖरी %2$s मंज़ यिनॖच आस।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">अज़ छु तुहुंद %1$d एपिसोड यिनॖच आस — वुनि छुनॖ आमुत।</item>
+        <item quantity="other">अज़ छि तुहॖंद्य %1$d एपिसोड यिनॖच आस — वुनि छुनॖ कांह आमुत।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">अज़ुक तुहुंद %1$d एपिसोड छु आमुत।</item>
+        <item quantity="other">अज़ुक्य सॖरी %1$d एपिसोड छि आमॖत्य।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">पगाह छु तुहुंद %1$d एपिसोड लगभग %2$s यिनॖच आस।</item>
+        <item quantity="other">पगाह छि तुहॖंद्य %1$d एपिसोड यिनॖच आस, लगभग %2$s प्यठॖ।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">पगाह छु तुहुंद %1$d एपिसोड यिनॖच आस।</item>
+        <item quantity="other">पगाह छि तुहॖंद्य %1$d एपिसोड यिनॖच आस।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s छु तुहुंद %1$d एपिसोड लगभग %3$s यिनॖच आस।</item>
+        <item quantity="other">%2$s छि तुहॖंद्य %1$d एपिसोड यिनॖच आस, लगभग %3$s प्यठॖ।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s छु तुहुंद %1$d एपिसोड यिनॖच आस।</item>
+        <item quantity="other">%2$s छि तुहॖंद्य %1$d एपिसोड यिनॖच आस।</item>
+    </plurals>
+    <string name="brink_p15_now">वुनि · %1$s</string>
+    <string name="brink_p15_delayed">देर</string>
+    <string name="brink_p15_new_daily">प्रथ दॊह नॖव्य एपिसोड</string>
+    <string name="brink_p15_usually_drops">आम तौर %1$s यिवान</string>
+    <string name="brink_p15_surprise_drop">अचानक रिलीज़</string>
+    <string name="brink_p15_back_after">%1$s पतॖ वापस</string>
+    <string name="brink_p15_span_pair">%1$s तॖ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d दॊह</item>
+        <item quantity="other">%d दॊह</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d र्यथ</item>
+        <item quantity="other">%d र्यथ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d वुहुर</item>
+        <item quantity="other">%d वॖरी</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">केंह आस नॖ</string>
+    <string name="brink_p15_nothing_expected_on">तुहुंद कांह ति फ़ॉलो करनॖ आमुत शो छुनॖ आम तौर %1$s यिवान।</string>
+    <string name="brink_p15_cadence_daily">रोज़</string>
+    <string name="brink_p15_cadence_every">प्रथ %1$s</string>
+    <string name="brink_p15_cadence_weekly">हफ़्तॖवार</string>
+    <string name="brink_p15_cadence_biweekly">प्रथ ज़ॖ हफ़्तॖ</string>
+    <string name="brink_p15_cadence_monthly">माहानॖ</string>
+    <string name="brink_p15_cadence_occasional">कुनि कुनि विज़ि</string>
+    <string name="brink_p15_mark_as_played">सुनमुत करार दियिव</string>
+    <string name="brink_p15_mark_at_the_end">आख़रस प्यठ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d मिनट बाक़ी</item>
+        <item quantity="other">%d मिनट बाक़ी</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d मिनट बाक़ी रोज़नस प्यठ मॉनिव मुकमल, ताकि आउट्रो सॖत्य एपिसोड अधूरॖ नॖ रोज़ि। रुकावुन छुनॖ ज़ांह गंज़रनॖ यिवान। 10 मिनटव खॊतॖ लॊकट्यन एपिसोडन मंज़ छु 90%% बोज़ुन काफ़ी।</item>
+        <item quantity="other">%d मिनट बाक़ी रोज़नस प्यठ मॉनिव मुकमल, ताकि आउट्रो सॖत्य एपिसोड अधूरॖ नॖ रोज़ि। रुकावुन छुनॖ ज़ांह गंज़रनॖ यिवान। 10 मिनटव खॊतॖ लॊकट्यन एपिसोडन मंज़ छु 90%% बोज़ुन काफ़ी।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">सिर्फ़ बिल्कुल आख़रस प्यठ मॉनिव मुकमल।</string>
+    <string name="brink_p15_rewind_on_resume">दुबारॖ शुरू करनस प्यठ पथ किन</string>
+    <string name="brink_p15_rewind_on_resume_help">दूर रोज़नॖ पतॖ बोज़िव तोर ऑडियो दुबारॖ, ताकि तॊहि यियि संदर्भ याद।</string>
+    <string name="brink_p15_rewind_amounts_footer">कूताह दुबारॖ चलि, यि छु तथ प्यठ मुनहसिर ज़ि तॊह्य कूताह कालस रूक्यव।</string>
+    <string name="brink_p15_rewind_right_away">फ़ौरन</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 मिनट पतॖ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 गंटव खॊतॖ ज़्यादॖ</string>
+    <string name="brink_p15_rewind_none">कांह नॖ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d सेकंड</item>
+        <item quantity="other">%d सेकंड</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink मंज़ नोव एपिसोड शुरू करनस प्यठ हॖविव पूरॖ प्लेयर।</string>
+    <string name="brink_p15_bookmarks">बुकमार्क</string>
+    <string name="brink_p15_one_tap_bookmark">अकि टैपॖ सॖत्य बुकमार्क</string>
+    <string name="brink_p15_one_tap_bookmark_help">प्लेयरस मंज़ बुकमार्कस प्यठ टैप करनॖ सॖत्य करिव बुकमार्क फ़ौरन सेव। नोट जोड़नॖ खॖतरॖ दबॖविथ थॖविव बटन।</string>
+    <string name="brink_p15_bookmark_chime">बुकमार्कॖच आवाज़</string>
+    <string name="brink_p15_bookmark_chime_help">येलि ति बुकमार्क सेव गछि, बोज़ॖनॖविव अख लॊकट आवाज़।</string>
+    <string name="brink_p15_bookmark_saved">बुकमार्क सेव</string>
+    <string name="brink_p15_bookmark_with_note">नोटस सॖत्य बुकमार्क जोड़िव</string>
+    <string name="brink_p15_download_upcoming">यिनवॖल्य एपिसोड डाउनलोड करिव</string>
+    <string name="brink_p15_no_upcoming_downloads">कांह यिनवोल एपिसोड डाउनलोड करनॖच ज़रूरथ छनॖ।</string>
+    <string name="brink_p15_mark_up_next_played">अप नेक्स्ट सुनमुत करार दियिव</string>
+    <string name="brink_p15_mark_up_next_played_title">अप नेक्स्ट सुनमुत करार दियिव?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d इंतिज़ार करान एपिसोड यियि सुनमुत करार दिनॖ तॖ नेरि अप नेक्स्ट मंज़ॖ। तॊह्य हॆकिव अप नेक्स्टॖच तवारीख मंज़ॖ तरतीब वापस अनिथ।</item>
+        <item quantity="other">%d इंतिज़ार करान एपिसोड यिन सुनमॖत्य करार दिनॖ तॖ नेरन अप नेक्स्ट मंज़ॖ। तॊह्य हॆकिव अप नेक्स्टॖच तवारीख मंज़ॖ तरतीब वापस अनिथ।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">सॖरी सुनमॖत्य करार दियिव</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s रफ़्तारस प्यठ</string>
+    <string name="brink_p15_history_search">एपिसोड तॖ शो छांडिव</string>
+    <string name="brink_p15_history_all">सॖरी</string>
+    <string name="brink_p15_history_in_progress">जारी</string>
+    <string name="brink_p15_history_played">सुनमुत</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">तरतीब</string>
+    <string name="brink_p15_history_sort_recent">नॖव्य गॊडॖ</string>
+    <string name="brink_p15_history_sort_oldest">प्रॖन्य गॊडॖ</string>
+    <string name="brink_p15_history_sort_show">शोवुक नाव</string>
+    <string name="brink_p15_history_sort_length">एपिसोडुक ड्यूढ़</string>
+    <string name="brink_p15_history_this_week">यथ हफ़्तस मंज़ ब्रोंठ</string>
+    <string name="brink_p15_history_this_month">यथ र्यतस</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% बूज़मुत</string>
+    <string name="brink_p15_history_none_in_progress">कांह एपिसोड जारी नॖ</string>
+    <string name="brink_p15_history_none_played">कांह सुनमुत एपिसोड नॖ</string>
+    <string name="brink_p15_history_show_all">सॖरी हॖविव</string>
+    <string name="brink_p15_history_remove_selected">तवारीख मंज़ॖ कडिव</string>
+    <string name="brink_p15_history_remove_detail">सेव करनॖ आमॖच जायि, सुनमॖत्यन हॖंद्य निशान तॖ सुनुन हॖंद्य आंकड़ॖ रोज़न।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d एपिसोड तवारीख मंज़ॖ कडिव?</item>
+        <item quantity="other">%d एपिसोड तवारीख मंज़ॖ कडिव?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d एपिसोड कडिव</item>
+        <item quantity="other">%d एपिसोड कडिव</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">हालिच सरगर्मी</string>
+    <string name="brink_p15_stats_share">आंकड़ॖ शेयर करिव</string>
+    <string name="brink_p15_privacy_permissions">Android सेटिंग्ज मंज़ Brink इजाज़तॖ</string>
+    <string name="brink_p15_privacy_permissions_detail">नोटिफ़िकेशन, स्टोरेज तॖ ब्याख रसॉयी</string>
+    <string name="brink_p15_privacy_how_title">Brink कॖथॖ पॊज़ छु डेटा संभालान</string>
+    <string name="brink_p15_privacy_no_tracking">बेयन ऐप्स मंज़ कांह ट्रैकिंग नॖ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink छुनॖ तॊहि बेयन कंपनियन हॖंद्यन ऐप्स या वेबसाइटन प्यठ ट्रैक करान।</string>
+</resources>

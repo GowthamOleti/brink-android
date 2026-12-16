@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Prochaine sortie</string>
+    <string name="brink_inbox_release_time_unconfirmed">Aujourd’hui · heure non confirmée</string>
+    <string name="brink_inbox_release_today_around">Attendu vers %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Généralement avant %1$s</string>
+</resources>

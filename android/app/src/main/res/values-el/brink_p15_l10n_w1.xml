@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Εκκίνηση</string>
+    <string name="brink_p15_open_brink_to">Άνοιγμα του Brink σε</string>
+    <string name="brink_p15_open_brink_to_help">Διάλεξε την πρώτη σελίδα που βλέπεις όταν ανοίγει το Brink.</string>
+    <string name="brink_p15_page_inbox">Εισερχόμενα</string>
+    <string name="brink_p15_page_library">Βιβλιοθήκη</string>
+    <string name="brink_p15_page_search">Αναζήτηση</string>
+    <string name="brink_p15_inbox_search">Αναζήτηση νέων επεισοδίων</string>
+    <string name="brink_p15_inbox_no_matches">Κανένα αποτέλεσμα</string>
+    <string name="brink_p15_inbox_no_matches_body">Δοκίμασε άλλον τίτλο, άλλη εκπομπή ή μια φράση από την περιγραφή ενός επεισοδίου.</string>
+    <string name="brink_p15_inbox_caught_up">Είσαι ενημερωμένος</string>
+    <string name="brink_p15_inbox_caught_up_body">Τα επεισόδια που βάζεις στην ουρά, τελειώνεις ή αρχειοθετείς φεύγουν από τα Εισερχόμενα. Βρες τα στο Επόμενο, στο Ιστορικό ακρόασης ή στο Αρχείο.</string>
+    <string name="brink_p15_inbox_check_new">Έλεγχος για νέα επεισόδια</string>
+    <string name="brink_p15_inbox_heading_tip">Πάτησε μια επικεφαλίδα για να συμπτύξεις ή να αναπτύξεις τα επεισόδιά της.</string>
+    <string name="brink_p15_pill_show_first">Μετακίνηση στην αρχή</string>
+    <string name="brink_p15_pill_open_here">Προεπιλογή στα Εισερχόμενα</string>
+    <string name="brink_p15_pill_hide">Απόκρυψη φίλτρου</string>
+    <string name="brink_p15_group_collapsed">Σε σύμπτυξη</string>
+    <string name="brink_p15_group_expanded">Σε ανάπτυξη</string>
+    <string name="brink_p15_group_by_genre">Ανά είδος</string>
+    <string name="brink_p15_group_other">Άλλο</string>
+    <string name="brink_p15_episodes_per_show">Επεισόδια ανά εκπομπή</string>
+    <string name="brink_p15_home_layout">Διάταξη Αρχικής</string>
+    <string name="brink_p15_home_standard">Τυπική</string>
+    <string name="brink_p15_home_simple">Απλή</string>
+    <string name="brink_p15_home_standard_help">Ξεκινά με το καρουζέλ και τις ενότητες της Αρχικής που επέλεξες.</string>
+    <string name="brink_p15_home_simple_help">Ξεκινά με τη Συνέχεια ακρόασης και τα Εισερχόμενά σου.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ανοίγει κατευθείαν στα Εισερχόμενά σου.</string>
+    <string name="brink_p15_expected_card">Αναμενόμενες κυκλοφορίες</string>
+    <string name="brink_p15_expected_card_help">Η κάρτα που δείχνει ποιες εκπομπές αναμένονται σήμερα. Το πλήρες πρόγραμμα παραμένει στο μενού των Εισερχομένων.</string>
+    <string name="brink_p15_carousel_source">Εμφάνιση στο καρουζέλ</string>
+    <string name="brink_p15_carousel_cards">Κάρτες</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d κάρτα</item>
+        <item quantity="other">%d κάρτες</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Νέα επεισόδια</string>
+    <string name="brink_p15_carousel_starred">Από τις αγαπημένες σου εκπομπές</string>
+    <string name="brink_p15_carousel_new_help">Όλα τα νέα από τις εκπομπές που ακολουθείς.</string>
+    <string name="brink_p15_carousel_up_next_help">Τα επεισόδια που έβαλες στην ουρά, με τη σειρά αναπαραγωγής.</string>
+    <string name="brink_p15_carousel_starred_help">Νέα επεισόδια από τις εκπομπές που ακούς περισσότερο.</string>
+    <string name="brink_p15_carousel_empty_new">Τίποτα νέο αυτή τη στιγμή</string>
+    <string name="brink_p15_carousel_empty_new_body">Ακολούθησε μια εκπομπή και τα νέα της επεισόδια θα εμφανίζονται εδώ, έτοιμα για αναπαραγωγή.</string>
+    <string name="brink_p15_carousel_empty_up_next">Τίποτα στην ουρά ακόμη</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Πρόσθεσε ένα επεισόδιο στην ουρά σου και θα μπει στη σειρά εδώ.</string>
+    <string name="brink_p15_carousel_empty_starred">Δεν υπάρχουν αγαπημένες ακόμη</string>
+    <string name="brink_p15_carousel_empty_starred_body">Άκουσε μια εκπομπή για λίγο καιρό και τα νέα της επεισόδια θα ανοίγουν αυτό το καρουζέλ.</string>
+    <string name="brink_p15_carousel_show_new">Εμφάνιση νέων επεισοδίων</string>
+    <string name="brink_p15_auto_added_up_next">Προστέθηκε αυτόματα στο Επόμενο</string>
+    <string name="brink_p15_releases_stale">Οι κυκλοφορίες ίσως δεν είναι ενημερωμένες</string>
+    <string name="brink_p15_releases_stale_body">Τελευταία ενημέρωση: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Πλήρης ολίσθηση αριστερά</string>
+    <string name="brink_p15_show_limits">Όρια ανά εκπομπή</string>
+    <string name="brink_p15_show_limits_help">Δώσε σε μια εκπομπή δικό της αριθμό επεισοδίων ανά ημέρα.</string>
+    <string name="brink_p15_search_followed_shows">Αναζήτηση στις εκπομπές που ακολουθείς</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d εκπομπή έχει δικό της όριο</item>
+        <item quantity="other">%d εκπομπές έχουν δικό τους όριο</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Μια πλήρης ολίσθηση εκτελεί την εξωτερική ενέργεια. Η ολίσθηση δεξιά βάζει το επεισόδιο στην ουρά· η ολίσθηση αριστερά το αρχειοθετεί ή το επισημαίνει ως παιγμένο.</string>
+    <string name="brink_p15_your_schedule">Το πρόγραμμά σου</string>
+    <string name="brink_p15_good_morning">Καλημέρα</string>
+    <string name="brink_p15_good_afternoon">Καλό απόγευμα</string>
+    <string name="brink_p15_good_evening">Καλησπέρα</string>
+    <string name="brink_p15_tomorrow">Αύριο</string>
+    <string name="brink_p15_next_hour">την επόμενη ώρα</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">την επόμενη %d ώρα</item>
+        <item quantity="other">τις επόμενες %d ώρες</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Έχεις %1$d επεισόδιο που κυκλοφορεί σήμερα: %2$d έχουν ήδη βγει και %3$d αναμένονται %4$s.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια που κυκλοφορούν σήμερα: %2$d έχουν ήδη βγει και %3$d αναμένονται %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Έχεις %1$d επεισόδιο που κυκλοφορεί σήμερα: %2$d έχουν ήδη βγει και %3$d αναμένονται ακόμη.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια που κυκλοφορούν σήμερα: %2$d έχουν ήδη βγει και %3$d αναμένονται ακόμη.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Έχεις %1$d επεισόδιο αναμενόμενο σήμερα. Δεν έχει βγει ακόμη· αναμένεται %2$s.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια αναμενόμενα σήμερα. Κανένα δεν έχει βγει ακόμη· όλα αναμένονται %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Έχεις %1$d επεισόδιο αναμενόμενο σήμερα. Δεν έχει βγει ακόμη.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια αναμενόμενα σήμερα. Κανένα δεν έχει βγει ακόμη.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Το %1$d επεισόδιο που αναμενόταν σήμερα έχει ήδη βγει.</item>
+        <item quantity="other">Και τα %1$d επεισόδια που αναμένονταν σήμερα έχουν ήδη βγει.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Έχεις %1$d επεισόδιο αναμενόμενο αύριο, γύρω στις %2$s.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια αναμενόμενα αύριο, από τις %2$s περίπου.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Έχεις %1$d επεισόδιο αναμενόμενο αύριο.</item>
+        <item quantity="other">Έχεις %1$d επεισόδια αναμενόμενα αύριο.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: έχεις %1$d επεισόδιο αναμενόμενο, γύρω στις %3$s.</item>
+        <item quantity="other">%2$s: έχεις %1$d επεισόδια αναμενόμενα, από τις %3$s περίπου.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: έχεις %1$d επεισόδιο αναμενόμενο.</item>
+        <item quantity="other">%2$s: έχεις %1$d επεισόδια αναμενόμενα.</item>
+    </plurals>
+    <string name="brink_p15_now">Τώρα · %1$s</string>
+    <string name="brink_p15_delayed">Καθυστερεί</string>
+    <string name="brink_p15_new_daily">Νέα επεισόδια καθημερινά</string>
+    <string name="brink_p15_usually_drops">Κυκλοφορεί συνήθως: %1$s</string>
+    <string name="brink_p15_surprise_drop">Αιφνιδιαστική κυκλοφορία</string>
+    <string name="brink_p15_back_after">Επιστρέφει μετά από %1$s</string>
+    <string name="brink_p15_span_pair">%1$s και %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ημέρα</item>
+        <item quantity="other">%d ημέρες</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d μήνα</item>
+        <item quantity="other">%d μήνες</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d χρόνο</item>
+        <item quantity="other">%d χρόνια</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Τίποτα αναμενόμενο</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: καμία εκπομπή που ακολουθείς δεν κυκλοφορεί συνήθως αυτή τη μέρα.</string>
+    <string name="brink_p15_cadence_daily">Καθημερινά</string>
+    <string name="brink_p15_cadence_every">Κάθε %1$s</string>
+    <string name="brink_p15_cadence_weekly">Εβδομαδιαία</string>
+    <string name="brink_p15_cadence_biweekly">Ανά δύο εβδομάδες</string>
+    <string name="brink_p15_cadence_monthly">Μηνιαία</string>
+    <string name="brink_p15_cadence_occasional">Περιστασιακά</string>
+    <string name="brink_p15_mark_as_played">Επισήμανση ως παιγμένο</string>
+    <string name="brink_p15_mark_at_the_end">Στο τέλος</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Απομένει %d λεπτό</item>
+        <item quantity="other">Απομένουν %d λεπτά</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Ολοκληρώνεται όταν απομένει %d λεπτό, ώστε οι επίλογοι να μην το αφήνουν ημιτελές. Η παύση δεν μετράει ποτέ. Κάτω από 10 λεπτά, μετράει η αναπαραγωγή του 90%%.</item>
+        <item quantity="other">Ολοκληρώνεται όταν απομένουν %d λεπτά, ώστε οι επίλογοι να μην το αφήνουν ημιτελές. Η παύση δεν μετράει ποτέ. Κάτω από 10 λεπτά, μετράει η αναπαραγωγή του 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Ολοκληρώνεται μόνο στο τέλος.</string>
+    <string name="brink_p15_rewind_on_resume">Επανατύλιξη κατά τη συνέχιση</string>
+    <string name="brink_p15_rewind_on_resume_help">Ξαναπαίζει λίγο ήχο αφού έλειπες για λίγο, ώστε να θυμηθείς το πλαίσιο.</string>
+    <string name="brink_p15_rewind_amounts_footer">Πόσο ξαναπαίζει εξαρτάται από το πόση ώρα ήταν σε παύση.</string>
+    <string name="brink_p15_rewind_right_away">Αμέσως</string>
+    <string name="brink_p15_rewind_after_30_minutes">Μετά από 30 λεπτά</string>
+    <string name="brink_p15_rewind_more_than_a_day">Πάνω από 24 ώρες</string>
+    <string name="brink_p15_rewind_none">Καθόλου</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d δευτερόλεπτο</item>
+        <item quantity="other">%d δευτερόλεπτα</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d λεπτό</item>
+        <item quantity="other">%d λεπτά</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Εμφάνιση της πλήρους οθόνης αναπαραγωγής όταν ξεκινάς ένα νέο επεισόδιο στο Brink.</string>
+    <string name="brink_p15_bookmarks">Σελιδοδείκτες</string>
+    <string name="brink_p15_one_tap_bookmark">Σελιδοδείκτης με ένα πάτημα</string>
+    <string name="brink_p15_one_tap_bookmark_help">Αποθήκευση σελιδοδείκτη αμέσως όταν πατάς Σελιδοδείκτης στην οθόνη αναπαραγωγής. Πάτησε παρατεταμένα το κουμπί για να προσθέσεις σημείωση.</string>
+    <string name="brink_p15_bookmark_chime">Ήχος σελιδοδείκτη</string>
+    <string name="brink_p15_bookmark_chime_help">Αναπαραγωγή ενός σύντομου ήχου κάθε φορά που αποθηκεύεται σελιδοδείκτης.</string>
+    <string name="brink_p15_bookmark_saved">Ο σελιδοδείκτης αποθηκεύτηκε</string>
+    <string name="brink_p15_bookmark_with_note">Προσθήκη σελιδοδείκτη με σημείωση</string>
+    <string name="brink_p15_download_upcoming">Λήψη επόμενων επεισοδίων</string>
+    <string name="brink_p15_no_upcoming_downloads">Κανένα επόμενο επεισόδιο δεν χρειάζεται λήψη.</string>
+    <string name="brink_p15_mark_up_next_played">Επισήμανση του Επόμενου ως παιγμένου</string>
+    <string name="brink_p15_mark_up_next_played_title">Επισήμανση του Επόμενου ως παιγμένου;</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d επεισόδιο σε αναμονή θα επισημανθεί ως παιγμένο και θα φύγει από το Επόμενο. Μπορείς να επαναφέρεις τη σειρά από το Ιστορικό του Επόμενου.</item>
+        <item quantity="other">%d επεισόδια σε αναμονή θα επισημανθούν ως παιγμένα και θα φύγουν από το Επόμενο. Μπορείς να επαναφέρεις τη σειρά από το Ιστορικό του Επόμενου.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Επισήμανση όλων ως παιγμένων</string>
+    <string name="brink_p15_queue_at_speed">%1$s · με %2$s</string>
+    <string name="brink_p15_history_search">Αναζήτηση επεισοδίων και εκπομπών</string>
+    <string name="brink_p15_history_all">Όλα</string>
+    <string name="brink_p15_history_in_progress">Σε εξέλιξη</string>
+    <string name="brink_p15_history_played">Παιγμένα</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Ταξινόμηση</string>
+    <string name="brink_p15_history_sort_recent">Πρώτα τα πρόσφατα</string>
+    <string name="brink_p15_history_sort_oldest">Πρώτα τα παλαιότερα</string>
+    <string name="brink_p15_history_sort_show">Όνομα εκπομπής</string>
+    <string name="brink_p15_history_sort_length">Διάρκεια επεισοδίου</string>
+    <string name="brink_p15_history_this_week">Νωρίτερα αυτή την εβδομάδα</string>
+    <string name="brink_p15_history_this_month">Αυτόν τον μήνα</string>
+    <string name="brink_p15_history_percent_listened">Ακούστηκε το %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Κανένα επεισόδιο σε εξέλιξη</string>
+    <string name="brink_p15_history_none_played">Κανένα παιγμένο επεισόδιο</string>
+    <string name="brink_p15_history_show_all">Εμφάνιση όλων</string>
+    <string name="brink_p15_history_remove_selected">Αφαίρεση από το ιστορικό</string>
+    <string name="brink_p15_history_remove_detail">Οι αποθηκευμένες θέσεις, οι επισημάνσεις αναπαραγωγής και τα στατιστικά ακρόασης παραμένουν.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Αφαίρεση %d επεισοδίου από το ιστορικό;</item>
+        <item quantity="other">Αφαίρεση %d επεισοδίων από το ιστορικό;</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Αφαίρεση %d επεισοδίου</item>
+        <item quantity="other">Αφαίρεση %d επεισοδίων</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Πρόσφατη δραστηριότητα</string>
+    <string name="brink_p15_stats_share">Κοινή χρήση στατιστικών</string>
+    <string name="brink_p15_privacy_permissions">Άδειες του Brink στις ρυθμίσεις Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Ειδοποιήσεις, αποθηκευτικός χώρος και άλλη πρόσβαση</string>
+    <string name="brink_p15_privacy_how_title">Πώς χειρίζεται το Brink τα δεδομένα</string>
+    <string name="brink_p15_privacy_no_tracking">Χωρίς παρακολούθηση μεταξύ εφαρμογών</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Το Brink δεν σε παρακολουθεί σε εφαρμογές ή ιστότοπους άλλων εταιρειών.</string>
+</resources>

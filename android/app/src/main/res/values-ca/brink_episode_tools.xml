@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Trieu el fragment de transcripció</string>
+    <string name="brink_use_passage">Utilitzeu la selecció</string>
+    <string name="brink_passage_missing">No hi ha transcripció cronometrada a prop d\'aquest marcador. Obriu la transcripció de l\'episodi o introduïu la cita manualment.</string>
+    <string name="brink_metered_paused">La reproducció s\'ha aturat a les dades mesurades</string>
+    <string name="brink_play_linked_clip">Reprodueix el clip · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Специальные возможности</string>
+    <string name="brink_a11y_high_contrast">Увеличить контрастность</string>
+    <string name="brink_a11y_high_contrast_help">Сделать текст и границы более четкими. Использовать максимальный контраст для расшифровок.</string>
+    <string name="brink_a11y_bold_text">Жирный текст</string>
+    <string name="brink_a11y_bold_text_help">Использовать более толстые шрифты для заголовков, меток и текста.</string>
+    <string name="brink_a11y_manual_transcript">Ручная прокрутка расшифровок</string>
+    <string name="brink_a11y_manual_transcript_help">Сохраняйте место во время прослушивания. Выберите «Следить за воспроизведением», чтобы прокрутка возобновилась автоматически.</string>
+    <string name="brink_a11y_extended_undo">Больше времени на отмену</string>
+    <string name="brink_a11y_extended_undo_help">Сохранять возможность отмены в течение как минимум 30 секунд.</string>
+    <string name="brink_a11y_system">Настройки доступности Android</string>
+    <string name="brink_a11y_system_help">Настройка размера шрифта, зума, скринридеров и других параметров.</string>
+    <string name="brink_a11y_time">%1$s из %2$s</string>
+</resources>

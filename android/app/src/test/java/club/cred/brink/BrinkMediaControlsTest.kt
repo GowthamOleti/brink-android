@@ -48,6 +48,36 @@ class BrinkMediaControlsTest {
         assertEquals(1f, BrinkMediaButtonPolicy.nextSpeed(3f))
     }
 
+    @Test fun threeSwipeActionsFitTheRevealedAreaEvenAtFractionalDensity() {
+        for (width in listOf(720f, 993f, 1080f, 2100f)) {
+            val open = -BrinkSwipeTrayPolicy.anchors(width, 220.5f, 0, 3).getValue(BrinkSwipeTray.EndOpen)
+            val occupied = 3 * BrinkSwipeTrayPolicy.actionWidth(width, 220.5f, 3)
+            assertEquals(open, occupied.toFloat(), 3f)
+        }
+    }
+
+    @Test fun swipeActionsNeverExtendUnderTheRowAtRest() {
+        for (density in listOf(1f, 1.5f, 2.625f, 3f, 3.375f)) {
+            for (widthDp in 288..880 step 7) for (count in 1..3) {
+                val width = widthDp * density
+                val preferred = 84f * density
+                val anchors = BrinkSwipeTrayPolicy.anchors(width, preferred, count, count)
+                val button = BrinkSwipeTrayPolicy.actionWidth(width, preferred, count)
+                val exposed = anchors.getValue(BrinkSwipeTray.StartOpen)
+                assertEquals(exposed, -anchors.getValue(BrinkSwipeTray.EndOpen), 0f)
+                assertTrue(button * count <= exposed)
+                assertTrue(exposed - button * count < count)
+                assertTrue(button >= 48f * density)
+            }
+        }
+    }
+
+    @Test fun swipeLabelsAdaptToNarrowRowsAndLargeType() {
+        assertTrue(BrinkSwipeTrayPolicy.fitsLabels(76f, 1f))
+        assertFalse(BrinkSwipeTrayPolicy.fitsLabels(57f, 1f))
+        assertFalse(BrinkSwipeTrayPolicy.fitsLabels(76f, 1.5f))
+    }
+
     @Test fun swipeTrayAnchorsOpenToButtonsAndCommitAtFullWidth() {
         val anchors = BrinkSwipeTrayPolicy.anchors(1000f, 200f, leading = 2, trailing = 1)
         assertEquals(0f, anchors.getValue(BrinkSwipeTray.Closed))
@@ -58,6 +88,10 @@ class BrinkMediaControlsTest {
         assertEquals(360f, BrinkSwipeTrayPolicy.anchors(600f, 200f, 2, 0).getValue(BrinkSwipeTray.StartOpen)) // never past 60%
         assertFalse(BrinkSwipeTrayPolicy.anchors(600f, 200f, 0, 0).containsKey(BrinkSwipeTray.EndOpen))
         assertEquals(setOf(BrinkSwipeTray.Closed), BrinkSwipeTrayPolicy.anchors(0f, 200f, 2, 2).keys)
+        val noLeadingFull = BrinkSwipeTrayPolicy.anchors(1000f, 200f, leading = 1, trailing = 2, leadingFull = false)
+        assertTrue(noLeadingFull.containsKey(BrinkSwipeTray.StartOpen))
+        assertFalse(noLeadingFull.containsKey(BrinkSwipeTray.StartCommit))
+        assertTrue(noLeadingFull.containsKey(BrinkSwipeTray.EndCommit))
     }
 
     @Test fun batchTwoSettingsSurviveBackupAndRejectInvalidLists() {

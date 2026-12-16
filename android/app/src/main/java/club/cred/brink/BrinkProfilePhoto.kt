@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.graphics.createBitmap
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -9,7 +11,7 @@ import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Rect
-import android.media.ExifInterface
+import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import android.os.Build
 import org.json.JSONObject
@@ -48,7 +50,7 @@ internal object BrinkProfilePhoto {
         val side = minOf(SIDE, cropSize)
         val left = (source.width - cropSize) / 2
         val top = (source.height - cropSize) / 2
-        val photo = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val photo = createBitmap(side, side)
         try {
             Canvas(photo).apply {
                 drawColor(Color.WHITE)

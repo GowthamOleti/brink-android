@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arhiveeri kõik kuulatud episoodid saate %1$s salvestatud kataloogis. Võrguühenduseta koopiad ja ootel järjekorrakirjed eemaldatakse. Praegune episood, meeldimised, järjehoidjad ja kuulamisajalugu säilivad.</string>
     <string name="brink_ui_archive_selected_d70bea">Arhiveeri valitud</string>
     <string name="brink_ui_archived_eddc81">Arhiveeritud</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Piirini jõudes võib „Esita järgmisena“ asendada sama värskenduse „Esita hiljem“ väljaande. Juba järjekorras Järgmisena olevad episoodid jäävad alles.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Limiidi täitumisel võib Mängi järgmisena asendada sama värskenduse Mängi viimasena osa. Osad, mis on juba järjekorras, jäävad sinna.</string>
     <string name="brink_ui_audio_and_video_0b7345">Heli ja video</string>
     <string name="brink_ui_audio_only_bdba76">Ainult heli</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automaatsed allalaadimised on seadetes Seaded → Allalaadimised välja lülitatud; lülita need sisse, et see toimiks.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automaatse järjekorra seaded pole saadaval, kuni teegi laadimine või taastamine käib.</string>
     <string name="brink_ui_available_offline_3e5798">Saadaval võrguühenduseta</string>
-    <string name="brink_ui_best_day_16161d">Parim päev: %1$s</string>
     <string name="brink_ui_black_b406fb">Must</string>
     <string name="brink_ui_bookmark_441da1">Järjehoidja</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Järjehoidja praegusele kohale</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultuur ja kunst</string>
     <string name="brink_ui_current_folder_5aeab2">Praegune kaust</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Vaheta taasesituse kiirust</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Päevane kuulamine viimase 30 päeva jooksul</string>
     <string name="brink_ui_dark_ae1ef0">Tume</string>
     <string name="brink_ui_date_followed_462d1d">Jälgimise kuupäev</string>
     <string name="brink_ui_days_listened_817604">Kuulamispäevi</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Peidetud saated</string>
     <string name="brink_ui_hide_transcript_53025e">Peida ärakiri</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideed ja intervjuud</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s kokku</string>
     <string name="brink_ui_in_up_next_102205">Järgmisena</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Järgmisena. Eemalda järjekorrast Järgmisena</string>
-    <string name="brink_ui_inactive_episodes_010081">Mitteaktiivsed episoodid</string>
     <string name="brink_ui_inbox_options_2cfaa5">Postkasti valikud</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Hõlmab kõiki jälgitavaid saateid</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro ja outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Esitus peatus · uuesti proovimiseks puuduta esitust</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Kuulatud episoodid on jaotises Lõpetatud.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Kuulatud episoodid on jaotises Lõpetatud, arhiveeritud jaotises Arhiveeritud.</string>
-    <string name="brink_ui_played_episodes_fcf595">Kuulatud episoodid</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Mängija ja minimängija</string>
     <string name="brink_ui_playing_298c39">Mängib</string>
     <string name="brink_ui_playing_now_885700">Mängib praegu</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Enne peatükki 1 · %1$d peatükk</item>
         <item quantity="other">Enne peatükki 1 · %1$d peatükki</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d päev kuulatud · parim päev %2$s</item>
-        <item quantity="other">%1$d päeva kuulatud · parim päev %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Kustuta %1$d allalaadimine · %2$s</item>
         <item quantity="other">Kustuta %1$d allalaadimist · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Salvesta saate %2$s uusim %1$d kuulamata episood võrguühenduseta kuulamiseks. Allalaadimised järgivad sinu mobiilse andmeside seadet.</item>
         <item quantity="other">Salvesta saate %2$s uusimad %1$d kuulamata episoodi võrguühenduseta kuulamiseks. Allalaadimised järgivad sinu mobiilse andmeside seadet.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Vali esimesed %1$d</item>
-        <item quantity="other">Vali esimesed %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Kuvatakse esimesed %1$d %2$d episoodist.</item>

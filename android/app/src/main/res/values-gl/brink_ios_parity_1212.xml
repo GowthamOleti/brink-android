@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Mesturar sempre A continuación está activado. O seguinte episodio escóllese ao chou.</string>
+    <string name="brink_p12_after_up_next_list">Despois de A continuación: continuar a lista que comezaches</string>
+    <string name="brink_p12_after_up_next_show">Despois de A continuación: reprodución automática deste programa se está dispoñible</string>
+    <string name="brink_p12_after_up_next_stops">Despois de A continuación: a reprodución detense</string>
+    <string name="brink_p12_up_next_settings">Configuración de A continuación</string>
+    <string name="brink_p12_shuffle_order_once">Mesturar a orde unha vez</string>
+    <string name="brink_p12_auto_added">Engadido automaticamente</string>
+    <string name="brink_p12_manually_queued">Engadido manualmente</string>
+    <string name="brink_p12_not_downloaded">Non descargado</string>
+    <string name="brink_p12_playlist_save_limit">Garda ata 1000 episodios nunha lista de reprodución.</string>
+    <string name="brink_p12_unliked">Xa non che gusta</string>
+    <string name="brink_p12_manage_playlists">Xestionar listas de reprodución</string>
+    <string name="brink_p12_manage_playlists_hint">Toca unha lista de reprodución para engadir este episodio. Toca unha lista marcada para quitalo.</string>
+    <string name="brink_p12_removed_from_playlist">Quitado de %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Non se gardou ningún cambio. Comproba que o episodio estea dispoñible e que a lista de reprodución teña espazo.</string>
+    <string name="brink_p12_playlist_play_title">Como se debe reproducir esta lista?</string>
+    <string name="brink_p12_playlist_play_body">Reproducir a continuación e Reproducir ao final só engaden os episodios que faltan e manteñen a túa cola actual. Substituír inicia a reprodución agora e quita %1$s. A túa cola anterior gárdase no historial de A continuación.</string>
+    <string name="brink_p12_replace_and_play">Substituír A continuación e reproducir</string>
+    <string name="brink_p12_playlist_type">Tipo de lista de reprodución</string>
+    <string name="brink_p12_playlist_type_manual">Manual</string>
+    <string name="brink_p12_playlist_type_smart">Intelixente</string>
+    <string name="brink_p12_smart_rule_guide">Escolle unha regra para engadir automaticamente os episodios que coincidan.</string>
+    <string name="brink_p12_smart_footer">Os episodios que coinciden aparecen automaticamente.</string>
+    <string name="brink_p12_manual_footer">Escolle ti os episodios desde o menú de calquera episodio.</string>
+    <string name="brink_p12_create_smart_playlist">Crear lista intelixente</string>
+    <string name="brink_p12_filters_daily_limit">Filtros e límite diario</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtros personalizados e límite diario</string>
+    <string name="brink_p12_auto_add_front">Os episodios novos van ao principio de A continuación.</string>
+    <string name="brink_p12_auto_add_end">Os episodios novos van ao final de A continuación.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ao activalo comézase polo episodio dispoñible máis recente e despois engádense as estreas futuras.</string>
+    <string name="brink_p12_episode_filters">Filtros de episodios</string>
+    <string name="brink_p12_any_length">Calquera duración</string>
+    <string name="brink_p12_unknown_length_passes">Os episodios de duración descoñecida pasan os filtros de duración.</string>
+    <string name="brink_p12_minimum_length">Duración mínima</string>
+    <string name="brink_p12_maximum_length">Duración máxima</string>
+    <string name="brink_p12_episode_title">Título do episodio</string>
+    <string name="brink_p12_title_includes">O título inclúe</string>
+    <string name="brink_p12_title_excludes">O título exclúe</string>
+    <string name="brink_p12_any_of_these_words">Calquera destas palabras</string>
+    <string name="brink_p12_none_of_these_words">Ningunha destas palabras</string>
+    <string name="brink_p12_daily_queue_limit">Límite diario da cola</string>
+    <string name="brink_p12_daily_limit_footer">Conta as incorporacións automáticas deste programa neste dispositivo. Reproducir ou quitar un episodio non libera ningún oco. Restablécese á medianoite.</string>
+    <string name="brink_p12_filters_future_only">Os cambios aplícanse ás estreas futuras. Os episodios xa omitidos non se volverán engadir.</string>
+    <string name="brink_p12_reset_filters">Restablecer filtros</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d ao día</item>
+        <item quantity="other">%d ao día</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Descargado automaticamente</string>
+    <string name="brink_p12_download_settings">Configuración de descargas</string>
+    <string name="brink_p12_library_search_catalog">Busca as mesmas palabras no catálogo de podcasts.</string>
+    <string name="brink_p12_search_all_podcasts">Buscar en todos os podcasts</string>
+    <string name="brink_p12_search_your_library">Buscar na túa biblioteca</string>
+    <string name="brink_p12_following_status">Seguindo. %1$s</string>
+    <string name="brink_p12_alerts_on">As alertas de episodios novos están activadas.</string>
+    <string name="brink_p12_alerts_off">As alertas de episodios novos están desactivadas.</string>
+    <string name="brink_p12_alerts_allow">Permite as notificacións para recibir alertas de episodios novos.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Temporizador configurado para %d minuto</item>
+        <item quantity="other">Temporizador configurado para %d minutos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Temporizador configurado para o final deste episodio</item>
+        <item quantity="other">Temporizador configurado para o final de %d episodios</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Temporizador configurado para o final deste capítulo</item>
+        <item quantity="other">Temporizador configurado para o final de %d capítulos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Temporizador ampliado %d minuto</item>
+        <item quantity="other">Temporizador ampliado %d minutos</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Temporizador desactivado</string>
+    <string name="brink_p12_now_playing_label">Reproducindo: %1$s, de %2$s</string>
+    <string name="brink_p12_open_full_player">abrir o reprodutor completo</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Movido á posición %1$d de %2$d</item>
+        <item quantity="other">Movido á posición %1$d de %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">de YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Máximo de episodios en A continuación</string>
+    <string name="brink_podcast_settings_archive_help">Arquivar inactivos conta o tempo desde que un episodio se reproduciu, descargou ou analizou por última vez. Conservar os últimos arquiva os episodios máis antigos por riba dese número, pero mantén o episodio actual, A continuación e os marcadores.</string>
+    <string name="brink_p12_sleep_set_this_episode">Temporizador configurado para o final deste episodio</string>
+    <string name="brink_p12_sleep_set_this_chapter">Temporizador configurado para o final deste capítulo</string>
+</resources>

@@ -13,11 +13,9 @@
     <string name="brink_ui2_topic_sports">Spor</string>
     <string name="brink_ui2_topic_entertainment">Eğlence</string>
     <string name="brink_ui2_topic_history">Geçmiş</string>
-    <string name="brink_playlist_new_smart">Yeni akıllı çalma listesi</string>
     <string name="brink_shortcut_no_downloads">Henüz indirilen bir şey yok</string>
     <string name="brink_search_liked">Beğenilen bölümlerde ara</string>
     <string name="brink_collection_liked_episodes">Beğenilen bölümler</string>
-    <string name="brink_bookmark_note_unsaved">Değişikliklerin kaydedilsin mi?</string>
     <string name="brink_bookmark_note_play_clip">Klibi oynat</string>
     <string name="brink_collection_cleanup">Temizle</string>
     <string name="brink_collection_play_all">Tümünü oynat</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">शैलियाँ</string>
+    <string name="brink_composer_search_genres">शैलियाँ खोजें</string>
+    <string name="brink_composer_edit">प्लेलिस्ट में बदलाव करें</string>
+    <string name="brink_composer_on">चालू</string>
+    <string name="brink_playlist_under_an_hour">1 घंटे से कम</string>
+</resources>

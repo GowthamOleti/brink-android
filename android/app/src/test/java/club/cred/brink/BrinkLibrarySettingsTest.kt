@@ -36,12 +36,15 @@ class BrinkLibrarySettingsTest {
         val filtered = BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(value)) { it == "a" }
         assertEquals(listOf("a"), filtered.customOrder)
         assertEquals(BrinkLibrarySettings(), BrinkLibrarySettingsCodec.decode(JSONObject()))
+        val initialized = value.copy(playlistStartersInitialized = true)
+        assertEquals(initialized, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(initialized)))
         fun rejects(key: String, raw: Any) = assertTrue(key, runCatching { BrinkLibrarySettingsCodec.decode(JSONObject().put(key, raw)) }.isFailure)
         rejects("layout", "Huge")
         rejects("presentation", "Unknown")
         rejects("bottomPlayerStyle", "Unknown")
         rejects("region", "USA")
         rejects("showArchived", "yes")
+        rejects("playlistStartersInitialized", "yes")
         rejects("customOrder", "a,b")
         rejects("episodeArtwork", JSONArray().put("Everywhere"))
         rejects("followedAt", JSONObject().put("a", -1))
@@ -106,6 +109,19 @@ class BrinkLibrarySettingsTest {
         assertEquals(hidden.copy(showFeaturedEpisodes = true), BrinkInboxSettingsCodec.decode(encoded))
     }
 
+    @Test fun inboxDailyLimitKeepsExplicitUnlimitedAndDefaultsOldBackupsToThree() {
+        // iPhone 12-13 default is no limit; settings saved before then (they always carry a grouping) keep 3.
+        assertEquals(BrinkInboxDailyLimit.Unlimited, BrinkInboxSettingsCodec.decode(JSONObject()).dailyReleaseLimit)
+        assertEquals(BrinkInboxDailyLimit.Three, BrinkInboxSettingsCodec.decode(JSONObject().put("grouping", "Day")).dailyReleaseLimit)
+        val noLimit = BrinkInboxSettings(dailyReleaseLimit = BrinkInboxDailyLimit.Unlimited)
+        assertEquals(noLimit, BrinkInboxSettingsCodec.decode(BrinkInboxSettingsCodec.encode(noLimit)))
+        for (invalid in listOf(-1, 4, 2.5, "3", JSONObject.NULL)) {
+            assertThrows(IllegalArgumentException::class.java) {
+                BrinkInboxSettingsCodec.decode(JSONObject().put("dailyReleaseLimit", invalid))
+            }
+        }
+    }
+
     @Test fun showBookmarkSortIsIndependentPortableAndAdditiveForExistingBackups() {
         val settings = BrinkLibrarySettings(bookmarkSortLibrary = BrinkBookmarkSort.Oldest,
             bookmarkSortEpisode = BrinkBookmarkSort.Timestamp, bookmarkSortShow = BrinkBookmarkSort.Newest)
@@ -125,7 +141,12 @@ class BrinkLibrarySettingsTest {
         assertEquals("", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, facts))
         assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Off, facts))
         assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, facts.copy(newestUnplayed = false)))
-        assertEquals("99+", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, facts.copy(unplayed = 150)))
+        assertEquals("99+", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, facts.copy(unplayed = 150, recentUnplayed = 150)))
+        // iPhone: the count covers the Inbox window; the latest dot reads NEW within a week of release.
+        val windowed = BrinkLibraryPolicy.facts(sequenceOf("old" to 10L, "new" to 1_000L), emptySet(), emptySet(), emptyMap(), emptyMap(), recentSince = 500L)
+        assertEquals("1", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, windowed))
+        assertEquals(BrinkLibraryPolicy.NEW_BADGE, BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, windowed, now = 2_000L))
+        assertEquals("", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, windowed, now = 1_000L + 8 * 86_400_000L))
         assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Unfinished, facts))
         val resumes = listOf("new", "old").associateWith { ListeningEntry(it, 200, 200, 100) }
         val started = BrinkLibraryPolicy.facts(s, setOf("old"), emptySet(), emptyMap(), resumes)

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">همهٔ قسمت‌های پخش‌شدهٔ فهرست ذخیره‌شدهٔ %1$s بایگانی می‌شوند. نسخه‌های آفلاین و ورودی‌های در انتظار صف حذف می‌شوند. قسمت فعلی، پسندیده‌ها، نشانک‌ها و تاریخچهٔ شنیدن حفظ می‌شوند.</string>
     <string name="brink_ui_archive_selected_d70bea">بایگانی موارد انتخاب‌شده</string>
     <string name="brink_ui_archived_eddc81">بایگانی‌شده</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">در صورت رسیدن به حد مجاز، «پخش بعدی» می‌تواند انتشار «پخش بعداً» همان به‌روزرسانی را جایگزین کند. قسمت‌هایی که از قبل در صف پخش هستند در صف می‌مانند.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">در رسیدن به سقف، «پخش در نوبت بعد» می‌تواند جای یک انتشار «پخش در نوبت آخر» از همان به‌روزرسانی را بگیرد. قسمت‌هایی که از قبل در صف پخش هستند در صف می‌مانند.</string>
     <string name="brink_ui_audio_and_video_0b7345">صدا و ویدیو</string>
     <string name="brink_ui_audio_only_bdba76">فقط صدا</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">بارگیری خودکار در تنظیمات → دانلودها خاموش است؛ برای کار کردن این مورد آن را روشن کنید.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">هنگام بارگیری یا بازیابی کتابخانه، تنظیمات صف خودکار در دسترس نیست.</string>
     <string name="brink_ui_available_offline_3e5798">در دسترس به‌صورت آفلاین</string>
-    <string name="brink_ui_best_day_16161d">بهترین روز %1$s</string>
     <string name="brink_ui_black_b406fb">سیاه</string>
     <string name="brink_ui_bookmark_441da1">نشانک</string>
     <string name="brink_ui_bookmark_current_position_1a8553">نشانک‌گذاری موقعیت فعلی</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">فرهنگ و هنر</string>
     <string name="brink_ui_current_folder_5aeab2">پوشهٔ فعلی</string>
     <string name="brink_ui_cycle_playback_speed_0405db">تغییر سرعت پخش</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">شنیدن روزانه در ۳۰ روز گذشته</string>
     <string name="brink_ui_dark_ae1ef0">تیره</string>
     <string name="brink_ui_date_followed_462d1d">تاریخ دنبال کردن</string>
     <string name="brink_ui_days_listened_817604">روزهای شنیدن</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">برنامه‌های پنهان</string>
     <string name="brink_ui_hide_transcript_53025e">پنهان کردن رونوشت</string>
     <string name="brink_ui_ideas_interviews_6a9add">ایده‌ها و گفت‌وگوها</string>
-    <string name="brink_ui_in_total_9fdc22">در مجموع %1$s</string>
     <string name="brink_ui_in_up_next_102205">در صف پخش</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">در صف پخش. حذف از صف پخش</string>
-    <string name="brink_ui_inactive_episodes_010081">قسمت‌های غیرفعال</string>
     <string name="brink_ui_inbox_options_2cfaa5">گزینه‌های صندوق ورودی</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">شامل همهٔ برنامه‌های دنبال‌شده</string>
     <string name="brink_ui_intro_and_outro_32444e">شروع و پایان</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">پخش متوقف شد · برای تلاش دوباره، پخش را بزنید</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">قسمت‌های پخش‌شده در «تکمیل‌شده» هستند.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">قسمت‌های پخش‌شده در «تکمیل‌شده» و قسمت‌های بایگانی‌شده در «بایگانی‌شده» هستند.</string>
-    <string name="brink_ui_played_episodes_fcf595">قسمت‌های پخش‌شده</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">پخش‌کننده و پخش‌کنندهٔ کوچک</string>
     <string name="brink_ui_playing_298c39">در حال پخش</string>
     <string name="brink_ui_playing_now_885700">اکنون در حال پخش</string>
@@ -355,10 +350,6 @@
         <item quantity="one">قبل از فصل ۱ · %1$d فصل</item>
         <item quantity="other">قبل از فصل ۱ · %1$d فصل</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d روز شنیده شد · بهترین روز %2$s</item>
-        <item quantity="other">%1$d روز شنیده شد · بهترین روز %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">حذف %1$d دانلود · %2$s</item>
         <item quantity="other">حذف %1$d دانلود · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">جدیدترین %1$d قسمت پخش‌نشدهٔ %2$s را برای شنیدن آفلاین ذخیره کنید. دانلودها از تنظیم داده‌های تلفن همراه پیروی می‌کنند.</item>
         <item quantity="other">جدیدترین %1$d قسمت پخش‌نشدهٔ %2$s را برای شنیدن آفلاین ذخیره کنید. دانلودها از تنظیم داده‌های تلفن همراه پیروی می‌کنند.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">انتخاب %1$d مورد اول</item>
-        <item quantity="other">انتخاب %1$d مورد اول</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">نمایش %1$d مورد اول از %2$d قسمت.</item>

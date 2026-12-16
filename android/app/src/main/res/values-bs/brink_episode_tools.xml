@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Odaberite odlomak transkripta</string>
+    <string name="brink_use_passage">Koristite selekciju</string>
+    <string name="brink_passage_missing">Nema tempiranih transkripta u blizini ove oznake. Otvorite transkript epizode ili ručno unesite citat.</string>
+    <string name="brink_metered_paused">Reprodukcija je pauzirana za mjerene podatke</string>
+    <string name="brink_play_linked_clip">Pusti isječak · %1$s–%2$s</string>
+</resources>

@@ -11,6 +11,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import club.cred.brink.BrinkSpacing
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -26,8 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.annotation.StringRes
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -53,6 +59,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.NumberFormat
 
 /**
  * Parked-only settings for the Automotive OS build, opened from the media center's settings
@@ -68,6 +75,9 @@ class BrinkCarSettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            club.cred.brink.BrinkGoogleSyncRenewal.renewIfDue(this@BrinkCarSettingsActivity)
+        } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { BrinkGoogleSync.observe(application, model) } }
         setContent {
             BrinkGoogleAuthorizationHost()
@@ -82,8 +92,9 @@ class BrinkCarSettingsActivity : ComponentActivity() {
     }
 }
 
-internal enum class CarSection(val label: String) {
-    Add("Add podcasts"), Library("Your podcasts"), Sync("Library sync"), Playback("Playback"), Downloads("Downloads"), About("About")
+internal enum class CarSection(@StringRes val label: Int) {
+    Add(R.string.brink_ui2_car_add_podcasts), Library(R.string.brink_library_your_podcasts), Sync(R.string.brink_car_section_sync),
+    Playback(R.string.brink_ui_playback_2db1db), Downloads(R.string.brink_ui_downloads_d5fdc1), About(R.string.brink_ui_about_4efca0)
 }
 
 /** Car touch targets: Automotive design guidance asks for at least 76dp. */
@@ -111,7 +122,7 @@ internal fun CarSettings(model: BrinkViewModel, state: BrinkState) {
                                     .background(if (selected) accent else MaterialTheme.colorScheme.surfaceContainer)
                                     .selectable(selected, role = Role.Tab) { section = entry; showMenu = false }
                                     .padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {
-                                    Text(entry.label, style = MaterialTheme.typography.titleLargeEmphasized,
+                                    Text(stringResource(entry.label), style = MaterialTheme.typography.titleLargeEmphasized,
                                         color = if (selected) onAccent else MaterialTheme.colorScheme.onSurface)
                                 }
                             }
@@ -123,11 +134,11 @@ internal fun CarSettings(model: BrinkViewModel, state: BrinkState) {
                 if (!wide) TextButton(onClick = { showMenu = true }, modifier = Modifier.heightIn(min = 76.dp)) {
                     Text(stringResource(R.string.brink_car_settings_label), style = MaterialTheme.typography.titleMedium)
                 }
-                Text(section.label, style = MaterialTheme.typography.headlineMediumEmphasized)
+                Text(stringResource(section.label), style = MaterialTheme.typography.headlineMediumEmphasized)
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (!state.loaded && !state.loadFailed) CircularProgressIndicator(Modifier.align(Alignment.Center))
-                    else if (state.restoring) CarMessage("Restoring your library…")
-                    else if (state.loadFailed) CarMessage("Your library could not be opened. Close settings and try again.")
+                    else if (state.restoring) CarMessage(stringResource(R.string.brink_ui_restoring_your_library_3400af))
+                    else if (state.loadFailed) CarMessage(stringResource(R.string.brink_car_library_load_failed))
                     else when (section) {
                         CarSection.Add -> AddPodcasts(model, state)
                         CarSection.Library -> YourPodcasts(model, state)
@@ -161,7 +172,9 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
     var query by rememberSaveable { mutableStateOf("") }
     var importOpen by rememberSaveable { mutableStateOf(false) }
     var importLink by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(Unit) { if (query.isBlank()) model.loadDiscover() }
+    LaunchedEffect(Unit) {
+        if (query.trim().length < 2) model.loadDiscover() else model.searchRemote(query, immediate = true)
+    }
     DisposableEffect(Unit) { onDispose { model.stopSearch() } }
     val showingSearch = query.trim().length >= 2
     val rows = if (showingSearch) state.searchShows else state.discoveryShows
@@ -203,8 +216,13 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        OutlinedTextField(query, { query = it; model.searchRemote(it) }, Modifier.fillMaxWidth(),
-            label = { Text("Search podcasts") }, singleLine = true, textStyle = MaterialTheme.typography.titleLarge,
+        OutlinedTextField(query, { query = it; model.searchRemote(it); if (it.trim().length < 2) model.loadDiscover() }, Modifier.fillMaxWidth(),
+            trailingIcon = if (query.isEmpty()) null else ({
+                TextButton(onClick = { query = ""; model.searchRemote(""); model.loadDiscover() }) {
+                    Text(stringResource(R.string.brink_ui_clear_83b12c))
+                }
+            }),
+            label = { Text(stringResource(R.string.brink_onboarding_search)) }, singleLine = true, textStyle = MaterialTheme.typography.titleLarge,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { model.searchRemote(query, immediate = true) }))
         val error = if (showingSearch) state.searchError else state.discoveryError
@@ -212,9 +230,22 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
         when {
             busy && rows.isEmpty() -> CircularProgressIndicator()
             error != null && rows.isEmpty() -> CarMessage(stringResource(error))
-            rows.isEmpty() -> CarMessage(if (showingSearch) "No podcasts match \"${query.trim()}\"." else "Search for a podcast to follow.")
+            rows.isEmpty() -> CarMessage(if (showingSearch) stringResource(R.string.brink_car_search_no_results, query.trim())
+                else stringResource(R.string.brink_car_search_prompt))
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!showingSearch) item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    items(listOf(R.string.brink_ui_news_34c808, R.string.brink_ui_comedy_11381a,
+                        R.string.brink_ui_science_d2d066, R.string.brink_ui2_topic_sports, R.string.brink_ui_business_d6663d,
+                        R.string.brink_ui_technology_d018b0, R.string.brink_ui_true_crime_7a3f06)) { res ->
+                        val topic = stringResource(res)
+                        SuggestionChip(onClick = { query = topic; model.searchRemote(topic, immediate = true) },
+                            label = { Text(topic, style = MaterialTheme.typography.titleMedium) },
+                            modifier = Modifier.heightIn(min = CarRow))
+                    }
+                }
+            }
             if (!showingSearch) item {
                 FilledTonalButton(onClick = { importOpen = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)) {
                     Text(stringResource(R.string.brink_car_import_podcasts), style = MaterialTheme.typography.titleMedium)
@@ -233,12 +264,12 @@ private fun YourPodcasts(model: BrinkViewModel, state: BrinkState) {
     val followed = remember(state.shows, state.followed) { state.shows.filter { it.id in state.followed }.sortedBy { it.title.lowercase() } }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("${followed.size} followed", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(pluralStringResource(R.plurals.brink_msg_followed_podcasts_f6c5a5, followed.size, followed.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             FilledTonalButton(onClick = { model.refreshLibrary() }, enabled = !state.refreshing, modifier = Modifier.heightIn(min = CarRow)) {
-                Text(if (state.refreshing) "Refreshing…" else "Refresh episodes", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(if (state.refreshing) R.string.brink_ui_refreshing_961411 else R.string.brink_car_refresh_episodes), style = MaterialTheme.typography.titleMedium)
             }
         }
-        if (followed.isEmpty()) CarMessage("You aren't following any podcasts yet. Add some, then browse them from the media screen.")
+        if (followed.isEmpty()) CarMessage(stringResource(R.string.brink_car_library_empty))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(followed, key = { it.id }) { show -> ShowRow(show, followed = true, onToggle = { model.follow(show.id) }) }
         }
@@ -257,8 +288,8 @@ private fun ShowRow(show: Show, followed: Boolean, onToggle: () -> Unit) {
             if (show.publisher.isNotBlank()) Text(show.publisher, style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (followed) OutlinedButton(onClick = onToggle, modifier = Modifier.heightIn(min = 76.dp)) { Text("Unfollow", style = MaterialTheme.typography.titleMedium) }
-        else Button(onClick = onToggle, modifier = Modifier.heightIn(min = 76.dp)) { Text("Follow", style = MaterialTheme.typography.titleMedium) }
+        if (followed) OutlinedButton(onClick = onToggle, modifier = Modifier.heightIn(min = 76.dp)) { Text(stringResource(R.string.brink_ui_unfollow_e3a6fe), style = MaterialTheme.typography.titleMedium) }
+        else Button(onClick = onToggle, modifier = Modifier.heightIn(min = 76.dp)) { Text(stringResource(R.string.brink_ui_follow_641d1e), style = MaterialTheme.typography.titleMedium) }
     }
 }
 
@@ -298,13 +329,18 @@ private fun PlaybackOptions(model: BrinkViewModel, state: BrinkState) {
     val settings = state.playbackSettings
     val skips = listOf(10, 15, 30, 45, 60)
     val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
+    val resources = LocalResources.current
+    val locale = LocalConfiguration.current.locales[0]
+    val speedFormat = remember(locale) { NumberFormat.getNumberInstance(locale).apply { minimumFractionDigits = 0; maximumFractionDigits = 1 } }
+    val secondsLabel: (Int) -> String = { resources.getString(R.string.brink_playback_seconds, it) }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        item { ChoiceRow("Skip back", skips, settings.skipBackSeconds, { "${it}s" }) { value -> model.updatePlaybackSettings { it.copy(skipBackSeconds = value) } } }
-        item { ChoiceRow("Skip forward", skips, settings.skipForwardSeconds, { "${it}s" }) { value -> model.updatePlaybackSettings { it.copy(skipForwardSeconds = value) } } }
-        item { ChoiceRow("Speed", listOf(.8f, 1f, 1.2f, 1.5f, 2f), settings.speed, { "${it}×".replace(".0×", "×") }) { value -> model.updatePlaybackSettings { it.copy(speed = value) } } }
-        item { SwitchRow("Trim silence", "Shortens pauses in speech", settings.trimMode != BrinkTrimMode.Off) { model.skipSilence(it) } }
-        item { SwitchRow("Volume boost", "Louder voices over road noise", settings.volumeBoost) { model.volumeBoost(it) } }
-        item { SwitchRow("Show played episodes", "Include played episodes when browsing a podcast", state.librarySettings.carShowPlayed) { shown ->
+        item { ChoiceRow(stringResource(R.string.brink_ui_skip_back_2876c1), skips, settings.skipBackSeconds, secondsLabel) { value -> model.updatePlaybackSettings { it.copy(skipBackSeconds = value) } } }
+        item { ChoiceRow(stringResource(R.string.brink_ui_skip_forward_328404), skips, settings.skipForwardSeconds, secondsLabel) { value -> model.updatePlaybackSettings { it.copy(skipForwardSeconds = value) } } }
+        item { ChoiceRow(stringResource(R.string.brink_car_speed), listOf(.8f, 1f, 1.2f, 1.5f, 2f), settings.speed,
+            { resources.getString(R.string.brink_car_speed_value, speedFormat.format(it)) }) { value -> model.updatePlaybackSettings { it.copy(speed = value) } } }
+        item { SwitchRow(stringResource(R.string.brink_ui_trim_silence_f521df), stringResource(R.string.brink_car_trim_silence_detail), settings.trimMode != BrinkTrimMode.Off) { model.skipSilence(it) } }
+        item { SwitchRow(stringResource(R.string.brink_car_volume_boost), stringResource(R.string.brink_car_volume_boost_detail), settings.volumeBoost) { model.volumeBoost(it) } }
+        item { SwitchRow(stringResource(R.string.brink_car_show_played), stringResource(R.string.brink_car_show_played_detail), state.librarySettings.carShowPlayed) { shown ->
             model.updateLibrarySettings { it.copy(carShowPlayed = shown) }
         } }
         if (!networkAllowed) item {
@@ -318,15 +354,18 @@ private fun PlaybackOptions(model: BrinkViewModel, state: BrinkState) {
 @Composable
 private fun DownloadOptions(model: BrinkViewModel, state: BrinkState) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { SwitchRow("Download on mobile data", "Off keeps episode downloads to Wi-Fi", state.meteredDownloads) { model.meteredDownloads(it) } }
-        item { CarMessage("Downloaded episodes appear under Library → Downloads on the media screen and play without a connection.") }
+        item { SwitchRow(stringResource(R.string.brink_car_metered_downloads), stringResource(R.string.brink_car_metered_downloads_detail), state.meteredDownloads) { model.meteredDownloads(it) } }
+        item { CarMessage(stringResource(R.string.brink_car_downloads_note)) }
     }
 }
 
-private val carLicenses = listOf(
-    "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
-    "Google Sans Flex" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt",
-    "ZXing" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt")
+/** License titles; the library and font names are proper nouns and stay as written. */
+@Composable
+private fun carLicenses(): List<Pair<String, String>> = listOf(
+    stringResource(R.string.brink_car_notices) to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
+    "Google Sans Flex" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt",
+    stringResource(R.string.brink_car_library_notices, "Haze") to "licenses/haze/NOTICE.txt",
+    "ZXing" to "licenses/zxing/LICENSE.txt", stringResource(R.string.brink_car_library_notices, "ZXing") to "licenses/zxing/NOTICE.txt")
 
 /** Read-only notices. Unlike the phone screen there is no "Save a copy": cars have no document picker. */
 @Composable
@@ -344,23 +383,25 @@ private fun CarAbout() {
     if (document != null) {
         BackHandler { open = null }
         var text by remember(document) { mutableStateOf<String?>(null) }
+        val loadFailed = stringResource(R.string.brink_car_document_load_failed)
         LaunchedEffect(document) {
             text = try { withContext(Dispatchers.IO) { context.assets.open(document.second).bufferedReader().use { it.readText() } } }
-            catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { "This document could not be loaded." }
+            catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { loadFailed }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            item { OutlinedButton(onClick = { open = null }, modifier = Modifier.heightIn(min = 76.dp)) { Text("Back", style = MaterialTheme.typography.titleMedium) } }
+            item { OutlinedButton(onClick = { open = null }, modifier = Modifier.heightIn(min = 76.dp)) { Text(stringResource(R.string.brink_ui_back_76900f), style = MaterialTheme.typography.titleMedium) } }
             item { Text(document.first, style = MaterialTheme.typography.headlineSmall) }
             item { text?.let { Text(it, style = MaterialTheme.typography.bodyLarge, fontFamily = if (document.second.endsWith(".kt.txt")) FontFamily.Monospace else null) } ?: CircularProgressIndicator() }
         }
         return
     }
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
+    val licenses = carLicenses()
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item { Text("Brink for cars $version", style = MaterialTheme.typography.titleLarge) }
-        item { CarMessage("Listen as a guest or connect your Google account in Library sync.") }
-        item { Text("Open source licences", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp)) }
-        items(carLicenses + sources, key = { it.second }) { entry ->
+        item { Text(stringResource(R.string.brink_car_about_version, version), style = MaterialTheme.typography.titleLarge) }
+        item { CarMessage(stringResource(R.string.brink_car_about_guest)) }
+        item { Text(stringResource(R.string.brink_car_open_source_licences), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp)) }
+        items(licenses + sources, key = { it.second }) { entry ->
             Box(Modifier.fillMaxWidth().heightIn(min = CarRow).clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainer).clickable(role = Role.Button) { open = entry }
                 .padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {

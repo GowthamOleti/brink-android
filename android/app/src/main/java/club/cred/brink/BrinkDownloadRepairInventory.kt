@@ -1,5 +1,8 @@
 package club.cred.brink
 
+import androidx.core.database.sqlite.transaction
+import androidx.core.net.toUri
+
 import android.app.DownloadManager
 import android.content.ContentValues
 import android.content.Context
@@ -135,11 +138,9 @@ internal object BrinkDownloadRepairInventory {
                             if (path != null) chunk += path to row
                         }
                         active(checkActive)
-                        db.beginTransaction()
-                        try {
+                        db.transaction {
                             chunk.forEach { (path, row) -> insert(db, path, row) }
-                            db.setTransactionSuccessful()
-                        } finally { db.endTransaction() }
+                        }
                         if (cacheBytes(directory, null) > MAX_CACHE_BYTES) throw IOException("The download repair cache is full")
                         Thread.yield()
                     }
@@ -211,7 +212,7 @@ internal object BrinkDownloadRepairInventory {
     }
     private fun isActive(status: Int) = status == DownloadManager.STATUS_PENDING || status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PAUSED
     private fun candidatePath(roots: List<Pair<File, File>>, uri: String): String? {
-        val parsed = Uri.parse(uri)
+        val parsed = uri.toUri()
         if (parsed.scheme != "file" || !parsed.authority.isNullOrEmpty() || parsed.query != null || parsed.fragment != null) return null
         val path = parsed.path ?: return null
         val file = File(path)

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accesibilitate</string>
+    <string name="brink_a11y_high_contrast">Măriți contrastul</string>
+    <string name="brink_a11y_high_contrast_help">Faceți textul și chenarele mai clare. Utilizați contrastul maxim pentru transcrieri.</string>
+    <string name="brink_a11y_bold_text">Text în grăsimi</string>
+    <string name="brink_a11y_bold_text_help">Utilizați litere mai groase pentru titluri, etichete și text.</string>
+    <string name="brink_a11y_manual_transcript">Derulați manual transcrierile</string>
+    <string name="brink_a11y_manual_transcript_help">Păstrează-ți locul în timp ce asculți. Selectați Urmăriți redarea pentru a derula automat din nou.</string>
+    <string name="brink_a11y_extended_undo">Mai mult timp de anulat</string>
+    <string name="brink_a11y_extended_undo_help">Menține opțiunea de anulare disponibilă cel puțin 30 de secunde.</string>
+    <string name="brink_a11y_system">Setări de accesibilitate Android</string>
+    <string name="brink_a11y_system_help">Reglați dimensiunea textului, mărirea, cititoarele de ecran și alte setări.</string>
+    <string name="brink_a11y_time">%1$s din %2$s</string>
+</resources>

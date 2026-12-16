@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,6 +41,8 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
             settings.lockScreenArtwork, enabled) { value -> model.updatePlaybackSettings { it.copy(lockScreenArtwork = value) } }
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_hide_notification_when_paused_cd33a3), stringResource(R.string.brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2),
             settings.hideNotificationOnPause, enabled) { value -> model.updatePlaybackSettings { it.copy(hideNotificationOnPause = value) } }
+    }
+    BrinkSettingsSection(stringResource(R.string.brink_settings_alert_options), icon = BrinkSymbols.Notifications) {
         BrinkSettingsAction(stringResource(R.string.brink_ui_new_episode_actions_3444c8), settings.newEpisodeActions.joinToString(" · ") { brinkUiLabel(context, it.label) }.ifEmpty { stringResource(R.string.brink_ui_none_dc937b) },
             BrinkSymbols.NotificationsActive, enabled) { episodeSheet = true }
         BrinkSettingsAction(stringResource(R.string.brink_ui_sound_and_vibration_849ea0), stringResource(R.string.brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a), BrinkSymbols.VolumeUp, true) {
@@ -48,6 +51,8 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
                 .putExtra(Settings.EXTRA_CHANNEL_ID, BrinkShowUpdates.CHANNEL_ID)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
+    }
+    BrinkSettingsSection(stringResource(R.string.brink_settings_reminders), icon = BrinkSymbols.Schedule) {
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_daily_listening_reminder_30166c), stringResource(R.string.brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c),
             state.librarySettings.reminder.enabled, enabled) { value ->
             if (value && android.os.Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(context,
@@ -66,9 +71,10 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
             confirmButton = { TextButton(onClick = { model.updateLibrarySettings { it.copy(reminder = it.reminder.copy(hour = time.hour, minute = time.minute)) }; reminderTime = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
             dismissButton = { TextButton(onClick = { reminderTime = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
-    if (actionsSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_media_action_order_8d5fb9), { actionsSheet = false }) { _ ->
+    if (actionsSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_media_action_order_8d5fb9), { actionsSheet = false }, headerIcon = BrinkSymbols.Reorder) { _ ->
         item { Text(stringResource(R.string.brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81),
-            style = MaterialTheme.typography.bodyMedium) }
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = BrinkSpacing.space100).padding(bottom = BrinkSpacing.space200)) }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_order_6be090)) {
             val order = settings.mediaActions
             val all = order + BrinkMediaAction.entries.filterNot { it in order }
@@ -78,12 +84,9 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
                     supportingContent = if (action == BrinkMediaAction.Archive) ({ Text(stringResource(R.string.brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36)) }) else null,
                     trailingContent = { Row(verticalAlignment = Alignment.CenterVertically) {
                         if (included) {
-                            IconButton(onClick = { model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, -1)) } },
-                                enabled = enabled && order.indexOf(action) > 0,
-                                shapes = IconButtonDefaults.shapes()) { Icon(BrinkSymbols.KeyboardArrowUp, stringResource(R.string.brink_player_move_earlier, brinkUiLabel(action.label))) }
-                            IconButton(onClick = { model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, 1)) } },
-                                enabled = enabled && order.indexOf(action) < order.lastIndex,
-                                shapes = IconButtonDefaults.shapes()) { Icon(BrinkSymbols.KeyboardArrowDown, stringResource(R.string.brink_player_move_later, brinkUiLabel(action.label))) }
+                            BrinkSheetOrderButtons(brinkUiLabel(action.label), order.indexOf(action), order.lastIndex, enabled) { offset ->
+                                model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, offset)) }
+                            }
                         }
                         val showActionLabel = stringResource(R.string.brink_ui_show_e3f568, brinkUiLabel(action.label))
                         Switch(checked = included, enabled = enabled, onCheckedChange = { on ->
@@ -94,8 +97,9 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
             }
         } }
     }
-    if (episodeSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_new_episode_actions_3444c8), { episodeSheet = false }) { _ ->
-        item { Text(stringResource(R.string.brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d), style = MaterialTheme.typography.bodyMedium) }
+    if (episodeSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_new_episode_actions_3444c8), { episodeSheet = false }, headerIcon = BrinkSymbols.Notifications) { _ ->
+        item { Text(stringResource(R.string.brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = BrinkSpacing.space100).padding(bottom = BrinkSpacing.space200)) }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_actions_ff8059)) {
             val chosen = settings.newEpisodeActions
             BrinkNewEpisodeAction.entries.forEach { action ->

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">選取逐字稿片段</string>
+    <string name="brink_use_passage">使用所選內容</string>
+    <string name="brink_passage_missing">此書籤附近沒有附時間戳記的逐字稿。請先開啟本集逐字稿，或手動輸入引文。</string>
+    <string name="brink_metered_paused">目前使用計量付費網路，已暫停播放</string>
+    <string name="brink_play_linked_clip">播放片段 · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Nid yw cysoni llyfrgell Google ar gael yn yr adeilad hwn.</string>
+    <string name="brink_car_sync_description">Defnyddiwch yr un cyfrif Google ag ar eich ffôn i gysoni eich podlediadau, rhestri chwarae a chynnydd gwrando.</string>
+    <string name="brink_car_opml_link">Cyswllt HTTPS i ffeil OPML</string>
+    <string name="brink_car_section_sync">Cysoni llyfrgell</string>
+    <string name="brink_car_library_load_failed">Nid oedd modd agor eich llyfrgell. Caewch y gosodiadau a cheisiwch eto.</string>
+    <string name="brink_car_search_no_results">Does dim podlediadau yn cyfateb i \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Chwiliwch am bodlediad i ddilyn.</string>
+    <string name="brink_car_refresh_episodes">Adnewyddu penodau</string>
+    <string name="brink_car_library_empty">Nid ydych yn dilyn unrhyw bodlediadau eto. Ychwanegwch rai, yna porwch nhw o sgrin y cyfryngau.</string>
+    <string name="brink_car_speed">Cyflymder</string>
+    <string name="brink_car_trim_silence_detail">Yn byrhau seibiau mewn lleferydd</string>
+    <string name="brink_car_volume_boost">Hwb cyfaint</string>
+    <string name="brink_car_volume_boost_detail">Lleisiau uwch dros sŵn y ffordd</string>
+    <string name="brink_car_show_played">Dangos penodau a chwaraewyd</string>
+    <string name="brink_car_show_played_detail">Cynhwyswch benodau a chwaraewyd wrth bori podlediad</string>
+    <string name="brink_car_metered_downloads">Llwytho i lawr ar ddata symudol</string>
+    <string name="brink_car_metered_downloads_detail">Wedi\'i ddiffodd yn cadw lawrlwythiadau penodau i Wi-Fi</string>
+    <string name="brink_car_downloads_note">Mae penodau wedi\'u llwytho i lawr yn ymddangos o dan Llyfrgell → Lawrlwythiadau ar sgrin y cyfryngau a chwarae heb gysylltiad.</string>
+    <string name="brink_car_notices">Hysbysiadau</string>
+    <string name="brink_car_library_notices">%1$s hysbysiadau</string>
+    <string name="brink_car_document_load_failed">Nid oedd modd llwytho\'r ddogfen hon.</string>
+    <string name="brink_car_about_version">Dringo am geir %1$s</string>
+    <string name="brink_car_about_guest">Gwrandewch fel gwestai neu cysylltwch eich cyfrif Google yn Llyfrgell cysoni.</string>
+    <string name="brink_car_open_source_licences">Trwyddedau ffynhonnell agored</string>
+</resources>

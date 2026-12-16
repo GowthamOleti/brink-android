@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ແຈ້ງເຕືອນຕອນໃໝ່</string>
+    <string name="brink_p15_au_alerts">ແຈ້ງເຕືອນຕອນໃໝ່</string>
+    <string name="brink_p15_au_links_title">ຂີດຈຳກັດຕອນ ແລະ ລິ້ງ</string>
+    <string name="brink_p15_au_bedtime_not_now">ບໍ່ແມ່ນດຽວນີ້</string>
+    <string name="brink_p15_au_folder_restore">ຟື້ນຟູ</string>
+    <string name="brink_p15_ex_walk_1_title">ຍິນດີຕ້ອນຮັບສູ່ Brink</string>
+    <string name="brink_p15_ex_walk_3_title">ບົດ</string>
+    <string name="brink_p15_ex_walk_next">ຖັດໄປ</string>
+    <string name="brink_p15_ex_walk_done">ເລີ່ມຟັງ</string>
+    <string name="brink_p15_ex_walk_skip">ຂ້າມ</string>
+    <string name="brink_p15_ex_walk_page">ໜ້າ %1$d ຈາກ %2$d</string>
+    <string name="brink_p15_ex_tap_details">ລາຍລະອຽດຕອນ</string>
+    <string name="brink_p15_ex_tap_play">ຫຼິ້ນ</string>
+    <string name="brink_p15_ex_tap_download">ດາວໂຫຼດ</string>
+    <string name="brink_p15_ex_compact">ບັດຕອນແບບກະທັດຮັດ</string>
+    <string name="brink_p15_ex_preview">ເບິ່ງຕົວຢ່າງ</string>
+    <string name="brink_p15_ex_whats_new_unread">ໃໝ່</string>
+    <string name="brink_p15_ex_topic_home">ໜ້າຫຼັກ</string>
+    <string name="brink_p15_ex_topic_up_next">ຕໍ່ໄປ</string>
+    <string name="brink_p15_ex_topic_library">ຄັງ</string>
+    <string name="brink_p15_ex_topic_search">ຊອກຫາ</string>
+    <string name="brink_p15_ex_search_settings">ການຕັ້ງຄ່າ</string>
+    <string name="brink_p15_un_expanded">ຂະຫຍາຍແລ້ວ</string>
+    <string name="brink_p15_un_collapsed">ຫຍໍ້ແລ້ວ</string>
+    <string name="brink_p15_un_like">ມັກ</string>
+    <string name="brink_settings_reminders">ຟັງເຕືອນ</string>
+</resources>

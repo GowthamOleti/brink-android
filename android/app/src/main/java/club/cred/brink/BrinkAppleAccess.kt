@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -585,7 +587,7 @@ internal object BrinkAppleImportPolicy {
 
 internal fun verifiedBrinkAppleAuthorize(value: String, attemptId: String): Uri {
     require(Regex("brk_[A-Za-z0-9_-]{43}").matches(attemptId))
-    val uri = Uri.parse(value)
+    val uri = value.toUri()
     require(uri.scheme == "https" && uri.encodedAuthority == "appleid.apple.com" &&
         uri.encodedPath == "/auth/authorize" && uri.fragment == null &&
         uri.getQueryParameters("state") == listOf(attemptId))

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Žanrovi</string>
+    <string name="brink_composer_any_genre">Svi žanrovi</string>
+    <string name="brink_composer_search_genres">Pretraži žanrove</string>
+    <string name="brink_composer_edit">Uredi playlistu</string>
+    <string name="brink_composer_on">Uključeno</string>
+    <string name="brink_playlist_under_an_hour">Kraće od 1 sata</string>
+</resources>

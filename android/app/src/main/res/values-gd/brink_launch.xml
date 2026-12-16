@@ -19,35 +19,17 @@
         <item quantity="two">%d mhionaid</item>
         <item quantity="few">%d mionaidean</item>
     </plurals>
-    <plurals name="brink_library_followed_shows">
-        <item quantity="other">%d taisbeanaidhean às deidh sin</item>
-        <item quantity="one">%d taisbeanadh air a leantainn</item>
-        <item quantity="two">Lean %d taisbeanaidhean</item>
-        <item quantity="few">Lean %d taisbeanaidhean</item>
-    </plurals>
     <plurals name="brink_library_podcast_count">
         <item quantity="other">%d podcast</item>
         <item quantity="one">%d podcast</item>
         <item quantity="two">%d podcast</item>
         <item quantity="few">%d podcasts</item>
     </plurals>
-    <plurals name="brink_onboarding_follow_more">
-        <item quantity="other">Lean %d podcasts eile</item>
-        <item quantity="one">Lean %d podcast eile</item>
-        <item quantity="two">Lean %d podcast a bharrachd</item>
-        <item quantity="few">Lean %d podcasts eile</item>
-    </plurals>
     <plurals name="brink_onboarding_import_count">
         <item quantity="other">Cuir a-steach %d podcast</item>
         <item quantity="one">Cuir a-steach %d podcast</item>
         <item quantity="two">Cuir a-steach %d podcast</item>
         <item quantity="few">Cuir a-steach %d podcasts</item>
-    </plurals>
-    <plurals name="brink_onboarding_pick_more">
-        <item quantity="other">Tagh %d cuspairean eile</item>
-        <item quantity="one">Tagh %d cuspair eile</item>
-        <item quantity="two">Tagh %d chuspair eile</item>
-        <item quantity="few">Tagh %d cuspairean eile</item>
     </plurals>
     <plurals name="brink_onboarding_review_count">
         <item quantity="other">Dèan lèirmheas air na %d podcasts a lorgar san fhaidhle seo.</item>
@@ -69,7 +51,6 @@
     </plurals>
     <string name="brink_adaptive_close_sheet">Dùin an duilleag</string>
     <string name="brink_apple_access_active">Brink+ air ath-nuadhachadh</string>
-    <string name="brink_apple_access_check">Thoir sùil air Brink+ ruigsinneachd</string>
     <string name="brink_apple_access_checking">A’ sgrùdadh Brink+…</string>
     <string name="brink_apple_access_detail">Cleachd an aon chunntas Apple a chleachdas tu airson clàradh a-steach gu Brink air iPhone.</string>
     <string name="brink_apple_access_no_purchase">Cha deach ceannach Brink+ a lorg airson a’ chunntais Apple seo. Air an iPhone agad, fosgail Brink fhad ’s a tha thu air do chlàradh a-steach leis agus thoir gnogag air Restore Purchases ann an roghainnean Account. An uairsin thoir sùil a-rithist an-seo.</string>
@@ -101,12 +82,7 @@
     <string name="brink_bedtime_change_timer">Atharraich an timer</string>
     <string name="brink_bedtime_chapter">Caibidealan</string>
     <string name="brink_bedtime_chapter_count">cunntadh caibideil</string>
-    <string name="brink_bedtime_custom_duration">Custom ùine</string>
     <string name="brink_bedtime_decrease">Lùghdachadh %1$s</string>
-    <string name="brink_bedtime_duration_range">1 gu 240 mionaid</string>
-    <string name="brink_bedtime_enter_chapters">Àireamh de chaibideilean (1–240)</string>
-    <string name="brink_bedtime_enter_episodes">An àireamh de phrògraman (1–240)</string>
-    <string name="brink_bedtime_enter_minutes">Geàrr-chunntas (1-240)</string>
     <string name="brink_bedtime_episode">Episodes</string>
     <string name="brink_bedtime_episode_count">cunntadh episode</string>
     <string name="brink_bedtime_extend">+%1$d mion</string>
@@ -146,7 +122,6 @@
     <string name="brink_design_about_show">Mu dheidhinn an taisbeanaidh seo</string>
     <string name="brink_design_all_categories">A h-uile roinnean-seòrsa</string>
     <string name="brink_design_clear_category">Criathrag soilleir: %1$s</string>
-    <string name="brink_design_discover_podcasts">Faigh a-mach podcasts</string>
     <string name="brink_design_listening_time">Ùine èisteachd</string>
     <string name="brink_design_open_show_details">Mion-fhiosrachadh taisbeanaidh fosgailte</string>
     <string name="brink_design_retry_artwork">Feuch an obair-ealain a-rithist</string>
@@ -165,20 +140,18 @@
     <string name="brink_empty_completed">Gun amannan crìochnaichte</string>
     <string name="brink_empty_completed_support">Bidh prògraman a chrìochnaicheas tu no a chomharraicheas tu mar a chaidh èisteachd a’ nochdadh an seo.</string>
     <string name="brink_empty_discover">Chan eil podcasts ri shealltainn</string>
-    <string name="brink_empty_discover_support">Ùraich gus coimhead airson podcasts, no lorg taisbeanadh le ainm.</string>
     <string name="brink_empty_downloads">Gun luchdachadh sìos fhathast</string>
     <string name="brink_empty_downloads_active">Chan eil luchdachadh sìos a’ dol air adhart</string>
     <string name="brink_empty_downloads_all">Seall a h-uile luchdachadh sìos</string>
     <string name="brink_empty_downloads_failed">Cha do dh\'fhàillig an luchdachadh sìos</string>
     <string name="brink_empty_downloads_offline">Cha deach tachartasan a shàbhaladh far loidhne</string>
     <string name="brink_empty_downloads_search">Gun luchdachadh sìos co-fhreagarrach</string>
-    <string name="brink_empty_downloads_support">Tap air Luchdaich sìos air prògram fhad ‘s a tha thu air-loidhne gus a shàbhaladh airson èisteachd far-loidhne.</string>
+    <string name="brink_empty_downloads_support">Thoir gnogag air Luchdaich a-nuas air earrann gus èisteachd far loidhne, no suidhich luchdaidhean a-nuas fèin-obrachail.</string>
     <string name="brink_empty_expected_releases">Chan eil fiosan sam bith ri thighinn</string>
     <string name="brink_empty_files">Chan eil fuaim air a thoirt a-steach</string>
     <string name="brink_empty_files_support">Cuir a-steach faidhle claisneachd airson èisteachd ris ann an Brink.</string>
     <string name="brink_empty_in_progress">Chan eil tachartasan a’ dol air adhart</string>
     <string name="brink_empty_in_progress_support">Bidh prògraman a thòisicheas tu ag èisteachd a’ nochdadh an seo.</string>
-    <string name="brink_empty_inbox_checking">A’ sgrùdadh na taisbeanaidhean a leanas tu…</string>
     <string name="brink_empty_inbox_filters">Chan eil prògram sam bith a’ freagairt ris na criathragan sin</string>
     <string name="brink_empty_inbox_priority">Gun sgaoilidhean bho thaisbeanaidhean prìomhachais</string>
     <string name="brink_empty_inbox_priority_support">Comharraich taisbeanadh às deidh sin mar phrìomhachas gus na h-amannan ùra fhaicinn an seo.</string>
@@ -199,7 +172,6 @@
     <string name="brink_empty_offline_show">Ceangail ris an eadar-lìon gus prògraman a luchdachadh bhon podcast seo.</string>
     <string name="brink_empty_offline_show_saved">Dèan ceangal gus am podcast seo ùrachadh. Tha tachartasan glèidhte fhathast rim faighinn.</string>
     <string name="brink_empty_offline_transcript">Ceangail ris an eadar-lìon gus an tar-sgrìobhadh seo a luchdachadh.</string>
-    <string name="brink_empty_offline_youtube">Ceangail ris an eadar-lìon gus bhideothan a luchdachadh bho YouTube.</string>
     <string name="brink_empty_onboarding_support">Lorg podcast a-rèir ainm neo feuch an luchdaich thu molaidhean a-rithist.</string>
     <string name="brink_empty_onboarding_unavailable">Chan eil podcasts air am moladh</string>
     <string name="brink_empty_playlist">Tha an liosta-cluiche seo falamh</string>
@@ -207,8 +179,6 @@
     <string name="brink_empty_playlists">Chan eil clàran-ciùil ann fhathast</string>
     <string name="brink_empty_queue">Tha ‘Ri thighinn’ falamh</string>
     <string name="brink_empty_queue_search">Chan eil prògram co-ionnan ann an ‘Ri thighinn’</string>
-    <string name="brink_empty_recent_listening">Gun èisteachd o chionn ghoirid</string>
-    <string name="brink_empty_recent_listening_support">Èist ri prògram airson gnìomhachd fhaicinn bho na 30 latha mu dheireadh an seo.</string>
     <string name="brink_empty_search_support">Feuch ri rannsachadh eile no glan an raon rannsachaidh.</string>
     <string name="brink_empty_settings">Gun roghainnean co-ionnan</string>
     <string name="brink_empty_show_episodes">Chan eil episodes ri fhaighinn</string>
@@ -216,7 +186,6 @@
     <string name="brink_empty_show_refresh_failed">Cha b’ urrainn dhuinn tachartasan ùrachadh</string>
     <string name="brink_empty_smart_playlist">Chan eil tachartasan sam bith a rèir nan riaghailtean sin</string>
     <string name="brink_empty_smart_playlist_support">Deasaich na riaghailtean no lean barrachd thaisbeanaidhean. Bidh amannan maidsidh a’ nochdadh gu fèin-ghluasadach.</string>
-    <string name="brink_empty_youtube_unavailable">Cha b\' urrainn dhuinn bhidiothan a luchdadh</string>
     <string name="brink_episode_listening_progress">Ìre adhartas èisteachd</string>
     <string name="brink_episode_play_from">Cluich bho %1$s</string>
     <string name="brink_episode_season_number">Ràithe %1$d</string>
@@ -229,22 +198,17 @@
     <string name="brink_history_undated">Ceann-latha èisteachd neo-aithnichte</string>
     <string name="brink_history_yesterday">An-dè</string>
     <string name="brink_home_filter_priority">Prìomhachas</string>
-    <string name="brink_home_filter_releases">Criathraich na foillseachaidhean ùra</string>
     <string name="brink_home_filter_this_week">an t-seachdain seo</string>
     <string name="brink_home_filter_yesterday">An-dè</string>
     <string name="brink_inbox_expected_empty">Chan eil dùil ri fiosan an-diugh no a-màireach.</string>
     <string name="brink_inbox_expected_explanation">Bidh tuairmsean a’ cleachdadh an eachdraidh foillseachaidh o chionn ghoirid de thaisbeanaidhean a leanas tu.</string>
     <string name="brink_inbox_expected_no_follows">Lean podcast gus na fiosan a tha ri thighinn fhaicinn.</string>
     <string name="brink_inbox_expected_releases">Foillseachaidhean ris a bheil dùil</string>
-    <string name="brink_inbox_expected_today">An dùil an-diugh</string>
-    <string name="brink_inbox_expected_tomorrow">An dùil a-màireach</string>
     <string name="brink_inbox_released_today">Air fhoillseachadh an-diugh</string>
     <string name="brink_iphone_backup_confirm">An cuir thu a-steach an leabharlann iPhone seo?</string>
-    <string name="brink_iphone_backup_detail">Tagh am faidhle .brinkbackup às-mhalairt o Brink air iPhone.</string>
     <string name="brink_iphone_backup_import">Cuir a-steach cùl-taic iPhone</string>
     <string name="brink_iphone_backup_reading">A’ leughadh iPhone cùl-taic…</string>
     <string name="brink_iphone_backup_summary">Anns a’ chùl-taic seo tha %1$d taisbeanaidhean, %2$d tachartasan, %3$d clàran-ciùil agus %4$d comharran-leabhair. Thèid nithean a chaidh a thoirt a-steach a chur ris an leabharlann làithreach agad. Faodar faidhlichean claisneachd a luchdachadh sìos a-rithist.</string>
-    <string name="brink_iphone_transfer_check">Thoir sùil airson leabharlann iPhone</string>
     <string name="brink_iphone_transfer_import">Ion-phortadh o iPhone</string>
     <string name="brink_iphone_transfer_missing">Air an iPhone agad, fosgail App Settings → Import &amp; Export → Move to Android gus faidhle leabharlainn a shàbhaladh. Dèan lethbhreac dheth air an fhòn seo, agus an uairsin tagh e an-seo.</string>
     <string name="brink_iphone_transfer_unavailable">Brink cha b’ urrainn dhuinn sgrùdadh a dhèanamh airson an leabharlann iPhone agad. Feuch ris a-rithist nuair a tha thu air-loidhne.</string>
@@ -259,12 +223,8 @@
     <string name="brink_label_delete">Sguab às %1$s?</string>
     <string name="brink_bookmark_delete_title">A bheil thu airson an comharra-leabhair seo a sguabadh às?</string>
     <string name="brink_label_downloaded">%1$d air a luchdachadh sìos</string>
-    <string name="brink_label_episode_artwork">Obair-ealain prògram: %1$s</string>
-    <string name="brink_label_episodes">%1$d aithrisean</string>
-    <string name="brink_label_episodes_2">%1$s aithrisean</string>
     <string name="brink_label_filters">Criathragan</string>
     <string name="brink_label_group">Buidheann</string>
-    <string name="brink_label_hide_played">Falaich an fheadhainn a chaidh a chluich</string>
     <string name="brink_label_hide_show_from_inbox">Falaich taisbeanadh bhon bhogsa a-steach</string>
     <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s chan eil e air a luchdachadh sìos. Bidh sruthadh a’ cleachdadh dàta gluasadach.</string>
     <string name="brink_label_length_genre_filters">Filter fad &amp; gnè</string>
@@ -274,13 +234,9 @@
     <string name="brink_label_load_more_of">Luchdaich barrachd · %1$d de %2$d</string>
     <string name="brink_label_load_more_of_shown">Luchdaich barrachd · %1$d de %2$d air a shealltainn</string>
     <string name="brink_label_load_more_releases_of">Luchdaich barrachd fiosan · %1$d de %2$s</string>
-    <string name="brink_label_min">%1$s mion</string>
     <string name="brink_label_move_to_bottom">Gluais gu bonn</string>
     <string name="brink_label_move_to_top">Gluais gu mullach</string>
     <string name="brink_label_new">Ùr</string>
-    <string name="brink_label_of_checked_followed_unavailable">%1$d de %2$d air a sgrùdadh · %3$d air a leantainn · %4$d gun a bhith ri fhaighinn</string>
-    <string name="brink_label_page">Duilleag %1$d</string>
-    <string name="brink_label_played_inactive">Air a chluich: %1$s · Neo-ghnìomhach: %2$s</string>
     <string name="brink_label_podcast_import">Cuir a-steach podcast</string>
     <string name="brink_label_preview_of_the_first_episodes">Ro-shealladh air a’ chiad %1$d prògram</string>
     <string name="brink_label_releases_from">Sgaoilidhean bho</string>
@@ -288,30 +244,24 @@
     <string name="brink_label_remove_from">Thoir air falbh o %1$s</string>
     <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Thoir air falbh lethbhric far loidhne airson suas ri %1$d prògraman taghte. Thèid lethbhric a tha a\' cluich an-dràsta no ann an ‘Ri thighinn’ a chumail. Fanaidh prògraman is amannan a chaidh a shàbhaladh san leabharlann agad.</string>
     <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Thoir air falbh %1$d amannan feitheimh. Bidh am prògram cluiche a’ cumail a’ cluich, agus faodaidh tu an liosta a thoirt air ais bho eachdraidh ciudha.</string>
-    <string name="brink_label_rows">Sreathan</string>
     <string name="brink_label_saved_at">Air a shàbhaladh aig %1$s</string>
     <string name="brink_label_saved_moments">%1$d amannan air an sàbhaladh</string>
-    <string name="brink_label_seconds">%1$s – %2$s · %3$s diogan</string>
     <string name="brink_label_select_episodes">Tagh episodes</string>
     <string name="brink_label_selected">%1$d air an taghadh</string>
-    <string name="brink_label_share_podcasts">Roinn %1$d podcasts</string>
     <string name="brink_label_show">Seall</string>
-    <string name="brink_label_shuffle_up_next">Cuir ‘Ri thighinn’ air thuaiream</string>
+    <string name="brink_label_shuffle_up_next">Measgaich Ri thighinn an-còmhnaidh</string>
     <string name="brink_label_sort">Deasaich</string>
     <string name="brink_label_stop_import">Cuir stad air in-mhalairt</string>
     <string name="brink_label_unhide">Fosgail</string>
     <string name="brink_label_use_mobile_data">Cleachd dàta gluasadach</string>
     <string name="brink_library_add_shows">Deasaich am pasgan gus taghadh dè na podcasts a nochdas an seo.</string>
-    <string name="brink_library_add_suggested">Cuir pasganan a tha air am moladh ris</string>
     <string name="brink_library_badge_latest">Sreath ùr</string>
     <string name="brink_library_badge_unfinished">Prògraman neo-chrìochnaichte: %1$s</string>
     <string name="brink_library_badge_unplayed">Prògraman gun chluich: %1$s</string>
     <string name="brink_library_caught_up">Uile air an glacadh</string>
     <string name="brink_library_caught_up_detail">Bidh taisbeanaidhean a’ tighinn air ais nuair a bhios prògram ùr aca.</string>
     <string name="brink_library_compact_grid">Griod teann</string>
-    <string name="brink_library_create_all_folders">Cruthaich a h-uile %1$d</string>
     <string name="brink_library_create_folder">Cruthaich Folder</string>
-    <string name="brink_library_create_group">Cuir na podcastan a leanas ann am pasgan.</string>
     <string name="brink_library_default_view">Sealladh bunaiteach</string>
     <string name="brink_library_delete_named_folder">Sguab às “%1$s”?</string>
     <string name="brink_library_display_options">Cruth podcast, seòrsa, agus roghainnean bràiste</string>
@@ -329,21 +279,16 @@
     <string name="brink_library_no_folders">Chan eil pasganan ann fhathast</string>
     <string name="brink_library_no_follows">Cha deach taisbeanaidhean a leantainn</string>
     <string name="brink_library_no_matches">Gun choimeas</string>
-    <string name="brink_library_no_suggestions">Chan eil molaidhean pasgan ùr ann</string>
     <string name="brink_library_reorder_folders">Faidhlichean ath-òrdachadh</string>
     <string name="brink_library_reorder_shows">Taisbeanaidhean ath-òrdachadh</string>
-    <string name="brink_library_search_empty">Cha deach taisbeanadh no pasgan a leantainn a’ maidseadh “%1$s”.</string>
     <string name="brink_library_selected">Air a thaghadh</string>
     <string name="brink_library_share_shows">Co-roinn taisbeanaidhean</string>
     <string name="brink_library_show_played">Seall taisbeanaidhean air an cluich</string>
     <string name="brink_library_sort_by">Deasaich a-rèir</string>
-    <string name="brink_library_suggestions_empty">Nochdaidh molaidhean nuair a bhios pod-chraolaidhean gun phasgan a\' roinneadh roinn-seòrsa.</string>
     <string name="brink_library_your_podcasts">Na podcasts agad</string>
     <string name="brink_link_accounts">Ceangail cunntasan Apple agus Google</string>
     <string name="brink_link_already_linked">Tha ceangal leabharlainn aig aon de na cunntasan seo mu thràth. Cuir às don cheangal sin mus tagh thu cunntas eile.</string>
-    <string name="brink_link_apple_account">Cunntas Apple</string>
     <string name="brink_link_apple_signed_in">Clàraich a-steach le Apple</string>
-    <string name="brink_link_checking_apple">A’ cumail sùil air clàradh a-steach Apple…</string>
     <string name="brink_link_disconnect">Dì-cheangail ceangal leabharlainn</string>
     <string name="brink_link_disconnect_detail">Cuiridh Android agus iPhone stad air atharrachaidhean a cho-roinn. Bidh na leabharlannan agus na cùl-taic agad fhathast rim faighinn.</string>
     <string name="brink_link_open_iphone">Cunntasan ceangailte. Air do iPhone, fosgail Brink roghainnean a’ chunntais agus tagh Sioncronaich le Android.</string>
@@ -362,19 +307,16 @@
     <string name="brink_notification_reminder_title">Ùine airson deagh èisteachd</string>
     <string name="brink_onboarding_brand">Brink</string>
     <string name="brink_onboarding_cancel">Sguir dheth</string>
-    <string name="brink_onboarding_catalog_unavailable">Brink cha b’ urrainn dhuinn taisbeanaidhean gu leòr a lorg. Dèan ceangal a-rithist gus feuchainn a-rithist.</string>
     <string name="brink_onboarding_choose">Luchdaich suas OPML faidhle</string>
     <string name="brink_onboarding_choose_different">Tagh faidhle eile</string>
     <string name="brink_onboarding_clear_search">Glan lorg</string>
     <string name="brink_onboarding_continue_empty">Lean air adhart gun a bhith a \'leantainn</string>
     <string name="brink_onboarding_continue_library">Lean air adhart leis an leabharlann gnàthach</string>
     <string name="brink_onboarding_dismiss">Cur às</string>
-    <string name="brink_onboarding_done">Dèanta</string>
     <string name="brink_onboarding_error">Chaidh rudeigin ceàrr. Feuch ris a-rithist.</string>
     <string name="brink_onboarding_following">A\' leantainn</string>
     <string name="brink_onboarding_google">Lean air adhart le Google</string>
     <string name="brink_onboarding_guest">Lean air adhart mar aoigh</string>
-    <string name="brink_onboarding_import_action">Import</string>
     <string name="brink_onboarding_import_detail">Thoir thairis na podcastan a tha thu a’ leantainn mu thràth ann am Pocket Casts is aplacaidean podcast eile.</string>
     <string name="brink_onboarding_import_progress">%1$d de %2$d air a sgrùdadh</string>
     <string name="brink_onboarding_import_skip">Leum seachad an-dràsta</string>
@@ -400,7 +342,6 @@
     <string name="brink_onboarding_retry">Feuch ris a-rithist</string>
     <string name="brink_onboarding_return_to_picks">Air ais gu taghaidhean podcast</string>
     <string name="brink_onboarding_review">Dèan lèirmheas air fo-sgrìobhaidhean</string>
-    <string name="brink_onboarding_saving">A’ sàbhaladh na taghaidhean agad…</string>
     <string name="brink_onboarding_screenshot_card_detail">Lorg taisbeanaidhean bho ghlacaidhean-sgrìn den leabharlann Pocket Casts agad.</string>
     <string name="brink_onboarding_screenshot_choose">Tagh seallaidhean-sgrìn</string>
     <string name="brink_onboarding_screenshot_choose_again">Tagh diofar seallaidhean-sgrìn</string>
@@ -419,22 +360,19 @@
     <string name="brink_onboarding_screenshot_title">Luchdaich a-nuas glacaidhean-sgrìn</string>
     <string name="brink_onboarding_screenshot_unavailable">Chan eil rannsachadh podcast ri fhaighinn. Dèan ceangal a-rithist is feuch ris a-rithist.</string>
     <string name="brink_onboarding_search">Rannsaich podcasts</string>
-    <string name="brink_onboarding_search_empty">Cha deach podcasts a lorg. Feuch rannsachadh eile.</string>
     <string name="brink_onboarding_see_all">Faic na h-uile</string>
     <string name="brink_onboarding_setup">A’ stèidheachadh na podcasts agad</string>
     <string name="brink_onboarding_signing_in">A’ clàradh a-steach…</string>
     <string name="brink_onboarding_start">Tòisich ag èisteachd</string>
     <string name="brink_onboarding_suggestions">Tagh podcasts ri leantainn</string>
-    <string name="brink_onboarding_suggestions_detail">Lean beagan phod-chraolaidhean gus tòiseachadh. Fàsaidh an inbhir agad timcheall orra.</string>
-    <string name="brink_onboarding_follow_requirement">Lean co-dhiù %1$d podcasts gus crìoch a chur air suidheachadh Brink.</string>
+    <string name="brink_onboarding_suggestions_detail">Lean prògram sam bith as toil leat. Nochdaidh earrannan ùra sa Bhogsa a-steach agad.</string>
     <string name="brink_onboarding_follow_progress">%1$d a-mach à %2$d podcasts</string>
-    <string name="brink_onboarding_tap_to_continue">Tap air àite sam bith gus leantainn air adhart</string>
     <string name="brink_onboarding_top_chart">As fhèarr ann an %1$s</string>
     <string name="brink_onboarding_topics">Tagh na tha thu dèidheil air</string>
-    <string name="brink_onboarding_topics_detail">Tap air na cuspairean a tha coltach riut fhèin. Brink a’ cumail ag ionnsachadh fhad ‘s a tha thu ag èisteachd.</string>
+    <string name="brink_onboarding_topics_detail">Tagh cuspairean sam bith airson molaidhean phrògraman. \'S urrainn dhut na h-ùidhean agad atharrachadh ann an Suidhichidhean.</string>
     <string name="brink_open_show">Taisbeanadh fosgailte</string>
     <string name="brink_playback_audio">Astar &amp; fuaim</string>
-    <string name="brink_playback_autoplay">Cùm a\' cluich às dèidh ‘Ri thighinn’</string>
+    <string name="brink_playback_autoplay">Lean air adhart nuair a thig Ri thighinn gu crìoch</string>
     <string name="brink_playback_custom_audio">Dèan gnàthachadh air astar &amp; fuaim</string>
     <string name="brink_playback_custom_skip">Dèan gnàthachadh air putanan sgiobadh</string>
     <string name="brink_playback_defaults_summary">Air a chleachdadh le podcasts a tha a’ leantainn roghainnean bunaiteach na h-aplacaid.</string>
@@ -443,8 +381,6 @@
     <string name="brink_playback_notifications">Nuair a chluicheas fios</string>
     <string name="brink_playback_player_display">Taisbeanadh cluicheadair a</string>
     <string name="brink_playback_podcast_scope">Am podcast seo</string>
-    <string name="brink_playback_resume">Luchdaich a-nuas an dèidh stad</string>
-    <string name="brink_playback_resume_help">Dèan ath-chluich beagan claisneachd às deidh dhut a bhith air do stad airson 5 mionaidean no nas fhaide.</string>
     <string name="brink_playback_resume_rewind">Thoir air ais nuair a thòisicheas tu a-rithist</string>
     <string name="brink_playback_seconds">%1$d diog</string>
     <string name="brink_playback_start_resume">A \'tòiseachadh agus a\' ath-thòiseachadh</string>
@@ -500,7 +436,6 @@
     <string name="brink_account_delete_pending">Chaidh iarraidh air sguabadh às. Tha Brink a’ toirt air falbh a’ chòrr dhen dàta agad, agus chaidh do chlàradh a-mach air an fhòn seo.</string>
     <string name="brink_account_delete_sign_in_again">Cha b’ urrainn do Brink do chlàradh a-steach a dhearbhadh. Clàraich a-steach a-rithist, an uairsin sguab às an cunntas agad.</string>
     <string name="brink_account_delete_failed">Cha b’ urrainn do Brink an cunntas agad a sguabadh às. Thoir sùil air a’ cheangal agad is feuch ris a-rithist.</string>
-    <string name="brink_profile_theme">Modh aotrom is dorcha</string>
     <string name="brink_profile_view_stats">Thoir sùil air staitistig èisteachd</string>
     <string name="brink_publisher_ad_skip">Thoir leum air sanas le comharra foillsichear</string>
     <string name="brink_publisher_ad_undo">Thoir air falbh sgiob sanasachd</string>
@@ -518,7 +453,7 @@
     <string name="brink_queue_search">Rannsaich Suas Air adhart</string>
     <string name="brink_queue_search_count">%1$d de %2$d tachartasan a’ maidseadh</string>
     <string name="brink_queue_search_failed">Cha b\' urrainn dhuinn lorg ann an ‘Ri thighinn’</string>
-    <string name="brink_queue_search_hint">Seall, rann, no nota</string>
+    <string name="brink_queue_search_hint">Lorg ann an Ri thighinn</string>
     <string name="brink_queue_searching">A\' lorg ann an ‘Ri thighinn’…</string>
     <string name="brink_queue_time_known">%1$s · %2$s aithnichte</string>
     <string name="brink_queue_time_left">%1$s · %2$s air fhàgail</string>
@@ -562,94 +497,66 @@
     <string name="brink_sync_title">Sioncronadh leabharlann Google</string>
     <string name="brink_sync_waiting">Tha atharraichean a\' feitheamh ri sioncronachadh</string>
     <string name="brink_sync_wifi">A\' feitheamh ri Wi-Fi an leabharlann agad a shioncronachadh</string>
-    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
-    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 latha air ais</string>
-    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Cruinneachadh de do làmhan fhèin</string>
     <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Sanas sàmhach fhad ‘s a bhios Brink a’ sgrùdadh podcasts. Feumaidh fios a bhith ceadaichte.</string>
     <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Faodaidh taisbeanadh a bhith ann an aon phasgan.</string>
     <string name="brink_ui_about_4efca0" formatted="false">Mu dheidhinn</string>
     <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Gabh astar a\' chluich a-steach san ùine a tha air fhàgail sa chluicheadair</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Gnìomhan</string>
     <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Cuir comharra-leabhair ris gus tilleadh chun dearbh chlàr-ama aige no sàbhail nota.</string>
-    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Cuir prògraman ri ‘Ri thighinn’ bho na clàran-taghaidh aca.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Tagh Cluich an ath rud no Cluich mu dheireadh air earrann gus a cur an seo.</string>
     <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Cuir fiosan san àm ri teachd bho podcastan taghte. Cha tèid tachartasan a th’ ann mu thràth a chur ris nuair a chuireas tu an comas riaghailt.</string>
     <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Cuir faidhlichean a chaidh an ion-phortadh ri ‘Ri thighinn’</string>
     <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Cuir earrannan ùra ris</string>
     <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Cuir smachdan ath-chluich ris agus slighean dìreach chun leabharlann agad.</string>
-    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Cuir taisbeanadh ris an sgrìn Dachaigh</string>
     <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Cuir ri deireadh ‘Ri thighinn’</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Cuir ris an liosta-cluiche</string>
-    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Cuir ris a’ chiudha</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Cluich mu dheireadh</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Atharraich an ùine a tha air fhàgail</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Adhartach</string>
     <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Às dèidh 24 uairean. A\' cumail lethbhric làimhe, rudan as toil leat, comharran-leabhair agus ‘Ri thighinn’.</string>
-    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Às dèidh 24 uairean. A\' cumail luchdachadh sìos làimhe, rudan as toil leat, comharran-leabhair agus prògraman ann an ‘Ri thighinn’.</string>
     <string name="brink_ui_all_a52ace" formatted="false">Uile</string>
     <string name="brink_ui_all_followed_shows_de3968" formatted="false">A h-uile taisbeanadh air a leantainn</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">A h-uile podcasts</string>
     <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Leig le tasglann fèin-ghluasadach tachartasan a bu toil leat a thoirt a-steach</string>
     <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Ceadaich riaghailtean cùl-luchdaich sìos</string>
-    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Cleachd Brink mu thràth? Thoir air ais do leabharlann</string>
     <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Cuideachd ath-shuidhich roghainnean liosta tachartasan àbhaisteach nuair a dh’ atharraicheas tu am prìomh rud</string>
     <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Seall ‘Ri thighinn’ an-còmhnaidh ann an dathan dorcha</string>
-    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Tha taghadh falamh a’ toirt a-steach a h-uile taisbeanadh a leanas.</string>
     <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Cuimhneachan roghainneil air a \'fòn seo; dh’ fhaodadh gun tèid dàil a chuir air lìbhrigeadh le Android smachd bataraidh.</string>
     <string name="brink_ui_any_folder_2d5692" formatted="false">Pasgan sam bith</string>
-    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
     <string name="brink_ui_app_icon_56244b" formatted="false">Ìomhaigh app</string>
     <string name="brink_ui_app_language_b8352b" formatted="false">Cànain app</string>
     <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Tionndadh app, inneal, roghainnean agus log app o chionn ghoirid. Gun podcasts no eachdraidh èisteachd.</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">Coltas</string>
-    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Air a chuir an sàs ann am podcasts às aonais roghainnean àbhaisteach</string>
     <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">A \'buntainn ri luchdachadh sìos fèin-ghluasadach</string>
     <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">A \' buntainn ri stiùireadh luchdadh a-nuas</string>
     <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">A’ buntainn ri fios meadhanan, scrion glasaidh agus Android Auto.</string>
-    <string name="brink_ui_apply_31e392" formatted="false">Cuir a-steach</string>
-    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Cuir atharrachaidhean an sàs gu</string>
     <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Cuir a-steach gu podcasts a tha ann mar-thà</string>
     <string name="brink_ui_archive_534112" formatted="false">Cuir san tasglann…</string>
     <string name="brink_ui_archive_66f480" formatted="false">Cuir san tasglann</string>
     <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Tasglann a h-uile prògram a chaidh a chluich…</string>
-    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Tasglann agus gleidheadh</string>
     <string name="brink_ui_archive_episode_c9b729" formatted="false">Prògram tasglann?</string>
     <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Bidh Tasglann a’ falach amannan agus a’ toirt air falbh lethbhric far loidhne. Bidh eachdraidh èisteachd agus amannan sàbhalaidh a’ fuireach.</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Tasglann tachartasan neo-ghnìomhach</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Tasglann air a chluich le tachartasan</string>
-    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Tha tachartasan tasglainn falaichte bhon bhiadhadh agad. Thèid lethbhric far-loidhne agus inntrigidhean ciudha ri thighinn a thoirt air falbh; bidh eachdraidh èisteachd, toil agus comharran-leabhair air an sàbhaladh.</string>
     <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Tasglann am prògram cluiche agus cluich an ath fhear</string>
-    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Cuir òrdugh gnàthaichte air dòigh…</string>
     <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Obair ealain agus smachdan ath-chluich</string>
     <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Obair-ealain air an sgrìn glasaidh</string>
     <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Faighnich mus cluich thu prògram nach deach a luchdachadh sìos</string>
     <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Bithear a’ dèanamh chriomagan claisneachd is bhidio air a’ fòn seo agus faodaidh iad mionaid a ghabhail airson tachartasan sruthadh.</string>
-    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Èifeachdan fuaim</string>
-    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Bidh claisneachd a’ seargadh gu socair anns na còig diogan mu dheireadh.</string>
     <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Cuir crìoch fèin-ghluasadach ris</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">Tasglann fèin-ghluasadach</string>
     <string name="brink_ui_auto_download_7bfee2" formatted="false">Auto luchdachadh sìos</string>
-    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Cumaidh an tasgadh fèin-obrachail am prògram làithreach, ‘Ri thighinn’ agus comharran-leabhair. Tha prògraman a chaidh aiseag air an dìon bhon chrìoch phrògraman.</string>
     <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Bidh cùl-taic fèin-ghluasadach a’ cleachdadh ceangal gun tomhas</string>
     <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Stadaidh cùl-taic fèin-ghluasadach. Thèid na cùl-taic neòil agus an leabharlann ionadail agad a chumail.</string>
-    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Crìochan luchdachadh sìos fèin-ghluasadach airson gach taisbeanadh</string>
     <string name="brink_ui_automatic_downloads_349326" formatted="false">Luchdadh a-nuas gu fèin-obrachail</string>
-    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Luchdaich sìos fèin-ghluasadach air Wi-Fi a-mhàin</string>
     <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Stadaidh cùl-taic fèin-ghluasadach Drive air an fhòn seo. Tha an leabharlann agad an seo agus na cùl-taic agad ann an Google Drive air an cumail.</string>
     <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Luchdaich a-nuas liosta-chluiche fèin-obrachail</string>
     <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Cha b\' urrainn do roghainnean ciudha fèin-obrachail a luchdadh.</string>
-    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Cumaidh riaghailtean fèin-obrachail am prògram làithreach, ‘Ri thighinn’ agus comharran-leabhair. Cumar prògraman as toil leat mura h-eil sin an comas gu h-àrd. Bheir dì-thasgadh air ais faicsinneachd gun luchdachadh sìos a-rithist.</string>
     <string name="brink_ui_automatic_up_next_2f8376" formatted="false">‘Ri thighinn’ fèin-obrachail</string>
     <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Pod-chraolaidhean ‘Ri thighinn’ fèin-obrachail</string>
-    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Bidh obair fèin-ghluasadach a’ feitheamh ri bataraidh agus stòradh iomchaidh. Dh’ fhaodadh Android dàil a chuir air. Tha an tasgadan sruthadh sealach; cleachd Download airson lethbhreac far loidhne a chaidh a shàbhaladh.</string>
     <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Lean gu fèin-ghluasadach podcast nuair a chluicheas tu aon de na tachartasan aige</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Fiosan rim faighinn bho thaisbeanaidhean a leanas tu.</string>
     <string name="brink_ui_back_76900f" formatted="false">Air ais</string>
-    <string name="brink_ui_back_to_player_190a8a" formatted="false">Air ais dhan chluicheadair</string>
-    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Air ais gu liostaichean-cluiche</string>
-    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Air ais gu eachdraidh ciudha</string>
-    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Air ais gu roghainnean</string>
-    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Air ais gu Settings</string>
-    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Air ais gu fàilte</string>
     <string name="brink_ui_back_up_automatically_83f381" formatted="false">Cùl-taic gu fèin-ghluasadach</string>
     <string name="brink_ui_back_up_now_02a284" formatted="false">Cùl suas a-nis</string>
     <string name="brink_ui_badges_185d8e" formatted="false">Bràistean</string>
@@ -660,8 +567,6 @@
     <string name="brink_ui_bookmarks_96316f" formatted="false">Comharran-leabhair</string>
     <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink luchdaich sìos gach prògram a chaidh a shàbhaladh a-rithist don àite ùr agus thoir air falbh an seann leth-bhreac. Bidh prògraman a’ sruthadh gus an tig an leth-bhreac ùr aca gu crìch.</string>
     <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink airson Android</string>
-    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink chan eil cunntasan, sanasan, anailisean no tracadh. Bidh an leabharlann, an eachdraidh èisteachd agus na stats agad a’ fuireach air a’ fòn seo;</string>
-    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink fuireach dubh, geal is liath; tha obair-ealain a’ toirt seachad an dath.</string>
     <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink làrach-lìn</string>
     <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Tasgadh prògram slàn fhad ‘s a tha thu a’ sruthadh</string>
     <string name="brink_ui_cancel_19766e" formatted="false">Sguir dheth</string>
@@ -669,38 +574,22 @@
     <string name="brink_ui_caption_optional_a56653" formatted="false">Caption (roghainneil)</string>
     <string name="brink_ui_card_and_video_format_a46170" formatted="false">Cruth cairt agus bhidio</string>
     <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Cairt, QR no criomag</string>
-    <string name="brink_ui_change_timer_0a3f68" formatted="false">Atharraich an timer</string>
-    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Bidh atharraichean a’ buntainn ris a’ phod-chraoladh seo</string>
     <string name="brink_ui_chapters_983137" formatted="false">Caibidealan</string>
     <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Thoir sùil airson prògraman ùra airson rabhaidhean, ‘Ri thighinn’ fèin-obrachail agus luchdachadh sìos. Nuair a dh\'fhosglas tu pod-chraoladh, thèid ùrachadh an-còmhnaidh.</string>
     <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Tagh cùl-taic Brink Android</string>
     <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Tagh cruinneachadh bhon Leabharlann.</string>
-    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Tagh fad no deireadh ùr</string>
-    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Tagh ro-shuidhichte no suidhich cunntadh sìos àbhaisteach.</string>
     <string name="brink_ui_choose_folder_3db741" formatted="false">Tagh pasgan</string>
-    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Tagh mar a thòisicheas Àm Leabaidh a-rithist.</string>
-    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Tagh dè cho fada ‘s a leumas an cluicheadair air ais is air adhart.</string>
-    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Tagh amannan airson am podcast seo</string>
     <string name="brink_ui_choose_opml_file_086551" formatted="false">Tagh OPML faidhle</string>
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Tagh podcasts</string>
-    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Tagh ath-ghoiridean agus an òrdugh aca. Fanaidh an fheadhainn eile fo Tuilleadh.</string>
-    <string name="brink_ui_choose_shows_0e0376" formatted="false">Tagh taisbeanaidhean</string>
-    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Tagh taisbeanaidhean bho na roghainnean taisbeanaidh aca. Bithear a’ cumail luchdachadh sìos gnàthaichte nuair a dh’ atharraicheas a’ chrìoch seo.</string>
-    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Tagh prìomh phutan na loidhne agus a\' chiad shuaip sa chiudha. Fanaidh gnìomhan sònraichte Seinn is ciudha ann an Tuilleadh.</string>
     <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Tagh am fuaim is crathadh ùr ann an suidheachaidhean Android</string>
-    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Tagh cuspairean gus lorg a phearsanachadh</string>
-    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Tagh suas ri 100 podcast. Faodaidh luchd-faighinn am faidhle OPML seo a thoirt a-steach; tha ceanglaichean biadhaidh ann agus chan eil eachdraidh èisteachd ann.</string>
     <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Tagh suas ri trì putanan air brathan prògram ùr.</string>
     <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Tagh far an nochd fiosan bhon podcast seo san àm ri teachd.</string>
-    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Tagh dè na liostaichean-cluiche snasail a tha a’ toirt a-steach amannan bhon taisbeanadh seo.</string>
-    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Luchdaich a-nuas an geama gu fèin-obrachail a ghlanadh a \' cluich</string>
     <string name="brink_ui_clear_83b12c" formatted="false">Glan</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">Glan na h-uile</string>
     <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Glan tasgadan obair-ealain</string>
-    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Glan rannsachadh comharran-leabhair</string>
     <string name="brink_ui_clear_history_496121" formatted="false">Eachdraidh soilleir</string>
-    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Eachdraidh ciudha soilleir</string>
-    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Eachdraidh ciudha soilleir?</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Falamhaich eachdraidh Ri thighinn</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">A bheil thu airson eachdraidh Ri thighinn fhalamhachadh?</string>
     <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Glan rannsachaidhean o chionn ghoirid?</string>
     <string name="brink_ui_clear_search_3b7ea5" formatted="false">Glan lorg</string>
     <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Glan an tasgadan sruthadh</string>
@@ -711,14 +600,12 @@
     <string name="brink_ui_close_player_df6a15" formatted="false">Dùin an cluicheadair</string>
     <string name="brink_ui_close_search_55656b" formatted="false">Dùin an lorg</string>
     <string name="brink_ui_close_selection_737c4e" formatted="false">Taghadh dlùth</string>
-    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Dùin comharran-leabhair a\' phod-chraolaidh</string>
     <string name="brink_ui_colour_3a9dfa" formatted="false">Dath</string>
     <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget cluicheadair compact</string>
     <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Ceangail Google Drive</string>
     <string name="brink_ui_continue_31fbef" formatted="false">Lean air adhart</string>
     <string name="brink_ui_continue_listening_7d9d58" formatted="false">Lean air adhart ag èisteachd</string>
     <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Lean air adhart leis a’ phrògram làithreach agad</string>
-    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Ath-chluich leantainneach</string>
     <string name="brink_ui_create_475949" formatted="false">Cruthaich</string>
     <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Cruthaich pasgan san Leabharlann an toiseach.</string>
     <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Cruthaich liosta-cluiche làimhe anns an Leabharlann an-toiseach.</string>
@@ -726,11 +613,8 @@
     <string name="brink_ui_create_clip_6cc23f" formatted="false">Cruthaich clip</string>
     <string name="brink_ui_current_chapter_50309f" formatted="false">Caibideil làithreach</string>
     <string name="brink_ui_current_episode_5e9ebc" formatted="false">Seisean an-dràsta</string>
-    <string name="brink_ui_current_timer_9f9a34" formatted="false">Uaireadair làithreach</string>
     <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Gnìomhan meadhanan gnàthaichte</string>
     <string name="brink_ui_custom_order_8c750b" formatted="false">Òrdugh gnàthaichte</string>
-    <string name="brink_ui_custom_playback_9b4675" formatted="false">Ath-chluich gnàthaichte</string>
-    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Ùinean sgiob àbhaisteach</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Cuimhneachan èisteachd làitheil</string>
     <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Mu 15 mionaidean às deidh atharrachaidhean, agus gach latha, nuair a cheadaicheas Android obair cùl-fhiosrachaidh</string>
     <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up An ath rud</string>
@@ -750,37 +634,27 @@
     <string name="brink_ui_done_11a676" formatted="false">Dèanta</string>
     <string name="brink_ui_download_all_0e1635" formatted="false">Luchdaich sìos a h-uile…</string>
     <string name="brink_ui_download_d6eafe" formatted="false">Luchdaich sìos</string>
-    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Luchdaich a-nuas an t-sreath nuair a bhios tu a \' leantainn</string>
     <string name="brink_ui_download_limit_d9bd35" formatted="false">Luchdaich sìos crìoch</string>
     <string name="brink_ui_download_new_episodes_648c76" formatted="false">Luchdaich a-nuas rannan</string>
-    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Luchdaich sìos a-nis · leig le dàta gluasadach</string>
     <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Luchdaich a-nuas an clàr gu fèin-obrachail</string>
     <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Luchdaich sìos podcast agus obair ealain episode a-rithist</string>
-    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Luchdaich sìos ‘Ri thighinn’ gu fèin-obrachail</string>
     <string name="brink_ui_download_up_next_ba42ff" formatted="false">Luchdaich sìos ‘Ri thighinn’</string>
-    <string name="brink_ui_download_when_following_89693a" formatted="false">Luchdaich a-nuas mar a lean</string>
     <string name="brink_ui_downloads_d5fdc1" formatted="false">Luchdaidhean sìos</string>
     <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Luchdadh a-nuas gu mobile stòr-dàta</string>
     <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Shortcut luchdadh a-nuas</string>
     <string name="brink_ui_duration_4fc52a" formatted="false">Fad</string>
     <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Bidh òrdughan a-rèir faid a\' gabhail a-steach na h-ùine a chaidh èisteachd mu thràth.</string>
-    <string name="brink_ui_edit_name_308b88" formatted="false">Deasaich ainm</string>
     <string name="brink_ui_end_playback_021b5d" formatted="false">Cuir crìoch air ath-chluich</string>
     <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Gnìomhan episode</string>
-    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Episode &amp; caibideil a’ crìochnachadh</string>
     <string name="brink_ui_episode_details_8476bd" formatted="false">Mion-fhiosrachadh episode</string>
     <string name="brink_ui_episode_limit_a8e22c" formatted="false">Crìochan episode</string>
     <string name="brink_ui_episode_link_e94fca" formatted="false">Ceangal episode</string>
     <string name="brink_ui_episode_lists_ebb746" formatted="false">Liostaichean de phrògraman</string>
-    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Notaichean episode</string>
     <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Cha b\' urrainn nòtaichean episode a luchdadh. Chan eil an leabharlann a chaidh a shàbhaladh agad air atharrachadh.</string>
     <string name="brink_ui_episode_row_button_a28a06" formatted="false">Putan sreath episode</string>
     <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Episode ri fhaighinn</string>
-    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Episode nach eil ri fhaighinn san leabharlann seo. Tha an clàr-ama agus an nota agad air an cumail.</string>
     <string name="brink_ui_episodes_83f972" formatted="false">Episodes</string>
     <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Episodes bho gach podcast</string>
-    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Bidh prògraman ag ùrachadh gu fèin-ghluasadach mar a bhios an leabharlann agad ag atharrachadh.</string>
-    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Leudaich an cluicheadair nuair a thaghas tu prògram</string>
     <string name="brink_ui_export_and_backup_7979b1" formatted="false">Às-mhalairt agus cùl-taic</string>
     <string name="brink_ui_export_backup_file_41bb93" formatted="false">Às-mhalairt faidhle cùl-taic</string>
     <string name="brink_ui_feedback_aac77d" formatted="false">Fios air ais</string>
@@ -802,13 +676,10 @@
     <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Lean a h-uile podcast ann am faidhle ballrachd às-mhalairt</string>
     <string name="brink_ui_follow_playback_3c732b" formatted="false">Lean ath-chluich</string>
     <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Lean na pod-chraolaidhean a chluicheas tu</string>
-    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Pod-chraolaidhean a leanas tu, rudan as toil leat, ‘Ri thighinn’, liostaichean-cluiche, comharran-leabhair, adhartas èisteachd, pròifil, agus roghainnean. Bidh luchdachadh sìos claisneachd agus faidhlichean claisneachd a chaidh an ion-phortadh a\' fuireach air an fhòn agad. Tha cùl-taicean nan dàta prìobhaideach na h-aplacaid anns an Google Drive agad; chan eil iad a\' sioncronachadh le iCloud no a\' cothlamadh atharrachaidhean eadar uidheaman.</string>
     <string name="brink_ui_following_344b42" formatted="false">A\' leantainn</string>
-    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Faigh rabhadh nuair a dh’ fhoillsicheas an taisbeanadh seo prògram</string>
     <string name="brink_ui_go_to_show_7a36ae" formatted="false">Rach dhan phod-chraoladh</string>
     <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive cùl-taic agus faidhlichean ath-bheothachaidh so-ghiùlain</string>
     <string name="brink_ui_group_episodes_8c107f" formatted="false">Buidhnich prògraman</string>
-    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Buidhnich pod-chraolaidhean gun phasgan a tha a\' co-roinn roinn-seòrsa. Chan atharraich dad gus an cruthaich thu pasgan.</string>
     <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Stiùireadh agus fiosrachadh conaltraidh</string>
     <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Fios air ais haptach</string>
     <string name="brink_ui_having_trouble_446322" formatted="false">A bheil trioblaid agad?</string>
@@ -816,9 +687,6 @@
     <string name="brink_ui_help_b79cac" formatted="false">Cuideachadh</string>
     <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Cuideachadh air an lìon</string>
     <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Cuir am fios am falach nuair a thèid a stad</string>
-    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Falaich na prògraman taghte, thoir air falbh na lethbhric far loidhne aca agus thoir air falbh iad bho ‘Ri thighinn’. Cumar am prògram làithreach. Fanaidh rudan as toil leat, comharran-leabhair agus eachdraidh èisteachd air an sàbhaladh. Cha luchdaich dì-thasgadh sìos iad a-rithist.</string>
-    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Falaich am prògram seo agus thoir air falbh an luchdachadh sìos aige agus an inntrigeadh a tha a\' feitheamh ann an ‘Ri thighinn’. Fanaidh staid èisteachd, rudan as toil leat agus comharran-leabhair air an sàbhaladh. Cumar am prògram làithreach.</string>
-    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Falaich am prògram seo, thoir air falbh a lethbhreac far loidhne agus thoir air falbh e bho ‘Ri thighinn’. Cumar am prògram làithreach. Fanaidh rudan as toil leat, comharran-leabhair agus eachdraidh èisteachd air an sàbhaladh.</string>
     <string name="brink_ui_history_0e7696" formatted="false">Eachdraidh</string>
     <string name="brink_ui_home_3a7869" formatted="false">Dachaigh</string>
     <string name="brink_ui_home_screen_fd0aed" formatted="false">Sgrion dachaigh</string>
@@ -839,15 +707,10 @@
     <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Oighrichibh an òrdugh seòrsachaidh bunaiteach agus am buidheann</string>
     <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ath-thòiseachadh ath-chluich tuigseach</string>
     <string name="brink_ui_interests_756aae" formatted="false">Ùidhean</string>
-    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; ath-thòiseachadh</string>
     <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Cùm lethbhreac den phrògram làithreach agus de ‘Ri thighinn’ mar liosta-chluiche. Chan atharraich ‘Ri thighinn’ fhèin.</string>
-    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Cùm lethbhreac faidhle</string>
     <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Cùm na h-earrannan as ùire</string>
     <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Cùm an sgrion na dhùisg</string>
     <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Cùm suidheachadh èisteachd a’ phrògram seo</string>
-    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Cùm am mionaid seo</string>
-    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Cùm do leabharlann còmhla riut</string>
-    <string name="brink_ui_last_30_days_f8f03f" formatted="false">30 latha mu dheireadh</string>
     <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Cùl-taic soirbheachail mu dheireadh</string>
     <string name="brink_ui_layout_a51190" formatted="false">Cruth</string>
     <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Fàg lèirmheas air Google Play</string>
@@ -857,23 +720,17 @@
     <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Ceadan agus brathan airson bathar-bog stòr fosgailte air an gabhail a-steach ann an Brink. Tha na faidhlichean tùsail rim faighinn gu h-ìosal.</string>
     <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Ceadan agus aithne thùsail</string>
     <string name="brink_ui_like_selected_2ca063" formatted="false">Cuir As toil leam ris na taghaidhean</string>
-    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">A’ còrdadh ri tachartasan a-mhàin</string>
     <string name="brink_ui_limit_per_show_480ff0" formatted="false">Crìochan airson gach taisbeanadh</string>
     <string name="brink_ui_list_name_6c1247" formatted="false">Ainm liosta</string>
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Èist ri beagan phrògraman agus nochdaidh na prìomh thaisbeanaidhean agad an seo.</string>
-    <string name="brink_ui_listened_320591" formatted="false">Dh\'èist</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Ùine èisteachd</string>
     <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Tha ùine èisteachd a\' gabhail a-steach eachdraidh èisteachd an fhòn seo. Thèid an ùine a chaidh a shàbhaladh a chunntadh on àm a thòisich an stadastaireachd. Tha an stadastaireachd ga gabhail a-steach ann an cùl-taicean; ma dh\'aisigeas tu fear, thèid e an àite stadastaireachd an fhòn seo.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Bidh àireamhan èisteachd, ùine air a shàbhaladh agus ath-aithris bliadhnail a’ tòiseachadh a-rithist bho neoni. Tha eachdraidh èisteachd air a chumail.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Luchdaich a-nuas barrachd podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">A’ luchdachadh chaibideilean…</string>
-    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">A’ luchdachadh sìos tar-sgrìobhadh foillsichear…</string>
-    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Dèan liosta-cluiche le làimh, no cleachd riaghailtean gus fear a chumail ùraichte.</string>
     <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Dèan guthan sàmhach nas fhasa a chluinntinn</string>
-    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Dèan guthan nas sàmhaiche nas fhasa a chluinntinn</string>
     <string name="brink_ui_manage_downloads_db077d" formatted="false">Stiùirich luchdachadh sìos</string>
     <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Glanadh làimhe</string>
-    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Bidh luchdachadh sìos làimhe a’ cleachdadh an t-suidheachaidh dàta gluasadach gu h-àrd</string>
     <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Bidh luchdachadh sìos làimhe a’ cleachdadh an t-suidheachadh dàta gluasadach ann an Stòradh &amp; dàta</string>
     <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Comharraich mar a chaidh a chluich</string>
     <string name="brink_ui_mark_played_ec3643" formatted="false">Comharraich mar air a chluich</string>
@@ -897,7 +754,6 @@
     <string name="brink_ui_new_episodes_de4d2c" formatted="false">Seiseanan ùra</string>
     <string name="brink_ui_new_folder_cf28f4" formatted="false">Pasgan ùr</string>
     <string name="brink_ui_new_playlist_b5db70" formatted="false">Liosta-chluiche ùr a</string>
-    <string name="brink_ui_new_releases_136dfb" formatted="false">Foillseachaidhean ùra</string>
     <string name="brink_ui_newer_718c45" formatted="false">Nas ùire</string>
     <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Bidh claisneachd a chaidh a thoirt a-steach às ùr a’ tighinn còmhla ri deireadh do chiudha</string>
     <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Naidheachdan agus cuideachadh</string>
@@ -906,7 +762,6 @@
     <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Chan eil caibideilean air an toirt seachad</string>
     <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Chan eil tachartasan co-ionnan.</string>
     <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Gun chomharran-leabhair co-ionnan</string>
-    <string name="brink_ui_no_matching_text_37256f" formatted="false">Gun teacsa co-ionnan</string>
     <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Gun tar-sgrìobhadh foillsichear</string>
     <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Cha deach atharraichean ciudha a shàbhaladh fhathast</string>
     <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Gun tar-sgrìobhadh a ghabhas leughadh</string>
@@ -917,7 +772,6 @@
     <string name="brink_ui_notifications_788011" formatted="false">Brathan</string>
     <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Sanasan agus smachdan meadhanan</string>
     <string name="brink_ui_now_playing_0906bc" formatted="false">\'Ga chluich an-dràsta</string>
-    <string name="brink_ui_of_listening_a4d615" formatted="false">de dh\'èisteachd</string>
     <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Nuair a bhios e dheth, cumar luchdachadh sìos nam prògraman a chòrd riut</string>
     <string name="brink_ui_offline_listening_5f59e9" formatted="false">Air-loidhne èisteachd</string>
     <string name="brink_ui_older_03281c" formatted="false">Nas sine</string>
@@ -931,9 +785,7 @@
     <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Fosgail cluicheadair nuair a thòisicheas ath-chluich</string>
     <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Ceadan còd fosgailte</string>
     <string name="brink_ui_open_up_next_560237" formatted="false">Fosgail ‘Ri thighinn’</string>
-    <string name="brink_ui_opening_episode_9aac60" formatted="false">A’ fosgladh prògram…</string>
     <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">A\' fosgladh aig a\' phuing seo ann am Brink</string>
-    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Roghainneil. Chan eil frithealaichean aig Brink: fuirichidh an cunntas agad air a’ fòn seo, agus cha tèid cùl-taic ach gu pasgan prìobhaideach san Drive agad.</string>
     <string name="brink_ui_order_6be090" formatted="false">Òrdugh</string>
     <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Cuir a-steach seòladh lìn a tha a’ frithealadh faidhle OPML</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Cuir \'na stad</string>
@@ -945,40 +797,33 @@
     <string name="brink_ui_play_latest_146143" formatted="false">Cluich as ùire</string>
     <string name="brink_ui_play_next_994ffa" formatted="false">Cluich an ath rud</string>
     <string name="brink_ui_play_over_notifications_91001f" formatted="false">Cluich thairis air sanasan</string>
-    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Cluich ‘Ri thighinn’ le gnogag</string>
     <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Cluich bhidio mar fhuaim</string>
     <string name="brink_ui_playback_2db1db" formatted="false">Ath-chluich</string>
     <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Ath-chluich air atharrachadh. Feuch ris na gnìomhan seo fhosgladh a-rithist.</string>
-    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Ath-chluich, luchdachadh sìos agus roghainnean</string>
     <string name="brink_ui_playback_problems_6c25a4" formatted="false">Duilgheadasan ath-chluich</string>
     <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Chan eil roghainnean ath-chluich ri fhaighinn fhad ‘s a tha an leabharlann agad a’ luchdachadh no ag ath-nuadhachadh.</string>
     <string name="brink_ui_playback_settings_b62622" formatted="false">Roghainnean ath-chluich</string>
     <string name="brink_ui_playback_speed_afec2b" formatted="false">Luas ath-chluich</string>
-    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Bidh ath-chluich a’ stad gu fèin-ghluasadach nuair a thig an timer seo gu crìch.</string>
     <string name="brink_ui_played_900b1e" formatted="false">Air a chluich</string>
     <string name="brink_ui_player_64aee8" formatted="false">Cluicheadair</string>
-    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ath-ghoiridean cluicheadair</string>
     <string name="brink_ui_playlist_name_159728" formatted="false">Ainm an liosta-cluiche</string>
     <string name="brink_ui_playlists_dcd0a4" formatted="false">Clàran-ciùil</string>
     <string name="brink_ui_podcast_show" formatted="false">Taisbeanadh podcast</string>
     <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">B’ fheàrr leis a’ phod-chraoladh seo anns an dachaigh carousel</string>
     <string name="brink_ui_preview_324b13" formatted="false">Ro-shealladh</string>
     <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Putanan roimhe agus an ath rud air fònaichean-cluaise, càraichean agus innealan Bluetooth</string>
-    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Bidh òrdughan roimhe agus an ath rud a’ buntainn ris a h-uile podcast, a’ toirt a-steach innealan Bluetooth.</string>
     <string name="brink_ui_previous_button_45460c" formatted="false">Putan roimhe</string>
     <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Dèan prìomhachas air cruinneas leuman</string>
-    <string name="brink_ui_priority_show_cf2e34" formatted="false">Taisbeanadh prìomhachais</string>
     <string name="brink_ui_privacy_54a57c" formatted="false">Prìobhaideachd</string>
     <string name="brink_ui_privacy_policy_ba445c" formatted="false">Poileasaidh prìobhaideachd</string>
     <string name="brink_ui_profile_d696a3" formatted="false">Pròifil</string>
     <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Ceangal foillsichear agus ceangal Brink</string>
     <string name="brink_ui_publisher_network_55541f" formatted="false">Lìonra foillsichear</string>
     <string name="brink_ui_qr_code_2c24d3" formatted="false">QR còd</string>
-    <string name="brink_ui_queue_history_4a7178" formatted="false">Eachdraidh ciudha</string>
-    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Cha b\' urrainn eachdraidh ciudha a luchdadh. Chan eil an ciudha làithreach agad air atharrachadh.</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Eachdraidh Ri thighinn</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Cha b\' urrainn dhuinn eachdraidh Ri thighinn a luchdadh. Cha do dh\'atharraich an t-sreath làithreach agad.</string>
     <string name="brink_ui_queue_order_9da795" formatted="false">Òrdugh ciudha</string>
     <string name="brink_ui_rate_brink_caf818" formatted="false">Ìre Brink</string>
-    <string name="brink_ui_recent_changes_f66a12" formatted="false">Atharrachaidhean o chionn ghoirid</string>
     <string name="brink_ui_recent_searches_228c84" formatted="false">Rannsachaidhean o chionn ghoirid</string>
     <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Air a mholadh leis an taisbeanadh seo</string>
     <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Clàraich stats èisteachd mionaideach</string>
@@ -994,7 +839,7 @@
     <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Àm cuimhneachaidh</string>
     <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Thoir air falbh luchdadh a-nuas</string>
     <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Thoir air falbh luchdachadh sìos…</string>
-    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Thoir air falbh a h-uile geama feitheamh. Bidh am prògram cluiche a’ fuireach, agus bidh eachdraidh ciudha a’ cumail leth-bhreac.</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Thoir air falbh gach earrann a tha a\' feitheamh. Fanaidh an earrann a tha a\' cluich, agus cumaidh eachdraidh Ri thighinn lethbhreac.</string>
     <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Thoir air falbh bho Up Next</string>
     <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Thoir air falbh claisneachd a chaidh a thoirt a-steach aon uair ‘s gu bheil e air a chluich chun deireadh</string>
     <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">A bheil thu airson an luchdachadh sìos a chaidh a thaghadh a thoirt air falbh?</string>
@@ -1002,75 +847,50 @@
     <string name="brink_ui_rename_file_e3526a" formatted="false">Ath-ainmich am faidhle</string>
     <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Thoir ainm ùr air an liosta-cluiche</string>
     <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Ag ath-òrdachadh amannan feitheamh fhad ‘s a chumas tu am prògram gnàthach agus staid ath-chluich. Bidh luachan co-ionann no neo-aithnichte a’ cumail an òrdugh ciudha.</string>
-    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Dèan a-rithist am fàilte agus an suidheachadh cuspair</string>
-    <string name="brink_ui_replace_up_next_59007e" formatted="false">Cuir an àite Up Next?</string>
     <string name="brink_ui_reset_daee76" formatted="false">Ath-shuidhich</string>
     <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Ath-shuidheachadh stats èisteachd?</string>
     <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Ath-shuidheachadh gu default</string>
-    <string name="brink_ui_restart_options_b11f88" formatted="false">Roghainnean ath-thòiseachadh</string>
     <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Ath-thòisich an timer roimhe</string>
     <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Thoir air ais cùl-taic leabharlann</string>
     <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Thoir air ais am faidhle cùl-taic</string>
     <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Thoir air ais bho Drive</string>
     <string name="brink_ui_restore_library_213b17" formatted="false">Thoir air ais leabharlann</string>
-    <string name="brink_ui_restore_queue_695e62" formatted="false">Thoir air ais ciudha</string>
-    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Thoir air ais do leabharlann</string>
     <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ag ath-nuadhachadh do leabharlann…</string>
     <string name="brink_ui_resume_listening" formatted="false">Lean air adhart ag èisteachd</string>
     <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ath-ghoirid airson leantainn air èisteachd</string>
-    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Rach air ais beagan aig ath-thòiseachadh</string>
-    <string name="brink_ui_retention_3b1f58" formatted="false">Gleidheadh</string>
     <string name="brink_ui_retry_942087" formatted="false">Feuch a-rithist</string>
     <string name="brink_ui_retry_episode_details_615b04" formatted="false">Feuch a-rithist mion-fhiosrachadh na h-earrainn</string>
     <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Feuch ri criomagan a luchdadh a-nuas</string>
-    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Feuch a-rithist rannsachadh air-loidhne</string>
     <string name="brink_ui_retry_playback_090c88" formatted="false">Feuch ri ath-chluich</string>
-    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Thoir air ais 10 diogan às deidh stad 5-mionaidean, 15 às deidh uair a thìde agus 30 às deidh latha</string>
-    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Thoir air ais 5 diogan às deidh stad nas fhaide na 30 diog</string>
-    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS biadhadh</string>
     <string name="brink_ui_save_1509f5" formatted="false">Sàbhail</string>
     <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Sàbhail leth-bhreac</string>
     <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Sàbhail mar liosta-cluiche</string>
     <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Sàbhail an geama a luchdadh a-nuas</string>
     <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Sàbhail fiosan ùra gu fèin-ghluasadach. Bidh na tachartasan a th’ ann mar-thà a’ fuireach mar a tha iad.</string>
     <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Sàbhail amannan ciudha airson èisteachd far loidhne</string>
-    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Sàbhail am prògram as ùire nuair a leanas tu taisbeanadh</string>
-    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Sàbhail am prògram as ùire nuair a leanas tu taisbeanadh</string>
     <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Sàbhail an còrr de phrògram sruthach gu stòradh sealach airson èisteachd nas socair. A’ cleachdadh Wi-Fi mura h-eil luchdachadh sìos dàta gluasadach air.</string>
-    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Sàbhail do Google Drive agus cuir air ais nuair a dh’ atharraicheas tu Android fònaichean. Brink a’ cumail na trì cùl-taic as ùire agad.</string>
     <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Fuirichidh luchdachadh sìos a chaidh a shàbhaladh air an inneal seo. Tha sruthadh tasgadan sealach.</string>
     <string name="brink_ui_saved_moment_e55f78" formatted="false">Mionaid air a shàbhaladh</string>
     <string name="brink_ui_search_49c266" formatted="false">Rannsaich</string>
     <string name="brink_ui_search_folders_b2132d" formatted="false">Rannsaich pasganan</string>
-    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Rannsaich podcasts beò agus an leabharlann agad</string>
-    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Rannsaich notaichean, earrannan no tachartasan</string>
     <string name="brink_ui_search_shows_b67257" formatted="false">Rannsachadh a’ sealltainn</string>
     <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Rannsaich airson barrachd phasganan a lorg.</string>
     <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Lorg airson barrachd thaisbeanaidhean a lorg.</string>
-    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Rannsaich na podcasts agad</string>
     <string name="brink_ui_select_2a7802" formatted="false">Tagh</string>
     <string name="brink_ui_select_episode_1060cc" formatted="false">Tagh prògram</string>
-    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Tagh air a thaisbeanadh (suas gu 100)</string>
     <string name="brink_ui_settings_74a883" formatted="false">Suidhichidhean</string>
     <string name="brink_ui_share_29887a" formatted="false">Roinn</string>
     <string name="brink_ui_share_audio_f3a243" formatted="false">Roinn fuaim</string>
     <string name="brink_ui_share_card_61f132" formatted="false">Roinn cairt</string>
-    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Roinn diagnosachd</string>
     <string name="brink_ui_share_episode_5a0321" formatted="false">Roinn earrann</string>
-    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Roinn podcasts pasgan</string>
     <string name="brink_ui_share_link_712a48" formatted="false">Roinn ceangal</string>
-    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Roinn liosta podcast</string>
     <string name="brink_ui_share_qr_code_6423eb" formatted="false">Roinn QR còd</string>
     <string name="brink_ui_share_video_401c5c" formatted="false">Roinn bhidio</string>
-    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Giorraich stadan agus dèan guthan nas sàmhaiche nas fhasa a chluinntinn.</string>
-    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Giorraich amannan sàmhach fhad ‘s a tha thu ag èisteachd</string>
     <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Seall gnìomhan leithid astar agus Marc mar a thèid a chluich ri taobh smachdan ath-chluich</string>
     <string name="brink_ui_show_archived_e9de9f" formatted="false">Taisbeanadh air a thasgadh</string>
     <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Seall prògraman tasglainn</string>
     <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Seall obair-ealain prògram ann am fios meadhanan, scrion glasaidh agus taisbeanadh càr. A’ buntainn bhon ath phrògram.</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Seall, aoigheachd, aoigh, no cuspair</string>
     <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Seall barrachd podcasts</string>
-    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Taisbeanadh air a \' chluicheadair a</string>
     <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Seall tachartasan a chaidh a chluich sa chàr</string>
     <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Seall adhartas ùrachaidh</string>
     <string name="brink_ui_show_settings_1be61d" formatted="false">Seall na roghainnean</string>
@@ -1080,31 +900,23 @@
     <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Clàraich a-steach le Google</string>
     <string name="brink_ui_skip_back_2876c1" formatted="false">Gabh air ais</string>
     <string name="brink_ui_skip_buttons_28df8f" formatted="false">Thoir leum air putanan</string>
-    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Smachdan leuma</string>
     <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Thoir leum air dì-chòdachadh bhidio ann am podcastan bhidio gus dàta agus bataraidh a shàbhaladh</string>
     <string name="brink_ui_skip_forward_328404" formatted="false">Leum air adhart</string>
     <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Thoir leum air an intro</string>
     <string name="brink_ui_skip_outro_dda00e" formatted="false">Leum thar an deireadh</string>
-    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Seachain sàmhchair</string>
     <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Leuman nas slaodaiche ach mionaideach ann an cuid de dh\'fhaidhlichean MP3. Buinidh seo ris an ath phrògram a thèid a luchdadh.</string>
     <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Liosta-chluiche glic</string>
     <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Dealbhan air an sàbhaladh mus atharraich an ciudha. Thèid aiseag an àite ‘Ri thighinn’ fhad \'s a chumas e am prògram làithreach agus staid a\' chluich aige.</string>
     <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Cha b\' urrainn cuid de na faidhlichean a dhearbhadh mar coileanta. Bha iad air an cumail gun atharrachadh.</string>
     <string name="brink_ui_sort_episodes_53f86c" formatted="false">Deasaich episodes</string>
     <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Fuaim agus crith</string>
-    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Astar agus buaidhean claisneachd</string>
-    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Faodar buaidhean luaths is claisneachd a ghnàthachadh airson gach podcast.</string>
-    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Luas agus buaidhean</string>
     <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Dealbh ceàrnagach, sgeulachd no dreach-tìre</string>
     <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Tòisich aig an t-suidheachadh làithreach</string>
-    <string name="brink_ui_start_listening_4c1510" formatted="false">Tòisich ag èisteachd</string>
     <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Ceumannan airson Apple Podcasts, Spotify, Pocket Casts agus feadhainn eile</string>
     <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stad agus dùin am prògram seo. Fanaidh ‘Ri thighinn’.</string>
-    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stad aig fois nàdarra an àite ùine shuidhichte.</string>
     <string name="brink_ui_storage_a69c4d" formatted="false">Stòradh</string>
     <string name="brink_ui_stream_1eec30" formatted="false">Sruth</string>
     <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Sruth air dàta gluasadach?</string>
-    <string name="brink_ui_suggested_folders_557d63" formatted="false">Faidhlichean a tha air am moladh</string>
     <string name="brink_ui_support_be9194" formatted="false">Taic</string>
     <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Sin e airson a-nis</string>
     <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Cha b\' urrainn am pìos a luchdadh. Chan eil an leabharlann agad air atharrachadh.</string>
@@ -1115,7 +927,6 @@
     <string name="brink_ui_theme_efb52e" formatted="false">Cuspair</string>
     <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Chan eil am prògram seo ri fhaighinn san leabharlann agad tuilleadh.</string>
     <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Is e liosta mòr a tha seo. Bidh Brink a’ toirt a-steach aon podcast aig aon àm. Bithear a’ cumail fo-sgrìobhaidhean crìochnaichte ma stadas tu; fosgail am faidhle a-rithist gus inntrigidhean neo-chrìochnaichte fheuchainn a-rithist.</string>
-    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Chan eil am foillsichear seo a\' toirt seachad tar-sgrìobhadh na bhiadh. Faodaidh tu fhathast notaichean a’ phrògram a leughadh.</string>
     <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Chan eil am foillsichear seo air comharran caibideil a thoirt a-steach don phrògram seo.</string>
     <string name="brink_ui_this_show_f6a43d" formatted="false">An taisbeanadh seo</string>
     <string name="brink_ui_time_saved_ae8bfe" formatted="false">Ùine air a shàbhaladh</string>
@@ -1129,25 +940,19 @@
     <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Earrann tar-sgrìobhaidh</string>
     <string name="brink_ui_trim_silence_f521df" formatted="false">Trim sàmhchair</string>
     <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Feuch taisbeanadh, aoigh no cuspair eile.</string>
-    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Cuir dheth gus mion-fhiosrachadh tachartas fhosgladh. Cùm sreath gus ath-òrdachadh anns gach modh.</string>
-    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Cuir dheth gus obair ealain a’ phodcast a shealltainn na àite</string>
     <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Unarchive a h-uile sreath</string>
     <string name="brink_ui_unarchive_f56531" formatted="false">Thoir às an tasglann</string>
     <string name="brink_ui_unfiled_d64dc9" formatted="false">Gun phasgan</string>
     <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Thoir As toil leam far nan taghaidhean</string>
     <string name="brink_ui_unplayed_ee288d" formatted="false">Gun chluich</string>
-    <string name="brink_ui_up_next_e31da5" formatted="false">Suas an ath rud</string>
     <string name="brink_ui_up_next_f9730e" formatted="false">Ri thighinn</string>
     <string name="brink_ui_up_next_order_53c42f" formatted="false">Òrdugh ‘Ri thighinn’</string>
     <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Suaip ‘Ri thighinn’</string>
     <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Suas ri còig mionaidean mar chlaistinn, bhidio, cairt no ceangal</string>
     <string name="brink_ui_use_a_link_2775e5" formatted="false">Cleachd ceangal</string>
     <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Cleachd an ìre as àirde co-dhiù cho fada ris an ìre as ìsle.</string>
-    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Cleachd roghainnean bunaiteach an aplacaid</string>
     <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Cleachd roghainnean app no tagh riaghailtean airson an taisbeanaidh seo.</string>
-    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Cleachd astar is buaidhean eadar-dhealaichte airson a’ phod-chraoladh seo</string>
     <string name="brink_ui_use_library_order_3b7603" formatted="false">Cleachd òrdugh leabharlainn</string>
-    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Cleachd an timer àm leabaidh mu dheireadh agad</string>
     <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">A’ cleachdadh an lìonra luchdachadh sìos fèin-ghluasadach agad agus na roghainnean bataraidh</string>
     <string name="brink_ui_voice_boost_331120" formatted="false">Àrdachadh guth</string>
     <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Dathan phàipear-balla airson widgets a</string>
@@ -1163,31 +968,22 @@
     <string name="brink_ui_widget_compact_label" formatted="false">Brink · Cluicheadair teann</string>
     <string name="brink_ui_widget_description" formatted="false">Ath-thòisich am podcast agad, stad no sgiob gun fhosgladh Brink.</string>
     <string name="brink_ui_widget_wide_label" formatted="false">Brink · Smachdan ath-chluich</string>
-    <string name="brink_ui_with_notes_7f1c11" formatted="false">Le notaichean</string>
     <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Ag obair le Google Drive…</string>
     <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Faodaidh tu an duilleag seo a dhùnadh fhad \'s a tha an t-seic a\' leantainn.</string>
     <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Bidh an cluich làithreach agad, ‘Ri thighinn’, luchdachadh sìos agus eachdraidh èisteachd gun atharrachadh.</string>
     <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Bidh na tachartasan agad, luchdachadh sìos, comharran leabhraichean agus eachdraidh èisteachd a’ fuireach san leabharlann.</string>
     <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Bidh na taisbeanaidhean, tachartasan agus luchdachadh sìos a leanas a’ fuireach anns an leabharlann agad. Feumar clàran-cluiche snasail a chleachdas am pasgan seo a dheasachadh an toiseach.</string>
-    <string name="brink_ui_your_inbox_a114f6" formatted="false">Am bogsa a-steach agad</string>
     <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Cha b\' urrainn dhan leabharlann agad a luchdadh. Tha na h-amannan sàbhalaidh agad air an cumail.</string>
     <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Tha an leabharlann agad air a stòradh air an inneal seo. Sàbhail cùl-taic ann an Google Drive gus fhaighinn air ais air fòn Android eile.</string>
-    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Bidh an leabharlann agad ag obair far loidhne. Ceangail Google Drive ann an lethbhreac glèidhidh lethbhreac glèidhidh airson eile Android fòn.</string>
     <string name="brink_ui_your_name_2c6b2e" formatted="false">D’ ainm</string>
     <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Bidh an ath èisteachd math agad a’ tòiseachadh an seo</string>
     <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Nochdaidh an ciudha a bh’ agad roimhe an seo às deidh dhut tachartasan a thoirt air falbh, a ghlanadh, a sheòrsachadh no a chuir nan àite.</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Tha do chiudha falamh</string>
-    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Nochdaidh na tachartasan a shàbhail thu an seo.</string>
     <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Thèid an eachdraidh rannsachaidh agad air an fhòn seo a thoirt air falbh.</string>
     <string name="brink_ui_your_top_shows_f81924" formatted="false">Tha na taisbeanaidhean as àirde agad</string>
     <string name="brink_ui_your_topics_04f8da" formatted="false">Na cuspairean agad</string>
-    <string name="brink_youtube_empty">Chan eil bhideothan dearbhte rim faighinn airson an stòr seo.</string>
-    <string name="brink_youtube_link_label">YouTube seanail, liosta-cluiche, no ceangal bhidio</string>
     <string name="brink_youtube_lookup">Lorg</string>
     <string name="brink_youtube_open">Fosgailte ann an YouTube</string>
-    <string name="brink_youtube_open_link">Fosgail ceangal YouTube</string>
     <string name="brink_youtube_podcasts">Podchraolaidhean air YouTube</string>
     <string name="brink_youtube_see_all">Faic na h-uile</string>
     <string name="brink_youtube_show_less">Seall nas lugha</string>
-    <string name="brink_youtube_unavailable">Chan eil an catalog bhidio ri fhaighinn an-dràsta.</string>
 </resources>

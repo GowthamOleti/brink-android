@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Aċċessibbiltà</string>
+    <string name="brink_a11y_high_contrast">Żid il-kuntrast</string>
+    <string name="brink_a11y_high_contrast_help">Agħmel it-test u l-fruntieri aktar ċari. Uża kuntrast massimu għat-traskrizzjonijiet.</string>
+    <string name="brink_a11y_bold_text">Test skur</string>
+    <string name="brink_a11y_bold_text_help">Uża ittri eħxen għall-intestaturi, it-tikketti u t-test.</string>
+    <string name="brink_a11y_manual_transcript">Skrollja t-traskrizzjonijiet manwalment</string>
+    <string name="brink_a11y_manual_transcript_help">Iżżomm il-post tiegħek waqt il-listenn. Iċċaħħa \"Segwi l-plejbek\" biex is-srollament jerġa\' jkun awtomatiku.</string>
+    <string name="brink_a11y_extended_undo">Aktar ħin biex tneħħa</string>
+    <string name="brink_a11y_extended_undo_help">Iżżerħa l-irtroddi disponibli għal inqas minn 30 sekonda.</string>
+    <string name="brink_a11y_system">Settings għall-aċċessibbiltà ta\' Android</string>
+    <string name="brink_a11y_system_help">Aġġusta d-daqs tat-test, ingrandiment, screen readers u settings oħra.</string>
+    <string name="brink_a11y_time">%1$s minn %2$s</string>
+</resources>

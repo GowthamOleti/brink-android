@@ -214,7 +214,7 @@ internal object BrinkListeningStatsStore {
     fun reset(context: Context) = write(context, BrinkListeningStats(seeded = true))
     internal fun write(context: Context, next: BrinkListeningStats) {
         val raw = BrinkListeningStatsCodec.encode(next).toString()
-        check(BrinkStorage.preferences(context, FAMILY).edit().putString(KEY, raw).commit())
+        check(BrinkStorage.preferences(context, FAMILY).commitChanges { putString(KEY, raw) })
         memo = raw to next
     }
 }

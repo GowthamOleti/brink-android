@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink kunde inte kontrollera bibliotekslänken. Försök igen när du är online.</string>
     <string name="brink_link_disconnect">Ta bort bibliotekslänken</string>
     <string name="brink_link_disconnect_detail">Android och iPhone slutar dela ändringar. Dina sparade bibliotek och säkerhetskopior finns kvar.</string>
-    <string name="brink_link_apple_account">Apple-konto</string>
     <string name="brink_link_apple_signed_in">Inloggad med Apple</string>
-    <string name="brink_link_checking_apple">Kontrollerar inloggningen med Apple…</string>
     <string name="brink_link_verify_apple">Kontrollera inloggningen med Apple</string>
 </resources>

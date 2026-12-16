@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Ku kaydi qayb kasta oo la ciyaaray kaydka %1$s ee la keydiyay. Nuqullada khadka ka baxsan iyo waxyaabaha sugaya Safka Dhageysiga waa la saarayaa. Qaybta hadda, kuwa la jecel yahay, calaamadaha iyo taariikhda dhageysiga waa la hayaa.</string>
     <string name="brink_ui_archive_selected_d70bea">Ku kaydi kuwa la doortay kaydka</string>
     <string name="brink_ui_archived_eddc81">La kaydiyay</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Marka xadka la gaaro, Ciyaar Xigta waxay beddeli kartaa Ciyaar Dambe isla cusboonaysiintaas. Qaybaha hore ugu jira Safka Dhageysiga way sii jiraan.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Marka xadka la gaaro, Ciyaar ku xigta waxay beddeli kartaa sii-deyn Ciyaar ugu dambeysa ah oo ka timid isla cusboonaysiinta. Qaybaha horay ugu jiray Safka Dhageysiga safka ayay ku sii jiraan.</string>
     <string name="brink_ui_audio_and_video_0b7345">Cod iyo muuqaal</string>
     <string name="brink_ui_audio_only_bdba76">Cod kaliya</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Soo dejinta toos ah waa damsan tahay Dejinta → Soo dejinta; shid si ay tan u shaqeyso.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Dejinta safka toos ah lama heli karo inta maktabadda la raraayo ama la soo celinayo.</string>
     <string name="brink_ui_available_offline_3e5798">Waa la heli karaa khadka la\'aan</string>
-    <string name="brink_ui_best_day_16161d">Maalinta ugu fiican %1$s</string>
     <string name="brink_ui_black_b406fb">Madow</string>
     <string name="brink_ui_bookmark_441da1">Calaamad</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Calaamadee goobta hadda</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Dhaqan iyo Fanka</string>
     <string name="brink_ui_current_folder_5aeab2">Faylka hadda</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Beddel xawaaraha ciyaarista</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Dhageysiga maalinlaha ah ee 30 maalmood ee ugu dambeeyay</string>
     <string name="brink_ui_dark_ae1ef0">Madow</string>
     <string name="brink_ui_date_followed_462d1d">Taariikhda la raacay</string>
     <string name="brink_ui_days_listened_817604">Maalmaha la dhageystay</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Barnaamijyada la qariyay</string>
     <string name="brink_ui_hide_transcript_53025e">Qari qoraalka</string>
     <string name="brink_ui_ideas_interviews_6a9add">Fikrado iyo Wareysiyo</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s wadar ahaan</string>
     <string name="brink_ui_in_up_next_102205">Ku jira Safka Dhageysiga</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Ku jira Safka Dhageysiga. Ka saar Safka Dhageysiga</string>
-    <string name="brink_ui_inactive_episodes_010081">Qaybaha aan firfircooneyn</string>
     <string name="brink_ui_inbox_options_2cfaa5">Doorashooyinka Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Waxay ka kooban tahay dhammaan barnaamijyada la raacay</string>
     <string name="brink_ui_intro_and_outro_32444e">Hordhac iyo gabagabo</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ciyaaristu way joogsatay · taabo ciyaar si aad mar kale isugu dayso</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Qaybaha la ciyaaray waxay ku hoos jiraan Dhammaaday.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Qaybaha la ciyaaray waxay ku hoos jiraan Dhammaaday, kuwa la keydiyay waxay ku hoos jiraan La keydiyay.</string>
-    <string name="brink_ui_played_episodes_fcf595">Qaybaha la ciyaaray</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Ciyaariyaha iyo ciyaariyaha yar</string>
     <string name="brink_ui_playing_298c39">Waa la ciyaarayaa</string>
     <string name="brink_ui_playing_now_885700">Hadda waa la ciyaarayaa</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Kahor cutubka 1 · %1$d cutub</item>
         <item quantity="other">Kahor cutubka 1 · %1$d cutubyo</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d maalin la dhageystay · maalinta ugu fiican %2$s</item>
-        <item quantity="other">%1$d maalmood la dhageystay · maalinta ugu fiican %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Tirtir %1$d soo dejin · %2$s</item>
         <item quantity="other">Tirtir %1$d soo dejin · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Keydi %1$d qayb ee ugu cusub ee aan la ciyaarin oo %2$s ah si loo dhageysto khadka la\'aan. Soo dejintu waxay raacdaa dejinta xogtaada mobaylka.</item>
         <item quantity="other">Keydi %1$d qaybood ee ugu cusub ee aan la ciyaarin oo %2$s ah si loo dhageysto khadka la\'aan. Soo dejintu waxay raacdaa dejinta xogtaada mobaylka.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Dooro %1$d ugu horreeya</item>
-        <item quantity="other">Dooro %1$d ugu horreeya</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Muujinaya %1$d qayb ee ugu horreeya ee %2$d.</item>

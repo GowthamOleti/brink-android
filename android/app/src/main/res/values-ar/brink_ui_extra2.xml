@@ -14,13 +14,11 @@
     <string name="brink_ui2_topic_entertainment">الترفيه</string>
     <string name="brink_ui2_topic_lame_jokes">نكات سخيفة</string>
     <string name="brink_ui2_topic_history">السجل</string>
-    <string name="brink_playlist_new_smart">قائمة تشغيل ذكية جديدة</string>
     <string name="brink_shortcut_no_downloads">لا شيء مُنزَّل بعد</string>
     <string name="brink_shortcut_no_likes">لا شيء في متناول يدك بعد</string>
     <string name="brink_shortcut_no_bookmarks">لم تضع علامة على أي لحظة بعد</string>
     <string name="brink_search_liked">ابحث في الحلقات المُعجَب بها</string>
     <string name="brink_collection_liked_episodes">الحلقات المُعجَب بها</string>
-    <string name="brink_bookmark_note_unsaved">حفظ تغييراتك؟</string>
     <string name="brink_bookmark_note_play_clip">تشغيل المقطع</string>
     <string name="brink_collection_cleanup">تنظيف</string>
     <string name="brink_collection_ready_offline">جاهزة دون اتصال</string>

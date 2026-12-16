@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Opcja „Zawsze tasuj Następne” jest włączona. Następny odcinek jest wybierany losowo.</string>
+    <string name="brink_p12_after_up_next_list">Po Następnych: kontynuuj rozpoczętą listę</string>
+    <string name="brink_p12_after_up_next_show">Po Następnych: autoodtwarzanie z tego programu, jeśli to możliwe</string>
+    <string name="brink_p12_after_up_next_stops">Po Następnych: odtwarzanie się zatrzymuje</string>
+    <string name="brink_p12_up_next_settings">Ustawienia Następnych</string>
+    <string name="brink_p12_shuffle_order_once">Potasuj kolejność raz</string>
+    <string name="brink_p12_auto_added">Dodane automatycznie</string>
+    <string name="brink_p12_manually_queued">Dodane ręcznie</string>
+    <string name="brink_p12_not_downloaded">Niepobrane</string>
+    <string name="brink_p12_playlist_save_limit">Zapisz do 1000 odcinków na playliście.</string>
+    <string name="brink_p12_unliked">Usunięto polubienie</string>
+    <string name="brink_p12_manage_playlists">Zarządzaj playlistami</string>
+    <string name="brink_p12_manage_playlists_hint">Kliknij playlistę, aby dodać do niej ten odcinek. Kliknij zaznaczoną playlistę, aby go z niej usunąć.</string>
+    <string name="brink_p12_removed_from_playlist">Usunięto z: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nie zapisano zmian. Sprawdź, czy odcinek jest dostępny i czy na playliście jest miejsce.</string>
+    <string name="brink_p12_playlist_play_title">Jak odtwarzać tę playlistę?</string>
+    <string name="brink_p12_playlist_play_body">„Odtwórz jako następne” i „Odtwórz jako ostatnie” dodają tylko brakujące odcinki i zachowują obecną kolejkę. Zastąpienie od razu rozpoczyna odtwarzanie i usuwa %1$s. Poprzednia kolejka zostanie zapisana w historii kolejki Następne.</string>
+    <string name="brink_p12_replace_and_play">Zastąp Następne i odtwórz</string>
+    <string name="brink_p12_playlist_type">Typ playlisty</string>
+    <string name="brink_p12_playlist_type_manual">Ręczna</string>
+    <string name="brink_p12_playlist_type_smart">Inteligentna</string>
+    <string name="brink_p12_smart_rule_guide">Wybierz regułę, aby automatycznie dodawać pasujące odcinki.</string>
+    <string name="brink_p12_smart_footer">Pasujące odcinki pojawiają się automatycznie.</string>
+    <string name="brink_p12_manual_footer">Wybieraj odcinki samodzielnie z menu dowolnego odcinka.</string>
+    <string name="brink_p12_create_smart_playlist">Utwórz inteligentną playlistę</string>
+    <string name="brink_p12_filters_daily_limit">Filtry i dzienny limit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Własne filtry i dzienny limit</string>
+    <string name="brink_p12_auto_add_front">Nowe odcinki trafiają na początek Następnych.</string>
+    <string name="brink_p12_auto_add_end">Nowe odcinki trafiają na koniec Następnych.</string>
+    <string name="brink_p12_auto_add_starts_newest">Po włączeniu najpierw dodawany jest najnowszy dostępny odcinek, a potem przyszłe premiery.</string>
+    <string name="brink_p12_episode_filters">Filtry odcinków</string>
+    <string name="brink_p12_any_length">Dowolna długość</string>
+    <string name="brink_p12_unknown_length_passes">Odcinki o nieznanej długości przechodzą przez filtry długości.</string>
+    <string name="brink_p12_minimum_length">Minimalna długość</string>
+    <string name="brink_p12_maximum_length">Maksymalna długość</string>
+    <string name="brink_p12_episode_title">Tytuł odcinka</string>
+    <string name="brink_p12_title_includes">Tytuł zawiera</string>
+    <string name="brink_p12_title_excludes">Tytuł nie zawiera</string>
+    <string name="brink_p12_any_of_these_words">Dowolne z tych słów</string>
+    <string name="brink_p12_none_of_these_words">Żadne z tych słów</string>
+    <string name="brink_p12_daily_queue_limit">Dzienny limit kolejki</string>
+    <string name="brink_p12_daily_limit_footer">Liczy automatyczne dodania z tego programu na tym urządzeniu. Odtworzenie ani usunięcie odcinka nie zwalnia miejsca. Resetuje się o północy.</string>
+    <string name="brink_p12_filters_future_only">Zmiany dotyczą przyszłych premier. Już pominięte odcinki nie zostaną dodane ponownie.</string>
+    <string name="brink_p12_reset_filters">Resetuj filtry</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="few">%d min</item>
+        <item quantity="many">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d dziennie</item>
+        <item quantity="few">%d dziennie</item>
+        <item quantity="many">%d dziennie</item>
+        <item quantity="other">%d dziennie</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Pobrane automatycznie</string>
+    <string name="brink_p12_download_settings">Ustawienia pobierania</string>
+    <string name="brink_p12_library_search_catalog">Szukaj w katalogu podcastów, używając tych samych słów.</string>
+    <string name="brink_p12_search_all_podcasts">Szukaj we wszystkich podcastach</string>
+    <string name="brink_p12_search_your_library">Szukaj w bibliotece</string>
+    <string name="brink_p12_following_status">Obserwuję. %1$s</string>
+    <string name="brink_p12_alerts_on">Powiadomienia o nowych odcinkach są włączone.</string>
+    <string name="brink_p12_alerts_off">Powiadomienia o nowych odcinkach są wyłączone.</string>
+    <string name="brink_p12_alerts_allow">Zezwól na powiadomienia, aby otrzymywać alerty o nowych odcinkach.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Wyłącznik czasowy ustawiony na %d minutę</item>
+        <item quantity="few">Wyłącznik czasowy ustawiony na %d minuty</item>
+        <item quantity="many">Wyłącznik czasowy ustawiony na %d minut</item>
+        <item quantity="other">Wyłącznik czasowy ustawiony na %d minuty</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Wyłącznik czasowy ustawiony na koniec tego odcinka</item>
+        <item quantity="few">Wyłącznik czasowy ustawiony na koniec %d odcinków</item>
+        <item quantity="many">Wyłącznik czasowy ustawiony na koniec %d odcinków</item>
+        <item quantity="other">Wyłącznik czasowy ustawiony na koniec %d odcinka</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Wyłącznik czasowy ustawiony na koniec tego rozdziału</item>
+        <item quantity="few">Wyłącznik czasowy ustawiony na koniec %d rozdziałów</item>
+        <item quantity="many">Wyłącznik czasowy ustawiony na koniec %d rozdziałów</item>
+        <item quantity="other">Wyłącznik czasowy ustawiony na koniec %d rozdziału</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Wyłącznik czasowy przedłużony o %d minutę</item>
+        <item quantity="few">Wyłącznik czasowy przedłużony o %d minuty</item>
+        <item quantity="many">Wyłącznik czasowy przedłużony o %d minut</item>
+        <item quantity="other">Wyłącznik czasowy przedłużony o %d minuty</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Wyłącznik czasowy wyłączony</string>
+    <string name="brink_p12_now_playing_label">Teraz odtwarzane: %1$s, z %2$s</string>
+    <string name="brink_p12_open_full_player">otwórz pełny odtwarzacz</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Przeniesiono na pozycję %1$d z %2$d</item>
+        <item quantity="few">Przeniesiono na pozycję %1$d z %2$d</item>
+        <item quantity="many">Przeniesiono na pozycję %1$d z %2$d</item>
+        <item quantity="other">Przeniesiono na pozycję %1$d z %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">z YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. odcinków w Następnych</string>
+    <string name="brink_podcast_settings_archive_help">„Archiwizuj nieaktywne” liczy czas od ostatniego odtworzenia, pobrania lub przeskanowania odcinka. „Zachowaj najnowsze” archiwizuje starsze odcinki ponad tę liczbę, zachowując bieżący odcinek, Następne i zakładki.</string>
+    <string name="brink_p12_sleep_set_this_episode">Wyłącznik czasowy ustawiony na koniec tego odcinka</string>
+    <string name="brink_p12_sleep_set_this_chapter">Wyłącznik czasowy ustawiony na koniec tego rozdziału</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">이 빌드에서는 Google 라이브러리 동기화를 사용할 수 없습니다.</string>
+    <string name="brink_car_sync_description">휴대폰에서와 동일한 Google 계정을 사용하여 팟캐스트, 재생 목록 및 청취 진행 상황을 동기화하세요.</string>
+    <string name="brink_car_opml_link">OPML 파일에 대한 HTTPS 링크</string>
+    <string name="brink_car_section_sync">라이브러리 동기화</string>
+    <string name="brink_car_library_load_failed">라이브러리를 열 수 없습니다. 설정을 닫고 다시 시도하세요.</string>
+    <string name="brink_car_search_no_results">\"%1$s\"과(와) 일치하는 팟캐스트가 없습니다.</string>
+    <string name="brink_car_search_prompt">팔로우할 팟캐스트를 검색하세요.</string>
+    <string name="brink_car_refresh_episodes">에피소드 새로고침</string>
+    <string name="brink_car_library_empty">아직 팔로우하는 팟캐스트가 없습니다. 일부를 추가한 다음 미디어 화면에서 찾아보세요.</string>
+    <string name="brink_car_speed">속도</string>
+    <string name="brink_car_trim_silence_detail">연설의 일시정지를 단축합니다</string>
+    <string name="brink_car_volume_boost">볼륨 부스트</string>
+    <string name="brink_car_volume_boost_detail">도로 소음 때문에 더 큰 목소리</string>
+    <string name="brink_car_show_played">재생된 에피소드 표시</string>
+    <string name="brink_car_show_played_detail">팟캐스트를 탐색할 때 재생된 에피소드 포함</string>
+    <string name="brink_car_metered_downloads">모바일 데이터로 다운로드</string>
+    <string name="brink_car_metered_downloads_detail">끄면 Wi-Fi에 에피소드 다운로드가 유지됩니다.</string>
+    <string name="brink_car_downloads_note">다운로드한 에피소드는 미디어 화면의 라이브러리 → 다운로드에 표시되며 연결 없이 재생됩니다.</string>
+    <string name="brink_car_notices">공지사항</string>
+    <string name="brink_car_library_notices">%1$s 공지사항</string>
+    <string name="brink_car_document_load_failed">이 문서를 로드할 수 없습니다.</string>
+    <string name="brink_car_about_version">자동차용 벼랑 %1$s</string>
+    <string name="brink_car_about_guest">손님으로 듣거나 도서관 동기화에서 Google 계정을 연결하세요.</string>
+    <string name="brink_car_open_source_licences">오픈소스 라이선스</string>
+</resources>

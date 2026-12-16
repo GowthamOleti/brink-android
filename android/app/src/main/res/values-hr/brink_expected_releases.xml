@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Sljedeće izdanje</string>
+    <string name="brink_inbox_release_time_unconfirmed">Danas · vrijeme nije potvrđeno</string>
+    <string name="brink_inbox_release_today_around">Očekuje se otprilike: %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Obično do %1$s</string>
+</resources>

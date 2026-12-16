@@ -13,10 +13,7 @@
     <string name="brink_home_filter_priority">优先</string>
     <string name="brink_home_filter_yesterday">昨天</string>
     <string name="brink_inbox_expected_releases">预计发布</string>
-    <string name="brink_inbox_expected_today">预计今天更新</string>
-    <string name="brink_inbox_expected_tomorrow">预计明天更新</string>
     <string name="brink_inbox_released_today">今天已发布</string>
-    <string name="brink_library_add_suggested">添加建议的文件夹</string>
     <string name="brink_library_caught_up">都听完啦</string>
     <string name="brink_library_compact_grid">紧凑网格</string>
     <string name="brink_library_create_folder">创建文件夹</string>
@@ -42,10 +39,8 @@
     <string name="brink_onboarding_choose">上传 OPML 文件</string>
     <string name="brink_onboarding_clear_search">清除搜索</string>
     <string name="brink_onboarding_dismiss">关闭</string>
-    <string name="brink_onboarding_done">完成</string>
     <string name="brink_onboarding_following">已关注</string>
     <string name="brink_onboarding_guest">以访客身份继续</string>
-    <string name="brink_onboarding_import_action">导入</string>
     <string name="brink_onboarding_import_title">把你的节目带到 Brink</string>
     <string name="brink_onboarding_opml_help">怎么获得 OPML 文件？</string>
     <string name="brink_onboarding_results">搜索结果</string>
@@ -56,7 +51,6 @@
     <string name="brink_onboarding_screenshot_title">上传截图</string>
     <string name="brink_onboarding_search">搜索播客</string>
     <string name="brink_onboarding_suggestions">选择要关注的播客</string>
-    <string name="brink_onboarding_tap_to_continue">点按任意处继续</string>
     <string name="brink_onboarding_topics">选择你喜欢的</string>
     <string name="brink_onboarding_topics_detail">点按符合你的主题。Brink 会在你收听时持续学习。</string>
     <string name="brink_open_show">打开节目</string>
@@ -76,10 +70,7 @@
     <string name="brink_strip_loading">正在载入播放</string>
     <string name="brink_sync_now">立即同步</string>
     <string name="brink_ui_add_to_queue_34b25c">加入待播清单</string>
-    <string name="brink_ui_app_0d04bf">应用</string>
-    <string name="brink_ui_audio_effects_6f8bfb">音频效果</string>
     <string name="brink_ui_automatic_downloads_349326">自动下载</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">你关注的节目里可以听的更新。</string>
     <string name="brink_ui_bedtime_57f8d3">睡前</string>
     <string name="brink_ui_bookmark_note_cefaf2">书签备注</string>
     <string name="brink_ui_clear_queue_history_dc8880">要清除待播清单历史吗？</string>
@@ -91,9 +82,6 @@
     <string name="brink_ui_dark_up_next_f0c399">深色待播清单</string>
     <string name="brink_ui_delete_this_file_ee4e10">要删除此文件吗？</string>
     <string name="brink_ui_disconnect_acfc5b">断开连接</string>
-    <string name="brink_ui_episode_notes_8ef7ac">单集说明</string>
-    <string name="brink_ui_last_30_days_f8f03f">最近 30 天</string>
-    <string name="brink_ui_listened_320591">已收听</string>
     <string name="brink_ui_max_minutes_b561b3">最长分钟数</string>
     <string name="brink_ui_move_earlier_736612">往前移</string>
     <string name="brink_ui_move_later_d6e856">往后移</string>
@@ -101,22 +89,17 @@
     <string name="brink_ui_open_library_11e903">打开资料库</string>
     <string name="brink_ui_open_up_next_560237">打开待播清单</string>
     <string name="brink_ui_order_6be090">排序</string>
-    <string name="brink_ui_priority_show_cf2e34">优先节目</string>
     <string name="brink_ui_rate_brink_caf818">为 Brink 评分</string>
     <string name="brink_ui_refresh_0e9161">刷新</string>
     <string name="brink_ui_remove_selected_downloads_b2c997">要移除所选下载吗？</string>
-    <string name="brink_ui_replace_up_next_59007e">要替换待播清单吗？</string>
     <string name="brink_ui_reset_daee76">重置</string>
     <string name="brink_ui_search_shows_b67257">搜索节目</string>
     <string name="brink_ui_select_episode_1060cc">选择单集</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1">节目、主持人、嘉宾或主题</string>
     <string name="brink_ui_show_settings_1be61d">节目设置</string>
     <string name="brink_ui_skip_buttons_28df8f">跳转按钮</string>
     <string name="brink_ui_skip_intro_5ee6bb">跳过片头</string>
     <string name="brink_ui_wi_fi_only_ca99bb">仅 Wi-Fi</string>
-    <string name="brink_ui_your_inbox_a114f6">收件箱</string>
     <string name="brink_ui_your_name_2c6b2e">你的名字</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1">你的待播清单已清空</string>
     <string name="brink_ui_your_top_shows_f81924">你最爱的节目</string>
     <string name="brink_youtube_open">在 YouTube 中打开</string>
 </resources>

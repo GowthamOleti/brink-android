@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import androidx.compose.ui.res.stringResource
 
 import android.app.Activity
@@ -73,7 +75,7 @@ internal object BrinkEngage {
             .apply { if (episode.publishedAt > 0) setPublishDateEpochMillis(episode.publishedAt) }
             .setLastEngagementTimeMillis(item.lastPlayedAt)
             .apply { episode.artworkUrl.takeIf { it.startsWith("https://") }?.let { art ->
-                addPosterImage(com.google.android.engage.common.datamodel.Image.Builder().setImageUri(Uri.parse(art))
+                addPosterImage(com.google.android.engage.common.datamodel.Image.Builder().setImageUri(art.toUri())
                     .setImageWidthInPixel(600).setImageHeightInPixel(600).build())
             } }
             .build()
@@ -83,7 +85,11 @@ internal object BrinkEngage {
 /** Engage asks apps to republish on these broadcasts. Republishing is the only effect. */
 class BrinkEngageReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action?.startsWith("com.google.android.engage.action.PUBLISH") != true) return
+        if (intent.action !in setOf(
+                "com.google.android.engage.action.PUBLISH_RECOMMENDATION",
+                "com.google.android.engage.action.PUBLISH_FEATURED",
+                "com.google.android.engage.action.PUBLISH_CONTINUATION"
+            )) return
         val pending = goAsync()
         Thread { try { BrinkEngage.publish(context, force = true) } finally { pending.finish() } }.start()
     }
@@ -103,7 +109,7 @@ internal object BrinkReviewPrompt {
             val prefs = BrinkStorage.preferences(app, "brink-native")
             val installed = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).firstInstallTime }.getOrDefault(System.currentTimeMillis())
             val ok = shouldAsk(BrinkProgress(app).snapshot().completed.size, installed, prefs.getLong(KEY, 0), System.currentTimeMillis())
-            if (ok) prefs.edit().putLong(KEY, System.currentTimeMillis()).commit()
+            if (ok) prefs.commitChanges { putLong(KEY, System.currentTimeMillis()) }
             ok
         }.whenComplete { ok, _ ->
             if (ok != true) return@whenComplete
@@ -114,7 +120,7 @@ internal object BrinkReviewPrompt {
             }
         }
     }
-    fun storeIntent(context: Context): Intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${context.packageName}"))
+    fun storeIntent(context: Context): Intent = Intent(Intent.ACTION_VIEW, "market://details?id=${context.packageName}".toUri())
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }
 

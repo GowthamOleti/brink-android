@@ -38,6 +38,8 @@ def signature(text):
 
 def translation_tag(folder):
     suffix = folder.removeprefix("values-")
+    # Android resource folders use the legacy Java codes. The picker uses BCP 47.
+    suffix = {"iw": "he", "in": "id", "ji": "yi"}.get(suffix, suffix)
     if suffix.startswith("b+"):
         return suffix[2:].replace("+", "-")
     if re.fullmatch(r"[a-z]{2,3}(?:-r[A-Z]{2})?", suffix):
@@ -86,8 +88,20 @@ def compare(key, default, local):
     for base, translated in pairs:
         if not element_text(translated):
             return f"{key}: empty translation"
-        if source.get("formatted") != "false" and signature(element_text(base)) != signature(element_text(translated)):
-            return f"{key}: mismatched format arguments"
+        if source.get("formatted") == "false":
+            continue
+        expected = signature(element_text(base))
+        actual = signature(element_text(translated))
+        if expected == actual:
+            continue
+        # Some languages spell out one or use a dual form. Only the count
+        # can be implicit, and only if the other form takes that count.
+        if kind == "plurals" and translated.get("quantity") in {"one", "two"}:
+            count = Counter({(1, "d"): 1})
+            if (signature(element_text(defaults["other"])) == count
+                    and (expected == count and not actual or actual == count and not expected)):
+                continue
+        return f"{key}: mismatched format arguments"
     return None
 
 
@@ -102,8 +116,8 @@ def main():
     base_overrides = slate["translations"]
     res = SRC / "res"
     problems = []
-    if len(languages) < 40 or len(set(languages)) != len(languages) or any(not re.fullmatch(r"[a-z]{2,3}", tag) for tag in languages):
-        problems.append("Launch slate must specify at least 40 distinct base languages.")
+    if len(languages) < 100 or len(set(languages)) != len(languages) or any(not re.fullmatch(r"[a-z]{2,3}", tag) for tag in languages):
+        problems.append("Launch slate must specify at least 100 distinct base languages.")
     if "en" not in languages:
         problems.append("English must be listed as the origin language.")
     for base, tags in variants.items():

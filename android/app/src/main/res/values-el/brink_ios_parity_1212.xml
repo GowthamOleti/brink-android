@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Η επιλογή «Πάντα τυχαία σειρά στο Επόμενο» είναι ενεργή. Το επόμενο επεισόδιο επιλέγεται τυχαία.</string>
+    <string name="brink_p12_after_up_next_list">Μετά το Επόμενο: συνέχεια της λίστας που ξεκίνησες</string>
+    <string name="brink_p12_after_up_next_show">Μετά το Επόμενο: αυτόματη αναπαραγωγή από αυτή την εκπομπή, αν υπάρχει</string>
+    <string name="brink_p12_after_up_next_stops">Μετά το Επόμενο: η αναπαραγωγή σταματά</string>
+    <string name="brink_p12_up_next_settings">Ρυθμίσεις του Επόμενου</string>
+    <string name="brink_p12_shuffle_order_once">Ανακάτεμα σειράς μία φορά</string>
+    <string name="brink_p12_auto_added">Προστέθηκε αυτόματα</string>
+    <string name="brink_p12_manually_queued">Προστέθηκε χειροκίνητα</string>
+    <string name="brink_p12_not_downloaded">Δεν έχει ληφθεί</string>
+    <string name="brink_p12_playlist_save_limit">Αποθήκευσε έως 1.000 επεισόδια σε μια λίστα αναπαραγωγής.</string>
+    <string name="brink_p12_unliked">Αφαιρέθηκε το «μου αρέσει»</string>
+    <string name="brink_p12_manage_playlists">Διαχείριση λιστών αναπαραγωγής</string>
+    <string name="brink_p12_manage_playlists_hint">Πάτησε μια λίστα αναπαραγωγής για να προσθέσεις αυτό το επεισόδιο. Πάτησε μια επιλεγμένη λίστα για να το αφαιρέσεις.</string>
+    <string name="brink_p12_removed_from_playlist">Αφαιρέθηκε από: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Δεν αποθηκεύτηκαν αλλαγές. Έλεγξε ότι το επεισόδιο είναι διαθέσιμο και ότι η λίστα έχει χώρο.</string>
+    <string name="brink_p12_playlist_play_title">Πώς να παίξει αυτή η λίστα αναπαραγωγής;</string>
+    <string name="brink_p12_playlist_play_body">Το «Παίξε επόμενο» και το «Παίξε τελευταίο» προσθέτουν μόνο τα επεισόδια που λείπουν και διατηρούν την τρέχουσα ουρά σου. Η αντικατάσταση ξεκινά την αναπαραγωγή τώρα και αφαιρεί %1$s. Η προηγούμενη ουρά σου αποθηκεύεται στο Ιστορικό του Επόμενου.</string>
+    <string name="brink_p12_replace_and_play">Αντικατάσταση του Επόμενου και αναπαραγωγή</string>
+    <string name="brink_p12_playlist_type">Τύπος λίστας αναπαραγωγής</string>
+    <string name="brink_p12_playlist_type_manual">Χειροκίνητη</string>
+    <string name="brink_p12_playlist_type_smart">Έξυπνη</string>
+    <string name="brink_p12_smart_rule_guide">Επίλεξε έναν κανόνα για να προστίθενται αυτόματα τα επεισόδια που ταιριάζουν.</string>
+    <string name="brink_p12_smart_footer">Τα επεισόδια που ταιριάζουν εμφανίζονται αυτόματα.</string>
+    <string name="brink_p12_manual_footer">Διάλεξε μόνος σου επεισόδια από το μενού οποιουδήποτε επεισοδίου.</string>
+    <string name="brink_p12_create_smart_playlist">Δημιουργία έξυπνης λίστας αναπαραγωγής</string>
+    <string name="brink_p12_filters_daily_limit">Φίλτρα και ημερήσιο όριο</string>
+    <string name="brink_p12_custom_filters_daily_limit">Προσαρμοσμένα φίλτρα και ημερήσιο όριο</string>
+    <string name="brink_p12_auto_add_front">Τα νέα επεισόδια μπαίνουν στην αρχή του Επόμενου.</string>
+    <string name="brink_p12_auto_add_end">Τα νέα επεισόδια μπαίνουν στο τέλος του Επόμενου.</string>
+    <string name="brink_p12_auto_add_starts_newest">Όταν το ενεργοποιήσεις, ξεκινά με το πιο πρόσφατο διαθέσιμο επεισόδιο και μετά προσθέτει τις μελλοντικές κυκλοφορίες.</string>
+    <string name="brink_p12_episode_filters">Φίλτρα επεισοδίων</string>
+    <string name="brink_p12_any_length">Οποιαδήποτε διάρκεια</string>
+    <string name="brink_p12_unknown_length_passes">Τα επεισόδια με άγνωστη διάρκεια περνούν τα φίλτρα διάρκειας.</string>
+    <string name="brink_p12_minimum_length">Ελάχιστη διάρκεια</string>
+    <string name="brink_p12_maximum_length">Μέγιστη διάρκεια</string>
+    <string name="brink_p12_episode_title">Τίτλος επεισοδίου</string>
+    <string name="brink_p12_title_includes">Ο τίτλος περιέχει</string>
+    <string name="brink_p12_title_excludes">Ο τίτλος δεν περιέχει</string>
+    <string name="brink_p12_any_of_these_words">Οποιαδήποτε από αυτές τις λέξεις</string>
+    <string name="brink_p12_none_of_these_words">Καμία από αυτές τις λέξεις</string>
+    <string name="brink_p12_daily_queue_limit">Ημερήσιο όριο ουράς</string>
+    <string name="brink_p12_daily_limit_footer">Μετρά τις αυτόματες προσθήκες από αυτή την εκπομπή σε αυτή τη συσκευή. Η αναπαραγωγή ή η αφαίρεση ενός επεισοδίου δεν ελευθερώνει θέση. Μηδενίζεται τα μεσάνυχτα.</string>
+    <string name="brink_p12_filters_future_only">Οι αλλαγές ισχύουν για μελλοντικές κυκλοφορίες. Τα επεισόδια που έχουν ήδη παραλειφθεί δεν θα προστεθούν ξανά.</string>
+    <string name="brink_p12_reset_filters">Επαναφορά φίλτρων</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d λεπτό</item>
+        <item quantity="other">%d λεπτά</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d την ημέρα</item>
+        <item quantity="other">%d την ημέρα</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Λήφθηκε αυτόματα</string>
+    <string name="brink_p12_download_settings">Ρυθμίσεις λήψεων</string>
+    <string name="brink_p12_library_search_catalog">Αναζήτησε στον κατάλογο podcast με τις ίδιες λέξεις.</string>
+    <string name="brink_p12_search_all_podcasts">Αναζήτηση σε όλα τα podcast</string>
+    <string name="brink_p12_search_your_library">Αναζήτηση στη βιβλιοθήκη σου</string>
+    <string name="brink_p12_following_status">Ακολουθείς. %1$s</string>
+    <string name="brink_p12_alerts_on">Οι ειδοποιήσεις νέων επεισοδίων είναι ενεργές.</string>
+    <string name="brink_p12_alerts_off">Οι ειδοποιήσεις νέων επεισοδίων είναι ανενεργές.</string>
+    <string name="brink_p12_alerts_allow">Επίτρεψε τις ειδοποιήσεις για να λαμβάνεις ειδοποιήσεις νέων επεισοδίων.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Ο χρονοδιακόπτης ύπνου ορίστηκε για %d λεπτό</item>
+        <item quantity="other">Ο χρονοδιακόπτης ύπνου ορίστηκε για %d λεπτά</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος αυτού του επεισοδίου</item>
+        <item quantity="other">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος %d επεισοδίων</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος αυτού του κεφαλαίου</item>
+        <item quantity="other">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος %d κεφαλαίων</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Ο χρονοδιακόπτης ύπνου παρατάθηκε κατά %d λεπτό</item>
+        <item quantity="other">Ο χρονοδιακόπτης ύπνου παρατάθηκε κατά %d λεπτά</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Χρονοδιακόπτης ύπνου ανενεργός</string>
+    <string name="brink_p12_now_playing_label">Παίζει τώρα: %1$s, από %2$s</string>
+    <string name="brink_p12_open_full_player">άνοιγμα πλήρους προγράμματος αναπαραγωγής</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Μετακινήθηκε στη θέση %1$d από %2$d</item>
+        <item quantity="other">Μετακινήθηκε στη θέση %1$d από %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">από YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Μέγιστα επεισόδια στο Επόμενο</string>
+    <string name="brink_podcast_settings_archive_help">Η αρχειοθέτηση ανενεργών μετρά τον χρόνο από την τελευταία αναπαραγωγή, λήψη ή σάρωση ενός επεισοδίου. Η διατήρηση των πιο πρόσφατων αρχειοθετεί τα παλαιότερα επεισόδια πέρα από αυτόν τον αριθμό, κρατώντας το τρέχον επεισόδιο, το Επόμενο και τους σελιδοδείκτες.</string>
+    <string name="brink_p12_sleep_set_this_episode">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος αυτού του επεισοδίου</string>
+    <string name="brink_p12_sleep_set_this_chapter">Ο χρονοδιακόπτης ύπνου ορίστηκε για το τέλος αυτού του κεφαλαίου</string>
+</resources>

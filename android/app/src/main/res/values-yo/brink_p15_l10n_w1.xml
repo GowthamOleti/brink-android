@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Ìbẹ̀rẹ̀</string>
+    <string name="brink_p15_open_brink_to">Ṣí Brink sí</string>
+    <string name="brink_p15_open_brink_to_help">Yan ojú-ìwé àkọ́kọ́ tí o máa rí nígbà tí Brink bá ṣí.</string>
+    <string name="brink_p15_page_inbox">Apo-iwọle</string>
+    <string name="brink_p15_page_library">Ile-ikawe</string>
+    <string name="brink_p15_page_search">Wá</string>
+    <string name="brink_p15_inbox_search">Wá àwọn iṣẹ́lẹ̀ tuntun</string>
+    <string name="brink_p15_inbox_no_matches">Kò sí èyí tó bá a mu</string>
+    <string name="brink_p15_inbox_no_matches_body">Gbìyànjú àkọlé mìíràn, adarọ-ese mìíràn, tàbí gbólóhùn kan láti inú àpèjúwe iṣẹ́lẹ̀.</string>
+    <string name="brink_p15_inbox_caught_up">O ti parí gbogbo rẹ̀</string>
+    <string name="brink_p15_inbox_caught_up_body">Àwọn iṣẹ́lẹ̀ tí o fi sí ìlà, tí o parí tàbí tí o fi sínú ilé-ìpamọ́ máa ń kúrò ní Apo-iwọle. Wò ó nínú Atẹle, Ìtàn gbígbọ́ tàbí Ilé-ìpamọ́.</string>
+    <string name="brink_p15_inbox_check_new">Ṣàyẹ̀wò fún àwọn iṣẹ́lẹ̀ tuntun</string>
+    <string name="brink_p15_inbox_heading_tip">Tẹ àkọlé kan láti ká tàbí ṣí àwọn iṣẹ́lẹ̀ rẹ̀.</string>
+    <string name="brink_p15_pill_show_first">Fi sí iwájú</string>
+    <string name="brink_p15_pill_open_here">Bẹ̀rẹ̀ Apo-iwọle pẹ̀lú àlẹ̀mọ́ yìí</string>
+    <string name="brink_p15_pill_hide">Fi àlẹ̀mọ́ pamọ́</string>
+    <string name="brink_p15_group_collapsed">A ti ká a</string>
+    <string name="brink_p15_group_expanded">A ti ṣí i</string>
+    <string name="brink_p15_group_by_genre">Nípa oríṣi</string>
+    <string name="brink_p15_group_other">Òmíràn</string>
+    <string name="brink_p15_episodes_per_show">Iṣẹ́lẹ̀ fún adarọ-ese kọ̀ọ̀kan</string>
+    <string name="brink_p15_home_layout">Ìṣètò Ilé</string>
+    <string name="brink_p15_home_standard">Boṣewa</string>
+    <string name="brink_p15_home_simple">Rọrùn</string>
+    <string name="brink_p15_home_standard_help">Bẹ̀rẹ̀ pẹ̀lú káròsẹ́lì àti àwọn apá Ilé tí o yàn.</string>
+    <string name="brink_p15_home_simple_help">Bẹ̀rẹ̀ pẹ̀lú Tẹsiwaju Gbigbọ àti Apo-iwọle rẹ.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ṣí tààrà sí Apo-iwọle rẹ.</string>
+    <string name="brink_p15_expected_card">Àwọn ìtújáde tí a retí</string>
+    <string name="brink_p15_expected_card_help">Káàdì tó ń fi àwọn adarọ-ese tí a retí lónìí hàn. Ìṣètò àkókò kíkún wà nínú àkójọ ìyàn Apo-iwọle.</string>
+    <string name="brink_p15_carousel_source">Ohun tí ó máa hàn nínú káròsẹ́lì</string>
+    <string name="brink_p15_carousel_cards">Àwọn káàdì</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Káàdì %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Àwọn iṣẹ́lẹ̀ tuntun</string>
+    <string name="brink_p15_carousel_starred">Láti inú àwọn adarọ-ese tí o fi ìràwọ̀ sí</string>
+    <string name="brink_p15_carousel_new_help">Gbogbo ohun tuntun láti inú àwọn adarọ-ese tí o ń tẹ̀lé.</string>
+    <string name="brink_p15_carousel_up_next_help">Àwọn iṣẹ́lẹ̀ tí o fi sí ìlà, ní ètò ìmúṣiṣẹ́.</string>
+    <string name="brink_p15_carousel_starred_help">Àwọn iṣẹ́lẹ̀ tuntun láti inú àwọn adarọ-ese tí o ń gbọ́ jùlọ.</string>
+    <string name="brink_p15_carousel_empty_new">Kò sí ohun tuntun báyìí</string>
+    <string name="brink_p15_carousel_empty_new_body">Tẹ̀lé adarọ-ese kan, àwọn iṣẹ́lẹ̀ tuntun rẹ̀ yóò sì hàn níbí, wọ́n ti ṣetán láti mú ṣiṣẹ́.</string>
+    <string name="brink_p15_carousel_empty_up_next">Kò sí nǹkan ní ìlà síbẹ̀</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Fi iṣẹ́lẹ̀ kan kún ìlà rẹ, yóò sì tò sí ibí.</string>
+    <string name="brink_p15_carousel_empty_starred">Kò sí àyànfẹ́ síbẹ̀</string>
+    <string name="brink_p15_carousel_empty_starred_body">Gbọ́ adarọ-ese kan fún ìgbà díẹ̀, àwọn iṣẹ́lẹ̀ tuntun rẹ̀ yóò sì ṣáájú káròsẹ́lì yìí.</string>
+    <string name="brink_p15_carousel_show_new">Fi àwọn iṣẹ́lẹ̀ tuntun hàn</string>
+    <string name="brink_p15_auto_added_up_next">A fi kún Atẹle fúnra rẹ̀</string>
+    <string name="brink_p15_releases_stale">Àwọn ìtújáde lè ti di ọjọ́ àtijọ́</string>
+    <string name="brink_p15_releases_stale_body">Ìmúdójúìwọ̀n tó kẹ́yìn: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Ra dé òpin sí òsì</string>
+    <string name="brink_p15_show_limits">Òdiwọ̀n adarọ-ese</string>
+    <string name="brink_p15_show_limits_help">Fún adarọ-ese kan ní iye iṣẹ́lẹ̀ tirẹ̀ fún ọjọ́ kan.</string>
+    <string name="brink_p15_search_followed_shows">Wá àwọn adarọ-ese tí o ń tẹ̀lé</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Adarọ-ese %d ní òdiwọ̀n tiwọn</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Rírà dé òpin máa ń ṣe iṣẹ́ tó wà ní ìkángun. Rírà sí ọ̀tún máa ń fi iṣẹ́lẹ̀ náà sí ìlà; rírà sí òsì máa ń fi í sínú ilé-ìpamọ́ tàbí sàmì sí i pé a ti gbọ́ ọ.</string>
+    <string name="brink_p15_your_schedule">Ìṣètò àkókò rẹ</string>
+    <string name="brink_p15_good_morning">Ẹ káàárọ̀</string>
+    <string name="brink_p15_good_afternoon">Ẹ káàsán</string>
+    <string name="brink_p15_good_evening">Ẹ kúùrọ̀lẹ́</string>
+    <string name="brink_p15_tomorrow">Ọ̀la</string>
+    <string name="brink_p15_next_hour">wákàtí tó ń bọ̀</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">wákàtí %d tó ń bọ̀</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tó ń jáde lónìí — %2$d ti jáde, a sì ń retí %3$d nínú %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tó ń jáde lónìí — %2$d ti jáde, a sì ṣì ń retí %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí lónìí — kò sí èyí tó ti jáde, a retí gbogbo wọn nínú %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí lónìí — kò sí èyí tó ti jáde.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Gbogbo iṣẹ́lẹ̀ %1$d tí a retí lónìí ti jáde.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí lọ́la, bẹ̀rẹ̀ ní àyíká %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí lọ́la.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí ní %2$s, bẹ̀rẹ̀ ní àyíká %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">O ní iṣẹ́lẹ̀ %1$d tí a retí ní %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Báyìí · %1$s</string>
+    <string name="brink_p15_delayed">Ó ti pẹ́</string>
+    <string name="brink_p15_new_daily">Àwọn iṣẹ́lẹ̀ tuntun lójoojúmọ́</string>
+    <string name="brink_p15_usually_drops">Ó sábà máa ń jáde ní %1$s</string>
+    <string name="brink_p15_surprise_drop">Ìtújáde àìròtẹ́lẹ̀</string>
+    <string name="brink_p15_back_after">Ó padà lẹ́yìn %1$s</string>
+    <string name="brink_p15_span_pair">%1$s àti %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">ọjọ́ %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">oṣù %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">ọdún %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Kò sí ohun tí a retí</string>
+    <string name="brink_p15_nothing_expected_on">Kò sí adarọ-ese tí o ń tẹ̀lé tó sábà máa ń jáde ní %1$s.</string>
+    <string name="brink_p15_cadence_daily">Lójoojúmọ́</string>
+    <string name="brink_p15_cadence_every">Ní gbogbo %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ní ọ̀sọ̀ọ̀sẹ̀</string>
+    <string name="brink_p15_cadence_biweekly">Ní ọ̀sẹ̀ méjì-méjì</string>
+    <string name="brink_p15_cadence_monthly">Ní oṣooṣù</string>
+    <string name="brink_p15_cadence_occasional">Lẹ́ẹ̀kọ̀ọ̀kan</string>
+    <string name="brink_p15_mark_as_played">Sàmì pé a ti gbọ́</string>
+    <string name="brink_p15_mark_at_the_end">Ní ìparí</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Ìṣẹ́jú %d ló kù</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Parí rẹ̀ nígbà tí ìṣẹ́jú %d bá kù, kí ọ̀rọ̀ ìparí iṣẹ́lẹ̀ má bàa fi í sílẹ̀ láìparí. Ìdádúró kì í kà rárá. Lábẹ́ ìṣẹ́jú 10, gbígbọ́ 90%% máa ń kà.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Parí rẹ̀ ní òpin pátápátá nìkan.</string>
+    <string name="brink_p15_rewind_on_resume">Padà sẹ́yìn nígbà tí o bá tẹ̀síwájú</string>
+    <string name="brink_p15_rewind_on_resume_help">Tún ohùn díẹ̀ mú ṣiṣẹ́ lẹ́yìn tí o ti lọ fún ìgbà díẹ̀, kí o lè rántí ohun tí wọ́n ń sọ.</string>
+    <string name="brink_p15_rewind_amounts_footer">Iye tí a tún mú ṣiṣẹ́ dá lórí bí o ṣe dánu dúró pẹ́ tó.</string>
+    <string name="brink_p15_rewind_right_away">Lẹ́sẹ̀kẹsẹ̀</string>
+    <string name="brink_p15_rewind_after_30_minutes">Lẹ́yìn ìṣẹ́jú 30</string>
+    <string name="brink_p15_rewind_more_than_a_day">Ju wákàtí 24 lọ</string>
+    <string name="brink_p15_rewind_none">Kò sí</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">ìṣẹ́jú-àáyá %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">ìṣẹ́jú %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Fi ẹ̀rọ orin kíkún hàn nígbà tí o bá bẹ̀rẹ̀ iṣẹ́lẹ̀ tuntun nínú Brink.</string>
+    <string name="brink_p15_bookmarks">Àwọn bukumaaki</string>
+    <string name="brink_p15_one_tap_bookmark">Bukumaaki pẹ̀lú títẹ̀ ẹ̀ẹ̀kan</string>
+    <string name="brink_p15_one_tap_bookmark_help">Fi bukumaaki pamọ́ lẹ́sẹ̀kẹsẹ̀ nígbà tí o bá tẹ Bukumaaki nínú ẹ̀rọ orin. Fọwọ́kan kí o sì di bọ́tìnnì náà mú láti fi àkọsílẹ̀ kún un.</string>
+    <string name="brink_p15_bookmark_chime">Ìró bukumaaki</string>
+    <string name="brink_p15_bookmark_chime_help">Mú ìró kúkúrú ṣiṣẹ́ nígbàkúùgbà tí a bá fi bukumaaki pamọ́.</string>
+    <string name="brink_p15_bookmark_saved">A ti fi bukumaaki pamọ́</string>
+    <string name="brink_p15_bookmark_with_note">Fi bukumaaki pẹ̀lú àkọsílẹ̀ kún un</string>
+    <string name="brink_p15_download_upcoming">Ṣe ìgbasílẹ̀ àwọn iṣẹ́lẹ̀ tó ń bọ̀</string>
+    <string name="brink_p15_no_upcoming_downloads">Kò sí iṣẹ́lẹ̀ tó ń bọ̀ tó nílò ìgbasílẹ̀.</string>
+    <string name="brink_p15_mark_up_next_played">Sàmì pé a ti gbọ́ Atẹle</string>
+    <string name="brink_p15_mark_up_next_played_title">Ṣé kí a sàmì pé a ti gbọ́ Atẹle?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">A ó sàmì pé a ti gbọ́ iṣẹ́lẹ̀ %d tó ń dúró, wọn yóò sì kúrò ní Atẹle. O lè dá ètò náà padà láti Ìtàn Atẹle.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Sàmì pé a ti gbọ́ gbogbo rẹ̀</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ní %2$s</string>
+    <string name="brink_p15_history_search">Wá àwọn iṣẹ́lẹ̀ àti adarọ-ese</string>
+    <string name="brink_p15_history_all">Gbogbo</string>
+    <string name="brink_p15_history_in_progress">Ní ìlọsíwájú</string>
+    <string name="brink_p15_history_played">A ti gbọ́</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Tò</string>
+    <string name="brink_p15_history_sort_recent">Tuntun jùlọ ní àkọ́kọ́</string>
+    <string name="brink_p15_history_sort_oldest">Àtijọ́ jùlọ ní àkọ́kọ́</string>
+    <string name="brink_p15_history_sort_show">Orúkọ adarọ-ese</string>
+    <string name="brink_p15_history_sort_length">Gígùn iṣẹ́lẹ̀</string>
+    <string name="brink_p15_history_this_week">Ní ìṣáájú ọ̀sẹ̀ yìí</string>
+    <string name="brink_p15_history_this_month">Oṣù yìí</string>
+    <string name="brink_p15_history_percent_listened">A ti gbọ́ %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Kò sí iṣẹ́lẹ̀ tó wà ní ìlọsíwájú</string>
+    <string name="brink_p15_history_none_played">Kò sí iṣẹ́lẹ̀ tí a ti gbọ́</string>
+    <string name="brink_p15_history_show_all">Fi gbogbo rẹ̀ hàn</string>
+    <string name="brink_p15_history_remove_selected">Yọ kúrò nínú ìtàn</string>
+    <string name="brink_p15_history_remove_detail">Àwọn ibi tí a fi pamọ́, àmì pé a ti gbọ́ àti ìṣirò gbígbọ́ máa wà níbẹ̀.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Ṣé kí a yọ iṣẹ́lẹ̀ %d kúrò nínú ìtàn?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Yọ iṣẹ́lẹ̀ %d kúrò</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ìṣe àìpẹ́</string>
+    <string name="brink_p15_stats_share">Pín ìṣirò</string>
+    <string name="brink_p15_privacy_permissions">Àwọn ìgbàláàyè Brink nínú ètò Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Àwọn ìwífún, ibi ìpamọ́ àti ìráyè mìíràn</string>
+    <string name="brink_p15_privacy_how_title">Bí Brink ṣe ń ṣàkóso dátà</string>
+    <string name="brink_p15_privacy_no_tracking">Kò sí títọpinpin láàrin àwọn áàpù</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink kì í tọpinpin rẹ lórí àwọn áàpù tàbí ojú-òpó wẹ́ẹ̀bù ti àwọn ilé-iṣẹ́ mìíràn.</string>
+</resources>

@@ -134,3 +134,11 @@ Pocket Casts contributors; modifications copyright (c) 2026 Gowtham Oleti.
 These adapted XML resources are provided under MPL 2.0; their exact compiled input is bundled as sources/brink_pc_*.xml.txt, discoverable and exportable in Open source licenses.
 The source paths, hashes, locale coverage and modifications are recorded in android/localization-source-manifest.json in the source distribution.
 New Brink-specific copy retains the English fallback.
+
+PocketCastsEpisodePolicies.kt (MPL 2.0, Pocket Casts contributors)
+https://github.com/Automattic/pocket-casts-android/tree/5f2b853489f3ae72ba5d0760e4549b54740f2f85
+Adapted SharingUrlTimestampParser, PlaybackManagerNetworkWatcher, PlaybackManager,
+EpisodeDurationFixer, TranscripSanitization and TranscriptWindowExtractor for
+Brink's bounded local records, timing and playback session. The queue widget
+and passage editor use Brink-native controls inspired by LargePlayerQueue and
+BookmarkTranscriptEditViewModel. Modifications copyright (c) 2026 Gowtham Oleti.

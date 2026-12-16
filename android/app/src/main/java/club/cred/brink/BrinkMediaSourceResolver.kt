@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
@@ -45,11 +47,11 @@ internal class BrinkMediaSourceResolver(
         if (BrinkPublisherVideo.isHls(url)) { report(id, false); return dataSpec }
         val copy = try { download(id) } catch (_: Exception) { null }
         val resolved = BrinkMediaSourcePolicy.resolve(url, id, copy) { location ->
-            try { readable(Uri.parse(location)) } catch (_: Exception) { false }
+            try { readable(location.toUri()) } catch (_: Exception) { false }
         }
         report(id, resolved != url)
         // withUri preserves byte position/length, request headers, flags and the episode cache key.
-        val spec = if (resolved == url) dataSpec else dataSpec.withUri(Uri.parse(resolved))
+        val spec = if (resolved == url) dataSpec else dataSpec.withUri(resolved.toUri())
         // A password-protected feed's media on the feed's own host needs the same sign-in.
         val authorization = authorize(spec.uri.toString()) ?: return spec
         return spec.withAdditionalHeaders(mapOf("Authorization" to authorization))
@@ -58,20 +60,61 @@ internal class BrinkMediaSourceResolver(
     private fun report(id: String, local: Boolean) { try { onResolved(id, local) } catch (_: Exception) {} }
 
     companion object {
+        private data class VerifiedCopy(val epoch: Long, val idsRaw: String, val copy: OfflineDownload, val verifiedAtMs: Long)
+        private const val VERIFIED_COPY_TTL_MS = 5_000L
+
         fun factory(context: Context, downloads: Lazy<BrinkDownloads>,
             onResolved: (String, Boolean) -> Unit = { _, _ -> }): MediaSource.Factory {
             val app = context.applicationContext
+            val verifiedCopies = java.util.concurrent.ConcurrentHashMap<String, VerifiedCopy>()
+            val pendingVerification = java.util.concurrent.ConcurrentHashMap<String, VerifiedCopy>()
+            val downloadPrefs by lazy { BrinkStorage.preferences(app, "brink-downloads") }
             val resolver = BrinkMediaSourceResolver(
-                download = { id -> downloads.value.completedCopy(id) },
+                download = { id ->
+                    val epoch = BrinkStorage.restoreEpoch()
+                    val idsRaw = downloadPrefs.getString("ids", "{}").orEmpty()
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    val cached = verifiedCopies[id]
+                    if (cached != null && cached.epoch == epoch && cached.idsRaw == idsRaw &&
+                        now - cached.verifiedAtMs in 0..VERIFIED_COPY_TTL_MS) {
+                        cached.copy
+                    } else {
+                        val copy = downloads.value.completedCopy(id)
+                        if (copy != null && copy.localUri != null) {
+                            pendingVerification[copy.localUri] = VerifiedCopy(epoch, idsRaw, copy, now)
+                        } else {
+                            verifiedCopies.remove(id)
+                        }
+                        copy
+                    }
+                },
                 onResolved = onResolved,
-                readable = { uri -> app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false },
+                readable = { uri ->
+                    val uriString = uri.toString()
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    val pending = pendingVerification.remove(uriString)
+                    if (pending == null && verifiedCopies.values.any {
+                            it.copy.localUri == uriString && now - it.verifiedAtMs in 0..VERIFIED_COPY_TTL_MS
+                        }) {
+                        true
+                    } else {
+                        val ok = app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false
+                        if (ok && pending != null) {
+                            if (verifiedCopies.size >= 32 && !verifiedCopies.containsKey(pending.copy.episodeId)) {
+                                verifiedCopies.clear()
+                            }
+                            verifiedCopies[pending.copy.episodeId] = pending
+                        }
+                        ok
+                    }
+                },
                 authorize = { url -> if (url.startsWith("https://", true)) BrinkFeedCredentials.authorization(app, url) else null },
             )
             // Tracking-redirect ends are remembered beneath the cache: see BrinkRedirectMemo.
             val upstream = BrinkRedirectMemoDataSource.Factory(app, DefaultDataSource.Factory(app))
             val errorPolicy = club.cred.brink.thirdparty.BrinkPocketCastsLoadErrorHandlingPolicy()
             val progressive = DefaultMediaSourceFactory(
-                ResolvingDataSource.Factory(BrinkAudioCache.factory(app, upstream), resolver), BrinkExtractors)
+                ResolvingDataSource.Factory(BrinkAudioCache.factory(app, upstream, playback = true), resolver), BrinkExtractors)
                 .setLoadErrorHandlingPolicy(errorPolicy)
             // Fetch manifests, segment URLs and keys over HTTP without using the progressive cache or local files.
             val hls = HlsMediaSource.Factory(DefaultHttpDataSource.Factory())

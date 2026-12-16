@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">जागायनाय</string>
+    <string name="brink_p15_open_brink_to">Brink खेवब्लाब्ला नुजाथिनाय बिखं</string>
+    <string name="brink_p15_open_brink_to_help">Brink खेवब्ला नों गिबियावनो नुथाव बिखंखौ सायख।</string>
+    <string name="brink_p15_page_inbox">इनबक्स</string>
+    <string name="brink_p15_page_library">बिजाब बुथुमसालि</string>
+    <string name="brink_p15_page_search">नागिर</string>
+    <string name="brink_p15_inbox_search">गोदान एपिसडफोर नागिर</string>
+    <string name="brink_p15_inbox_no_matches">जेबो गोरोबनाय मोनाखै</string>
+    <string name="brink_p15_inbox_no_matches_body">गुबुन बिमुं, शो एबा एपिसड बेखेवनायनि मोनसे बाथ्राखौ नाजा।</string>
+    <string name="brink_p15_inbox_caught_up">गासिबो नुनानै जाखांबाय</string>
+    <string name="brink_p15_inbox_caught_up_body">नों क्युआव दाजाबनाय, जोबनाय एबा आर्काइभ खालामनाय एपिसडफोरा इनबक्सनिफ्राय ओंखारगोन। उननि, नुनाय जारिमिन एबा आर्काइभआव नाय।</string>
+    <string name="brink_p15_inbox_check_new">गोदान एपिसडफोर नायगासिनो</string>
+    <string name="brink_p15_inbox_heading_tip">मोनसे बिमुंनि एपिसडफोरखौ फोखोमनो एबा गुवारहोनो बिमुंखौ हाबाय।</string>
+    <string name="brink_p15_pill_show_first">गिबियाव लाबो</string>
+    <string name="brink_p15_pill_open_here">इनबक्सखौ बे फिल्टारजों जागाय</string>
+    <string name="brink_p15_pill_hide">फिल्टारखौ दोन</string>
+    <string name="brink_p15_group_collapsed">फोखोमनाय</string>
+    <string name="brink_p15_group_expanded">गुवारनाय</string>
+    <string name="brink_p15_group_by_genre">रोखोम बादियै</string>
+    <string name="brink_p15_group_other">गुबुन</string>
+    <string name="brink_p15_episodes_per_show">शो फ्रोमबोयाव एपिसड</string>
+    <string name="brink_p15_home_layout">गाहाय बिखंनि आरिम</string>
+    <string name="brink_p15_home_standard">थाखोमान</string>
+    <string name="brink_p15_home_simple">अरायखिनि</string>
+    <string name="brink_p15_home_standard_help">केरोसेल आरो नोंनि सायखनाय गाहाय बिखंनि बाहागोफोरजों जागाय।</string>
+    <string name="brink_p15_home_simple_help">नुनाय गायबो आरो नोंनि इनबक्सजों जागाय।</string>
+    <string name="brink_p15_home_simple_inbox_help">गोसोगोयै नोंनि इनबक्सखौ खेव।</string>
+    <string name="brink_p15_expected_card">आशा खालामनाय रिलिजफोर</string>
+    <string name="brink_p15_expected_card_help">दिनै माबे शोफोर फैनो गोनां सेखौ दिन्थिनाय कार्ड। आबुं फारिलाइया इनबक्स मेनुआवनो थागोन।</string>
+    <string name="brink_p15_carousel_source">केरोसेलआव दिन्थिनाय</string>
+    <string name="brink_p15_carousel_cards">कार्डफोर</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d कार्ड</item>
+        <item quantity="other">%d कार्ड</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">गोदान एपिसडफोर</string>
+    <string name="brink_p15_carousel_starred">नोंनि स्टार होनाय शोफोरनिफ्राय</string>
+    <string name="brink_p15_carousel_new_help">नों उनसंनाय शोफोरनिफ्राय गासै गोदान।</string>
+    <string name="brink_p15_carousel_up_next_help">नों क्युआव दाजाबनाय एपिसडफोर, प्ले खालामनाय फारि बादियै।</string>
+    <string name="brink_p15_carousel_starred_help">नों बांसिन नुनाय शोफोरनिफ्राय गोदान एपिसडफोर।</string>
+    <string name="brink_p15_carousel_empty_new">दा जेबो गोदान गैया</string>
+    <string name="brink_p15_carousel_empty_new_body">मोनसे शो उनसं, बेनि गोदान एपिसडफोरा प्ले खालामनो थियो जानानै बेयाव नुजाथिगोन।</string>
+    <string name="brink_p15_carousel_empty_up_next">दासिम जेबो क्युआव गैया</string>
+    <string name="brink_p15_carousel_empty_up_next_body">नोंनि क्युआव मोनसे एपिसड दाजाब, बेयो बेयाव सारियाव थागोन।</string>
+    <string name="brink_p15_carousel_empty_starred">दासिम मोजां मोननाय गैया</string>
+    <string name="brink_p15_carousel_empty_starred_body">मोनसे शोखौ खाबसे समाय नु, बेनि गोदान एपिसडफोरा बे केरोसेलआव गिबियाव फैगोन।</string>
+    <string name="brink_p15_carousel_show_new">गोदान एपिसडफोर दिन्थि</string>
+    <string name="brink_p15_auto_added_up_next">उननिआव गावनोगाव दाजाबनाय</string>
+    <string name="brink_p15_releases_stale">रिलिजनि खौरांफोरा गोजाम जानो हायो</string>
+    <string name="brink_p15_releases_stale_body">जोबथा आपडेट खालामनाय: %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">आगसि फारसे आबुं स्वाइप</string>
+    <string name="brink_p15_show_limits">शोनि सीमाफोर</string>
+    <string name="brink_p15_show_limits_help">मोनसे शोआव सान फ्रोमबोनि गावनि एपिसड अनजिमा हो।</string>
+    <string name="brink_p15_search_followed_shows">उनसंनाय शोफोर नागिर</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d शोनि गावनि सीमा दं</item>
+        <item quantity="other">%d शोफोरनि गावनि सीमा दं</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">आबुं स्वाइपआ जोबथानि हाबाखौ मावो। आगदा फारसे स्वाइप खालामोब्ला एपिसडआ क्युआव दाजाबगोन; आगसि फारसे स्वाइप खालामोब्ला बेयो आर्काइभ जागोन एबा गेलेजानाय महरै सिन होनाय जागोन।</string>
+    <string name="brink_p15_your_schedule">नोंनि फारिलाइ</string>
+    <string name="brink_p15_good_morning">मोजां फुंबिलि</string>
+    <string name="brink_p15_good_afternoon">मोजां सानजौ</string>
+    <string name="brink_p15_good_evening">मोजां बेलासि</string>
+    <string name="brink_p15_tomorrow">गाबोन</string>
+    <string name="brink_p15_next_hour">उननि मोनसे घण्टानि सिङाव</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">उननि %d घण्टानि सिङाव</item>
+        <item quantity="other">उननि %d घण्टानि सिङाव</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">दिनै नोंनि %1$d एपिसड रिलिज जागासिनो दं — %2$d फैखांबाय आरो %3$d %4$s फैगोन होन्नानै आशा खालामनाय जायो।</item>
+        <item quantity="other">दिनै नोंनि %1$d एपिसड रिलिज जागासिनो दं — %2$d फैखांबाय आरो %3$d %4$s फैगोन होन्नानै आशा खालामनाय जायो।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">दिनै नोंनि %1$d एपिसड रिलिज जागासिनो दं — %2$d फैखांबाय आरो %3$d दासिमबो फैनो बाकि।</item>
+        <item quantity="other">दिनै नोंनि %1$d एपिसड रिलिज जागासिनो दं — %2$d फैखांबाय आरो %3$d दासिमबो फैनो बाकि।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">दिनै नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो — दासिम फैयाखै, %2$s फैगोन।</item>
+        <item quantity="other">दिनै नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो — दासिम जेबो फैयाखै, गासैबो %2$s फैगोन।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">दिनै नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो — दासिम फैयाखै।</item>
+        <item quantity="other">दिनै नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो — दासिम जेबो फैयाखै।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">दिनै आशा खालामनाय नोंनि %1$d एपिसडआ फैखांबाय।</item>
+        <item quantity="other">दिनै आशा खालामनाय गासै %1$d एपिसडफोरा फैखांबाय।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">गाबोन मोटामुटि %2$s आव नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+        <item quantity="other">गाबोन मोटामुटि %2$s निफ्राय नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">गाबोन नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+        <item quantity="other">गाबोन नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s मोटामुटि %3$s आव नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+        <item quantity="other">%2$s मोटामुटि %3$s निफ्राय नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+        <item quantity="other">%2$s नोंनि %1$d एपिसड फैगोन होन्नानै आशा खालामनाय जायो।</item>
+    </plurals>
+    <string name="brink_p15_now">दा · %1$s</string>
+    <string name="brink_p15_delayed">गोलाव जादों</string>
+    <string name="brink_p15_new_daily">सान फ्रोमबो गोदान एपिसड</string>
+    <string name="brink_p15_usually_drops">सादारनै %1$s रिलिज जायो</string>
+    <string name="brink_p15_surprise_drop">मोनथियै रिलिज</string>
+    <string name="brink_p15_back_after">%1$s सिरियै थानायनि उनाव फिनफैबाय</string>
+    <string name="brink_p15_span_pair">%1$s आरो %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d सान</item>
+        <item quantity="other">%d सान</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d दान</item>
+        <item quantity="other">%d दान</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d बोसोर</item>
+        <item quantity="other">%d बोसोर</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">जेबो आशा खालामनाय गैया</string>
+    <string name="brink_p15_nothing_expected_on">नों उनसंनाय जेबो शोआ सादारनै %1$s रिलिज जाया।</string>
+    <string name="brink_p15_cadence_daily">सान फ्रोमबो</string>
+    <string name="brink_p15_cadence_every">%1$s फ्रोमबो</string>
+    <string name="brink_p15_cadence_weekly">हप्ता फ्रोमबो</string>
+    <string name="brink_p15_cadence_biweekly">हप्ता नैथि फ्रोमबो</string>
+    <string name="brink_p15_cadence_monthly">दान फ्रोमबो</string>
+    <string name="brink_p15_cadence_occasional">माबा माबा समाव</string>
+    <string name="brink_p15_mark_as_played">गेलेजानाय महरै सिन हो</string>
+    <string name="brink_p15_mark_at_the_end">जोबथायाव</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d मिनिट बाकि</item>
+        <item quantity="other">%d मिनिट बाकि</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d मिनिट बाकि थानाय समावनो जोबबाय होन्नानै सान, जाहाथे जोबथानि बाहागोफोरनि थाखाय एपिसडआ जोबि गैयै थानो नाङा। थाबायनाया जेब्लाबो सानजाया। 10 मिनिटनिख्रुइ खम एपिसडआव 90%% प्ले खालामोब्लाबो जोबबाय।</item>
+        <item quantity="other">%d मिनिट बाकि थानाय समावनो जोबबाय होन्नानै सान, जाहाथे जोबथानि बाहागोफोरनि थाखाय एपिसडआ जोबि गैयै थानो नाङा। थाबायनाया जेब्लाबो सानजाया। 10 मिनिटनिख्रुइ खम एपिसडआव 90%% प्ले खालामोब्लाबो जोबबाय।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">जोबथा जोबथायाव ला जोबबाय होन्नानै सान।</string>
+    <string name="brink_p15_rewind_on_resume">सोलिबाय थाब्ला उनथिं लाफिन</string>
+    <string name="brink_p15_rewind_on_resume_help">नों खाबसे समाय गोजान थानायनि उनाव, आयदाखौ गोसोखां फिननो खाबसे अडिअ फिन प्ले खालाम।</string>
+    <string name="brink_p15_rewind_amounts_footer">माबोरै बांसिन फिन प्ले जागोन बेखौ नों माबोरै गोलाव थाबायदों बेनि सायाव थाखो।</string>
+    <string name="brink_p15_rewind_right_away">दावनो</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 मिनिटनि उनाव</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 घण्टानिख्रुइ बांसिन</string>
+    <string name="brink_p15_rewind_none">जेबो नङा</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d सेकेन्ड</item>
+        <item quantity="other">%d सेकेन्ड</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d मिनिट</item>
+        <item quantity="other">%d मिनिट</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink आव गोदान एपिसड जागायब्ला आबुं प्लेयारखौ दिन्थि।</string>
+    <string name="brink_p15_bookmarks">बुकमार्कफोर</string>
+    <string name="brink_p15_one_tap_bookmark">मोनसे हाबायजों बुकमार्क</string>
+    <string name="brink_p15_one_tap_bookmark_help">प्लेयारआव बुकमार्कखौ हाबायनायजों दावनो बुकमार्कखौ थिना दोन। नोट दाजाबनो बुथामखौ नांनानै हमदेर।</string>
+    <string name="brink_p15_bookmark_chime">बुकमार्कनि सोदोब</string>
+    <string name="brink_p15_bookmark_chime_help">बुकमार्क थिना दोनाय फ्रोमबो समाव मोनसे फिसा सोदोब प्ले खालाम।</string>
+    <string name="brink_p15_bookmark_saved">बुकमार्क थिना दोनाय जाबाय</string>
+    <string name="brink_p15_bookmark_with_note">नोटजों बुकमार्क दाजाब</string>
+    <string name="brink_p15_download_upcoming">फैगोन एपिसडफोर डाउनल\'ड खालाम</string>
+    <string name="brink_p15_no_upcoming_downloads">डाउनल\'ड खालामनो गोनां फैगोन एपिसड गैया।</string>
+    <string name="brink_p15_mark_up_next_played">उननिखौ गेलेजानाय महरै सिन हो</string>
+    <string name="brink_p15_mark_up_next_played_title">उननिखौ गेलेजानाय महरै सिन होनो?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">नेथ्रोंनाय %d एपिसडआ गेलेजानाय महरै सिन होनाय जानानै उननिनिफ्राय ओंखारगोन। उननि जारिमिननिफ्राय फारिखौ फिन लाबोनो हायो।</item>
+        <item quantity="other">नेथ्रोंनाय %d एपिसडफोरा गेलेजानाय महरै सिन होनाय जानानै उननिनिफ्राय ओंखारगोन। उननि जारिमिननिफ्राय फारिखौ फिन लाबोनो हायो।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">गासैबो गेलेजानाय महरै सिन हो</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s रांखायाव</string>
+    <string name="brink_p15_history_search">एपिसड आरो शोफोर नागिर</string>
+    <string name="brink_p15_history_all">गासिबो</string>
+    <string name="brink_p15_history_in_progress">नुगासिनो थानाय</string>
+    <string name="brink_p15_history_played">गेलेदोंमोन</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">साजाय</string>
+    <string name="brink_p15_history_sort_recent">गोदानफोर गिबियाव</string>
+    <string name="brink_p15_history_sort_oldest">गोजामफोर गिबियाव</string>
+    <string name="brink_p15_history_sort_show">शोनि मुं</string>
+    <string name="brink_p15_history_sort_length">एपिसडनि गोलाव</string>
+    <string name="brink_p15_history_this_week">बे हप्तायाव सिगां</string>
+    <string name="brink_p15_history_this_month">बे दान</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% नुबाय</string>
+    <string name="brink_p15_history_none_in_progress">नुगासिनो थानाय एपिसड गैया</string>
+    <string name="brink_p15_history_none_played">गेलेजानाय एपिसड गैया</string>
+    <string name="brink_p15_history_show_all">गासैबो दिन्थि</string>
+    <string name="brink_p15_history_remove_selected">जारिमिननिफ्राय बोखार</string>
+    <string name="brink_p15_history_remove_detail">थिना दोनाय जायगाफोर, गेलेनाय सिनफोर आरो नुनाय स्टेट्सफोरा थागोन।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d एपिसडखौ जारिमिननिफ्राय बोखारनो?</item>
+        <item quantity="other">%d एपिसडफोरखौ जारिमिननिफ्राय बोखारनो?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d एपिसड बोखार</item>
+        <item quantity="other">%d एपिसड बोखार</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">मोब्लिबानि हाबाफोर</string>
+    <string name="brink_p15_stats_share">स्टेट्स रानलाय</string>
+    <string name="brink_p15_privacy_permissions">Android सेटिंसआव Brink नि गनायथिफोर</string>
+    <string name="brink_p15_privacy_permissions_detail">फोसावथाइफोर, जमा खालामनाय आरो गुबुन हाबाफोर</string>
+    <string name="brink_p15_privacy_how_title">Brink आ डेटाखौ माबोरै बेबेखानाय</string>
+    <string name="brink_p15_privacy_no_tracking">एप्सफोरनि गेजेरै ट्रेकिं गैया</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink आ गुबुन कम्पानिफोरनि एप्स एबा वेबसाइटफोराव नोंखौ ट्रेक खालामा।</string>
+</resources>

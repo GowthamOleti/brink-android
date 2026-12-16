@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">ขีดจำกัดกล่องขาเข้าต่อวัน</string>
+    <string name="brink_inbox_releases_per_day">วันละ %1$d ตอน</string>
+    <string name="brink_inbox_more_daily_releases">อีก %1$d ตอนจาก %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">แสดงตอนจาก %1$s ให้น้อยลง</string>
+</resources>

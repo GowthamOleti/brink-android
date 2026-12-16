@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ප්‍රවේශ්‍යතාව</string>
+    <string name="brink_a11y_high_contrast">පරස්පරතාව වැඩි කරන්න</string>
+    <string name="brink_a11y_high_contrast_help">පෙළ සහ මායිම් වඩාත් පැහැදිලි කරන්න. පිටපත් සඳහා උපරිම වෙනස භාවිතා කරන්න.</string>
+    <string name="brink_a11y_bold_text">තද අකුරු</string>
+    <string name="brink_a11y_bold_text_help">ශීර්ෂක, ලේබල සහ පෙළ සඳහා ඝන අකුරු භාවිතා කරන්න.</string>
+    <string name="brink_a11y_manual_transcript">පිටපත් අතින් අනුචලනය කරන්න</string>
+    <string name="brink_a11y_manual_transcript_help">සවන් දෙන අතරතුර ඔබේ ස්ථානය තබා ගන්න. නැවත ස්වයංක්‍රීයව අනුචලනය කිරීමට පසුධාවනය අනුගමනය කරන්න තෝරන්න.</string>
+    <string name="brink_a11y_extended_undo">අහෝසි කිරීමට වැඩි කාලයක්</string>
+    <string name="brink_a11y_extended_undo_help">නැවත පිටත් කිරීම අවම වශයෙන් 30 තත්පර සඳහා තබා ගන්න.</string>
+    <string name="brink_a11y_system">Android ප්‍රවේශීයතා සැකසුම්</string>
+    <string name="brink_a11y_system_help">පෙළ ප්‍රමාණය, විශාලනය, තිර කියවනය සහ වෙනත් සැකසුම් සකසන්න.</string>
+    <string name="brink_a11y_time">%2$s න් %1$s</string>
+</resources>

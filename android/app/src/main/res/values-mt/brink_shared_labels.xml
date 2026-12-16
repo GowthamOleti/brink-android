@@ -1,0 +1,24 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Twissijiet ta’ episodji ġodda</string>
+    <string name="brink_p15_au_alerts">Twissijiet ta’ episodji ġodda</string>
+    <string name="brink_p15_au_links_title">Limiti u links tal-episodji</string>
+    <string name="brink_p15_au_bedtime_not_now">Mhux issa</string>
+    <string name="brink_p15_au_folder_restore">Irrestawra</string>
+    <string name="brink_p15_ex_walk_1_title">Merħba għal Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapitli</string>
+    <string name="brink_p15_ex_walk_next">Li jmiss</string>
+    <string name="brink_p15_ex_walk_done">Ibda tisma</string>
+    <string name="brink_p15_ex_walk_skip">Aqbeż</string>
+    <string name="brink_p15_ex_walk_page">Paġna %1$d minn %2$d</string>
+    <string name="brink_p15_ex_tap_details">Dettalji tal-episodju</string>
+    <string name="brink_p15_ex_tap_download">Niżżel</string>
+    <string name="brink_p15_ex_compact">Karti tal-episodji kompatti</string>
+    <string name="brink_p15_ex_whats_new_unread">Ġdid</string>
+    <string name="brink_p15_ex_topic_home">Paġna ewlenija</string>
+    <string name="brink_p15_ex_topic_library">Librerija</string>
+    <string name="brink_p15_ex_topic_search">Fittex</string>
+    <string name="brink_p15_un_expanded">Miftuħ</string>
+    <string name="brink_p15_un_collapsed">Magħluq</string>
+    <string name="brink_p15_un_like">Għoġob</string>
+    <string name="brink_settings_reminders">Tfakkiriet tas-smigħ</string>
+</resources>

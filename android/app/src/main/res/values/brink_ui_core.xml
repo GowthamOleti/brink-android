@@ -7,7 +7,6 @@
     <string name="brink_ui_following_344b42" formatted="false">Following</string>
     <string name="brink_ui_history_0e7696" formatted="false">History</string>
     <string name="brink_ui_home_3a7869" formatted="false">Home</string>
-    <string name="brink_ui_new_releases_136dfb" formatted="false">New releases</string>
     <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>
     <string name="brink_ui_profile_d696a3" formatted="false">Profile</string>
     <string name="brink_ui_search_49c266" formatted="false">Search</string>
@@ -29,6 +28,7 @@
     <string name="brink_library_liked">Liked</string>
     <string name="brink_library_large_grid">Large grid</string>
     <string name="brink_library_compact_grid">Compact grid</string>
+    <string name="brink_library_dense_grid">Dense grid</string>
     <string name="brink_library_badge_latest">New episode</string>
     <string name="brink_library_badge_unfinished">Unfinished episodes: %1$s</string>
     <string name="brink_library_badge_unplayed">Unplayed episodes: %1$s</string>
@@ -40,7 +40,6 @@
     <string name="brink_library_show_played">Show Played Shows</string>
     <string name="brink_library_reorder_shows">Reorder Shows</string>
     <string name="brink_library_reorder_folders">Reorder Folders</string>
-    <string name="brink_library_add_suggested">Add Suggested Folders</string>
     <string name="brink_library_create_folder">Create Folder</string>
     <string name="brink_library_edit_folder">Edit Folder</string>
     <string name="brink_library_folder_actions">Folder actions</string>
@@ -48,18 +47,13 @@
     <string name="brink_library_no_follows">No followed shows</string>
     <string name="brink_library_find_follows">Find podcasts to start building your Library.</string>
     <string name="brink_library_no_folders">No folders yet</string>
-    <string name="brink_library_create_group">Group your followed podcasts in a folder.</string>
     <string name="brink_library_empty_folder">No shows in this folder</string>
     <string name="brink_library_add_shows">Edit the folder to choose which podcasts appear here.</string>
     <string name="brink_library_caught_up">All caught up</string>
     <string name="brink_library_caught_up_detail">Shows come back when they have a new episode.</string>
     <string name="brink_library_no_matches">No matches</string>
-    <string name="brink_library_search_empty">No followed show or folder matches “%1$s”.</string>
-    <string name="brink_library_no_suggestions">No new folder suggestions</string>
-    <string name="brink_library_suggestions_empty">Suggestions appear when unfiled shows share a category.</string>
-    <string name="brink_library_create_all_folders">Create all %1$d</string>
     <string name="brink_library_delete_named_folder">Delete “%1$s”?</string>
-    <string name="brink_library_folder_selected_count">Shows · %1$d selected</string>
+    <string name="brink_library_folder_selected_count">Shows selected: %1$d</string>
     <string name="brink_library_move_to_top">Move %1$s to the top</string>
     <string name="brink_library_move_up">Move %1$s up</string>
     <string name="brink_library_move_down">Move %1$s down</string>
@@ -67,11 +61,6 @@
         <item quantity="one">%d podcast</item>
         <item quantity="other">%d podcasts</item>
     </plurals>
-    <plurals name="brink_library_followed_shows">
-        <item quantity="one">%d followed show</item>
-        <item quantity="other">%d followed shows</item>
-    </plurals>
-    <string name="brink_home_filter_releases">Filter releases</string>
     <string name="brink_home_filter_yesterday">Yesterday</string>
     <string name="brink_home_filter_this_week">This week</string>
     <string name="brink_home_filter_priority">Priority</string>
@@ -90,11 +79,14 @@
     <string name="brink_bottom_player">Bottom Navigation</string>
     <string name="brink_player_strip">Player Strip</string>
     <string name="brink_player_classic">Classic</string>
+    <string name="brink_player_strip_requires_gestures">Player Strip needs the bottom edge of the screen, where Android puts its navigation buttons. To use it, switch to gesture navigation in Android Settings.</string>
     <string name="brink_player_strip_description">Docked below the navigation bar in compact portrait layouts.</string>
     <string name="brink_player_classic_description">Floating mini-player above the navigation bar.</string>
     <string name="brink_strip_open_player">Open player for %1$s</string>
-    <string name="brink_strip_skip_back">Back %1$d seconds</string>
-    <string name="brink_strip_skip_forward">Forward %1$d seconds</string>
+    <!-- Skip intervals are at least five seconds. -->
+    <string tools:ignore="PluralsCandidate" name="brink_strip_skip_back">Back %1$d seconds</string>
+    <!-- Skip intervals are at least five seconds. -->
+    <string tools:ignore="PluralsCandidate" name="brink_strip_skip_forward">Forward %1$d seconds</string>
     <string name="brink_strip_loading">Loading playback</string>
     <string name="brink_strip_timer_on">Timer on</string>
     <string name="brink_strip_timer_off">Timer off</string>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Spustenie</string>
+    <string name="brink_p15_open_brink_to">Úvodná stránka</string>
+    <string name="brink_p15_open_brink_to_help">Vyber prvú stránku, ktorú uvidíš po otvorení Brink.</string>
+    <string name="brink_p15_page_inbox">Doručená pošta</string>
+    <string name="brink_p15_page_library">Knižnica</string>
+    <string name="brink_p15_page_search">Hľadať</string>
+    <string name="brink_p15_inbox_search">Hľadať nové epizódy</string>
+    <string name="brink_p15_inbox_no_matches">Žiadne výsledky</string>
+    <string name="brink_p15_inbox_no_matches_body">Skús iný názov, reláciu alebo frázu z popisu epizódy.</string>
+    <string name="brink_p15_inbox_caught_up">Všetko máš vypočuté</string>
+    <string name="brink_p15_inbox_caught_up_body">Epizódy, ktoré zaradíš, dokončíš alebo archivuješ, z Doručenej pošty zmiznú. Nájdeš ich v Nasledujúcich, Histórii počúvania alebo Archíve.</string>
+    <string name="brink_p15_inbox_check_new">Skontrolovať nové epizódy</string>
+    <string name="brink_p15_inbox_heading_tip">Ťuknutím na nadpis zbalíš alebo rozbalíš jeho epizódy.</string>
+    <string name="brink_p15_pill_show_first">Presunúť na začiatok</string>
+    <string name="brink_p15_pill_open_here">Nastaviť ako predvolený v Doručenej pošte</string>
+    <string name="brink_p15_pill_hide">Skryť filter</string>
+    <string name="brink_p15_group_collapsed">Zbalené</string>
+    <string name="brink_p15_group_expanded">Rozbalené</string>
+    <string name="brink_p15_group_by_genre">Podľa žánru</string>
+    <string name="brink_p15_group_other">Ostatné</string>
+    <string name="brink_p15_episodes_per_show">Epizódy na reláciu</string>
+    <string name="brink_p15_home_layout">Rozloženie stránky Domov</string>
+    <string name="brink_p15_home_standard">Štandardné</string>
+    <string name="brink_p15_home_simple">Jednoduché</string>
+    <string name="brink_p15_home_standard_help">Začni karuselom a vybranými sekciami stránky Domov.</string>
+    <string name="brink_p15_home_simple_help">Začni sekciou Pokračovať v počúvaní a Doručenou poštou.</string>
+    <string name="brink_p15_home_simple_inbox_help">Otvárať rovno Doručenú poštu.</string>
+    <string name="brink_p15_expected_card">Očakávané vydania</string>
+    <string name="brink_p15_expected_card_help">Karta s reláciami, ktoré majú dnes vydať novú epizódu. Celý harmonogram zostáva v ponuke Doručenej pošty.</string>
+    <string name="brink_p15_carousel_source">Zobraziť v karuseli</string>
+    <string name="brink_p15_carousel_cards">Karty</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d karta</item>
+        <item quantity="few">%d karty</item>
+        <item quantity="many">%d karty</item>
+        <item quantity="other">%d kariet</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nové epizódy</string>
+    <string name="brink_p15_carousel_starred">Z obľúbených relácií</string>
+    <string name="brink_p15_carousel_new_help">Všetko nové z relácií, ktoré sleduješ.</string>
+    <string name="brink_p15_carousel_up_next_help">Zaradené epizódy v poradí prehrávania.</string>
+    <string name="brink_p15_carousel_starred_help">Nové epizódy z relácií, ktoré počúvaš najviac.</string>
+    <string name="brink_p15_carousel_empty_new">Zatiaľ nič nové</string>
+    <string name="brink_p15_carousel_empty_new_body">Začni sledovať reláciu a jej nové epizódy sa tu zobrazia pripravené na prehratie.</string>
+    <string name="brink_p15_carousel_empty_up_next">Zatiaľ nič zaradené</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Zaraď epizódu do radu a zobrazí sa tu.</string>
+    <string name="brink_p15_carousel_empty_starred">Zatiaľ žiadne obľúbené</string>
+    <string name="brink_p15_carousel_empty_starred_body">Počúvaj reláciu nejaký čas a jej nové epizódy povedú tento karusel.</string>
+    <string name="brink_p15_carousel_show_new">Zobraziť nové epizódy</string>
+    <string name="brink_p15_auto_added_up_next">Automaticky pridané do Nasledujúcich</string>
+    <string name="brink_p15_releases_stale">Vydania nemusia byť aktuálne</string>
+    <string name="brink_p15_releases_stale_body">Naposledy aktualizované: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Úplné potiahnutie doľava</string>
+    <string name="brink_p15_show_limits">Limity relácií</string>
+    <string name="brink_p15_show_limits_help">Nastav relácii vlastný počet epizód za deň.</string>
+    <string name="brink_p15_search_followed_shows">Hľadať v sledovaných reláciách</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d relácia má vlastný limit</item>
+        <item quantity="few">%d relácie majú vlastný limit</item>
+        <item quantity="many">%d relácie má vlastný limit</item>
+        <item quantity="other">%d relácií má vlastný limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Úplné potiahnutie spustí krajnú akciu. Potiahnutím doprava epizódu zaradíš, potiahnutím doľava ju archivuješ alebo označíš ako vypočutú.</string>
+    <string name="brink_p15_your_schedule">Tvoj harmonogram</string>
+    <string name="brink_p15_good_morning">Dobré ráno</string>
+    <string name="brink_p15_good_afternoon">Dobré popoludnie</string>
+    <string name="brink_p15_good_evening">Dobrý večer</string>
+    <string name="brink_p15_tomorrow">Zajtra</string>
+    <string name="brink_p15_next_hour">najbližšej hodiny</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">najbližšej %d hodiny</item>
+        <item quantity="few">najbližších %d hodín</item>
+        <item quantity="many">najbližších %d hodiny</item>
+        <item quantity="other">najbližších %d hodín</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Dnes má vyjsť %1$d epizóda — už vyšlo: %2$d, počas %4$s sa očakáva: %3$d.</item>
+        <item quantity="few">Dnes majú vyjsť %1$d epizódy — už vyšlo: %2$d, počas %4$s sa očakáva: %3$d.</item>
+        <item quantity="many">Dnes má vyjsť %1$d epizódy — už vyšlo: %2$d, počas %4$s sa očakáva: %3$d.</item>
+        <item quantity="other">Dnes má vyjsť %1$d epizód — už vyšlo: %2$d, počas %4$s sa očakáva: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Dnes má vyjsť %1$d epizóda — už vyšlo: %2$d, ešte sa očakáva: %3$d.</item>
+        <item quantity="few">Dnes majú vyjsť %1$d epizódy — už vyšlo: %2$d, ešte sa očakáva: %3$d.</item>
+        <item quantity="many">Dnes má vyjsť %1$d epizódy — už vyšlo: %2$d, ešte sa očakáva: %3$d.</item>
+        <item quantity="other">Dnes má vyjsť %1$d epizód — už vyšlo: %2$d, ešte sa očakáva: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Dnes sa očakáva %1$d epizóda — zatiaľ nevyšla, očakáva sa počas %2$s.</item>
+        <item quantity="few">Dnes sa očakávajú %1$d epizódy — zatiaľ žiadna nevyšla, všetky sa očakávajú počas %2$s.</item>
+        <item quantity="many">Dnes sa očakáva %1$d epizódy — zatiaľ žiadna nevyšla, všetky sa očakávajú počas %2$s.</item>
+        <item quantity="other">Dnes sa očakáva %1$d epizód — zatiaľ žiadna nevyšla, všetky sa očakávajú počas %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Dnes sa očakáva %1$d epizóda — zatiaľ nevyšla.</item>
+        <item quantity="few">Dnes sa očakávajú %1$d epizódy — zatiaľ žiadna nevyšla.</item>
+        <item quantity="many">Dnes sa očakáva %1$d epizódy — zatiaľ žiadna nevyšla.</item>
+        <item quantity="other">Dnes sa očakáva %1$d epizód — zatiaľ žiadna nevyšla.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Dnešná očakávaná epizóda (%1$d) už vyšla.</item>
+        <item quantity="few">Všetky dnes očakávané epizódy (%1$d) už vyšli.</item>
+        <item quantity="many">Všetky dnes očakávané epizódy (%1$d) už vyšli.</item>
+        <item quantity="other">Všetky dnes očakávané epizódy (%1$d) už vyšli.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Zajtra sa očakáva %1$d epizóda, približne o %2$s.</item>
+        <item quantity="few">Zajtra sa očakávajú %1$d epizódy, prvá približne o %2$s.</item>
+        <item quantity="many">Zajtra sa očakáva %1$d epizódy, prvá približne o %2$s.</item>
+        <item quantity="other">Zajtra sa očakáva %1$d epizód, prvá približne o %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Zajtra sa očakáva %1$d epizóda.</item>
+        <item quantity="few">Zajtra sa očakávajú %1$d epizódy.</item>
+        <item quantity="many">Zajtra sa očakáva %1$d epizódy.</item>
+        <item quantity="other">Zajtra sa očakáva %1$d epizód.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Očakáva sa %1$d epizóda (%2$s), približne o %3$s.</item>
+        <item quantity="few">Očakávajú sa %1$d epizódy (%2$s), prvá približne o %3$s.</item>
+        <item quantity="many">Očakáva sa %1$d epizódy (%2$s), prvá približne o %3$s.</item>
+        <item quantity="other">Očakáva sa %1$d epizód (%2$s), prvá približne o %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Očakáva sa %1$d epizóda (%2$s).</item>
+        <item quantity="few">Očakávajú sa %1$d epizódy (%2$s).</item>
+        <item quantity="many">Očakáva sa %1$d epizódy (%2$s).</item>
+        <item quantity="other">Očakáva sa %1$d epizód (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Teraz · %1$s</string>
+    <string name="brink_p15_delayed">Oneskorené</string>
+    <string name="brink_p15_new_daily">Nové epizódy každý deň</string>
+    <string name="brink_p15_usually_drops">Zvyčajne vychádza: %1$s</string>
+    <string name="brink_p15_surprise_drop">Nečakané vydanie</string>
+    <string name="brink_p15_back_after">Návrat po prestávke: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s a %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d deň</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dňa</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mesiac</item>
+        <item quantity="few">%d mesiace</item>
+        <item quantity="many">%d mesiaca</item>
+        <item quantity="other">%d mesiacov</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d rok</item>
+        <item quantity="few">%d roky</item>
+        <item quantity="many">%d roka</item>
+        <item quantity="other">%d rokov</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nič sa neočakáva</string>
+    <string name="brink_p15_nothing_expected_on">Žiadna sledovaná relácia v tento deň (%1$s) zvyčajne nevychádza.</string>
+    <string name="brink_p15_cadence_daily">Denne</string>
+    <string name="brink_p15_cadence_every">Týždenne: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Týždenne</string>
+    <string name="brink_p15_cadence_biweekly">Raz za 14 dní</string>
+    <string name="brink_p15_cadence_monthly">Mesačne</string>
+    <string name="brink_p15_cadence_occasional">Občas</string>
+    <string name="brink_p15_mark_as_played">Označiť ako vypočuté</string>
+    <string name="brink_p15_mark_at_the_end">Až na konci</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Zostáva %d min</item>
+        <item quantity="few">Zostáva %d min</item>
+        <item quantity="many">Zostáva %d min</item>
+        <item quantity="other">Zostáva %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Epizóda sa dokončí, keď zostáva %d minúta, aby ju záverečné pasáže nenechali nedokončenú. Pozastavenie sa nikdy nepočíta. Pri epizódach kratších ako 10 minút stačí prehrať 90%%.</item>
+        <item quantity="few">Epizóda sa dokončí, keď zostávajú %d minúty, aby ju záverečné pasáže nenechali nedokončenú. Pozastavenie sa nikdy nepočíta. Pri epizódach kratších ako 10 minút stačí prehrať 90%%.</item>
+        <item quantity="many">Epizóda sa dokončí, keď zostáva %d minúty, aby ju záverečné pasáže nenechali nedokončenú. Pozastavenie sa nikdy nepočíta. Pri epizódach kratších ako 10 minút stačí prehrať 90%%.</item>
+        <item quantity="other">Epizóda sa dokončí, keď zostáva %d minút, aby ju záverečné pasáže nenechali nedokončenú. Pozastavenie sa nikdy nepočíta. Pri epizódach kratších ako 10 minút stačí prehrať 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Dokončiť až na úplnom konci.</string>
+    <string name="brink_p15_rewind_on_resume">Pretočiť späť pri obnovení</string>
+    <string name="brink_p15_rewind_on_resume_help">Po dlhšej prestávke znova prehrá kúsok zvuku, aby si ľahšie nadviazal.</string>
+    <string name="brink_p15_rewind_amounts_footer">Dĺžka pretočenia závisí od toho, ako dlho trvala pauza.</string>
+    <string name="brink_p15_rewind_right_away">Hneď</string>
+    <string name="brink_p15_rewind_after_30_minutes">Po 30 minútach</string>
+    <string name="brink_p15_rewind_more_than_a_day">Viac ako 24 hodín</string>
+    <string name="brink_p15_rewind_none">Žiadne</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="few">%d sekundy</item>
+        <item quantity="many">%d sekundy</item>
+        <item quantity="other">%d sekúnd</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minúta</item>
+        <item quantity="few">%d minúty</item>
+        <item quantity="many">%d minúty</item>
+        <item quantity="other">%d minút</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Zobraziť celý prehrávač, keď v Brink spustíš novú epizódu.</string>
+    <string name="brink_p15_bookmarks">Záložky</string>
+    <string name="brink_p15_one_tap_bookmark">Záložka jedným ťuknutím</string>
+    <string name="brink_p15_one_tap_bookmark_help">Uložiť záložku hneď po ťuknutí na Záložka v prehrávači. Podržaním tlačidla pridáš poznámku.</string>
+    <string name="brink_p15_bookmark_chime">Zvuk záložky</string>
+    <string name="brink_p15_bookmark_chime_help">Prehrať krátky zvuk pri každom uložení záložky.</string>
+    <string name="brink_p15_bookmark_saved">Záložka uložená</string>
+    <string name="brink_p15_bookmark_with_note">Pridať záložku s poznámkou</string>
+    <string name="brink_p15_download_upcoming">Stiahnuť nadchádzajúce epizódy</string>
+    <string name="brink_p15_no_upcoming_downloads">Žiadne nadchádzajúce epizódy netreba sťahovať.</string>
+    <string name="brink_p15_mark_up_next_played">Označiť Nasledujúce ako vypočuté</string>
+    <string name="brink_p15_mark_up_next_played_title">Označiť Nasledujúce ako vypočuté?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d čakajúca epizóda sa označí ako vypočutá a odíde z Nasledujúcich. Poradie môžeš obnoviť z histórie Nasledujúcich.</item>
+        <item quantity="few">%d čakajúce epizódy sa označia ako vypočuté a odídu z Nasledujúcich. Poradie môžeš obnoviť z histórie Nasledujúcich.</item>
+        <item quantity="many">%d čakajúcej epizódy sa označí ako vypočuté a odíde z Nasledujúcich. Poradie môžeš obnoviť z histórie Nasledujúcich.</item>
+        <item quantity="other">%d čakajúcich epizód sa označí ako vypočuté a odíde z Nasledujúcich. Poradie môžeš obnoviť z histórie Nasledujúcich.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Označiť všetko ako vypočuté</string>
+    <string name="brink_p15_queue_at_speed">%1$s · pri %2$s</string>
+    <string name="brink_p15_history_search">Hľadať epizódy a relácie</string>
+    <string name="brink_p15_history_all">Všetko</string>
+    <string name="brink_p15_history_in_progress">Rozpočúvané</string>
+    <string name="brink_p15_history_played">Vypočuté</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Zoradenie</string>
+    <string name="brink_p15_history_sort_recent">Najnovšie prvé</string>
+    <string name="brink_p15_history_sort_oldest">Najstaršie prvé</string>
+    <string name="brink_p15_history_sort_show">Názov relácie</string>
+    <string name="brink_p15_history_sort_length">Dĺžka epizódy</string>
+    <string name="brink_p15_history_this_week">Skôr tento týždeň</string>
+    <string name="brink_p15_history_this_month">Tento mesiac</string>
+    <string name="brink_p15_history_percent_listened">Vypočuté na %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Žiadne rozpočúvané epizódy</string>
+    <string name="brink_p15_history_none_played">Žiadne vypočuté epizódy</string>
+    <string name="brink_p15_history_show_all">Zobraziť všetko</string>
+    <string name="brink_p15_history_remove_selected">Odstrániť z histórie</string>
+    <string name="brink_p15_history_remove_detail">Uložené miesta, značky vypočutia a štatistiky počúvania zostanú.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Odstrániť %d epizódu z histórie?</item>
+        <item quantity="few">Odstrániť %d epizódy z histórie?</item>
+        <item quantity="many">Odstrániť %d epizódy z histórie?</item>
+        <item quantity="other">Odstrániť %d epizód z histórie?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Odstrániť %d epizódu</item>
+        <item quantity="few">Odstrániť %d epizódy</item>
+        <item quantity="many">Odstrániť %d epizódy</item>
+        <item quantity="other">Odstrániť %d epizód</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nedávna aktivita</string>
+    <string name="brink_p15_stats_share">Zdieľať štatistiky</string>
+    <string name="brink_p15_privacy_permissions">Povolenia Brink v nastaveniach Androidu</string>
+    <string name="brink_p15_privacy_permissions_detail">Upozornenia, úložisko a ďalší prístup</string>
+    <string name="brink_p15_privacy_how_title">Ako Brink zaobchádza s údajmi</string>
+    <string name="brink_p15_privacy_no_tracking">Žiadne sledovanie naprieč aplikáciami</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ťa nesleduje v aplikáciách ani na weboch iných spoločností.</string>
+</resources>

@@ -15,11 +15,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 
 private data class AutoQueueShowOption(val id: String, val title: String)
 private data class AutoQueuePresentationSnapshot(
     val version: Long, val settings: BrinkAutoQueueSettings, val modes: Map<String, BrinkAutoQueueMode>,
-    val shows: List<AutoQueueShowOption>,
+    val shows: List<AutoQueueShowOption>, val showLimits: Map<String, Int> = emptyMap(),
 )
 private data class AutoQueuePresentationRead(val version: Long, val value: AutoQueuePresentationSnapshot? = null, val failed: Boolean = false)
 
@@ -60,7 +61,8 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
             snapshot == null -> AutoQueueStatus(stringResource(R.string.brink_ui_loading_automatic_queue_settings_b95b79), loading = true)
             else -> {
                 BrinkSettingsChoice(stringResource(R.string.brink_ui_auto_add_limit_a89df5), snapshot.settings.limit,
-                    (listOf(10, 25, 50, 100, 200, 500) + snapshot.settings.limit).distinct().sorted(), { resources.getQuantityString(R.plurals.brink_ui_pending_episodes_8716ee, it, it) }, enabled) {
+                    BrinkAutoQueueSettings.choices(snapshot.settings.limit), { if (it == BrinkAutoQueueSettings.OFF) "Off"
+                        else resources.getQuantityString(R.plurals.brink_ui_pending_episodes_8716ee, it, it) }, enabled) {
                     model.updateAutoQueueLimit(it)
                 }
                 BrinkSettingsChoice(stringResource(R.string.brink_ui_when_the_limit_is_reached_aea57a), snapshot.settings.limitBehaviour, BrinkAutoQueueLimitBehaviour.entries,
@@ -88,17 +90,18 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
             }
         }
         val filtered = results?.takeIf { it.first == query }?.second
-        BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_up_next_podcasts_391609), { choosingShows = false }) {
+        BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_up_next_podcasts_391609), { choosingShows = false }, headerIcon = BrinkSymbols.PlaylistAdd,
+            itemSpacing = ListItemDefaults.SegmentedGap) {
             item {
-                OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.brink_ui_find_a_followed_podcast_43f99d)) }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space200))
+                BrinkPageSearchField(query, stringResource(R.string.brink_ui_find_a_followed_podcast_43f99d),
+                    Modifier.padding(bottom = BrinkSpacing.space150)) { query = it.take(120) }
             }
             when {
                 current?.failed == true -> item { AutoQueueLoadFailure { retry++ } }
                 snapshot == null || filtered == null -> item { AutoQueueStatus(stringResource(R.string.brink_ui_loading_podcasts_f488ba), loading = true) }
                 filtered.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
-                        BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
+                        icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
                     }
                 }
@@ -124,15 +127,19 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
 @Composable
 internal fun BrinkShowAutoQueueSettingsSection(showId: String, model: BrinkViewModel, version: Long, enabled: Boolean = true) {
     val context = LocalContext.current.applicationContext
+    val resources = androidx.compose.ui.platform.LocalResources.current
     var retry by remember(showId) { mutableIntStateOf(0) }
+    var filtersOpen by remember(showId) { mutableStateOf(false) }
     val read by produceState<AutoQueuePresentationRead?>(null, showId, version, enabled, retry) {
         if (!enabled) { value = null; return@produceState }
         value = withContext(Dispatchers.IO) {
             try {
                 val epoch = BrinkStorage.restoreEpoch()
                 val mode = BrinkAutoQueueStore.mode(context, showId)
+                val showLimit = BrinkAutoQueueStore.showLimit(context, showId)
                 if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) null
-                else AutoQueuePresentationRead(version, AutoQueuePresentationSnapshot(version, BrinkAutoQueueSettings(), mapOf(showId to mode), emptyList()))
+                else AutoQueuePresentationRead(version, AutoQueuePresentationSnapshot(version, BrinkAutoQueueSettings(), mapOf(showId to mode), emptyList(),
+                    showLimit?.let { mapOf(showId to it) }.orEmpty()))
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) { AutoQueuePresentationRead(version, failed = true) }
         }
@@ -143,8 +150,102 @@ internal fun BrinkShowAutoQueueSettingsSection(showId: String, model: BrinkViewM
             !enabled -> AutoQueueStatus(stringResource(R.string.brink_ui_follow_this_podcast_to_enable_automatic_6e7c20))
             current?.failed == true -> AutoQueueLoadFailure { retry++ }
             current?.value == null -> AutoQueueStatus(stringResource(R.string.brink_ui_loading_automatic_queue_settings_b95b79), loading = true)
-            else -> BrinkSettingsChoice(stringResource(R.string.brink_ui_add_new_episodes_9d7d6f), current.value.modes[showId] ?: BrinkAutoQueueMode.Off,
-                BrinkAutoQueueMode.entries, ::autoQueueModeLabel, enabled) { model.updateAutoQueueMode(showId, it) }
+            else -> {
+                val mode = current.value.modes[showId] ?: BrinkAutoQueueMode.Off
+                BrinkSettingsChoice(stringResource(R.string.brink_ui_add_new_episodes_9d7d6f), mode,
+                    BrinkAutoQueueMode.entries, ::autoQueueModeLabel, enabled) { model.updateAutoQueueMode(showId, it) }
+                if (mode != BrinkAutoQueueMode.Off) {
+                    val limit = current.value.showLimits[showId]
+                    BrinkSettingsChoice(
+                        stringResource(R.string.brink_podcast_settings_queue_limit),
+                        limit,
+                        (listOf<Int?>(null, 1, 2, 3, 5, 10) + listOfNotNull(limit)).distinct(),
+                        { if (it == null) resources.getString(R.string.brink_ui_no_limit_10850b) else resources.getQuantityString(R.plurals.brink_queue_episodes, it, it) },
+                        enabled,
+                    ) { model.updateAutoQueueShowLimit(showId, it) }
+                    val filter = model.state.collectAsState().value.showPreferences[showId]?.autoQueueFilter
+                    BrinkSettingsAction(stringResource(when {
+                            filter?.hasFilters == true -> R.string.brink_p12_custom_filters_daily_limit
+                            else -> R.string.brink_p12_filters_daily_limit
+                        }), filter?.dailyLimit?.let { resources.getQuantityString(R.plurals.brink_p12_daily_limit_value, it, it) }.orEmpty(),
+                        BrinkSymbols.Tune, enabled = enabled) { filtersOpen = true }
+                    Text(stringResource(if (mode == BrinkAutoQueueMode.Next) R.string.brink_p12_auto_add_front else R.string.brink_p12_auto_add_end) +
+                        " " + stringResource(R.string.brink_p12_auto_add_starts_newest),
+                        Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    BrinkAutoQueueCheckNow(showId)
+                    if (filtersOpen) BrinkAutoQueueFilterSheet(filter ?: BrinkAutoQueueFilter(),
+                        onSave = { next -> model.updateShowPreferences(showId) { it.copy(autoQueueFilter = next.normalized().takeUnless { f -> f.isEmpty }) } },
+                        onDismiss = { filtersOpen = false })
+                }
+            }
+        }
+    }
+}
+
+/** Episode filters and daily limit for one show's Auto Add. Changes apply to future releases. */
+@Composable
+private fun BrinkAutoQueueFilterSheet(initial: BrinkAutoQueueFilter, onSave: (BrinkAutoQueueFilter) -> Unit, onDismiss: () -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val feedback = LocalBrinkFeedback.current
+    var draft by remember { mutableStateOf(initial) }
+    val minutes = listOf<Int?>(null, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180)
+    fun minuteLabel(value: Int?) = if (value == null) resources.getString(R.string.brink_p12_any_length)
+        else resources.getQuantityString(R.plurals.brink_p12_minutes, value, value)
+    BrinkPlaybackModalSheet(resources.getString(R.string.brink_p12_episode_filters), onDismiss, headerIcon = BrinkSymbols.FilterList, itemSpacing = BrinkSpacing.space150,
+        floatingActions = { dismiss ->
+            BrinkSheetApplyToolbar(draft.normalized() != initial.normalized(), onCancel = dismiss, onApply = {
+                feedback(BrinkHaptic.Confirm)
+                onSave(draft)
+                dismiss()
+            })
+        }) {
+        item("length") {
+            BrinkSettingsSection(stringResource(R.string.brink_ui_duration_4fc52a), stringResource(R.string.brink_p12_unknown_length_passes)) {
+                // Setting one bound past the other drags the other with it, as on iPhone.
+                BrinkSettingsChoice(stringResource(R.string.brink_p12_minimum_length), draft.minMinutes, minutes, ::minuteLabel) { value ->
+                    draft = draft.copy(minMinutes = value, maxMinutes = draft.maxMinutes?.let { max -> if (value != null && value > max) value else max })
+                }
+                BrinkSettingsChoice(stringResource(R.string.brink_p12_maximum_length), draft.maxMinutes, minutes, ::minuteLabel) { value ->
+                    draft = draft.copy(maxMinutes = value, minMinutes = draft.minMinutes?.let { min -> if (value != null && value < min) value else min })
+                }
+            }
+        }
+        item("title") {
+            BrinkSettingsSection(stringResource(R.string.brink_p12_episode_title)) {
+                Column(Modifier.padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                    OutlinedTextField(draft.titleIncludes, { draft = draft.copy(titleIncludes = it.take(BrinkAutoQueueFilter.MAX_WORDS_LENGTH)) },
+                        label = { Text(stringResource(R.string.brink_p12_title_includes)) },
+                        placeholder = { Text(stringResource(R.string.brink_p12_any_of_these_words)) }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = brinkInputShape())
+                    OutlinedTextField(draft.titleExcludes, { draft = draft.copy(titleExcludes = it.take(BrinkAutoQueueFilter.MAX_WORDS_LENGTH)) },
+                        label = { Text(stringResource(R.string.brink_p12_title_excludes)) },
+                        placeholder = { Text(stringResource(R.string.brink_p12_none_of_these_words)) }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = brinkInputShape())
+                }
+            }
+        }
+        item("kinds") {
+            BrinkSettingsSection(stringResource(R.string.brink_p15_au_episode_kinds)) {
+                BrinkSettingsSwitch(stringResource(R.string.brink_p15_au_include_trailers), stringResource(R.string.brink_p15_au_include_trailers_help),
+                    draft.includeTrailers, true) { draft = draft.copy(includeTrailers = it) }
+                BrinkSettingsSwitch(stringResource(R.string.brink_p15_au_current_season), stringResource(R.string.brink_p15_au_current_season_help),
+                    draft.currentSeasonOnly, true) { draft = draft.copy(currentSeasonOnly = it) }
+            }
+        }
+        item("daily") {
+            BrinkSettingsSection(stringResource(R.string.brink_p12_daily_queue_limit), stringResource(R.string.brink_p12_daily_limit_footer)) {
+                BrinkSettingsChoice(stringResource(R.string.brink_p12_daily_queue_limit), draft.dailyLimit, BrinkAutoQueueFilter.dailyChoices,
+                    { if (it == null) resources.getString(R.string.brink_ui_no_limit_10850b) else resources.getQuantityString(R.plurals.brink_p12_daily_limit_value, it, it) }) {
+                    draft = draft.copy(dailyLimit = it)
+                }
+            }
+        }
+        item("note") {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                Text(stringResource(R.string.brink_p12_filters_future_only), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (draft.hasFilters) TextButton(onClick = { feedback(BrinkHaptic.Press); draft = draft.copy(minMinutes = null, maxMinutes = null,
+                    titleIncludes = "", titleExcludes = "", includeTrailers = false, currentSeasonOnly = false) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p12_reset_filters)) }
+            }
         }
     }
 }
@@ -169,5 +270,35 @@ private fun AutoQueueLoadFailure(retry: () -> Unit) {
         FilledTonalButton(onClick = retry, shapes = ButtonDefaults.shapes()) {
             Icon(BrinkSymbols.Refresh, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_retry_942087))
         }
+    }
+}
+
+/** iPhone "Check for New Episodes": refresh this show now and add what its Auto Add rules allow. */
+@Composable
+private fun BrinkAutoQueueCheckNow(showId: String) {
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val feedback = LocalBrinkFeedback.current
+    var checking by remember(showId) { mutableStateOf(false) }
+    var succeeded by remember(showId) { mutableStateOf<Boolean?>(null) }
+    ListItem(content = { Text(stringResource(R.string.brink_p15_show_check_new)) },
+        leadingContent = { Icon(BrinkSymbols.Refresh, null) },
+        trailingContent = if (checking) ({ LoadingIndicator(Modifier.size(32.dp)) }) else null,
+        enabled = !checking,
+        onClick = {
+            feedback(BrinkHaptic.Press); checking = true; succeeded = null
+            scope.launch {
+                val result = try { BrinkAutoQueueAutomation.run(context, onlyShow = showId) }
+                    catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                    catch (_: Exception) { null }
+                succeeded = result != null && result.failed == 0 && !result.stale && result.committed == result.attempted && result.attempted > 0
+                checking = false
+            }
+        },
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+    succeeded?.let { ok ->
+        Text(stringResource(if (ok) R.string.brink_p15_show_check_done else R.string.brink_p15_show_check_failed),
+            Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

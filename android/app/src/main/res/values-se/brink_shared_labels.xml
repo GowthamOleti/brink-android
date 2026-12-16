@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Ođđa episohttadieđáhusat</string>
+    <string name="brink_p15_au_alerts">Ođđa episohttadieđáhusat</string>
+    <string name="brink_p15_au_links_title">Oasiid rájit ja liŋkkat</string>
+    <string name="brink_p15_au_bedtime_not_now">ii dál</string>
+    <string name="brink_p15_au_folder_restore">Máhcahit</string>
+    <string name="brink_p15_ex_walk_1_title">Bures boahtin Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapihttalat</string>
+    <string name="brink_p15_ex_walk_next">Boahtte</string>
+    <string name="brink_p15_ex_walk_done">Álggat guldalit</string>
+    <string name="brink_p15_ex_walk_skip">Njuikes badjel</string>
+    <string name="brink_p15_ex_walk_page">Siidu %1$d/%2$d</string>
+    <string name="brink_p15_ex_tap_details">Episoda dieđut</string>
+    <string name="brink_p15_ex_tap_play">Čuojat</string>
+    <string name="brink_p15_ex_tap_download">Viežžat</string>
+    <string name="brink_p15_ex_compact">Čoahkkes oassekoarttat</string>
+    <string name="brink_p15_ex_preview">Ovdagovva</string>
+    <string name="brink_p15_ex_whats_new_unread">Ođas</string>
+    <string name="brink_p15_ex_topic_home">Ruoktu</string>
+    <string name="brink_p15_ex_topic_up_next">Boahtte</string>
+    <string name="brink_p15_ex_topic_library">Girjerádju</string>
+    <string name="brink_p15_ex_topic_search">Ohcat</string>
+    <string name="brink_p15_ex_search_settings">Ásahusat</string>
+    <string name="brink_p15_un_expanded">Rahpasan</string>
+    <string name="brink_p15_un_collapsed">Čihkkojuvvon</string>
+    <string name="brink_p15_un_like">Liiko</string>
+    <string name="brink_settings_reminders">Guldaleami muittuhusat</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iPhone Search parity, 15 Dec. Crisis-support copy is the iPhone's, word for word. -->
+<resources>
+    <string name="brink_p15_crisis_title">Support is available</string>
+    <string name="brink_p15_crisis_care">If this search is about you right now, you deserve immediate support.</string>
+    <string name="brink_p15_crisis_find_near">Find a free suicide helpline near you.</string>
+    <string name="brink_p15_crisis_find_in">Find a free suicide helpline in %1$s.</string>
+    <string name="brink_p15_crisis_not_alone">You’re not alone</string>
+    <string name="brink_p15_crisis_find_local">Find local helplines</string>
+    <string name="brink_p15_crisis_more_local">More local helplines</string>
+    <string name="brink_p15_crisis_emergency">If someone is in immediate danger, call local emergency services now.</string>
+    <string name="brink_p15_crisis_free">These lines are free, confidential, and answered by trained people.</string>
+    <string name="brink_p15_crisis_call">Call</string>
+    <string name="brink_p15_crisis_call_number">Call %1$s</string>
+    <string name="brink_p15_crisis_message">Message</string>
+    <string name="brink_p15_crisis_message_number">Message %1$s</string>
+    <string name="brink_p15_crisis_whatsapp">WhatsApp</string>
+    <string name="brink_p15_crisis_whatsapp_number">WhatsApp %1$s</string>
+    <string name="brink_p15_crisis_sheet_intro">What you feel right now can change, even when it feels permanent. You do not have to carry this by yourself.</string>
+    <string name="brink_p15_crisis_helps_now">A few things that help right now</string>
+    <string name="brink_p15_crisis_step_tell">Tell one person</string>
+    <string name="brink_p15_crisis_step_tell_body">Say it out loud — to someone you trust, or to a trained listener on the line below. Naming it is the hardest step and the one that helps most.</string>
+    <string name="brink_p15_crisis_step_distance">Put distance between you and harm</string>
+    <string name="brink_p15_crisis_step_distance_body">Move away from anything you could use to hurt yourself, and ask someone to keep hold of it for tonight.</string>
+    <string name="brink_p15_crisis_step_wait">Decide to wait</string>
+    <string name="brink_p15_crisis_step_wait_body">Give it an hour. Then tonight. Then tomorrow. Feelings this strong almost never stay at full strength.</string>
+    <string name="brink_p15_crisis_step_body">Do one small thing for your body</string>
+    <string name="brink_p15_crisis_step_body_body">Water, food, an open window, a few minutes outside. Not a fix — a way through the next few minutes.</string>
+    <string name="brink_p15_crisis_videos">From the people who answer</string>
+    <string name="brink_p15_crisis_videos_help">These are published by the helpline itself. They open in YouTube.</string>
+    <string name="brink_p15_crisis_reach_now">Reach someone now</string>
+
+    <string name="brink_p15_search_for">Search for %1$s</string>
+    <string name="brink_p15_recent_episode">Episode</string>
+    <string name="brink_p15_recent_show">Show</string>
+    <string name="brink_p15_show_notes">Show notes</string>
+
+    <string name="brink_p15_photo_title">Search using a photo</string>
+    <string name="brink_p15_photo_body">Brink can read podcast names and topic clues from an image, then find matching shows and episodes.</string>
+    <string name="brink_p15_photo_take">Take photo</string>
+    <string name="brink_p15_photo_choose">Choose photo</string>
+    <string name="brink_p15_photo_error_title">Image search</string>
+    <string name="brink_p15_photo_unreadable">Brink could not read that image. Try a clearer or higher-contrast photo.</string>
+    <string name="brink_p15_photo_nothing">No searchable podcast names or topic clues were found. Try a photo with clearer text.</string>
+
+    <string name="brink_p15_scope_all_podcasts">All podcasts</string>
+    <string name="brink_p15_scope_bookmarks">Bookmarks</string>
+    <plurals name="brink_p15_bookmarks_showing">
+        <item quantity="one">Showing %1$d of %2$d bookmark</item>
+        <item quantity="other">Showing %1$d of %2$d bookmarks</item>
+    </plurals>
+    <string name="brink_p15_bookmarks_none">No bookmarks match this search.</string>
+    <string name="brink_p15_bookmark_match_note">Note</string>
+    <string name="brink_p15_bookmark_match_passage">Passage</string>
+</resources>

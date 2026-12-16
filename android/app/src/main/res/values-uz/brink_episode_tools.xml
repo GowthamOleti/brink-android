@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transkript parchasini tanlang</string>
+    <string name="brink_use_passage">Tanlovdan foydalaning</string>
+    <string name="brink_passage_missing">Bu xatcho‘p yonida vaqtli transkript yo‘q. Epizod transkriptini oching yoki iqtibosni qo\'lda kiriting.</string>
+    <string name="brink_metered_paused">Hisoblangan maʼlumotlarda ijro toʻxtatildi</string>
+    <string name="brink_play_linked_clip">Klipni ijro etish · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Hỗ trợ tiếp cận</string>
+    <string name="brink_a11y_high_contrast">Tăng độ tương phản</string>
+    <string name="brink_a11y_high_contrast_help">Làm cho văn bản và đường viền rõ ràng hơn. Sử dụng độ tương phản tối đa cho bản ghi.</string>
+    <string name="brink_a11y_bold_text">Văn bản in đậm</string>
+    <string name="brink_a11y_bold_text_help">Sử dụng chữ cái dày hơn cho tiêu đề, nhãn và văn bản.</string>
+    <string name="brink_a11y_manual_transcript">Cuộn bản ghi theo cách thủ công</string>
+    <string name="brink_a11y_manual_transcript_help">Giữ vị trí của bạn trong khi nghe. Chọn Theo dõi phát lại để tự động cuộn lại.</string>
+    <string name="brink_a11y_extended_undo">Thêm thời gian để hoàn tác</string>
+    <string name="brink_a11y_extended_undo_help">Giữ tính năng Hoàn tác khả dụng ít nhất 30 giây.</string>
+    <string name="brink_a11y_system">Cài đặt khả năng tiếp cận Android</string>
+    <string name="brink_a11y_system_help">Điều chỉnh kích thước văn bản, độ phóng đại, trình đọc màn hình và các cài đặt khác.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

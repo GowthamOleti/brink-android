@@ -19,6 +19,7 @@ val brinkFirebaseConfigured = file("google-services.json").exists()
 if (brinkFirebaseConfigured) apply(plugin = "com.google.gms.google-services")
 
 android {
+    sourceSets.getByName("main").java.srcDir("../app/src/wake/java")
     namespace = "club.cred.brink"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
@@ -156,23 +157,24 @@ android {
 dependencies {
     implementation(libs.androidx.appfunctions)
     ksp(libs.androidx.appfunctions.compiler)
-    implementation("com.google.android.gms:play-services-auth:22.0.0")
-    implementation("androidx.credentials:credentials:1.5.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
-    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation(libs.google.auth)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.google.identity)
+    implementation(libs.coroutines.play)
+    implementation(libs.mlkit.text)
     // On-device episode transcription with Gemini Nano (AICore); offered only where checkStatus allows it.
-    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
-    implementation("androidx.work:work-runtime-ktx:2.11.1")
+    implementation(libs.mlkit.speech)
+    implementation(libs.work.runtime)
     // New-episode push from the Brink notifications worker. Messaging only: no Analytics.
-    implementation("com.google.firebase:firebase-messaging:26.0.2")
+    implementation(libs.firebase.messaging)
     // QR codes for share links (encoder only; Apache 2.0, notice in assets/licenses/zxing).
-    implementation("com.google.zxing:core:3.5.3")
+    implementation(libs.zxing.core)
     // Google Play in-app review prompt (Play decides whether it appears) and Engage "Continue listening".
-    implementation("com.google.android.play:review-ktx:2.0.2")
-    implementation("com.google.android.engage:engage-core:1.5.9")
+    implementation(libs.play.review)
+    implementation(libs.engage.core)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -180,7 +182,7 @@ dependencies {
     implementation(libs.androidx.compose.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.window)
-    implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
+    implementation(libs.haze.blur)
     implementation(libs.androidx.compose.icons)
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
@@ -191,19 +193,19 @@ dependencies {
     // Google Cast supports a registered Brink Web Receiver and Google's standard receiver.
     implementation(libs.androidx.media3.cast)
     // Already pulled in by mediarouter; declared for the Cast picker's AppCompat dialog theme.
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation(libs.appcompat)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)
     implementation(libs.play.billing.ktx)
     implementation(libs.revenuecat.purchases)
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.17")
-    testImplementation("org.json:json:20240303")
-    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
-    testImplementation("net.sf.kxml:kxml2:2.3.0")
-    testImplementation("xmlpull:xmlpull:1.1.3.1")
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.json)
+    testImplementation(libs.mockwebserver)
+    testImplementation(libs.kxml)
+    testImplementation(libs.xmlpull)
 }
 
 // Bundle every MPL-covered adaptation's exact compiled input; new files cannot silently

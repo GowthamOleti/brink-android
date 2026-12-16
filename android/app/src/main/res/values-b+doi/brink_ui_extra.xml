@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s दे सहेजे दे कैटलॉग दे सारे चलाए गेदे एपिसोड आर्काइव करो। ऑफलाइन कॉपियां ते बाकी कतार दियां एंट्रियां हटाई दित्तियां जाङन। मौजूदा एपिसोड, पसंद, बुकमार्क ते सुनने दा इतिहास बने रौह्गे।</string>
     <string name="brink_ui_archive_selected_d70bea">चुने गेदे आर्काइव करो</string>
     <string name="brink_ui_archived_eddc81">आर्काइव कीता गेदा</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमा पर Play Next उसे रिफ्रेश दे Play Later रिलीज दी जगह लेई सकदा ऐ। जेहड़े एपिसोड पैहले थमां Up Next च न, ओह कतार च रौंह्दे न।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमा पूरी होने पर, अगला चलाओ उसै रिफ्रेश दी कुसै अखीर च चलाओ रिलीज दी जगह लेई सकदा ऐ। जेह्ड़े एपिसोड पैह्लें गै अप नेक्स्ट च न, ओह् कतार च बने रौंह्दे न।</string>
     <string name="brink_ui_audio_and_video_0b7345">ऑडियो ते वीडियो</string>
     <string name="brink_ui_audio_only_bdba76">सिर्फ ऑडियो</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">सेटिंग्स → डाउनलोड च ऑटोमैटिक डाउनलोड बंद न; इस आस्तै इन्हें गी चालू करो।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">लाइब्रेरी लोड जां रिस्टोर होने दे दौरान ऑटोमैटिक कतार सेटिंग्स उपलब्ध नेईं न।</string>
     <string name="brink_ui_available_offline_3e5798">ऑफलाइन उपलब्ध</string>
-    <string name="brink_ui_best_day_16161d">सभनें शा बेहतर दिन %1$s</string>
     <string name="brink_ui_black_b406fb">काला</string>
     <string name="brink_ui_bookmark_441da1">बुकमार्क</string>
     <string name="brink_ui_bookmark_current_position_1a8553">मौजूदा स्थिति दा बुकमार्क</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">संस्कृति ते कला</string>
     <string name="brink_ui_current_folder_5aeab2">मौजूदा फोल्डर</string>
     <string name="brink_ui_cycle_playback_speed_0405db">प्लेबैक स्पीड बदलो</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">पिछले 30 दिनें दा रोज़ाना सुनना</string>
     <string name="brink_ui_dark_ae1ef0">गहरा</string>
     <string name="brink_ui_date_followed_462d1d">फॉलो करने दी तारीख</string>
     <string name="brink_ui_days_listened_817604">सुनने आले दिन</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">छप्पे दे शो</string>
     <string name="brink_ui_hide_transcript_53025e">ट्रांसक्रिप्ट छपाओ</string>
     <string name="brink_ui_ideas_interviews_6a9add">विचार ते मुलाकातां</string>
-    <string name="brink_ui_in_total_9fdc22">कुल %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next च</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next च ऐ। Up Next थमां हटाओ</string>
-    <string name="brink_ui_inactive_episodes_010081">गैर-सक्रिय एपिसोड</string>
     <string name="brink_ui_inbox_options_2cfaa5">इनबॉक्स दे विकल्प</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">सारे फॉलो कीते दे शो शामल न</string>
     <string name="brink_ui_intro_and_outro_32444e">इंट्रो ते आउट्रो</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">प्लेबैक रुकेआ · दुबारा कोशश करने आस्तै प्ले दबाओ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">चलाए गेदे एपिसोड पूरे होए दे च न।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">चलाए गेदे एपिसोड पूरे होए दे च न, आर्काइव कीते दे आर्काइव च न।</string>
-    <string name="brink_ui_played_episodes_fcf595">चलाए गेदे एपिसोड</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">प्लेयर ते मिनी-प्लेयर</string>
     <string name="brink_ui_playing_298c39">चल्लेआ दा</string>
     <string name="brink_ui_playing_now_885700">हून चलदा</string>
@@ -355,10 +350,6 @@
         <item quantity="one">अध्याय 1 शा पैहले · %1$d अध्याय</item>
         <item quantity="other">अध्याय 1 शा पैहले · %1$d अध्याय</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d दिन सुनेआ · सारें शा बेहतर दिन %2$s</item>
-        <item quantity="other">%1$d दिन सुनेआ · सारें शा बेहतर दिन %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d डाउनलोड मटाओ · %2$s</item>
         <item quantity="other">%1$d डाउनलोड मटाओ · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">ऑफलाइन सुनने आस्तै %2$s दे सारें शा नमें %1$d ना चलाए गेदे एपिसोड सहेजो। डाउनलोड तुंदी मोबाइल-डेटा सेटिंग दे मताबक होंदे न।</item>
         <item quantity="other">ऑफलाइन सुनने आस्तै %2$s दे सारें शा नमें %1$d ना चलाए गेदे एपिसोड सहेजो। डाउनलोड तुंदी मोबाइल-डेटा सेटिंग दे मताबक होंदे न।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">पैहले %1$d चुनो</item>
-        <item quantity="other">पैहले %1$d चुनो</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d एपिसोड चा पैहला %1$d दस्सेआ जा करदा ऐ।</item>

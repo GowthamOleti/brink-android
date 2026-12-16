@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">La sincronizacion de la bibliotèca Google es pas disponibla dins aquesta version.</string>
+    <string name="brink_car_sync_description">Utilizatz lo meteis compte Google que sus vòstre telefòn per sincronizar vòstres podcasts, listas de lectura e progrès d\'escota.</string>
+    <string name="brink_car_opml_link">Ligam HTTPS cap a un fichièr OPML</string>
+    <string name="brink_car_section_sync">Sincronizacion de la bibliotèca</string>
+    <string name="brink_car_library_load_failed">Vòstra bibliotèca a pas pogut èsser dobèrta. Tampatz los paramètres e ensajatz tornarmai.</string>
+    <string name="brink_car_search_no_results">Cap de podcast correspond pas a \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cercar un podcast a seguir.</string>
+    <string name="brink_car_refresh_episodes">Actualizar los episòdis</string>
+    <string name="brink_car_library_empty">Seguissètz pas encara cap de podcast. Apondètz-los qualques unes, puèi los navigatz dempuèi l\'ecran multimèdia.</string>
+    <string name="brink_car_speed">Velocitat</string>
+    <string name="brink_car_trim_silence_detail">Acortís las pausas dins lo discors</string>
+    <string name="brink_car_volume_boost">Aument de volum</string>
+    <string name="brink_car_volume_boost_detail">Votz mai fòrtas sul bruch de la rota</string>
+    <string name="brink_car_show_played">Mostrar los episòdis jogats</string>
+    <string name="brink_car_show_played_detail">Inclure los episòdis jogats al moment de navegar un podcast</string>
+    <string name="brink_car_metered_downloads">Telecargar sus las donadas mobilas</string>
+    <string name="brink_car_metered_downloads_detail">Desactivat garda los telecargaments d\'episòdis sus Wi-Fi</string>
+    <string name="brink_car_downloads_note">Los episòdis telecargats apareisson jos Bibliotèca → Telecargaments sus l\'ecran multimèdia e se jògan sens connexion.</string>
+    <string name="brink_car_notices">Avís</string>
+    <string name="brink_car_library_notices">%1$s avís</string>
+    <string name="brink_car_document_load_failed">Aqueste document a pas pogut èsser cargat.</string>
+    <string name="brink_car_about_version">Brink per las veituras %1$s</string>
+    <string name="brink_car_about_guest">Escotatz coma convidat o connectatz vòstre compte Google dins la sincronizacion de la bibliotèca.</string>
+    <string name="brink_car_open_source_licences">Licéncias de còde dobèrt</string>
+</resources>

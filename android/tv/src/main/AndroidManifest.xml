@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android TV manifest. Declares the leanback launcher activity plus the shared
      MediaLibraryService, artwork provider and download receiver from the phone sources. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-feature android:name="android.software.leanback" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.faketouch" android:required="false" />
@@ -16,6 +16,8 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name="club.cred.brink.BrinkApplication"
         android:allowBackup="true"
@@ -28,7 +30,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BrinkTv">
 
-        <service android:name="club.cred.brink.BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+        <!-- External media browsers connect through Media3. -->
+        <service android:name="club.cred.brink.BrinkPlaybackService" tools:ignore="ExportedService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="androidx.media3.session.MediaLibraryService" />
@@ -36,7 +39,8 @@
             </intent-filter>
         </service>
 
-        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+        <!-- Media hosts read cover images from this read-only provider. -->
+        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" tools:ignore="ExportedContentProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
 
         <!-- Actions on Brink's own episode and bookmark notifications (shared phone code). -->
@@ -53,7 +57,6 @@
             android:banner="@drawable/brink_tv_banner"
             android:configChanges="keyboard|keyboardHidden|navigation"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
             android:theme="@style/Theme.BrinkTv">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -85,5 +88,10 @@
             android:name="club.cred.brink.MainActivity"
             android:exported="false"
             android:targetActivity=".tv.BrinkTvActivity" />
+        <service android:name="club.cred.brink.BrinkWakeService" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service android:name="club.cred.brink.BrinkWakeMessaging" android:exported="false">
+            <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>
+        </service>
     </application>
 </manifest>

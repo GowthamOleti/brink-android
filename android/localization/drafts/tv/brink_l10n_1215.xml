@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shell -->
+    <string name="brink_tv_load_failed">Your library could not be opened. Restart Brink to try again.</string>
+
+    <!-- Home -->
+    <string name="brink_tv_podcast_label">Podcast</string>
+    <string name="brink_tv_popular_podcasts">Popular podcasts</string>
+    <string name="brink_tv_welcome_title">Your podcasts, on the big screen</string>
+    <string name="brink_tv_welcome_sign_in_body">Sign in with the Google account you use with Brink on your phone to bring over your podcasts, Up Next and progress.</string>
+    <string name="brink_tv_welcome_local_body">Search for podcasts to follow. Progress and Up Next stay on this TV.</string>
+
+    <!-- Library and Up Next -->
+    <string name="brink_tv_checking_new_episodes">Checking for new episodes…</string>
+    <string name="brink_tv_library_empty">Podcasts you follow appear here. Sign in from Settings to bring over the ones you follow on your phone.</string>
+    <string name="brink_tv_up_next_moving_hint">Press up or down to move, then Select to drop it.</string>
+    <string name="brink_tv_up_next_empty">Nothing queued. Choose Play next on any episode.</string>
+    <string name="brink_tv_up_next_long_press_hint">Long-press an episode to move it</string>
+    <string name="brink_tv_remove_from_up_next">Remove %1$s from Up Next</string>
+
+    <!-- Player -->
+    <string name="brink_tv_nothing_playing">Nothing is playing. Choose an episode from Home or your Library.</string>
+    <!-- Playback speed button; %1$s is a locale-formatted number such as 1.5 -->
+    <string name="brink_tv_speed">%1$s×</string>
+    <string name="brink_tv_full_screen">Full screen</string>
+    <string name="brink_tv_buffering">Buffering…</string>
+    <plurals name="brink_tv_skip_back_seconds">
+        <item quantity="one">Skip back %d second</item>
+        <item quantity="other">Skip back %d seconds</item>
+    </plurals>
+    <plurals name="brink_tv_skip_forward_seconds">
+        <item quantity="one">Skip forward %d second</item>
+        <item quantity="other">Skip forward %d seconds</item>
+    </plurals>
+    <plurals name="brink_tv_sleep_in_minutes">
+        <item quantity="one">Sleep in %d min</item>
+        <item quantity="other">Sleep in %d min</item>
+    </plurals>
+    <string name="brink_tv_sleep_after_episode">Sleep after episode</string>
+    <string name="brink_tv_sleep_after_chapter">Sleep after chapter</string>
+    <!-- Hint under the focused seek bar: the remote's left and right keys skip -->
+    <string name="brink_tv_seek_hint">◀ ▶ to skip</string>
+
+    <!-- Search -->
+    <string name="brink_tv_search_label">Search podcasts — or use the mic on your keyboard</string>
+    <string name="brink_tv_search_no_match">No podcasts match “%1$s”.</string>
+    <string name="brink_tv_popular_appear_here">Popular podcasts appear here.</string>
+    <string name="brink_tv_search_results">Results</string>
+
+    <!-- Podcast and episode pages -->
+    <string name="brink_tv_podcast_unavailable">This podcast is unavailable.</string>
+    <string name="brink_tv_load_more_episodes">Load more episodes</string>
+    <string name="brink_tv_no_episodes_yet">No episodes yet.</string>
+    <string name="brink_tv_no_episode_notes">No episode notes.</string>
+    <string name="brink_tv_go_to_podcast">Go to podcast</string>
+    <string name="brink_tv_play_again">Play again</string>
+
+    <!-- Settings -->
+    <string name="brink_tv_account_and_sync">Account and sync</string>
+    <string name="brink_tv_network">Network</string>
+    <string name="brink_tv_network_allowed">Brink can reach podcasts and media on your home network.</string>
+    <string name="brink_tv_network_ask">Allow local network access to play private feeds or media served from your home network.</string>
+    <string name="brink_tv_version">Brink for TV %1$s</string>
+    <string name="brink_tv_sign_in_body">Sign in with the Google account you use with Brink on your phone. Your podcasts, Up Next, playlists and listening progress sync both ways.</string>
+    <string name="brink_tv_sign_in_again">Sign in again</string>
+    <string name="brink_tv_sign_out_confirm">Sign out of this TV?</string>
+    <string name="brink_tv_sign_out_hint">Signing out keeps this TV\'s library. Press again to sign out.</string>
+    <string name="brink_tv_choose_document">Choose a document.</string>
+</resources>

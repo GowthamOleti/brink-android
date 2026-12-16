@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Veldu textaútgáfu</string>
+    <string name="brink_use_passage">Notaðu val</string>
+    <string name="brink_passage_missing">Engin tímasett afrit nálægt þessu bókamerki. Opnaðu afrit þáttarins eða sláðu inn tilvitnunina handvirkt.</string>
+    <string name="brink_metered_paused">Hlé gert á spilun á mældum gögnum</string>
+    <string name="brink_play_linked_clip">Spila búta · %1$s–%2$s</string>
+</resources>

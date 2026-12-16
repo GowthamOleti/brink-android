@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Níl sioncronú leabharlainne Google ar fáil sa leagan seo.</string>
+    <string name="brink_car_sync_description">Úsáid an cuntas Google céanna agus atá ar do ghuthán chun do phodchraoltaí, seinmliostaí agus dul chun cinn éisteachta a shioncronú.</string>
+    <string name="brink_car_opml_link">Nasc HTTPS le comhad OPML</string>
+    <string name="brink_car_section_sync">Sioncronú leabharlainne</string>
+    <string name="brink_car_library_load_failed">Níorbh fhéidir do leabharlann a oscailt. Dún na socruithe agus bain triail eile as.</string>
+    <string name="brink_car_search_no_results">Ní mheaitseálann podchraoltaí \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cuardaigh podchraoladh le leanúint.</string>
+    <string name="brink_car_refresh_episodes">Eipeasóidí a athnuachan</string>
+    <string name="brink_car_library_empty">Níl aon phodchraoltaí á leanúint agat fós. Cuir roinnt leis, ansin iad a bhrabhsáil ón scáileán meáin.</string>
+    <string name="brink_car_speed">Luas</string>
+    <string name="brink_car_trim_silence_detail">Giorraíonn sosanna sa chaint</string>
+    <string name="brink_car_volume_boost">Treisiú toirte</string>
+    <string name="brink_car_volume_boost_detail">Guthanna níos airde os cionn torann bóthair</string>
+    <string name="brink_car_show_played">Taispeáin eipeasóid imeartha</string>
+    <string name="brink_car_show_played_detail">Cuir eipeasóid imeartha san áireamh agus tú ag brabhsáil podchraoltaí</string>
+    <string name="brink_car_metered_downloads">Íosluchtaigh sonraí ar soghluaiste</string>
+    <string name="brink_car_metered_downloads_detail">Coinníonn sé íoslódálacha eipeasóid i Wi-Fi</string>
+    <string name="brink_car_downloads_note">Feictear eipeasóid íoslódála faoi Leabharlann → Íoslódálacha ar an scáileán meáin agus imirt gan nasc.</string>
+    <string name="brink_car_notices">Fógraí</string>
+    <string name="brink_car_library_notices">%1$s fógra</string>
+    <string name="brink_car_document_load_failed">Níorbh fhéidir an doiciméad seo a lódáil.</string>
+    <string name="brink_car_about_version">Bruach do charranna %1$s</string>
+    <string name="brink_car_about_guest">Éist mar aoi nó ceangail do chuntas Google i sioncronú na Leabharlainne.</string>
+    <string name="brink_car_open_source_licences">Ceadúnais foinse oscailte</string>
+</resources>

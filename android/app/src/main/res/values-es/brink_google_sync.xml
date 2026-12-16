@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brink_backup_include_audio">Hacer una copia de seguridad del audio importado</string>
+    <string name="brink_backup_include_audio">Copia de seguridad del audio importado</string>
     <string name="brink_backup_include_audio_detail">Sube los archivos que importes a tu almacenamiento privado de Google Drive. Si desactivas esta opción, las copias de seguridad anteriores conservarán sus archivos.</string>
     <string name="brink_sync_title">Sincronización de la biblioteca con Google</string>
     <string name="brink_sync_now">Sincronizar ahora</string>
@@ -19,7 +19,7 @@
     <string name="brink_sync_recovery_permission">Permite el acceso a Google Drive para buscar tu copia de seguridad de Brink</string>
     <string name="brink_sync_recovery_failed">Brink no ha podido buscar una copia de seguridad. Tu biblioteca está a salvo en este teléfono.</string>
     <string name="brink_sync_recovery_retry">Buscar una copia de seguridad</string>
-    <string name="brink_backup_cloud_included">Google Drive guarda copias privadas de los pódcast que sigues, tus Me gusta, tu cola, listas, marcadores, progreso y estadísticas de escucha, perfil y preferencias. Tras una restauración, las notas de los episodios se recuperan del feed de cada pódcast y puedes volver a descargar los episodios. Activa la copia de seguridad del audio importado para guardar tus propios archivos.</string>
+    <string name="brink_backup_cloud_included">Google Drive guarda copias privadas de los programas que sigues, tus Me gusta, A continuación, listas de reproducción, marcadores, progreso y estadísticas de escucha, tu perfil y tus preferencias. Tras una restauración, las notas de los episodios se recuperan del feed de cada podcast y puedes volver a descargar los episodios. Activa la copia de seguridad del audio importado para guardar tus propios archivos.</string>
     <string name="brink_link_title">Sincronizar con iPhone</string>
     <string name="brink_link_accounts">Vincular las cuentas de Apple y Google</string>
     <string name="brink_link_sign_in_both">Inicia sesión con Google y Apple para compartir tu biblioteca de Brink con el iPhone.</string>
@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink no ha podido comprobar la vinculación de tu biblioteca. Vuelve a intentarlo cuando tengas conexión.</string>
     <string name="brink_link_disconnect">Desvincular la biblioteca</string>
     <string name="brink_link_disconnect_detail">Android y el iPhone dejarán de compartir los cambios. Tus bibliotecas y copias de seguridad guardadas seguirán disponibles.</string>
-    <string name="brink_link_apple_account">Cuenta de Apple</string>
     <string name="brink_link_apple_signed_in">Sesión iniciada con Apple</string>
-    <string name="brink_link_checking_apple">Comprobando el inicio de sesión con Apple…</string>
     <string name="brink_link_verify_apple">Comprobar el inicio de sesión con Apple</string>
 </resources>

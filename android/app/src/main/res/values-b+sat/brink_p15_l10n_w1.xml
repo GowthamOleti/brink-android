@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ᱮᱛᱚᱦᱚᱵ</string>
+    <string name="brink_p15_open_brink_to">Brink ᱡᱷᱤᱡᱽ ᱚᱠᱛᱮ ᱧᱮᱞᱚᱜ ᱥᱟᱦᱴᱟ</string>
+    <string name="brink_p15_open_brink_to_help">Brink ᱡᱷᱤᱡᱽ ᱚᱠᱛᱮ ᱯᱩᱭᱞᱩ ᱧᱮᱞᱚᱜ ᱥᱟᱦᱴᱟ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</string>
+    <string name="brink_p15_page_inbox">ᱤᱱᱵᱚᱠᱥ</string>
+    <string name="brink_p15_page_library">ᱯᱛᱚᱵ ᱢᱩᱨᱟᱤ</string>
+    <string name="brink_p15_page_search">ᱯᱟᱱᱡᱟᱹ</string>
+    <string name="brink_p15_inbox_search">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ</string>
+    <string name="brink_p15_inbox_no_matches">ᱡᱟᱦᱟᱱ ᱢᱤᱞ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_inbox_no_matches_body">ᱮᱴᱟᱜ ᱧᱩᱛᱩᱢ, ᱥᱳ ᱥᱮ ᱮᱯᱤᱥᱚᱰ ᱵᱤᱵᱨᱚᱬ ᱨᱮᱭᱟᱜ ᱢᱤᱫ ᱟᱹᱲᱟᱹ ᱛᱮ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ᱾</string>
+    <string name="brink_p15_inbox_caught_up">ᱡᱚᱛᱚ ᱧᱮᱞ ᱥᱮᱫ ᱮᱱᱟ</string>
+    <string name="brink_p15_inbox_caught_up_body">ᱟᱢ ᱠᱭᱩ ᱨᱮ ᱥᱮᱞᱮᱫ, ᱢᱩᱪᱟᱹᱫ ᱥᱮ ᱟᱨᱠᱤᱵᱷ ᱟᱢ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱤᱱᱵᱚᱠᱥ ᱠᱷᱚᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ, ᱥᱩᱱᱩᱢ ᱱᱟᱜᱟᱢ ᱥᱮ ᱟᱨᱠᱤᱵᱷ ᱨᱮ ᱧᱮᱞ ᱢᱮ᱾</string>
+    <string name="brink_p15_inbox_check_new">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱞᱟᱹᱜᱤᱫ ᱧᱮᱞ ᱢᱮ</string>
+    <string name="brink_p15_inbox_heading_tip">ᱢᱤᱫ ᱧᱩᱛᱩᱢ ᱨᱮᱭᱟᱜ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱦᱤᱯᱤᱡ ᱥᱮ ᱯᱟᱥᱱᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱴᱤᱯᱤᱡ ᱢᱮ᱾</string>
+    <string name="brink_p15_pill_show_first">ᱢᱟᱲᱟᱝ ᱛᱮ ᱫᱚᱦᱚᱭ ᱢᱮ</string>
+    <string name="brink_p15_pill_open_here">ᱤᱱᱵᱚᱠᱥ ᱱᱚᱶᱟ ᱯᱷᱤᱞᱴᱟᱨ ᱛᱮ ᱮᱦᱚᱵ ᱢᱮ</string>
+    <string name="brink_p15_pill_hide">ᱯᱷᱤᱞᱴᱟᱨ ᱩᱠᱩᱭ ᱢᱮ</string>
+    <string name="brink_p15_group_collapsed">ᱦᱤᱯᱤᱡ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_p15_group_expanded">ᱯᱟᱥᱱᱟᱣ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_p15_group_by_genre">ᱞᱮᱠᱟᱱ ᱞᱮᱠᱟᱛᱮ</string>
+    <string name="brink_p15_group_other">ᱮᱴᱟᱜ</string>
+    <string name="brink_p15_episodes_per_show">ᱯᱨᱚᱛᱤ ᱥᱳ ᱨᱮ ᱮᱯᱤᱥᱚᱰ</string>
+    <string name="brink_p15_home_layout">ᱢᱩᱬᱩᱛ ᱥᱟᱦᱴᱟ ᱨᱮᱭᱟᱜ ᱞᱮᱭᱟᱣᱴ</string>
+    <string name="brink_p15_home_standard">ᱥᱴᱮᱱᱰᱟᱨᱰ</string>
+    <string name="brink_p15_home_simple">ᱟᱞᱜᱟ</string>
+    <string name="brink_p15_home_standard_help">ᱠᱮᱨᱚᱥᱮᱞ ᱟᱨ ᱟᱢᱟᱜ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱢᱩᱬᱩᱛ ᱥᱟᱦᱴᱟ ᱦᱟᱹᱴᱤᱧ ᱠᱚ ᱥᱟᱶ ᱮᱛᱚᱦᱚᱵ ᱢᱮ᱾</string>
+    <string name="brink_p15_home_simple_help">ᱥᱩᱱᱟᱹᱣ ᱛᱟᱦᱮᱸ ᱢᱮ ᱟᱨ ᱟᱢᱟᱜ ᱤᱱᱵᱚᱠᱥ ᱥᱟᱶ ᱮᱛᱚᱦᱚᱵ ᱢᱮ᱾</string>
+    <string name="brink_p15_home_simple_inbox_help">ᱥᱚᱡᱷᱮ ᱟᱢᱟᱜ ᱤᱱᱵᱚᱠᱥ ᱡᱷᱤᱡᱽ ᱢᱮ᱾</string>
+    <string name="brink_p15_expected_card">ᱟᱥᱟ ᱟᱠᱟᱱ ᱨᱤᱞᱤᱡᱽ ᱠᱚ</string>
+    <string name="brink_p15_expected_card_help">ᱛᱤᱦᱤᱧ ᱚᱠᱟ ᱥᱳ ᱠᱚ ᱦᱮᱡᱽ ᱞᱟᱹᱠᱛᱤ ᱚᱱᱟ ᱩᱫᱩᱜᱤᱡ ᱠᱟᱨᱰ᱾ ᱯᱩᱨᱟᱹ ᱥᱩᱪᱤ ᱤᱱᱵᱚᱠᱥ ᱢᱮᱱᱩ ᱨᱮ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <string name="brink_p15_carousel_source">ᱠᱮᱨᱚᱥᱮᱞ ᱨᱮ ᱩᱫᱩᱜ</string>
+    <string name="brink_p15_carousel_cards">ᱠᱟᱨᱰ ᱠᱚ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ᱠᱟᱨᱰ</item>
+        <item quantity="two">%d ᱠᱟᱨᱰ</item>
+        <item quantity="other">%d ᱠᱟᱨᱰ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱠᱚ</string>
+    <string name="brink_p15_carousel_starred">ᱟᱢᱟᱜ ᱥᱴᱟᱨ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ ᱠᱷᱚᱱ</string>
+    <string name="brink_p15_carousel_new_help">ᱟᱢ ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ ᱠᱷᱚᱱ ᱡᱚᱛᱚ ᱱᱟᱣᱟ᱾</string>
+    <string name="brink_p15_carousel_up_next_help">ᱟᱢ ᱠᱭᱩ ᱨᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ ᱮᱯᱤᱥᱚᱰ ᱠᱚ, ᱪᱟᱹᱞᱩ ᱛᱟᱨᱛᱤᱵ ᱞᱮᱠᱟᱛᱮ᱾</string>
+    <string name="brink_p15_carousel_starred_help">ᱟᱢ ᱡᱟᱹᱥᱛᱤ ᱥᱩᱱᱟᱹᱣ ᱟᱢ ᱥᱳ ᱠᱚ ᱠᱷᱚᱱ ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱠᱚ᱾</string>
+    <string name="brink_p15_carousel_empty_new">ᱱᱤᱛ ᱡᱟᱦᱟᱱ ᱱᱟᱣᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_carousel_empty_new_body">ᱢᱤᱫ ᱥᱳ ᱯᱟᱧᱡᱟ ᱢᱮ, ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱪᱟᱹᱞᱩ ᱞᱟᱹᱜᱤᱫ ᱛᱮᱭᱟᱨ ᱛᱮ ᱱᱚᱸᱰᱮ ᱧᱮᱞ ᱧᱟᱢᱚᱜᱟ᱾</string>
+    <string name="brink_p15_carousel_empty_up_next">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱱ ᱠᱭᱩ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ᱟᱢᱟᱜ ᱠᱭᱩ ᱨᱮ ᱢᱤᱫ ᱮᱯᱤᱥᱚᱰ ᱥᱮᱞᱮᱫ ᱢᱮ, ᱚᱱᱟ ᱱᱚᱸᱰᱮ ᱛᱟᱨᱛᱤᱵ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <string name="brink_p15_carousel_empty_starred">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱱ ᱠᱩᱥᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_carousel_empty_starred_body">ᱢᱤᱫ ᱥᱳ ᱛᱤᱱᱟᱹᱜ ᱚᱠᱛᱚ ᱥᱩᱱᱟᱹᱣ ᱢᱮ, ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱱᱚᱣᱟ ᱠᱮᱨᱚᱥᱮᱞ ᱨᱮ ᱥᱟᱢᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <string name="brink_p15_carousel_show_new">ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱩᱫᱩᱜ ᱢᱮ</string>
+    <string name="brink_p15_auto_added_up_next">ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮ ᱟᱡ ᱛᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ</string>
+    <string name="brink_p15_releases_stale">ᱨᱤᱞᱤᱡᱽ ᱠᱚ ᱢᱟᱨᱮ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ</string>
+    <string name="brink_p15_releases_stale_body">ᱢᱩᱪᱟᱹᱫ ᱦᱟᱹᱞᱤᱭᱟᱹᱠ: %1$s᱾</string>
+    <string name="brink_p15_swipe_left_edge">ᱞᱮᱸᱜᱟ ᱥᱮᱫ ᱯᱩᱨᱟᱹ ᱥᱣᱟᱭᱯ</string>
+    <string name="brink_p15_show_limits">ᱥᱳ ᱥᱤᱢᱟ ᱠᱚ</string>
+    <string name="brink_p15_show_limits_help">ᱢᱤᱫ ᱥᱳ ᱨᱮ ᱫᱤᱱ ᱫᱤᱱ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱟᱡᱟᱜ ᱮᱯᱤᱥᱚᱰ ᱮᱞ ᱮᱢ ᱢᱮ᱾</string>
+    <string name="brink_p15_search_followed_shows">ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱ ᱥᱳ ᱠᱚ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ᱥᱳ ᱨᱮᱭᱟᱜ ᱟᱡᱟᱜ ᱥᱤᱢᱟ ᱢᱮᱱᱟᱜᱼᱟ</item>
+        <item quantity="two">%d ᱥᱳ ᱠᱚᱨᱮᱭᱟᱜ ᱟᱡᱟᱜ ᱥᱤᱢᱟ ᱢᱮᱱᱟᱜᱼᱟ</item>
+        <item quantity="other">%d ᱥᱳ ᱠᱚᱨᱮᱭᱟᱜ ᱟᱡᱟᱜ ᱥᱤᱢᱟ ᱢᱮᱱᱟᱜᱼᱟ</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ᱯᱩᱨᱟᱹ ᱥᱣᱟᱭᱯ ᱢᱩᱪᱟᱹᱫ ᱨᱮᱭᱟᱜ ᱠᱟᱹᱢᱤ ᱪᱟᱹᱞᱩᱭᱟ᱾ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱥᱣᱟᱭᱯ ᱞᱮᱠᱷᱟᱱ ᱮᱯᱤᱥᱚᱰ ᱠᱭᱩ ᱨᱮ ᱥᱮᱞᱮᱫᱚᱜᱼᱟ; ᱞᱮᱸᱜᱟ ᱥᱮᱫ ᱥᱣᱟᱭᱯ ᱞᱮᱠᱷᱟᱱ ᱚᱱᱟ ᱟᱨᱠᱤᱵᱷᱚᱜᱼᱟ ᱥᱮ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭᱚᱜᱼᱟ᱾</string>
+    <string name="brink_p15_your_schedule">ᱟᱢᱟᱜ ᱥᱩᱪᱤ</string>
+    <string name="brink_p15_good_morning">ᱥᱮᱛᱟᱜ ᱡᱚᱦᱟᱨ</string>
+    <string name="brink_p15_good_afternoon">ᱛᱟᱞᱟ ᱫᱤᱱ ᱡᱚᱦᱟᱨ</string>
+    <string name="brink_p15_good_evening">ᱟᱹᱭᱩᱵ ᱡᱚᱦᱟᱨ</string>
+    <string name="brink_p15_tomorrow">ᱜᱮᱭᱟᱹ</string>
+    <string name="brink_p15_next_hour">ᱦᱟᱡᱩᱜ ᱢᱤᱫ ᱴᱟᱲᱟᱝ ᱵᱷᱤᱛᱨᱤ</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ᱦᱟᱡᱩᱜ %d ᱴᱟᱲᱟᱝ ᱵᱷᱤᱛᱨᱤ</item>
+        <item quantity="two">ᱦᱟᱡᱩᱜ %d ᱴᱟᱲᱟᱝ ᱵᱷᱤᱛᱨᱤ</item>
+        <item quantity="other">ᱦᱟᱡᱩᱜ %d ᱴᱟᱲᱟᱝ ᱵᱷᱤᱛᱨᱤ</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d %4$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d %4$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d %4$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱨᱤᱞᱤᱡᱽᱚᱜ ᱠᱟᱱᱟ — %2$d ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ ᱟᱨ %3$d ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ, %2$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱢᱤᱫᱼᱜᱚᱴᱟᱦᱚᱸ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ, ᱡᱚᱛᱚ %2$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱢᱤᱫᱼᱜᱚᱴᱟᱦᱚᱸ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ, ᱡᱚᱛᱚ %2$s ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="two">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱢᱤᱫᱼᱜᱚᱴᱟᱦᱚᱸ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="other">ᱛᱤᱦᱤᱧ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ — ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱢᱤᱫᱼᱜᱚᱴᱟᱦᱚᱸ ᱵᱟᱝ ᱦᱮᱡᱽ ᱟᱠᱟᱱᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ᱛᱤᱦᱤᱧ ᱟᱥᱟ ᱟᱠᱟᱱ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="two">ᱛᱤᱦᱤᱧ ᱟᱥᱟ ᱟᱠᱟᱱ ᱡᱚᱛᱚ %1$d ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ᱾</item>
+        <item quantity="other">ᱛᱤᱦᱤᱧ ᱟᱥᱟ ᱟᱠᱟᱱ ᱡᱚᱛᱚ %1$d ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱦᱮᱡᱽ ᱥᱮᱫ ᱟᱠᱟᱱᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">ᱜᱮᱭᱟᱹ ᱜᱚᱴᱟ %2$s ᱨᱮ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">ᱜᱮᱭᱟᱹ ᱜᱚᱴᱟ %2$s ᱠᱷᱚᱱ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">ᱜᱮᱭᱟᱹ ᱜᱚᱴᱟ %2$s ᱠᱷᱚᱱ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">ᱜᱮᱭᱟᱹ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">ᱜᱮᱭᱟᱹ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">ᱜᱮᱭᱟᱹ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s ᱜᱚᱴᱟ %3$s ᱨᱮ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">%2$s ᱜᱚᱴᱟ %3$s ᱠᱷᱚᱱ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">%2$s ᱜᱚᱴᱟ %3$s ᱠᱷᱚᱱ ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="two">%2$s ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+        <item quantity="other">%2$s ᱟᱢᱟᱜ %1$d ᱮᱯᱤᱥᱚᱰ ᱦᱮᱡᱽ ᱨᱮᱭᱟᱜ ᱟᱥᱟ ᱢᱮᱱᱟᱜᱼᱟ᱾</item>
+    </plurals>
+    <string name="brink_p15_now">ᱱᱤᱛ · %1$s</string>
+    <string name="brink_p15_delayed">ᱞᱟᱦᱟ ᱮᱱᱟ</string>
+    <string name="brink_p15_new_daily">ᱫᱤᱱᱟᱹᱢ ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ</string>
+    <string name="brink_p15_usually_drops">ᱥᱟᱫᱷᱟᱨᱚᱬ ᱛᱮ %1$s ᱨᱤᱞᱤᱡᱽᱚᱜᱼᱟ</string>
+    <string name="brink_p15_surprise_drop">ᱵᱟᱝ ᱟᱥᱟ ᱨᱤᱞᱤᱡᱽ</string>
+    <string name="brink_p15_back_after">%1$s ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ ᱦᱮᱡᱽ ᱮᱱᱟ</string>
+    <string name="brink_p15_span_pair">%1$s ᱟᱨ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ᱫᱤᱱ</item>
+        <item quantity="two">%d ᱫᱤᱱ</item>
+        <item quantity="other">%d ᱫᱤᱱ</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ᱪᱟᱸᱫᱚ</item>
+        <item quantity="two">%d ᱪᱟᱸᱫᱚ</item>
+        <item quantity="other">%d ᱪᱟᱸᱫᱚ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ᱥᱮᱨᱢᱟ</item>
+        <item quantity="two">%d ᱥᱮᱨᱢᱟ</item>
+        <item quantity="other">%d ᱥᱮᱨᱢᱟ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ᱡᱟᱦᱟᱱ ᱟᱥᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_nothing_expected_on">ᱟᱢ ᱯᱟᱧᱡᱟ ᱟᱠᱟᱱ ᱡᱟᱦᱟᱱ ᱥᱳ ᱦᱚᱸ ᱥᱟᱫᱷᱟᱨᱚᱬ ᱛᱮ %1$s ᱵᱟᱝ ᱨᱤᱞᱤᱡᱽᱚᱜᱼᱟ᱾</string>
+    <string name="brink_p15_cadence_daily">ᱫᱤᱱᱟᱹᱢ</string>
+    <string name="brink_p15_cadence_every">ᱯᱨᱚᱛᱤ %1$s</string>
+    <string name="brink_p15_cadence_weekly">ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ</string>
+    <string name="brink_p15_cadence_biweekly">ᱵᱟᱨ ᱦᱟᱯᱛᱟ ᱛᱟᱭᱚᱢ</string>
+    <string name="brink_p15_cadence_monthly">ᱪᱟᱸᱫᱚ ᱪᱟᱸᱫᱚ</string>
+    <string name="brink_p15_cadence_occasional">ᱡᱚᱠᱷᱚᱱ ᱡᱚᱠᱷᱚᱱ</string>
+    <string name="brink_p15_mark_as_played">ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭ ᱢᱮ</string>
+    <string name="brink_p15_mark_at_the_end">ᱢᱩᱪᱟᱹᱫ ᱨᱮ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ</item>
+        <item quantity="two">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ</item>
+        <item quantity="other">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ ᱛᱟᱦᱮᱸᱱ ᱚᱠᱛᱮ ᱜᱮ ᱯᱩᱨᱟᱹᱣ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱢᱮ, ᱚᱱᱟᱛᱮ ᱢᱩᱪᱟᱹᱫ ᱦᱟᱹᱴᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱝ ᱯᱩᱨᱟᱹᱣ ᱛᱮ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱛᱷᱤᱨ ᱫᱚ ᱡᱟᱣᱜᱮ ᱵᱟᱝ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ 10 ᱢᱤᱱᱤᱴ ᱠᱷᱚᱱ ᱠᱚᱢ ᱨᱮ, 90%% ᱪᱟᱹᱞᱩ ᱞᱮᱠᱷᱟᱱ ᱯᱩᱨᱟᱹᱣᱜᱼᱟ᱾</item>
+        <item quantity="two">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ ᱛᱟᱦᱮᱸᱱ ᱚᱠᱛᱮ ᱜᱮ ᱯᱩᱨᱟᱹᱣ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱢᱮ, ᱚᱱᱟᱛᱮ ᱢᱩᱪᱟᱹᱫ ᱦᱟᱹᱴᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱝ ᱯᱩᱨᱟᱹᱣ ᱛᱮ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱛᱷᱤᱨ ᱫᱚ ᱡᱟᱣᱜᱮ ᱵᱟᱝ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ 10 ᱢᱤᱱᱤᱴ ᱠᱷᱚᱱ ᱠᱚᱢ ᱨᱮ, 90%% ᱪᱟᱹᱞᱩ ᱞᱮᱠᱷᱟᱱ ᱯᱩᱨᱟᱹᱣᱜᱼᱟ᱾</item>
+        <item quantity="other">%d ᱢᱤᱱᱤᱴ ᱵᱟᱠᱤ ᱛᱟᱦᱮᱸᱱ ᱚᱠᱛᱮ ᱜᱮ ᱯᱩᱨᱟᱹᱣ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱢᱮ, ᱚᱱᱟᱛᱮ ᱢᱩᱪᱟᱹᱫ ᱦᱟᱹᱴᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱝ ᱯᱩᱨᱟᱹᱣ ᱛᱮ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱛᱷᱤᱨ ᱫᱚ ᱡᱟᱣᱜᱮ ᱵᱟᱝ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ 10 ᱢᱤᱱᱤᱴ ᱠᱷᱚᱱ ᱠᱚᱢ ᱨᱮ, 90%% ᱪᱟᱹᱞᱩ ᱞᱮᱠᱷᱟᱱ ᱯᱩᱨᱟᱹᱣᱜᱼᱟ᱾</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">ᱥᱟᱨᱤ ᱢᱩᱪᱟᱹᱫ ᱨᱮ ᱜᱮ ᱯᱩᱨᱟᱹᱣ ᱞᱮᱠᱟ ᱞᱮᱠᱷᱟ ᱢᱮ᱾</string>
+    <string name="brink_p15_rewind_on_resume">ᱫᱚᱦᱲᱟ ᱮᱛᱚᱦᱚᱵ ᱚᱠᱛᱮ ᱛᱟᱭᱚᱢ ᱛᱮ</string>
+    <string name="brink_p15_rewind_on_resume_help">ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱚᱠᱛᱚ ᱥᱟᱹᱜᱤᱧ ᱛᱟᱦᱮᱸ ᱛᱟᱭᱚᱢ, ᱠᱟᱛᱷᱟ ᱫᱚᱦᱲᱟ ᱩᱭᱦᱟᱹᱨ ᱞᱟᱹᱜᱤᱫ ᱛᱤᱱᱟᱹᱜ ᱚᱰᱤᱭᱚ ᱫᱚᱦᱲᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾</string>
+    <string name="brink_p15_rewind_amounts_footer">ᱛᱤᱱᱟᱹᱜ ᱫᱚᱦᱲᱟ ᱪᱟᱹᱞᱩᱜᱼᱟ ᱚᱱᱟ ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱚᱠᱛᱚ ᱛᱷᱤᱨ ᱞᱮᱢ ᱚᱱᱟ ᱪᱮᱛᱟᱱ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <string name="brink_p15_rewind_right_away">ᱛᱩᱨᱩᱫ</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 ᱢᱤᱱᱤᱴ ᱛᱟᱭᱚᱢ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 ᱴᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ</string>
+    <string name="brink_p15_rewind_none">ᱡᱟᱦᱟᱱᱟᱜ ᱵᱟᱝ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ᱥᱮᱠᱮᱱᱰ</item>
+        <item quantity="two">%d ᱥᱮᱠᱮᱱᱰ</item>
+        <item quantity="other">%d ᱥᱮᱠᱮᱱᱰ</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d ᱢᱤᱱᱤᱴ</item>
+        <item quantity="two">%d ᱢᱤᱱᱤᱴ</item>
+        <item quantity="other">%d ᱢᱤᱱᱤᱴ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink ᱨᱮ ᱱᱟᱣᱟ ᱮᱯᱤᱥᱚᱰ ᱮᱛᱚᱦᱚᱵ ᱚᱠᱛᱮ ᱯᱩᱨᱟᱹ ᱯᱞᱮᱭᱟᱨ ᱩᱫᱩᱜ ᱢᱮ᱾</string>
+    <string name="brink_p15_bookmarks">ᱵᱩᱠᱢᱟᱨᱠ</string>
+    <string name="brink_p15_one_tap_bookmark">ᱢᱤᱫ ᱴᱤᱯᱤᱡ ᱵᱩᱠᱢᱟᱨᱠ</string>
+    <string name="brink_p15_one_tap_bookmark_help">ᱯᱞᱮᱭᱟᱨ ᱨᱮ ᱵᱩᱠᱢᱟᱨᱠ ᱴᱤᱯᱤᱡ ᱥᱟᱶᱛᱮ ᱵᱩᱠᱢᱟᱨᱠ ᱥᱟᱸᱪᱟᱣ ᱢᱮ᱾ ᱱᱚᱴ ᱥᱮᱞᱮᱫ ᱞᱟᱹᱜᱤᱫ ᱵᱩᱛᱟᱹᱢ ᱥᱟᱵ ᱫᱚᱦᱚᱭ ᱢᱮ᱾</string>
+    <string name="brink_p15_bookmark_chime">ᱵᱩᱠᱢᱟᱨᱠ ᱥᱟᱰᱮ</string>
+    <string name="brink_p15_bookmark_chime_help">ᱡᱟᱦᱟᱸ ᱚᱠᱛᱮ ᱵᱩᱠᱢᱟᱨᱠ ᱥᱟᱸᱪᱟᱣᱚᱜᱼᱟ ᱢᱤᱫ ᱦᱩᱰᱤᱧ ᱥᱟᱰᱮ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾</string>
+    <string name="brink_p15_bookmark_saved">ᱵᱩᱠᱢᱟᱨᱠ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ</string>
+    <string name="brink_p15_bookmark_with_note">ᱱᱚᱴ ᱥᱟᱶ ᱵᱩᱠᱢᱟᱨᱠ ᱥᱮᱞᱮᱫ ᱢᱮ</string>
+    <string name="brink_p15_download_upcoming">ᱦᱟᱡᱩᱜ ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱰᱟᱩᱱᱞᱳᱰ ᱢᱮ</string>
+    <string name="brink_p15_no_upcoming_downloads">ᱰᱟᱩᱱᱞᱳᱰ ᱞᱟᱹᱠᱛᱤ ᱦᱟᱡᱩᱜ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾</string>
+    <string name="brink_p15_mark_up_next_played">ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭ ᱢᱮ</string>
+    <string name="brink_p15_mark_up_next_played_title">ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭ ᱟᱢ ᱥᱮ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">ᱛᱟᱺᱜᱤ ᱠᱟᱱ %d ᱮᱯᱤᱥᱚᱰ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭᱚᱜ ᱟᱨ ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮᱭᱟᱜ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱛᱟᱨᱛᱤᱵ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾</item>
+        <item quantity="two">ᱛᱟᱺᱜᱤ ᱠᱟᱱ %d ᱮᱯᱤᱥᱚᱰ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭᱚᱜ ᱟᱨ ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮᱭᱟᱜ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱛᱟᱨᱛᱤᱵ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾</item>
+        <item quantity="other">ᱛᱟᱺᱜᱤ ᱠᱟᱱ %d ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭᱚᱜ ᱟᱨ ᱟᱯ ᱱᱮᱠᱥᱴ ᱠᱷᱚᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱟᱯ ᱱᱮᱠᱥᱴ ᱨᱮᱭᱟᱜ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱛᱟᱨᱛᱤᱵ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ᱡᱚᱛᱚ ᱠᱷᱮᱞᱚᱜ ᱠᱟᱱ ᱞᱮᱠᱟ ᱪᱤᱱᱦᱟᱹᱭ ᱢᱮ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s ᱞᱚᱜᱚᱱ ᱨᱮ</string>
+    <string name="brink_p15_history_search">ᱮᱯᱤᱥᱚᱰ ᱟᱨ ᱥᱳ ᱠᱚ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ</string>
+    <string name="brink_p15_history_all">ᱡᱚᱛᱚ</string>
+    <string name="brink_p15_history_in_progress">ᱪᱟᱹᱞᱩ ᱨᱮ</string>
+    <string name="brink_p15_history_played">ᱠᱷᱮᱞ ᱮᱱᱟ</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ᱵᱟᱪᱟᱳ</string>
+    <string name="brink_p15_history_sort_recent">ᱱᱟᱣᱟ ᱯᱩᱭᱞᱩ</string>
+    <string name="brink_p15_history_sort_oldest">ᱢᱟᱨᱮ ᱯᱩᱭᱞᱩ</string>
+    <string name="brink_p15_history_sort_show">ᱥᱳ ᱧᱩᱛᱩᱢ</string>
+    <string name="brink_p15_history_sort_length">ᱮᱯᱤᱥᱚᱰ ᱡᱮᱞᱮᱧ</string>
+    <string name="brink_p15_history_this_week">ᱱᱚᱣᱟ ᱦᱟᱯᱛᱟ ᱞᱟᱦᱟ ᱛᱮ</string>
+    <string name="brink_p15_history_this_month">ᱱᱚᱣᱟ ᱪᱟᱸᱫᱚ</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ᱥᱩᱱᱟᱹᱣ ᱮᱱᱟ</string>
+    <string name="brink_p15_history_none_in_progress">ᱪᱟᱹᱞᱩ ᱨᱮ ᱡᱟᱦᱟᱱ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_history_none_played">ᱠᱷᱮᱞ ᱟᱠᱟᱱ ᱡᱟᱦᱟᱱ ᱮᱯᱤᱥᱚᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_history_show_all">ᱡᱚᱛᱚ ᱩᱫᱩᱜ ᱢᱮ</string>
+    <string name="brink_p15_history_remove_selected">ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱢᱮ</string>
+    <string name="brink_p15_history_remove_detail">ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱ ᱡᱟᱭᱜᱟ, ᱠᱷᱮᱞ ᱪᱤᱱᱦᱟᱹ ᱟᱨ ᱥᱩᱱᱩᱢ ᱥᱴᱮᱴᱤᱥᱴᱤᱠ ᱛᱟᱦᱮᱸᱱᱟ᱾</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ᱮᱯᱤᱥᱚᱰ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</item>
+        <item quantity="two">%d ᱮᱯᱤᱥᱚᱰ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</item>
+        <item quantity="other">%d ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱱᱟᱜᱟᱢ ᱠᱷᱚᱱ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ᱮᱯᱤᱥᱚᱰ ᱚᱪᱚᱜ ᱢᱮ</item>
+        <item quantity="two">%d ᱮᱯᱤᱥᱚᱰ ᱚᱪᱚᱜ ᱢᱮ</item>
+        <item quantity="other">%d ᱮᱯᱤᱥᱚᱰ ᱠᱚ ᱚᱪᱚᱜ ᱢᱮ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ᱱᱤᱛᱚᱜᱟᱜ ᱠᱟᱹᱢᱤ</string>
+    <string name="brink_p15_stats_share">ᱥᱴᱮᱴᱤᱥᱴᱤᱠ ᱦᱟᱹᱴᱤᱧ ᱢᱮ</string>
+    <string name="brink_p15_privacy_permissions">Android ᱥᱮᱴᱤᱝ ᱨᱮ Brink ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ</string>
+    <string name="brink_p15_privacy_permissions_detail">ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ, ᱥᱴᱳᱨᱮᱡᱽ ᱟᱨ ᱮᱴᱟᱜ ᱵᱮᱵᱷᱟᱨ</string>
+    <string name="brink_p15_privacy_how_title">Brink ᱰᱮᱴᱟ ᱪᱮᱫ ᱞᱮᱠᱟ ᱵᱮᱵᱷᱟᱨᱟ</string>
+    <string name="brink_p15_privacy_no_tracking">ᱮᱯ ᱠᱚ ᱛᱟᱞᱟ ᱨᱮ ᱴᱨᱮᱠᱤᱝ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ᱮᱴᱟᱜ ᱠᱚᱢᱯᱟᱱᱤ ᱠᱚᱨᱮᱭᱟᱜ ᱮᱯ ᱥᱮ ᱣᱮᱵᱥᱟᱭᱤᱴ ᱨᱮ ᱟᱢ ᱵᱟᱝ ᱴᱨᱮᱠ ᱢᱮᱭᱟ᱾</string>
+</resources>

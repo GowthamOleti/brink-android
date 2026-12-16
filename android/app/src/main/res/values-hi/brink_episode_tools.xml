@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ट्रांसक्रिप्ट का हिस्सा चुनें</string>
+    <string name="brink_use_passage">चुना हुआ हिस्सा इस्तेमाल करें</string>
+    <string name="brink_passage_missing">इस बुकमार्क के पास समय के निशान वाली ट्रांसक्रिप्ट नहीं है। एपिसोड की ट्रांसक्रिप्ट खोलें या उद्धरण खुद लिखें।</string>
+    <string name="brink_metered_paused">सीमित डेटा वाले नेटवर्क पर प्लेबैक रोका गया</string>
+    <string name="brink_play_linked_clip">क्लिप चलाएँ · %1$s–%2$s</string>
+</resources>

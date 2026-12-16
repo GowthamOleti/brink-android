@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Նոր դրվագների ահազանգեր</string>
+    <string name="brink_p15_au_alerts">Նոր դրվագների ահազանգեր</string>
+    <string name="brink_p15_au_links_title">Դրվագների սահմանաչափեր և հղումներ</string>
+    <string name="brink_p15_au_bedtime_not_now">Ոչ հիմա</string>
+    <string name="brink_p15_au_folder_restore">Վերականգնել</string>
+    <string name="brink_p15_ex_walk_1_title">Բարի գալուստ Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Գլուխներ</string>
+    <string name="brink_p15_ex_walk_next">Հաջորդը</string>
+    <string name="brink_p15_ex_walk_done">Սկսեք լսել</string>
+    <string name="brink_p15_ex_walk_skip">Բաց թողնել</string>
+    <string name="brink_p15_ex_walk_page">Էջ %1$d՝ %2$d-ից</string>
+    <string name="brink_p15_ex_tap_details">Դրվագի մանրամասները</string>
+    <string name="brink_p15_ex_tap_play">Նվագարկել</string>
+    <string name="brink_p15_ex_tap_download">Բեռնել</string>
+    <string name="brink_p15_ex_compact">Դրվագների սեղմ քարտեր</string>
+    <string name="brink_p15_ex_preview">Նախադիտում</string>
+    <string name="brink_p15_ex_whats_new_unread">Նոր</string>
+    <string name="brink_p15_ex_topic_home">Գլխավոր</string>
+    <string name="brink_p15_ex_topic_up_next">Հաջորդը</string>
+    <string name="brink_p15_ex_topic_library">Գրադարան</string>
+    <string name="brink_p15_ex_topic_search">Որոնում</string>
+    <string name="brink_p15_ex_search_settings">Կարգավորումներ</string>
+    <string name="brink_p15_un_expanded">Բացված</string>
+    <string name="brink_p15_un_collapsed">Ծալված</string>
+    <string name="brink_p15_un_like">Հավանել</string>
+    <string name="brink_settings_reminders">Լսելու հիշեցումներ</string>
+</resources>

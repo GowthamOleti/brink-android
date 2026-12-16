@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Başlanğıc</string>
+    <string name="brink_p15_open_brink_to">Brink açılanda</string>
+    <string name="brink_p15_open_brink_to_help">Brink açılanda gördüyünüz ilk səhifəni seçin.</string>
+    <string name="brink_p15_page_inbox">Gələnlər qutusu</string>
+    <string name="brink_p15_page_library">Kitabxana</string>
+    <string name="brink_p15_page_search">Axtar</string>
+    <string name="brink_p15_inbox_search">Yeni epizodlarda axtar</string>
+    <string name="brink_p15_inbox_no_matches">Uyğunluq yoxdur</string>
+    <string name="brink_p15_inbox_no_matches_body">Başqa başlıq, veriliş və ya epizod təsvirindən bir ifadə yoxlayın.</string>
+    <string name="brink_p15_inbox_caught_up">Hamısına baxmısınız</string>
+    <string name="brink_p15_inbox_caught_up_body">Növbəyə əlavə etdiyiniz, bitirdiyiniz və ya arxivlədiyiniz epizodlar Gələnlər qutusundan çıxır. Onları Sonrakı, Dinləmə tarixçəsi və ya Arxivdə axtarın.</string>
+    <string name="brink_p15_inbox_check_new">Yeni epizodları yoxla</string>
+    <string name="brink_p15_inbox_heading_tip">Epizodlarını yığmaq və ya açmaq üçün başlığa toxunun.</string>
+    <string name="brink_p15_pill_show_first">Əvvələ keçir</string>
+    <string name="brink_p15_pill_open_here">Gələnlər qutusunu bu filtrlə başlat</string>
+    <string name="brink_p15_pill_hide">Filtri gizlət</string>
+    <string name="brink_p15_group_collapsed">Yığılıb</string>
+    <string name="brink_p15_group_expanded">Açılıb</string>
+    <string name="brink_p15_group_by_genre">Janra görə</string>
+    <string name="brink_p15_group_other">Digər</string>
+    <string name="brink_p15_episodes_per_show">Veriliş üzrə epizod sayı</string>
+    <string name="brink_p15_home_layout">Əsas səhifə düzümü</string>
+    <string name="brink_p15_home_standard">Standart</string>
+    <string name="brink_p15_home_simple">Sadə</string>
+    <string name="brink_p15_home_standard_help">Karusel və seçdiyiniz Əsas səhifə bölmələri ilə başlayın.</string>
+    <string name="brink_p15_home_simple_help">Dinləməyə davam et və Gələnlər qutusu ilə başlayın.</string>
+    <string name="brink_p15_home_simple_inbox_help">Birbaşa Gələnlər qutusunda açılır.</string>
+    <string name="brink_p15_expected_card">Gözlənilən buraxılışlar</string>
+    <string name="brink_p15_expected_card_help">Bu gün hansı verilişlərin gözlənildiyini göstərən kart. Tam cədvəl Gələnlər qutusu menyusunda qalır.</string>
+    <string name="brink_p15_carousel_source">Karuseldə göstər</string>
+    <string name="brink_p15_carousel_cards">Kartlar</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kart</item>
+        <item quantity="other">%d kart</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Yeni epizodlar</string>
+    <string name="brink_p15_carousel_starred">Ulduzlu verilişlərinizdən</string>
+    <string name="brink_p15_carousel_new_help">İzlədiyiniz verilişlərdən bütün yeniliklər.</string>
+    <string name="brink_p15_carousel_up_next_help">Növbəyə əlavə etdiyiniz epizodlar, oxudulma sırası ilə.</string>
+    <string name="brink_p15_carousel_starred_help">Ən çox dinlədiyiniz verilişlərdən yeni epizodlar.</string>
+    <string name="brink_p15_carousel_empty_new">Hazırda yenilik yoxdur</string>
+    <string name="brink_p15_carousel_empty_new_body">Bir verilişi izləyin, yeni epizodları burada oxudulmağa hazır görünəcək.</string>
+    <string name="brink_p15_carousel_empty_up_next">Növbədə hələ heç nə yoxdur</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Növbəyə epizod əlavə edin, burada sıralanacaq.</string>
+    <string name="brink_p15_carousel_empty_starred">Hələ sevimli yoxdur</string>
+    <string name="brink_p15_carousel_empty_starred_body">Bir verilişi bir müddət dinləyin, yeni epizodları bu karuselin başında olacaq.</string>
+    <string name="brink_p15_carousel_show_new">Yeni epizodları göstər</string>
+    <string name="brink_p15_auto_added_up_next">Sonrakıya avtomatik əlavə edildi</string>
+    <string name="brink_p15_releases_stale">Buraxılışlar köhnə ola bilər</string>
+    <string name="brink_p15_releases_stale_body">Son yenilənmə: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Sola tam sürüşdürmə</string>
+    <string name="brink_p15_show_limits">Veriliş limitləri</string>
+    <string name="brink_p15_show_limits_help">Verilişə gündəlik öz epizod sayını verin.</string>
+    <string name="brink_p15_search_followed_shows">İzlənən verilişlərdə axtar</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d verilişin öz limiti var</item>
+        <item quantity="other">%d verilişin öz limiti var</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Tam sürüşdürmə ən kənardakı əməliyyatı icra edir. Sağa sürüşdürmə epizodu növbəyə əlavə edir; sola sürüşdürmə onu arxivləyir və ya oxudulmuş kimi qeyd edir.</string>
+    <string name="brink_p15_your_schedule">Cədvəliniz</string>
+    <string name="brink_p15_good_morning">Sabahınız xeyir</string>
+    <string name="brink_p15_good_afternoon">Günortanız xeyir</string>
+    <string name="brink_p15_good_evening">Axşamınız xeyir</string>
+    <string name="brink_p15_tomorrow">Sabah</string>
+    <string name="brink_p15_next_hour">növbəti bir saat</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">növbəti %d saat</item>
+        <item quantity="other">növbəti %d saat</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Bu gün %1$d epizod çıxır — %2$d artıq çıxıb, %3$d isə %4$s ərzində gözlənilir.</item>
+        <item quantity="other">Bu gün %1$d epizod çıxır — %2$d artıq çıxıb, %3$d isə %4$s ərzində gözlənilir.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Bu gün %1$d epizod çıxır — %2$d artıq çıxıb, %3$d hələ gözlənilir.</item>
+        <item quantity="other">Bu gün %1$d epizod çıxır — %2$d artıq çıxıb, %3$d hələ gözlənilir.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Bu gün %1$d epizod gözlənilir — hələ çıxmayıb, %2$s ərzində gözlənilir.</item>
+        <item quantity="other">Bu gün %1$d epizod gözlənilir — hələ heç biri çıxmayıb, hamısı %2$s ərzində gözlənilir.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Bu gün %1$d epizod gözlənilir — hələ çıxmayıb.</item>
+        <item quantity="other">Bu gün %1$d epizod gözlənilir — hələ heç biri çıxmayıb.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Bu gün gözlənilən %1$d epizod artıq çıxıb.</item>
+        <item quantity="other">Bu gün gözlənilən %1$d epizodun hamısı artıq çıxıb.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Sabah %1$d epizod gözlənilir, təxminən %2$s.</item>
+        <item quantity="other">Sabah %1$d epizod gözlənilir, ilki təxminən %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Sabah %1$d epizod gözlənilir.</item>
+        <item quantity="other">Sabah %1$d epizod gözlənilir.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s günü %1$d epizod gözlənilir, təxminən %3$s.</item>
+        <item quantity="other">%2$s günü %1$d epizod gözlənilir, ilki təxminən %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s günü %1$d epizod gözlənilir.</item>
+        <item quantity="other">%2$s günü %1$d epizod gözlənilir.</item>
+    </plurals>
+    <string name="brink_p15_now">İndi · %1$s</string>
+    <string name="brink_p15_delayed">Gecikir</string>
+    <string name="brink_p15_new_daily">Hər gün yeni epizod</string>
+    <string name="brink_p15_usually_drops">Adətən %1$s günləri çıxır</string>
+    <string name="brink_p15_surprise_drop">Gözlənilməz buraxılış</string>
+    <string name="brink_p15_back_after">%1$s fasilədən sonra qayıtdı</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ay</item>
+        <item quantity="other">%d ay</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d il</item>
+        <item quantity="other">%d il</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Heç nə gözlənilmir</string>
+    <string name="brink_p15_nothing_expected_on">İzlədiyiniz verilişlərin heç biri adətən %1$s günləri çıxmır.</string>
+    <string name="brink_p15_cadence_daily">Gündəlik</string>
+    <string name="brink_p15_cadence_every">Hər %1$s</string>
+    <string name="brink_p15_cadence_weekly">Həftəlik</string>
+    <string name="brink_p15_cadence_biweekly">İki həftədən bir</string>
+    <string name="brink_p15_cadence_monthly">Aylıq</string>
+    <string name="brink_p15_cadence_occasional">Arabir</string>
+    <string name="brink_p15_mark_as_played">Oxudulmuş kimi qeyd et</string>
+    <string name="brink_p15_mark_at_the_end">Sonda</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d dəq qalıb</item>
+        <item quantity="other">%d dəq qalıb</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d dəqiqə qalanda tamamlanır ki, son hissələr epizodu yarımçıq qoymasın. Fasilə heç vaxt sayılmır. 10 dəqiqədən qısa epizodlarda %%90 oxudulması kifayətdir.</item>
+        <item quantity="other">%d dəqiqə qalanda tamamlanır ki, son hissələr epizodu yarımçıq qoymasın. Fasilə heç vaxt sayılmır. 10 dəqiqədən qısa epizodlarda %%90 oxudulması kifayətdir.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Yalnız ən sonda tamamlanır.</string>
+    <string name="brink_p15_rewind_on_resume">Davam edəndə geri çək</string>
+    <string name="brink_p15_rewind_on_resume_help">Bir müddət uzaq qaldıqdan sonra səsin bir hissəsini təkrar oxudur ki, mövzunu xatırlayasınız.</string>
+    <string name="brink_p15_rewind_amounts_footer">Təkrar oxudulan hissə nə qədər fasilə verdiyinizdən asılıdır.</string>
+    <string name="brink_p15_rewind_right_away">Dərhal</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 dəqiqədən sonra</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 saatdan çox</string>
+    <string name="brink_p15_rewind_none">Yoxdur</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d saniyə</item>
+        <item quantity="other">%d saniyə</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d dəqiqə</item>
+        <item quantity="other">%d dəqiqə</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-də yeni epizod başladanda tam pleyeri göstər.</string>
+    <string name="brink_p15_bookmarks">Əlfəcinlər</string>
+    <string name="brink_p15_one_tap_bookmark">Bir toxunuşla əlfəcin</string>
+    <string name="brink_p15_one_tap_bookmark_help">Pleyerdə Əlfəcinə toxunanda əlfəcini dərhal yadda saxlayır. Qeyd əlavə etmək üçün düyməyə toxunub saxlayın.</string>
+    <string name="brink_p15_bookmark_chime">Əlfəcin səsi</string>
+    <string name="brink_p15_bookmark_chime_help">Hər dəfə əlfəcin saxlananda qısa səs çalınır.</string>
+    <string name="brink_p15_bookmark_saved">Əlfəcin saxlanıldı</string>
+    <string name="brink_p15_bookmark_with_note">Qeydli əlfəcin əlavə et</string>
+    <string name="brink_p15_download_upcoming">Növbəti epizodları endir</string>
+    <string name="brink_p15_no_upcoming_downloads">Endirilməli növbəti epizod yoxdur.</string>
+    <string name="brink_p15_mark_up_next_played">Sonrakını oxudulmuş kimi qeyd et</string>
+    <string name="brink_p15_mark_up_next_played_title">Sonrakı oxudulmuş kimi qeyd edilsin?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Gözləyən %d epizod oxudulmuş kimi qeyd ediləcək və Sonrakıdan çıxacaq. Sıranı Sonrakı tarixçəsindən bərpa edə bilərsiniz.</item>
+        <item quantity="other">Gözləyən %d epizod oxudulmuş kimi qeyd ediləcək və Sonrakıdan çıxacaq. Sıranı Sonrakı tarixçəsindən bərpa edə bilərsiniz.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Hamısını oxudulmuş kimi qeyd et</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s sürətlə</string>
+    <string name="brink_p15_history_search">Epizod və verilişlərdə axtar</string>
+    <string name="brink_p15_history_all">Hamısı</string>
+    <string name="brink_p15_history_in_progress">Davam edən</string>
+    <string name="brink_p15_history_played">Oxudulub</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sırala</string>
+    <string name="brink_p15_history_sort_recent">Əvvəlcə ən yeni</string>
+    <string name="brink_p15_history_sort_oldest">Əvvəlcə ən köhnə</string>
+    <string name="brink_p15_history_sort_show">Veriliş adı</string>
+    <string name="brink_p15_history_sort_length">Epizod müddəti</string>
+    <string name="brink_p15_history_this_week">Bu həftənin əvvəlində</string>
+    <string name="brink_p15_history_this_month">Bu ay</string>
+    <string name="brink_p15_history_percent_listened">%%%1$d dinlənilib</string>
+    <string name="brink_p15_history_none_in_progress">Davam edən epizod yoxdur</string>
+    <string name="brink_p15_history_none_played">Oxudulmuş epizod yoxdur</string>
+    <string name="brink_p15_history_show_all">Hamısını göstər</string>
+    <string name="brink_p15_history_remove_selected">Tarixçədən sil</string>
+    <string name="brink_p15_history_remove_detail">Saxlanmış mövqelər, oxudulma qeydləri və dinləmə statistikası qalır.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d epizod tarixçədən silinsin?</item>
+        <item quantity="other">%d epizod tarixçədən silinsin?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d epizodu sil</item>
+        <item quantity="other">%d epizodu sil</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Son fəaliyyət</string>
+    <string name="brink_p15_stats_share">Statistikanı paylaş</string>
+    <string name="brink_p15_privacy_permissions">Android ayarlarında Brink icazələri</string>
+    <string name="brink_p15_privacy_permissions_detail">Bildirişlər, yaddaş və digər girişlər</string>
+    <string name="brink_p15_privacy_how_title">Brink məlumatlarla necə davranır</string>
+    <string name="brink_p15_privacy_no_tracking">Tətbiqlərarası izləmə yoxdur</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink sizi digər şirkətlərin tətbiqlərində və ya veb-saytlarında izləmir.</string>
+</resources>

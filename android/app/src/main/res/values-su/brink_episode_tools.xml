@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Pilih petikan transkrip</string>
+    <string name="brink_use_passage">Paké pilihan</string>
+    <string name="brink_passage_missing">Taya transkrip timed deukeut tetengger ieu. Buka transkrip episode atanapi lebetkeun kutipan sacara manual.</string>
+    <string name="brink_metered_paused">Playback direureuhkeun dina data diukur</string>
+    <string name="brink_play_linked_clip">Puter klip · %1$s–%2$s</string>
+</resources>

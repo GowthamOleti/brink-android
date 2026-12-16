@@ -53,7 +53,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
             finally { pending = false }
         }
     }
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_fix_downloads_81b6c2), onDismiss) {
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_fix_downloads_81b6c2), onDismiss, headerIcon = BrinkSymbols.Build) {
         item { Text(stringResource(R.string.brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647),
             modifier = Modifier.padding(bottom = BrinkSpacing.space200), style = MaterialTheme.typography.bodyMedium) }
         val current = session

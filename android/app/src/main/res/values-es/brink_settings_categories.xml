@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brink_settings_category_general">Velocidad, sonido y salto</string>
+    <string name="brink_settings_category_general">Velocidad, sonido y saltos</string>
     <string name="brink_settings_category_general_summary">Velocidad de escucha predeterminada, efectos de audio y botones de salto</string>
     <string name="brink_settings_category_playback">Reproducción y Hora de dormir</string>
     <string name="brink_settings_category_playback_summary">Reproducción automática, reanudación, temporizadores y pantalla del reproductor</string>
-    <string name="brink_settings_category_up_next_summary">Acción al tocar, aleatorio y acciones de deslizamiento de la cola</string>
+    <string name="brink_settings_category_up_next_summary">Acción al tocar, aleatorio y gestos de deslizamiento en la cola</string>
     <string name="brink_settings_category_home_sections_summary">Mostrar u ocultar la sección Seguir escuchando</string>
     <string name="brink_settings_category_notifications_summary">Controles multimedia, pantalla de bloqueo y episodios nuevos</string>
     <string name="brink_settings_category_appearance">Apariencia</string>
-    <string name="brink_settings_category_appearance_summary">Tema, carátulas, widgets y accesos directos</string>
+    <string name="brink_settings_category_appearance_summary">Tema, portadas, widgets y accesos directos</string>
     <string name="brink_settings_category_inbox">Listas de episodios</string>
     <string name="brink_settings_category_inbox_summary">Botones de episodio, ventanas de lanzamiento, agrupación y filtros</string>
     <string name="brink_settings_category_storage">Almacenamiento y datos</string>
@@ -22,13 +22,13 @@
     <string name="brink_settings_category_import_export">Importar y exportar</string>
     <string name="brink_settings_category_import_export_summary">OPML, otras apps y copias de seguridad</string>
     <string name="brink_settings_category_privacy_summary">Qué conserva Brink y dónde</string>
-    <string name="brink_settings_category_advanced_summary">Precisión de búsqueda y almacenamiento en caché</string>
+    <string name="brink_settings_category_advanced_summary">Precisión al desplazarse y caché</string>
     <string name="brink_settings_category_help">Ayuda y comentarios</string>
-    <string name="brink_settings_category_help_summary">Problemas de reproducción y diagnósticos</string>
+    <string name="brink_settings_category_help_summary">Problemas de reproducción y diagnóstico</string>
     <string name="brink_settings_category_about_summary">Valora Brink, licencias y versión</string>
     <string name="brink_settings_group_general">General</string>
     <string name="brink_settings_group_queue">Tu cola</string>
     <string name="brink_settings_group_storage">Descargas y almacenamiento</string>
-    <string name="brink_settings_group_privacy">Privacidad y avanzado</string>
+    <string name="brink_settings_group_privacy">Privacidad y opciones avanzadas</string>
     <string name="brink_settings_group_help">Ayuda y soporte</string>
 </resources>

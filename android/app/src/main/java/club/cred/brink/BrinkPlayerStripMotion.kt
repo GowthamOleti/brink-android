@@ -38,7 +38,7 @@ import kotlin.math.sin
 internal data class BrinkStripArtwork(val episodeId: String, val resource: Int, val url: String, val fallbackUrl: String)
 
 /** The full entrance needs decorative effects, and steps down in Battery Saver or when the phone is critically hot. */
-private fun brinkStripDetailedMotion(context: Context, decorative: Boolean): Boolean {
+internal fun brinkStripDetailedMotion(context: Context, decorative: Boolean): Boolean {
     if (!decorative) return false
     val power = context.getSystemService(PowerManager::class.java) ?: return true
     val hot = Build.VERSION.SDK_INT >= 29 && power.currentThermalStatus >= PowerManager.THERMAL_STATUS_CRITICAL
@@ -146,14 +146,14 @@ internal class BrinkPlayerStripMotion(initial: BrinkStripArtwork, entering: Bool
     }
 
     /** Visual only: the controls keep their semantics and taps, so playback can be paused during the entrance. */
-    fun controlsLayer(): Modifier = Modifier.graphicsLayer {
+    fun Modifier.controlsLayer(): Modifier = graphicsLayer {
         val shown = controls.value
         alpha = shown
         translationY = 5.dp.toPx() * (1f - shown)
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
 
-    fun artworkLayer(centerTravel: Dp, direction: Float): Modifier = Modifier.graphicsLayer {
+    fun Modifier.artworkLayer(centerTravel: Dp, direction: Float): Modifier = graphicsLayer {
         val position = travel.value
         val exit = (position - 2f).coerceIn(0f, 1f)
         val entrance = (position / 2f).coerceIn(0f, 1f)
@@ -182,7 +182,7 @@ internal class BrinkPlayerStripMotion(initial: BrinkStripArtwork, entering: Bool
         }
     } else Modifier)
 
-    fun sheenLayer(cornerRadius: Dp): Modifier = Modifier.drawWithCache {
+    fun Modifier.sheenLayer(cornerRadius: Dp): Modifier = drawWithCache {
         // The iOS sweep is a nearly upright beam with a bright core and soft edges.
         val angle = -5.0 * PI / 180.0
         val spread = Offset(cos(angle).toFloat(), sin(angle).toFloat()) * 26.dp.toPx()

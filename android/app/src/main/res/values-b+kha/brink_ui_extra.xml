@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archive ia ki episode baroh ba la pynsawa ha ka catalogue jong %1$s. Ki offline copy bad ki queue ba shngaiñ la pynlait. Ka episode ba la pynsawa, ki like, ki bookmark bad ka history la pynshngaiñ.</string>
     <string name="brink_ui_archive_selected_d70bea">Archive ia ba la jied</string>
     <string name="brink_ui_archived_eddc81">Archived</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ha ka limit, Play Next lah pynkylla ia ka Play Later na ka refresh. Ki episode ha Up Next la shong.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ha ka jingkhap, Pynsawa hadien kane ka lah ban thaw thymmai ia ka jingmih Pynsawa ha khatduh na ka jingpynthymmai kajuh. Ki episod kiba la don ha Hadien ki sah ha ka kyrdan.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio bad video</string>
     <string name="brink_ui_audio_only_bdba76">Audio tang</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Ki download hi dalade la pynkut ha Settings → Downloads; pynioh ban pyndonkam.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Ki settings jong ka queue hi dalade ym lah ban pyndonkam lada ka library la load ne restore.</string>
     <string name="brink_ui_available_offline_3e5798">Don offline</string>
-    <string name="brink_ui_best_day_16161d">Sngi ba bha %1$s</string>
     <string name="brink_ui_black_b406fb">Black</string>
     <string name="brink_ui_bookmark_441da1">Bookmark</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bookmark ia ka jaka ba la</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Culture &amp; Arts</string>
     <string name="brink_ui_current_folder_5aeab2">Folder ba la</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Pynkylla ka speed</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ka jingïohi sngi sngi ha 30 sngi ba la hap</string>
     <string name="brink_ui_dark_ae1ef0">Dark</string>
     <string name="brink_ui_date_followed_462d1d">Ka sngi ba la bud</string>
     <string name="brink_ui_days_listened_817604">Ki sngi ba la ïohi</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Ki show ba la pyrshah</string>
     <string name="brink_ui_hide_transcript_53025e">Pyrshah ka transcript</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideas &amp; Interviews</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s baroh</string>
     <string name="brink_ui_in_up_next_102205">Ha Up Next</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Ha Up Next. Pynlait na Up Next</string>
-    <string name="brink_ui_inactive_episodes_010081">Ki episode ba ym don jingpyndonkam</string>
     <string name="brink_ui_inbox_options_2cfaa5">Ki option jong Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Don ki show baroh ba la bud</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro bad outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ka playback la sangeh · pyndep play ban tei shuh</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Ki episode ba la pynsawa don ha Completed.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Ki episode ba la pynsawa don ha Completed, ki archived don ha Archived.</string>
-    <string name="brink_ui_played_episodes_fcf595">Ki episode ba la pynsawa</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Player bad mini-player</string>
     <string name="brink_ui_playing_298c39">Playing</string>
     <string name="brink_ui_playing_now_885700">La pynsawa mynta</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Hadien ka chapter 1 · %1$d chapter</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d sngi ba la ïohi · ka sngi ba bha %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Pynlait %1$d download · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Save ia ki %1$d episode ba thymmai ba ym pynsawa na %2$s ban ïohi offline. Ki download la bud ia ka mobile-data setting jong phi.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Jied ba nyngkong %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">La pyni ia ki %1$d ba nyngkong na %2$d episode.</item>

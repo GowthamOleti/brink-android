@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Wielt Transkript Passage</string>
+    <string name="brink_use_passage">Benotzt Auswiel</string>
+    <string name="brink_passage_missing">Keen timed Transkript bei dësem Lieszeechen. Öffnen d\'Episod Transkript oder gitt den Zitat manuell an.</string>
+    <string name="brink_metered_paused">Playback gestoppt op gemoossene Donnéeën</string>
+    <string name="brink_play_linked_clip">Clip ofspillen · %1$s–%2$s</string>
+</resources>

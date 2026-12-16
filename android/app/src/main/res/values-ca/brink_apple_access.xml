@@ -5,7 +5,6 @@
     <string name="brink_apple_access_detail">Fes servir el mateix compte d’Apple amb què inicies sessió a Brink a l’iPhone.</string>
     <string name="brink_apple_access_active">Brink+ restaurat</string>
     <string name="brink_apple_access_no_purchase">No s’ha trobat cap compra de Brink+ per a aquest compte d’Apple. A l’iPhone, obre Brink amb la sessió iniciada amb aquest compte i toca «Restaura les compres» a la configuració del compte. Després torna a comprovar-ho aquí.</string>
-    <string name="brink_apple_access_check">Comprova l’accés a Brink+</string>
     <string name="brink_apple_access_checking">S’està comprovant Brink+…</string>
     <string name="brink_apple_access_sign_out">Tanca la sessió d’Apple a Brink</string>
     <string name="brink_apple_sign_in_waiting">Acaba d’iniciar sessió amb Apple al navegador i torna a Brink.</string>
@@ -15,7 +14,6 @@
     <string name="brink_apple_access_unavailable">Brink no ha pogut comprovar la compra. Torna-ho a provar quan tinguis connexió.</string>
     <string name="brink_iphone_backup_reading">S’està llegint la còpia de seguretat de l’iPhone…</string>
     <string name="brink_iphone_backup_import">Importa una còpia de seguretat de l’iPhone</string>
-    <string name="brink_iphone_backup_detail">Tria el fitxer .brinkbackup que has exportat des de Brink a l’iPhone.</string>
     <string name="brink_iphone_backup_confirm">Vols importar aquesta biblioteca de l’iPhone?</string>
     <string name="brink_iphone_backup_summary">Contingut de la còpia — programes: %1$d, episodis: %2$d, llistes: %3$d, marcadors: %4$d. Els elements importats s’afegiran a la biblioteca actual. Pots tornar a baixar els fitxers d’àudio.</string>
     <string name="brink_apple_signed_in">Sessió iniciada amb Apple</string>

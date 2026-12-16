@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Tá Suaitheadh Seo chugainn i gcónaí ar siúl. Roghnaítear an chéad eipeasóid eile go randamach.</string>
+    <string name="brink_p12_after_up_next_list">Tar éis Seo chugainn: lean ar aghaidh leis an liosta a thosaigh tú</string>
+    <string name="brink_p12_after_up_next_show">Tar éis Seo chugainn: seinn go huathoibríoch ón seó seo más féidir</string>
+    <string name="brink_p12_after_up_next_stops">Tar éis Seo chugainn: stopann an seinm</string>
+    <string name="brink_p12_up_next_settings">Socruithe Seo chugainn</string>
+    <string name="brink_p12_shuffle_order_once">Suaith an t-ord uair amháin</string>
+    <string name="brink_p12_auto_added">Curtha leis go huathoibríoch</string>
+    <string name="brink_p12_manually_queued">Curtha sa scuaine de láimh</string>
+    <string name="brink_p12_not_downloaded">Gan íoslódáil</string>
+    <string name="brink_p12_playlist_save_limit">Sábháil suas le 1,000 eipeasóid i seinnliosta.</string>
+    <string name="brink_p12_unliked">Baineadh an taitneamh</string>
+    <string name="brink_p12_manage_playlists">Bainistigh seinmliostaí</string>
+    <string name="brink_p12_manage_playlists_hint">Tapáil seinnliosta chun an eipeasóid seo a chur leis. Tapáil seinnliosta marcáilte chun é a bhaint.</string>
+    <string name="brink_p12_removed_from_playlist">Bainte de %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Níor sábháladh aon athrú. Seiceáil go bhfuil an eipeasóid ar fáil agus go bhfuil spás sa seinnliosta.</string>
+    <string name="brink_p12_playlist_play_title">Conas ba cheart don seinnliosta seo seinm?</string>
+    <string name="brink_p12_playlist_play_body">Ní chuireann Seinn seo chugainn ná Seinn ar deireadh leis ach eipeasóidí atá in easnamh, agus coinníonn siad do scuaine reatha. Tosaíonn ionadú an seinm anois agus baineann sé %1$s. Sábháiltear do scuaine roimhe seo in stair Seo chugainn.</string>
+    <string name="brink_p12_replace_and_play">Ionadaigh Seo chugainn agus seinn</string>
+    <string name="brink_p12_playlist_type">Cineál seinnliosta</string>
+    <string name="brink_p12_playlist_type_manual">De láimh</string>
+    <string name="brink_p12_playlist_type_smart">Cliste</string>
+    <string name="brink_p12_smart_rule_guide">Roghnaigh riail chun eipeasóidí a mheaitseálann a chur leis go huathoibríoch.</string>
+    <string name="brink_p12_smart_footer">Feictear eipeasóidí a mheaitseálann go huathoibríoch.</string>
+    <string name="brink_p12_manual_footer">Roghnaigh eipeasóidí tú féin ó roghchlár aon eipeasóide.</string>
+    <string name="brink_p12_create_smart_playlist">Cruthaigh seinnliosta cliste</string>
+    <string name="brink_p12_filters_daily_limit">Scagairí agus teorainn laethúil</string>
+    <string name="brink_p12_custom_filters_daily_limit">Scagairí saincheaptha agus teorainn laethúil</string>
+    <string name="brink_p12_auto_add_front">Téann eipeasóidí nua go tús Seo chugainn.</string>
+    <string name="brink_p12_auto_add_end">Téann eipeasóidí nua go deireadh Seo chugainn.</string>
+    <string name="brink_p12_auto_add_starts_newest">Nuair a chasann tú é seo air, tosaíonn sé leis an eipeasóid is nuaí atá ar fáil, agus ansin cuireann sé eisiúintí amach anseo leis.</string>
+    <string name="brink_p12_episode_filters">Scagairí eipeasóide</string>
+    <string name="brink_p12_any_length">Fad ar bith</string>
+    <string name="brink_p12_unknown_length_passes">Téann eipeasóidí gan fad aitheanta trí na scagairí faid.</string>
+    <string name="brink_p12_minimum_length">Fad íosta</string>
+    <string name="brink_p12_maximum_length">Fad uasta</string>
+    <string name="brink_p12_episode_title">Teideal na heipeasóide</string>
+    <string name="brink_p12_title_includes">Tá sa teideal</string>
+    <string name="brink_p12_title_excludes">Níl sa teideal</string>
+    <string name="brink_p12_any_of_these_words">Aon cheann de na focail seo</string>
+    <string name="brink_p12_none_of_these_words">Ceann ar bith de na focail seo</string>
+    <string name="brink_p12_daily_queue_limit">Teorainn laethúil scuaine</string>
+    <string name="brink_p12_daily_limit_footer">Áirítear na heipeasóidí a cuireadh leis go huathoibríoch ón seó seo ar an ngléas seo. Ní shaorann seinm ná baint eipeasóide sliotán. Athshocraítear é ag meán oíche.</string>
+    <string name="brink_p12_filters_future_only">Baineann athruithe le heisiúintí amach anseo. Ní chuirfear eipeasóidí a scipeáladh cheana leis arís.</string>
+    <string name="brink_p12_reset_filters">Athshocraigh scagairí</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="few">%d nóim</item>
+        <item quantity="many">%d nóim</item>
+        <item quantity="one">%d nóim</item>
+        <item quantity="other">%d nóim</item>
+        <item quantity="two">%d nóim</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="few">%d sa lá</item>
+        <item quantity="many">%d sa lá</item>
+        <item quantity="one">%d sa lá</item>
+        <item quantity="other">%d sa lá</item>
+        <item quantity="two">%d sa lá</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Íoslódáilte go huathoibríoch</string>
+    <string name="brink_p12_download_settings">Socruithe íoslódála</string>
+    <string name="brink_p12_library_search_catalog">Cuardaigh catalóg na bpodchraoltaí leis na focail chéanna.</string>
+    <string name="brink_p12_search_all_podcasts">Cuardaigh gach podchraoladh</string>
+    <string name="brink_p12_search_your_library">Cuardaigh do leabharlann</string>
+    <string name="brink_p12_following_status">Ag leanúint. %1$s</string>
+    <string name="brink_p12_alerts_on">Tá foláirimh eipeasóidí nua ar siúl.</string>
+    <string name="brink_p12_alerts_off">Tá foláirimh eipeasóidí nua múchta.</string>
+    <string name="brink_p12_alerts_allow">Ceadaigh fógraí chun foláirimh eipeasóidí nua a fháil.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="few">Amadóir codlata socraithe ar %d nóiméad</item>
+        <item quantity="many">Amadóir codlata socraithe ar %d nóiméad</item>
+        <item quantity="one">Amadóir codlata socraithe ar %d nóiméad</item>
+        <item quantity="other">Amadóir codlata socraithe ar %d nóiméad</item>
+        <item quantity="two">Amadóir codlata socraithe ar %d nóiméad</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="few">Amadóir codlata socraithe go deireadh %d eipeasóid</item>
+        <item quantity="many">Amadóir codlata socraithe go deireadh %d eipeasóid</item>
+        <item quantity="one">Amadóir codlata socraithe go deireadh na heipeasóide seo</item>
+        <item quantity="other">Amadóir codlata socraithe go deireadh %d eipeasóid</item>
+        <item quantity="two">Amadóir codlata socraithe go deireadh %d eipeasóid</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="few">Amadóir codlata socraithe go deireadh %d caibidil</item>
+        <item quantity="many">Amadóir codlata socraithe go deireadh %d caibidil</item>
+        <item quantity="one">Amadóir codlata socraithe go deireadh na caibidle seo</item>
+        <item quantity="other">Amadóir codlata socraithe go deireadh %d caibidil</item>
+        <item quantity="two">Amadóir codlata socraithe go deireadh %d caibidil</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="few">Síneadh an t-amadóir codlata %d nóiméad</item>
+        <item quantity="many">Síneadh an t-amadóir codlata %d nóiméad</item>
+        <item quantity="one">Síneadh an t-amadóir codlata %d nóiméad</item>
+        <item quantity="other">Síneadh an t-amadóir codlata %d nóiméad</item>
+        <item quantity="two">Síneadh an t-amadóir codlata %d nóiméad</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Amadóir codlata múchta</string>
+    <string name="brink_p12_now_playing_label">Á sheinm anois: %1$s, ó %2$s</string>
+    <string name="brink_p12_open_full_player">oscail an seinnteoir iomlán</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="few">Bogtha go suíomh %1$d as %2$d</item>
+        <item quantity="many">Bogtha go suíomh %1$d as %2$d</item>
+        <item quantity="one">Bogtha go suíomh %1$d as %2$d</item>
+        <item quantity="other">Bogtha go suíomh %1$d as %2$d</item>
+        <item quantity="two">Bogtha go suíomh %1$d as %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">ó YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Uasmhéid eipeasóidí in Seo chugainn</string>
+    <string name="brink_podcast_settings_archive_help">Áiríonn Cartlannaigh neamhghníomhacha an t-am ó seinneadh, ó íoslódáladh nó ó scanadh eipeasóid go deireanach. Cartlannaíonn Coinnigh na cinn is déanaí eipeasóidí níos sine thar an líon sin, agus coinnítear an eipeasóid reatha, Seo chugainn agus leabharmharcanna.</string>
+    <string name="brink_p12_sleep_set_this_episode">Amadóir codlata socraithe go deireadh na heipeasóide seo</string>
+    <string name="brink_p12_sleep_set_this_chapter">Amadóir codlata socraithe go deireadh na caibidle seo</string>
+</resources>

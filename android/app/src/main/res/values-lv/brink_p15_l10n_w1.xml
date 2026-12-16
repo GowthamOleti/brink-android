@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Palaišana</string>
+    <string name="brink_p15_open_brink_to">Atvērt Brink lapā</string>
+    <string name="brink_p15_open_brink_to_help">Izvēlieties pirmo lapu, ko redzat, kad Brink tiek atvērts.</string>
+    <string name="brink_p15_page_inbox">Iesūtne</string>
+    <string name="brink_p15_page_library">Bibliotēka</string>
+    <string name="brink_p15_page_search">Meklēšana</string>
+    <string name="brink_p15_inbox_search">Meklēt jaunajās epizodēs</string>
+    <string name="brink_p15_inbox_no_matches">Nav atbilstību</string>
+    <string name="brink_p15_inbox_no_matches_body">Mēģiniet citu nosaukumu, raidījumu vai frāzi no epizodes apraksta.</string>
+    <string name="brink_p15_inbox_caught_up">Viss ir izskatīts</string>
+    <string name="brink_p15_inbox_caught_up_body">Epizodes, ko pievienojat rindai, noklausāties līdz galam vai arhivējat, pazūd no Iesūtnes. Skatiet sadaļā Nākamie, Klausīšanās vēsturē vai Arhīvā.</string>
+    <string name="brink_p15_inbox_check_new">Pārbaudīt jaunas epizodes</string>
+    <string name="brink_p15_inbox_heading_tip">Pieskarieties virsrakstam, lai sakļautu vai izvērstu tā epizodes.</string>
+    <string name="brink_p15_pill_show_first">Pārvietot uz sākumu</string>
+    <string name="brink_p15_pill_open_here">Sākt Iesūtni ar šo filtru</string>
+    <string name="brink_p15_pill_hide">Paslēpt filtru</string>
+    <string name="brink_p15_group_collapsed">Sakļauts</string>
+    <string name="brink_p15_group_expanded">Izvērsts</string>
+    <string name="brink_p15_group_by_genre">Pēc žanra</string>
+    <string name="brink_p15_group_other">Citi</string>
+    <string name="brink_p15_episodes_per_show">Epizodes katram raidījumam</string>
+    <string name="brink_p15_home_layout">Sākuma izkārtojums</string>
+    <string name="brink_p15_home_standard">Standarta</string>
+    <string name="brink_p15_home_simple">Vienkāršs</string>
+    <string name="brink_p15_home_standard_help">Sākt ar karuseli un jūsu izvēlētajām Sākuma sadaļām.</string>
+    <string name="brink_p15_home_simple_help">Sākt ar sadaļu Turpināt klausīties un jūsu Iesūtni.</string>
+    <string name="brink_p15_home_simple_inbox_help">Atvērt uzreiz jūsu Iesūtnē.</string>
+    <string name="brink_p15_expected_card">Paredzamie izlaidumi</string>
+    <string name="brink_p15_expected_card_help">Kartīte, kas rāda, kuri raidījumi gaidāmi šodien. Pilns grafiks joprojām ir Iesūtnes izvēlnē.</string>
+    <string name="brink_p15_carousel_source">Rādīt karuselī</string>
+    <string name="brink_p15_carousel_cards">Kartītes</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="zero">%d kartītes</item>
+        <item quantity="one">%d kartīte</item>
+        <item quantity="other">%d kartītes</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Jaunas epizodes</string>
+    <string name="brink_p15_carousel_starred">No jūsu ar zvaigznīti atzīmētajiem raidījumiem</string>
+    <string name="brink_p15_carousel_new_help">Viss jaunais no raidījumiem, kuriem sekojat.</string>
+    <string name="brink_p15_carousel_up_next_help">Rindai pievienotās epizodes atskaņošanas secībā.</string>
+    <string name="brink_p15_carousel_starred_help">Jaunas epizodes no raidījumiem, kurus klausāties visvairāk.</string>
+    <string name="brink_p15_carousel_empty_new">Pašlaik nekā jauna</string>
+    <string name="brink_p15_carousel_empty_new_body">Sekojiet raidījumam, un tā jaunās epizodes parādīsies šeit, gatavas atskaņošanai.</string>
+    <string name="brink_p15_carousel_empty_up_next">Rindā vēl nekā nav</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Pievienojiet epizodi rindai, un tā nostāsies šeit.</string>
+    <string name="brink_p15_carousel_empty_starred">Vēl nav izlases</string>
+    <string name="brink_p15_carousel_empty_starred_body">Kādu laiku klausieties raidījumu, un tā jaunās epizodes būs šī karuseļa sākumā.</string>
+    <string name="brink_p15_carousel_show_new">Rādīt jaunas epizodes</string>
+    <string name="brink_p15_auto_added_up_next">Automātiski pievienots sarakstam Nākamie</string>
+    <string name="brink_p15_releases_stale">Izlaidumu dati var būt novecojuši</string>
+    <string name="brink_p15_releases_stale_body">Pēdējo reizi atjaunināts %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Pilna vilkšana pa kreisi</string>
+    <string name="brink_p15_show_limits">Raidījumu ierobežojumi</string>
+    <string name="brink_p15_show_limits_help">Piešķiriet raidījumam savu epizožu skaitu dienā.</string>
+    <string name="brink_p15_search_followed_shows">Meklēt raidījumos, kuriem sekojat</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="zero">%d raidījumiem ir savs ierobežojums</item>
+        <item quantity="one">%d raidījumam ir savs ierobežojums</item>
+        <item quantity="other">%d raidījumiem ir savs ierobežojums</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Pilna vilkšana izpilda galējo darbību. Vilkšana pa labi pievieno epizodi rindai; vilkšana pa kreisi to arhivē vai atzīmē kā atskaņotu.</string>
+    <string name="brink_p15_your_schedule">Jūsu grafiks</string>
+    <string name="brink_p15_good_morning">Labrīt</string>
+    <string name="brink_p15_good_afternoon">Labdien</string>
+    <string name="brink_p15_good_evening">Labvakar</string>
+    <string name="brink_p15_tomorrow">Rīt</string>
+    <string name="brink_p15_next_hour">nākamās stundas laikā</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="zero">nākamo %d stundu laikā</item>
+        <item quantity="one">nākamās %d stundas laikā</item>
+        <item quantity="other">nākamo %d stundu laikā</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="zero">Šodien iznāk %1$d epizodes – %2$d jau ir pieejamas un %3$d gaidāmas %4$s.</item>
+        <item quantity="one">Šodien iznāk %1$d epizode – %2$d jau ir pieejamas un %3$d gaidāmas %4$s.</item>
+        <item quantity="other">Šodien iznāk %1$d epizodes – %2$d jau ir pieejamas un %3$d gaidāmas %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="zero">Šodien iznāk %1$d epizodes – %2$d jau ir pieejamas un %3$d vēl gaidāmas.</item>
+        <item quantity="one">Šodien iznāk %1$d epizode – %2$d jau ir pieejamas un %3$d vēl gaidāmas.</item>
+        <item quantity="other">Šodien iznāk %1$d epizodes – %2$d jau ir pieejamas un %3$d vēl gaidāmas.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="zero">Šodien gaidāmas %1$d epizodes – neviena vēl nav iznākusi, visas gaidāmas %2$s.</item>
+        <item quantity="one">Šodien gaidāma %1$d epizode – tā vēl nav iznākusi, gaidāma %2$s.</item>
+        <item quantity="other">Šodien gaidāmas %1$d epizodes – neviena vēl nav iznākusi, visas gaidāmas %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="zero">Šodien gaidāmas %1$d epizodes – neviena vēl nav iznākusi.</item>
+        <item quantity="one">Šodien gaidāma %1$d epizode – tā vēl nav iznākusi.</item>
+        <item quantity="other">Šodien gaidāmas %1$d epizodes – neviena vēl nav iznākusi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="zero">Visas %1$d šodien gaidītās epizodes jau ir iznākušas.</item>
+        <item quantity="one">Šodien gaidītā %1$d epizode jau ir iznākusi.</item>
+        <item quantity="other">Visas %1$d šodien gaidītās epizodes jau ir iznākušas.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="zero">Rīt gaidāmas %1$d epizodes, sākot ap %2$s.</item>
+        <item quantity="one">Rīt gaidāma %1$d epizode, ap %2$s.</item>
+        <item quantity="other">Rīt gaidāmas %1$d epizodes, sākot ap %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="zero">Rīt gaidāmas %1$d epizodes.</item>
+        <item quantity="one">Rīt gaidāma %1$d epizode.</item>
+        <item quantity="other">Rīt gaidāmas %1$d epizodes.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="zero">%2$s: gaidāmas %1$d epizodes, sākot ap %3$s.</item>
+        <item quantity="one">%2$s: gaidāma %1$d epizode, ap %3$s.</item>
+        <item quantity="other">%2$s: gaidāmas %1$d epizodes, sākot ap %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="zero">%2$s: gaidāmas %1$d epizodes.</item>
+        <item quantity="one">%2$s: gaidāma %1$d epizode.</item>
+        <item quantity="other">%2$s: gaidāmas %1$d epizodes.</item>
+    </plurals>
+    <string name="brink_p15_now">Tagad · %1$s</string>
+    <string name="brink_p15_delayed">Aizkavēts</string>
+    <string name="brink_p15_new_daily">Jaunas epizodes katru dienu</string>
+    <string name="brink_p15_usually_drops">Parasti iznāk: %1$s</string>
+    <string name="brink_p15_surprise_drop">Negaidīts izlaidums</string>
+    <string name="brink_p15_back_after">Atgriezies pēc pārtraukuma: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s un %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="zero">%d dienas</item>
+        <item quantity="one">%d diena</item>
+        <item quantity="other">%d dienas</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="zero">%d mēneši</item>
+        <item quantity="one">%d mēnesis</item>
+        <item quantity="other">%d mēneši</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="zero">%d gadi</item>
+        <item quantity="one">%d gads</item>
+        <item quantity="other">%d gadi</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nekas nav gaidāms</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: neviens raidījums, kuram sekojat, šajā dienā parasti neiznāk.</string>
+    <string name="brink_p15_cadence_daily">Katru dienu</string>
+    <string name="brink_p15_cadence_every">Katru nedēļu: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Katru nedēļu</string>
+    <string name="brink_p15_cadence_biweekly">Reizi divās nedēļās</string>
+    <string name="brink_p15_cadence_monthly">Katru mēnesi</string>
+    <string name="brink_p15_cadence_occasional">Neregulāri</string>
+    <string name="brink_p15_mark_as_played">Atzīmēt kā atskaņotu</string>
+    <string name="brink_p15_mark_at_the_end">Beigās</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="zero">Atlikušas %d min</item>
+        <item quantity="one">Atlikušas %d min</item>
+        <item quantity="other">Atlikušas %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="zero">Pabeigt, kad atlikušas %d minūtes, lai nobeigumi neatstātu epizodi nepabeigtu. Pauze nekad netiek ieskaitīta. Epizodēm, kas īsākas par 10 minūtēm, pietiek ar 90 %% atskaņoto.</item>
+        <item quantity="one">Pabeigt, kad atlikusi %d minūte, lai nobeigumi neatstātu epizodi nepabeigtu. Pauze nekad netiek ieskaitīta. Epizodēm, kas īsākas par 10 minūtēm, pietiek ar 90 %% atskaņoto.</item>
+        <item quantity="other">Pabeigt, kad atlikušas %d minūtes, lai nobeigumi neatstātu epizodi nepabeigtu. Pauze nekad netiek ieskaitīta. Epizodēm, kas īsākas par 10 minūtēm, pietiek ar 90 %% atskaņoto.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Pabeigt tikai pašās beigās.</string>
+    <string name="brink_p15_rewind_on_resume">Attīt atpakaļ, atsākot</string>
+    <string name="brink_p15_rewind_on_resume_help">Atkārtoti atskaņot nedaudz audio pēc prombūtnes, lai varētu atsaukt atmiņā kontekstu.</string>
+    <string name="brink_p15_rewind_amounts_footer">Atkārtoti atskaņotais apjoms ir atkarīgs no tā, cik ilgi bija pauze.</string>
+    <string name="brink_p15_rewind_right_away">Uzreiz</string>
+    <string name="brink_p15_rewind_after_30_minutes">Pēc 30 minūtēm</string>
+    <string name="brink_p15_rewind_more_than_a_day">Vairāk nekā 24 stundas</string>
+    <string name="brink_p15_rewind_none">Nav</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="zero">%d sekundes</item>
+        <item quantity="one">%d sekunde</item>
+        <item quantity="other">%d sekundes</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="zero">%d minūtes</item>
+        <item quantity="one">%d minūte</item>
+        <item quantity="other">%d minūtes</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Rādīt pilno atskaņotāju, kad sākat jaunu epizodi pakalpojumā Brink.</string>
+    <string name="brink_p15_bookmarks">Grāmatzīmes</string>
+    <string name="brink_p15_one_tap_bookmark">Grāmatzīme ar vienu pieskārienu</string>
+    <string name="brink_p15_one_tap_bookmark_help">Saglabāt grāmatzīmi uzreiz, kad atskaņotājā pieskaraties pogai Grāmatzīme. Lai pievienotu piezīmi, pieskarieties pogai un turiet.</string>
+    <string name="brink_p15_bookmark_chime">Grāmatzīmes skaņa</string>
+    <string name="brink_p15_bookmark_chime_help">Atskaņot īsu skaņu ikreiz, kad tiek saglabāta grāmatzīme.</string>
+    <string name="brink_p15_bookmark_saved">Grāmatzīme saglabāta</string>
+    <string name="brink_p15_bookmark_with_note">Pievienot grāmatzīmi ar piezīmi</string>
+    <string name="brink_p15_download_upcoming">Lejupielādēt gaidāmās epizodes</string>
+    <string name="brink_p15_no_upcoming_downloads">Nav gaidāmu epizožu, kas jālejupielādē.</string>
+    <string name="brink_p15_mark_up_next_played">Atzīmēt sarakstu Nākamie kā atskaņotu</string>
+    <string name="brink_p15_mark_up_next_played_title">Vai atzīmēt sarakstu Nākamie kā atskaņotu?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="zero">%d gaidošas epizodes tiks atzīmētas kā atskaņotas un izņemtas no saraksta Nākamie. Secību var atjaunot no Nākamo vēstures.</item>
+        <item quantity="one">%d gaidoša epizode tiks atzīmēta kā atskaņota un izņemta no saraksta Nākamie. Secību var atjaunot no Nākamo vēstures.</item>
+        <item quantity="other">%d gaidošas epizodes tiks atzīmētas kā atskaņotas un izņemtas no saraksta Nākamie. Secību var atjaunot no Nākamo vēstures.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Atzīmēt visas kā atskaņotas</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ar %2$s</string>
+    <string name="brink_p15_history_search">Meklēt epizodes un raidījumus</string>
+    <string name="brink_p15_history_all">Visi</string>
+    <string name="brink_p15_history_in_progress">Iesākti</string>
+    <string name="brink_p15_history_played">Atskaņoti</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Kārtot</string>
+    <string name="brink_p15_history_sort_recent">Jaunākās vispirms</string>
+    <string name="brink_p15_history_sort_oldest">Vecākās vispirms</string>
+    <string name="brink_p15_history_sort_show">Raidījuma nosaukums</string>
+    <string name="brink_p15_history_sort_length">Epizodes ilgums</string>
+    <string name="brink_p15_history_this_week">Agrāk šonedēļ</string>
+    <string name="brink_p15_history_this_month">Šomēnes</string>
+    <string name="brink_p15_history_percent_listened">Noklausīti %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Nav iesāktu epizožu</string>
+    <string name="brink_p15_history_none_played">Nav atskaņotu epizožu</string>
+    <string name="brink_p15_history_show_all">Rādīt visu</string>
+    <string name="brink_p15_history_remove_selected">Noņemt no vēstures</string>
+    <string name="brink_p15_history_remove_detail">Saglabātās vietas, atskaņošanas atzīmes un klausīšanās statistika paliek.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="zero">Vai noņemt %d epizodes no vēstures?</item>
+        <item quantity="one">Vai noņemt %d epizodi no vēstures?</item>
+        <item quantity="other">Vai noņemt %d epizodes no vēstures?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="zero">Noņemt %d epizodes</item>
+        <item quantity="one">Noņemt %d epizodi</item>
+        <item quantity="other">Noņemt %d epizodes</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nesenās darbības</string>
+    <string name="brink_p15_stats_share">Kopīgot statistiku</string>
+    <string name="brink_p15_privacy_permissions">Brink atļaujas Android iestatījumos</string>
+    <string name="brink_p15_privacy_permissions_detail">Paziņojumi, krātuve un cita piekļuve</string>
+    <string name="brink_p15_privacy_how_title">Kā Brink apstrādā datus</string>
+    <string name="brink_p15_privacy_no_tracking">Nav izsekošanas starp lietotnēm</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink neizseko jūs citu uzņēmumu lietotnēs vai vietnēs.</string>
+</resources>

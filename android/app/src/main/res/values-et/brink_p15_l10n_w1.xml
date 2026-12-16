@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Käivitamine</string>
+    <string name="brink_p15_open_brink_to">Ava Brink lehel</string>
+    <string name="brink_p15_open_brink_to_help">Vali leht, mida näed esimesena, kui Brink avaneb.</string>
+    <string name="brink_p15_page_inbox">Postkast</string>
+    <string name="brink_p15_page_library">Raamatukogu</string>
+    <string name="brink_p15_page_search">Otsing</string>
+    <string name="brink_p15_inbox_search">Otsi uutest episoodidest</string>
+    <string name="brink_p15_inbox_no_matches">Vasteid pole</string>
+    <string name="brink_p15_inbox_no_matches_body">Proovi muud pealkirja, saadet või fraasi episoodi kirjeldusest.</string>
+    <string name="brink_p15_inbox_caught_up">Oled kõigega kursis</string>
+    <string name="brink_p15_inbox_caught_up_body">Episoodid, mille lisad järjekorda, lõpetad või arhiveerid, lahkuvad Postkastist. Vaata jaotisi Järgmisena, Kuulamisajalugu või Arhiiv.</string>
+    <string name="brink_p15_inbox_check_new">Otsi uusi episoode</string>
+    <string name="brink_p15_inbox_heading_tip">Puuduta pealkirja, et selle episoodid ahendada või laiendada.</string>
+    <string name="brink_p15_pill_show_first">Teisalda algusesse</string>
+    <string name="brink_p15_pill_open_here">Tee Postkasti vaikimisi filtriks</string>
+    <string name="brink_p15_pill_hide">Peida filter</string>
+    <string name="brink_p15_group_collapsed">Ahendatud</string>
+    <string name="brink_p15_group_expanded">Laiendatud</string>
+    <string name="brink_p15_group_by_genre">Žanri järgi</string>
+    <string name="brink_p15_group_other">Muu</string>
+    <string name="brink_p15_episodes_per_show">Episoode saate kohta</string>
+    <string name="brink_p15_home_layout">Avalehe paigutus</string>
+    <string name="brink_p15_home_standard">Tavaline</string>
+    <string name="brink_p15_home_simple">Lihtne</string>
+    <string name="brink_p15_home_standard_help">Alusta karusselli ja valitud Avalehe jaotistega.</string>
+    <string name="brink_p15_home_simple_help">Alusta jaotisega Jätka kuulamist ja oma Postkastiga.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ava otse oma Postkasti.</string>
+    <string name="brink_p15_expected_card">Oodatavad väljaanded</string>
+    <string name="brink_p15_expected_card_help">Kaart, mis näitab, milliseid saateid täna oodatakse. Täielik ajakava jääb Postkasti menüüsse.</string>
+    <string name="brink_p15_carousel_source">Näita karussellis</string>
+    <string name="brink_p15_carousel_cards">Kaardid</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kaart</item>
+        <item quantity="other">%d kaarti</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Uued episoodid</string>
+    <string name="brink_p15_carousel_starred">Sinu tärniga saadetest</string>
+    <string name="brink_p15_carousel_new_help">Kõik uus saadetest, mida jälgid.</string>
+    <string name="brink_p15_carousel_up_next_help">Järjekorda lisatud episoodid esitamise järjekorras.</string>
+    <string name="brink_p15_carousel_starred_help">Uued episoodid saadetest, mida kuulad kõige rohkem.</string>
+    <string name="brink_p15_carousel_empty_new">Praegu pole midagi uut</string>
+    <string name="brink_p15_carousel_empty_new_body">Jälgi saadet ja selle uued episoodid ilmuvad siia, valmis esitamiseks.</string>
+    <string name="brink_p15_carousel_empty_up_next">Järjekorras pole veel midagi</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Lisa episood oma järjekorda ja see ilmub siia.</string>
+    <string name="brink_p15_carousel_empty_starred">Lemmikuid veel pole</string>
+    <string name="brink_p15_carousel_empty_starred_body">Kuula mõnda saadet mõnda aega ja selle uued episoodid on selles karussellis eespool.</string>
+    <string name="brink_p15_carousel_show_new">Näita uusi episoode</string>
+    <string name="brink_p15_auto_added_up_next">Automaatselt lisatud jaotisse Järgmisena</string>
+    <string name="brink_p15_releases_stale">Väljaanded võivad olla aegunud</string>
+    <string name="brink_p15_releases_stale_body">Viimati värskendatud %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Täispühkimine vasakule</string>
+    <string name="brink_p15_show_limits">Saatepõhised piirangud</string>
+    <string name="brink_p15_show_limits_help">Anna saatele oma päevane episoodide arv.</string>
+    <string name="brink_p15_search_followed_shows">Otsi jälgitavatest saadetest</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d saatel on oma piirang</item>
+        <item quantity="other">%d saatel on oma piirang</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Täispühkimine käivitab äärmise toimingu. Paremale pühkimine lisab episoodi järjekorda; vasakule pühkimine arhiveerib selle või märgib kuulatuks.</string>
+    <string name="brink_p15_your_schedule">Sinu ajakava</string>
+    <string name="brink_p15_good_morning">Tere hommikust</string>
+    <string name="brink_p15_good_afternoon">Tere päevast</string>
+    <string name="brink_p15_good_evening">Tere õhtust</string>
+    <string name="brink_p15_tomorrow">Homme</string>
+    <string name="brink_p15_next_hour">järgmise tunni jooksul</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">järgmise %d tunni jooksul</item>
+        <item quantity="other">järgmise %d tunni jooksul</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Täna ilmub %1$d episood – %2$d on juba väljas ja %3$d on oodata %4$s.</item>
+        <item quantity="other">Täna ilmub %1$d episoodi – %2$d on juba väljas ja %3$d on oodata %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Täna ilmub %1$d episood – %2$d on juba väljas ja %3$d on veel oodata.</item>
+        <item quantity="other">Täna ilmub %1$d episoodi – %2$d on juba väljas ja %3$d on veel oodata.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Täna on oodata %1$d episood – see pole veel ilmunud, oodata %2$s.</item>
+        <item quantity="other">Täna on oodata %1$d episoodi – ükski pole veel ilmunud, kõik on oodata %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Täna on oodata %1$d episood – see pole veel ilmunud.</item>
+        <item quantity="other">Täna on oodata %1$d episoodi – ükski pole veel ilmunud.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Täna oodatud %1$d episood on juba ilmunud.</item>
+        <item quantity="other">Kõik %1$d täna oodatud episoodi on juba ilmunud.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Homme on oodata %1$d episood, umbes kell %2$s.</item>
+        <item quantity="other">Homme on oodata %1$d episoodi, alates umbes kell %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Homme on oodata %1$d episood.</item>
+        <item quantity="other">Homme on oodata %1$d episoodi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: oodata %1$d episood, umbes kell %3$s.</item>
+        <item quantity="other">%2$s: oodata %1$d episoodi, alates umbes kell %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: oodata %1$d episood.</item>
+        <item quantity="other">%2$s: oodata %1$d episoodi.</item>
+    </plurals>
+    <string name="brink_p15_now">Praegu · %1$s</string>
+    <string name="brink_p15_delayed">Hilinenud</string>
+    <string name="brink_p15_new_daily">Uued episoodid iga päev</string>
+    <string name="brink_p15_usually_drops">Ilmub tavaliselt: %1$s</string>
+    <string name="brink_p15_surprise_drop">Üllatusväljaanne</string>
+    <string name="brink_p15_back_after">Tagasi pärast pausi: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ja %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d päev</item>
+        <item quantity="other">%d päeva</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d kuu</item>
+        <item quantity="other">%d kuud</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d aasta</item>
+        <item quantity="other">%d aastat</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Midagi pole oodata</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: ükski jälgitav saade tavaliselt sel päeval ei ilmu.</string>
+    <string name="brink_p15_cadence_daily">Iga päev</string>
+    <string name="brink_p15_cadence_every">Iganädalaselt: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Iganädalaselt</string>
+    <string name="brink_p15_cadence_biweekly">Üle nädala</string>
+    <string name="brink_p15_cadence_monthly">Igakuiselt</string>
+    <string name="brink_p15_cadence_occasional">Aeg-ajalt</string>
+    <string name="brink_p15_mark_as_played">Märgi kuulatuks</string>
+    <string name="brink_p15_mark_at_the_end">Lõpus</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min jäänud</item>
+        <item quantity="other">%d min jäänud</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Lõpeta, kui jäänud on %d minut, et lõpuosad ei jätaks episoodi pooleli. Pausi ei arvestata kunagi. Alla 10 minuti loetakse 90 %% kuulatust piisavaks.</item>
+        <item quantity="other">Lõpeta, kui jäänud on %d minutit, et lõpuosad ei jätaks episoodi pooleli. Pausi ei arvestata kunagi. Alla 10 minuti loetakse 90 %% kuulatust piisavaks.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Lõpeta ainult päris lõpus.</string>
+    <string name="brink_p15_rewind_on_resume">Keri jätkamisel tagasi</string>
+    <string name="brink_p15_rewind_on_resume_help">Esita pärast eemalolekut veidi heli uuesti, et saaksid konteksti meelde tuletada.</string>
+    <string name="brink_p15_rewind_amounts_footer">Uuesti esitatav hulk sõltub sellest, kui kaua pausil olid.</string>
+    <string name="brink_p15_rewind_right_away">Kohe</string>
+    <string name="brink_p15_rewind_after_30_minutes">Pärast 30 minutit</string>
+    <string name="brink_p15_rewind_more_than_a_day">Üle 24 tunni</string>
+    <string name="brink_p15_rewind_none">Puudub</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekundit</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minutit</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Näita täismängijat, kui alustad Brinkis uut episoodi.</string>
+    <string name="brink_p15_bookmarks">Järjehoidjad</string>
+    <string name="brink_p15_one_tap_bookmark">Järjehoidja ühe puudutusega</string>
+    <string name="brink_p15_one_tap_bookmark_help">Salvesta järjehoidja kohe, kui puudutad mängijas nuppu Järjehoidja. Märkme lisamiseks hoia nuppu all.</string>
+    <string name="brink_p15_bookmark_chime">Järjehoidja heli</string>
+    <string name="brink_p15_bookmark_chime_help">Esita lühike heli iga kord, kui järjehoidja salvestatakse.</string>
+    <string name="brink_p15_bookmark_saved">Järjehoidja salvestatud</string>
+    <string name="brink_p15_bookmark_with_note">Lisa järjehoidja koos märkmega</string>
+    <string name="brink_p15_download_upcoming">Laadi alla tulevased episoodid</string>
+    <string name="brink_p15_no_upcoming_downloads">Tulevasi episoode pole vaja alla laadida.</string>
+    <string name="brink_p15_mark_up_next_played">Märgi Järgmisena kuulatuks</string>
+    <string name="brink_p15_mark_up_next_played_title">Kas märkida Järgmisena kuulatuks?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d ootel episood märgitakse kuulatuks ja see lahkub jaotisest Järgmisena. Järjekorra saad taastada Järgmisena ajaloost.</item>
+        <item quantity="other">%d ootel episoodi märgitakse kuulatuks ja need lahkuvad jaotisest Järgmisena. Järjekorra saad taastada Järgmisena ajaloost.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Märgi kõik kuulatuks</string>
+    <string name="brink_p15_queue_at_speed">%1$s · kiirusel %2$s</string>
+    <string name="brink_p15_history_search">Otsi episoode ja saateid</string>
+    <string name="brink_p15_history_all">Kõik</string>
+    <string name="brink_p15_history_in_progress">Pooleli</string>
+    <string name="brink_p15_history_played">Kuulatud</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sorteeri</string>
+    <string name="brink_p15_history_sort_recent">Uuemad eespool</string>
+    <string name="brink_p15_history_sort_oldest">Vanemad eespool</string>
+    <string name="brink_p15_history_sort_show">Saate nimi</string>
+    <string name="brink_p15_history_sort_length">Episoodi pikkus</string>
+    <string name="brink_p15_history_this_week">Varem sel nädalal</string>
+    <string name="brink_p15_history_this_month">Sel kuul</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% kuulatud</string>
+    <string name="brink_p15_history_none_in_progress">Pooleli episoode pole</string>
+    <string name="brink_p15_history_none_played">Kuulatud episoode pole</string>
+    <string name="brink_p15_history_show_all">Näita kõiki</string>
+    <string name="brink_p15_history_remove_selected">Eemalda ajaloost</string>
+    <string name="brink_p15_history_remove_detail">Salvestatud kohad, kuulatud-märked ja kuulamisstatistika jäävad alles.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Kas eemaldada %d episood ajaloost?</item>
+        <item quantity="other">Kas eemaldada %d episoodi ajaloost?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Eemalda %d episood</item>
+        <item quantity="other">Eemalda %d episoodi</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Hiljutine tegevus</string>
+    <string name="brink_p15_stats_share">Jaga statistikat</string>
+    <string name="brink_p15_privacy_permissions">Brinki load Androidi seadetes</string>
+    <string name="brink_p15_privacy_permissions_detail">Märguanded, salvestusruum ja muu juurdepääs</string>
+    <string name="brink_p15_privacy_how_title">Kuidas Brink andmeid käsitleb</string>
+    <string name="brink_p15_privacy_no_tracking">Rakendusteülest jälgimist pole</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ei jälgi sind teiste ettevõtete rakendustes ega veebisaitidel.</string>
+</resources>

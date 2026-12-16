@@ -81,14 +81,40 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
                 runCatching { uri.openUri(url) }
             }
         } }
-        val notes by produceState<AnnotatedString?>(null, html) {
+        val chunks by produceState<List<AnnotatedString>?>(null, html) {
             value = withContext(Dispatchers.Default) {
-                brinkShowNotesText(html, listener)
+                brinkShowNotesChunks(brinkShowNotesText(html, listener))
             }
         }
-        if (notes == null) BrinkTextSkeleton(paragraphs = 2)
-        else Text(notes!!, style = MaterialTheme.typography.bodyLarge)
+        val ready = chunks
+        if (ready == null) BrinkTextSkeleton(paragraphs = 2)
+        else if (ready.size <= 1) Text(ready.firstOrNull() ?: AnnotatedString(""), style = MaterialTheme.typography.bodyLarge)
+        else Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+            val style = MaterialTheme.typography.bodyLarge
+            ready.forEach { paragraph -> Text(paragraph, style = style) }
+        }
     }
+}
+
+private const val SHOW_NOTES_CHUNK_THRESHOLD = 4_000
+
+/** Split very long show notes on paragraph breaks so layout never builds one giant StaticLayout. */
+internal fun brinkShowNotesChunks(notes: AnnotatedString): List<AnnotatedString> {
+    if (notes.length <= SHOW_NOTES_CHUNK_THRESHOLD) return listOf(notes)
+    val text = notes.text
+    val result = ArrayList<AnnotatedString>()
+    var start = 0
+    while (start < text.length) {
+        val split = text.indexOf("\n\n", start)
+        if (split < 0) {
+            if (start < text.length) result.add(notes.subSequence(start, text.length))
+            break
+        }
+        if (split > start) result.add(notes.subSequence(start, split))
+        start = split + 2
+        while (start < text.length && text[start] == '\n') start++
+    }
+    return if (result.isEmpty()) listOf(notes) else result
 }
 
 private val showNotesLinkStyle = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))

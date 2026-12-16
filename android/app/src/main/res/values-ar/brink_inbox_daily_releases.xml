@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">الحد اليومي لصندوق الوارد</string>
+    <string name="brink_inbox_releases_per_day">%1$d يوميًا</string>
+    <string name="brink_inbox_more_daily_releases">%1$d أخرى من %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">عرض إصدارات أقل من %1$s</string>
+</resources>

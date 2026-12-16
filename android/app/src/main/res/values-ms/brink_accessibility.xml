@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Kebolehaksesan</string>
+    <string name="brink_a11y_high_contrast">Tingkatkan kontras</string>
+    <string name="brink_a11y_high_contrast_help">Jadikan teks dan sempadan lebih jelas. Gunakan kontras maksimum untuk transkrip.</string>
+    <string name="brink_a11y_bold_text">Teks tebal</string>
+    <string name="brink_a11y_bold_text_help">Gunakan huruf yang lebih tebal untuk tajuk, label dan teks.</string>
+    <string name="brink_a11y_manual_transcript">Tatal transkrip secara manual</string>
+    <string name="brink_a11y_manual_transcript_help">Kekalkan tempat anda sambil mendengar. Pilih Ikut main balik untuk menatal semula secara automatik.</string>
+    <string name="brink_a11y_extended_undo">Lebih banyak masa untuk membuat asal</string>
+    <string name="brink_a11y_extended_undo_help">Simpan fungsi Batal tersedia sekurang-kurangnya 30 saat.</string>
+    <string name="brink_a11y_system">Pengaturan aksesibiliti Android</string>
+    <string name="brink_a11y_system_help">Laraskan saiz teks, pembesaran, pembaca skrin dan tetapan lain.</string>
+    <string name="brink_a11y_time">%1$s daripada %2$s</string>
+</resources>

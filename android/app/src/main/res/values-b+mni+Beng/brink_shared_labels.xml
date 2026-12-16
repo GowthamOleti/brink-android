@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">অনৌবা এপিসোদশিং</string>
+    <string name="brink_p15_au_alerts">অনৌবা এপিসোদশিং</string>
+    <string name="brink_p15_au_links_title">এপিসোদ লিমিৎ অমসুং লিংক্শিং</string>
+    <string name="brink_p15_au_bedtime_not_now">হৌজিক নত্তে</string>
+    <string name="brink_p15_au_folder_restore">নৌনা শেম - শাবা</string>
+    <string name="brink_p15_ex_walk_1_title">স্বাগতম Brink</string>
+    <string name="brink_p15_ex_walk_3_title">চেপ্তরশিং</string>
+    <string name="brink_p15_ex_walk_next">মথংগী</string>
+    <string name="brink_p15_ex_walk_done">ৱা ঙাংবা হৌই</string>
+    <string name="brink_p15_ex_walk_skip">চৎশিনবা</string>
+    <string name="brink_p15_ex_walk_page">লমায় %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">ইপোৎ অসিগী অকুপ্পা মরোলশিং</string>
+    <string name="brink_p15_ex_tap_play">প্লে তৌরো</string>
+    <string name="brink_p15_ex_tap_download">ডাউনলোড করুন</string>
+    <string name="brink_p15_ex_compact">অপিক্পা এপিসোদ কার্দ্শিং</string>
+    <string name="brink_p15_ex_preview">প্রিভিউ</string>
+    <string name="brink_p15_ex_whats_new_unread">অনৌবা পেজ</string>
+    <string name="brink_p15_ex_topic_home">হোম</string>
+    <string name="brink_p15_ex_topic_up_next">অপ নেক্সত</string>
+    <string name="brink_p15_ex_topic_library">লাইব্রেরী</string>
+    <string name="brink_p15_ex_topic_search">থিবিয়ু</string>
+    <string name="brink_p15_ex_search_settings">সেতিংশিং</string>
+    <string name="brink_p15_un_expanded">পাক্থোক্লে</string>
+    <string name="brink_p15_un_collapsed">খুম্থোক্লে</string>
+    <string name="brink_p15_un_like">লাইক</string>
+    <string name="brink_settings_reminders">রিমেন্দরশিং লৌশিনবা</string>
+</resources>

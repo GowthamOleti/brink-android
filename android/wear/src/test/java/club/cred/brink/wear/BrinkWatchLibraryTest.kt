@@ -14,6 +14,16 @@ class BrinkWatchLibraryTest {
     private fun remote(id: String, url: String = "https://cdn.example.com/$id.mp3") = BrinkRemoteEpisode(id, "Title $id", "Show", 1_800_000, url)
     private fun directory(): File = Files.createTempDirectory("brink-watch").toFile()
 
+    @Test fun homeResumesReadyPhoneCopiesAndLeavesConflictsForReview() {
+        val ready = BrinkWatchEpisode("a", "Title", "Show", 90_000, "", BrinkWatchDownloadState.Ready, positionMs = 15_000)
+        val saved = listOf(ready, ready.copy(id = "b", completed = true),
+            ready.copy(id = "c", state = BrinkWatchDownloadState.Downloading),
+            ready.copy(id = "d", syncStatus = club.cred.brink.wear.protocol.BrinkPeerStatus.Conflict),
+            ready.copy(id = "resume:standalone"))
+        assertEquals(WatchResume("a", "Title", 15_000, ready.replica), watchResume(null, saved, null))
+        assertNull(watchResume(null, saved, "a"))
+    }
+
     @Test fun admissionIsBoundedAndHttpsOnly() {
         val library = BrinkWatchLibrary(directory())
         repeat(BrinkWatchStoragePolicy.MAX_EPISODES) { assertEquals(BrinkWatchStoragePolicy.Admission.Added, library.add(remote("e$it"), it.toLong())) }

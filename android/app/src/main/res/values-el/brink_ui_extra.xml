@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Αρχειοθέτηση κάθε επεισοδίου που έχεις ακούσει στον αποθηκευμένο κατάλογο: %1$s. Τα αντίγραφα εκτός σύνδεσης και οι εκκρεμείς καταχωρίσεις της ουράς αφαιρούνται. Το τρέχον επεισόδιο, τα «Μου αρέσει», οι σελιδοδείκτες και το ιστορικό ακρόασης διατηρούνται.</string>
     <string name="brink_ui_archive_selected_d70bea">Αρχειοθέτηση επιλεγμένων</string>
     <string name="brink_ui_archived_eddc81">Αρχειοθετημένα</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Στο όριο, το «Αναπαραγωγή επόμενου» μπορεί να αντικαταστήσει μια κυκλοφορία «Αναπαραγωγή αργότερα» από την ίδια ανανέωση. Τα επεισόδια που βρίσκονται ήδη στο Επόμενο παραμένουν στην ουρά.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Στο όριο, το «Παίξε επόμενο» μπορεί να αντικαταστήσει μια κυκλοφορία «Παίξε τελευταίο» από την ίδια ανανέωση. Τα επεισόδια που είναι ήδη στο Επόμενο παραμένουν στην ουρά.</string>
     <string name="brink_ui_audio_and_video_0b7345">Ήχος και βίντεο</string>
     <string name="brink_ui_audio_only_bdba76">Μόνο ήχος</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Οι αυτόματες λήψεις είναι απενεργοποιημένες στις Ρυθμίσεις → Λήψεις· ενεργοποίησέ τες για να λειτουργήσει αυτό.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Οι ρυθμίσεις αυτόματης ουράς δεν είναι διαθέσιμες όσο η βιβλιοθήκη φορτώνει ή επαναφέρεται.</string>
     <string name="brink_ui_available_offline_3e5798">Διαθέσιμο εκτός σύνδεσης</string>
-    <string name="brink_ui_best_day_16161d">Καλύτερη ημέρα: %1$s</string>
     <string name="brink_ui_black_b406fb">Μαύρο</string>
     <string name="brink_ui_bookmark_441da1">Σελιδοδείκτης</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Σελιδοδείκτης στην τρέχουσα θέση</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Πολιτισμός και τέχνες</string>
     <string name="brink_ui_current_folder_5aeab2">Τρέχων φάκελος</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Εναλλαγή ταχύτητας αναπαραγωγής</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ημερήσια ακρόαση τις τελευταίες 30 ημέρες</string>
     <string name="brink_ui_dark_ae1ef0">Σκούρο</string>
     <string name="brink_ui_date_followed_462d1d">Ημερομηνία ακολούθησης</string>
     <string name="brink_ui_days_listened_817604">Ημέρες ακρόασης</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Κρυμμένες εκπομπές</string>
     <string name="brink_ui_hide_transcript_53025e">Απόκρυψη μεταγραφής</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ιδέες και συνεντεύξεις</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s συνολικά</string>
     <string name="brink_ui_in_up_next_102205">Στο Επόμενο</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Στο Επόμενο. Αφαίρεση από το Επόμενο</string>
-    <string name="brink_ui_inactive_episodes_010081">Ανενεργά επεισόδια</string>
     <string name="brink_ui_inbox_options_2cfaa5">Επιλογές εισερχομένων</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Περιλαμβάνει όλες τις εκπομπές που ακολουθείς</string>
     <string name="brink_ui_intro_and_outro_32444e">Εισαγωγή και κατακλείδα</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Η αναπαραγωγή σταμάτησε · πάτα αναπαραγωγή για νέα προσπάθεια</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Τα επεισόδια που έχεις ακούσει βρίσκονται στα Ολοκληρωμένα.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Τα επεισόδια που έχεις ακούσει βρίσκονται στα Ολοκληρωμένα, τα αρχειοθετημένα στα Αρχειοθετημένα.</string>
-    <string name="brink_ui_played_episodes_fcf595">Επεισόδια που έχεις ακούσει</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Πρόγραμμα αναπαραγωγής και μίνι πρόγραμμα</string>
     <string name="brink_ui_playing_298c39">Σε αναπαραγωγή</string>
     <string name="brink_ui_playing_now_885700">Παίζει τώρα</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Πριν από το κεφάλαιο 1 · %1$d κεφάλαιο</item>
         <item quantity="other">Πριν από το κεφάλαιο 1 · %1$d κεφάλαια</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ημέρα ακρόασης · καλύτερη ημέρα %2$s</item>
-        <item quantity="other">%1$d ημέρες ακρόασης · καλύτερη ημέρα %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Διαγραφή %1$d λήψης · %2$s</item>
         <item quantity="other">Διαγραφή %1$d λήψεων · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Αποθήκευση του %1$d πιο πρόσφατου επεισοδίου που δεν έχεις ακούσει από το %2$s για ακρόαση εκτός σύνδεσης. Οι λήψεις ακολουθούν τη ρύθμισή σου για τα δεδομένα κινητής.</item>
         <item quantity="other">Αποθήκευση των %1$d πιο πρόσφατων επεισοδίων που δεν έχεις ακούσει από το %2$s για ακρόαση εκτός σύνδεσης. Οι λήψεις ακολουθούν τη ρύθμισή σου για τα δεδομένα κινητής.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Επιλογή των πρώτων %1$d</item>
-        <item quantity="other">Επιλογή των πρώτων %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Εμφάνιση των πρώτων %1$d από %2$d επεισόδιο.</item>

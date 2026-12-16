@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Ka jinglah ban pyndonkam</string>
+    <string name="brink_a11y_high_contrast">Pynbun ia ka jingiapher</string>
+    <string name="brink_a11y_high_contrast_help">Pynlong ia ki jingthoh bad ki pud kiba kham shai. Pyndonkam ia ka jingpyniapher kaba heh tam na ka bynta ki jingthoh.</string>
+    <string name="brink_a11y_bold_text">Ki dak kiba rben</string>
+    <string name="brink_a11y_bold_text_help">Pyndonkam da ki dak kiba kham heh na ka bynta ki khlieh, ki jingthoh bad ki jingthoh.</string>
+    <string name="brink_a11y_manual_transcript">Scroll ia ki jingthoh da ka kti</string>
+    <string name="brink_a11y_manual_transcript_help">Jied “Bud ia ka jingpyni” ban pynkhih hi biang.</string>
+    <string name="brink_a11y_extended_undo">Ka por kaba kham bun ban undo</string>
+    <string name="brink_a11y_extended_undo_help">Pyni ïa ka “Undo” kumba 30 sekhon ne kham slem.</string>
+    <string name="brink_a11y_system">Android · Ka jinglah ban pyndonkam · Ki jingpynbeit</string>
+    <string name="brink_a11y_system_help">Pynbeit ia ka jingheh jong ki jingthoh, ka jingpynheh, ki nongpule screen bad kiwei kiwei ki jingpynbeit.</string>
+    <string name="brink_a11y_time">%1$s na %2$s</string>
+</resources>

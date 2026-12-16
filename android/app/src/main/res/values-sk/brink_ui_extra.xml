@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archivuj každú prehratú epizódu v uloženom katalógu relácie %1$s. Offline kópie a čakajúce položky frontu sa odstránia. Aktuálna epizóda, srdiečka, záložky a história počúvania zostanú zachované.</string>
     <string name="brink_ui_archive_selected_d70bea">Archivuj vybrané</string>
     <string name="brink_ui_archived_eddc81">Archivované</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pri dosiahnutí limitu môže Prehraj ako ďalšie nahradiť položku Prehraj neskôr z rovnakej aktualizácie. Epizódy, ktoré už sú v Nasledujúcich, zostanú vo fronte.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pri dosiahnutí limitu môže Prehraj ako ďalšie nahradiť diel Prehraj ako posledné z rovnakej obnovy. Epizódy, ktoré už sú v Nasledujúcich, v rade zostanú.</string>
     <string name="brink_ui_audio_and_video_0b7345">Zvuk a video</string>
     <string name="brink_ui_audio_only_bdba76">Iba zvuk</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatické sťahovanie je vypnuté v Nastavenia → Stiahnuté; zapni ho, aby to fungovalo.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Nastavenia automatického frontu nie sú k dispozícii, kým sa knižnica načítava alebo obnovuje.</string>
     <string name="brink_ui_available_offline_3e5798">Dostupné offline</string>
-    <string name="brink_ui_best_day_16161d">Najlepší deň %1$s</string>
     <string name="brink_ui_black_b406fb">Čierna</string>
     <string name="brink_ui_bookmark_441da1">Záložka</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Pridať záložku na aktuálnej pozícii</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultúra a umenie</string>
     <string name="brink_ui_current_folder_5aeab2">Aktuálny priečinok</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Prepínať rýchlosť prehrávania</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Denné počúvanie za posledných 30 dní</string>
     <string name="brink_ui_dark_ae1ef0">Tmavý</string>
     <string name="brink_ui_date_followed_462d1d">Dátum odoberania</string>
     <string name="brink_ui_days_listened_817604">Dni počúvania</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Skryté relácie</string>
     <string name="brink_ui_hide_transcript_53025e">Skryť prepis</string>
     <string name="brink_ui_ideas_interviews_6a9add">Nápady a rozhovory</string>
-    <string name="brink_ui_in_total_9fdc22">Spolu %1$s</string>
     <string name="brink_ui_in_up_next_102205">V Nasledujúcich</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">V Nasledujúcich. Odstrániť z Nasledujúcich</string>
-    <string name="brink_ui_inactive_episodes_010081">Neaktívne epizódy</string>
     <string name="brink_ui_inbox_options_2cfaa5">Možnosti Doručenej pošty</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Zahŕňa všetky odoberané relácie</string>
     <string name="brink_ui_intro_and_outro_32444e">Úvod a záver</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Prehrávanie sa zastavilo · klepnutím na prehrať to skúsiš znova</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Prehraté epizódy nájdeš v Dokončených.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Prehraté epizódy nájdeš v Dokončených, archivované v Archivovaných.</string>
-    <string name="brink_ui_played_episodes_fcf595">Prehraté epizódy</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Prehrávač a mini prehrávač</string>
     <string name="brink_ui_playing_298c39">Prehráva sa</string>
     <string name="brink_ui_playing_now_885700">Práve sa prehráva</string>
@@ -359,12 +354,6 @@
         <item quantity="many">Pred kapitolou 1 · %1$d kapitoly</item>
         <item quantity="other">Pred kapitolou 1 · %1$d kapitol</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d deň počúvania · najlepší deň %2$s</item>
-        <item quantity="few">%1$d dni počúvania · najlepší deň %2$s</item>
-        <item quantity="many">%1$d dňa počúvania · najlepší deň %2$s</item>
-        <item quantity="other">%1$d dní počúvania · najlepší deň %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Odstrániť %1$d stiahnutie · %2$s</item>
         <item quantity="few">Odstrániť %1$d stiahnutia · %2$s</item>
@@ -424,12 +413,6 @@
         <item quantity="few">Ulož %1$d najnovšie neprehrané epizódy relácie %2$s na počúvanie offline. Sťahovanie sa riadi tvojím nastavením mobilných dát.</item>
         <item quantity="many">Ulož %1$d najnovšej neprehranej epizódy relácie %2$s na počúvanie offline. Sťahovanie sa riadi tvojím nastavením mobilných dát.</item>
         <item quantity="other">Ulož %1$d najnovších neprehraných epizód relácie %2$s na počúvanie offline. Sťahovanie sa riadi tvojím nastavením mobilných dát.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Vybrať prvú %1$d</item>
-        <item quantity="few">Vybrať prvé %1$d</item>
-        <item quantity="many">Vybrať prvých %1$d</item>
-        <item quantity="other">Vybrať prvých %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Zobrazuje sa prvá %1$d z %2$d epizódy.</item>

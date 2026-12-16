@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">O Google bibliotekaqo sinhronizàcia na si laćhi anθ-i kadaja build.</string>
+    <string name="brink_car_sync_description">Ker buti e saste Google kontosa sar pe tiro telefono te sinkroniziris tire podcastura, playliste thaj o progreso e aśunipnasqo.</string>
+    <string name="brink_car_opml_link">HTTPS phanglipe karing jekh OPML lil</string>
+    <string name="brink_car_section_sync">Sinhronizacia e bibliotekaqi</string>
+    <string name="brink_car_library_load_failed">Tumari biblioteka nashti te avel putardi. Phandav e paramètrură thaj zumav pale.</string>
+    <string name="brink_car_search_no_results">Ni jekh podcasto na malavel pes e \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Roden jekh podcast te śunen les.</string>
+    <string name="brink_car_refresh_episodes">Keren neve epizode</string>
+    <string name="brink_car_library_empty">Tu inke na śunes nisave podcastură. Thov nesave, palal kodoja dikh len katar o ekrano e mediengo.</string>
+    <string name="brink_car_speed">Sig</string>
+    <string name="brink_car_trim_silence_detail">Skurtiril e pauza ando vorbipe</string>
+    <string name="brink_car_volume_boost">Vazdipe e volumosko</string>
+    <string name="brink_car_volume_boost_detail">Maj zurale glasura upral o rovlipe e dromesko</string>
+    <string name="brink_car_show_played">Sikaven khelde epizode</string>
+    <string name="brink_car_show_played_detail">Thov e epizode save si khelde kana dikhes o podcast</string>
+    <string name="brink_car_metered_downloads">Te lel pes tele pe mobilno data</string>
+    <string name="brink_car_metered_downloads_detail">Off arakhel e epizode te lel pes tele ko Wi-Fi</string>
+    <string name="brink_car_downloads_note">E epizode save si tele ingerde sikaven pes telal e Biblioteka → Le tele ingerde pe medijako ekran thaj khelen bi konekciaqo.</string>
+    <string name="brink_car_notices">Notifikàcie</string>
+    <string name="brink_car_library_notices">%1$s notifikacie</string>
+    <string name="brink_car_document_load_failed">Kado dokumento nashti te avel pherdo.</string>
+    <string name="brink_car_about_version">Brink vaś e maśine %1$s</string>
+    <string name="brink_car_about_guest">Aśun sar gośto vaj konektisaren tumaro Google konto anθ-i Bibliotekaqi sinkronizacia.</string>
+    <string name="brink_car_open_source_licences">Licencie putarde źanglimaske</string>
+</resources>

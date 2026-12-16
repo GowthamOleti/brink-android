@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Valige ärakirja lõik</string>
+    <string name="brink_use_passage">Kasutage valikut</string>
+    <string name="brink_passage_missing">Selle järjehoidja läheduses pole ajastatud ärakirja. Avage episoodi ärakiri või sisestage tsitaat käsitsi.</string>
+    <string name="brink_metered_paused">Taasesitus peatatud mõõdetud andmete puhul</string>
+    <string name="brink_play_linked_clip">Esita klipp · %1$s–%2$s</string>
+</resources>

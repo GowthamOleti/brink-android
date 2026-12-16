@@ -11,7 +11,6 @@
     <string name="brink_home_filter_priority">Priorité</string>
     <string name="brink_home_filter_yesterday">Hier</string>
     <string name="brink_inbox_expected_releases">Sorties attendues</string>
-    <string name="brink_library_add_suggested">Ajouter les dossiers suggérés</string>
     <string name="brink_library_caught_up">Tu es à jour</string>
     <string name="brink_library_create_folder">Créer un dossier</string>
     <string name="brink_library_default_view">Présentation par défaut</string>
@@ -30,10 +29,8 @@
     <string name="brink_onboarding_cancel">Annuler</string>
     <string name="brink_onboarding_clear_search">Effacer la recherche</string>
     <string name="brink_onboarding_dismiss">Fermer</string>
-    <string name="brink_onboarding_done">OK</string>
     <string name="brink_onboarding_following">Suivi</string>
     <string name="brink_onboarding_guest">Continuer en tant qu’invité</string>
-    <string name="brink_onboarding_import_action">Importer</string>
     <string name="brink_onboarding_import_title">Amène tes émissions dans Brink</string>
     <string name="brink_onboarding_opml_help">Comment obtenir un fichier OPML ?</string>
     <string name="brink_onboarding_retry">Réessayer</string>
@@ -42,7 +39,6 @@
     <string name="brink_onboarding_screenshot_scanning">On cherche des noms de podcasts…</string>
     <string name="brink_onboarding_search">Rechercher des podcasts</string>
     <string name="brink_onboarding_suggestions">Choisis des podcasts à suivre</string>
-    <string name="brink_onboarding_tap_to_continue">Touche n’importe où pour continuer</string>
     <string name="brink_onboarding_topics">Choisis ce que tu aimes</string>
     <string name="brink_onboarding_topics_detail">Touche les sujets qui te ressemblent. Brink continue d’apprendre au fil de tes écoutes.</string>
     <string name="brink_open_show">Ouvrir l’émission</string>
@@ -59,9 +55,7 @@
     <string name="brink_strip_loading">Chargement de la lecture</string>
     <string name="brink_sync_now">Synchroniser</string>
     <string name="brink_ui_add_to_queue_34b25c">Ajouter à la file</string>
-    <string name="brink_ui_audio_effects_6f8bfb">Effets audio</string>
     <string name="brink_ui_automatic_downloads_349326">Téléchargements automatiques</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">Les sorties disponibles des émissions que tu suis.</string>
     <string name="brink_ui_bedtime_57f8d3">Coucher</string>
     <string name="brink_ui_bookmark_note_cefaf2">Note du signet</string>
     <string name="brink_ui_clear_queue_history_dc8880">Effacer l’historique de la file ?</string>
@@ -72,8 +66,6 @@
     <string name="brink_ui_dark_up_next_f0c399">À suivre en sombre</string>
     <string name="brink_ui_delete_this_file_ee4e10">Supprimer ce fichier ?</string>
     <string name="brink_ui_disconnect_acfc5b">Déconnecter</string>
-    <string name="brink_ui_episode_notes_8ef7ac">Notes de l’épisode</string>
-    <string name="brink_ui_listened_320591">Écouté</string>
     <string name="brink_ui_max_minutes_b561b3">Minutes max</string>
     <string name="brink_ui_min_minutes_e7bfeb">Minutes min</string>
     <string name="brink_ui_move_earlier_736612">Déplacer plus tôt</string>
@@ -82,18 +74,15 @@
     <string name="brink_ui_open_library_11e903">Ouvrir la bibliothèque</string>
     <string name="brink_ui_open_up_next_560237">Ouvrir À suivre</string>
     <string name="brink_ui_order_6be090">Ordre</string>
-    <string name="brink_ui_priority_show_cf2e34">Émission Priorité</string>
     <string name="brink_ui_rate_brink_caf818">Noter Brink</string>
     <string name="brink_ui_refresh_0e9161">Actualiser</string>
     <string name="brink_ui_remove_selected_downloads_b2c997">Supprimer les téléchargements sélectionnés ?</string>
-    <string name="brink_ui_replace_up_next_59007e">Remplacer À suivre ?</string>
     <string name="brink_ui_reset_daee76">Réinitialiser</string>
     <string name="brink_ui_search_shows_b67257">Rechercher des émissions</string>
     <string name="brink_ui_show_settings_1be61d">Réglages de l’émission</string>
     <string name="brink_ui_skip_buttons_28df8f">Boutons de saut</string>
     <string name="brink_ui_skip_intro_5ee6bb">Passer l’intro</string>
     <string name="brink_ui_wi_fi_only_ca99bb">Wi-Fi uniquement</string>
-    <string name="brink_ui_your_inbox_a114f6">Votre boîte de réception</string>
     <string name="brink_ui_your_name_2c6b2e">Ton prénom</string>
     <string name="brink_ui_your_top_shows_f81924">Tes émissions préférées</string>
     <string name="brink_youtube_open">Ouvrir dans YouTube</string>

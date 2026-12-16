@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Brīdinājumi par jaunu sēriju</string>
+    <string name="brink_p15_au_alerts">Brīdinājumi par jaunu sēriju</string>
+    <string name="brink_p15_au_links_title">Epizožu ierobežojumi un saites</string>
+    <string name="brink_p15_au_bedtime_not_now">Ne tagad</string>
+    <string name="brink_p15_au_folder_restore">Atjaunot</string>
+    <string name="brink_p15_ex_walk_1_title">Laipni lūdzam Brink</string>
+    <string name="brink_p15_ex_walk_3_title">nodaļas</string>
+    <string name="brink_p15_ex_walk_next">Tālāk</string>
+    <string name="brink_p15_ex_walk_done">Sāciet klausīties</string>
+    <string name="brink_p15_ex_walk_skip">Izlaist</string>
+    <string name="brink_p15_ex_walk_page">%1$d. lapa no %2$d</string>
+    <string name="brink_p15_ex_tap_details">Epizodes detaļas</string>
+    <string name="brink_p15_ex_tap_play">Atskaņot</string>
+    <string name="brink_p15_ex_tap_download">Lejupielādēt</string>
+    <string name="brink_p15_ex_compact">Kompaktas epizožu kartītes</string>
+    <string name="brink_p15_ex_preview">Priekšskatījums</string>
+    <string name="brink_p15_ex_whats_new_unread">Jauns</string>
+    <string name="brink_p15_ex_topic_home">Sākums</string>
+    <string name="brink_p15_ex_topic_up_next">Nākamie</string>
+    <string name="brink_p15_ex_topic_library">Bibliotēka</string>
+    <string name="brink_p15_ex_search_settings">Iestatījumi</string>
+    <string name="brink_p15_un_expanded">Izvērsts</string>
+    <string name="brink_p15_un_collapsed">Sakļauts</string>
+    <string name="brink_p15_un_like">Patīk</string>
+    <string name="brink_settings_reminders">Klausīšanās atgādinājumi</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Дараагийнхыг үргэлж холих” асаалттай. Дараагийн ангийг санамсаргүй сонгоно.</string>
+    <string name="brink_p12_after_up_next_list">Дараагийнхын дараа: эхлүүлсэн жагсаалтаа үргэлжлүүлэх</string>
+    <string name="brink_p12_after_up_next_show">Дараагийнхын дараа: боломжтой бол энэ подкастаас автоматаар тоглуулах</string>
+    <string name="brink_p12_after_up_next_stops">Дараагийнхын дараа: тоглуулалт зогсоно</string>
+    <string name="brink_p12_up_next_settings">Дараагийнхын тохиргоо</string>
+    <string name="brink_p12_shuffle_order_once">Дарааллыг нэг удаа холих</string>
+    <string name="brink_p12_auto_added">Автоматаар нэмсэн</string>
+    <string name="brink_p12_manually_queued">Гараар дараалалд нэмсэн</string>
+    <string name="brink_p12_not_downloaded">Татаж аваагүй</string>
+    <string name="brink_p12_playlist_save_limit">Тоглуулах жагсаалтад 1,000 хүртэл анги хадгална уу.</string>
+    <string name="brink_p12_unliked">Таалагдсанаас хасав</string>
+    <string name="brink_p12_manage_playlists">Тоглуулах жагсаалтуудыг удирдах</string>
+    <string name="brink_p12_manage_playlists_hint">Энэ ангийг нэмэхийн тулд тоглуулах жагсаалт дээр товшино уу. Хасахын тулд тэмдэглэсэн жагсаалт дээр товшино уу.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s-с хасав</string>
+    <string name="brink_p12_playlist_no_changes">Өөрчлөлт хадгалагдсангүй. Анги боломжтой, тоглуулах жагсаалтад зай байгаа эсэхийг шалгана уу.</string>
+    <string name="brink_p12_playlist_play_title">Энэ тоглуулах жагсаалтыг хэрхэн тоглуулах вэ?</string>
+    <string name="brink_p12_playlist_play_body">“Дараагийнхаар тоглуулах” болон “Сүүлийнхээр тоглуулах” нь зөвхөн дутуу ангиудыг нэмж, одоогийн дарааллыг тань хадгална. Солих нь тоглуулалтыг одоо эхлүүлж, %1$s-г хасна. Өмнөх дараалал тань Дараагийнхын түүхэд хадгалагдана.</string>
+    <string name="brink_p12_replace_and_play">Дараагийнхыг солиод тоглуулах</string>
+    <string name="brink_p12_playlist_type">Тоглуулах жагсаалтын төрөл</string>
+    <string name="brink_p12_playlist_type_manual">Гараар</string>
+    <string name="brink_p12_playlist_type_smart">Ухаалаг</string>
+    <string name="brink_p12_smart_rule_guide">Тохирох ангиудыг автоматаар нэмэх дүрэм сонгоно уу.</string>
+    <string name="brink_p12_smart_footer">Тохирох ангиуд автоматаар гарч ирнэ.</string>
+    <string name="brink_p12_manual_footer">Аль ч ангийн цэснээс ангиудыг өөрөө сонгоно уу.</string>
+    <string name="brink_p12_create_smart_playlist">Ухаалаг тоглуулах жагсаалт үүсгэх</string>
+    <string name="brink_p12_filters_daily_limit">Шүүлтүүр ба өдрийн хязгаар</string>
+    <string name="brink_p12_custom_filters_daily_limit">Захиалгат шүүлтүүр ба өдрийн хязгаар</string>
+    <string name="brink_p12_auto_add_front">Шинэ ангиуд Дараагийнхын эхэнд орно.</string>
+    <string name="brink_p12_auto_add_end">Шинэ ангиуд Дараагийнхын төгсгөлд орно.</string>
+    <string name="brink_p12_auto_add_starts_newest">Үүнийг асаахад хамгийн шинэ боломжтой ангиас эхэлж, дараа нь ирээдүйн нийтлэлүүдийг нэмнэ.</string>
+    <string name="brink_p12_episode_filters">Ангийн шүүлтүүр</string>
+    <string name="brink_p12_any_length">Ямар ч урт</string>
+    <string name="brink_p12_unknown_length_passes">Урт нь тодорхойгүй ангиуд уртын шүүлтүүрийг давна.</string>
+    <string name="brink_p12_minimum_length">Хамгийн бага урт</string>
+    <string name="brink_p12_maximum_length">Хамгийн их урт</string>
+    <string name="brink_p12_episode_title">Ангийн гарчиг</string>
+    <string name="brink_p12_title_includes">Гарчигт агуулсан</string>
+    <string name="brink_p12_title_excludes">Гарчигт агуулаагүй</string>
+    <string name="brink_p12_any_of_these_words">Эдгээр үгийн аль нэг</string>
+    <string name="brink_p12_none_of_these_words">Эдгээр үгийн аль нь ч биш</string>
+    <string name="brink_p12_daily_queue_limit">Өдрийн дарааллын хязгаар</string>
+    <string name="brink_p12_daily_limit_footer">Энэ төхөөрөмж дээр энэ подкастаас автоматаар нэмсэнийг тоолно. Анги тоглуулах эсвэл хасах нь зай чөлөөлөхгүй. Шөнө дунд дахин тохирно.</string>
+    <string name="brink_p12_filters_future_only">Өөрчлөлт ирээдүйн нийтлэлүүдэд хамаарна. Өмнө нь алгассан ангиудыг дахин нэмэхгүй.</string>
+    <string name="brink_p12_reset_filters">Шүүлтүүрийг дахин тохируулах</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d мин</item>
+        <item quantity="other">%d мин</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Өдөрт %d</item>
+        <item quantity="other">Өдөрт %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Автоматаар татсан</string>
+    <string name="brink_p12_download_settings">Татах тохиргоо</string>
+    <string name="brink_p12_library_search_catalog">Ижил үгээр подкастын каталогоос хайна уу.</string>
+    <string name="brink_p12_search_all_podcasts">Бүх подкастаас хайх</string>
+    <string name="brink_p12_search_your_library">Номын сангаасаа хайх</string>
+    <string name="brink_p12_following_status">Дагаж байна. %1$s</string>
+    <string name="brink_p12_alerts_on">Шинэ ангийн мэдэгдэл асаалттай.</string>
+    <string name="brink_p12_alerts_off">Шинэ ангийн мэдэгдэл унтраалттай.</string>
+    <string name="brink_p12_alerts_allow">Шинэ ангийн мэдэгдэл авахын тулд мэдэгдлийг зөвшөөрнө үү.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Унтах таймерыг %d минутаар тохируулав</item>
+        <item quantity="other">Унтах таймерыг %d минутаар тохируулав</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Унтах таймерыг энэ ангийн төгсгөлд тохируулав</item>
+        <item quantity="other">Унтах таймерыг %d ангийн төгсгөлд тохируулав</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Унтах таймерыг энэ бүлгийн төгсгөлд тохируулав</item>
+        <item quantity="other">Унтах таймерыг %d бүлгийн төгсгөлд тохируулав</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Унтах таймерыг %d минутаар сунгав</item>
+        <item quantity="other">Унтах таймерыг %d минутаар сунгав</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Унтах таймер унтраалттай</string>
+    <string name="brink_p12_now_playing_label">Одоо тоглож байна: %1$s, %2$s-с</string>
+    <string name="brink_p12_open_full_player">бүтэн тоглуулагчийг нээх</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d-с %1$d-р байрлал руу зөөв</item>
+        <item quantity="other">%2$d-с %1$d-р байрлал руу зөөв</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube-с</string>
+    <string name="brink_podcast_settings_queue_limit">Дараагийнхад байх дээд анги</string>
+    <string name="brink_podcast_settings_archive_help">“Идэвхгүйг архивлах” нь ангийг сүүлд тоглуулсан, татсан эсвэл шалгаснаас хойших хугацааг тоолно. “Сүүлийнхийг хадгалах” нь энэ тооноос хэтэрсэн хуучин ангиудыг архивлаж, одоогийн анги, Дараагийнх болон хавчуургыг хадгална.</string>
+    <string name="brink_p12_sleep_set_this_episode">Унтах таймерыг энэ ангийн төгсгөлд тохируулав</string>
+    <string name="brink_p12_sleep_set_this_chapter">Унтах таймерыг энэ бүлгийн төгсгөлд тохируулав</string>
+</resources>

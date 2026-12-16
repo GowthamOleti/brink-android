@@ -15,14 +15,12 @@
     <string name="brink_ui2_topic_lame_jokes">Плоски шеги</string>
     <string name="brink_ui2_topic_history">История</string>
     <string name="brink_download_filter_title">Състояние на изтеглянето</string>
-    <string name="brink_playlist_new_smart">Нов умен плейлист</string>
     <string name="brink_shortcut_no_downloads">Още няма изтеглени</string>
     <string name="brink_shortcut_no_likes">Още няма нищо, което пазиш</string>
     <string name="brink_shortcut_no_bookmarks">Още няма отбелязани моменти</string>
     <string name="brink_search_liked">Търси в харесаните епизоди</string>
     <string name="brink_collection_liked_episodes">Харесани епизоди</string>
     <string name="brink_collection_favourites">ТВОИТЕ ЛЮБИМИ</string>
-    <string name="brink_bookmark_note_unsaved">Да се запазят ли промените?</string>
     <string name="brink_bookmark_note_play_clip">Пусни клипа</string>
     <string name="brink_collection_offline">ЗАПАЗЕНО НА УСТРОЙСТВОТО</string>
     <string name="brink_collection_cleanup">Почисти</string>

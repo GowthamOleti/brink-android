@@ -2,6 +2,12 @@
 
 package club.cred.brink
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -40,7 +46,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -54,10 +60,9 @@ private const val TOP_FADE_ALPHA = .8f
 /** A short fade over the scrolling content keeps the status icons readable. */
 internal fun Modifier.brinkPageTopFade(inset: Dp, edgeToEdge: Boolean = false, color: () -> Color): Modifier =
     if (inset <= 0.dp) this else drawWithCache {
-    // Edge-to-edge pages let the feed show through the status bar: a soft tint behind the clock and
-    // icons that clears by the bar's bottom edge, instead of an opaque band reaching below it.
-    val fadeStart = if (edgeToEdge) 0f else (inset - BrinkSpacing.space50).coerceAtLeast(0.dp).toPx()
-    val fadeEnd = if (edgeToEdge) inset.toPx() else inset.toPx() + BrinkSpacing.space200.toPx()
+    // Keep the tint behind the status icons and clear it before the page title and actions.
+    val fadeEnd = inset.toPx()
+    val fadeStart = if (edgeToEdge) 0f else fadeEnd * .5f
     // The page colour only (white on light pages), with no grey cast toward the ink, and translucent at the top.
     val tint = color()
     val brush = Brush.verticalGradient(
@@ -79,7 +84,6 @@ internal fun BrinkPageHeader(
     inlineActionsMinWidth: Dp = 0.dp,
     groupActions: List<BrinkIconAction> = emptyList(),
     groupMenu: @Composable () -> Unit = {},
-    titleStyle: TextStyle = MaterialTheme.typography.headlineLargeEmphasized,
     actions: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -87,6 +91,8 @@ internal fun BrinkPageHeader(
         val minInlineWidth = maxOf(inlineActionsMinWidth, if (actions != null || groupActions.isNotEmpty()) 280.dp else 248.dp)
         val profileLabel = stringResource(R.string.brink_ui_profile_d696a3)
         val stackActions = hasControls && (maxWidth < minInlineWidth || LocalDensity.current.fontScale >= 1.4f)
+        val headline = MaterialTheme.typography.headlineMediumEmphasized
+        val titleStyle = headline.copy(fontWeight = maxOf(FontWeight.SemiBold, headline.fontWeight ?: FontWeight.Normal))
         val titleContent: @Composable (Modifier) -> Unit = { titleModifier ->
             Text(title, titleModifier.semantics { heading() }, style = titleStyle)
         }
@@ -209,15 +215,21 @@ private fun BrinkPageBack(onBack: () -> Unit) {
 
 @Composable
 internal fun BrinkPageSearchField(query: String, placeholder: String, modifier: Modifier = Modifier, onQuery: (String) -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val target = if (focused) 16.dp else 28.dp
+    val corner = if (rememberBrinkDeviceProfile().decorativeEffects)
+        animateDpAsState(target, MaterialTheme.motionScheme.fastSpatialSpec(), label = "Search focus").value else target
     TextField(
         value = query,
+        interactionSource = interaction,
         onValueChange = onQuery,
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = RoundedCornerShape(corner),
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         leadingIcon = { Icon(BrinkSymbols.Search, null) },
-        placeholder = { Text(placeholder) },
+        placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         trailingIcon = if (query.isEmpty()) null else ({
             IconButton(onClick = { onQuery("") }, shapes = IconButtonDefaults.shapes()) { Icon(BrinkSymbols.Clear, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
         }),

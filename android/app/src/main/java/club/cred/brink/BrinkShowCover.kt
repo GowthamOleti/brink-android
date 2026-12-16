@@ -6,7 +6,6 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -15,7 +14,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -31,7 +29,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
@@ -87,7 +84,7 @@ internal fun BrinkCoveredPage(overlay: Transition<String?>, backPreview: BrinkPa
 }
 
 /**
- * Show pages drawn over [BrinkCoveredPage] use the same travel and spring as other pages.
+ * Show pages drawn over [BrinkCoveredPage] use the same timing as other show pages.
  * Each show page keeps its saved state (scroll, filter) for its next visit.
  */
 @Composable
@@ -103,11 +100,11 @@ internal fun BrinkShowOverlay(overlay: Transition<String?>, backPreview: BrinkPa
     }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val distance = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
-    // Only the show page moves over the page beneath it, so it fades rather than fading through. Exits are shorter.
-    val enterSlide = tween<IntOffset>(BrinkTransitionMotion.PageMillis, PAGE_BUILD_HOLD_MS, BrinkTransitionMotion.Emphasized)
-    val enterFade = tween<Float>(BrinkTransitionMotion.TopLevelMillis, PAGE_BUILD_HOLD_MS, BrinkTransitionMotion.EmphasizedDecelerate)
-    val exitSlide = tween<IntOffset>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedAccelerate)
-    val exitFade = tween<Float>(200, easing = BrinkTransitionMotion.EmphasizedAccelerate)
+    // The Inbox is already composed on return, so the exit can start immediately.
+    val enterSlide = brinkShowMotion<IntOffset>()
+    val enterFade = brinkShowMotion<Float>()
+    val exitSlide = brinkShowMotion<IntOffset>(holdMs = 0)
+    val exitFade = brinkShowMotion<Float>(holdMs = 0)
     overlay.AnimatedContent(modifier, transitionSpec = {
         val enterSign = BrinkNavDirection.Forward.physicalSign(rtl)
         val exitSign = backPreview.exitDirection(initialState) ?: enterSign

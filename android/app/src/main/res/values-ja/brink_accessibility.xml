@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ユーザー補助</string>
+    <string name="brink_a11y_high_contrast">コントラストを高める</string>
+    <string name="brink_a11y_high_contrast_help">文字と枠線をより明確にする。トランスクリプトには最大コントラストを使用する。</string>
+    <string name="brink_a11y_bold_text">文字を太字にする</string>
+    <string name="brink_a11y_bold_text_help">見出し、ラベル、テキストに太い文字を使用する。</string>
+    <string name="brink_a11y_manual_transcript">トランスクリプトを手動でスクロールする</string>
+    <string name="brink_a11y_manual_transcript_help">再生中に場所を保持します。自動スクロールを再開するには「再生位置に追従」を選択してください。</string>
+    <string name="brink_a11y_extended_undo">元に戻す時間を長くする</string>
+    <string name="brink_a11y_extended_undo_help">元に戻す機能を少なくとも 30 秒間利用可能にします。</string>
+    <string name="brink_a11y_system">Android ユーザー補助設定</string>
+    <string name="brink_a11y_system_help">文字サイズ、拡大、スクリーンリーダー、その他の設定を調整します。</string>
+    <string name="brink_a11y_time">%1$s/%2$s</string>
+</resources>

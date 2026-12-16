@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«هميشه ايندڙ قطار شفل ڪريو» آن آهي. ايندڙ قسط بي ترتيب چونڊي ويندي آهي.</string>
+    <string name="brink_p12_after_up_next_list">ايندڙ قطار کان پوءِ: اها لسٽ جاري رکو جيڪا توهان شروع ڪئي</string>
+    <string name="brink_p12_after_up_next_show">ايندڙ قطار کان پوءِ: دستياب هجي ته هن شو مان پاڻمرادو هلايو</string>
+    <string name="brink_p12_after_up_next_stops">ايندڙ قطار کان پوءِ: هلائڻ بند ٿي ويندو</string>
+    <string name="brink_p12_up_next_settings">ايندڙ قطار سيٽنگون</string>
+    <string name="brink_p12_shuffle_order_once">ترتيب هڪ ڀيرو شفل ڪريو</string>
+    <string name="brink_p12_auto_added">پاڻمرادو شامل ٿيل</string>
+    <string name="brink_p12_manually_queued">هٿ سان قطار ۾ شامل ٿيل</string>
+    <string name="brink_p12_not_downloaded">ڊائون لوڊ ٿيل ناهي</string>
+    <string name="brink_p12_playlist_save_limit">هڪ پليلسٽ ۾ 1,000 قسطن تائين محفوظ ڪريو.</string>
+    <string name="brink_p12_unliked">پسند هٽائي وئي</string>
+    <string name="brink_p12_manage_playlists">پليلسٽون منظم ڪريو</string>
+    <string name="brink_p12_manage_playlists_hint">هيءَ قسط شامل ڪرڻ لاءِ ڪنهن پليلسٽ تي ٽيپ ڪريو. هٽائڻ لاءِ نشان لڳل پليلسٽ تي ٽيپ ڪريو.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s مان هٽايو ويو</string>
+    <string name="brink_p12_playlist_no_changes">ڪا تبديلي محفوظ نه ٿي. چيڪ ڪريو ته قسط دستياب آهي ۽ پليلسٽ ۾ جاءِ آهي.</string>
+    <string name="brink_p12_playlist_play_title">هيءَ پليلسٽ ڪيئن هلي؟</string>
+    <string name="brink_p12_playlist_play_body">«هن کان پوءِ هلايو» ۽ «آخر ۾ هلايو» صرف غائب قسطون شامل ڪن ٿا ۽ توهان جي موجوده قطار برقرار رکن ٿا. مٽائڻ هاڻي ئي هلائڻ شروع ڪري ٿو ۽ %1$s هٽائي ٿو. توهان جي پوئين قطار ايندڙ قطار جي تاريخ ۾ محفوظ ٿئي ٿي.</string>
+    <string name="brink_p12_replace_and_play">ايندڙ قطار مٽايو ۽ هلايو</string>
+    <string name="brink_p12_playlist_type">پليلسٽ جو قسم</string>
+    <string name="brink_p12_playlist_type_manual">هٿرادو</string>
+    <string name="brink_p12_playlist_type_smart">سمارٽ</string>
+    <string name="brink_p12_smart_rule_guide">ملندڙ قسطون پاڻمرادو شامل ڪرڻ لاءِ هڪ اصول چونڊيو.</string>
+    <string name="brink_p12_smart_footer">ملندڙ قسطون پاڻمرادو ظاهر ٿين ٿيون.</string>
+    <string name="brink_p12_manual_footer">ڪنهن به قسط جي مينيو مان قسطون پاڻ چونڊيو.</string>
+    <string name="brink_p12_create_smart_playlist">سمارٽ پليلسٽ ٺاهيو</string>
+    <string name="brink_p12_filters_daily_limit">فلٽر ۽ روزاني حد</string>
+    <string name="brink_p12_custom_filters_daily_limit">ڪسٽم فلٽر ۽ روزاني حد</string>
+    <string name="brink_p12_auto_add_front">نيون قسطون ايندڙ قطار جي شروعات ۾ وڃن ٿيون.</string>
+    <string name="brink_p12_auto_add_end">نيون قسطون ايندڙ قطار جي آخر ۾ وڃن ٿيون.</string>
+    <string name="brink_p12_auto_add_starts_newest">هن کي آن ڪرڻ سان سڀ کان نئين دستياب قسط کان شروعات ٿئي ٿي، پوءِ ايندڙ رليزون شامل ٿين ٿيون.</string>
+    <string name="brink_p12_episode_filters">قسط فلٽر</string>
+    <string name="brink_p12_any_length">ڪا به ڊيگهه</string>
+    <string name="brink_p12_unknown_length_passes">اڻڄاتل ڊيگهه واريون قسطون ڊيگهه جي فلٽرن مان گذري وڃن ٿيون.</string>
+    <string name="brink_p12_minimum_length">گهٽ ۾ گهٽ ڊيگهه</string>
+    <string name="brink_p12_maximum_length">وڌ ۾ وڌ ڊيگهه</string>
+    <string name="brink_p12_episode_title">قسط جو عنوان</string>
+    <string name="brink_p12_title_includes">عنوان ۾ شامل هجي</string>
+    <string name="brink_p12_title_excludes">عنوان ۾ شامل نه هجي</string>
+    <string name="brink_p12_any_of_these_words">انهن لفظن مان ڪو به</string>
+    <string name="brink_p12_none_of_these_words">انهن لفظن مان ڪو به نه</string>
+    <string name="brink_p12_daily_queue_limit">روزاني قطار جي حد</string>
+    <string name="brink_p12_daily_limit_footer">هن ڊوائيس تي هن شو مان پاڻمرادو اضافا ڳڻي ٿو. ڪا قسط هلائڻ يا هٽائڻ سان جاءِ خالي نه ٿيندي. اڌ رات تي ري سيٽ ٿئي ٿو.</string>
+    <string name="brink_p12_filters_future_only">تبديليون ايندڙ رليزن تي لاڳو ٿين ٿيون. اڳ ۾ ڇڏيل قسطون ٻيهر شامل نه ٿينديون.</string>
+    <string name="brink_p12_reset_filters">فلٽر ري سيٽ ڪريو</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d منٽ</item>
+        <item quantity="other">%d منٽ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">روزانو %d</item>
+        <item quantity="other">روزانو %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">پاڻمرادو ڊائون لوڊ ٿيل</string>
+    <string name="brink_p12_download_settings">ڊائون لوڊ سيٽنگون</string>
+    <string name="brink_p12_library_search_catalog">ساڳين لفظن سان پوڊڪاسٽ ڪيٽلاگ ۾ ڳوليو.</string>
+    <string name="brink_p12_search_all_podcasts">سڀ پوڊڪاسٽ ڳوليو</string>
+    <string name="brink_p12_search_your_library">پنهنجي لائبريري ۾ ڳوليو</string>
+    <string name="brink_p12_following_status">پيروي ڪري رهيا آهيو. %1$s</string>
+    <string name="brink_p12_alerts_on">نئين قسط جا الرٽ آن آهن.</string>
+    <string name="brink_p12_alerts_off">نئين قسط جا الرٽ آف آهن.</string>
+    <string name="brink_p12_alerts_allow">نئين قسط جا الرٽ حاصل ڪرڻ لاءِ نوٽيفڪيشن جي اجازت ڏيو.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">سليپ ٽائمر %d منٽ لاءِ سيٽ ٿي ويو</item>
+        <item quantity="other">سليپ ٽائمر %d منٽن لاءِ سيٽ ٿي ويو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">سليپ ٽائمر هن قسط جي آخر لاءِ سيٽ ٿي ويو</item>
+        <item quantity="other">سليپ ٽائمر %d قسطن جي آخر لاءِ سيٽ ٿي ويو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">سليپ ٽائمر هن باب جي آخر لاءِ سيٽ ٿي ويو</item>
+        <item quantity="other">سليپ ٽائمر %d بابن جي آخر لاءِ سيٽ ٿي ويو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">سليپ ٽائمر %d منٽ وڌايو ويو</item>
+        <item quantity="other">سليپ ٽائمر %d منٽ وڌايو ويو</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">سليپ ٽائمر بند</string>
+    <string name="brink_p12_now_playing_label">هاڻي هلي رهيو آهي: %1$s، %2$s مان</string>
+    <string name="brink_p12_open_full_player">مڪمل پليئر کوليو</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d مان پوزيشن %1$d تي منتقل ڪيو ويو</item>
+        <item quantity="other">%2$d مان پوزيشن %1$d تي منتقل ڪيو ويو</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube مان</string>
+    <string name="brink_podcast_settings_queue_limit">ايندڙ قطار ۾ وڌ ۾ وڌ قسطون</string>
+    <string name="brink_podcast_settings_archive_help">«غير فعال آرڪائيو» اهو وقت ڳڻي ٿو جڏهن کان ڪا قسط آخري ڀيرو هلائي، ڊائون لوڊ يا اسڪين ڪئي وئي. «تازيون رکو» ان ڳاڻاپي کان پراڻيون قسطون آرڪائيو ڪري ٿو، جڏهن ته موجوده قسط، ايندڙ قطار ۽ بُڪ مارڪ برقرار رهن ٿا.</string>
+    <string name="brink_p12_sleep_set_this_episode">سليپ ٽائمر هن قسط جي آخر لاءِ سيٽ ٿي ويو</string>
+    <string name="brink_p12_sleep_set_this_chapter">سليپ ٽائمر هن باب جي آخر لاءِ سيٽ ٿي ويو</string>
+</resources>

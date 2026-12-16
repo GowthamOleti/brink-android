@@ -63,7 +63,11 @@ class BrinkWearRemoteTest {
     }
 
     @Test fun emptyAndRestoringNeverCarryAnEpisode() {
-        assertEquals(BrinkRemotePhase.Empty, BrinkWearRemoteMapping.state(BrinkWidgetState(), 1f, null, listOf(episode("x")), 1).phase)
+        val detached = BrinkWearRemoteMapping.state(BrinkWidgetState(), 1f, null, listOf(episode("x")), 12)
+        assertEquals(BrinkRemotePhase.Empty, detached.phase)
+        assertNull(detached.current)
+        assertEquals(listOf("x"), detached.upNext.map { it.id })
+        assertEquals(12, detached.upNextTotal)
         val restoring = BrinkWearRemoteMapping.state(widget.copy(phase = BrinkWidgetPhase.Restoring), 1f, episode("now"), emptyList(), 0)
         assertEquals(BrinkRemotePhase.Restoring, restoring.phase)
         assertNull(restoring.current)

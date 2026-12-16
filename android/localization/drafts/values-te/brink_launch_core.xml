@@ -2,7 +2,6 @@
 <resources>
     <!-- Draft localization. Not advertised until coverage and language QA are complete. -->
     <string name="brink_apple_sign_in">Apple‌తో సైన్ ఇన్ చేయండి</string>
-    <string name="brink_design_discover_podcasts">కొత్త పాడ్‌కాస్ట్‌లను కనుగొనండి</string>
     <string name="brink_design_welcome">Brink‌కు స్వాగతం</string>
     <string name="brink_home_filter_yesterday">నిన్న</string>
     <string name="brink_library_badge_latest">కొత్త ఎపిసోడ్</string>
@@ -11,14 +10,11 @@
     <string name="brink_nav_inbox">ఇన్‌బాక్స్</string>
     <string name="brink_onboarding_cancel">రద్దు చేయండి</string>
     <string name="brink_onboarding_clear_search">శోధనను క్లియర్ చేయండి</string>
-    <string name="brink_onboarding_done">పూర్తయింది</string>
     <string name="brink_onboarding_following">ఫాలో అవుతున్నవి</string>
     <string name="brink_onboarding_guest">అతిథిగా కొనసాగండి</string>
-    <string name="brink_onboarding_import_action">దిగుమతి చేయండి</string>
     <string name="brink_onboarding_import_title">మీ షోలను Brink‌కు తీసుకురండి</string>
     <string name="brink_onboarding_retry">మళ్లీ ప్రయత్నించండి</string>
     <string name="brink_onboarding_search">పాడ్‌కాస్ట్‌లను వెతకండి</string>
-    <string name="brink_onboarding_tap_to_continue">కొనసాగించడానికి ఎక్కడైనా నొక్కండి</string>
     <string name="brink_player_episode_notes">ఎపిసోడ్ నోట్స్</string>
     <string name="brink_queue_open_inbox">ఇన్‌బాక్స్ తెరవండి</string>
     <string name="brink_queue_search">తదుపరి జాబితాలో వెతకండి</string>
@@ -35,7 +31,6 @@
     <string name="brink_ui_done_11a676">పూర్తయింది</string>
     <string name="brink_ui_download_d6eafe">డౌన్‌లోడ్ చేయండి</string>
     <string name="brink_ui_downloads_d5fdc1">డౌన్‌లోడ్‌లు</string>
-    <string name="brink_ui_episode_notes_8ef7ac">ఎపిసోడ్ నోట్స్</string>
     <string name="brink_ui_episodes_83f972">ఎపిసోడ్‌లు</string>
     <string name="brink_ui_follow_641d1e">ఫాలో చేయండి</string>
     <string name="brink_ui_following_344b42">ఫాలో అవుతున్నవి</string>
@@ -44,7 +39,6 @@
     <string name="brink_ui_import_2cff9b">దిగుమతి చేయండి</string>
     <string name="brink_ui_library_dc20b3">లైబ్రరీ</string>
     <string name="brink_ui_more_d47d7c">మరిన్ని</string>
-    <string name="brink_ui_new_releases_136dfb">కొత్త ఎపిసోడ్‌లు</string>
     <string name="brink_ui_now_playing_0906bc">ఇప్పుడు ప్లే అవుతోంది</string>
     <string name="brink_ui_open_library_11e903">లైబ్రరీ తెరవండి</string>
     <string name="brink_ui_open_player">ప్లేయర్ తెరవండి</string>
@@ -67,7 +61,5 @@
     <string name="brink_ui_skip_forward_328404">ముందుకు దాటండి</string>
     <string name="brink_ui_today_2b065c">ఈరోజు</string>
     <string name="brink_ui_transcript_721164">లిఖిత రూపం</string>
-    <string name="brink_ui_up_next_e31da5">తదుపరి</string>
     <string name="brink_ui_up_next_f9730e">తదుపరి</string>
-    <string name="brink_ui_your_inbox_a114f6">మీ ఇన్‌బాక్స్</string>
 </resources>

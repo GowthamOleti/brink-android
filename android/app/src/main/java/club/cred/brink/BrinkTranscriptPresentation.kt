@@ -161,6 +161,7 @@ internal object BrinkTranscriptPresentation {
             phraseBuffer.clear(); characters = 0
         }
         val edges = ArrayList<Edge>()
+        val cleanup = club.cred.brink.thirdparty.PocketCastsSpeakerCleanup()
         cues.forEachIndexed { index, cue ->
             checkActive()
             if (cue.text.isBlank()) return@forEachIndexed
@@ -170,7 +171,7 @@ internal object BrinkTranscriptPresentation {
                 edges += Edge(cue.endMs, index, false)
                 if (previousEnd?.let { cue.startMs - it >= 2500 } == true) flush()
             }
-            val sections = paragraphs.split(cue.text.trim())
+            val sections = paragraphs.split(cleanup.line(cue.text))
             sections.forEachIndexed { sectionIndex, section ->
                 checkActive()
                 if (sectionIndex > 0) flush()
@@ -204,7 +205,7 @@ internal object BrinkTranscriptPresentation {
             if (next > time && active.isNotEmpty()) {
                 val cue = active.last()
                 val previous = intervals.lastOrNull()
-                if (previous?.cue == cue && previous.end == time) previous.end = next
+                if (previous != null && previous.cue == cue && previous.end == time) previous.end = next
                 else intervals += Interval(time, next, cue)
             }
         }

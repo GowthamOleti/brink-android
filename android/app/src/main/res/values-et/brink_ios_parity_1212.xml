@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Järgmisena alati juhuslikus järjekorras on sees. Järgmine osa valitakse juhuslikult.</string>
+    <string name="brink_p12_after_up_next_list">Pärast järjekorda: jätka alustatud loendiga</string>
+    <string name="brink_p12_after_up_next_show">Pärast järjekorda: esita automaatselt sellest saatest, kui võimalik</string>
+    <string name="brink_p12_after_up_next_stops">Pärast järjekorda: taasesitus peatub</string>
+    <string name="brink_p12_up_next_settings">Järgmisena seaded</string>
+    <string name="brink_p12_shuffle_order_once">Sega järjekorda üks kord</string>
+    <string name="brink_p12_auto_added">Lisatud automaatselt</string>
+    <string name="brink_p12_manually_queued">Järjekorda lisatud käsitsi</string>
+    <string name="brink_p12_not_downloaded">Pole alla laaditud</string>
+    <string name="brink_p12_playlist_save_limit">Salvesta esitusloendisse kuni 1000 osa.</string>
+    <string name="brink_p12_unliked">Meeldimine eemaldatud</string>
+    <string name="brink_p12_manage_playlists">Halda esitusloendeid</string>
+    <string name="brink_p12_manage_playlists_hint">Puuduta esitusloendit, et see osa lisada. Puuduta märgitud esitusloendit, et see eemaldada.</string>
+    <string name="brink_p12_removed_from_playlist">Eemaldatud loendist %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Muudatusi ei salvestatud. Kontrolli, et osa on saadaval ja esitusloendis on ruumi.</string>
+    <string name="brink_p12_playlist_play_title">Kuidas seda esitusloendit esitada?</string>
+    <string name="brink_p12_playlist_play_body">Mängi järgmisena ja Mängi viimasena lisavad ainult puuduvad osad ning säilitavad praeguse järjekorra. Asendamine alustab taasesitust kohe ja eemaldab %1$s. Sinu eelmine järjekord salvestatakse Järgmisena ajalukku.</string>
+    <string name="brink_p12_replace_and_play">Asenda järjekord ja esita</string>
+    <string name="brink_p12_playlist_type">Esitusloendi tüüp</string>
+    <string name="brink_p12_playlist_type_manual">Käsitsi</string>
+    <string name="brink_p12_playlist_type_smart">Nutikas</string>
+    <string name="brink_p12_smart_rule_guide">Vali reegel, et sobivad osad automaatselt lisada.</string>
+    <string name="brink_p12_smart_footer">Sobivad osad ilmuvad automaatselt.</string>
+    <string name="brink_p12_manual_footer">Vali osad ise mis tahes osa menüüst.</string>
+    <string name="brink_p12_create_smart_playlist">Loo nutikas esitusloend</string>
+    <string name="brink_p12_filters_daily_limit">Filtrid ja päevalimiit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Kohandatud filtrid ja päevalimiit</string>
+    <string name="brink_p12_auto_add_front">Uued osad lähevad järjekorra algusesse.</string>
+    <string name="brink_p12_auto_add_end">Uued osad lähevad järjekorra lõppu.</string>
+    <string name="brink_p12_auto_add_starts_newest">Selle sisselülitamisel alustatakse uusimast saadaolevast osast ja seejärel lisatakse tulevased osad.</string>
+    <string name="brink_p12_episode_filters">Osade filtrid</string>
+    <string name="brink_p12_any_length">Mis tahes pikkus</string>
+    <string name="brink_p12_unknown_length_passes">Teadmata pikkusega osad läbivad pikkusefiltrid.</string>
+    <string name="brink_p12_minimum_length">Minimaalne pikkus</string>
+    <string name="brink_p12_maximum_length">Maksimaalne pikkus</string>
+    <string name="brink_p12_episode_title">Osa pealkiri</string>
+    <string name="brink_p12_title_includes">Pealkiri sisaldab</string>
+    <string name="brink_p12_title_excludes">Pealkiri ei sisalda</string>
+    <string name="brink_p12_any_of_these_words">Mõni neist sõnadest</string>
+    <string name="brink_p12_none_of_these_words">Mitte ükski neist sõnadest</string>
+    <string name="brink_p12_daily_queue_limit">Järjekorra päevalimiit</string>
+    <string name="brink_p12_daily_limit_footer">Loeb selle saate automaatseid lisamisi selles seadmes. Osa esitamine või eemaldamine ei vabasta kohta. Lähtestatakse keskööl.</string>
+    <string name="brink_p12_filters_future_only">Muudatused kehtivad tulevastele osadele. Juba vahele jäetud osi uuesti ei lisata.</string>
+    <string name="brink_p12_reset_filters">Lähtesta filtrid</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d päevas</item>
+        <item quantity="other">%d päevas</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automaatselt alla laaditud</string>
+    <string name="brink_p12_download_settings">Allalaadimise seaded</string>
+    <string name="brink_p12_library_search_catalog">Otsi samade sõnadega taskuhäälingute kataloogist.</string>
+    <string name="brink_p12_search_all_podcasts">Otsi kõigist taskuhäälingutest</string>
+    <string name="brink_p12_search_your_library">Otsi oma raamatukogust</string>
+    <string name="brink_p12_following_status">Jälgid. %1$s</string>
+    <string name="brink_p12_alerts_on">Uute osade märguanded on sees.</string>
+    <string name="brink_p12_alerts_off">Uute osade märguanded on väljas.</string>
+    <string name="brink_p12_alerts_allow">Luba märguanded, et saada teateid uutest osadest.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Unetaimer määratud %d minutile</item>
+        <item quantity="other">Unetaimer määratud %d minutile</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Unetaimer määratud selle osa lõpuni</item>
+        <item quantity="other">Unetaimer määratud %d osa lõpuni</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Unetaimer määratud selle peatüki lõpuni</item>
+        <item quantity="other">Unetaimer määratud %d peatüki lõpuni</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Unetaimerit pikendati %d minuti võrra</item>
+        <item quantity="other">Unetaimerit pikendati %d minuti võrra</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Unetaimer väljas</string>
+    <string name="brink_p12_now_playing_label">Praegu mängib: %1$s, saatest %2$s</string>
+    <string name="brink_p12_open_full_player">ava täisekraanmängija</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Teisaldatud kohale %1$d/%2$d</item>
+        <item quantity="other">Teisaldatud kohale %1$d/%2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube\'ist</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. osi järjekorras</string>
+    <string name="brink_podcast_settings_archive_help">Arhiveeri passiivsed loeb aega osa viimasest esitamisest, allalaadimisest või skannimisest. Säilita uusimad arhiveerib sellest arvust vanemad osad, kuid säilitab praeguse osa, järjekorra ja järjehoidjad.</string>
+    <string name="brink_p12_sleep_set_this_episode">Unetaimer määratud selle osa lõpuni</string>
+    <string name="brink_p12_sleep_set_this_chapter">Unetaimer määratud selle peatüki lõpuni</string>
+</resources>

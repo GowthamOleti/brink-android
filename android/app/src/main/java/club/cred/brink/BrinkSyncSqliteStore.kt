@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.core.database.sqlite.transaction
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -24,8 +25,7 @@ internal class BrinkSyncSqliteStore(context: Context) :
     override fun load(scope: String, replicaId: String): BrinkSyncSnapshot {
         val db = readableDatabase
         val args = arrayOf(scope, replicaId)
-        db.beginTransactionNonExclusive()
-        try {
+        return db.transaction(exclusive = false) {
             val (clock, commit) = identity(db, args)
             val values = linkedMapOf<Pair<String, BrinkSyncUpdate.Field>, BrinkSyncUpdate>()
             val pending = linkedMapOf<Pair<String, BrinkSyncUpdate.Field>, BrinkSyncUpdate>()
@@ -40,9 +40,8 @@ internal class BrinkSyncSqliteStore(context: Context) :
                     if (it.getInt(5) != 0) pending[update.key] = update
                 }
             }
-            db.setTransactionSuccessful()
-            return BrinkSyncSnapshot(clock, values, pending, commit)
-        } finally { db.endTransaction() }
+            BrinkSyncSnapshot(clock, values, pending, commit)
+        }
     }
 
     override fun save(scope: String, replicaId: String, previous: BrinkSyncSnapshot, snapshot: BrinkSyncSnapshot) {
@@ -50,8 +49,7 @@ internal class BrinkSyncSqliteStore(context: Context) :
         require(snapshot.clock >= previous.clock && snapshot.pending.all { (key, update) -> snapshot.values[key] == update })
         val db = writableDatabase
         val args = arrayOf(scope, replicaId)
-        db.beginTransactionNonExclusive()
-        try {
+        db.transaction(exclusive = false) {
             val (clock, revision) = identity(db, args)
             check(clock == previous.clock && revision == previous.commit) { "Sync replica changed; reopen it before writing" }
             val keys = previous.values.keys + snapshot.values.keys
@@ -75,8 +73,7 @@ internal class BrinkSyncSqliteStore(context: Context) :
                 put("scope", scope); put("owner", replicaId); put("clock", snapshot.clock); put("commit_id", snapshot.commit)
             }
             db.insertWithOnConflict("replica", null, record, SQLiteDatabase.CONFLICT_REPLACE).also { check(it != -1L) }
-            db.setTransactionSuccessful()
-        } finally { db.endTransaction() }
+        }
     }
 
     private fun identity(db: SQLiteDatabase, args: Array<String>): Pair<Long, Long> =

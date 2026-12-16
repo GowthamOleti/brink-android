@@ -25,6 +25,21 @@ class BrinkHeldSpecTest {
         assertEquals(0f, held.getVelocityFromNanos(ms(20), start, end, still).value, 0f)
     }
 
+    @Test fun showOpacityAndCoverMoveTogetherWithoutOvershoot() {
+        val spec = brinkShowMotion<Float>().vectorize(Float.VectorConverter)
+        val alpha = AnimationVector1D(1f)
+        val duration = spec.getDurationNanos(start, end, still)
+        var previous = 0f
+        for (time in ms(PAGE_BUILD_HOLD_MS.toLong() + 16)..duration step ms(16)) {
+            val opacity = spec.getValueFromNanos(time, start, alpha, still).value
+            val closingCover = spec.getValueFromNanos(time, end, start, still).value
+            org.junit.Assert.assertTrue(opacity > 0f && opacity in previous..1f)
+            assertEquals(1f - opacity, closingCover / 100f, .001f)
+            previous = opacity
+        }
+        assertEquals(1f, spec.getValueFromNanos(duration, start, alpha, still).value, 0f)
+    }
+
     @Test fun aHeldSpringIsTheSameSpringStartedLater() {
         val plain = spring<Float>(dampingRatio = .8f, stiffness = 380f).vectorize(Float.VectorConverter)
         val held = BrinkHeldSpec(spring<Float>(dampingRatio = .8f, stiffness = 380f), PAGE_BUILD_HOLD_MS).vectorize(Float.VectorConverter)

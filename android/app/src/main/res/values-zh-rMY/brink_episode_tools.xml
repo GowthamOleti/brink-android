@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">选择转写片段</string>
+    <string name="brink_use_passage">使用所选内容</string>
+    <string name="brink_passage_missing">此书签附近没有带时间戳的转写文本。请先打开本集的转写文本，或手动输入引文。</string>
+    <string name="brink_metered_paused">正在使用按流量计费的网络，已暂停播放</string>
+    <string name="brink_play_linked_clip">播放片段 · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Alegeți pasajul de transcriere</string>
+    <string name="brink_use_passage">Utilizați selecția</string>
+    <string name="brink_passage_missing">Nicio transcriere cronometrată lângă acest marcaj. Deschideți transcrierea episodului sau introduceți manual citatul.</string>
+    <string name="brink_metered_paused">Redarea a fost întreruptă pentru datele măsurate</string>
+    <string name="brink_play_linked_clip">Redă clipul · %1$s–%2$s</string>
+</resources>

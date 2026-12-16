@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">আৰম্ভণি</string>
+    <string name="brink_p15_open_brink_to">Brink খুলিলে দেখুৱাওক</string>
+    <string name="brink_p15_open_brink_to_help">Brink খোলাৰ সময়ত প্ৰথমে কোনখন পৃষ্ঠা দেখিব, সেয়া বাছি লওক।</string>
+    <string name="brink_p15_page_inbox">ইনবক্স</string>
+    <string name="brink_p15_page_library">পুথিভঁৰাল</string>
+    <string name="brink_p15_page_search">সন্ধান</string>
+    <string name="brink_p15_inbox_search">নতুন পৰ্ব সন্ধান কৰক</string>
+    <string name="brink_p15_inbox_no_matches">একো মিল পোৱা নগ\'ল</string>
+    <string name="brink_p15_inbox_no_matches_body">আন এটা শিৰোনাম, শ্ব\' বা পৰ্বৰ বিৱৰণৰ কোনো বাক্যাংশ চেষ্টা কৰক।</string>
+    <string name="brink_p15_inbox_caught_up">সকলো চোৱা হ\'ল</string>
+    <string name="brink_p15_inbox_caught_up_body">আপুনি শাৰীত যোগ কৰা, শেষ কৰা বা আৰ্কাইভ কৰা পৰ্বসমূহ ইনবক্সৰ পৰা আঁতৰি যায়। আগন্তুক তালিকা, শুনাৰ ইতিহাস বা আৰ্কাইভত চাওক।</string>
+    <string name="brink_p15_inbox_check_new">নতুন পৰ্ব আছে নেকি চাওক</string>
+    <string name="brink_p15_inbox_heading_tip">কোনো শিৰোনামত টিপি তাৰ পৰ্বসমূহ লুকুৱাওক বা দেখুৱাওক।</string>
+    <string name="brink_p15_pill_show_first">আগলৈ নিয়ক</string>
+    <string name="brink_p15_pill_open_here">ইনবক্স এই ফিল্টাৰত আৰম্ভ কৰক</string>
+    <string name="brink_p15_pill_hide">ফিল্টাৰ লুকুৱাওক</string>
+    <string name="brink_p15_group_collapsed">সংকুচিত</string>
+    <string name="brink_p15_group_expanded">সম্প্ৰসাৰিত</string>
+    <string name="brink_p15_group_by_genre">ধৰণ অনুসৰি</string>
+    <string name="brink_p15_group_other">অন্যান্য</string>
+    <string name="brink_p15_episodes_per_show">প্ৰতিটো শ্ব\'ৰ পৰ্ব</string>
+    <string name="brink_p15_home_layout">হোমৰ লেআউট</string>
+    <string name="brink_p15_home_standard">মানক</string>
+    <string name="brink_p15_home_simple">সৰল</string>
+    <string name="brink_p15_home_standard_help">কেৰ\'ছেল আৰু আপুনি বাছি লোৱা হোম শাখাৰে আৰম্ভ কৰক।</string>
+    <string name="brink_p15_home_simple_help">শুনি থাকক আৰু আপোনাৰ ইনবক্সেৰে আৰম্ভ কৰক।</string>
+    <string name="brink_p15_home_simple_inbox_help">পোনপটীয়াকৈ আপোনাৰ ইনবক্সত খোলক।</string>
+    <string name="brink_p15_expected_card">প্ৰত্যাশিত মুক্তি</string>
+    <string name="brink_p15_expected_card_help">এই কাৰ্ডত দেখুওৱা হয় আজি কোনবোৰ শ্ব\'ৰ পৰ্ব অহাৰ কথা। সম্পূৰ্ণ সময়সূচী ইনবক্স মেনুত থাকে।</string>
+    <string name="brink_p15_carousel_source">কেৰ\'ছেলত দেখুৱাওক</string>
+    <string name="brink_p15_carousel_cards">কাৰ্ড</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%dখন কাৰ্ড</item>
+        <item quantity="other">%dখন কাৰ্ড</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">নতুন পৰ্ব</string>
+    <string name="brink_p15_carousel_starred">আপোনাৰ প্ৰিয় শ্ব\'ৰ পৰা</string>
+    <string name="brink_p15_carousel_new_help">আপুনি অনুসৰণ কৰা শ্ব\'ৰ সকলো নতুন পৰ্ব।</string>
+    <string name="brink_p15_carousel_up_next_help">আপুনি শাৰীত ৰখা পৰ্বসমূহ, বজোৱাৰ ক্ৰমত।</string>
+    <string name="brink_p15_carousel_starred_help">আপুনি আটাইতকৈ বেছি শুনা শ্ব\'সমূহৰ নতুন পৰ্ব।</string>
+    <string name="brink_p15_carousel_empty_new">এতিয়া নতুন একো নাই</string>
+    <string name="brink_p15_carousel_empty_new_body">কোনো শ্ব\' অনুসৰণ কৰক, তাৰ নতুন পৰ্বসমূহ বজাবলৈ সাজু হৈ ইয়াত দেখা দিব।</string>
+    <string name="brink_p15_carousel_empty_up_next">শাৰীত এতিয়াও একো নাই</string>
+    <string name="brink_p15_carousel_empty_up_next_body">আপোনাৰ শাৰীত কোনো পৰ্ব যোগ কৰক, সেইটো ইয়াত দেখা দিব।</string>
+    <string name="brink_p15_carousel_empty_starred">এতিয়াও কোনো প্ৰিয় নাই</string>
+    <string name="brink_p15_carousel_empty_starred_body">কিছুদিন কোনো শ্ব\' শুনক, তাৰ পিছত তাৰ নতুন পৰ্বসমূহ এই কেৰ\'ছেলৰ আগত থাকিব।</string>
+    <string name="brink_p15_carousel_show_new">নতুন পৰ্ব দেখুৱাওক</string>
+    <string name="brink_p15_auto_added_up_next">আগন্তুক তালিকাত স্বয়ংক্ৰিয়ভাৱে যোগ কৰা</string>
+    <string name="brink_p15_releases_stale">মুক্তিৰ তথ্য পুৰণি হ\'ব পাৰে</string>
+    <string name="brink_p15_releases_stale_body">শেষবাৰ আপডেট কৰা হৈছিল %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">বাওঁফালে সম্পূৰ্ণ ছোৱাইপ</string>
+    <string name="brink_p15_show_limits">শ্ব\'ৰ সীমা</string>
+    <string name="brink_p15_show_limits_help">কোনো শ্ব\'ক দিনত নিজা পৰ্বৰ সংখ্যা দিয়ক।</string>
+    <string name="brink_p15_search_followed_shows">অনুসৰণ কৰা শ্ব\' সন্ধান কৰক</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%dটা শ্ব\'ৰ নিজা সীমা আছে</item>
+        <item quantity="other">%dটা শ্ব\'ৰ নিজা সীমা আছে</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">সম্পূৰ্ণ ছোৱাইপ কৰিলে আটাইতকৈ বাহিৰৰ কাৰ্যটো হয়। সোঁফালে ছোৱাইপ কৰিলে পৰ্বটো শাৰীত যোগ হয়; বাওঁফালে ছোৱাইপ কৰিলে সেইটো আৰ্কাইভ হয় বা শুনা বুলি চিহ্নিত হয়।</string>
+    <string name="brink_p15_your_schedule">আপোনাৰ সময়সূচী</string>
+    <string name="brink_p15_good_morning">সুপ্ৰভাত</string>
+    <string name="brink_p15_good_afternoon">শুভ অপৰাহ্ন</string>
+    <string name="brink_p15_good_evening">শুভ সন্ধিয়া</string>
+    <string name="brink_p15_tomorrow">কাইলৈ</string>
+    <string name="brink_p15_next_hour">অহা এঘণ্টা</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">অহা %d ঘণ্টা</item>
+        <item quantity="other">অহা %d ঘণ্টা</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">আজি আপোনাৰ %1$dটা পৰ্ব মুক্তি পাব — %2$dটা ইতিমধ্যে আহিছে আৰু %3$dটা %4$sৰ ভিতৰত অহাৰ কথা।</item>
+        <item quantity="other">আজি আপোনাৰ %1$dটা পৰ্ব মুক্তি পাব — %2$dটা ইতিমধ্যে আহিছে আৰু %3$dটা %4$sৰ ভিতৰত অহাৰ কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">আজি আপোনাৰ %1$dটা পৰ্ব মুক্তি পাব — %2$dটা ইতিমধ্যে আহিছে আৰু %3$dটা এতিয়াও অহাৰ কথা।</item>
+        <item quantity="other">আজি আপোনাৰ %1$dটা পৰ্ব মুক্তি পাব — %2$dটা ইতিমধ্যে আহিছে আৰু %3$dটা এতিয়াও অহাৰ কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">আজি আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা — এতিয়াও অহা নাই, %2$sৰ ভিতৰত অহাৰ কথা।</item>
+        <item quantity="other">আজি আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা — এতিয়াও এটাও অহা নাই, সকলো %2$sৰ ভিতৰত অহাৰ কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">আজি আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা — এতিয়াও অহা নাই।</item>
+        <item quantity="other">আজি আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা — এতিয়াও এটাও অহা নাই।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">আজি অহাৰ কথা থকা আপোনাৰ %1$dটা পৰ্ব ইতিমধ্যে আহিছে।</item>
+        <item quantity="other">আজি অহাৰ কথা থকা সকলো %1$dটা পৰ্ব ইতিমধ্যে আহিছে।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">কাইলৈ আপোনাৰ %1$dটা পৰ্ব %2$s মান বজাত অহাৰ কথা।</item>
+        <item quantity="other">কাইলৈ আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা, %2$s মান বজাৰ পৰা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">কাইলৈ আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা।</item>
+        <item quantity="other">কাইলৈ আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s আপোনাৰ %1$dটা পৰ্ব %3$s মান বজাত অহাৰ কথা।</item>
+        <item quantity="other">%2$s আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা, %3$s মান বজাৰ পৰা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা।</item>
+        <item quantity="other">%2$s আপোনাৰ %1$dটা পৰ্ব অহাৰ কথা।</item>
+    </plurals>
+    <string name="brink_p15_now">এতিয়া · %1$s</string>
+    <string name="brink_p15_delayed">পলম হৈছে</string>
+    <string name="brink_p15_new_daily">প্ৰতিদিনে নতুন পৰ্ব</string>
+    <string name="brink_p15_usually_drops">সাধাৰণতে %1$s আহে</string>
+    <string name="brink_p15_surprise_drop">আচম্বিত মুক্তি</string>
+    <string name="brink_p15_back_after">%1$s পিছত উভতি আহিছে</string>
+    <string name="brink_p15_span_pair">%1$s আৰু %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d দিন</item>
+        <item quantity="other">%d দিন</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d মাহ</item>
+        <item quantity="other">%d মাহ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d বছৰ</item>
+        <item quantity="other">%d বছৰ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">একো অহাৰ কথা নাই</string>
+    <string name="brink_p15_nothing_expected_on">আপুনি অনুসৰণ কৰা কোনো শ্ব\' সাধাৰণতে %1$s নাহে।</string>
+    <string name="brink_p15_cadence_daily">প্ৰতিদিনে</string>
+    <string name="brink_p15_cadence_every">প্ৰতি %1$s</string>
+    <string name="brink_p15_cadence_weekly">সাপ্তাহিক</string>
+    <string name="brink_p15_cadence_biweekly">প্ৰতি দুসপ্তাহত</string>
+    <string name="brink_p15_cadence_monthly">মাহেকীয়া</string>
+    <string name="brink_p15_cadence_occasional">মাজে মাজে</string>
+    <string name="brink_p15_mark_as_played">শুনা বুলি চিহ্নিত কৰক</string>
+    <string name="brink_p15_mark_at_the_end">একেবাৰে শেষত</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d মিনিট বাকী</item>
+        <item quantity="other">%d মিনিট বাকী</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d মিনিট বাকী থাকোঁতে সম্পূৰ্ণ বুলি ধৰা হ\'ব, যাতে আউটৰ\'ৰ বাবে পৰ্ব অসম্পূৰ্ণ নাথাকে। ৰখোৱাটো কেতিয়াও গণনা কৰা নহয়। ১০ মিনিটতকৈ কম হ\'লে ৯০%% শুনিলেই যথেষ্ট।</item>
+        <item quantity="other">%d মিনিট বাকী থাকোঁতে সম্পূৰ্ণ বুলি ধৰা হ\'ব, যাতে আউটৰ\'ৰ বাবে পৰ্ব অসম্পূৰ্ণ নাথাকে। ৰখোৱাটো কেতিয়াও গণনা কৰা নহয়। ১০ মিনিটতকৈ কম হ\'লে ৯০%% শুনিলেই যথেষ্ট।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">কেৱল একেবাৰে শেষত সম্পূৰ্ণ বুলি ধৰা হ\'ব।</string>
+    <string name="brink_p15_rewind_on_resume">পুনৰ আৰম্ভ কৰোঁতে পিছুৱাওক</string>
+    <string name="brink_p15_rewind_on_resume_help">কিছু সময় আঁতৰত থকাৰ পিছত অলপ অডিঅ\' পুনৰ বজাওক, যাতে প্ৰসংগটো মনত পৰে।</string>
+    <string name="brink_p15_rewind_amounts_footer">কিমানখিনি পুনৰ বাজিব, সেয়া আপুনি কিমান সময় ৰখাই ৰাখিছিল তাৰ ওপৰত নিৰ্ভৰ কৰে।</string>
+    <string name="brink_p15_rewind_right_away">লগে লগে</string>
+    <string name="brink_p15_rewind_after_30_minutes">৩০ মিনিটৰ পিছত</string>
+    <string name="brink_p15_rewind_more_than_a_day">২৪ ঘণ্টাতকৈ বেছি</string>
+    <string name="brink_p15_rewind_none">একো নাই</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ছেকেণ্ড</item>
+        <item quantity="other">%d ছেকেণ্ড</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brinkত নতুন পৰ্ব আৰম্ভ কৰিলে সম্পূৰ্ণ প্লেয়াৰ দেখুৱাওক।</string>
+    <string name="brink_p15_bookmarks">বুকমাৰ্ক</string>
+    <string name="brink_p15_one_tap_bookmark">এক টিপতে বুকমাৰ্ক</string>
+    <string name="brink_p15_one_tap_bookmark_help">প্লেয়াৰত বুকমাৰ্কত টিপিলেই লগে লগে বুকমাৰ্ক ছেভ কৰক। টোকা যোগ কৰিবলৈ বুটামটো টিপি ধৰি ৰাখক।</string>
+    <string name="brink_p15_bookmark_chime">বুকমাৰ্কৰ শব্দ</string>
+    <string name="brink_p15_bookmark_chime_help">বুকমাৰ্ক ছেভ হ\'লেই এটা চুটি শব্দ বজাওক।</string>
+    <string name="brink_p15_bookmark_saved">বুকমাৰ্ক ছেভ কৰা হ\'ল</string>
+    <string name="brink_p15_bookmark_with_note">টোকাসহ বুকমাৰ্ক যোগ কৰক</string>
+    <string name="brink_p15_download_upcoming">আগন্তুক পৰ্ব ডাউনলোড কৰক</string>
+    <string name="brink_p15_no_upcoming_downloads">কোনো আগন্তুক পৰ্ব ডাউনলোড কৰাৰ প্ৰয়োজন নাই।</string>
+    <string name="brink_p15_mark_up_next_played">আগন্তুক তালিকা শুনা বুলি চিহ্নিত কৰক</string>
+    <string name="brink_p15_mark_up_next_played_title">আগন্তুক তালিকা শুনা বুলি চিহ্নিত কৰিবনে?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">অপেক্ষাৰত %dটা পৰ্ব শুনা বুলি চিহ্নিত হ\'ব আৰু আগন্তুক তালিকাৰ পৰা আঁতৰি যাব। আপুনি আগন্তুক তালিকাৰ ইতিহাসৰ পৰা ক্ৰম ঘূৰাই আনিব পাৰে।</item>
+        <item quantity="other">অপেক্ষাৰত %dটা পৰ্ব শুনা বুলি চিহ্নিত হ\'ব আৰু আগন্তুক তালিকাৰ পৰা আঁতৰি যাব। আপুনি আগন্তুক তালিকাৰ ইতিহাসৰ পৰা ক্ৰম ঘূৰাই আনিব পাৰে।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">সকলো শুনা বুলি চিহ্নিত কৰক</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s গতিত</string>
+    <string name="brink_p15_history_search">পৰ্ব আৰু শ্ব\' সন্ধান কৰক</string>
+    <string name="brink_p15_history_all">সকলো</string>
+    <string name="brink_p15_history_in_progress">চলি আছে</string>
+    <string name="brink_p15_history_played">শুনা হৈছে</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">সজোৱা</string>
+    <string name="brink_p15_history_sort_recent">শেহতীয়াখিনি প্ৰথমে</string>
+    <string name="brink_p15_history_sort_oldest">পুৰণিখিনি প্ৰথমে</string>
+    <string name="brink_p15_history_sort_show">শ্ব\'ৰ নাম</string>
+    <string name="brink_p15_history_sort_length">পৰ্বৰ দৈৰ্ঘ্য</string>
+    <string name="brink_p15_history_this_week">এই সপ্তাহৰ আগৰ দিনবোৰ</string>
+    <string name="brink_p15_history_this_month">এই মাহ</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% শুনা হৈছে</string>
+    <string name="brink_p15_history_none_in_progress">কোনো পৰ্ব চলি থকা নাই</string>
+    <string name="brink_p15_history_none_played">শুনা কোনো পৰ্ব নাই</string>
+    <string name="brink_p15_history_show_all">সকলো দেখুৱাওক</string>
+    <string name="brink_p15_history_remove_selected">ইতিহাসৰ পৰা আঁতৰাওক</string>
+    <string name="brink_p15_history_remove_detail">ছেভ কৰা স্থান, শুনাৰ চিহ্ন আৰু শুনাৰ পৰিসংখ্যা থাকি যাব।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%dটা পৰ্ব ইতিহাসৰ পৰা আঁতৰাবনে?</item>
+        <item quantity="other">%dটা পৰ্ব ইতিহাসৰ পৰা আঁতৰাবনে?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%dটা পৰ্ব আঁতৰাওক</item>
+        <item quantity="other">%dটা পৰ্ব আঁতৰাওক</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">শেহতীয়া কাৰ্যকলাপ</string>
+    <string name="brink_p15_stats_share">পৰিসংখ্যা শ্বেয়াৰ কৰক</string>
+    <string name="brink_p15_privacy_permissions">Android ছেটিংছত Brinkৰ অনুমতি</string>
+    <string name="brink_p15_privacy_permissions_detail">জাননী, ষ্ট\'ৰেজ আৰু অন্যান্য এক্সেছ</string>
+    <string name="brink_p15_privacy_how_title">Brinkএ ডেটা কেনেকৈ চম্ভালে</string>
+    <string name="brink_p15_privacy_no_tracking">আন এপত কোনো ট্ৰেকিং নাই</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brinkএ আন কোম্পানীৰ এপ বা ৱেবছাইটত আপোনাক ট্ৰেক নকৰে।</string>
+</resources>

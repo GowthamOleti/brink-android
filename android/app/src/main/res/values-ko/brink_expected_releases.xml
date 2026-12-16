@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">다음 공개</string>
+    <string name="brink_inbox_release_time_unconfirmed">오늘 · 시간 미확정</string>
+    <string name="brink_inbox_release_today_around">%1$s쯤 예상됨</string>
+    <string name="brink_inbox_release_usually_out_by">보통 %1$s 전에 공개</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Neve epizode alarmura</string>
+    <string name="brink_p15_au_alerts">Neve epizode alarmura</string>
+    <string name="brink_p15_au_links_title">Limìte e epizodenqe thaj linkură</string>
+    <string name="brink_p15_au_bedtime_not_now">Na akana</string>
+    <string name="brink_p15_au_folder_restore">Laćharel</string>
+    <string name="brink_p15_ex_walk_1_title">Bahtale avile ko Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapitulora</string>
+    <string name="brink_p15_ex_walk_next">Avutno</string>
+    <string name="brink_p15_ex_walk_done">Počmin te aśunes</string>
+    <string name="brink_p15_ex_walk_skip">Nakh</string>
+    <string name="brink_p15_ex_walk_page">Rig %1$d katar %2$d</string>
+    <string name="brink_p15_ex_tap_details">Epizodosqe detalură</string>
+    <string name="brink_p15_ex_tap_play">Bašav</string>
+    <string name="brink_p15_ex_tap_download">Ćućărel</string>
+    <string name="brink_p15_ex_compact">Kompaktne kàrte e epizodenqe</string>
+    <string name="brink_p15_ex_preview">Anglal dikhipe</string>
+    <string name="brink_p15_ex_whats_new_unread">Nevo</string>
+    <string name="brink_p15_ex_topic_home">Śerutni patrin</string>
+    <string name="brink_p15_ex_topic_up_next">Avutne</string>
+    <string name="brink_p15_ex_topic_library">Bibliotèka</string>
+    <string name="brink_p15_ex_topic_search">Rodel</string>
+    <string name="brink_p15_ex_search_settings">Paramètrură</string>
+    <string name="brink_p15_un_expanded">Putardo</string>
+    <string name="brink_p15_un_collapsed">Phandado</string>
+    <string name="brink_p15_un_like">Kamav</string>
+    <string name="brink_settings_reminders">Aśunipnasqe xatărimata</string>
+</resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_bm_sort_episode">Episode</string>
+    <string name="brink_p15_ok">OK</string>
+
+    <!-- Bookmarks page: filters, selection and export -->
+    <string name="brink_p15_bm_select">Select bookmarks</string>
+    <string name="brink_p15_bm_select_all">Select all</string>
+    <string name="brink_p15_bm_deselect_all">Deselect all</string>
+    <string name="brink_p15_bm_export">Export</string>
+    <string name="brink_p15_bm_export_all">Export all…</string>
+    <string name="brink_p15_bm_export_matching">Export matching…</string>
+    <string name="brink_p15_bm_episode_actions">Episode actions</string>
+    <string name="brink_p15_bm_settings">Bookmark settings</string>
+    <string name="brink_p15_bm_filter_all">All bookmarks</string>
+    <string name="brink_p15_bm_filter_with">With saved text</string>
+    <string name="brink_p15_bm_filter_without">Without saved text</string>
+    <plurals name="brink_p15_bm_export_title">
+        <item quantity="one">Export %1$d bookmark</item>
+        <item quantity="other">Export %1$d bookmarks</item>
+    </plurals>
+    <string name="brink_p15_bm_export_body">Choose JSON for other apps or Markdown for notes. Exports include your saved text, show and episode details and links to the episode.</string>
+    <string name="brink_p15_bm_export_empty">There are no bookmarks to export.</string>
+    <string name="brink_p15_bm_export_failed">The bookmarks could not be exported.</string>
+    <plurals name="brink_p15_bm_delete_title">
+        <item quantity="one">Delete %1$d bookmark?</item>
+        <item quantity="other">Delete %1$d bookmarks?</item>
+    </plurals>
+    <plurals name="brink_p15_bm_delete_action">
+        <item quantity="one">Delete %1$d bookmark</item>
+        <item quantity="other">Delete %1$d bookmarks</item>
+    </plurals>
+    <string name="brink_p15_bm_delete_body">Their notes and saved text are deleted too. This cannot be undone.</string>
+
+    <!-- Bookmark detail -->
+    <string name="brink_p15_bm_title_placeholder">Bookmark at %1$s</string>
+    <string name="brink_p15_bm_share_text">Share moment</string>
+    <string name="brink_p15_bm_share_clip">Share audio clip</string>
+    <string name="brink_p15_bm_share_video">Share video clip</string>
+    <string name="brink_p15_bm_up_next_options">Add to Up Next</string>
+    <string name="brink_p15_bm_clip_back">Back 10 seconds</string>
+    <string name="brink_p15_bm_clip_forward">Forward 10 seconds</string>
+    <string name="brink_p15_bm_clip_pause">Pause clip</string>
+    <string name="brink_p15_bm_clip_failed">The clip could not be played.</string>
+
+    <!-- Weekly review (iPhone copy) -->
+    <string name="brink_p15_review_title">Weekly review</string>
+    <string name="brink_p15_review_locked">Weekly review requires Brink+. Your changes are kept in this editor.</string>
+    <string name="brink_p15_review_unlock">Unlock with Brink+</string>
+    <string name="brink_p15_review_intro">A quiet weekly check-in with what you saved. Recall, replay and decide how it applies to you. Review is optional and stays on this device.</string>
+    <string name="brink_p15_review_rules">Up to seven moments are offered, prioritizing your revisit marks and moments not reviewed in the last seven days. No notifications are enabled.</string>
+    <string name="brink_p15_review_browse_all">Browse all saved moments</string>
+    <string name="brink_p15_review_empty">Nothing to review yet</string>
+    <string name="brink_p15_review_empty_body">Save a listening moment and return whenever you want to reflect.</string>
+    <string name="brink_p15_review_caught_up">You’re caught up</string>
+    <string name="brink_p15_review_caught_up_body">Your saved moments were reviewed recently. Browse all moments to revisit any source.</string>
+    <string name="brink_p15_review_this_week">This week’s review</string>
+    <string name="brink_p15_review_marked_revisit">Marked to revisit</string>
+    <string name="brink_p15_review_reviewed_on">Reviewed %1$s</string>
+    <string name="brink_p15_review_moment">Review moment</string>
+    <string name="brink_p15_review_unavailable">Moment no longer available</string>
+    <string name="brink_p15_review_unavailable_body">Your review note remains stored on this device. Return to the library to check this source.</string>
+    <string name="brink_p15_review_recall">Recall</string>
+    <string name="brink_p15_review_question_capture">What do you remember from this saved passage in ‘%1$s’? Check the source below after recalling.</string>
+    <string name="brink_p15_review_question">What prompted you to save this moment in ‘%1$s’? Replay it if available, then write what you remember.</string>
+    <string name="brink_p15_review_source_ref">Source reference: %1$s</string>
+    <string name="brink_p15_review_check_source">Check the saved source</string>
+    <string name="brink_p15_review_saved_position">Saved at %1$s</string>
+    <string name="brink_p15_review_no_source_text">No saved source text for this moment.</string>
+    <string name="brink_p15_review_capture_note">Capture note</string>
+    <string name="brink_p15_review_replay">Replay</string>
+    <string name="brink_p15_review_application">Your application note</string>
+    <string name="brink_p15_review_application_help">Your own reflection, separate from the saved source and capture note.</string>
+    <string name="brink_p15_review_revisit">Revisit this moment</string>
+    <string name="brink_p15_review_save_note">Save note and revisit choice</string>
+    <string name="brink_p15_review_mark_reviewed">Mark reviewed and save</string>
+    <string name="brink_p15_review_save_changes">Save your changes?</string>
+    <string name="brink_p15_review_save_changes_action">Save changes</string>
+    <string name="brink_p15_review_discard">Discard changes</string>
+    <string name="brink_p15_review_keep_editing">Keep editing</string>
+    <string name="brink_p15_review_save_failed">Couldn’t save review</string>
+    <string name="brink_p15_review_save_failed_body">Your changes remain in this editor. Please try again.</string>
+
+    <!-- Library -->
+    <string name="brink_p15_lib_restore_all">Restore all</string>
+    <string name="brink_p15_lib_restore_all_title">Unarchive all episodes?</string>
+    <string name="brink_p15_lib_restore_all_body">Every archived episode returns to its show and can appear in your Inbox again.</string>
+    <string name="brink_p15_lib_no_archived">No archived episodes</string>
+    <plurals name="brink_p15_lib_delete_files">
+        <item quantity="one">Delete %1$d file</item>
+        <item quantity="other">Delete %1$d files</item>
+    </plurals>
+    <plurals name="brink_p15_lib_delete_files_title">
+        <item quantity="one">Delete %1$d file?</item>
+        <item quantity="other">Delete %1$d files?</item>
+    </plurals>
+    <string name="brink_p15_lib_delete_files_body">The imported audio is removed from this phone. This cannot be undone.</string>
+    <string name="brink_p15_lib_episode_settings">Episode settings</string>
+    <string name="brink_p15_lib_episode_limits">Episode limits and links</string>
+    <string name="brink_p15_lib_compact_cards">Compact episode cards</string>
+    <string name="brink_p15_lib_swipe_actions">Swipe actions</string>
+    <string name="brink_p15_lib_add_suggested">Add suggested folders</string>
+    <string name="brink_p15_lib_no_suggestions">No new suggestions</string>
+    <plurals name="brink_p15_lib_added_folders">
+        <item quantity="one">Added %1$d folder</item>
+        <item quantity="other">Added %1$d folders</item>
+    </plurals>
+    <string name="brink_p15_lib_nothing_this_week">Nothing played this week</string>
+    <string name="brink_p15_lib_badge_new">NEW</string>
+    <string name="brink_p15_lib_unfollow">Unfollow</string>
+    <string name="brink_p15_lib_larger_tiles">Larger tiles</string>
+    <string name="brink_p15_lib_smaller_tiles">Smaller tiles</string>
+</resources>

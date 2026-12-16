@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">प्रतिलिपि अंश चुनू</string>
+    <string name="brink_use_passage">चयन के प्रयोग करू</string>
+    <string name="brink_passage_missing">एहि बुकमार्कक लग कोनो समयबद्ध प्रतिलिपि नहि। एपिसोड ट्रांसक्रिप्ट खोलू या उद्धरण मैन्युअल रूप स दर्ज करू।</string>
+    <string name="brink_metered_paused">मीटर कएल गेल डाटा पर प्लेबैक रुकि गेल</string>
+    <string name="brink_play_linked_clip">क्लिप बजाउ · %1$s–%2$s</string>
+</resources>

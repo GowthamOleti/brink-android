@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Alarmy z nowymi tajlikami</string>
+    <string name="brink_p15_au_alerts">Alarmy z nowymi tajlikami</string>
+    <string name="brink_p15_au_links_title">Limity ôdcinkōw i linki</string>
+    <string name="brink_p15_au_bedtime_not_now">Niy teroz</string>
+    <string name="brink_p15_au_folder_restore">Prziwrōcić</string>
+    <string name="brink_p15_ex_walk_1_title">Witajmy w Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Rozdziały</string>
+    <string name="brink_p15_ex_walk_next">Nastympny</string>
+    <string name="brink_p15_ex_walk_done">Zacznij słuchać</string>
+    <string name="brink_p15_ex_walk_skip">Pōmiń</string>
+    <string name="brink_p15_ex_walk_page">Strōna %1$d z %2$d</string>
+    <string name="brink_p15_ex_tap_details">Ôsobliwości tajliku</string>
+    <string name="brink_p15_ex_tap_play">Ôdtwōrz</string>
+    <string name="brink_p15_ex_tap_download">Pobiyrać</string>
+    <string name="brink_p15_ex_compact">Kōmpaktowe karty ôdcinkōw</string>
+    <string name="brink_p15_ex_preview">Przedglōnd</string>
+    <string name="brink_p15_ex_whats_new_unread">Nowy</string>
+    <string name="brink_p15_ex_topic_home">Głōwno strōna</string>
+    <string name="brink_p15_ex_topic_up_next">Dalij</string>
+    <string name="brink_p15_ex_topic_library">Bibliotyka</string>
+    <string name="brink_p15_ex_topic_search">Szukej</string>
+    <string name="brink_p15_ex_search_settings">Ustawiynia</string>
+    <string name="brink_p15_un_expanded">Rozwiniynte</string>
+    <string name="brink_p15_un_collapsed">Zwiniynte</string>
+    <string name="brink_p15_un_like">Polub</string>
+    <string name="brink_settings_reminders">Przipōminania ôd ôsłuchowanio</string>
+</resources>

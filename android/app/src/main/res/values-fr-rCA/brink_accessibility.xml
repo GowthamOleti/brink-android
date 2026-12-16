@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilité</string>
+    <string name="brink_a11y_high_contrast">Augmenter le contraste</string>
+    <string name="brink_a11y_high_contrast_help">Rendre le texte et les bordures plus clairs. Utiliser le contraste maximal pour les transcriptions.</string>
+    <string name="brink_a11y_bold_text">Texte en gras</string>
+    <string name="brink_a11y_bold_text_help">Utiliser des lettres plus épaisses pour les titres, les étiquettes et le texte.</string>
+    <string name="brink_a11y_manual_transcript">Défiler les transcriptions manuellement</string>
+    <string name="brink_a11y_manual_transcript_help">Garder votre place pendant l\'écoute. Sélectionnez « Suivre la lecture » pour redémarrer le défilement automatique.</string>
+    <string name="brink_a11y_extended_undo">Plus de temps pour annuler</string>
+    <string name="brink_a11y_extended_undo_help">Garder l\'option Annuler disponible pendant au moins 30 secondes.</string>
+    <string name="brink_a11y_system">Paramètres d\'accessibilité d\'Android</string>
+    <string name="brink_a11y_system_help">Ajuster la taille du texte, l\'agrandissement, les lecteurs d\'écran et d\'autres paramètres.</string>
+    <string name="brink_a11y_time">%1$s sur %2$s</string>
+</resources>

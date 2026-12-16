@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Ngosipụta ihe omume ọhụrụ</string>
+    <string name="brink_p15_au_alerts">Ngosipụta ihe omume ọhụrụ</string>
+    <string name="brink_p15_au_links_title">Oke ihe omume na njikọ</string>
+    <string name="brink_p15_au_bedtime_not_now">Ọbụghị ugbu a</string>
+    <string name="brink_p15_au_folder_restore">Weghachite</string>
+    <string name="brink_p15_ex_walk_1_title">Nnọọ na Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Isi</string>
+    <string name="brink_p15_ex_walk_next">Nke ọzọ</string>
+    <string name="brink_p15_ex_walk_done">Malite ige ntị</string>
+    <string name="brink_p15_ex_walk_skip">Gafee</string>
+    <string name="brink_p15_ex_walk_page">Ibe %1$d n\'ime %2$d</string>
+    <string name="brink_p15_ex_tap_details">Nkọwa ihe omume</string>
+    <string name="brink_p15_ex_tap_play">Kpọọ</string>
+    <string name="brink_p15_ex_tap_download">Budata</string>
+    <string name="brink_p15_ex_compact">Kaadị ihe omume dị mkpụmkpụ</string>
+    <string name="brink_p15_ex_preview">Nhụchalụ</string>
+    <string name="brink_p15_ex_whats_new_unread">Ọhụrụ</string>
+    <string name="brink_p15_ex_topic_home">Ụlọ</string>
+    <string name="brink_p15_ex_topic_up_next">Na-esote</string>
+    <string name="brink_p15_ex_topic_library">Ọbá akwụkwọ</string>
+    <string name="brink_p15_ex_topic_search">Chọọ</string>
+    <string name="brink_p15_ex_search_settings">Ntọala</string>
+    <string name="brink_p15_un_expanded">Agbasara</string>
+    <string name="brink_p15_un_collapsed">Akpachiri</string>
+    <string name="brink_p15_un_like">Masị</string>
+    <string name="brink_settings_reminders">Ihe ncheta na-ege ntị</string>
+</resources>

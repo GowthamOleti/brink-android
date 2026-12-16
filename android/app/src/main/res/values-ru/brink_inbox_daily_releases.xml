@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Лимит «Входящих» в день</string>
+    <string name="brink_inbox_releases_per_day">%1$d в день</string>
+    <string name="brink_inbox_more_daily_releases">Ещё %1$d · %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Показывать меньше выпусков подкаста «%1$s»</string>
+</resources>

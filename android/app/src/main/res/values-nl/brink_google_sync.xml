@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink kon je bibliotheekkoppeling niet controleren. Probeer het opnieuw wanneer je online bent.</string>
     <string name="brink_link_disconnect">Bibliotheekkoppeling verbreken</string>
     <string name="brink_link_disconnect_detail">Android en iPhone delen geen wijzigingen meer. Je opgeslagen bibliotheken en back-ups blijven beschikbaar.</string>
-    <string name="brink_link_apple_account">Apple Account</string>
     <string name="brink_link_apple_signed_in">Ingelogd met Apple</string>
-    <string name="brink_link_checking_apple">Aanmelding met Apple controleren…</string>
     <string name="brink_link_verify_apple">Aanmelding met Apple controleren</string>
 </resources>

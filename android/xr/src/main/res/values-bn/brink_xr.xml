@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_xr_enter_full_space">পূর্ণ স্থান লিখুন</string>
+    <string name="brink_xr_enter_home_space">হোম স্পেস-এ ফেরত যান</string>
+</resources>

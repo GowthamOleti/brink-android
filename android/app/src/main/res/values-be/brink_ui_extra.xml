@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Архіваваць усе праслуханыя эпізоды ў захаваным каталогу «%1$s». Аўтаномныя копіі і элементы чаргі, што чакаюць, будуць выдалены. Бягучы эпізод, упадабанае, закладкі і гісторыя праслухоўвання застануцца.</string>
     <string name="brink_ui_archive_selected_d70bea">Архіваваць выбранае</string>
     <string name="brink_ui_archived_eddc81">У архіве</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Калі ліміт дасягнуты, «Прайграць наступным» можа замяніць выпуск «Прайграць пазней» з таго ж абнаўлення. Эпізоды, што ўжо ў чарзе «Далей», застаюцца ў ёй.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Пры дасягненні ліміту «Прайграць наступным» можа замяніць выпуск «Прайграць апошнім» з таго ж абнаўлення. Эпізоды, што ўжо ў «Далей», застаюцца ў чарзе.</string>
     <string name="brink_ui_audio_and_video_0b7345">Аўдыё і відэа</string>
     <string name="brink_ui_audio_only_bdba76">Толькі аўдыё</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Аўтаматычныя загрузкі выключаны ў раздзеле «Налады» → «Загрузкі»; уключыце іх, каб гэта працавала.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Налады аўтаматычнай чаргі недаступныя, пакуль бібліятэка загружаецца або аднаўляецца.</string>
     <string name="brink_ui_available_offline_3e5798">Даступна без сеткі</string>
-    <string name="brink_ui_best_day_16161d">Лепшы дзень: %1$s</string>
     <string name="brink_ui_black_b406fb">Чорны</string>
     <string name="brink_ui_bookmark_441da1">Закладка</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Дадаць закладку на бягучую пазіцыю</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Культура і мастацтва</string>
     <string name="brink_ui_current_folder_5aeab2">Бягучая папка</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Змяніць хуткасць прайгравання</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Праслухоўванне па днях за апошнія 30 дзён</string>
     <string name="brink_ui_dark_ae1ef0">Цёмная</string>
     <string name="brink_ui_date_followed_462d1d">Дата падпіскі</string>
     <string name="brink_ui_days_listened_817604">Дзён з праслухоўваннем</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Схаваныя шоу</string>
     <string name="brink_ui_hide_transcript_53025e">Схаваць расшыфроўку</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ідэі і інтэрв’ю</string>
-    <string name="brink_ui_in_total_9fdc22">Усяго: %1$s</string>
     <string name="brink_ui_in_up_next_102205">У чарзе «Далей»</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">У чарзе «Далей». Прыбраць з чаргі «Далей»</string>
-    <string name="brink_ui_inactive_episodes_010081">Неактыўныя эпізоды</string>
     <string name="brink_ui_inbox_options_2cfaa5">Параметры «Уваходных»</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Уключае ўсе адсочваныя шоу</string>
     <string name="brink_ui_intro_and_outro_32444e">Уступ і канцоўка</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Прайграванне спынена · націсніце «Прайграць», каб паўтарыць</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Праслуханыя эпізоды знаходзяцца ў раздзеле «Завершаныя».</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Праслуханыя эпізоды знаходзяцца ў раздзеле «Завершаныя», архіўныя — у раздзеле «У архіве».</string>
-    <string name="brink_ui_played_episodes_fcf595">Праслуханыя эпізоды</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Прайгравальнік і міні-прайгравальнік</string>
     <string name="brink_ui_playing_298c39">Прайграецца</string>
     <string name="brink_ui_playing_now_885700">Іграе зараз</string>
@@ -359,12 +354,6 @@
         <item quantity="many">Перад раздзелам 1 · %1$d раздзелаў</item>
         <item quantity="other">Перад раздзелам 1 · %1$d раздзела</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Дзён з праслухоўваннем: %1$d · лепшы дзень: %2$s</item>
-        <item quantity="few">Дзён з праслухоўваннем: %1$d · лепшы дзень: %2$s</item>
-        <item quantity="many">Дзён з праслухоўваннем: %1$d · лепшы дзень: %2$s</item>
-        <item quantity="other">Дзён з праслухоўваннем: %1$d · лепшы дзень: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Выдаліць %1$d загрузку · %2$s</item>
         <item quantity="few">Выдаліць %1$d загрузкі · %2$s</item>
@@ -424,12 +413,6 @@
         <item quantity="few">Захаваць %1$d найноўшыя непраслуханыя эпізоды «%2$s» для праслухоўвання без сеткі. Загрузкі выконваюць налады мабільнага інтэрнэту.</item>
         <item quantity="many">Захаваць %1$d найноўшых непраслуханых эпізодаў «%2$s» для праслухоўвання без сеткі. Загрузкі выконваюць налады мабільнага інтэрнэту.</item>
         <item quantity="other">Захаваць %1$d найноўшага непраслуханага эпізоду «%2$s» для праслухоўвання без сеткі. Загрузкі выконваюць налады мабільнага інтэрнэту.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Абраць першыя: %1$d</item>
-        <item quantity="few">Абраць першыя: %1$d</item>
-        <item quantity="many">Абраць першыя: %1$d</item>
-        <item quantity="other">Абраць першыя: %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Паказаны першыя %1$d з %2$d эпізоду.</item>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Dzienny limit Skrzynki</string>
+    <string name="brink_inbox_releases_per_day">%1$d dziennie</string>
+    <string name="brink_inbox_more_daily_releases">Jeszcze %1$d z %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Pokaż mniej wydań z %1$s</string>
+</resources>

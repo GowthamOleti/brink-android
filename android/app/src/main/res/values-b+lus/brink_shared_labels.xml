@@ -1,0 +1,22 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Episode thar alert a awm</string>
+    <string name="brink_p15_au_alerts">Episode thar alert a awm</string>
+    <string name="brink_p15_au_links_title">Episode limit leh link te</string>
+    <string name="brink_p15_au_bedtime_not_now">Tunah lo</string>
+    <string name="brink_p15_au_folder_restore">Siamtha</string>
+    <string name="brink_p15_ex_walk_1_title">Brink ah hian kan lo lawm a che.</string>
+    <string name="brink_p15_ex_walk_3_title">Bung hrang hrang</string>
+    <string name="brink_p15_ex_walk_next">A dawt</string>
+    <string name="brink_p15_ex_walk_done">Ngaithla tan rawh</string>
+    <string name="brink_p15_ex_walk_skip">Kalsan rawh</string>
+    <string name="brink_p15_ex_walk_page">Phek %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">Episode chungchang chipchiar takin</string>
+    <string name="brink_p15_ex_tap_download">Internet atanga thil lachhawng</string>
+    <string name="brink_p15_ex_compact">Episode card te tawi</string>
+    <string name="brink_p15_ex_preview">A hmasa ber atan</string>
+    <string name="brink_p15_ex_whats_new_unread">Thar</string>
+    <string name="brink_p15_ex_topic_search">Zawng</string>
+    <string name="brink_p15_un_expanded">Pharh a ni</string>
+    <string name="brink_p15_un_collapsed">Khuh a ni</string>
+    <string name="brink_settings_reminders">Ngaithla in hriat nawn tirna</string>
+</resources>

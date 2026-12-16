@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯟ ꯄꯦꯁꯦꯖ ꯑꯃꯥ ꯈꯜꯂꯨ꯫</string>
+    <string name="brink_use_passage">ꯈꯅꯕꯒꯤ ꯃꯑꯣꯡ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
+    <string name="brink_passage_missing">ꯕꯨꯀꯃꯥꯔꯛ ꯑꯁꯤꯒꯤ ꯃꯅꯥꯛꯇꯥ ꯃꯇꯝ ꯂꯦꯞꯂꯕꯥ ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯟ ꯂꯩꯇꯦ꯫ ꯑꯦꯄꯤꯁꯣꯗ ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯟ ꯑꯗꯨ ꯍꯥꯡꯗꯣꯀꯎ ꯅꯠꯠꯔꯒꯥ ꯀꯣꯠ ꯑꯗꯨ ꯃꯦꯟꯌꯨꯑꯦꯜ ꯑꯣꯏꯅꯥ ꯑꯦꯟꯇꯔ ꯇꯧ꯫</string>
+    <string name="brink_metered_paused">ꯃꯤꯇꯔ ꯇꯧꯔꯕꯥ ꯗꯦꯇꯥꯗꯥ ꯄ꯭ꯂꯦꯕꯦꯛ ꯂꯦꯄꯈꯤ꯫</string>
+    <string name="brink_play_linked_clip">ꯀ꯭ꯂꯤꯞ ꯄ꯭ꯂꯦ ꯇꯧ · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ការជូនដំណឹងវគ្គថ្មី។</string>
+    <string name="brink_p15_au_alerts">ការជូនដំណឹងវគ្គថ្មី។</string>
+    <string name="brink_p15_au_links_title">ដែនកំណត់ភាគ និងតំណ</string>
+    <string name="brink_p15_au_bedtime_not_now">មិនមែនឥឡូវនេះទេ។</string>
+    <string name="brink_p15_au_folder_restore">ស្តារ</string>
+    <string name="brink_p15_ex_walk_1_title">សូមស្វាគមន៍មកកាន់ Brink</string>
+    <string name="brink_p15_ex_walk_3_title">ជំពូក</string>
+    <string name="brink_p15_ex_walk_next">បន្ទាប់</string>
+    <string name="brink_p15_ex_walk_done">ចាប់ផ្តើមស្តាប់</string>
+    <string name="brink_p15_ex_walk_skip">រំលង</string>
+    <string name="brink_p15_ex_walk_page">ទំព័រ %1$d នៃ %2$d</string>
+    <string name="brink_p15_ex_tap_details">ព័ត៌មានលម្អិតអំពីភាគ</string>
+    <string name="brink_p15_ex_tap_play">ចាក់</string>
+    <string name="brink_p15_ex_tap_download">ទាញយក</string>
+    <string name="brink_p15_ex_compact">កាតភាគបង្រួម</string>
+    <string name="brink_p15_ex_preview">មើលជាមុន</string>
+    <string name="brink_p15_ex_whats_new_unread">ថ្មី។</string>
+    <string name="brink_p15_ex_topic_home">ទំព័រដើម</string>
+    <string name="brink_p15_ex_topic_up_next">បន្ទាប់</string>
+    <string name="brink_p15_ex_topic_library">បណ្ណាល័យ</string>
+    <string name="brink_p15_ex_topic_search">ស្វែងរក</string>
+    <string name="brink_p15_ex_search_settings">ការកំណត់</string>
+    <string name="brink_p15_un_expanded">បានពង្រីក</string>
+    <string name="brink_p15_un_collapsed">បានបង្រួម</string>
+    <string name="brink_p15_un_like">ចូលចិត្ត</string>
+    <string name="brink_settings_reminders">ការរំលឹកការស្តាប់</string>
+</resources>

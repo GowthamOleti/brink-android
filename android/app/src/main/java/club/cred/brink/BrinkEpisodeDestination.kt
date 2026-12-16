@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -112,7 +111,8 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val statusColor = artworkTheme?.top.takeUnless { scrolled }
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
-            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false, detailPane = true) { dismiss ->
+            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false,
+                detailPane = true, paneTitle = episode?.title ?: pending?.row?.title) { dismiss ->
                 val latestDismiss by rememberUpdatedState(dismiss)
                 val canSwipeDown = episode != null || pending != null
                 Box(Modifier.fillMaxSize().pointerInput(id, listState, canSwipeDown, barBottomPx) {
@@ -240,7 +240,7 @@ private fun BrinkPendingEpisodePage(pending: BrinkPendingEpisode, listState: Laz
         row.durationMs.takeIf { it > 0 }?.let(::brinkDuration),
     ).joinToString(" · ")
     BoxWithConstraints(Modifier.brinkReadableWidth().clipToBounds()) {
-        val wide = brinkArtworkDetailCoverWidth(maxWidth, LocalConfiguration.current.screenHeightDp.dp, LocalDensity.current.fontScale) != null
+        val wide = brinkArtworkDetailCoverWidth(maxWidth, brinkWindowSizeDp().height.dp, LocalDensity.current.fontScale) != null
         val notes: @Composable () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                 if (pending.failed) {
@@ -292,6 +292,38 @@ private fun BrinkPendingEpisodePage(pending: BrinkPendingEpisode, listState: Laz
 }
 
 @Composable
+private fun BrinkLinkedClip(episode: Episode, start: Long, end: Long, connected: Boolean, model: BrinkViewModel) {
+    var preview by remember(episode.id, start, end) { mutableStateOf(BrinkClipPreviewState.Idle) }
+    var confirm by remember(episode.id, start, end) { mutableStateOf(false) }
+    fun playClip() = model.previewClip(episode, start, end) { preview = it }
+    DisposableEffect(episode.id, start, end) {
+        onDispose { if (preview.active) model.stopClipPreview() }
+    }
+    FilledTonalButton(onClick = {
+        when {
+            preview.active -> model.stopClipPreview()
+            model.shouldWarnBeforeStreaming(episode) -> confirm = true
+            else -> playClip()
+        }
+    }, enabled = connected || preview.active, shapes = ButtonDefaults.shapes(),
+        modifier = Modifier.padding(top = BrinkSpacing.space100)) {
+        Icon(if (preview.active) BrinkSymbols.Stop else BrinkSymbols.PlayArrow, null)
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(when (preview) {
+            BrinkClipPreviewState.Preparing -> stringResource(R.string.brink_clip_cancel_preview)
+            BrinkClipPreviewState.Playing -> stringResource(R.string.brink_clip_stop_preview)
+            else -> stringResource(R.string.brink_play_linked_clip, BrinkShareLinks.clock(start), BrinkShareLinks.clock(end))
+        })
+    }
+    if (preview == BrinkClipPreviewState.Failed) Text(stringResource(R.string.brink_clip_preview_failed))
+    if (confirm) BrinkAlertDialog(onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.brink_ui_stream_on_mobile_data_ffaa83)) },
+        text = { Text(stringResource(R.string.brink_label_isn_t_downloaded_streaming_uses_mobile_data, episode.title)) },
+        confirmButton = { TextButton(onClick = { confirm = false; playClip() }) { Text(stringResource(R.string.brink_ui_stream_1eec30)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+}
+
+@Composable
 private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: LazyListState, scrolled: Boolean,
     state: BrinkState, model: BrinkViewModel, dismiss: () -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit, handoffPosition: Long?) {
@@ -300,14 +332,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
     val openShow = { show(episode.showId); dismiss() }
     val startAt = { position: Long -> dismiss(); playAt(episode, position) }
     val feedback = LocalBrinkFeedback.current
+    // Up Next actions (Play next/last, Move, Remove) sit in the More menu's own group: BrinkEpisodePageActions.
     val shortcuts = brinkEpisodeShortcuts(episode, onShare = { model.shareEpisode(episode, null) },
-        onShareSheet = { shareSheet = true }, onBookmarks = { bookmarks = true }) +
-        // A queued episode offers Remove (it showed a greyed-out "Add to queue" with no way out); the playing one
-        // cannot be queued behind itself.
-        if (episode.id in state.queueSet) BrinkIconAction(BrinkSymbols.RemoveCircleOutline, "Remove from Up Next", state.connected) {
-            feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id)
-        } else BrinkIconAction(BrinkSymbols.PlaylistAdd, "Add to Up Next",
-            state.connected && state.current?.id != episode.id) { feedback(BrinkHaptic.Confirm); model.enqueue(episode) }
+        onShareSheet = { shareSheet = true }, onBookmarks = { bookmarks = true })
+    val credits = rememberBrinkEpisodeCredits(episode)
     val controls = buildList {
         val playing = state.current?.id == episode.id && state.playing
         add(BrinkIconAction(if (playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow,
@@ -347,9 +375,14 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
         }
     }
     BoxWithConstraints(Modifier.brinkReadableWidth().clipToBounds()) {
-        val wide = brinkArtworkDetailCoverWidth(maxWidth, LocalConfiguration.current.screenHeightDp.dp, LocalDensity.current.fontScale) != null
+        val wide = brinkArtworkDetailCoverWidth(maxWidth, brinkWindowSizeDp().height.dp, LocalDensity.current.fontScale) != null
         val notes: @Composable () -> Unit = {
-            BrinkShowNotes(episode) { position -> if (state.connected) startAt(position) }
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
+                // iPhone order: transcript excerpt, then credits, above the notes.
+                BrinkEpisodeTranscriptExcerpt(episode, state.connected, onSeek = { position -> if (state.connected) startAt(position) })
+                credits?.let { BrinkEpisodeCreditsSection(it) }
+                BrinkShowNotes(episode) { position -> if (state.connected) startAt(position) }
+            }
         }
         val topInset = LocalBrinkPageTopInset.current
         LazyColumn(Modifier.fillMaxSize().brinkProgressiveTopBlur(listState, topInset + EpisodeToolbarHeight),
@@ -361,9 +394,12 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                 BrinkArtworkDetailHeader(episode.artwork, artworkUrl, onArtworkClick = openShow, showPlaceholder = true,
                     wideAlignment = Alignment.Top) { modifier, sideBySide ->
                     Column(modifier) {
-                        BrinkEpisodeIdentity(episode, openShow)
-                        val start = handoffPosition ?: state.linkStart?.takeIf { it.first == episode.id }?.second
-                        start?.let {
+                        BrinkEpisodeIdentity(episode, openShow, credits?.persons.orEmpty())
+                        val link = state.linkStart?.takeIf { it.episodeId == episode.id && handoffPosition == null }
+                        val start = handoffPosition ?: link?.startMs
+                        if (link?.endMs != null && BrinkPublisherVideo.canDownload(episode)) {
+                            BrinkLinkedClip(episode, link.startMs, link.endMs, state.connected, model)
+                        } else start?.let {
                             FilledTonalButton(onClick = { startAt(start) }, enabled = state.connected, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.padding(top = BrinkSpacing.space100)) {
                                 Icon(BrinkSymbols.PlayArrow, null)
@@ -391,10 +427,17 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
 }
 
 @Composable
-private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit) {
+private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit, persons: List<BrinkPerson> = emptyList()) {
     val feedback = LocalBrinkFeedback.current
     val metadata = listOfNotNull(
-        episode.seasonNumber?.let { stringResource(R.string.brink_episode_season_number, it) },
+        when (episode.episodeType) {
+            BrinkFeedMetadata.TRAILER -> stringResource(R.string.brink_p15_trailer)
+            BrinkFeedMetadata.BONUS -> stringResource(R.string.brink_p15_bonus)
+            else -> null
+        },
+        // iPhone's compact "S2 E14"; a season alone keeps the spelled-out "Season 2".
+        if (episode.episodeNumber != null) brinkSeasonEpisodeLabel(episode.seasonNumber, episode.episodeNumber)
+            else episode.seasonNumber?.let { stringResource(R.string.brink_episode_season_number, it) },
         episode.date.takeIf { it.isNotBlank() },
         episode.durationSeconds.takeIf { it > 0 }?.let { brinkDuration(it * 1_000) },
     ).joinToString(" · ")
@@ -422,6 +465,7 @@ private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit) {
         if (metadata.isNotEmpty()) {
             Text(metadata, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (persons.isNotEmpty()) BrinkPersonStack(persons, hostsOnly = false)
     }
 }
 

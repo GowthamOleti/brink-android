@@ -26,9 +26,7 @@ internal object BrinkAudioCachePolicy {
     // ID and the canonical source revision both matter. URLs may contain private feed tokens;
     // cache keys contain only their digest rather than raw URLs. The validating
     // upstream reports the canonical URI so signed redirect URLs are not persisted.
-    fun key(spec: DataSpec): String = "audio-v1:" + MessageDigest.getInstance("SHA-256")
-        .digest("${spec.key.orEmpty()}\u0000${spec.uri}".toByteArray(Charsets.UTF_8))
-        .joinToString("") { "%02x".format(it) }
+    fun key(spec: DataSpec): String = "audio-v1:" + BrinkDigests.sha256Hex("${spec.key.orEmpty()}\u0000${spec.uri}")
 }
 
 /** One cache lock per process; construction and index reads happen only on Media3's loader. */
@@ -39,7 +37,7 @@ internal object BrinkAudioCache {
     @Synchronized private fun obtain(context: Context): Cache? {
         if (Looper.myLooper() == Looper.getMainLooper()) return null
         cache?.let { return it }
-        if (unavailable || context.cacheDir.usableSpace < BrinkAudioCachePolicy.FREE_SPACE_RESERVE) return null
+        if (unavailable || context.cacheDir.brinkFreeBytes() < BrinkAudioCachePolicy.FREE_SPACE_RESERVE) return null
         return try {
             val opened = SimpleCache(context.cacheDir.resolve("audio-stream-v1"),
                 LeastRecentlyUsedCacheEvictor(BrinkAudioCachePolicy.budget(BrinkDeviceProfile.from(context).constrained)),
@@ -49,6 +47,13 @@ internal object BrinkAudioCache {
             opened
         } catch (_: Exception) { unavailable = true; null }
     }
+    fun fullyCached(uri: Uri, customKey: String?): Boolean {
+        val storage = cache ?: return false
+        val key = BrinkAudioCachePolicy.key(DataSpec.Builder().setUri(uri).setKey(customKey).build())
+        val length = androidx.media3.datasource.cache.ContentMetadata.getContentLength(storage.getContentMetadata(key))
+        return length > 0 && storage.isCached(key, 0, length)
+    }
+
     /** Called by the service on IO so the cache index can open before a listener presses Play. */
     fun warm(context: Context) { runCatching { obtain(context.applicationContext) } }
     /** Bytes held by the temporary stream cache; call off the main thread. */
@@ -60,10 +65,18 @@ internal object BrinkAudioCache {
         for (key in cache.keys.toList()) try { cache.removeResource(key) } catch (_: Exception) { complete = false }
         return complete && cache.cacheSpace == 0L
     }
-    fun factory(context: Context, upstream: DataSource.Factory): DataSource.Factory {
+    fun factory(context: Context, upstream: DataSource.Factory, playback: Boolean = false): DataSource.Factory {
         val app = context.applicationContext
         return BrinkCachingDataSourceFactory(upstream, { obtain(app) },
-            { app.cacheDir.usableSpace >= BrinkAudioCachePolicy.FREE_SPACE_RESERVE })
+            { app.cacheDir.brinkFreeBytes() >= BrinkAudioCachePolicy.FREE_SPACE_RESERVE }, playback = playback)
+    }
+    /** Direct CacheDataSource for background CacheWriter prefetch; returns null if cache is unavailable. */
+    internal fun writerDataSource(context: Context, upstream: DataSource.Factory): CacheDataSource? {
+        val app = context.applicationContext
+        val storage = obtain(app) ?: return null
+        return brinkCacheDataSourceFactory(storage, upstream) {
+            app.cacheDir.brinkFreeBytes() >= BrinkAudioCachePolicy.FREE_SPACE_RESERVE
+        }.createDataSource() as? CacheDataSource
     }
 }
 
@@ -74,6 +87,7 @@ internal class BrinkCachingDataSourceFactory(
     private val cache: () -> Cache?,
     private val writable: () -> Boolean,
     private val cacheFactory: (Cache, DataSource.Factory, () -> Boolean) -> DataSource.Factory = ::brinkCacheDataSourceFactory,
+    private val playback: Boolean = false,
 ) : DataSource.Factory {
     override fun createDataSource(): DataSource = object : DataSource {
         private var delegate: DataSource? = null
@@ -93,13 +107,13 @@ internal class BrinkCachingDataSourceFactory(
             listeners.forEach(source::addTransferListener)
             val spec = if (storage == null) dataSpec else dataSpec.buildUpon()
                 .setFlags(dataSpec.flags or DataSpec.FLAG_ALLOW_CACHE_FRAGMENTATION).build()
-            return try { source.open(spec) } catch (failure: IOException) {
+            return try { source.open(spec).also { if (playback) BrinkTranscriptPlayback.opened(spec, storage) } } catch (failure: IOException) {
                 if (usingCache) bypassCacheAfterFailure = true
                 if (storage == null || generateSequence<Throwable>(failure) { it.cause }.none { it is Cache.CacheException }) throw failure
                 runCatching { source.close() }
                 val fallback = upstream.createDataSource()
                 delegate = fallback; usingCache = false; listeners.forEach(fallback::addTransferListener)
-                fallback.open(dataSpec)
+                fallback.open(dataSpec).also { if (playback) BrinkTranscriptPlayback.opened(dataSpec, null) }
             }
         }
         override fun read(buffer: ByteArray, offset: Int, length: Int): Int = try {
@@ -121,8 +135,12 @@ internal class BrinkCachingDataSourceFactory(
 internal class BrinkBestEffortCacheSink(private val delegate: DataSink, private val writable: () -> Boolean) : DataSink {
     private var active = false
     private var sinceCheck = 0
+    private var fragment: DataSpec? = null
+    private var written = 0L
     override fun open(dataSpec: DataSpec) {
         sinceCheck = 0
+        written = 0
+        fragment = dataSpec
         if (!runCatching(writable).getOrDefault(false)) return
         try { delegate.open(dataSpec); active = true } catch (_: Exception) { finish() }
     }
@@ -133,7 +151,16 @@ internal class BrinkBestEffortCacheSink(private val delegate: DataSink, private 
             sinceCheck = 0
             if (!runCatching(writable).getOrDefault(false)) { finish(); return }
         }
-        try { delegate.write(buffer, offset, length) } catch (_: Exception) { finish() }
+        try {
+            delegate.write(buffer, offset, length)
+            written += length
+            val spec = fragment ?: return
+            if (written != spec.length && BrinkTranscriptPlayback.shouldCommit(spec.key, spec.position, spec.position + written)) {
+                // Close just the cache file. Keep the upstream connection and Media3 hole lock.
+                finish()
+                open(spec.subrange(written))
+            }
+        } catch (_: Exception) { finish() }
     }
     private fun finish() { active = false; try { delegate.close() } catch (_: Exception) { } }
     override fun close() { if (active) finish() }

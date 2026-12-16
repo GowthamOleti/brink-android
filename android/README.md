@@ -13,6 +13,7 @@ Native Jetpack Compose app using the official Material 3 Expressive theme and co
 - Up Next with play-next, add-later, removal, and reordering.
 - Device-local follows, likes, played state, timestamp bookmarks with notes, editable playlists with ordering and playback, listening history, statistics, and resume positions.
 - Publisher transcripts (JSON, VTT, SRT, plain text), transcript search and seeking, inline and external JSON chapters.
+- Brink+ cloud transcripts use Brink Studio’s prepared catalog. Android checks SHA-256 digests against the download or contiguous Media3 cache fragments. For edited MP3s, frame locators identify candidate sections and verified sections follow the local playback clock. Unverified text remains readable without highlighting or seeking. Verification neither uploads audio nor fetches missing audio ranges.
 - Import subscriptions from OPML and audio from Android's file picker.
 - Portable library backup/restore with format, type, reference, and URL validation before changes. Audio bytes stay separate from the portable library file.
 - Google sign-in with automatic Drive recovery on a fresh phone, versioned backups, and opt-in backup of imported audio. Phone builds configured for Brink Google sync also synchronize the library between devices.
@@ -175,7 +176,7 @@ The repository can build an Android development APK; it should not yet be descri
 
 ## Build
 
-Install Android SDK Platform **37.1** and Build Tools **36.0.0**. The project uses Gradle **9.3.1**, AGP **9.1.1**, and Kotlin **2.4.21**. Set Android Studio's **Gradle JDK** or `JAVA_HOME` to JDK **21** (used for development). The wrapper also supports the installed Studio Java 25 runtime.
+Install Android SDK Platform **37.1** and Build Tools **36.0.0**. The project uses Gradle **9.9.4**, AGP **9.5.3**, and Kotlin **2.5.0**. Set Android Studio's **Gradle JDK** or `JAVA_HOME` to JDK **21** (used for development). The wrapper also supports the installed Studio Java 25 runtime.
 
 The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"` on this Mac. The old temporary JDK 21 path is incomplete and should not be used.
 
@@ -213,13 +214,32 @@ On Android 16 and later, Brink uses Jetpack AppFunctions `1.0.0` for on-device e
 
 An opt-in debug build with `-PbrinkPlatformProfiling=true` registers Android 17 memory anomaly, out-of-memory, and excessive CPU profiling triggers. Result paths appear under the `BrinkPlatformProfiling` log tag. Profiles stay on the device. Android 17 QPR2 per-process memory budgets require separate working-set measurements on entry-level hardware before choosing a release budget. Widget artwork is bounded, with a resource-icon fallback if the host rejects a bitmap update. [Android 17 memory changes](https://developer.android.com/about/versions/17/behavior-changes-all#app-memory-limits) · [App memory budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets)
 
+## Android Auto and Android Automotive OS
+
+Library → New episodes offers one recent unplayed episode per followed show from the last 14 days. Each page ranks a batch of up to 32 shows by release date. It uses local indexes and reads up to four previews per show. Parked Automotive settings also offer topic shortcuts in Add podcasts. In the car, a voice request that names both a show and an episode can pick that episode from the first 128 previews.
+
+Up Next separates the current episode from pending ones on hosts that show group titles. On hosts with browse actions, pending episodes offer Remove from Up Next and Play next. Removing an episode keeps its audio and listening progress.
+
+In Android Auto and Android Automotive OS, open Library → Continue listening. Brink sorts unfinished episodes by the last time you listened, even after you clear listening history. The current episode stays in Up Next. Where the host displays subtitles, known durations show time left using the playback speed when Adjust remaining time is enabled.
+
+## Wear OS
+
+Discover offers topic searches and the regional chart. Show pages display saved positions and can hide finished episodes on the current page.
+
+Sign in to the same Brink Google account on each device. Up Next → Across devices shows the shared queue in pages. Open a public episode to play it next, add it last or remove it. These edits work offline and upload after reconnecting. Drive permission is optional. Android Auto controls the phone, while Android Automotive OS and TV use their own account sessions.
+
+On this watch prioritizes ready downloads. Queue actions on standalone downloads also update the account queue when signed in. Phone-only copies and private files stay local. Playback advances through offline downloads first. A stream can continue through the shared queue, while downloaded playback stops before a stream. Sleep timers still take priority. On your phone lets you control the paired phone queue or save copies on the watch.
+
+Wear OS Home offers one-tap Resume for the latest unfinished episode on the first page of watch history, excluding the current watch player. If none qualifies, Home offers the most recently added unfinished phone download that is ready and free of sync conflicts. The timestamp is the saved position. Playback uses the downloaded file when available and otherwise streams on the watch.
+
 ## Android TV and Google TV
 
 `:tv` builds Brink for Android TV and Google TV (`./gradlew :tv:assembleDebug`). It compiles the phone sources and runs the same `BrinkViewModel`, playback service and persistence, with its own Compose for TV screens in `tv/src/main/java/club/cred/brink/tv`. Pill tabs across the top lead to Home, Library, Up Next, Search and Settings, and focusing a tab opens it. Podcast, episode and player pages open over a tab, and Back returns to the card you left.
 
-- **Home:** the focused card's artwork fills the top of the screen behind its title. Below it are rows for Now playing, Continue listening, Up Next, new episodes from the last 14 days, and your podcasts. On first run it offers Google sign-in and popular podcasts.
-- **Up Next:** select an episode to open it. Long-press picks it up so Up and Down move it, and Select or Back puts it down.
-- **Player:** skip and play controls, a seek bar the D-pad skips along, speed, sleep timer and chapters. Video podcasts can play full screen, with controls that hide after five seconds.
+- **Home:** the focused card's artwork fills the top of the screen behind its title. Below it are rows for Now playing, Continue listening, Up Next, new episodes from the last 14 days, and your podcasts. On Continue listening, Up Next and New episodes, press Select for details or hold Select to play directly. On first run it offers Google sign-in and popular podcasts.
+- **Search and browsing:** choose a topic or enter a query, then switch between podcast and episode results. Show pages can filter for in-progress, liked, completed and archived episodes.
+- **Up Next:** use the play button to start a queued episode or select the row for details. Sort by date, remaining time or show, or shuffle. Long-press picks it up so Up and Down move it, and Select or Back puts it down.
+- **Player:** skip and play controls, a seek bar the D-pad skips along, speed and sleep timer menus, and a chapter list that opens at the current chapter. The timer can stop after a chapter or episode. Video podcasts can play full screen, with controls that hide after five seconds.
 - **Sync:** Settings signs in with Google through Credential Manager, using the same Web client ID (`brinkGoogleSyncClientId`) as the phone. Library sync and Drive restore then work as on the phone, including the replace-library prompt.
 - **Watch Next:** in-progress episodes go to the home screen's Watch Next row (`BrinkTvWatchNext`). Entries open the episode page with Resume focused and never start playback. A row you remove stays removed until you listen to that episode again. Google TV's Continue watching row officially supports only video entities through the Engage SDK, so whether podcast episodes appear there is up to the launcher.
 - **Voice:** `MEDIA_PLAY_FROM_SEARCH` ("play … on Brink") plays the best match and opens the player. `SEARCH` and the remote's search key open Search with the text filled in. `brink://episode` links open the episode page.
@@ -232,7 +252,7 @@ TV page text is English only. Shared messages, sync status and the restore promp
 
 The layout follows [Material's XR guidance](https://m3.material.io/foundations/xr/design/overview). In Full Space the app sits in a movable, resizable spatial panel that launches at 1024 × 720 dp. The navigation rail becomes a pill orbiter 24 dp outside the panel's start edge, with a 56 dp space toggle above it. The mini-player becomes a pill orbiter under the panel, so it never covers the page. In Home Space Brink is a window beside other apps, and the same rail stays inline with the toggle back to Full Space. App state survives each switch. Shared code sees this only through `LocalBrinkSpatialChrome`, which is null on every other build, and `brinkWindowHost`, which is a pass-through outside `:xr`.
 
-It uses Jetpack XR Compose `1.0.0-rc01` with SceneCore pinned to `1.0.0`, because SceneCore rc01 leaks. Material's XR components (`androidx.xr.compose.material3`) need AGP 9.3.1, so the rail and toggle reuse their tokens until AGP is upgraded. The XR build has no paywall, widgets, Tasker plugin, Wear bridge, App Functions or Cast. The space toggle's labels are English only. [Jetpack Compose for XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose)
+It uses Jetpack XR Compose `1.0.0-rc01` with SceneCore pinned to `1.0.0`, because SceneCore rc01 leaks. The rail and toggle reuse Material XR tokens. The XR build has no paywall, widgets, Tasker plugin, Wear bridge, App Functions or Cast. The space toggle has localized screen reader labels. [Jetpack Compose for XR](https://developer.android.com/develop/xr/jetpack-xr-sdk/ui-compose)
 
 ## Continuous integration
 

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Bland alltid Neste er på. Neste episode velges tilfeldig.</string>
+    <string name="brink_p12_after_up_next_list">Etter Neste: fortsett listen du startet</string>
+    <string name="brink_p12_after_up_next_show">Etter Neste: spill automatisk fra denne podcasten hvis mulig</string>
+    <string name="brink_p12_after_up_next_stops">Etter Neste: avspillingen stopper</string>
+    <string name="brink_p12_up_next_settings">Innstillinger for Neste</string>
+    <string name="brink_p12_shuffle_order_once">Bland rekkefølgen én gang</string>
+    <string name="brink_p12_auto_added">Lagt til automatisk</string>
+    <string name="brink_p12_manually_queued">Satt i kø manuelt</string>
+    <string name="brink_p12_not_downloaded">Ikke lastet ned</string>
+    <string name="brink_p12_playlist_save_limit">Lagre opptil 1000 episoder i en spilleliste.</string>
+    <string name="brink_p12_unliked">Ikke lenger likt</string>
+    <string name="brink_p12_manage_playlists">Administrer spillelister</string>
+    <string name="brink_p12_manage_playlists_hint">Trykk på en spilleliste for å legge til denne episoden. Trykk på en avkrysset spilleliste for å fjerne den.</string>
+    <string name="brink_p12_removed_from_playlist">Fjernet fra %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Ingen endringer lagret. Sjekk at episoden er tilgjengelig og at spillelisten har plass.</string>
+    <string name="brink_p12_playlist_play_title">Hvordan skal denne spillelisten spilles av?</string>
+    <string name="brink_p12_playlist_play_body">Spill av neste og Spill av sist legger bare til manglende episoder og beholder den nåværende køen. Erstatt starter avspillingen nå og fjerner %1$s. Den forrige køen lagres i historikken for Neste.</string>
+    <string name="brink_p12_replace_and_play">Erstatt Neste og spill av</string>
+    <string name="brink_p12_playlist_type">Type spilleliste</string>
+    <string name="brink_p12_playlist_type_manual">Manuell</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Velg en regel for å legge til samsvarende episoder automatisk.</string>
+    <string name="brink_p12_smart_footer">Samsvarende episoder vises automatisk.</string>
+    <string name="brink_p12_manual_footer">Velg episoder selv fra menyen til en hvilken som helst episode.</string>
+    <string name="brink_p12_create_smart_playlist">Opprett smart spilleliste</string>
+    <string name="brink_p12_filters_daily_limit">Filtre og daglig grense</string>
+    <string name="brink_p12_custom_filters_daily_limit">Egendefinerte filtre og daglig grense</string>
+    <string name="brink_p12_auto_add_front">Nye episoder legges først i Neste.</string>
+    <string name="brink_p12_auto_add_end">Nye episoder legges sist i Neste.</string>
+    <string name="brink_p12_auto_add_starts_newest">Når du slår på dette, starter det med den nyeste tilgjengelige episoden og legger deretter til fremtidige utgivelser.</string>
+    <string name="brink_p12_episode_filters">Episodefiltre</string>
+    <string name="brink_p12_any_length">Alle lengder</string>
+    <string name="brink_p12_unknown_length_passes">Episoder med ukjent lengde slipper gjennom lengdefiltrene.</string>
+    <string name="brink_p12_minimum_length">Minste lengde</string>
+    <string name="brink_p12_maximum_length">Største lengde</string>
+    <string name="brink_p12_episode_title">Episodetittel</string>
+    <string name="brink_p12_title_includes">Tittelen inneholder</string>
+    <string name="brink_p12_title_excludes">Tittelen inneholder ikke</string>
+    <string name="brink_p12_any_of_these_words">Et av disse ordene</string>
+    <string name="brink_p12_none_of_these_words">Ingen av disse ordene</string>
+    <string name="brink_p12_daily_queue_limit">Daglig køgrense</string>
+    <string name="brink_p12_daily_limit_footer">Teller automatiske tillegg fra denne podcasten på denne enheten. Å spille av eller fjerne en episode frigjør ikke en plass. Tilbakestilles ved midnatt.</string>
+    <string name="brink_p12_filters_future_only">Endringer gjelder fremtidige utgivelser. Episoder som allerede er hoppet over, legges ikke til igjen.</string>
+    <string name="brink_p12_reset_filters">Tilbakestill filtre</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d per dag</item>
+        <item quantity="other">%d per dag</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Lastet ned automatisk</string>
+    <string name="brink_p12_download_settings">Innstillinger for nedlasting</string>
+    <string name="brink_p12_library_search_catalog">Søk i podcastkatalogen med de samme ordene.</string>
+    <string name="brink_p12_search_all_podcasts">Søk i alle podcaster</string>
+    <string name="brink_p12_search_your_library">Søk i biblioteket ditt</string>
+    <string name="brink_p12_following_status">Følger. %1$s</string>
+    <string name="brink_p12_alerts_on">Varsler om nye episoder er på.</string>
+    <string name="brink_p12_alerts_off">Varsler om nye episoder er av.</string>
+    <string name="brink_p12_alerts_allow">Tillat varsler for å få beskjed om nye episoder.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Søvntimer satt til %d minutt</item>
+        <item quantity="other">Søvntimer satt til %d minutter</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Søvntimer satt til slutten av denne episoden</item>
+        <item quantity="other">Søvntimer satt til slutten av %d episoder</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Søvntimer satt til slutten av dette kapittelet</item>
+        <item quantity="other">Søvntimer satt til slutten av %d kapitler</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Søvntimer forlenget med %d minutt</item>
+        <item quantity="other">Søvntimer forlenget med %d minutter</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Søvntimer av</string>
+    <string name="brink_p12_now_playing_label">Spilles nå: %1$s, fra %2$s</string>
+    <string name="brink_p12_open_full_player">åpne hele spilleren</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Flyttet til posisjon %1$d av %2$d</item>
+        <item quantity="other">Flyttet til posisjon %1$d av %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">fra YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks antall episoder i Neste</string>
+    <string name="brink_podcast_settings_archive_help">Arkiver inaktive teller tiden siden en episode sist ble spilt av, lastet ned eller skannet. Behold nyeste arkiverer eldre episoder utover det antallet, men beholder gjeldende episode, Neste og bokmerker.</string>
+    <string name="brink_p12_sleep_set_this_episode">Søvntimer satt til slutten av denne episoden</string>
+    <string name="brink_p12_sleep_set_this_chapter">Søvntimer satt til slutten av dette kapittelet</string>
+</resources>

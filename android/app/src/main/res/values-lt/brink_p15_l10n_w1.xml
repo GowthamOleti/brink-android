@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Paleidimas</string>
+    <string name="brink_p15_open_brink_to">Atidaryti Brink puslapyje</string>
+    <string name="brink_p15_open_brink_to_help">Pasirink, kurį puslapį matysi pirmą, kai atsidaro Brink.</string>
+    <string name="brink_p15_page_inbox">Gautieji</string>
+    <string name="brink_p15_page_library">Biblioteka</string>
+    <string name="brink_p15_page_search">Paieška</string>
+    <string name="brink_p15_inbox_search">Ieškok naujuose epizoduose</string>
+    <string name="brink_p15_inbox_no_matches">Atitikmenų nėra</string>
+    <string name="brink_p15_inbox_no_matches_body">Pabandyk kitą pavadinimą, laidą ar frazę iš epizodo aprašymo.</string>
+    <string name="brink_p15_inbox_caught_up">Viską peržiūrėjai</string>
+    <string name="brink_p15_inbox_caught_up_body">Epizodai, kuriuos įtrauki į eilę, perklausai iki galo ar archyvuoji, dingsta iš Gautųjų. Žiūrėk sąraše Toliau, Klausymo istorijoje arba Archyve.</string>
+    <string name="brink_p15_inbox_check_new">Tikrink, ar yra naujų epizodų</string>
+    <string name="brink_p15_inbox_heading_tip">Paliesk antraštę, kad sutrauktum arba išskleistum jos epizodus.</string>
+    <string name="brink_p15_pill_show_first">Perkelk į pradžią</string>
+    <string name="brink_p15_pill_open_here">Pradėk Gautuosius nuo šio filtro</string>
+    <string name="brink_p15_pill_hide">Slėpk filtrą</string>
+    <string name="brink_p15_group_collapsed">Sutraukta</string>
+    <string name="brink_p15_group_expanded">Išskleista</string>
+    <string name="brink_p15_group_by_genre">Pagal žanrą</string>
+    <string name="brink_p15_group_other">Kita</string>
+    <string name="brink_p15_episodes_per_show">Epizodų vienai laidai</string>
+    <string name="brink_p15_home_layout">Pradžios išdėstymas</string>
+    <string name="brink_p15_home_standard">Standartinis</string>
+    <string name="brink_p15_home_simple">Paprastas</string>
+    <string name="brink_p15_home_standard_help">Pradėk nuo karuselės ir pasirinktų Pradžios skilčių.</string>
+    <string name="brink_p15_home_simple_help">Pradėk nuo Tęsti klausymą ir savo Gautųjų.</string>
+    <string name="brink_p15_home_simple_inbox_help">Atidaryk iškart savo Gautuosius.</string>
+    <string name="brink_p15_expected_card">Laukiami epizodai</string>
+    <string name="brink_p15_expected_card_help">Kortelė, rodanti, kurių laidų epizodų laukiama šiandien. Visas tvarkaraštis lieka Gautųjų meniu.</string>
+    <string name="brink_p15_carousel_source">Rodyk karuselėje</string>
+    <string name="brink_p15_carousel_cards">Kortelės</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kortelė</item>
+        <item quantity="few">%d kortelės</item>
+        <item quantity="many">%d kortelės</item>
+        <item quantity="other">%d kortelių</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nauji epizodai</string>
+    <string name="brink_p15_carousel_starred">Iš tavo pažymėtų žvaigždute laidų</string>
+    <string name="brink_p15_carousel_new_help">Viskas, kas nauja iš laidų, kurias seki.</string>
+    <string name="brink_p15_carousel_up_next_help">Į eilę įtraukti epizodai leidimo tvarka.</string>
+    <string name="brink_p15_carousel_starred_help">Nauji epizodai iš laidų, kurių klausaisi daugiausia.</string>
+    <string name="brink_p15_carousel_empty_new">Šiuo metu nieko naujo</string>
+    <string name="brink_p15_carousel_empty_new_body">Sek laidą ir jos nauji epizodai atsiras čia, paruošti leisti.</string>
+    <string name="brink_p15_carousel_empty_up_next">Eilėje dar nieko nėra</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Įtrauk epizodą į eilę ir jis atsiras čia.</string>
+    <string name="brink_p15_carousel_empty_starred">Mėgstamiausių dar nėra</string>
+    <string name="brink_p15_carousel_empty_starred_body">Kurį laiką klausykis laidos ir jos nauji epizodai bus šios karuselės priekyje.</string>
+    <string name="brink_p15_carousel_show_new">Rodyk naujus epizodus</string>
+    <string name="brink_p15_auto_added_up_next">Automatiškai įtraukta į Toliau</string>
+    <string name="brink_p15_releases_stale">Leidimų informacija gali būti pasenusi</string>
+    <string name="brink_p15_releases_stale_body">Paskutinį kartą atnaujinta %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Pilnas braukimas kairėn</string>
+    <string name="brink_p15_show_limits">Laidų limitai</string>
+    <string name="brink_p15_show_limits_help">Nustatyk laidai atskirą epizodų per dieną skaičių.</string>
+    <string name="brink_p15_search_followed_shows">Ieškok sekamose laidose</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d laida turi savo limitą</item>
+        <item quantity="few">%d laidos turi savo limitą</item>
+        <item quantity="many">%d laidos turi savo limitą</item>
+        <item quantity="other">%d laidų turi savo limitą</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Pilnas braukimas atlieka kraštinį veiksmą. Braukimas dešinėn įtraukia epizodą į eilę; braukimas kairėn jį archyvuoja arba pažymi kaip grotą.</string>
+    <string name="brink_p15_your_schedule">Tavo tvarkaraštis</string>
+    <string name="brink_p15_good_morning">Labas rytas</string>
+    <string name="brink_p15_good_afternoon">Laba diena</string>
+    <string name="brink_p15_good_evening">Labas vakaras</string>
+    <string name="brink_p15_tomorrow">Rytoj</string>
+    <string name="brink_p15_next_hour">per kitą valandą</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">per kitą %d valandą</item>
+        <item quantity="few">per kitas %d valandas</item>
+        <item quantity="many">per kitas %d valandos</item>
+        <item quantity="other">per kitas %d valandų</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Šiandien išleidžiamas %1$d epizodas – %2$d jau pasirodė, o %3$d laukiama %4$s.</item>
+        <item quantity="few">Šiandien išleidžiami %1$d epizodai – %2$d jau pasirodė, o %3$d laukiama %4$s.</item>
+        <item quantity="many">Šiandien išleidžiama %1$d epizodo – %2$d jau pasirodė, o %3$d laukiama %4$s.</item>
+        <item quantity="other">Šiandien išleidžiama %1$d epizodų – %2$d jau pasirodė, o %3$d laukiama %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Šiandien išleidžiamas %1$d epizodas – %2$d jau pasirodė, o %3$d dar laukiama.</item>
+        <item quantity="few">Šiandien išleidžiami %1$d epizodai – %2$d jau pasirodė, o %3$d dar laukiama.</item>
+        <item quantity="many">Šiandien išleidžiama %1$d epizodo – %2$d jau pasirodė, o %3$d dar laukiama.</item>
+        <item quantity="other">Šiandien išleidžiama %1$d epizodų – %2$d jau pasirodė, o %3$d dar laukiama.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Šiandien laukiama %1$d epizodo – jis dar nepasirodė, laukiama %2$s.</item>
+        <item quantity="few">Šiandien laukiama %1$d epizodų – nė vienas dar nepasirodė, visų laukiama %2$s.</item>
+        <item quantity="many">Šiandien laukiama %1$d epizodo – nė vienas dar nepasirodė, visų laukiama %2$s.</item>
+        <item quantity="other">Šiandien laukiama %1$d epizodų – nė vienas dar nepasirodė, visų laukiama %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Šiandien laukiama %1$d epizodo – jis dar nepasirodė.</item>
+        <item quantity="few">Šiandien laukiama %1$d epizodų – nė vienas dar nepasirodė.</item>
+        <item quantity="many">Šiandien laukiama %1$d epizodo – nė vienas dar nepasirodė.</item>
+        <item quantity="other">Šiandien laukiama %1$d epizodų – nė vienas dar nepasirodė.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Šiandien lauktas %1$d epizodas jau pasirodė.</item>
+        <item quantity="few">Visi %1$d šiandien laukti epizodai jau pasirodė.</item>
+        <item quantity="many">Visi %1$d šiandien laukto epizodo jau pasirodė.</item>
+        <item quantity="other">Visi %1$d šiandien lauktų epizodų jau pasirodė.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Rytoj laukiama %1$d epizodo, apie %2$s.</item>
+        <item quantity="few">Rytoj laukiama %1$d epizodų, pradedant apie %2$s.</item>
+        <item quantity="many">Rytoj laukiama %1$d epizodo, pradedant apie %2$s.</item>
+        <item quantity="other">Rytoj laukiama %1$d epizodų, pradedant apie %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Rytoj laukiama %1$d epizodo.</item>
+        <item quantity="few">Rytoj laukiama %1$d epizodų.</item>
+        <item quantity="many">Rytoj laukiama %1$d epizodo.</item>
+        <item quantity="other">Rytoj laukiama %1$d epizodų.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: laukiama %1$d epizodo, apie %3$s.</item>
+        <item quantity="few">%2$s: laukiama %1$d epizodų, pradedant apie %3$s.</item>
+        <item quantity="many">%2$s: laukiama %1$d epizodo, pradedant apie %3$s.</item>
+        <item quantity="other">%2$s: laukiama %1$d epizodų, pradedant apie %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: laukiama %1$d epizodo.</item>
+        <item quantity="few">%2$s: laukiama %1$d epizodų.</item>
+        <item quantity="many">%2$s: laukiama %1$d epizodo.</item>
+        <item quantity="other">%2$s: laukiama %1$d epizodų.</item>
+    </plurals>
+    <string name="brink_p15_now">Dabar · %1$s</string>
+    <string name="brink_p15_delayed">Vėluoja</string>
+    <string name="brink_p15_new_daily">Nauji epizodai kasdien</string>
+    <string name="brink_p15_usually_drops">Paprastai pasirodo: %1$s</string>
+    <string name="brink_p15_surprise_drop">Netikėtas leidimas</string>
+    <string name="brink_p15_back_after">Grįžo po pertraukos: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ir %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d diena</item>
+        <item quantity="few">%d dienos</item>
+        <item quantity="many">%d dienos</item>
+        <item quantity="other">%d dienų</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mėnuo</item>
+        <item quantity="few">%d mėnesiai</item>
+        <item quantity="many">%d mėnesio</item>
+        <item quantity="other">%d mėnesių</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d metai</item>
+        <item quantity="few">%d metai</item>
+        <item quantity="many">%d metų</item>
+        <item quantity="other">%d metų</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nieko nelaukiama</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: nė viena tavo sekama laida šią dieną paprastai nepasirodo.</string>
+    <string name="brink_p15_cadence_daily">Kasdien</string>
+    <string name="brink_p15_cadence_every">Kas savaitę: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Kas savaitę</string>
+    <string name="brink_p15_cadence_biweekly">Kas dvi savaites</string>
+    <string name="brink_p15_cadence_monthly">Kas mėnesį</string>
+    <string name="brink_p15_cadence_occasional">Retkarčiais</string>
+    <string name="brink_p15_mark_as_played">Pažymėti kaip grotą</string>
+    <string name="brink_p15_mark_at_the_end">Pabaigoje</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Liko %d min.</item>
+        <item quantity="few">Liko %d min.</item>
+        <item quantity="many">Liko %d min.</item>
+        <item quantity="other">Liko %d min.</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Užbaigti, kai lieka %d minutė, kad pabaigos užsklandos nepaliktų epizodo nebaigto. Pauzė niekada neįskaičiuojama. Trumpesniems nei 10 minučių pakanka 90 %% perklausyto.</item>
+        <item quantity="few">Užbaigti, kai lieka %d minutės, kad pabaigos užsklandos nepaliktų epizodo nebaigto. Pauzė niekada neįskaičiuojama. Trumpesniems nei 10 minučių pakanka 90 %% perklausyto.</item>
+        <item quantity="many">Užbaigti, kai lieka %d minutės, kad pabaigos užsklandos nepaliktų epizodo nebaigto. Pauzė niekada neįskaičiuojama. Trumpesniems nei 10 minučių pakanka 90 %% perklausyto.</item>
+        <item quantity="other">Užbaigti, kai lieka %d minučių, kad pabaigos užsklandos nepaliktų epizodo nebaigto. Pauzė niekada neįskaičiuojama. Trumpesniems nei 10 minučių pakanka 90 %% perklausyto.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Užbaigti tik pačioje pabaigoje.</string>
+    <string name="brink_p15_rewind_on_resume">Atsukti tęsiant</string>
+    <string name="brink_p15_rewind_on_resume_help">Po pertraukos dar kartą paleisti šiek tiek garso, kad prisimintum kontekstą.</string>
+    <string name="brink_p15_rewind_amounts_footer">Kiek pakartojama, priklauso nuo to, kiek ilgai buvo pristabdyta.</string>
+    <string name="brink_p15_rewind_right_away">Iškart</string>
+    <string name="brink_p15_rewind_after_30_minutes">Po 30 minučių</string>
+    <string name="brink_p15_rewind_more_than_a_day">Daugiau nei 24 valandos</string>
+    <string name="brink_p15_rewind_none">Nėra</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekundė</item>
+        <item quantity="few">%d sekundės</item>
+        <item quantity="many">%d sekundės</item>
+        <item quantity="other">%d sekundžių</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minutė</item>
+        <item quantity="few">%d minutės</item>
+        <item quantity="many">%d minutės</item>
+        <item quantity="other">%d minučių</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Rodyti visą leistuvą, kai Brink pradedi naują epizodą.</string>
+    <string name="brink_p15_bookmarks">Žymelės</string>
+    <string name="brink_p15_one_tap_bookmark">Žymelė vienu palietimu</string>
+    <string name="brink_p15_one_tap_bookmark_help">Iškart išsaugoti žymelę, kai leistuve paliesi Žymelė. Palaikyk mygtuką, kad pridėtum pastabą.</string>
+    <string name="brink_p15_bookmark_chime">Žymelės garsas</string>
+    <string name="brink_p15_bookmark_chime_help">Groti trumpą garsą kaskart, kai išsaugoma žymelė.</string>
+    <string name="brink_p15_bookmark_saved">Žymelė išsaugota</string>
+    <string name="brink_p15_bookmark_with_note">Pridėk žymelę su pastaba</string>
+    <string name="brink_p15_download_upcoming">Atsisiųsk būsimus epizodus</string>
+    <string name="brink_p15_no_upcoming_downloads">Būsimų epizodų atsisiųsti nereikia.</string>
+    <string name="brink_p15_mark_up_next_played">Pažymėti Toliau kaip grotą</string>
+    <string name="brink_p15_mark_up_next_played_title">Pažymėti Toliau kaip grotą?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d laukiantis epizodas bus pažymėtas kaip grotas ir pašalintas iš Toliau. Tvarką gali atkurti iš Toliau istorijos.</item>
+        <item quantity="few">%d laukiantys epizodai bus pažymėti kaip groti ir pašalinti iš Toliau. Tvarką gali atkurti iš Toliau istorijos.</item>
+        <item quantity="many">%d laukiančio epizodo bus pažymėta kaip grota ir pašalinta iš Toliau. Tvarką gali atkurti iš Toliau istorijos.</item>
+        <item quantity="other">%d laukiančių epizodų bus pažymėta kaip grota ir pašalinta iš Toliau. Tvarką gali atkurti iš Toliau istorijos.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Pažymėti visus kaip grotus</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s greičiu</string>
+    <string name="brink_p15_history_search">Ieškok epizodų ir laidų</string>
+    <string name="brink_p15_history_all">Visi</string>
+    <string name="brink_p15_history_in_progress">Pradėta</string>
+    <string name="brink_p15_history_played">Grota</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Rikiuok</string>
+    <string name="brink_p15_history_sort_recent">Naujausi pirmiau</string>
+    <string name="brink_p15_history_sort_oldest">Seniausi pirmiau</string>
+    <string name="brink_p15_history_sort_show">Laidos pavadinimas</string>
+    <string name="brink_p15_history_sort_length">Epizodo trukmė</string>
+    <string name="brink_p15_history_this_week">Anksčiau šią savaitę</string>
+    <string name="brink_p15_history_this_month">Šį mėnesį</string>
+    <string name="brink_p15_history_percent_listened">Perklausyta %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Pradėtų epizodų nėra</string>
+    <string name="brink_p15_history_none_played">Grotų epizodų nėra</string>
+    <string name="brink_p15_history_show_all">Rodyk viską</string>
+    <string name="brink_p15_history_remove_selected">Pašalink iš istorijos</string>
+    <string name="brink_p15_history_remove_detail">Išsaugotos vietos, grojimo žymos ir klausymo statistika lieka.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Pašalinti %d epizodą iš istorijos?</item>
+        <item quantity="few">Pašalinti %d epizodus iš istorijos?</item>
+        <item quantity="many">Pašalinti %d epizodo iš istorijos?</item>
+        <item quantity="other">Pašalinti %d epizodų iš istorijos?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Pašalink %d epizodą</item>
+        <item quantity="few">Pašalink %d epizodus</item>
+        <item quantity="many">Pašalink %d epizodo</item>
+        <item quantity="other">Pašalink %d epizodų</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Naujausia veikla</string>
+    <string name="brink_p15_stats_share">Bendrink statistiką</string>
+    <string name="brink_p15_privacy_permissions">Brink leidimai Android nustatymuose</string>
+    <string name="brink_p15_privacy_permissions_detail">Pranešimai, saugykla ir kita prieiga</string>
+    <string name="brink_p15_privacy_how_title">Kaip Brink tvarko duomenis</string>
+    <string name="brink_p15_privacy_no_tracking">Jokio sekimo tarp programų</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink neseka tavęs kitų įmonių programose ar svetainėse.</string>
+</resources>

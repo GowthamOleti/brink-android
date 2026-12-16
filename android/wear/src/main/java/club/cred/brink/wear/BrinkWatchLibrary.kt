@@ -55,6 +55,21 @@ data class BrinkWatchEpisode(
     val resumeMs: Long get() = if (completed) 0 else positionMs.coerceAtLeast(0)
 }
 
+internal data class WatchResume(val id: String, val title: String, val position: Long, val replica: String?)
+
+/** Standalone progress comes from the synced catalog. Phone transfers have their own position and conflict state. */
+internal fun watchResume(recent: WatchContinue?, saved: List<BrinkWatchEpisode>, currentId: String?): WatchResume? {
+    if (recent != null && recent.episode.id != currentId) {
+        val episode = recent.episode
+        val file = saved.firstOrNull { it.id == episode.id && it.state == BrinkWatchDownloadState.Ready }
+        return WatchResume(episode.id, episode.title, recent.position.resumeMs, file?.replica)
+    }
+    return saved.lastOrNull {
+        it.id != currentId && !it.id.startsWith("resume:") && it.state == BrinkWatchDownloadState.Ready &&
+            it.syncStatus != BrinkPeerStatus.Conflict && it.resumeMs > 0 && (it.durationMs <= 0 || it.resumeMs < it.durationMs)
+    }?.let { WatchResume(it.id, it.title, it.resumeMs, it.replica) }
+}
+
 /** Hard limits sized for watches with a few GB of free storage and small RAM. */
 object BrinkWatchStoragePolicy {
     const val MAX_EPISODES = 5

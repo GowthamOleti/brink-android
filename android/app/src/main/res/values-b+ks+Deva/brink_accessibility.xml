@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">रसाई</string>
+    <string name="brink_a11y_high_contrast">कॉन्ट्रास्ट बडा़विव</string>
+    <string name="brink_a11y_high_contrast_help">लिखाय तॖ किनारॖ साफ हा़विव। नकल खा़तरॖ ज़्यादॖ कॉन्ट्रास्ट करिव।</string>
+    <string name="brink_a11y_bold_text">मोट अखर</string>
+    <string name="brink_a11y_bold_text_help">उनवान, लेबल तॖ मतन मोट हा़विव।</string>
+    <string name="brink_a11y_manual_transcript">नकल अथॖ सॖती स्क्रॉल करिव</string>
+    <string name="brink_a11y_manual_transcript_help">खुदकार स्क्रॉल खा़तरॖ “फॉलो प्लेबैक” च़ारिव।</string>
+    <string name="brink_a11y_extended_undo">वापस करनस खा़तरॖ ज़्यादॖ वख्त</string>
+    <string name="brink_a11y_extended_undo_help">“अनडू करिव” कम अज़ कम 30 सेकंडन ताम हा़विव।</string>
+    <string name="brink_a11y_system">Android · रसाई · सेटिंग्ज</string>
+    <string name="brink_a11y_system_help">अखरन हुंद साइज़, ज़ूम तॖ स्क्रीन रीडर</string>
+    <string name="brink_a11y_time">%2$s मंज़ॅ %1$s</string>
+</resources>

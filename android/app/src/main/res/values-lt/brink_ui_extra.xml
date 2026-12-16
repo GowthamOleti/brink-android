@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archyvuok kiekvieną atkurtą laidos „%1$s“ išsaugoto katalogo epizodą. Kopijos neprisijungus ir laukiantys eilės įrašai bus pašalinti. Dabartinis epizodas, patikę epizodai, žymelės ir klausymo istorija bus palikti.</string>
     <string name="brink_ui_archive_selected_d70bea">Archyvuok pasirinktus</string>
     <string name="brink_ui_archived_eddc81">Suarchyvuota</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pasiekus ribą, „Leisk toliau“ gali pakeisti „Leisk vėliau“ įrašą iš to paties atnaujinimo. Epizodai, kurie jau yra skiltyje Toliau, lieka eilėje.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pasiekus limitą „Leisk kitą“ gali pakeisti „Leisk paskutinį“ leidimą iš to paties atnaujinimo. Epizodai, jau esantys Toliau, lieka eilėje.</string>
     <string name="brink_ui_audio_and_video_0b7345">Garsas ir vaizdas</string>
     <string name="brink_ui_audio_only_bdba76">Tik garsas</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatiniai atsisiuntimai išjungti skiltyje Nustatymai → Atsisiuntimai; įjunk juos, kad tai veiktų.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automatinės eilės nustatymai nepasiekiami, kol biblioteka įkeliama arba atkuriama.</string>
     <string name="brink_ui_available_offline_3e5798">Pasiekiama neprisijungus</string>
-    <string name="brink_ui_best_day_16161d">Geriausia diena: %1$s</string>
     <string name="brink_ui_black_b406fb">Juoda</string>
     <string name="brink_ui_bookmark_441da1">Žymelė</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Pažymėti dabartinę vietą</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultūra ir menas</string>
     <string name="brink_ui_current_folder_5aeab2">Dabartinis aplankas</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Keisti atkūrimo greitį</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Kasdienis klausymas per pastarąsias 30 dienų</string>
     <string name="brink_ui_dark_ae1ef0">Tamsi</string>
     <string name="brink_ui_date_followed_462d1d">Sekimo data</string>
     <string name="brink_ui_days_listened_817604">Klausymo dienos</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Paslėptos laidos</string>
     <string name="brink_ui_hide_transcript_53025e">Slėpti transkripciją</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idėjos ir interviu</string>
-    <string name="brink_ui_in_total_9fdc22">Iš viso: %1$s</string>
     <string name="brink_ui_in_up_next_102205">Skiltyje Toliau</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Skiltyje Toliau. Pašalinti iš skilties Toliau</string>
-    <string name="brink_ui_inactive_episodes_010081">Neaktyvūs epizodai</string>
     <string name="brink_ui_inbox_options_2cfaa5">Gautųjų parinktys</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Apima visas sekamas laidas</string>
     <string name="brink_ui_intro_and_outro_32444e">Įžanga ir pabaiga</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Atkūrimas sustojo · bakstelėk leisti, kad bandytum dar kartą</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Atkurti epizodai yra skiltyje Baigta.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Atkurti epizodai yra skiltyje Baigta, suarchyvuoti – skiltyje Suarchyvuota.</string>
-    <string name="brink_ui_played_episodes_fcf595">Atkurti epizodai</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Leistuvas ir mini leistuvas</string>
     <string name="brink_ui_playing_298c39">Groja</string>
     <string name="brink_ui_playing_now_885700">Dabar groja</string>
@@ -359,12 +354,6 @@
         <item quantity="many">Prieš 1 skyrių · %1$d skyriaus</item>
         <item quantity="other">Prieš 1 skyrių · %1$d skyrių</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d klausymo diena · geriausia diena %2$s</item>
-        <item quantity="few">%1$d klausymo dienos · geriausia diena %2$s</item>
-        <item quantity="many">%1$d klausymo dienos · geriausia diena %2$s</item>
-        <item quantity="other">%1$d klausymo dienų · geriausia diena %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Ištrinti %1$d atsisiuntimą · %2$s</item>
         <item quantity="few">Ištrinti %1$d atsisiuntimus · %2$s</item>
@@ -424,12 +413,6 @@
         <item quantity="few">Išsaugoti %1$d naujausius neatkurtus laidos „%2$s“ epizodus klausymui neprisijungus. Atsisiuntimai laikosi tavo mobiliojo ryšio duomenų nustatymo.</item>
         <item quantity="many">Išsaugoti %1$d naujausio neatkurto laidos „%2$s“ epizodo klausymui neprisijungus. Atsisiuntimai laikosi tavo mobiliojo ryšio duomenų nustatymo.</item>
         <item quantity="other">Išsaugoti %1$d naujausių neatkurtų laidos „%2$s“ epizodų klausymui neprisijungus. Atsisiuntimai laikosi tavo mobiliojo ryšio duomenų nustatymo.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Pasirinkti pirmąjį %1$d</item>
-        <item quantity="few">Pasirinkti pirmuosius %1$d</item>
-        <item quantity="many">Pasirinkti pirmuosius %1$d</item>
-        <item quantity="other">Pasirinkti pirmuosius %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Rodomas pirmasis %1$d iš %2$d epizodo.</item>

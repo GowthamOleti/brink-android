@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink non è riuscita a verificare il collegamento della libreria. Riprova quando sei online.</string>
     <string name="brink_link_disconnect">Scollega la libreria</string>
     <string name="brink_link_disconnect_detail">Android e iPhone non condivideranno più le modifiche. Le librerie e i backup salvati restano disponibili.</string>
-    <string name="brink_link_apple_account">Apple Account</string>
     <string name="brink_link_apple_signed_in">Accesso effettuato con Apple</string>
-    <string name="brink_link_checking_apple">Verifica dell’accesso con Apple…</string>
     <string name="brink_link_verify_apple">Verifica l’accesso con Apple</string>
 </resources>

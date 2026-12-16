@@ -19,6 +19,11 @@ class BrinkAutoArtworkProvider : ContentProvider() {
     companion object {
         private val renderer = ThreadPoolExecutor(1, 2, 30, TimeUnit.SECONDS,
             ArrayBlockingQueue(32), { task -> Thread(task, "BrinkCarArtwork") }, ThreadPoolExecutor.AbortPolicy())
+        // Bounded 2 MB encoded PNG byte cache so Android Auto browsing doesn't re-compress on every scroll.
+        private val encodedCache = object : android.util.LruCache<String, ByteArray>(2 * 1024 * 1024) {
+            override fun sizeOf(key: String, value: ByteArray): Int = value.size.coerceAtLeast(1)
+        }
+        internal fun clearCache() { encodedCache.evictAll() }
         private fun authority(context: Context) = "${context.packageName}.auto.artwork"
         private fun uri(context: Context, kind: String, id: String): Uri {
             require(id.isNotBlank() && id.length <= 4096 && id.none(Char::isISOControl))
@@ -57,9 +62,18 @@ class BrinkAutoArtworkProvider : ContentProvider() {
                 try {
                     ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]).use { output ->
                         if (!BrinkStorage.restoring) {
-                            val image = if (target.show) BrinkSurfaceArtwork.loadShow(app, target.id, 256)
-                                else BrinkSurfaceArtwork.loadEpisode(app, target.id, 256)
-                            image?.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, output)
+                            val cacheKey = "${BrinkStorage.restoreEpoch()}:${target.show}:${target.id}"
+                            val bytes = encodedCache.get(cacheKey) ?: run {
+                                val image = if (target.show) BrinkSurfaceArtwork.loadShow(app, target.id, 256)
+                                    else BrinkSurfaceArtwork.loadEpisode(app, target.id, 256)
+                                image?.let {
+                                    val buffer = java.io.ByteArrayOutputStream(16 * 1024)
+                                    if (it.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, buffer)) {
+                                        buffer.toByteArray().also { encoded -> encodedCache.put(cacheKey, encoded) }
+                                    } else null
+                                }
+                            }
+                            if (bytes != null) output.write(bytes)
                         }
                     }
                 } catch (_: Exception) { /* Missing/cancelled artwork produces no private-data fallback. */ }

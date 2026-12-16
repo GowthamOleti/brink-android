@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">የግልባጭ ምንባብ ይምረጡ</string>
+    <string name="brink_use_passage">ምርጫን ተጠቀም</string>
+    <string name="brink_passage_missing">ከዚህ ዕልባት አጠገብ በጊዜ የተያዘ ጽሑፍ የለም። የትዕይንት ክፍል ግልባጭ ይክፈቱ ወይም ጥቅሱን በእጅ ያስገቡ።</string>
+    <string name="brink_metered_paused">በመለኪያ ውሂብ ላይ መልሶ ማጫወት ባለበት ቆሟል</string>
+    <string name="brink_play_linked_clip">ቅንጥብ አጫውት · %1$s–%2$s</string>
+</resources>

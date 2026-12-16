@@ -20,6 +20,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.IOException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 @RunWith(RobolectricTestRunner::class)
@@ -44,6 +49,91 @@ class BrinkAudioCacheTest {
             result.toByteArray()
         } finally { source.close() }
     }
+    @Test fun studioTimingUsesDownloadManagerContentDescriptor() {
+        val app = RuntimeEnvironment.getApplication()
+        val frames = StudioRecording.frames(22)
+        val file = folder.newFile().apply { writeBytes(StudioRecording.bytes(frames)) }
+        val uri = Uri.parse("content://test-downloads/42")
+        val provider = object : android.content.ContentProvider() {
+            override fun onCreate() = true
+            override fun getType(uri: Uri) = "audio/mpeg"
+            override fun insert(uri: Uri, values: android.content.ContentValues?) = null
+            override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = 0
+            override fun update(uri: Uri, values: android.content.ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0
+            override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, order: String?) = null
+            override fun openFile(uri: Uri, mode: String) =
+                android.os.ParcelFileDescriptor.open(file, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+        }
+        provider.attachInfo(app, android.content.pm.ProviderInfo().apply { authority = "test-downloads" })
+        org.robolectric.shadows.ShadowContentResolver.registerProviderInternal("test-downloads", provider)
+        val episode = Episode(id = "download", showId = "s", title = "t", showTitle = "s",
+            description = "", audio = spec().uri.toString(), durationSeconds = 4, date = "", artwork = 0)
+        val entry = BrinkStudioCache.Entry(listOf(TranscriptCue(100, 300, "verified")), StudioRecording.proof(frames))
+        BrinkTranscriptPlayback.opened(DataSpec.Builder().setUri(uri).setKey(episode.id).build(), null)
+        val result = runBlocking {
+            withTimeout(3000) { BrinkTranscriptPlayback.follow(app, episode, entry).first { it.isNotEmpty() } }
+        }
+        assertEquals(entry.words, result)
+    }
+
+    @Test fun studioTimingReadsOnlyPlaybackCache() {
+        val cache = cache()
+        try {
+            val frames = StudioRecording.frames(22)
+            val data = StudioRecording.bytes(frames)
+            val network = MemoryUpstream(data)
+            val source = BrinkCachingDataSourceFactory(network, { cache }, { true }, playback = true)
+            read(source, spec())
+            network.available = false
+            val episode = Episode(id = "same-episode", showId = "s", title = "t", showTitle = "s",
+                description = "", audio = spec().uri.toString(), durationSeconds = 4, date = "", artwork = 0)
+            val entry = BrinkStudioCache.Entry(listOf(TranscriptCue(100, 300, "verified")), StudioRecording.proof(frames))
+            val result = runBlocking {
+                withTimeout(5000) {
+                    BrinkTranscriptPlayback.follow(RuntimeEnvironment.getApplication(), episode, entry).first { it.isNotEmpty() }
+                }
+            }
+            assertEquals(entry.words, result)
+            assertEquals(1, network.opens)
+        } finally { cache.release() }
+    }
+
+    @Test fun studioTimingCanFollowCommittedPrefixBeforePlaybackCloses() {
+        val cache = cache()
+        val first = StudioRecording.frames(22)
+        val second = StudioRecording.frames(13)
+        val data = StudioRecording.bytes(first + second)
+        val network = MemoryUpstream(data)
+        val source = BrinkCachingDataSourceFactory(network, { cache }, { true }, playback = true).createDataSource()
+        try {
+            val request = spec()
+            source.open(request)
+            val episode = Episode(id = "same-episode", showId = "s", title = "t", showTitle = "s",
+                description = "", audio = request.uri.toString(), durationSeconds = 9, date = "", artwork = 0)
+            val entry = BrinkStudioCache.Entry(listOf(TranscriptCue(100, 300, "verified"), TranscriptCue(5000, 5500, "pending")),
+                StudioRecording.proof(first, second))
+            runBlocking {
+                withTimeout(5000) {
+                    val result = async {
+                        BrinkTranscriptPlayback.follow(RuntimeEnvironment.getApplication(), episode, entry).first { it.isNotEmpty() }
+                    }
+                    val key = BrinkAudioCachePolicy.key(request)
+                    while (!BrinkTranscriptPlayback.shouldCommit(key, 0, data.size.toLong())) delay(10)
+                    val bytes = ByteArray(data.size)
+                    var at = 0
+                    while (at < data.size / 2) at += source.read(bytes, at, data.size / 2 - at)
+                    assertEquals(listOf(entry.words.first(), TranscriptCue(0, 0, "pending")), result.await())
+                    while (at < data.size) at += source.read(bytes, at, data.size - at)
+                    assertArrayEquals(data, bytes)
+                }
+            }
+            source.close()
+            network.available = false
+            assertArrayEquals(data, read(BrinkCachingDataSourceFactory(network, { cache }, { true }), request))
+            assertEquals(1, network.opens)
+        } finally { source.close(); cache.release() }
+    }
+
     @Test fun replayAndSeekReusePersistedBytesWithoutUpstream() {
         val cache = cache()
         try {

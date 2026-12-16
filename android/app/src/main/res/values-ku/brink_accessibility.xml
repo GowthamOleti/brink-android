@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Gihîştin</string>
+    <string name="brink_a11y_high_contrast">Berevajî zêde bikin</string>
+    <string name="brink_a11y_high_contrast_help">Nivîsar û sînoran zelaltir bikin. Berevajî herî zêde ji bo transkriptan bikar bînin.</string>
+    <string name="brink_a11y_bold_text">Nivîsa stûr</string>
+    <string name="brink_a11y_bold_text_help">Ji bo sernav, etîket û nivîsê tîpên stûrtir bikar bînin.</string>
+    <string name="brink_a11y_manual_transcript">Destnivîsan bi destan bigerin</string>
+    <string name="brink_a11y_manual_transcript_help">Cihê xwe dema ku dixwînin biparêzin. Ji bo xerçîxîna otomatîk a dîsa, \"Playback bişopînin\" hilbijêrin.</string>
+    <string name="brink_a11y_extended_undo">Zêdetir dem ji bo betalkirinê</string>
+    <string name="brink_a11y_extended_undo_help">Xerçîxîna biparêzin ji bo herî kêm 30 saniye.</string>
+    <string name="brink_a11y_system">Şîrovekirina pêşxistina xwedanê ya Android</string>
+    <string name="brink_a11y_system_help">Mezinahiya nivîsê, mezinkirin, xwendevanên ekranê û mîhengên din eyar bikin.</string>
+    <string name="brink_a11y_time">%1$s ji %2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ਪਹੁੰਚਯੋਗਤਾ</string>
+    <string name="brink_a11y_high_contrast">ਕੰਟ੍ਰਾਸਟ ਵਧਾਓ</string>
+    <string name="brink_a11y_high_contrast_help">ਟੈਕਸਟ ਅਤੇ ਕਿਨਾਰਿਆਂ ਨੂੰ ਸਪਸ਼ਟ ਕਰੋ। ਟ੍ਰਾਂਸਕ੍ਰਿਪਟਾਂ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਕੰਟਰਾਸਟ ਦੀ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="brink_a11y_bold_text">ਮੋਟੇ ਅੱਖਰ</string>
+    <string name="brink_a11y_bold_text_help">ਸਿਰਲੇਖਾਂ, ਲੇਬਲਾਂ ਅਤੇ ਟੈਕਸਟ ਲਈ ਮੋਟੇ ਅੱਖਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="brink_a11y_manual_transcript">ਟ੍ਰਾਂਸਕ੍ਰਿਪਟਾਂ ਨੂੰ ਹੱਥੀਂ ਸਕ੍ਰੋਲ ਕਰੋ</string>
+    <string name="brink_a11y_manual_transcript_help">ਗਾਇਨ ਕਰਦੇ ਹੋਏ ਆਪਣਾ ਥਾਂ ਰੱਖੋ। ਆਪਣੇ ਆਪ ਸਕੱਲ ਕਰਨ ਲਈ \'ਪਲੇਬੈਕ ਦਾ ਅਨੁਸਰਣ ਕਰੋ\' ਨੂੰ ਚੁਣੋ।</string>
+    <string name="brink_a11y_extended_undo">ਅਨਡੂ ਕਰਨ ਲਈ ਹੋਰ ਸਮਾਂ</string>
+    <string name="brink_a11y_extended_undo_help">ਕਾਫ਼ੀ 30 ਸਕਿੰਟ ਤੱਕ \'ਕਾਫ਼ੀ\' ਰੱਖਣ।</string>
+    <string name="brink_a11y_system">ਆਂਡਰੋਇਡ ਪਹੁੰਚਯੋਗਤਾ ਸੈਟਿੰਗਾਂ</string>
+    <string name="brink_a11y_system_help">ਟੈਕਸਟ ਦਾ ਆਕਾਰ, ਵਿਸਤਾਰ, ਸਕ੍ਰੀਨ ਰੀਡਰ ਅਤੇ ਹੋਰ ਸੈਟਿੰਗਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ।</string>
+    <string name="brink_a11y_time">%2$s ਵਿੱਚੋਂ %1$s</string>
+</resources>

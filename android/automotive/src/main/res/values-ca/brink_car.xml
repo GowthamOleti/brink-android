@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">La sincronització de la biblioteca de Google no està disponible en aquesta compilació.</string>
+    <string name="brink_car_sync_description">Fes servir el mateix compte de Google que al teu telèfon per sincronitzar els teus podcasts, llistes de reproducció i el progrés d\'escolta.</string>
+    <string name="brink_car_opml_link">Enllaç HTTPS a un fitxer OPML</string>
+    <string name="brink_car_section_sync">Sincronització de la biblioteca</string>
+    <string name="brink_car_library_load_failed">No s\'ha pogut obrir la teva biblioteca. Tanca la configuració i torna-ho a provar.</string>
+    <string name="brink_car_search_no_results">Cap podcast coincideix amb \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cerca un podcast per seguir.</string>
+    <string name="brink_car_refresh_episodes">Actualitzar episodis</string>
+    <string name="brink_car_library_empty">Encara no segueixes cap podcast. Afegiu-ne alguns i, a continuació, navegueu-los des de la pantalla multimèdia.</string>
+    <string name="brink_car_speed">Velocitat</string>
+    <string name="brink_car_trim_silence_detail">Escurça les pauses en el discurs</string>
+    <string name="brink_car_volume_boost">Augment de volum</string>
+    <string name="brink_car_volume_boost_detail">Veus més fortes sobre el soroll de la carretera</string>
+    <string name="brink_car_show_played">Mostra els episodis reproduïts</string>
+    <string name="brink_car_show_played_detail">Incloeu els episodis reproduïts quan navegueu per un podcast</string>
+    <string name="brink_car_metered_downloads">Descarregar dades mòbils</string>
+    <string name="brink_car_metered_downloads_detail">Desactivat manté les baixades d\'episodis a la Wi-Fi</string>
+    <string name="brink_car_downloads_note">Els episodis baixats apareixen a Biblioteca → Baixades a la pantalla multimèdia i es reprodueixen sense connexió.</string>
+    <string name="brink_car_notices">Avisos</string>
+    <string name="brink_car_library_notices">%1$savisos</string>
+    <string name="brink_car_document_load_failed">No s\'ha pogut carregar aquest document.</string>
+    <string name="brink_car_about_version">Bord per a cotxes %1$s</string>
+    <string name="brink_car_about_guest">Escolteu com a convidat o connecteu el vostre compte de Google a la sincronització de la biblioteca.</string>
+    <string name="brink_car_open_source_licences">Llicències de codi obert</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archivar cada episòdi legit del catalòg gardat de %1$s. Las còpias fòra linha e las entradas en espèra de Seguent son levadas. L’episòdi en cors, los agradats, los marcapaginas e l’istoric d’escota son gardats.</string>
     <string name="brink_ui_archive_selected_d70bea">Archivar la seleccion</string>
     <string name="brink_ui_archived_eddc81">Archivat</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">A la limita, Legir pas aprèp pòt remplaçar una sortida de Legir mai tard de la meteissa actualizacion. Los episòdis ja dins Seguent demòran dins la fila.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al limit, Legir après pòt remplaçar una sortida Legir a la fin de la meteissa actualizacion. Los episòdis ja dins Seguent demòran dins la coa.</string>
     <string name="brink_ui_audio_and_video_0b7345">Àudio e vidèo</string>
     <string name="brink_ui_audio_only_bdba76">Sonque àudio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Los telecargaments automatics son desactivats dins Paramètres → Telecargaments ; activatz-los per que foncione.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Los paramètres de la fila automatica son pas disponibles pendent que la bibliotèca se carga o se restaura.</string>
     <string name="brink_ui_available_offline_3e5798">Disponible fòra linha</string>
-    <string name="brink_ui_best_day_16161d">Melhor jorn : %1$s</string>
     <string name="brink_ui_black_b406fb">Negre</string>
     <string name="brink_ui_bookmark_441da1">Marcapagina</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Apondre un marcapagina a la posicion actuala</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultura e arts</string>
     <string name="brink_ui_current_folder_5aeab2">Dorsièr actual</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cambiar la velocitat de lectura</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Escota quotidiana dels darrièrs 30 jorns</string>
     <string name="brink_ui_dark_ae1ef0">Escur</string>
     <string name="brink_ui_date_followed_462d1d">Data de seguiment</string>
     <string name="brink_ui_days_listened_817604">Jorns d’escota</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podcasts amagats</string>
     <string name="brink_ui_hide_transcript_53025e">Amagar la transcripcion</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideas e entrevistas</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s al total</string>
     <string name="brink_ui_in_up_next_102205">Dins Seguent</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Dins Seguent. Levar de Seguent</string>
-    <string name="brink_ui_inactive_episodes_010081">Episòdis inactius</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opcions de la bóstia d’entrada</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Inclutz totes los podcasts seguits</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro e outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Lectura arrestada · tocatz Legir per tornar ensajar</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Los episòdis legits son dins Acabats.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Los episòdis legits son dins Acabats, los archivats dins Archivats.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episòdis legits</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Lector e minilector</string>
     <string name="brink_ui_playing_298c39">Lectura en cors</string>
     <string name="brink_ui_playing_now_885700">Ara en lectura</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Abans lo capítol 1 · %1$d capítols</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d jorns d’escota · melhor jorn : %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Suprimir %1$d telecargaments · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Gardar los %1$d darrièrs episòdis pas legits de %2$s per l’escota fòra linha. Los telecargaments seguisson vòstre paramètre de donadas mobilas.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Seleccionar los %1$d primièrs</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">Afichatge dels %1$d primièrs episòdis sus %2$d.</item>

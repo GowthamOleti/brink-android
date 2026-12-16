@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Nnweta</string>
+    <string name="brink_a11y_high_contrast">Mụbaa ọdịiche</string>
+    <string name="brink_a11y_high_contrast_help">Mee ka ederede na oke dokwuo anya. Jiri ọdịiche kachasị maka ndebanye aha.</string>
+    <string name="brink_a11y_bold_text">Mkpụrụedemede gbara ọkpụrụkpụ</string>
+    <string name="brink_a11y_bold_text_help">Jiri mkpụrụedemede gbara ọkpụrụkpụ maka isiokwu, akara na ederede.</string>
+    <string name="brink_a11y_manual_transcript">Pịgharịa ederede na aka</string>
+    <string name="brink_a11y_manual_transcript_help">Họrọ “Soro ịkpọghachi” ka ọ malite ịpịgharị n’onwe ya ọzọ.</string>
+    <string name="brink_a11y_extended_undo">Oge ọzọ iji megharịa</string>
+    <string name="brink_a11y_extended_undo_help">Gosi “Weghachi” ruo opekata mpe sekọnd 30.</string>
+    <string name="brink_a11y_system">Android · Nnweta · Ntọala</string>
+    <string name="brink_a11y_system_help">Gbanwee nha ederede, mmụba, ndị na-agụ ihuenyo na ntọala ndị ọzọ.</string>
+    <string name="brink_a11y_time">%1$s n\'ime %2$s</string>
+</resources>

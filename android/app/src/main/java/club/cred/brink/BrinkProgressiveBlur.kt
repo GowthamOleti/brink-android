@@ -141,16 +141,16 @@ internal fun BrinkFloatingTopBarPage(
 
 /**
  * A fixed progressive blur behind the status bar for pages with no floating bar (the tab pages): content scrolling up
- * under the clock and icons softens, then is sharp again just below the bar. The spec never changes, so scrolling
+ * under the clock and icons softens, then is sharp again at the bottom of the bar. The spec never changes, so scrolling
  * does not rebuild the shader; constrained and older devices keep the tint alone.
  */
 @Composable
 internal fun Modifier.brinkStatusBarBlur(inset: Dp): Modifier {
     if (inset <= 0.dp || !brinkProgressiveBlurAvailable()) return this
-    val band = inset + BrinkSpacing.space300
+    // The layer includes tab headers, so the blur must end where their content begins.
     return blur {
-        if (size.height <= band) return@blur
-        val end = band / size.height
+        if (size.height <= inset) return@blur
+        val end = inset / size.height
         blurRadiusSpec = BlurRadiusSpec.verticalGradient(listOf(
             BlurStop(0f, BrinkStatusBarBlurRadius), BlurStop(end * .6f, BrinkStatusBarBlurRadius * .5f), BlurStop(end, 0.dp)))
     }

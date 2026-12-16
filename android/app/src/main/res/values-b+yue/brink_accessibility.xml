@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">無障礙</string>
+    <string name="brink_a11y_high_contrast">增加對比度</string>
+    <string name="brink_a11y_high_contrast_help">令文字同邊框更清晰。為轉錄文件使用最大對比度。</string>
+    <string name="brink_a11y_bold_text">粗體文字</string>
+    <string name="brink_a11y_bold_text_help">標題、標籤同文字用厚啲嘅字母。</string>
+    <string name="brink_a11y_manual_transcript">手動捲動成績單</string>
+    <string name="brink_a11y_manual_transcript_help">聆聽時保持位置。若要恢復自動滾動，請選取「跟住播放」。</string>
+    <string name="brink_a11y_extended_undo">有更多時間去復原</string>
+    <string name="brink_a11y_extended_undo_help">至少保留 30 秒可取消。</string>
+    <string name="brink_a11y_system">Android 無障礙設定</string>
+    <string name="brink_a11y_system_help">調整文字大小、放大倍率、螢幕閱讀器等設定。</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

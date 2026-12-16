@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">පිටපත් ඡේදය තෝරන්න</string>
+    <string name="brink_use_passage">තේරීම භාවිතා කරන්න</string>
+    <string name="brink_passage_missing">මෙම පිටු සලකුණ අසල කාලානුරූපී පිටපතක් නොමැත. කථාංග පිටපත විවෘත කරන්න හෝ උපුටා ගැනීම අතින් ඇතුල් කරන්න.</string>
+    <string name="brink_metered_paused">මනු දත්ත මත නැවත ධාවනය විරාම කරන ලදී</string>
+    <string name="brink_play_linked_clip">ක්ලිපය වාදනය කරන්න · %1$s–%2$s</string>
+</resources>

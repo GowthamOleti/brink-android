@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Pilia ang transcript passage</string>
+    <string name="brink_use_passage">Gamita ang pagpili</string>
+    <string name="brink_passage_missing">Walay gitakdang panahon nga transcript duol niining bookmark. Ablihi ang transcript sa episode o mano-mano ang pagsulod sa kinutlo.</string>
+    <string name="brink_metered_paused">Ang playback mihunong sa gisukod nga datos</string>
+    <string name="brink_play_linked_clip">I-play ang clip · %1$s–%2$s</string>
+</resources>

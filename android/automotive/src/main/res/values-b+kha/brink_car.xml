@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Ka google library sync kam don ha kane ka build.</string>
+    <string name="brink_car_sync_description">Pyndonkam ia kajuh ka google account kum ha ka phone jong phi ban sync ia ki podcast jong phi, ki playlist bad ka jingiaid shakhmat jong ka jingsngap.</string>
+    <string name="brink_car_opml_link">Ka jingpyniasoh HTTPS sha ka phail OPML</string>
+    <string name="brink_car_section_sync">Ka jingpyniadei ia ka laibrary</string>
+    <string name="brink_car_library_load_failed">Ka library jong ngi kam lah ban plie. Khang ia ki jingpynbeit bad pyrshang biang.</string>
+    <string name="brink_car_search_no_results">Ym don ki podcast kiba iadei bad \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Ka jingwad ia ka podcast ban bud.</string>
+    <string name="brink_car_refresh_episodes">Pynthymmai ia ki bynta</string>
+    <string name="brink_car_library_empty">Ngim pat bud ia kino kino ki podcast haduh mynta. Pyndap katto katne, nangta peit ia ki na ka screen jong ka media.</string>
+    <string name="brink_car_speed">Ka jingstet</string>
+    <string name="brink_car_trim_silence_detail">Ka pynlyngkot ia ki jingsangeh ha ka jingkren .</string>
+    <string name="brink_car_volume_boost">Ka jingpynkiew ia ka sur</string>
+    <string name="brink_car_volume_boost_detail">Ki sur kiba kham jem halor ka jingsawa surok</string>
+    <string name="brink_car_show_played">Pyni ia ki bynta ba la pyni</string>
+    <string name="brink_car_show_played_detail">Kynthup ia ki bynta ba la pyni haba peit ia ka podcast</string>
+    <string name="brink_car_metered_downloads">Download ha ka mobile data .</string>
+    <string name="brink_car_metered_downloads_detail">Ka jingpynlip ia ki bynta sha ka Wi-Fi</string>
+    <string name="brink_car_downloads_note">Ki bynta ba la pynrung ki paw hapoh ka Library → Ki jingpynrung ha ka screen jong ka media bad pyni ia ka khlem da pyniadei.</string>
+    <string name="brink_car_notices">Ki jingpynbna</string>
+    <string name="brink_car_library_notices">%1$s ki jingpynbna</string>
+    <string name="brink_car_document_load_failed">Ia kane ka kot ym lah ban load.</string>
+    <string name="brink_car_about_version">Brink na ka bynta ki kali %1$s</string>
+    <string name="brink_car_about_guest">Sngap kum u nongwan lane pyniasoh ia ka Google account jong phi ha ka Library sync.</string>
+    <string name="brink_car_open_source_licences">Ki laisen ba plie</string>
+</resources>

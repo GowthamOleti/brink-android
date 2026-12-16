@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">收件箱每日上限</string>
+    <string name="brink_inbox_releases_per_day">每天 %1$d 集</string>
+    <string name="brink_inbox_more_daily_releases">来自 %2$s 的另外 %1$d 集</string>
+    <string name="brink_inbox_fewer_daily_releases">减少显示 %1$s 的剧集</string>
+</resources>

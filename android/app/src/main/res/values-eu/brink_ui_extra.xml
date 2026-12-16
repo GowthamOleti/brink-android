@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Artxibatu %1$s saioaren katalogo gordeko entzundako atal guztiak. Lineaz kanpoko kopiak eta zain dauden ilara-sarrerak kentzen dira. Uneko atala, gustukoak, laster-markak eta entzute-historia mantentzen dira.</string>
     <string name="brink_ui_archive_selected_d70bea">Artxibatu hautatuak</string>
     <string name="brink_ui_archived_eddc81">Artxibatuta</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Mugan, Erreproduzitu hurrengoa aukerak Erreproduzitu geroago bidezko argitalpen bat ordezka dezake eguneratze berberean. Hurrengoa ilaran dauden atalak ilaran geratzen dira.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Mugara iristean, Erreproduzitu ondoren aukerak freskatze bereko Erreproduzitu azkenik argitalpen bat ordez dezake. Dagoeneko Hurrengoa zerrendan dauden atalak ilaran geratzen dira.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audioa eta bideoa</string>
     <string name="brink_ui_audio_only_bdba76">Audioa soilik</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Deskarga automatikoak desaktibatuta daude Ezarpenak → Deskargak atalean; aktibatu hau funtziona dezan.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Ilara automatikoaren ezarpenak ez daude erabilgarri liburutegia kargatzen edo berrezartzen ari den bitartean.</string>
     <string name="brink_ui_available_offline_3e5798">Lineaz kanpo erabilgarri</string>
-    <string name="brink_ui_best_day_16161d">Egunik onena: %1$s</string>
     <string name="brink_ui_black_b406fb">Beltza</string>
     <string name="brink_ui_bookmark_441da1">Laster-marka</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Laster-marka uneko posizioan</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura eta artea</string>
     <string name="brink_ui_current_folder_5aeab2">Uneko karpeta</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Aldatu erreprodukzio-abiadura</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Azken 30 egunetako eguneroko entzutea</string>
     <string name="brink_ui_dark_ae1ef0">Iluna</string>
     <string name="brink_ui_date_followed_462d1d">Jarraitze-data</string>
     <string name="brink_ui_days_listened_817604">Entzundako egunak</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Ezkutuko saioak</string>
     <string name="brink_ui_hide_transcript_53025e">Ezkutatu transkripzioa</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideiak eta elkarrizketak</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s guztira</string>
     <string name="brink_ui_in_up_next_102205">Hurrengoa ilaran</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Hurrengoa ilaran. Kendu Hurrengoa ilaratik</string>
-    <string name="brink_ui_inactive_episodes_010081">Atal inaktiboak</string>
     <string name="brink_ui_inbox_options_2cfaa5">Sarrera-ontziaren aukerak</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Jarraitzen dituzun saio guztiak barne</string>
     <string name="brink_ui_intro_and_outro_32444e">Sarrera eta amaiera</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Erreprodukzioa gelditu da · sakatu erreproduzitu berriro saiatzeko</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Entzundako atalak Amaituta atalean daude.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Entzundako atalak Amaituta atalean daude, artxibatuak Artxibatuta atalean.</string>
-    <string name="brink_ui_played_episodes_fcf595">Entzundako atalak</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Erreproduzigailua eta miniko erreproduzigailua</string>
     <string name="brink_ui_playing_298c39">Erreproduzitzen</string>
     <string name="brink_ui_playing_now_885700">Orain erreproduzitzen</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1. kapitulua baino lehen · %1$d kapitulu</item>
         <item quantity="other">1. kapitulua baino lehen · %1$d kapitulu</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d egun entzunda · egunik onena %2$s</item>
-        <item quantity="other">%1$d egun entzunda · egunik onena %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Ezabatu %1$d deskarga · %2$s</item>
         <item quantity="other">Ezabatu %1$d deskarga · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Gorde %2$s saioaren entzun gabeko azken %1$d atal lineaz kanpo entzuteko. Deskargek datu mugikorren ezarpena jarraitzen dute.</item>
         <item quantity="other">Gorde %2$s saioaren entzun gabeko azken %1$d atal lineaz kanpo entzuteko. Deskargek datu mugikorren ezarpena jarraitzen dute.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Hautatu lehenengo %1$d</item>
-        <item quantity="other">Hautatu lehenengo %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d ataletik lehenengo %1$d erakusten.</item>

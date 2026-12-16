@@ -31,7 +31,7 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
     val position = remember(episode.id, page, current) { if (current) live.value else 0L }
     val feedback = LocalBrinkFeedback.current
     BrinkPlaybackModalSheet(stringResource(when (page) { "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
-        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss,
+        "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss, headerIcon = BrinkSymbols.Share,
         // Back from the card, QR or clip page returns to the share options; it closed the whole sheet.
         onBack = { page = "menu" }.takeIf { page != "menu" }) { dismiss ->
         when (page) {
@@ -119,7 +119,7 @@ internal fun BrinkShareCardEditor(card: BrinkCardContent, sharing: Boolean,
         BrinkSettingsChoice(stringResource(R.string.brink_card_format), format, BrinkCardFormat.entries,
             BrinkCardFormat::label, !sharing) { format = it }
         OutlinedTextField(caption, { caption = it.take(120) }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.brink_ui_caption_optional_a56653)) }, singleLine = true)
+            label = { Text(stringResource(R.string.brink_ui_caption_optional_a56653)) }, singleLine = true, shape = brinkInputShape())
         Button(onClick = { feedback(BrinkHaptic.Confirm); onShare(format, selectedCaption, style) },
             enabled = !sharing, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.brink_ui_share_card_61f132))

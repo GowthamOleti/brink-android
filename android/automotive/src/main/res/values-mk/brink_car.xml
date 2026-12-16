@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизацијата на библиотеката на Google е недостапна во оваа верзија.</string>
+    <string name="brink_car_sync_description">Користете ја истата сметка на Google како и на телефонот за да ги синхронизирате објавите, плејлистите и напредокот во слушањето.</string>
+    <string name="brink_car_opml_link">HTTPS врска до датотека OPML</string>
+    <string name="brink_car_section_sync">Синхронизација на библиотеката</string>
+    <string name="brink_car_library_load_failed">Вашата библиотека не може да се отвори. Затворете ги поставките и обидете се повторно.</string>
+    <string name="brink_car_search_no_results">Нема поткасти кои се совпаѓаат со „%1$s“.</string>
+    <string name="brink_car_search_prompt">Пребарајте подкаст за следење.</string>
+    <string name="brink_car_refresh_episodes">Освежете ги епизодите</string>
+    <string name="brink_car_library_empty">Сè уште не следите поткасти. Додадете некои, а потоа прелистувајте ги од медиумскиот екран.</string>
+    <string name="brink_car_speed">Брзина</string>
+    <string name="brink_car_trim_silence_detail">Ги скратува паузите во говорот</string>
+    <string name="brink_car_volume_boost">Зголемување на јачината на звукот</string>
+    <string name="brink_car_volume_boost_detail">Погласни гласови над бучавата од патот</string>
+    <string name="brink_car_show_played">Прикажи репродуцирани епизоди</string>
+    <string name="brink_car_show_played_detail">Вклучете ги репродуцираните епизоди кога прелистувате подкаст</string>
+    <string name="brink_car_metered_downloads">Преземете на мобилни податоци</string>
+    <string name="brink_car_metered_downloads_detail">Исклучено ги задржува преземањата на епизодите на Wi-Fi</string>
+    <string name="brink_car_downloads_note">Преземените епизоди се појавуваат под Библиотека → Преземања на медиумскиот екран и се репродуцираат без врска.</string>
+    <string name="brink_car_notices">Известувања</string>
+    <string name="brink_car_library_notices">%1$s известувања</string>
+    <string name="brink_car_document_load_failed">Овој документ не можеше да се вчита.</string>
+    <string name="brink_car_about_version">Брег за автомобили %1$s</string>
+    <string name="brink_car_about_guest">Слушајте како гостин или поврзете ја вашата сметка на Google во синхронизација на библиотеката.</string>
+    <string name="brink_car_open_source_licences">Лиценци со отворен код</string>
+</resources>

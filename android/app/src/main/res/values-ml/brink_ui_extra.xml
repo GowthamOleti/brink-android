@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s-ന്റെ സംരക്ഷിത ശേഖരത്തിലെ പ്ലേ ചെയ്ത ഓരോ എപ്പിസോഡും ആർക്കൈവ് ചെയ്യും. ഓഫ്‌ലൈൻ പകർപ്പുകളും തീർപ്പാക്കാത്ത ക്യൂ എൻട്രികളും നീക്കം ചെയ്യും. നിലവിലെ എപ്പിസോഡ്, ലൈക്കുകൾ, ബുക്ക്മാർക്കുകൾ, കേൾവി ചരിത്രം എന്നിവ നിലനിർത്തും.</string>
     <string name="brink_ui_archive_selected_d70bea">തിരഞ്ഞെടുത്തവ ആർക്കൈവ് ചെയ്യുക</string>
     <string name="brink_ui_archived_eddc81">ആർക്കൈവ് ചെയ്തു</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">പരിധിയിൽ എത്തുമ്പോൾ, അതേ റിഫ്രഷിലെ “പിന്നീട് പ്ലേ ചെയ്യുക” എപ്പിസോഡിനു പകരം “അടുത്തത് പ്ലേ ചെയ്യുക” വരാം. അടുത്തത് ക്യൂവിൽ ഉള്ള എപ്പിസോഡുകൾ ക്യൂവിൽ തന്നെ തുടരും.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">പരിധിയെത്തുമ്പോൾ, ഇതേ റിഫ്രഷിലെ ഒരു അവസാനമായി പ്ലേ ചെയ്യുക റിലീസിനെ അടുത്തതായി പ്ലേ ചെയ്യുക മാറ്റിസ്ഥാപിച്ചേക്കാം. ഇതിനകം അടുത്തത് പട്ടികയിലുള്ള എപ്പിസോഡുകൾ ക്യൂവിൽ തന്നെ തുടരും.</string>
     <string name="brink_ui_audio_and_video_0b7345">ഓഡിയോയും വീഡിയോയും</string>
     <string name="brink_ui_audio_only_bdba76">ഓഡിയോ മാത്രം</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ക്രമീകരണം → ഡൗൺലോഡുകളിൽ ഓട്ടോമാറ്റിക് ഡൗൺലോഡുകൾ ഓഫാണ്; ഇത് പ്രവർത്തിക്കാൻ അവ ഓണാക്കുക.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">നിങ്ങളുടെ ലൈബ്രറി ലോഡ് ചെയ്യുമ്പോഴോ പുനഃസ്ഥാപിക്കുമ്പോഴോ ഓട്ടോമാറ്റിക് ക്യൂ ക്രമീകരണങ്ങൾ ലഭ്യമല്ല.</string>
     <string name="brink_ui_available_offline_3e5798">ഓഫ്‌ലൈനിൽ ലഭ്യമാണ്</string>
-    <string name="brink_ui_best_day_16161d">മികച്ച ദിവസം %1$s</string>
     <string name="brink_ui_black_b406fb">കറുപ്പ്</string>
     <string name="brink_ui_bookmark_441da1">ബുക്ക്മാർക്ക്</string>
     <string name="brink_ui_bookmark_current_position_1a8553">നിലവിലെ സ്ഥാനം ബുക്ക്മാർക്ക് ചെയ്യുക</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">സംസ്കാരവും കലകളും</string>
     <string name="brink_ui_current_folder_5aeab2">നിലവിലെ ഫോൾഡർ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">പ്ലേബാക്ക് വേഗത മാറ്റുക</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">കഴിഞ്ഞ 30 ദിവസത്തെ ദൈനംദിന കേൾവി</string>
     <string name="brink_ui_dark_ae1ef0">ഡാർക്ക്</string>
     <string name="brink_ui_date_followed_462d1d">പിന്തുടർന്ന തീയതി</string>
     <string name="brink_ui_days_listened_817604">കേട്ട ദിവസങ്ങൾ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">മറച്ച ഷോകൾ</string>
     <string name="brink_ui_hide_transcript_53025e">ട്രാൻസ്ക്രിപ്റ്റ് മറയ്ക്കുക</string>
     <string name="brink_ui_ideas_interviews_6a9add">ആശയങ്ങളും അഭിമുഖങ്ങളും</string>
-    <string name="brink_ui_in_total_9fdc22">ആകെ %1$s</string>
     <string name="brink_ui_in_up_next_102205">അടുത്തത് ക്യൂവിൽ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">അടുത്തത് ക്യൂവിലുണ്ട്. അടുത്തത് ക്യൂവിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
-    <string name="brink_ui_inactive_episodes_010081">നിഷ്‌ക്രിയ എപ്പിസോഡുകൾ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ഇൻബോക്സ് ഓപ്ഷനുകൾ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">പിന്തുടരുന്ന എല്ലാ ഷോകളും ഉൾപ്പെടുന്നു</string>
     <string name="brink_ui_intro_and_outro_32444e">ഇൻട്രോയും ഔട്ട്‌റോയും</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">പ്ലേബാക്ക് നിലച്ചു · വീണ്ടും ശ്രമിക്കാൻ പ്ലേ ടാപ്പ് ചെയ്യുക</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">പ്ലേ ചെയ്ത എപ്പിസോഡുകൾ “പൂർത്തിയായവ” എന്നതിന് കീഴിലാണ്.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">പ്ലേ ചെയ്ത എപ്പിസോഡുകൾ “പൂർത്തിയായവ” എന്നതിന് കീഴിലും ആർക്കൈവ് ചെയ്തവ “ആർക്കൈവ് ചെയ്തവ” എന്നതിന് കീഴിലുമാണ്.</string>
-    <string name="brink_ui_played_episodes_fcf595">പ്ലേ ചെയ്ത എപ്പിസോഡുകൾ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">പ്ലെയറും മിനി പ്ലെയറും</string>
     <string name="brink_ui_playing_298c39">പ്ലേ ചെയ്യുന്നു</string>
     <string name="brink_ui_playing_now_885700">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്</string>
@@ -355,10 +350,6 @@
         <item quantity="one">അധ്യായം 1-ന് മുമ്പ് · %1$d അധ്യായം</item>
         <item quantity="other">അധ്യായം 1-ന് മുമ്പ് · %1$d അധ്യായങ്ങൾ</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ദിവസം കേട്ടു · മികച്ച ദിവസം %2$s</item>
-        <item quantity="other">%1$d ദിവസം കേട്ടു · മികച്ച ദിവസം %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ഡൗൺലോഡ് ഇല്ലാതാക്കുക · %2$s</item>
         <item quantity="other">%1$d ഡൗൺലോഡുകൾ ഇല്ലാതാക്കുക · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s-ന്റെ ഏറ്റവും പുതിയ %1$d പ്ലേ ചെയ്യാത്ത എപ്പിസോഡ് ഓഫ്‌ലൈൻ കേൾവിക്കായി സംരക്ഷിക്കുക. ഡൗൺലോഡുകൾ നിങ്ങളുടെ മൊബൈൽ ഡാറ്റ ക്രമീകരണം പാലിക്കും.</item>
         <item quantity="other">%2$s-ന്റെ ഏറ്റവും പുതിയ %1$d പ്ലേ ചെയ്യാത്ത എപ്പിസോഡുകൾ ഓഫ്‌ലൈൻ കേൾവിക്കായി സംരക്ഷിക്കുക. ഡൗൺലോഡുകൾ നിങ്ങളുടെ മൊബൈൽ ഡാറ്റ ക്രമീകരണം പാലിക്കും.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">ആദ്യ %1$d തിരഞ്ഞെടുക്കുക</item>
-        <item quantity="other">ആദ്യ %1$d തിരഞ്ഞെടുക്കുക</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d എപ്പിസോഡിൽ ആദ്യ %1$d കാണിക്കുന്നു.</item>

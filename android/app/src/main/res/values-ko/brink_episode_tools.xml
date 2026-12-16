@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">스크립트 구간 선택</string>
+    <string name="brink_use_passage">선택한 부분 사용</string>
+    <string name="brink_passage_missing">이 북마크 근처에 시간 정보가 있는 스크립트가 없습니다. 에피소드 스크립트를 열거나 인용문을 직접 입력하세요.</string>
+    <string name="brink_metered_paused">데이터 요금이 부과되는 네트워크에서 재생이 일시 중지되었습니다</string>
+    <string name="brink_play_linked_clip">클립 재생 · %1$s–%2$s</string>
+</resources>

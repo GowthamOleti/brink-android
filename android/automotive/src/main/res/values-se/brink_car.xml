@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google-girjerádjosa synkroniseren ii leat gávdnamis dán buvttadeamis.</string>
+    <string name="brink_car_sync_description">Geavat seamma Google-kontu go du telefovnnas vai sáhtát synkroniseret podkásttaid, čuojahanlisttuid ja guldaleami ovdáneami.</string>
+    <string name="brink_car_opml_link">HTTPS-čujuhus OPML-fiillai</string>
+    <string name="brink_car_section_sync">Girjerádjosa synkroniseren</string>
+    <string name="brink_car_library_load_failed">Du girjerádju ii sáhttán rahppojuvvot. Gidde njuolggadusaid ja geahččal fas.</string>
+    <string name="brink_car_search_no_results">Ii oktage podkásta heive \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Ohcat podcasta maid sáhtát čuovvut.</string>
+    <string name="brink_car_refresh_episodes">Ođasmahttit episohttaid</string>
+    <string name="brink_car_library_empty">Don it leat vuos čuovvolan makkárge podkásttaid. Lasit muhtun, de geahča daid mediačájáhusas.</string>
+    <string name="brink_car_speed">Leahttu</string>
+    <string name="brink_car_trim_silence_detail">Geahpeda bisánanáiggiid ságastallamis</string>
+    <string name="brink_car_volume_boost">Jiena lasiheapmi</string>
+    <string name="brink_car_volume_boost_detail">Garraset jienat go geaidnočuoččuhusat</string>
+    <string name="brink_car_show_played">Čájet čuojahuvvon episohttaid</string>
+    <string name="brink_car_show_played_detail">Váldde mielde čuojahuvvon episohttaid go geahččat podkástta</string>
+    <string name="brink_car_metered_downloads">Viežže mobiiladieđuin</string>
+    <string name="brink_car_metered_downloads_detail">Off doallá episohttaid neahttasiiddus Wi-Fi:i</string>
+    <string name="brink_car_downloads_note">Laddajuvvon episohtat čájehuvvojit Girjerádju → Laddamat vuolde mediačájáhusas ja čuojahuvvojit oktavuođa haga.</string>
+    <string name="brink_car_notices">Dieđáhusat</string>
+    <string name="brink_car_library_notices">%1$s dieđut</string>
+    <string name="brink_car_document_load_failed">Dát dokumeanta ii sáhttán biddjojuvvot.</string>
+    <string name="brink_car_about_version">Brink biillaide %1$s</string>
+    <string name="brink_car_about_guest">Guldal guossin dahje čatnat Google-kontu girjerádjosynkroniseremii.</string>
+    <string name="brink_car_open_source_licences">Rabas álgoálgosaš liseanssat</string>
+</resources>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Zagon</string>
+    <string name="brink_p15_open_brink_to">Začetna stran</string>
+    <string name="brink_p15_open_brink_to_help">Izberi prvo stran, ki jo vidiš, ko odpreš Brink.</string>
+    <string name="brink_p15_page_inbox">Nabiralnik</string>
+    <string name="brink_p15_page_library">Knjižnica</string>
+    <string name="brink_p15_page_search">Iskanje</string>
+    <string name="brink_p15_inbox_search">Išči nove epizode</string>
+    <string name="brink_p15_inbox_no_matches">Ni zadetkov</string>
+    <string name="brink_p15_inbox_no_matches_body">Poskusi z drugim naslovom, oddajo ali besedno zvezo iz opisa epizode.</string>
+    <string name="brink_p15_inbox_caught_up">Vse je poslušano</string>
+    <string name="brink_p15_inbox_caught_up_body">Epizode, ki jih dodaš v vrsto, dokončaš ali arhiviraš, zapustijo Nabiralnik. Poišči jih v Sledi, Zgodovini poslušanja ali Arhivu.</string>
+    <string name="brink_p15_inbox_check_new">Preveri nove epizode</string>
+    <string name="brink_p15_inbox_heading_tip">Tapni naslov, da strneš ali razširiš njegove epizode.</string>
+    <string name="brink_p15_pill_show_first">Premakni na začetek</string>
+    <string name="brink_p15_pill_open_here">Nastavi kot privzeto v Nabiralniku</string>
+    <string name="brink_p15_pill_hide">Skrij filter</string>
+    <string name="brink_p15_group_collapsed">Strnjeno</string>
+    <string name="brink_p15_group_expanded">Razširjeno</string>
+    <string name="brink_p15_group_by_genre">Po zvrsti</string>
+    <string name="brink_p15_group_other">Drugo</string>
+    <string name="brink_p15_episodes_per_show">Epizode na oddajo</string>
+    <string name="brink_p15_home_layout">Postavitev strani Domov</string>
+    <string name="brink_p15_home_standard">Standardna</string>
+    <string name="brink_p15_home_simple">Preprosta</string>
+    <string name="brink_p15_home_standard_help">Začni z vrtiljakom in izbranimi razdelki strani Domov.</string>
+    <string name="brink_p15_home_simple_help">Začni z razdelkom Nadaljuj poslušanje in Nabiralnikom.</string>
+    <string name="brink_p15_home_simple_inbox_help">Odpri naravnost Nabiralnik.</string>
+    <string name="brink_p15_expected_card">Pričakovane izdaje</string>
+    <string name="brink_p15_expected_card_help">Kartica z oddajami, ki naj bi danes izdale novo epizodo. Celoten urnik ostane v meniju Nabiralnika.</string>
+    <string name="brink_p15_carousel_source">Prikaži na vrtiljaku</string>
+    <string name="brink_p15_carousel_cards">Kartice</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kartica</item>
+        <item quantity="two">%d kartici</item>
+        <item quantity="few">%d kartice</item>
+        <item quantity="other">%d kartic</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nove epizode</string>
+    <string name="brink_p15_carousel_starred">Iz priljubljenih oddaj</string>
+    <string name="brink_p15_carousel_new_help">Vse novo iz oddaj, ki jih spremljaš.</string>
+    <string name="brink_p15_carousel_up_next_help">Epizode, ki si jih dodal v vrsto, v vrstnem redu predvajanja.</string>
+    <string name="brink_p15_carousel_starred_help">Nove epizode iz oddaj, ki jih poslušaš največ.</string>
+    <string name="brink_p15_carousel_empty_new">Trenutno ni nič novega</string>
+    <string name="brink_p15_carousel_empty_new_body">Spremljaj oddajo in njene nove epizode se bodo prikazale tukaj, pripravljene za predvajanje.</string>
+    <string name="brink_p15_carousel_empty_up_next">V vrsti še ni ničesar</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Dodaj epizodo v vrsto in prikazala se bo tukaj.</string>
+    <string name="brink_p15_carousel_empty_starred">Še ni priljubljenih</string>
+    <string name="brink_p15_carousel_empty_starred_body">Nekaj časa poslušaj oddajo in njene nove epizode bodo na začetku tega vrtiljaka.</string>
+    <string name="brink_p15_carousel_show_new">Prikaži nove epizode</string>
+    <string name="brink_p15_auto_added_up_next">Samodejno dodano v Sledi</string>
+    <string name="brink_p15_releases_stale">Izdaje morda niso posodobljene</string>
+    <string name="brink_p15_releases_stale_body">Nazadnje posodobljeno: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Poln poteg v levo</string>
+    <string name="brink_p15_show_limits">Omejitve oddaj</string>
+    <string name="brink_p15_show_limits_help">Oddaji določi lastno število epizod na dan.</string>
+    <string name="brink_p15_search_followed_shows">Išči med spremljanimi oddajami</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d oddaja ima svojo omejitev</item>
+        <item quantity="two">%d oddaji imata svojo omejitev</item>
+        <item quantity="few">%d oddaje imajo svojo omejitev</item>
+        <item quantity="other">%d oddaj ima svojo omejitev</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Poln poteg izvede skrajno dejanje. Poteg v desno doda epizodo v vrsto, poteg v levo jo arhivira ali označi kot predvajano.</string>
+    <string name="brink_p15_your_schedule">Tvoj urnik</string>
+    <string name="brink_p15_good_morning">Dobro jutro</string>
+    <string name="brink_p15_good_afternoon">Dober dan</string>
+    <string name="brink_p15_good_evening">Dober večer</string>
+    <string name="brink_p15_tomorrow">Jutri</string>
+    <string name="brink_p15_next_hour">naslednji uri</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">naslednji %d uri</item>
+        <item quantity="two">naslednjih %d urah</item>
+        <item quantity="few">naslednjih %d urah</item>
+        <item quantity="other">naslednjih %d urah</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Danes naj bi izšla %1$d epizoda — že izšlo: %2$d, pričakovano v %4$s: %3$d.</item>
+        <item quantity="two">Danes naj bi izšli %1$d epizodi — že izšlo: %2$d, pričakovano v %4$s: %3$d.</item>
+        <item quantity="few">Danes naj bi izšle %1$d epizode — že izšlo: %2$d, pričakovano v %4$s: %3$d.</item>
+        <item quantity="other">Danes naj bi izšlo %1$d epizod — že izšlo: %2$d, pričakovano v %4$s: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Danes naj bi izšla %1$d epizoda — že izšlo: %2$d, še pričakovano: %3$d.</item>
+        <item quantity="two">Danes naj bi izšli %1$d epizodi — že izšlo: %2$d, še pričakovano: %3$d.</item>
+        <item quantity="few">Danes naj bi izšle %1$d epizode — že izšlo: %2$d, še pričakovano: %3$d.</item>
+        <item quantity="other">Danes naj bi izšlo %1$d epizod — že izšlo: %2$d, še pričakovano: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Danes je pričakovana %1$d epizoda — še ni izšla, pričakovana je v %2$s.</item>
+        <item quantity="two">Danes sta pričakovani %1$d epizodi — nobena še ni izšla, obe sta pričakovani v %2$s.</item>
+        <item quantity="few">Danes so pričakovane %1$d epizode — nobena še ni izšla, vse so pričakovane v %2$s.</item>
+        <item quantity="other">Danes je pričakovanih %1$d epizod — nobena še ni izšla, vse so pričakovane v %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Danes je pričakovana %1$d epizoda — še ni izšla.</item>
+        <item quantity="two">Danes sta pričakovani %1$d epizodi — nobena še ni izšla.</item>
+        <item quantity="few">Danes so pričakovane %1$d epizode — nobena še ni izšla.</item>
+        <item quantity="other">Danes je pričakovanih %1$d epizod — nobena še ni izšla.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Današnja pričakovana epizoda (%1$d) je že izšla.</item>
+        <item quantity="two">Vse današnje pričakovane epizode (%1$d) so že izšle.</item>
+        <item quantity="few">Vse današnje pričakovane epizode (%1$d) so že izšle.</item>
+        <item quantity="other">Vse današnje pričakovane epizode (%1$d) so že izšle.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Jutri je pričakovana %1$d epizoda, okoli %2$s.</item>
+        <item quantity="two">Jutri sta pričakovani %1$d epizodi, prva okoli %2$s.</item>
+        <item quantity="few">Jutri so pričakovane %1$d epizode, prva okoli %2$s.</item>
+        <item quantity="other">Jutri je pričakovanih %1$d epizod, prva okoli %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Jutri je pričakovana %1$d epizoda.</item>
+        <item quantity="two">Jutri sta pričakovani %1$d epizodi.</item>
+        <item quantity="few">Jutri so pričakovane %1$d epizode.</item>
+        <item quantity="other">Jutri je pričakovanih %1$d epizod.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Pričakovana je %1$d epizoda (%2$s), okoli %3$s.</item>
+        <item quantity="two">Pričakovani sta %1$d epizodi (%2$s), prva okoli %3$s.</item>
+        <item quantity="few">Pričakovane so %1$d epizode (%2$s), prva okoli %3$s.</item>
+        <item quantity="other">Pričakovanih je %1$d epizod (%2$s), prva okoli %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Pričakovana je %1$d epizoda (%2$s).</item>
+        <item quantity="two">Pričakovani sta %1$d epizodi (%2$s).</item>
+        <item quantity="few">Pričakovane so %1$d epizode (%2$s).</item>
+        <item quantity="other">Pričakovanih je %1$d epizod (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Zdaj · %1$s</string>
+    <string name="brink_p15_delayed">Zamuja</string>
+    <string name="brink_p15_new_daily">Nove epizode vsak dan</string>
+    <string name="brink_p15_usually_drops">Običajno izide: %1$s</string>
+    <string name="brink_p15_surprise_drop">Nenapovedana izdaja</string>
+    <string name="brink_p15_back_after">Vrnitev po premoru: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s in %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mesec</item>
+        <item quantity="two">%d meseca</item>
+        <item quantity="few">%d meseci</item>
+        <item quantity="other">%d mesecev</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d leto</item>
+        <item quantity="two">%d leti</item>
+        <item quantity="few">%d leta</item>
+        <item quantity="other">%d let</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nič ni pričakovano</string>
+    <string name="brink_p15_nothing_expected_on">Nobena spremljana oddaja na ta dan (%1$s) običajno ne izide.</string>
+    <string name="brink_p15_cadence_daily">Dnevno</string>
+    <string name="brink_p15_cadence_every">Tedensko: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Tedensko</string>
+    <string name="brink_p15_cadence_biweekly">Vsakih 14 dni</string>
+    <string name="brink_p15_cadence_monthly">Mesečno</string>
+    <string name="brink_p15_cadence_occasional">Občasno</string>
+    <string name="brink_p15_mark_as_played">Označi kot predvajano</string>
+    <string name="brink_p15_mark_at_the_end">Šele na koncu</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Še %d min</item>
+        <item quantity="two">Še %d min</item>
+        <item quantity="few">Še %d min</item>
+        <item quantity="other">Še %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Epizoda je dokončana, ko ostane %d minuta, da je zaključni del ne pusti nedokončane. Premor se nikoli ne šteje. Pri epizodah, krajših od 10 minut, šteje 90 %% predvajanega.</item>
+        <item quantity="two">Epizoda je dokončana, ko ostaneta %d minuti, da je zaključni del ne pusti nedokončane. Premor se nikoli ne šteje. Pri epizodah, krajših od 10 minut, šteje 90 %% predvajanega.</item>
+        <item quantity="few">Epizoda je dokončana, ko ostanejo %d minute, da je zaključni del ne pusti nedokončane. Premor se nikoli ne šteje. Pri epizodah, krajših od 10 minut, šteje 90 %% predvajanega.</item>
+        <item quantity="other">Epizoda je dokončana, ko ostane %d minut, da je zaključni del ne pusti nedokončane. Premor se nikoli ne šteje. Pri epizodah, krajših od 10 minut, šteje 90 %% predvajanega.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Dokončaj šele na samem koncu.</string>
+    <string name="brink_p15_rewind_on_resume">Previj nazaj ob nadaljevanju</string>
+    <string name="brink_p15_rewind_on_resume_help">Po odsotnosti znova predvaja kratek del zvoka, da lažje ujameš kontekst.</string>
+    <string name="brink_p15_rewind_amounts_footer">Dolžina ponovnega predvajanja je odvisna od tega, kako dolgo je trajal premor.</string>
+    <string name="brink_p15_rewind_right_away">Takoj</string>
+    <string name="brink_p15_rewind_after_30_minutes">Po 30 minutah</string>
+    <string name="brink_p15_rewind_more_than_a_day">Več kot 24 ur</string>
+    <string name="brink_p15_rewind_none">Brez</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="two">%d sekundi</item>
+        <item quantity="few">%d sekunde</item>
+        <item quantity="other">%d sekund</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="two">%d minuti</item>
+        <item quantity="few">%d minute</item>
+        <item quantity="other">%d minut</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Prikaži celoten predvajalnik, ko v Brink začneš novo epizodo.</string>
+    <string name="brink_p15_bookmarks">Zaznamki</string>
+    <string name="brink_p15_one_tap_bookmark">Zaznamek z enim dotikom</string>
+    <string name="brink_p15_one_tap_bookmark_help">Shrani zaznamek takoj, ko v predvajalniku tapneš Zaznamek. Pridrži gumb, da dodaš opombo.</string>
+    <string name="brink_p15_bookmark_chime">Zvok zaznamka</string>
+    <string name="brink_p15_bookmark_chime_help">Predvajaj kratek zvok ob vsakem shranjenem zaznamku.</string>
+    <string name="brink_p15_bookmark_saved">Zaznamek shranjen</string>
+    <string name="brink_p15_bookmark_with_note">Dodaj zaznamek z opombo</string>
+    <string name="brink_p15_download_upcoming">Prenesi prihajajoče epizode</string>
+    <string name="brink_p15_no_upcoming_downloads">Nobene prihajajoče epizode ni treba prenesti.</string>
+    <string name="brink_p15_mark_up_next_played">Označi Sledi kot predvajano</string>
+    <string name="brink_p15_mark_up_next_played_title">Označim Sledi kot predvajano?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d čakajoča epizoda bo označena kot predvajana in bo zapustila Sledi. Vrstni red lahko obnoviš iz zgodovine Sledi.</item>
+        <item quantity="two">%d čakajoči epizodi bosta označeni kot predvajani in bosta zapustili Sledi. Vrstni red lahko obnoviš iz zgodovine Sledi.</item>
+        <item quantity="few">%d čakajoče epizode bodo označene kot predvajane in bodo zapustile Sledi. Vrstni red lahko obnoviš iz zgodovine Sledi.</item>
+        <item quantity="other">%d čakajočih epizod bo označenih kot predvajane in bo zapustilo Sledi. Vrstni red lahko obnoviš iz zgodovine Sledi.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Označi vse kot predvajano</string>
+    <string name="brink_p15_queue_at_speed">%1$s · pri %2$s</string>
+    <string name="brink_p15_history_search">Išči epizode in oddaje</string>
+    <string name="brink_p15_history_all">Vse</string>
+    <string name="brink_p15_history_in_progress">V teku</string>
+    <string name="brink_p15_history_played">Predvajano</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Razvrsti</string>
+    <string name="brink_p15_history_sort_recent">Najnovejše najprej</string>
+    <string name="brink_p15_history_sort_oldest">Najstarejše najprej</string>
+    <string name="brink_p15_history_sort_show">Ime oddaje</string>
+    <string name="brink_p15_history_sort_length">Dolžina epizode</string>
+    <string name="brink_p15_history_this_week">Prej ta teden</string>
+    <string name="brink_p15_history_this_month">Ta mesec</string>
+    <string name="brink_p15_history_percent_listened">Poslušano %1$d %%</string>
+    <string name="brink_p15_history_none_in_progress">Ni epizod v teku</string>
+    <string name="brink_p15_history_none_played">Ni predvajanih epizod</string>
+    <string name="brink_p15_history_show_all">Prikaži vse</string>
+    <string name="brink_p15_history_remove_selected">Odstrani iz zgodovine</string>
+    <string name="brink_p15_history_remove_detail">Shranjena mesta, oznake predvajanja in statistika poslušanja ostanejo.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Odstranim %d epizodo iz zgodovine?</item>
+        <item quantity="two">Odstranim %d epizodi iz zgodovine?</item>
+        <item quantity="few">Odstranim %d epizode iz zgodovine?</item>
+        <item quantity="other">Odstranim %d epizod iz zgodovine?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Odstrani %d epizodo</item>
+        <item quantity="two">Odstrani %d epizodi</item>
+        <item quantity="few">Odstrani %d epizode</item>
+        <item quantity="other">Odstrani %d epizod</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Nedavna dejavnost</string>
+    <string name="brink_p15_stats_share">Deli statistiko</string>
+    <string name="brink_p15_privacy_permissions">Dovoljenja za Brink v nastavitvah Androida</string>
+    <string name="brink_p15_privacy_permissions_detail">Obvestila, shramba in drug dostop</string>
+    <string name="brink_p15_privacy_how_title">Kako Brink ravna s podatki</string>
+    <string name="brink_p15_privacy_no_tracking">Brez sledenja med aplikacijami</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ti ne sledi v aplikacijah ali na spletnih mestih drugih podjetij.</string>
+</resources>

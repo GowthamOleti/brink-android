@@ -5,7 +5,7 @@ import club.cred.brink.wear.protocol.*
 
 /** Reuses the on-device, bounded car library tree. No feed refresh, artwork, body text or account. */
 internal object BrinkWearBrowseReader {
-    private val branches = setOf("upnext", "podcasts", "playlists", "library", "folder", "show", "manual", "smart", "downloads", "liked", "history", "continue", "files", "search")
+    private val branches = setOf("upnext", "releases", "podcasts", "playlists", "library", "folder", "show", "manual", "smart", "downloads", "liked", "history", "continue", "files", "search")
     fun page(context: Context, request: BrinkWearBrowseRequest): BrinkWearBrowsePage = BrinkStorage.transaction(context) {
         if (BrinkStorage.restoring) return@transaction BrinkWearBrowsePage(request, emptyList(), error = context.getString(R.string.brink_ui2_wear_library_restoring))
         require(request.parentId == BrinkAutoBrowseRepository.ROOT || BrinkAutoBrowseRepository.parse(request.parentId)?.kind in branches)

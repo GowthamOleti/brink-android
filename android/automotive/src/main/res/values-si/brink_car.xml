@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google පුස්තකාල සමමුහුර්තකරණය මෙම ගොඩනැගීමෙහි නොමැත.</string>
+    <string name="brink_car_sync_description">ඔබගේ පොඩ්කාස්ට්, ධාවන ලැයිස්තු සහ සවන්දීමේ ප්‍රගතිය සමමුහුර්ත කිරීමට ඔබගේ දුරකථනයේ ඇති Google ගිණුමම භාවිතා කරන්න.</string>
+    <string name="brink_car_opml_link">OPML ගොනුවකට HTTPS සබැඳිය</string>
+    <string name="brink_car_section_sync">පුස්තකාල සමමුහුර්තකරණය</string>
+    <string name="brink_car_library_load_failed">ඔබේ පුස්තකාලය විවෘත කළ නොහැකි විය. සැකසීම් වසා නැවත උත්සාහ කරන්න.</string>
+    <string name="brink_car_search_no_results">\"%1$s\" නොගැලපෙන පොඩ්කාස්ට් නැත.</string>
+    <string name="brink_car_search_prompt">අනුගමනය කිරීමට පොඩ්කාස්ට් එකක් සොයන්න.</string>
+    <string name="brink_car_refresh_episodes">කථාංග නැවුම් කරන්න</string>
+    <string name="brink_car_library_empty">ඔබ තවමත් කිසිදු පොඩ්කාස්ට් එකක් අනුගමනය කරන්නේ නැත. සමහරක් එකතු කරන්න, ඉන්පසු ඒවා මාධ්‍ය තිරයෙන් බ්‍රවුස් කරන්න.</string>
+    <string name="brink_car_speed">වේගය</string>
+    <string name="brink_car_trim_silence_detail">කථාවේ විරාම කෙටි කරයි</string>
+    <string name="brink_car_volume_boost">පරිමාව වැඩි කිරීම</string>
+    <string name="brink_car_volume_boost_detail">මාර්ග ඝෝෂාවට වඩා උස් හඬවල්</string>
+    <string name="brink_car_show_played">වාදනය වූ කථාංග පෙන්වන්න</string>
+    <string name="brink_car_show_played_detail">පොඩ්කාස්ට් එකක් බ්‍රවුස් කරන විට ක්‍රීඩා කළ කථාංග ඇතුළත් කරන්න</string>
+    <string name="brink_car_metered_downloads">ජංගම දත්ත මත බාගන්න</string>
+    <string name="brink_car_metered_downloads_detail">Wi-Fi වෙත කථාංග බාගැනීම් අක්‍රිය කරයි</string>
+    <string name="brink_car_downloads_note">බාගත කළ කථාංග මාධ්‍ය තිරයේ පුස්තකාලය → බාගැනීම් යටතේ දිස්වන අතර සම්බන්ධතාවයකින් තොරව වාදනය වේ.</string>
+    <string name="brink_car_notices">දැනුම්දීම්</string>
+    <string name="brink_car_library_notices">%1$s දැනුම්දීම්</string>
+    <string name="brink_car_document_load_failed">මෙම ලේඛනය පූරණය කළ නොහැකි විය.</string>
+    <string name="brink_car_about_version">කාර් සඳහා Brink %1$s</string>
+    <string name="brink_car_about_guest">අමුත්තන් ලෙස සවන් දෙන්න හෝ පුස්තකාල සමමුහුර්තකරණය තුළ ඔබේ Google ගිණුම සම්බන්ධ කරන්න.</string>
+    <string name="brink_car_open_source_licences">විවෘත මූලාශ්‍ර බලපත්‍ර</string>
+</resources>

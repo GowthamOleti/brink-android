@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Khetha isiqephu sokuloba</string>
+    <string name="brink_use_passage">Sebenzisa ukukhetha</string>
+    <string name="brink_passage_missing">Akukho okulotshiweyo okunesikhathi eduze kwaleli bhukhimakhi. Vula okulotshiweyo kwesiqephu noma ufake ikhotheshini mathupha.</string>
+    <string name="brink_metered_paused">Ukudlala kumiswe isikhashana kudatha enemitha</string>
+    <string name="brink_play_linked_clip">Dlala isiqeshana · %1$s–%2$s</string>
+</resources>

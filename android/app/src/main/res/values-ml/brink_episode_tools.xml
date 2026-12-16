@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ട്രാൻസ്ക്രിപ്റ്റിലെ ഭാഗം തിരഞ്ഞെടുക്കുക</string>
+    <string name="brink_use_passage">തിരഞ്ഞെടുത്ത ഭാഗം ഉപയോഗിക്കുക</string>
+    <string name="brink_passage_missing">ഈ ബുക്ക്മാർക്കിന് സമീപം സമയമുദ്രയുള്ള ട്രാൻസ്ക്രിപ്റ്റില്ല. എപ്പിസോഡിന്റെ ട്രാൻസ്ക്രിപ്റ്റ് തുറക്കുക അല്ലെങ്കിൽ ഉദ്ധരണി ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="brink_metered_paused">ഡാറ്റാ പരിധിയുള്ള നെറ്റ്‌വർക്കിൽ പ്ലേബാക്ക് താൽക്കാലികമായി നിർത്തി</string>
+    <string name="brink_play_linked_clip">ക്ലിപ്പ് പ്ലേ ചെയ്യുക · %1$s–%2$s</string>
+</resources>

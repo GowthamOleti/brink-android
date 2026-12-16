@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arsipkeun unggal épisode nu geus diputer dina katalog nu disimpen %1$s. Salinan offline jeung éntri antrian nu ngantosan bakal dipiceun. Épisode ayeuna, dipikaresep, tetengger, jeung sajarah ngadengekeun tetep disimpen.</string>
     <string name="brink_ui_archive_selected_d70bea">Arsipkeun nu dipilih</string>
     <string name="brink_ui_archived_eddc81">Diarsipkeun</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Dina wates, Puter Salajengna bisa ngagantikeun édisi Puter Engké tina refresh nu sarua. Épisode nu geus aya dina Salajengna tetep dina antrian.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Upami parantos dugi ka wates, Puter salajengna tiasa ngaganti rilis Puter pamungkas tina refresh anu sami. Épisode anu parantos aya dina Salajengna tetep dina antrian.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio jeung vidéo</string>
     <string name="brink_ui_audio_only_bdba76">Audio waé</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Undeuran otomatis pareum dina Setélan → Undeuran; hurungkeun supaya ieu jalan.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Setélan antrian otomatis teu sayogi nalika pustaka anjeun keur dimuat atawa dipulihkeun.</string>
     <string name="brink_ui_available_offline_3e5798">Sayogi offline</string>
-    <string name="brink_ui_best_day_16161d">Poé pangsaéna %1$s</string>
     <string name="brink_ui_black_b406fb">Hideung</string>
     <string name="brink_ui_bookmark_441da1">Tetengger</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Tandaan posisi ayeuna</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Budaya &amp; Seni</string>
     <string name="brink_ui_current_folder_5aeab2">Polder ayeuna</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Robah kecepatan puter</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ngadengekeun saban poé 30 poé kaliwat</string>
     <string name="brink_ui_dark_ae1ef0">Poék</string>
     <string name="brink_ui_date_followed_462d1d">Tanggal nuturkeun</string>
     <string name="brink_ui_days_listened_817604">Poé ngadengekeun</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Acara nu disumputkeun</string>
     <string name="brink_ui_hide_transcript_53025e">Sumputkeun transkrip</string>
     <string name="brink_ui_ideas_interviews_6a9add">Gagasan &amp; Wawancara</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s total</string>
     <string name="brink_ui_in_up_next_102205">Dina Salajengna</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Dina Salajengna. Piceun tina Salajengna</string>
-    <string name="brink_ui_inactive_episodes_010081">Épisode teu aktip</string>
     <string name="brink_ui_inbox_options_2cfaa5">Pilihan Koropak</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Kaasup sadaya acara nu dituturkeun</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro jeung outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Puter eureun · ketok puter pikeun nyobaan deui</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Épisode nu geus diputer aya dina Réngsé.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Épisode nu geus diputer aya dina Réngsé, nu diarsipkeun aya dina Diarsipkeun.</string>
-    <string name="brink_ui_played_episodes_fcf595">Épisode nu geus diputer</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Pamuter jeung mini-pamuter</string>
     <string name="brink_ui_playing_298c39">Keur diputer</string>
     <string name="brink_ui_playing_now_885700">Keur diputer ayeuna</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Samemeh bab 1 · %1$d bab</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d poé ngadengekeun · poé pangsaéna %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Hapus %1$d undeuran · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Simpen %1$d épisode pangbarunya nu can diputer tina %2$s pikeun didengekeun offline. Undeuran nuturkeun setélan data sélulér anjeun.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Pilih %1$d kahiji</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">Mintonkeun %1$d kahiji tina %2$d épisode.</item>

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.SystemClock
@@ -89,7 +91,7 @@ internal fun BrinkBedtimeSheet(
         BrinkPlaybackModalSheet(
             stringResource(R.string.brink_ui_bedtime_57f8d3),
             onDismiss,
-            centeredTitle = true,
+            headerIcon = BrinkSymbols.Schedule,
             itemSpacing = BrinkSpacing.space200,
             listState = listState,
             onBack = back.takeIf { timer.active && editing },
@@ -493,4 +495,49 @@ private fun BrinkBedtimeExtendButtons(enabled: Boolean, onExtend: (Int) -> Unit)
             )
         }
     }
+}
+
+/** iPhone Bedtime Reminder: a late-night sleep timer prompt, at most once a night and only every few nights. */
+internal object BrinkBedtimeReminderPolicy {
+    const val KEY = "bedtimeReminderNight"
+    const val EVERY_NIGHTS = 3L
+    private const val START_HOUR = 22
+    private const val END_HOUR = 4
+
+    /** The night a moment belongs to: after midnight still counts as the evening before. */
+    fun night(moment: java.time.LocalDateTime): Long =
+        (if (moment.hour < END_HOUR) moment.toLocalDate().minusDays(1) else moment.toLocalDate()).toEpochDay()
+
+    fun due(moment: java.time.LocalDateTime, lastNight: Long?, enabled: Boolean, playing: Boolean, timerOn: Boolean): Boolean {
+        if (!enabled || !playing || timerOn) return false
+        if (moment.hour in END_HOUR until START_HOUR) return false
+        return lastNight == null || night(moment) - lastNight >= EVERY_NIGHTS
+    }
+}
+
+@Composable
+internal fun BrinkBedtimeReminder(state: BrinkState, available: Boolean, onSetTimer: () -> Unit) {
+    val context = LocalContext.current
+    var shown by rememberSaveable { mutableStateOf(false) }
+    val active = available && state.loaded && !state.restoring && state.playing &&
+        state.playbackSettings.bedtimeReminder && state.sleepTimer.mode == BrinkSleepMode.Off
+    LaunchedEffect(active) {
+        if (!active) return@LaunchedEffect
+        // Once playback has run a minute, so a quick check of the player at night doesn't count.
+        delay(60_000L)
+        val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")
+        val now = java.time.LocalDateTime.now()
+        val last = preferences.getLong(BrinkBedtimeReminderPolicy.KEY, Long.MIN_VALUE).takeIf { it != Long.MIN_VALUE }
+        if (BrinkBedtimeReminderPolicy.due(now, last, enabled = true, playing = true, timerOn = false)) {
+            preferences.edit { putLong(BrinkBedtimeReminderPolicy.KEY, BrinkBedtimeReminderPolicy.night(now)) }
+            shown = true
+        }
+    }
+    if (shown) BrinkAlertDialog(onDismissRequest = { shown = false },
+        title = { Text(stringResource(R.string.brink_p15_au_bedtime_title)) },
+        text = { Text(stringResource(R.string.brink_p15_au_bedtime_body)) },
+        confirmButton = { TextButton(onClick = { shown = false; onSetTimer() }, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_p15_au_bedtime_set)) } },
+        dismissButton = { TextButton(onClick = { shown = false }, shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(R.string.brink_p15_au_bedtime_not_now)) } })
 }

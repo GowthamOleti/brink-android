@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Foláirimh eipeasóid nua</string>
+    <string name="brink_p15_au_alerts">Foláirimh eipeasóid nua</string>
+    <string name="brink_p15_au_links_title">Teorainneacha agus naisc eipeasóidí</string>
+    <string name="brink_p15_au_bedtime_not_now">Ní anois</string>
+    <string name="brink_p15_au_folder_restore">Athchóirigh</string>
+    <string name="brink_p15_ex_walk_1_title">Fáilte go dtí Brink</string>
+    <string name="brink_p15_ex_walk_3_title">caibidlí</string>
+    <string name="brink_p15_ex_walk_next">Ar aghaidh</string>
+    <string name="brink_p15_ex_walk_done">Tosaigh ag éisteacht</string>
+    <string name="brink_p15_ex_walk_skip">Scipeáil</string>
+    <string name="brink_p15_ex_walk_page">Leathanach %1$d de %2$d</string>
+    <string name="brink_p15_ex_tap_details">Sonraí na heachtra</string>
+    <string name="brink_p15_ex_tap_play">Seinn</string>
+    <string name="brink_p15_ex_tap_download">Íosluchtaigh</string>
+    <string name="brink_p15_ex_compact">Cártaí eipeasóide dlútha</string>
+    <string name="brink_p15_ex_preview">Réamhamharc</string>
+    <string name="brink_p15_ex_whats_new_unread">Nua</string>
+    <string name="brink_p15_ex_topic_home">Baile</string>
+    <string name="brink_p15_ex_topic_up_next">Seo chugainn</string>
+    <string name="brink_p15_ex_topic_library">Leabharlann</string>
+    <string name="brink_p15_ex_topic_search">Cuardach</string>
+    <string name="brink_p15_ex_search_settings">Socruithe</string>
+    <string name="brink_p15_un_expanded">Leathnaithe</string>
+    <string name="brink_p15_un_collapsed">Laghdaithe</string>
+    <string name="brink_p15_un_like">Is maith liom</string>
+    <string name="brink_settings_reminders">Meabhrúcháin éisteachta</string>
+</resources>

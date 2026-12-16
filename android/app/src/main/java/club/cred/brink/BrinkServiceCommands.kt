@@ -17,7 +17,7 @@ internal object BrinkMediaActionCommands {
 }
 
 /** Own-UID episode commands used by new-episode notifications and the mini-player menu. */
-internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, EndPlayback, Bookmark, PlayFrom, Seek }
+internal enum class BrinkEpisodeCommand { PlayQueued, Play, PlayNext, PlayLast, Archive, EndPlayback, Bookmark, PlayFrom, Seek, RemoveQueued }
 
 internal object BrinkEpisodeCommands {
     const val ACTION = "club.cred.brink.episode.COMMAND"
@@ -50,6 +50,6 @@ internal object BrinkExternalEdits {
     const val KEY = "externalEditRevision"
     fun bump(context: android.content.Context) {
         val prefs = BrinkStorage.preferences(context, "brink-native")
-        prefs.edit().putLong(KEY, prefs.getLong(KEY, 0) + 1).commit()
+        prefs.commitChanges { putLong(KEY, prefs.getLong(KEY, 0) + 1) }
     }
 }

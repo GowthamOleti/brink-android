@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ການຊິງຄ໌ຫ້ອງສະໝຸດ Google ບໍ່ສາມາດໃຊ້ໄດ້ໃນການກໍ່ສ້າງນີ້.</string>
+    <string name="brink_car_sync_description">ໃຊ້ບັນຊີ Google ດຽວກັນກັບຢູ່ໃນໂທລະສັບຂອງທ່ານເພື່ອຊິງຄ໌ພອດແຄສ, ລາຍການຫຼິ້ນ ແລະຄວາມຄືບໜ້າການຟັງ.</string>
+    <string name="brink_car_opml_link">HTTPS ເຊື່ອມຕໍ່ກັບໄຟລ໌ OPML</string>
+    <string name="brink_car_section_sync">ຊິ້ງຫ້ອງສະໝຸດ</string>
+    <string name="brink_car_library_load_failed">ບໍ່ສາມາດເປີດຫ້ອງສະໝຸດຂອງທ່ານໄດ້. ປິດການຕັ້ງຄ່າແລ້ວລອງໃໝ່.</string>
+    <string name="brink_car_search_no_results">ບໍ່ມີພອດແຄສທີ່ກົງກັບ \"%1$s\".</string>
+    <string name="brink_car_search_prompt">ຊອກຫາ podcast ເພື່ອຕິດຕາມ.</string>
+    <string name="brink_car_refresh_episodes">ໂຫຼດຕອນຄືນໃໝ່</string>
+    <string name="brink_car_library_empty">ເຈົ້າຍັງບໍ່ໄດ້ຕິດຕາມພອດແຄສໃດໆເທື່ອ. ເພີ່ມບາງອັນ, ຈາກນັ້ນເບິ່ງພວກມັນຈາກໜ້າຈໍສື່.</string>
+    <string name="brink_car_speed">ຄວາມໄວ</string>
+    <string name="brink_car_trim_silence_detail">ຫຍໍ້ການຢຸດຊົ່ວຄາວໃນການເວົ້າ</string>
+    <string name="brink_car_volume_boost">ເພີ່ມປະລິມານ</string>
+    <string name="brink_car_volume_boost_detail">ສຽງດັງກວ່າສຽງລົບກວນຖະໜົນ</string>
+    <string name="brink_car_show_played">ສະແດງຕອນທີ່ຫຼິ້ນ</string>
+    <string name="brink_car_show_played_detail">ຮວມເອົາຕອນທີ່ຫຼິ້ນໃນເວລາຊອກຫາພອດແຄສ</string>
+    <string name="brink_car_metered_downloads">ດາວໂຫລດໃນອິນເຕີເນັດມືຖື</string>
+    <string name="brink_car_metered_downloads_detail">Off ຮັກສາການດາວໂຫຼດຕອນໄປໃສ່ Wi-Fi</string>
+    <string name="brink_car_downloads_note">ຕອນທີ່ດາວໂຫຼດມາຈະປາກົດຢູ່ກ້ອງຫ້ອງສະໝຸດ → ດາວໂຫຼດໃນໜ້າຈໍສື່ ແລະຫຼິ້ນໂດຍບໍ່ມີການເຊື່ອມຕໍ່.</string>
+    <string name="brink_car_notices">ແຈ້ງການ</string>
+    <string name="brink_car_library_notices">%1$s ແຈ້ງການ</string>
+    <string name="brink_car_document_load_failed">ບໍ່ສາມາດໂຫຼດເອກະສານນີ້ໄດ້.</string>
+    <string name="brink_car_about_version">ຂົວສຳລັບລົດ %1$s</string>
+    <string name="brink_car_about_guest">ຟັງເປັນແຂກ ຫຼືເຊື່ອມຕໍ່ບັນຊີ Google ຂອງທ່ານໃນ Library sync.</string>
+    <string name="brink_car_open_source_licences">ໃບອະນຸຍາດແຫຼ່ງເປີດ</string>
+</resources>

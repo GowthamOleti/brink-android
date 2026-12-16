@@ -1,4 +1,4 @@
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+<appwidget-provider xmlns:tools="http://schemas.android.com/tools" tools:targetApi="31" xmlns:android="http://schemas.android.com/apk/res/android"
  android:initialLayout="@layout/brink_widget_compact" android:previewLayout="@layout/brink_widget_compact_preview"
  android:minWidth="56dp" android:minHeight="56dp" android:targetCellWidth="1" android:targetCellHeight="1"
  android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:updatePeriodMillis="0"

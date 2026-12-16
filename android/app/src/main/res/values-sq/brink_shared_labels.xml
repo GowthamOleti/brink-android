@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Sinjalizime për episodin e ri</string>
+    <string name="brink_p15_au_alerts">Sinjalizime për episodin e ri</string>
+    <string name="brink_p15_au_links_title">Kufijtë e episodeve dhe lidhjet</string>
+    <string name="brink_p15_au_bedtime_not_now">Jo tani</string>
+    <string name="brink_p15_au_folder_restore">Rivendos</string>
+    <string name="brink_p15_ex_walk_1_title">Mirë se vini në Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Kapitujt</string>
+    <string name="brink_p15_ex_walk_next">Tjetër</string>
+    <string name="brink_p15_ex_walk_done">Filloni të dëgjoni</string>
+    <string name="brink_p15_ex_walk_skip">Kapërce</string>
+    <string name="brink_p15_ex_walk_page">Faqja %1$d nga %2$d</string>
+    <string name="brink_p15_ex_tap_details">Detajet e episodit</string>
+    <string name="brink_p15_ex_tap_play">Luaj</string>
+    <string name="brink_p15_ex_tap_download">Shkarkoni</string>
+    <string name="brink_p15_ex_compact">Karta kompakte episodesh</string>
+    <string name="brink_p15_ex_preview">Parapamje</string>
+    <string name="brink_p15_ex_whats_new_unread">E re</string>
+    <string name="brink_p15_ex_topic_home">Kreu</string>
+    <string name="brink_p15_ex_topic_up_next">Në vazhdim</string>
+    <string name="brink_p15_ex_topic_library">Biblioteka</string>
+    <string name="brink_p15_ex_search_settings">Cilësimet</string>
+    <string name="brink_p15_un_expanded">I shpalosur</string>
+    <string name="brink_p15_un_collapsed">I palosur</string>
+    <string name="brink_p15_un_like">Pëlqe</string>
+    <string name="brink_settings_reminders">Dëgjim përkujtues</string>
+</resources>

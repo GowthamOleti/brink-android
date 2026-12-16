@@ -156,4 +156,31 @@ class BrinkAutoQueuePolicyTest {
         }
         assertThrows(IllegalArgumentException::class.java) { BrinkAutoQueueBatch("library", 1, List(33) { command("$it", it + 1L) }).validated() }
     }
+
+    @Test fun perShowCapKeepsNewestReleasesAndRespectsQueuedCount() {
+        val burst = listOf(episode("ep1", 100), episode("ep2", 100), episode("ep3", 200), episode("ep4", 300))
+        assertEquals(listOf("ep4"), BrinkAutoQueuePolicy.capForShow(burst, "show", 1, 0).map { it.id })
+        assertEquals(listOf("ep3", "ep4"), BrinkAutoQueuePolicy.capForShow(burst, "show", 2, 0).map { it.id })
+        assertEquals(listOf("ep4"), BrinkAutoQueuePolicy.capForShow(burst, "show", 2, 1).map { it.id })
+        assertTrue(BrinkAutoQueuePolicy.capForShow(burst, "show", 1, 1).isEmpty())
+        assertEquals(burst, BrinkAutoQueuePolicy.capForShow(burst, "show", null, 5))
+    }
+
+    @Test fun mergeAndAdmitEnforcePerShowLimits() {
+        val commands = listOf(command("a", 1, show = "show"), command("b", 2, show = "show"), command("c", 3, show = "other"))
+        val admitted = BrinkAutoQueuePolicy.admit(emptyList(), commands, BrinkAutoQueueSettings(10), emptyList(),
+            showLimits = mapOf("show" to 1), queuedShowCounts = emptyMap())
+        assertEquals(listOf("a", "c"), admitted.accepted.map { it.episodeId })
+        assertEquals(listOf("token-b"), admitted.rejectedTokens)
+
+        val merged = BrinkAutoQueuePolicy.merge(batch(*commands.toTypedArray()), listOf("existing-show"),
+            BrinkAutoQueueSettings(10), context("a", "b", "c").copy(
+                followed = setOf("show", "other"),
+                showLimits = mapOf("show" to 1),
+                queuedShowCounts = mapOf("show" to 1),
+            ))
+        assertEquals(listOf("c", "existing-show"), merged.pendingIds)
+        assertEquals(listOf("c"), merged.addedIds)
+        assertEquals(listOf("token-a", "token-b", "token-c"), merged.handledTokens)
+    }
 }

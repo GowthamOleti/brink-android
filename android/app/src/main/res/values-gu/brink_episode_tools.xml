@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ટ્રાન્સક્રિપ્ટ પેસેજ પસંદ કરો</string>
+    <string name="brink_use_passage">પસંદગીનો ઉપયોગ કરો</string>
+    <string name="brink_passage_missing">આ બુકમાર્કની નજીક કોઈ સમયબદ્ધ ટ્રાન્સક્રિપ્ટ નથી. એપિસોડ ટ્રાન્સક્રિપ્ટ ખોલો અથવા ક્વોટ જાતે દાખલ કરો.</string>
+    <string name="brink_metered_paused">મીટર કરેલ ડેટા પર પ્લેબેક થોભાવ્યું</string>
+    <string name="brink_play_linked_clip">ક્લિપ ચલાવો · %1$s–%2$s</string>
+</resources>

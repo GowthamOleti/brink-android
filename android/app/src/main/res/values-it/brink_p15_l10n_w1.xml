@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Avvio</string>
+    <string name="brink_p15_open_brink_to">Apri Brink su</string>
+    <string name="brink_p15_open_brink_to_help">Scegli la prima pagina che vedi quando apri Brink.</string>
+    <string name="brink_p15_page_inbox">In arrivo</string>
+    <string name="brink_p15_page_library">Libreria</string>
+    <string name="brink_p15_page_search">Ricerca</string>
+    <string name="brink_p15_inbox_search">Cerca nei nuovi episodi</string>
+    <string name="brink_p15_inbox_no_matches">Nessun risultato</string>
+    <string name="brink_p15_inbox_no_matches_body">Prova un altro titolo, programma o una frase dalla descrizione di un episodio.</string>
+    <string name="brink_p15_inbox_caught_up">Sei in pari</string>
+    <string name="brink_p15_inbox_caught_up_body">Gli episodi che metti in coda, finisci o archivi escono da In arrivo. Cercali in In coda, in Cronologia di ascolto o in Archivio.</string>
+    <string name="brink_p15_inbox_check_new">Controlla nuovi episodi</string>
+    <string name="brink_p15_inbox_heading_tip">Tocca un’intestazione per comprimere o espandere i suoi episodi.</string>
+    <string name="brink_p15_pill_show_first">Sposta all’inizio</string>
+    <string name="brink_p15_pill_open_here">Imposta come predefinito in In arrivo</string>
+    <string name="brink_p15_pill_hide">Nascondi filtro</string>
+    <string name="brink_p15_group_collapsed">Compresso</string>
+    <string name="brink_p15_group_expanded">Espanso</string>
+    <string name="brink_p15_group_by_genre">Per genere</string>
+    <string name="brink_p15_group_other">Altro</string>
+    <string name="brink_p15_episodes_per_show">Episodi per programma</string>
+    <string name="brink_p15_home_layout">Layout della Home</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Semplice</string>
+    <string name="brink_p15_home_standard_help">Inizia con il carosello e le sezioni della Home che hai scelto.</string>
+    <string name="brink_p15_home_simple_help">Inizia con Continua ad ascoltare e In arrivo.</string>
+    <string name="brink_p15_home_simple_inbox_help">Apri direttamente In arrivo.</string>
+    <string name="brink_p15_expected_card">Uscite previste</string>
+    <string name="brink_p15_expected_card_help">La scheda che mostra quali programmi escono oggi. Il calendario completo resta nel menu di In arrivo.</string>
+    <string name="brink_p15_carousel_source">Mostra nel carosello</string>
+    <string name="brink_p15_carousel_cards">Schede</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d scheda</item>
+        <item quantity="many">%d schede</item>
+        <item quantity="other">%d schede</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nuovi episodi</string>
+    <string name="brink_p15_carousel_starred">Dai tuoi programmi preferiti</string>
+    <string name="brink_p15_carousel_new_help">Tutte le novità dei programmi che segui.</string>
+    <string name="brink_p15_carousel_up_next_help">Gli episodi che hai messo in coda, nell’ordine di riproduzione.</string>
+    <string name="brink_p15_carousel_starred_help">I nuovi episodi dei programmi che ascolti di più.</string>
+    <string name="brink_p15_carousel_empty_new">Nessuna novità al momento</string>
+    <string name="brink_p15_carousel_empty_new_body">Segui un programma e i suoi nuovi episodi compariranno qui, pronti da ascoltare.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ancora niente in coda</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Aggiungi un episodio alla coda e lo troverai qui.</string>
+    <string name="brink_p15_carousel_empty_starred">Ancora nessun preferito</string>
+    <string name="brink_p15_carousel_empty_starred_body">Ascolta un programma per un po’ e i suoi nuovi episodi apriranno questo carosello.</string>
+    <string name="brink_p15_carousel_show_new">Mostra nuovi episodi</string>
+    <string name="brink_p15_auto_added_up_next">Aggiunto automaticamente a In coda</string>
+    <string name="brink_p15_releases_stale">Le uscite potrebbero non essere aggiornate</string>
+    <string name="brink_p15_releases_stale_body">Ultimo aggiornamento: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Scorrimento completo a sinistra</string>
+    <string name="brink_p15_show_limits">Limiti per programma</string>
+    <string name="brink_p15_show_limits_help">Assegna a un programma un numero di episodi al giorno tutto suo.</string>
+    <string name="brink_p15_search_followed_shows">Cerca nei programmi seguiti</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d programma ha un limite proprio</item>
+        <item quantity="many">%d programmi hanno un limite proprio</item>
+        <item quantity="other">%d programmi hanno un limite proprio</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Uno scorrimento completo esegue l’azione più esterna. Scorri a destra per mettere in coda l’episodio; scorri a sinistra per archiviarlo o segnarlo come riprodotto.</string>
+    <string name="brink_p15_your_schedule">Il tuo calendario</string>
+    <string name="brink_p15_good_morning">Buongiorno</string>
+    <string name="brink_p15_good_afternoon">Buon pomeriggio</string>
+    <string name="brink_p15_good_evening">Buonasera</string>
+    <string name="brink_p15_tomorrow">Domani</string>
+    <string name="brink_p15_next_hour">entro la prossima ora</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">entro le prossime %d ore</item>
+        <item quantity="many">entro le prossime %d ore</item>
+        <item quantity="other">entro le prossime %d ore</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Oggi esce %1$d episodio: %2$d già disponibile e %3$d previsto %4$s.</item>
+        <item quantity="many">Oggi escono %1$d episodi: %2$d già disponibili e %3$d previsti %4$s.</item>
+        <item quantity="other">Oggi escono %1$d episodi: %2$d già disponibili e %3$d previsti %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Oggi esce %1$d episodio: %2$d già disponibile e %3$d ancora previsto.</item>
+        <item quantity="many">Oggi escono %1$d episodi: %2$d già disponibili e %3$d ancora previsti.</item>
+        <item quantity="other">Oggi escono %1$d episodi: %2$d già disponibili e %3$d ancora previsti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Oggi è previsto %1$d episodio: non è ancora uscito, previsto %2$s.</item>
+        <item quantity="many">Oggi sono previsti %1$d episodi: nessuno è ancora uscito, tutti previsti %2$s.</item>
+        <item quantity="other">Oggi sono previsti %1$d episodi: nessuno è ancora uscito, tutti previsti %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Oggi è previsto %1$d episodio: non è ancora uscito.</item>
+        <item quantity="many">Oggi sono previsti %1$d episodi: nessuno è ancora uscito.</item>
+        <item quantity="other">Oggi sono previsti %1$d episodi: nessuno è ancora uscito.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Il tuo %1$d episodio previsto per oggi è già uscito.</item>
+        <item quantity="many">Tutti i %1$d episodi previsti per oggi sono già usciti.</item>
+        <item quantity="other">Tutti i %1$d episodi previsti per oggi sono già usciti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Domani è previsto %1$d episodio, verso le %2$s.</item>
+        <item quantity="many">Domani sono previsti %1$d episodi, a partire dalle %2$s circa.</item>
+        <item quantity="other">Domani sono previsti %1$d episodi, a partire dalle %2$s circa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Domani è previsto %1$d episodio.</item>
+        <item quantity="many">Domani sono previsti %1$d episodi.</item>
+        <item quantity="other">Domani sono previsti %1$d episodi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">È previsto %1$d episodio %2$s, verso le %3$s.</item>
+        <item quantity="many">Sono previsti %1$d episodi %2$s, a partire dalle %3$s circa.</item>
+        <item quantity="other">Sono previsti %1$d episodi %2$s, a partire dalle %3$s circa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">È previsto %1$d episodio %2$s.</item>
+        <item quantity="many">Sono previsti %1$d episodi %2$s.</item>
+        <item quantity="other">Sono previsti %1$d episodi %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Ora · %1$s</string>
+    <string name="brink_p15_delayed">In ritardo</string>
+    <string name="brink_p15_new_daily">Nuovi episodi ogni giorno</string>
+    <string name="brink_p15_usually_drops">Di solito esce di %1$s</string>
+    <string name="brink_p15_surprise_drop">Uscita a sorpresa</string>
+    <string name="brink_p15_back_after">Di ritorno dopo %1$s</string>
+    <string name="brink_p15_span_pair">%1$s e %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mese</item>
+        <item quantity="many">%d mesi</item>
+        <item quantity="other">%d mesi</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d anno</item>
+        <item quantity="many">%d anni</item>
+        <item quantity="other">%d anni</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nessuna uscita prevista</string>
+    <string name="brink_p15_nothing_expected_on">Nessun programma che segui esce di solito di %1$s.</string>
+    <string name="brink_p15_cadence_daily">Ogni giorno</string>
+    <string name="brink_p15_cadence_every">Ogni %1$s</string>
+    <string name="brink_p15_cadence_weekly">Settimanale</string>
+    <string name="brink_p15_cadence_biweekly">Ogni due settimane</string>
+    <string name="brink_p15_cadence_monthly">Mensile</string>
+    <string name="brink_p15_cadence_occasional">Occasionale</string>
+    <string name="brink_p15_mark_as_played">Segna come riprodotto</string>
+    <string name="brink_p15_mark_at_the_end">Alla fine</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min rimanente</item>
+        <item quantity="many">%d min rimanenti</item>
+        <item quantity="other">%d min rimanenti</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Completato quando manca %d minuto, così le sigle finali non lo lasciano incompiuto. La pausa non conta mai. Sotto i 10 minuti, conta il 90%% riprodotto.</item>
+        <item quantity="many">Completato quando mancano %d minuti, così le sigle finali non lo lasciano incompiuto. La pausa non conta mai. Sotto i 10 minuti, conta il 90%% riprodotto.</item>
+        <item quantity="other">Completato quando mancano %d minuti, così le sigle finali non lo lasciano incompiuto. La pausa non conta mai. Sotto i 10 minuti, conta il 90%% riprodotto.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Completato solo alla fine.</string>
+    <string name="brink_p15_rewind_on_resume">Riavvolgi alla ripresa</string>
+    <string name="brink_p15_rewind_on_resume_help">Riascolta un breve tratto dopo che sei stato via, per riprendere il filo.</string>
+    <string name="brink_p15_rewind_amounts_footer">La durata riascoltata dipende da quanto è durata la pausa.</string>
+    <string name="brink_p15_rewind_right_away">Subito</string>
+    <string name="brink_p15_rewind_after_30_minutes">Dopo 30 minuti</string>
+    <string name="brink_p15_rewind_more_than_a_day">Più di 24 ore</string>
+    <string name="brink_p15_rewind_none">Nessuno</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d secondo</item>
+        <item quantity="many">%d secondi</item>
+        <item quantity="other">%d secondi</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minuti</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Mostra il lettore a schermo intero quando avvii un nuovo episodio in Brink.</string>
+    <string name="brink_p15_bookmarks">Segnalibri</string>
+    <string name="brink_p15_one_tap_bookmark">Segnalibro con un tocco</string>
+    <string name="brink_p15_one_tap_bookmark_help">Salva subito un segnalibro quando tocchi Segnalibro nel lettore. Tieni premuto il pulsante per aggiungere una nota.</string>
+    <string name="brink_p15_bookmark_chime">Suono del segnalibro</string>
+    <string name="brink_p15_bookmark_chime_help">Riproduci un breve suono ogni volta che salvi un segnalibro.</string>
+    <string name="brink_p15_bookmark_saved">Segnalibro salvato</string>
+    <string name="brink_p15_bookmark_with_note">Aggiungi un segnalibro con una nota</string>
+    <string name="brink_p15_download_upcoming">Scarica i prossimi episodi</string>
+    <string name="brink_p15_no_upcoming_downloads">Nessun prossimo episodio da scaricare.</string>
+    <string name="brink_p15_mark_up_next_played">Segna In coda come riprodotto</string>
+    <string name="brink_p15_mark_up_next_played_title">Segnare In coda come riprodotto?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d episodio in attesa verrà segnato come riprodotto e uscirà da In coda. Puoi ripristinare l’ordine dalla Cronologia di In coda.</item>
+        <item quantity="many">%d episodi in attesa verranno segnati come riprodotti e usciranno da In coda. Puoi ripristinare l’ordine dalla Cronologia di In coda.</item>
+        <item quantity="other">%d episodi in attesa verranno segnati come riprodotti e usciranno da In coda. Puoi ripristinare l’ordine dalla Cronologia di In coda.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Segna tutti come riprodotti</string>
+    <string name="brink_p15_queue_at_speed">%1$s · a %2$s</string>
+    <string name="brink_p15_history_search">Cerca episodi e programmi</string>
+    <string name="brink_p15_history_all">Tutto</string>
+    <string name="brink_p15_history_in_progress">In corso</string>
+    <string name="brink_p15_history_played">Riprodotti</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Ordina</string>
+    <string name="brink_p15_history_sort_recent">Prima i più recenti</string>
+    <string name="brink_p15_history_sort_oldest">Prima i meno recenti</string>
+    <string name="brink_p15_history_sort_show">Nome del programma</string>
+    <string name="brink_p15_history_sort_length">Durata dell’episodio</string>
+    <string name="brink_p15_history_this_week">Prima in questa settimana</string>
+    <string name="brink_p15_history_this_month">Questo mese</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ascoltato</string>
+    <string name="brink_p15_history_none_in_progress">Nessun episodio in corso</string>
+    <string name="brink_p15_history_none_played">Nessun episodio riprodotto</string>
+    <string name="brink_p15_history_show_all">Mostra tutto</string>
+    <string name="brink_p15_history_remove_selected">Rimuovi dalla cronologia</string>
+    <string name="brink_p15_history_remove_detail">Le posizioni salvate, i segni di riproduzione e le statistiche di ascolto restano.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Rimuovere %d episodio dalla cronologia?</item>
+        <item quantity="many">Rimuovere %d episodi dalla cronologia?</item>
+        <item quantity="other">Rimuovere %d episodi dalla cronologia?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Rimuovi %d episodio</item>
+        <item quantity="many">Rimuovi %d episodi</item>
+        <item quantity="other">Rimuovi %d episodi</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Attività recente</string>
+    <string name="brink_p15_stats_share">Condividi statistiche</string>
+    <string name="brink_p15_privacy_permissions">Autorizzazioni di Brink nelle impostazioni di Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifiche, spazio di archiviazione e altri accessi</string>
+    <string name="brink_p15_privacy_how_title">Come Brink gestisce i dati</string>
+    <string name="brink_p15_privacy_no_tracking">Nessun tracciamento tra app</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink non ti traccia nelle app o nei siti web di altre aziende.</string>
+</resources>

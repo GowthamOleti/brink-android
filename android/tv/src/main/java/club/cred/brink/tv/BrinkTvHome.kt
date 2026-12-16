@@ -17,10 +17,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import club.cred.brink.BrinkDevices
+import club.cred.brink.BrinkPeer
+import club.cred.brink.displayTime
 import club.cred.brink.BrinkInboxPolicy
 import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkViewModel
+import club.cred.brink.BrinkYouTubeFeedUrl
 import club.cred.brink.Episode
 import club.cred.brink.Show
 import club.cred.brink.rememberBrinkContinueListening
@@ -32,7 +36,14 @@ import kotlinx.coroutines.withContext
 /** What the hero area describes: the focused card, or the current episode before anything is focused. */
 private data class Featured(val key: String, val label: String, val title: String, val subtitle: String, val meta: String, val art: Any?)
 
-private fun Episode.featured(label: String, state: BrinkState) = Featured("e:$id", label, title, showTitle, episodeMeta(this, state), art())
+private fun Episode.canPlayFromShelf(state: BrinkState) =
+    state.connected && !state.restoring && !state.loadFailed && !BrinkYouTubeFeedUrl.isWatch(this)
+
+private fun Episode.featured(label: String, state: BrinkState, quickPlay: Boolean = false): Featured {
+    val hint = if (quickPlay && canPlayFromShelf(state))
+        "Hold Select to play" else ""
+    return Featured("e:$id", label, title, showTitle, listOf(episodeMeta(this, state), hint).filter { it.isNotBlank() }.joinToString(" · "), art())
+}
 private fun Show.featured() = Featured("s:$id", "Podcast", title, publisher, category, art())
 
 private const val NewEpisodeDays = 14L
@@ -47,6 +58,13 @@ private const val ShelfLimit = 24
 internal fun TvHome(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute) -> Unit,
     signIn: (() -> Unit)?, findPodcasts: () -> Unit) {
     val current = state.current
+    fun playFromShelf(episode: Episode) {
+        if (!episode.canPlayFromShelf(state)) return
+        if (episode.id == current?.id) {
+            if (!state.playing && !state.buffering) model.togglePlayback()
+        } else model.play(episode)
+        if (model.state.value.streamWarning == null) navigate(TvRoute.NowPlaying)
+    }
     val continueListening = rememberBrinkContinueListening(state, model, limit = 12).orEmpty()
     val upNext by produceState(emptyList<Episode>(), state.queue, current?.id, state.catalogVersion) {
         value = try { model.readEpisodePreviews(state.queue.asSequence().filter { it != current?.id }.take(ShelfLimit).toList()) }
@@ -105,26 +123,47 @@ internal fun TvHome(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute
                 else -> null
             }
             fun first(key: String): Modifier = if (key == firstKey) Modifier.focusRequester(firstShelf) else Modifier
+            val devices by BrinkDevices.state.collectAsState()
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space400),
                 contentPadding = PaddingValues(top = BrinkSpacing.space100, bottom = BrinkSpacing.space600)) {
                 if (current != null) item(key = "now") {
                     EpisodeShelf("Now playing", listOf(current), state, first("now"), open = { navigate(TvRoute.NowPlaying) },
                         onFocus = { focused = it.featured(if (state.playing) "Now playing" else "Paused", state) })
                 }
+                if (devices.peers.size > 1) {
+                    item(key = "devices") {
+                        TvShelfTitle(devices.message.ifEmpty { "Devices" }, Modifier.padding(start = TvHorizontalMargin))
+                    }
+                    items(devices.peers, key = { "device-" + it.id }) { peer ->
+                        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                            val name = if (peer.id == devices.self) "This TV" else peer.name
+                            TvDeviceStatus(name, peer)
+                            if (peer.title.isNotBlank() || peer.sleeping) {
+                                if (!peer.sleeping) Text(peer.title, Modifier.padding(horizontal = TvHorizontalMargin), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
+                                    contentPadding = PaddingValues(horizontal = TvHorizontalMargin, vertical = BrinkSpacing.space100)) {
+                                    items(devices.actions(peer)) { action ->
+                                        TvAction(action.label, { BrinkDevices.control(action) }, primary = action.to == devices.self)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 if (continueListening.isNotEmpty()) item(key = "continue") {
                     EpisodeShelf("Continue listening", continueListening, state, first("continue"),
-                        open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
-                        onFocus = { focused = it.featured("Continue listening", state) })
+                        play = ::playFromShelf, open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
+                        onFocus = { focused = it.featured("Continue listening", state, quickPlay = true) })
                 }
                 if (upNext.isNotEmpty()) item(key = "upnext") {
                     EpisodeShelf("Up Next", upNext, state, first("upnext"),
-                        open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
-                        onFocus = { focused = it.featured("Up Next", state) })
+                        play = ::playFromShelf, open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
+                        onFocus = { focused = it.featured("Up Next", state, quickPlay = true) })
                 }
                 if (latest.isNotEmpty()) item(key = "latest") {
                     EpisodeShelf("New episodes", latest, state, first("latest"),
-                        open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
-                        onFocus = { focused = it.featured("New episode", state) })
+                        play = ::playFromShelf, open = { navigate(TvRoute.EpisodeDetails(it.id, it)) },
+                        onFocus = { focused = it.featured("New episode", state, quickPlay = true) })
                 }
                 if (shows.isNotEmpty()) item(key = "shows") {
                     val requester = first("shows")
@@ -182,15 +221,23 @@ private fun TvWelcome(signIn: (() -> Unit)?, findPodcasts: () -> Unit, modifier:
 
 @Composable
 private fun EpisodeShelf(title: String, episodes: List<Episode>, state: BrinkState, modifier: Modifier,
-    open: (Episode) -> Unit, onFocus: (Episode) -> Unit) {
+    play: ((Episode) -> Unit)? = null, open: (Episode) -> Unit, onFocus: (Episode) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         TvShelfTitle(title)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space250),
             contentPadding = PaddingValues(horizontal = TvHorizontalMargin, vertical = BrinkSpacing.space100)) {
             items(episodes, key = { it.id }) { episode ->
+                val quickPlay = play?.takeIf { episode.canPlayFromShelf(state) }
                 EpisodeCard(episode, state, { open(episode) }, if (episode === episodes.first()) modifier else Modifier,
-                    width = 152.dp, onFocus = { onFocus(episode) }, restoreKey = "$title:${episode.id}")
+                    width = 152.dp, onLongClick = quickPlay?.let { action -> { action(episode) } },
+                    onFocus = { onFocus(episode) }, restoreKey = "$title:${episode.id}")
             }
         }
     }
+}
+
+@Composable
+private fun TvDeviceStatus(name: String, peer: BrinkPeer) {
+    Text("$name · ${peer.status(peer.displayTime())}", Modifier.padding(start = TvHorizontalMargin),
+        style = MaterialTheme.typography.labelLarge)
 }

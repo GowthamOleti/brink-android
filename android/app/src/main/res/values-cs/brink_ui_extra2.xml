@@ -14,14 +14,12 @@
     <string name="brink_ui2_topic_lame_jokes">Chabé vtipy</string>
     <string name="brink_ui2_topic_history">Historie</string>
     <string name="brink_download_filter_title">Stav stahování</string>
-    <string name="brink_playlist_new_smart">Nový chytrý playlist</string>
     <string name="brink_shortcut_no_downloads">Zatím nic staženého</string>
     <string name="brink_shortcut_no_likes">Zatím nic nemáš po ruce</string>
     <string name="brink_shortcut_no_bookmarks">Zatím žádné označené okamžiky</string>
     <string name="brink_search_liked">Hledej v dílech se srdíčkem</string>
     <string name="brink_collection_liked_episodes">Díly se srdíčkem</string>
     <string name="brink_collection_favourites">TVOJE OBLÍBENÉ</string>
-    <string name="brink_bookmark_note_unsaved">Uložit změny?</string>
     <string name="brink_bookmark_note_play_clip">Přehraj klip</string>
     <string name="brink_collection_offline">ULOŽENO OFFLINE</string>
     <string name="brink_collection_cleanup">Ukliď</string>

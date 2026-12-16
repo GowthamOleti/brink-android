@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">नकलुक हिस्सॖ च़ारिव</string>
+    <string name="brink_use_passage">च़ारनॖ आमुत हिस्सॖ इस्तेमाल करिव</string>
+    <string name="brink_passage_missing">यितॖ वख्तुक निशान वोल नकल छुनॖ। नकल खोलिव या इक्तिबास लिखिव।</string>
+    <string name="brink_metered_paused">महदूद डेटाहस पॆठ प्लेबैक रुक</string>
+    <string name="brink_play_linked_clip">क्लिप प्ले करिव · %1$s–%2$s</string>
+</resources>

@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
@@ -87,7 +89,7 @@ internal object BrinkRedirectMemo {
      */
     fun prewarm(context: Context, original: String) {
         install(context)
-        if (!remote(Uri.parse(original))) return
+        if (!remote(original.toUri())) return
         synchronized(lock) { if (!resolving.add(original)) return }
         worker.execute {
             try {
@@ -187,7 +189,7 @@ internal class BrinkRedirectMemoDataSource(private val upstream: DataSource, pri
         val started = SystemClock.elapsedRealtime()
         BrinkRedirectMemo.target(original)?.let { target ->
             try {
-                return upstream.open(dataSpec.withUri(Uri.parse(target))).also {
+                return upstream.open(dataSpec.withUri(target.toUri())).also {
                     BrinkRedirectMemo.confirm(original)
                     log("remembered", started, dataSpec)
                 }

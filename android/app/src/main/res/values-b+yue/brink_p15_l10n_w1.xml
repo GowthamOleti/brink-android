@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">啟動</string>
+    <string name="brink_p15_open_brink_to">打開 Brink 時顯示</string>
+    <string name="brink_p15_open_brink_to_help">揀選打開 Brink 時第一個見到嘅頁面。</string>
+    <string name="brink_p15_page_inbox">收件箱</string>
+    <string name="brink_p15_page_library">資料庫</string>
+    <string name="brink_p15_page_search">搜尋</string>
+    <string name="brink_p15_inbox_search">搜尋新劇集</string>
+    <string name="brink_p15_inbox_no_matches">冇相符結果</string>
+    <string name="brink_p15_inbox_no_matches_body">試下其他標題、節目，或者劇集簡介入面嘅字句。</string>
+    <string name="brink_p15_inbox_caught_up">全部跟上晒</string>
+    <string name="brink_p15_inbox_caught_up_body">加入佇列、聽完或者封存咗嘅劇集會離開收件箱。可以去待播清單、收聽記錄或者封存度睇。</string>
+    <string name="brink_p15_inbox_check_new">檢查新劇集</string>
+    <string name="brink_p15_inbox_heading_tip">撳一下標題就可以收埋或者展開佢嘅劇集。</string>
+    <string name="brink_p15_pill_show_first">移到最前</string>
+    <string name="brink_p15_pill_open_here">設為收件箱預設</string>
+    <string name="brink_p15_pill_hide">隱藏過濾器</string>
+    <string name="brink_p15_group_collapsed">已收埋</string>
+    <string name="brink_p15_group_expanded">已展開</string>
+    <string name="brink_p15_group_by_genre">按類型</string>
+    <string name="brink_p15_group_other">其他</string>
+    <string name="brink_p15_episodes_per_show">每個節目嘅劇集數</string>
+    <string name="brink_p15_home_layout">首頁版面</string>
+    <string name="brink_p15_home_standard">標準</string>
+    <string name="brink_p15_home_simple">簡潔</string>
+    <string name="brink_p15_home_standard_help">由輪播同你揀嘅首頁部分開始。</string>
+    <string name="brink_p15_home_simple_help">由繼續收聽同你嘅收件箱開始。</string>
+    <string name="brink_p15_home_simple_inbox_help">直接打開你嘅收件箱。</string>
+    <string name="brink_p15_expected_card">預計發布</string>
+    <string name="brink_p15_expected_card_help">顯示今日邊啲節目會更新嘅卡片。完整時間表仍然喺收件箱選單入面。</string>
+    <string name="brink_p15_carousel_source">輪播入面顯示</string>
+    <string name="brink_p15_carousel_cards">卡片</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d 張卡片</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">新劇集</string>
+    <string name="brink_p15_carousel_starred">嚟自你加咗星嘅節目</string>
+    <string name="brink_p15_carousel_new_help">你追蹤嘅節目所有新內容。</string>
+    <string name="brink_p15_carousel_up_next_help">你加入佇列嘅劇集，按播放次序排列。</string>
+    <string name="brink_p15_carousel_starred_help">你最常聽嘅節目嘅新劇集。</string>
+    <string name="brink_p15_carousel_empty_new">暫時冇新內容</string>
+    <string name="brink_p15_carousel_empty_new_body">追蹤一個節目之後，佢嘅新劇集會喺呢度出現，隨時可以播放。</string>
+    <string name="brink_p15_carousel_empty_up_next">佇列入面仲未有嘢</string>
+    <string name="brink_p15_carousel_empty_up_next_body">將劇集加入佇列，佢就會喺呢度排好。</string>
+    <string name="brink_p15_carousel_empty_starred">仲未有常聽嘅節目</string>
+    <string name="brink_p15_carousel_empty_starred_body">聽一個節目一段時間之後，佢嘅新劇集會排喺呢個輪播最前面。</string>
+    <string name="brink_p15_carousel_show_new">顯示新劇集</string>
+    <string name="brink_p15_auto_added_up_next">已自動加入待播清單</string>
+    <string name="brink_p15_releases_stale">發布資料可能唔係最新</string>
+    <string name="brink_p15_releases_stale_body">上次更新：%1$s。</string>
+    <string name="brink_p15_swipe_left_edge">向左完全滑動</string>
+    <string name="brink_p15_show_limits">按節目設定上限</string>
+    <string name="brink_p15_show_limits_help">為個別節目設定每日劇集數。</string>
+    <string name="brink_p15_search_followed_shows">搜尋已追蹤嘅節目</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d 個節目有自己嘅上限</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">完全滑動會執行最外面嘅動作。向右滑會將劇集加入佇列；向左滑會封存佢或者標記為已播放。</string>
+    <string name="brink_p15_your_schedule">你嘅時間表</string>
+    <string name="brink_p15_good_morning">早晨</string>
+    <string name="brink_p15_good_afternoon">午安</string>
+    <string name="brink_p15_good_evening">晚上好</string>
+    <string name="brink_p15_tomorrow">聽日</string>
+    <string name="brink_p15_next_hour">1 個鐘</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d 個鐘</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">今日有 %1$d 集會發布——%2$d 集已經出咗，%3$d 集預計喺未來 %4$s內發布。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">今日有 %1$d 集會發布——%2$d 集已經出咗，%3$d 集仲等緊。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">今日預計有 %1$d 集發布——仲未出，預計喺未來 %2$s內發布。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">今日預計有 %1$d 集發布——仲未出。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">今日預計發布嘅 %1$d 集已經全部出咗。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">聽日預計有 %1$d 集發布，大約 %2$s 開始。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">聽日預計有 %1$d 集發布。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s預計有 %1$d 集發布，大約 %3$s 開始。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s預計有 %1$d 集發布。</item>
+    </plurals>
+    <string name="brink_p15_now">而家 · %1$s</string>
+    <string name="brink_p15_delayed">延遲咗</string>
+    <string name="brink_p15_new_daily">每日更新</string>
+    <string name="brink_p15_usually_drops">通常喺%1$s更新</string>
+    <string name="brink_p15_surprise_drop">突然更新</string>
+    <string name="brink_p15_back_after">隔咗%1$s回歸</string>
+    <string name="brink_p15_span_pair">%1$s%2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d 日</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d 個月</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d 年</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">冇預計更新</string>
+    <string name="brink_p15_nothing_expected_on">你追蹤嘅節目通常都唔喺%1$s更新。</string>
+    <string name="brink_p15_cadence_daily">每日</string>
+    <string name="brink_p15_cadence_every">每%1$s</string>
+    <string name="brink_p15_cadence_weekly">每星期</string>
+    <string name="brink_p15_cadence_biweekly">每兩星期</string>
+    <string name="brink_p15_cadence_monthly">每月</string>
+    <string name="brink_p15_cadence_occasional">不定期</string>
+    <string name="brink_p15_mark_as_played">標記為已播放</string>
+    <string name="brink_p15_mark_at_the_end">播到最尾時</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">剩低 %d 分鐘</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">剩低 %d 分鐘就當完成，片尾唔會令劇集變成未聽完。暫停唔計。少過 10 分鐘嘅劇集播咗 90%% 就當完成。</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">播到最尾先當完成。</string>
+    <string name="brink_p15_rewind_on_resume">繼續播放時倒帶</string>
+    <string name="brink_p15_rewind_on_resume_help">離開咗一陣之後重播一小段音訊，等你記返之前講到邊。</string>
+    <string name="brink_p15_rewind_amounts_footer">重播幾長視乎你暫停咗幾耐。</string>
+    <string name="brink_p15_rewind_right_away">即刻</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 分鐘後</string>
+    <string name="brink_p15_rewind_more_than_a_day">超過 24 個鐘</string>
+    <string name="brink_p15_rewind_none">無</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d 秒</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d 分鐘</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">喺 Brink 開始播新劇集時顯示完整播放器。</string>
+    <string name="brink_p15_bookmarks">書籤</string>
+    <string name="brink_p15_one_tap_bookmark">一撳書籤</string>
+    <string name="brink_p15_one_tap_bookmark_help">喺播放器撳書籤就即刻儲存。長按個掣可以加備註。</string>
+    <string name="brink_p15_bookmark_chime">書籤提示音</string>
+    <string name="brink_p15_bookmark_chime_help">每次儲存書籤都播一聲短提示音。</string>
+    <string name="brink_p15_bookmark_saved">已儲存書籤</string>
+    <string name="brink_p15_bookmark_with_note">加一個有備註嘅書籤</string>
+    <string name="brink_p15_download_upcoming">下載即將播放嘅劇集</string>
+    <string name="brink_p15_no_upcoming_downloads">冇即將播放嘅劇集需要下載。</string>
+    <string name="brink_p15_mark_up_next_played">將待播清單標記為已播放</string>
+    <string name="brink_p15_mark_up_next_played_title">將待播清單標記為已播放？</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">%d 個等緊嘅劇集會標記為已播放，並離開待播清單。你可以喺待播清單記錄度還原次序。</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">全部標記為已播放</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s 倍速</string>
+    <string name="brink_p15_history_search">搜尋劇集同節目</string>
+    <string name="brink_p15_history_all">全部</string>
+    <string name="brink_p15_history_in_progress">進行中</string>
+    <string name="brink_p15_history_played">已播放</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">排序</string>
+    <string name="brink_p15_history_sort_recent">最近優先</string>
+    <string name="brink_p15_history_sort_oldest">最舊優先</string>
+    <string name="brink_p15_history_sort_show">節目名稱</string>
+    <string name="brink_p15_history_sort_length">劇集長度</string>
+    <string name="brink_p15_history_this_week">今個星期早啲</string>
+    <string name="brink_p15_history_this_month">今個月</string>
+    <string name="brink_p15_history_percent_listened">已聽 %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">冇進行中嘅劇集</string>
+    <string name="brink_p15_history_none_played">冇已播放嘅劇集</string>
+    <string name="brink_p15_history_show_all">顯示全部</string>
+    <string name="brink_p15_history_remove_selected">從記錄移除</string>
+    <string name="brink_p15_history_remove_detail">已儲存嘅播放位置、已播放標記同收聽統計會保留。</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">要從記錄移除 %d 個劇集？</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">移除 %d 個劇集</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">最近活動</string>
+    <string name="brink_p15_stats_share">分享統計</string>
+    <string name="brink_p15_privacy_permissions">Android 設定入面嘅 Brink 權限</string>
+    <string name="brink_p15_privacy_permissions_detail">通知、儲存空間同其他存取權</string>
+    <string name="brink_p15_privacy_how_title">Brink 點樣處理資料</string>
+    <string name="brink_p15_privacy_no_tracking">唔會跨 App 追蹤</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink 唔會喺其他公司嘅 App 或者網站追蹤你。</string>
+</resources>

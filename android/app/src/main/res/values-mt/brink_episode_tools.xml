@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Agħżel silta tat-traskrizzjoni</string>
+    <string name="brink_use_passage">Uża l-għażla</string>
+    <string name="brink_passage_missing">Ebda traskrizzjoni bil-ħin ħdejn dan il-bookmark. Iftaħ it-traskrizzjoni tal-episodju jew daħħal il-kwotazzjoni manwalment.</string>
+    <string name="brink_metered_paused">Daqq waqfa fuq id-dejta mkejla</string>
+    <string name="brink_play_linked_clip">Doqq il-clip · %1$s–%2$s</string>
+</resources>

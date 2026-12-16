@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s کٕ محفوظ کتھ منز ہر چلنہ آمت ایپیسوڈ آرکائیو کرو۔ آف لائن کاپیہ تہ باقی قطار اندراج چھہ ہٹاوان۔ موجودہ ایپیسوڈ، پسند، بک مارک تہ سننہ ہند ریکارڈ چھہ محفوظ۔</string>
     <string name="brink_ui_archive_selected_d70bea">منتخب آرکائیو کرو</string>
     <string name="brink_ui_archived_eddc81">آرکائیو شود</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">حد پیٹھ، اگلی چلاو اکھ اتھ ریفریشہ منز آمتس بعد چلاو اندراجس بدلہ سیٹھ۔ اپ نیکسٹ منز موجود ایپیسوڈ چھہ قطارس منز۔</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">حدس پؠٹھ ہیٚکہِ «اَمہِ پتہٕ پلے کٔرِو» تٔمیٚسٕے ریفریشہٕ ہنٛزِ «آخرس پیٹھ پلے کٔرِو» ریلیز ہنٛز جاے ہیٚتھ۔ یِم قسطہٕ گۄڈٕے اپ نیکسٹس منٛز چھےٚ تِم روزن قطارس منٛز۔</string>
     <string name="brink_ui_audio_and_video_0b7345">آڈیو تہ ویڈیو</string>
     <string name="brink_ui_audio_only_bdba76">صرف آڈیو</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">آٹومیٹک ڈاؤن لوڈ چھہ سیٹنگز → ڈاؤن لوڈ منز بند؛ یہ کٲم کرنہ خاطرٕ چالو کرو۔</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">لوڈ یا بحال ہوون وقتہ چھہ آٹومیٹک قطار سیٹنگز دستیاب نہ۔</string>
     <string name="brink_ui_available_offline_3e5798">آف لائن دستیاب</string>
-    <string name="brink_ui_best_day_16161d">بہترین دۄہ %1$s</string>
     <string name="brink_ui_black_b406fb">کالا</string>
     <string name="brink_ui_bookmark_441da1">بک مارک</string>
     <string name="brink_ui_bookmark_current_position_1a8553">موجودہ مقام بک مارک کرو</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ثقافت تہ فنون</string>
     <string name="brink_ui_current_folder_5aeab2">موجودہ فولڈر</string>
     <string name="brink_ui_cycle_playback_speed_0405db">چلنہ ہند رفتار بدلاو</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">بۄتلہ 30 دوہن ہند روزانہ سننہ</string>
     <string name="brink_ui_dark_ae1ef0">گۄڈ</string>
     <string name="brink_ui_date_followed_462d1d">فالو کرنہ ہند تاریخ</string>
     <string name="brink_ui_days_listened_817604">سننہ ہنزۍ دۄہ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">چھپاونہ آمتۍ شو</string>
     <string name="brink_ui_hide_transcript_53025e">ٹرانسکرپٹ چھپاو</string>
     <string name="brink_ui_ideas_interviews_6a9add">خیال تہ انٹرویو</string>
-    <string name="brink_ui_in_total_9fdc22">کل %1$s</string>
     <string name="brink_ui_in_up_next_102205">اپ نیکسٹ منز</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">اپ نیکسٹ منز۔ اپ نیکسٹ پیٹھ ہٹاو</string>
-    <string name="brink_ui_inactive_episodes_010081">غیر فعال ایپیسوڈ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ان باکس آپشن</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">سارے فالو کرنہ آمتۍ شو چھہ شامل</string>
     <string name="brink_ui_intro_and_outro_32444e">تعارف تہ اختتام</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">پلے بیک بند سپد · دوبارہ کوشش خاطرٕ پلے دباو</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">چلنہ آمتۍ ایپیسوڈ چھہ مکمل منز۔</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">چلنہ آمتۍ ایپیسوڈ چھہ مکمل منز، آرکائیو شودۍ آرکائیو شود منز۔</string>
-    <string name="brink_ui_played_episodes_fcf595">چلنہ آمتۍ ایپیسوڈ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">پلیئر تہ منی پلیئر</string>
     <string name="brink_ui_playing_298c39">چلان</string>
     <string name="brink_ui_playing_now_885700">ہُنہ چلان</string>
@@ -355,10 +350,6 @@
         <item quantity="one">باب 1 برونہہ · %1$d باب</item>
         <item quantity="other">باب 1 برونہہ · %1$d باب</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d دۄہ سنتھ · بہترین دۄہ %2$s</item>
-        <item quantity="other">%1$d دۄہ سنتھ · بہترین دۄہ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ڈاؤن لوڈ مٹاو · %2$s</item>
         <item quantity="other">%1$d ڈاؤن لوڈ مٹاو · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s کٕ نوۍ ترین %1$d نہ چلنہ آمت ایپیسوڈ آف لائن سننہ خاطرٕ محفوظ کرو۔ ڈاؤن لوڈ چھہ موبائل ڈیٹا سیٹنگس مطابق۔</item>
         <item quantity="other">%2$s کٕ نوۍ ترین %1$d نہ چلنہ آمت ایپیسوڈ آف لائن سننہ خاطرٕ محفوظ کرو۔ ڈاؤن لوڈ چھہ موبائل ڈیٹا سیٹنگس مطابق۔</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">گۄڈنیک %1$d منتخب کرو</item>
-        <item quantity="other">گۄڈنیک %1$d منتخب کرو</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d منزہ گۄڈنیک %1$d ایپیسوڈ چھہ ڈیکھاوان۔</item>

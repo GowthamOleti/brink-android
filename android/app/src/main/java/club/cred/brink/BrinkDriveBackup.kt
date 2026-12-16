@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.accounts.Account
 import android.content.Context
 import android.content.SharedPreferences
@@ -76,9 +78,10 @@ internal object BrinkDriveBackup {
         val prefs = prefs(context)
         val saved = prefs.getString("account", null)
         check(saved == null || saved.equals(email, ignoreCase = true)) { "Drive is connected to another account" }
-        val editor = prefs.edit().putString("account", saved ?: email).remove("problem")
-        if (!prefs.contains("automatic")) editor.putBoolean("automatic", true)
-        check(editor.commit())
+        check(prefs.commitChanges {
+            putString("account", saved ?: email).remove("problem")
+            if (!prefs.contains("automatic")) putBoolean("automatic", true)
+        })
     }
 
     /** The caller holds [mutex]. Drive preferences are excluded from OS backup and transfer. */
@@ -86,7 +89,7 @@ internal object BrinkDriveBackup {
         val settings = prefs(context)
         BrinkDriveClient.validCohort(settings.getString(COHORT_KEY, null)) ?: run {
             val newCohort = UUID.randomUUID().toString()
-            newCohort.takeIf { settings.edit().putString(COHORT_KEY, newCohort).commit() }
+            newCohort.takeIf { settings.commitChanges { putString(COHORT_KEY, newCohort) } }
         }
     }
 
@@ -104,7 +107,7 @@ internal object BrinkDriveBackup {
             checkOwner()
             writer.upload(prepared, source = source)
         } finally { withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { prepared.close() } }
-        prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").remove(TOO_LARGE_AT_KEY).apply()
+        prefs(context).edit { putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").remove(TOO_LARGE_AT_KEY) }
         return saved
     }
 
@@ -146,7 +149,7 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             val authorization = Identity.getAuthorizationClient(applicationContext)
                 .authorize(BrinkDriveBackup.authorization(account)).await()
             if (authorization.hasResolution() || authorization.accessToken == null) {
-                prefs.edit().putString("problem", BrinkStoredText.encode(applicationContext, BrinkNotice.text(R.string.brink_ui2_drive_reconnect_automatic))).apply()
+                prefs.edit { putString("problem", BrinkStoredText.encode(applicationContext, BrinkNotice.text(R.string.brink_ui2_drive_reconnect_automatic))) }
                 return@withLock Result.failure()
             }
             val client = BrinkDriveClient(authorization.accessToken!!, BrinkDriveBackup.backupCohort(applicationContext))
@@ -156,13 +159,13 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             Result.success()
         } catch (cancel: CancellationException) { throw cancel }
         catch (tooLarge: BrinkBackupJson.TooLarge) {
-            prefs.edit().putLong(BrinkDriveBackup.TOO_LARGE_AT_KEY, System.currentTimeMillis())
+            prefs.edit { putLong(BrinkDriveBackup.TOO_LARGE_AT_KEY, System.currentTimeMillis())
                 .putString("problem", problem(BrinkNotice.text(R.string.brink_ui2_drive_retry_tomorrow,
-                    tooLarge.brinkNotice()?.parts?.singleOrNull() ?: tooLarge.message?.take(200).orEmpty()), null)).apply()
+                    tooLarge.brinkNotice()?.parts?.singleOrNull() ?: tooLarge.message?.take(200).orEmpty()), null)) }
             Result.success()
         }
         catch (error: Exception) {
-            prefs.edit().putString("problem", problem(error.brinkNotice(), error.message?.take(180))).apply()
+            prefs.edit { putString("problem", problem(error.brinkNotice(), error.message?.take(180))) }
             if (error is java.io.IOException || error is DriveFailure && (error.status == 429 || error.status >= 500)) Result.retry() else Result.failure()
         }
     }
@@ -173,10 +176,10 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
  * few seconds, inside the storage lock) load and run nothing heavier than a timestamp check.
  */
 internal object BrinkDriveBackupTrigger {
-    @Volatile private var app: Context? = null
+    @Volatile private var app: android.app.Application? = null
     private val lastRequest = AtomicLong(Long.MIN_VALUE)
 
-    fun install(context: Context) { app = context.applicationContext }
+    fun install(context: Context) { app = context.applicationContext as? android.app.Application }
 
     /** At most one request per window; changes in between are covered by the pending backup's snapshot. */
     internal fun shouldRequest(now: Long, last: Long): Boolean =

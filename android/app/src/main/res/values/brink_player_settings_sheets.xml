@@ -7,17 +7,17 @@
     <string name="brink_playback_custom_audio">Customize speed &amp; sound</string>
     <string name="brink_playback_using_audio_defaults">Uses the app’s speed, silence trimming and voice boost.</string>
     <string name="brink_playback_custom_skip">Customize skip buttons</string>
-    <string name="brink_playback_using_skip_defaults">App defaults: back %1$d sec, forward %2$d sec.</string>
+    <!-- The abbreviation sec is invariant. -->
+    <string tools:ignore="PluralsCandidate" name="brink_playback_using_skip_defaults">App defaults: back %1$d sec, forward %2$d sec.</string>
     <string name="brink_playback_episode_boundaries">Within each episode</string>
-    <string name="brink_playback_seconds">%1$d sec</string>
+    <!-- The abbreviation sec is invariant. -->
+    <string tools:ignore="PluralsCandidate" name="brink_playback_seconds">%1$d sec</string>
     <string name="brink_playback_start_resume">Starting &amp; resuming</string>
     <string name="brink_playback_player_display">Player display</string>
     <string name="brink_playback_interruptions">Interruptions</string>
     <string name="brink_playback_notifications">When a notification plays</string>
     <string name="brink_playback_resume_rewind">Rewind when resuming</string>
-    <string name="brink_playback_autoplay">Keep playing after Up Next</string>
-    <string name="brink_playback_resume">Rewind after a pause</string>
-    <string name="brink_playback_resume_help">Replay a little audio after you’ve been paused for 5 minutes or longer.</string>
+    <string name="brink_playback_autoplay">Continue when Up Next ends</string>
 
     <string name="brink_podcast_settings_title">Podcast settings</string>
     <string name="brink_podcast_settings_alerts">New episode alerts</string>
@@ -31,6 +31,8 @@
     <string name="brink_podcast_settings_list_defaults">App defaults: %1$s · %2$s</string>
     <string name="brink_podcast_settings_display_summary">Sort and group episodes</string>
     <string name="brink_podcast_settings_queue_summary">Add new episodes to Up Next</string>
+    <string name="brink_podcast_settings_queue_limit">Max episodes in Up Next</string>
+    <string name="brink_podcast_settings_archive_help">Archive inactive counts time since an episode was last played, downloaded, or scanned. Keep latest archives older episodes beyond that count while keeping the current episode, Up Next and bookmarks.</string>
     <string name="brink_podcast_settings_playlists_summary">Include this podcast in smart playlists</string>
     <string name="brink_podcast_settings_priority">Prioritize on Home</string>
     <string name="brink_podcast_settings_pin">Add podcast shortcut</string>
@@ -48,11 +50,6 @@
     <string name="brink_bedtime_preset">%1$d min</string>
     <string name="brink_bedtime_timer_running">Timer running</string>
     <string name="brink_bedtime_change_timer">Change timer</string>
-    <string name="brink_bedtime_custom_duration">Custom time</string>
-    <string name="brink_bedtime_duration_range">1 to 240 minutes</string>
-    <string name="brink_bedtime_enter_minutes">Minutes (1–240)</string>
-    <string name="brink_bedtime_enter_episodes">Number of episodes (1–240)</string>
-    <string name="brink_bedtime_enter_chapters">Number of chapters (1–240)</string>
     <string name="brink_bedtime_auto_restart">Restart when I resume</string>
     <string name="brink_bedtime_auto_restart_help">Restart when you resume playback within one minute after Bedtime ends.</string>
     <string name="brink_bedtime_shake">Shake to restart</string>

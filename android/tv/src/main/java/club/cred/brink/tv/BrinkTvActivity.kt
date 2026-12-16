@@ -38,6 +38,10 @@ class BrinkTvActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) launch = BrinkTvLaunch.parse(intent)
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            club.cred.brink.BrinkGoogleSyncRenewal.renewIfDue(this@BrinkTvActivity)
+        } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { club.cred.brink.BrinkGoogleSync.observe(application, model) } }
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
             val stack = rememberSaveable(saver = TvStackSaver) { mutableStateListOf<TvRoute>(TvRoute.Home) }
@@ -96,6 +100,7 @@ class BrinkTvActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         val app = applicationContext
+        club.cred.brink.BrinkGoogleSync.syncSoon(app)
         lifecycleScope.launch(Dispatchers.IO) { BrinkTvWatchNext.publish(app) }
     }
 }

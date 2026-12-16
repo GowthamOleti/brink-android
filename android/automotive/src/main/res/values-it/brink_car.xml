@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">La sincronizzazione della libreria Google non è disponibile in questa build.</string>
+    <string name="brink_car_sync_description">Utilizza lo stesso account Google del tuo telefono per sincronizzare podcast, playlist e progressi di ascolto.</string>
+    <string name="brink_car_opml_link">Collegamento HTTPS a un file OPML</string>
+    <string name="brink_car_section_sync">Sincronizzazione della libreria</string>
+    <string name="brink_car_library_load_failed">Impossibile aprire la tua libreria. Chiudi le impostazioni e riprova.</string>
+    <string name="brink_car_search_no_results">Nessun podcast corrisponde a \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cerca un podcast da seguire.</string>
+    <string name="brink_car_refresh_episodes">Aggiorna gli episodi</string>
+    <string name="brink_car_library_empty">Non stai ancora seguendo nessun podcast. Aggiungine alcuni, quindi sfogliali dalla schermata multimediale.</string>
+    <string name="brink_car_speed">Velocità</string>
+    <string name="brink_car_trim_silence_detail">Riduce le pause nel discorso</string>
+    <string name="brink_car_volume_boost">Aumento del volume</string>
+    <string name="brink_car_volume_boost_detail">Voci più forti rispetto al rumore della strada</string>
+    <string name="brink_car_show_played">Mostra gli episodi riprodotti</string>
+    <string name="brink_car_show_played_detail">Includi gli episodi riprodotti durante la navigazione in un podcast</string>
+    <string name="brink_car_metered_downloads">Scarica su dati mobili</string>
+    <string name="brink_car_metered_downloads_detail">Disattivato mantiene i download degli episodi su Wi-Fi</string>
+    <string name="brink_car_downloads_note">Gli episodi scaricati vengono visualizzati in Libreria → Download nella schermata multimediale e vengono riprodotti senza connessione.</string>
+    <string name="brink_car_notices">Avvisi</string>
+    <string name="brink_car_library_notices">%1$s avvisi</string>
+    <string name="brink_car_document_load_failed">Impossibile caricare questo documento.</string>
+    <string name="brink_car_about_version">Orlo per le auto %1$s</string>
+    <string name="brink_car_about_guest">Ascolta come ospite o collega il tuo account Google nella sincronizzazione della libreria.</string>
+    <string name="brink_car_open_source_licences">Licenze open source</string>
+</resources>

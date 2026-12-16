@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«تل راتلونکي ګډوډ کړئ» فعال دی. بله قسط په تصادفي ډول ټاکل کېږي.</string>
+    <string name="brink_p12_after_up_next_list">له راتلونکي وروسته: هغه لیست ته دوام ورکړئ چې تاسو پیل کړی و</string>
+    <string name="brink_p12_after_up_next_show">له راتلونکي وروسته: که شتون ولري له همدې خپرونې څخه اتوماتیک غږول</string>
+    <string name="brink_p12_after_up_next_stops">له راتلونکي وروسته: غږول درېږي</string>
+    <string name="brink_p12_up_next_settings">د راتلونکي ترتیبات</string>
+    <string name="brink_p12_shuffle_order_once">ترتیب یو ځل ګډوډ کړئ</string>
+    <string name="brink_p12_auto_added">په اتوماتیک ډول اضافه شوی</string>
+    <string name="brink_p12_manually_queued">په لاسي ډول کتار ته اضافه شوی</string>
+    <string name="brink_p12_not_downloaded">نه دی ډاونلوډ شوی</string>
+    <string name="brink_p12_playlist_save_limit">په یوه پلی لیست کې تر 1,000 قسطونو پورې خوندي کړئ.</string>
+    <string name="brink_p12_unliked">خوښه لرې شوه</string>
+    <string name="brink_p12_manage_playlists">پلی لیستونه اداره کړئ</string>
+    <string name="brink_p12_manage_playlists_hint">د دې قسط اضافه کولو لپاره پر یوه پلی لیست ټک وکړئ. د لرې کولو لپاره پر نښه شوي پلی لیست ټک وکړئ.</string>
+    <string name="brink_p12_removed_from_playlist">له %1$s څخه لرې شو</string>
+    <string name="brink_p12_playlist_no_changes">هېڅ بدلون خوندي نه شو. وګورئ چې قسط شتون لري او په پلی لیست کې ځای شته.</string>
+    <string name="brink_p12_playlist_play_title">دا پلی لیست باید څنګه وغږول شي؟</string>
+    <string name="brink_p12_playlist_play_body">«وروسته له اوسني یې وغږوئ» او «په پای کې یې وغږوئ» یوازې ورک شوي قسطونه اضافه کوي او ستاسو اوسنی کتار ساتي. ځای ناستی کول همدا اوس غږول پیلوي او %1$s لرې کوي. ستاسو پخوانی کتار د راتلونکي په تاریخچه کې خوندي کېږي.</string>
+    <string name="brink_p12_replace_and_play">راتلونکي ځای په ځای کړئ او وغږوئ</string>
+    <string name="brink_p12_playlist_type">د پلی لیست ډول</string>
+    <string name="brink_p12_playlist_type_manual">لاسي</string>
+    <string name="brink_p12_playlist_type_smart">هوښیار</string>
+    <string name="brink_p12_smart_rule_guide">یوه قاعده وټاکئ ترڅو برابر قسطونه په اتوماتیک ډول اضافه شي.</string>
+    <string name="brink_p12_smart_footer">برابر قسطونه په اتوماتیک ډول ښکاري.</string>
+    <string name="brink_p12_manual_footer">د هر قسط له مینو څخه قسطونه پخپله وټاکئ.</string>
+    <string name="brink_p12_create_smart_playlist">هوښیار پلی لیست جوړ کړئ</string>
+    <string name="brink_p12_filters_daily_limit">فلټرونه او ورځنی حد</string>
+    <string name="brink_p12_custom_filters_daily_limit">دودیز فلټرونه او ورځنی حد</string>
+    <string name="brink_p12_auto_add_front">نوي قسطونه د راتلونکي پیل ته ځي.</string>
+    <string name="brink_p12_auto_add_end">نوي قسطونه د راتلونکي پای ته ځي.</string>
+    <string name="brink_p12_auto_add_starts_newest">د دې فعالول له تر ټولو نوي شته قسط پیلېږي، بیا راتلونکې خپرېدنې اضافه کوي.</string>
+    <string name="brink_p12_episode_filters">د قسط فلټرونه</string>
+    <string name="brink_p12_any_length">هر اوږدوالی</string>
+    <string name="brink_p12_unknown_length_passes">هغه قسطونه چې اوږدوالی یې نامعلوم وي د اوږدوالي له فلټرونو تېرېږي.</string>
+    <string name="brink_p12_minimum_length">لږ تر لږه اوږدوالی</string>
+    <string name="brink_p12_maximum_length">ډېر تر ډېره اوږدوالی</string>
+    <string name="brink_p12_episode_title">د قسط سرلیک</string>
+    <string name="brink_p12_title_includes">سرلیک کې شامل وي</string>
+    <string name="brink_p12_title_excludes">سرلیک کې شامل نه وي</string>
+    <string name="brink_p12_any_of_these_words">له دې کلمو څخه هره یوه</string>
+    <string name="brink_p12_none_of_these_words">له دې کلمو څخه هېڅ یوه</string>
+    <string name="brink_p12_daily_queue_limit">د کتار ورځنی حد</string>
+    <string name="brink_p12_daily_limit_footer">په دې وسیله کې د دې خپرونې اتوماتیک اضافې شمېري. د قسط غږول یا لرې کول ځای نه خلاصوي. په نیمه شپه بیا پیلېږي.</string>
+    <string name="brink_p12_filters_future_only">بدلونونه پر راتلونکو خپرېدنو پلي کېږي. هغه قسطونه چې مخکې پرېښودل شوي بیا نه اضافه کېږي.</string>
+    <string name="brink_p12_reset_filters">فلټرونه بیا تنظیم کړئ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقې</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">په ورځ کې %d</item>
+        <item quantity="other">په ورځ کې %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">په اتوماتیک ډول ډاونلوډ شو</string>
+    <string name="brink_p12_download_settings">د ډاونلوډ ترتیبات</string>
+    <string name="brink_p12_library_search_catalog">په همدې کلمو د پادکاسټ په کتلاګ کې وپلټئ.</string>
+    <string name="brink_p12_search_all_podcasts">ټول پادکاسټونه وپلټئ</string>
+    <string name="brink_p12_search_your_library">خپل کتابتون وپلټئ</string>
+    <string name="brink_p12_following_status">تعقیب کېږي. %1$s</string>
+    <string name="brink_p12_alerts_on">د نوي قسط خبرتیاوې فعالې دي.</string>
+    <string name="brink_p12_alerts_off">د نوي قسط خبرتیاوې بندې دي.</string>
+    <string name="brink_p12_alerts_allow">د نوي قسط خبرتیاوو ترلاسه کولو لپاره خبرتیاوو ته اجازه ورکړئ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">د خوب ټایمر د %d دقیقې لپاره وټاکل شو</item>
+        <item quantity="other">د خوب ټایمر د %d دقیقو لپاره وټاکل شو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">د خوب ټایمر د دې قسط تر پایه وټاکل شو</item>
+        <item quantity="other">د خوب ټایمر د %d قسطونو تر پایه وټاکل شو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">د خوب ټایمر د دې فصل تر پایه وټاکل شو</item>
+        <item quantity="other">د خوب ټایمر د %d فصلونو تر پایه وټاکل شو</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">د خوب ټایمر %d دقیقه وغځول شو</item>
+        <item quantity="other">د خوب ټایمر %d دقیقې وغځول شو</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">د خوب ټایمر بند</string>
+    <string name="brink_p12_now_playing_label">اوس غږېږي: %1$s، له %2$s څخه</string>
+    <string name="brink_p12_open_full_player">بشپړ پلېیر پرانیزئ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">د %2$d څخه %1$d ځای ته ولېږدول شو</item>
+        <item quantity="other">د %2$d څخه %1$d ځای ته ولېږدول شو</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">له YouTube څخه</string>
+    <string name="brink_podcast_settings_queue_limit">په راتلونکي کې تر ټولو ډېر قسطونه</string>
+    <string name="brink_podcast_settings_archive_help">«غیر فعال آرشیف» هغه وخت شمېري چې قسط وروستی ځل غږول شوی، ډاونلوډ شوی یا سکین شوی. «وروستي وساتئ» له دې شمېر هاخوا زاړه قسطونه آرشیف کوي او اوسنی قسط، راتلونکي او بوک مارکونه ساتي.</string>
+    <string name="brink_p12_sleep_set_this_episode">د خوب ټایمر د دې قسط تر پایه وټاکل شو</string>
+    <string name="brink_p12_sleep_set_this_chapter">د خوب ټایمر د دې فصل تر پایه وټاکل شو</string>
+</resources>

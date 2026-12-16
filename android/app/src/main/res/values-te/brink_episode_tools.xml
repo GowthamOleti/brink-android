@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ట్రాన్స్‌క్రిప్ట్‌లో భాగాన్ని ఎంచుకోండి</string>
+    <string name="brink_use_passage">ఎంపికను ఉపయోగించండి</string>
+    <string name="brink_passage_missing">ఈ బుక్‌మార్క్ దగ్గర సమయంతో కూడిన ట్రాన్స్‌క్రిప్ట్ లేదు. ఎపిసోడ్ ట్రాన్స్‌క్రిప్ట్ తెరవండి లేదా వాక్యాన్ని టైప్ చేయండి.</string>
+    <string name="brink_metered_paused">మీటర్డ్ డేటాలో ప్లేబ్యాక్ పాజ్ అయింది</string>
+    <string name="brink_play_linked_clip">క్లిప్‌ను ప్లే చేయండి · %1$s–%2$s</string>
+</resources>

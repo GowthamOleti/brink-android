@@ -1,5 +1,9 @@
 package club.cred.brink
 
+import androidx.core.graphics.scale
+
+import androidx.core.graphics.createBitmap
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -14,7 +18,7 @@ import java.util.concurrent.atomic.AtomicLong
 internal object BrinkSurfaceArtwork {
     const val MAX_SIZE = 256
     private const val MAX_FILE_BYTES = 16L * 1024 * 1024
-    private val cache = LruCache<String, Pair<Long, Bitmap>>(2)
+    private val cache = LruCache<String, Pair<Long, Bitmap>>(12)
     private val generation = AtomicLong()
     fun boundedSize(sizePx: Int): Int = sizePx.coerceIn(1, MAX_SIZE)
     fun sampleSize(width: Int, height: Int, target: Int): Int {
@@ -22,7 +26,10 @@ internal object BrinkSurfaceArtwork {
         while (width / sample > target * 2 || height / sample > target * 2) sample *= 2
         return sample
     }
-    fun clear() { generation.incrementAndGet() }
+    fun clear() {
+        generation.incrementAndGet()
+        synchronized(this) { cache.evictAll() }
+    }
     fun loadEpisode(context: Context, id: String, sizePx: Int): Bitmap? {
         if (Looper.myLooper() == Looper.getMainLooper() || BrinkStorage.restoring) return null
         val episode = BrinkCatalogStore.preview(context, id) ?: return null
@@ -56,8 +63,11 @@ internal object BrinkSurfaceArtwork {
         }
         val bitmap = (remote ?: loadResource(context, resId, size))?.let { original ->
             val scale = minOf(1f, size.toFloat() / maxOf(original.width, original.height))
-            if (scale == 1f) original else Bitmap.createScaledBitmap(original,
-                (original.width * scale).toInt().coerceAtLeast(1), (original.height * scale).toInt().coerceAtLeast(1), true)
+            if (scale == 1f) original else original.scale(
+                (original.width * scale).toInt().coerceAtLeast(1),
+                (original.height * scale).toInt().coerceAtLeast(1),
+                true,
+            ).also { scaled -> if (scaled !== original) original.recycle() }
         }
         if (bitmap != null) cache.put(key, now to bitmap)
         return bitmap
@@ -75,8 +85,8 @@ internal object BrinkSurfaceArtwork {
                 parser.name in setOf("vector", "shape") || parser.name == "adaptive-icon" && resId in setOf(R.mipmap.ic_launcher, R.mipmap.ic_launcher_round)
             }
             if (!vector) return@runCatching null
-            val drawable = context.getDrawable(resId) ?: return@runCatching null
-            Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also {
+            val drawable = androidx.appcompat.content.res.AppCompatResources.getDrawable(context, resId) ?: return@runCatching null
+            createBitmap(size, size).also {
                 drawable.setBounds(0, 0, size, size); drawable.draw(Canvas(it))
             }
         } else {

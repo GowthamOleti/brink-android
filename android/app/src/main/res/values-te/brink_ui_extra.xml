@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s సేవ్ చేసిన కేటలాగ్‌లోని ప్లే చేసిన ప్రతి ఎపిసోడ్‌ను ఆర్కైవ్ చేయండి. ఆఫ్‌లైన్ కాపీలు, పెండింగ్ క్యూ ఎంట్రీలు తొలగించబడతాయి. ప్రస్తుత ఎపిసోడ్, ఇష్టాలు, బుక్‌మార్క్‌లు, వినే చరిత్ర అలాగే ఉంటాయి.</string>
     <string name="brink_ui_archive_selected_d70bea">ఎంచుకున్నవి ఆర్కైవ్ చేయి</string>
     <string name="brink_ui_archived_eddc81">ఆర్కైవ్ చేయబడింది</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">పరిమితి వద్ద, అదే రిఫ్రెష్ నుండి వచ్చిన తర్వాత ప్లే చేసేదాన్ని ‘తదుపరి ప్లే’ భర్తీ చేయగలదు. తదుపరిలో ఇప్పటికే ఉన్న ఎపిసోడ్‌లు క్యూలోనే ఉంటాయి.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">పరిమితి చేరినప్పుడు, అదే రిఫ్రెష్‌లోని చివరగా ప్లే చేయండి విడుదలను తదుపరి ప్లే చేయండి భర్తీ చేయవచ్చు. ఇప్పటికే తదుపరి జాబితాలో ఉన్న ఎపిసోడ్‌లు క్యూలోనే ఉంటాయి.</string>
     <string name="brink_ui_audio_and_video_0b7345">ఆడియో మరియు వీడియో</string>
     <string name="brink_ui_audio_only_bdba76">ఆడియో మాత్రమే</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">సెట్టింగ్‌లు → డౌన్‌లోడ్‌లలో ఆటోమేటిక్ డౌన్‌లోడ్‌లు ఆఫ్‌లో ఉన్నాయి; ఇది పని చేయడానికి వాటిని ఆన్ చేయండి.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">మీ లైబ్రరీ లోడ్ అవుతున్నప్పుడు లేదా పునరుద్ధరించబడుతున్నప్పుడు ఆటోమేటిక్ క్యూ సెట్టింగ్‌లు అందుబాటులో ఉండవు.</string>
     <string name="brink_ui_available_offline_3e5798">ఆఫ్‌లైన్‌లో అందుబాటులో ఉంది</string>
-    <string name="brink_ui_best_day_16161d">ఉత్తమ రోజు %1$s</string>
     <string name="brink_ui_black_b406fb">నలుపు</string>
     <string name="brink_ui_bookmark_441da1">బుక్‌మార్క్</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ప్రస్తుత స్థానాన్ని బుక్‌మార్క్ చేయండి</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">సంస్కృతి &amp; కళలు</string>
     <string name="brink_ui_current_folder_5aeab2">ప్రస్తుత ఫోల్డర్</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ప్లేబ్యాక్ వేగాన్ని మార్చండి</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">గత 30 రోజుల రోజువారీ వినడం</string>
     <string name="brink_ui_dark_ae1ef0">డార్క్</string>
     <string name="brink_ui_date_followed_462d1d">ఫాలో చేసిన తేదీ</string>
     <string name="brink_ui_days_listened_817604">వినిన రోజులు</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">దాచిన షోలు</string>
     <string name="brink_ui_hide_transcript_53025e">లిఖిత రూపాన్ని దాచండి</string>
     <string name="brink_ui_ideas_interviews_6a9add">ఆలోచనలు &amp; ఇంటర్వ్యూలు</string>
-    <string name="brink_ui_in_total_9fdc22">మొత్తం %1$s</string>
     <string name="brink_ui_in_up_next_102205">తదుపరిలో ఉంది</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">తదుపరిలో ఉంది. తదుపరి నుండి తీసివేయండి</string>
-    <string name="brink_ui_inactive_episodes_010081">క్రియాశీలంగా లేని ఎపిసోడ్‌లు</string>
     <string name="brink_ui_inbox_options_2cfaa5">ఇన్‌బాక్స్ ఎంపికలు</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ఫాలో అవుతున్న అన్ని షోలు ఉంటాయి</string>
     <string name="brink_ui_intro_and_outro_32444e">ఇంట్రో మరియు అవుట్రో</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ప్లేబ్యాక్ ఆగింది · మళ్లీ ప్రయత్నించడానికి ప్లే నొక్కండి</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ప్లే చేసిన ఎపిసోడ్‌లు ‘పూర్తయినవి’లో ఉంటాయి.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ప్లే చేసిన ఎపిసోడ్‌లు ‘పూర్తయినవి’లో, ఆర్కైవ్ చేసినవి ‘ఆర్కైవ్ చేయబడింది’లో ఉంటాయి.</string>
-    <string name="brink_ui_played_episodes_fcf595">ప్లే చేసిన ఎపిసోడ్‌లు</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ప్లేయర్ మరియు మినీ-ప్లేయర్</string>
     <string name="brink_ui_playing_298c39">ప్లే అవుతోంది</string>
     <string name="brink_ui_playing_now_885700">ఇప్పుడు ప్లే అవుతోంది</string>
@@ -355,10 +350,6 @@
         <item quantity="one">అధ్యాయం 1 ముందు · %1$d అధ్యాయం</item>
         <item quantity="other">అధ్యాయం 1 ముందు · %1$d అధ్యాయాలు</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d రోజు విన్నారు · ఉత్తమ రోజు %2$s</item>
-        <item quantity="other">%1$d రోజులు విన్నారు · ఉత్తమ రోజు %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d డౌన్‌లోడ్‌ను తొలగించండి · %2$s</item>
         <item quantity="other">%1$d డౌన్‌లోడ్‌లను తొలగించండి · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">ఆఫ్‌లైన్ వినడం కోసం %2$s యొక్క కొత్త %1$d ప్లే చేయని ఎపిసోడ్‌ను సేవ్ చేయండి. డౌన్‌లోడ్‌లు మీ మొబైల్-డేటా సెట్టింగ్‌ను అనుసరిస్తాయి.</item>
         <item quantity="other">ఆఫ్‌లైన్ వినడం కోసం %2$s యొక్క కొత్త %1$d ప్లే చేయని ఎపిసోడ్‌లను సేవ్ చేయండి. డౌన్‌లోడ్‌లు మీ మొబైల్-డేటా సెట్టింగ్‌ను అనుసరిస్తాయి.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">మొదటి %1$d ఎంచుకోండి</item>
-        <item quantity="other">మొదటి %1$d ఎంచుకోండి</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d ఎపిసోడ్‌లో మొదటి %1$d చూపుతోంది.</item>

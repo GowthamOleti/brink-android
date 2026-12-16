@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Share shows links (trybrink.app/list) -->
+    <string name="brink_p15_shared_shows">Shared shows</string>
+    <string name="brink_p15_list_privacy">Anyone with the link can see these shows. The list lives in the link itself; Brink doesn’t store it.</string>
+    <string name="brink_p15_list_shows">Shows</string>
+    <string name="brink_p15_list_select_all">Select all</string>
+    <string name="brink_p15_list_deselect_all">Deselect all</string>
+    <string name="brink_p15_list_private_feed">Private feed, not shared</string>
+    <string name="brink_p15_list_choose_shows">Choose shows to share</string>
+    <string name="brink_p15_list_share_opml">Share as OPML file</string>
+    <plurals name="brink_p15_list_share_count">
+        <item quantity="one">Share %d show</item>
+        <item quantity="other">Share %d shows</item>
+    </plurals>
+    <plurals name="brink_p15_list_private_left_out">
+        <item quantity="one">%d private show left out. Its feed address contains your personal subscription key.</item>
+        <item quantity="other">%d private shows left out. Their feed addresses contain your personal subscription key.</item>
+    </plurals>
+    <plurals name="brink_p15_list_unsupported_left_out">
+        <item quantity="one">%d show can’t be shared because it isn’t a web feed.</item>
+        <item quantity="other">%d shows can’t be shared because they aren’t web feeds.</item>
+    </plurals>
+    <plurals name="brink_p15_list_truncated">
+        <item quantity="one">%d show left out to keep the link short.</item>
+        <item quantity="other">%d shows left out to keep the link short.</item>
+    </plurals>
+    <plurals name="brink_p15_list_show_count">
+        <item quantity="one">%d show</item>
+        <item quantity="other">%d shows</item>
+    </plurals>
+    <string name="brink_p15_list_follow">Follow</string>
+    <string name="brink_p15_list_following">Following</string>
+    <string name="brink_p15_list_follow_all">Follow all</string>
+    <string name="brink_p15_list_new_folder">Add to a new folder</string>
+    <string name="brink_p15_list_folder_failed">The shows are followed, but the folder couldn’t be made. Try again from Library.</string>
+    <string name="brink_p15_list_cant_open">This link can’t be opened</string>
+    <string name="brink_p15_list_newer_version">It was made by a newer version of Brink. Update Brink from Google Play, then open the link again.</string>
+    <string name="brink_p15_list_too_large">This list is larger than Brink can open.</string>
+    <string name="brink_p15_list_empty">There are no shows in this link.</string>
+    <string name="brink_p15_list_cut_off">The link may have been cut off when it was copied. Ask for it again.</string>
+    <string name="brink_p15_discover_preview">Preview show</string>
+    <string name="brink_p15_explore_category">Explore %1$s</string>
+    <string name="brink_p15_explore_category_body">Top shows, fresh episodes and narrower topics in %1$s.</string>
+    <string name="brink_p15_category_episodes">Trending in %1$s</string>
+    <string name="brink_p15_trending_episodes">Trending episodes</string>
+    <string name="brink_p15_trending_episodes_subtitle">Fresh episodes from top shows in %1$s.</string>
+    <string name="brink_p15_episodes_unavailable">Episodes unavailable</string>
+    <string name="brink_p15_episodes_unavailable_body">Check your connection and try again.</string>
+    <string name="brink_p15_editors_choice">Editor’s Choice</string>
+    <string name="brink_p15_editors_choice_subtitle">Selected by Brink’s editorial team.</string>
+    <string name="brink_p15_networks">Networks</string>
+    <string name="brink_p15_networks_subtitle">Browse shows by the publishers behind them.</string>
+    <string name="brink_p15_from_network">From %1$s</string>
+    <string name="brink_p15_narrower_topics">Narrower topics</string>
+    <string name="brink_p15_network_npr">Journalism, big ideas, and stories worth your time.</string>
+    <string name="brink_p15_network_wondery">Blockbuster storytelling you’ll binge in a weekend.</string>
+    <string name="brink_p15_network_vox">Sharp takes on tech, culture, and the way we live now.</string>
+    <string name="brink_p15_network_pushkin">Malcolm Gladwell and friends, rethinking everything.</string>
+    <string name="brink_p15_network_ted">Ideas worth spreading, now in your ears.</string>
+    <string name="brink_p15_network_iheart">The shows everyone’s talking about.</string>
+</resources>

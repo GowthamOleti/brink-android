@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep played episodes and the Earlier group in Up Next. -->
+    <string name="brink_p15_un_keep_played">Keep played episodes</string>
+    <string name="brink_p15_un_keep_played_on">Finished episodes stay in Up Next until you remove them.</string>
+    <string name="brink_p15_un_keep_played_off">Episodes leave Up Next when you finish them.</string>
+    <string name="brink_p15_un_earlier">Earlier in Up Next (%1$d)</string>
+    <string name="brink_p15_un_expanded">Expanded</string>
+    <string name="brink_p15_un_collapsed">Collapsed</string>
+    <string name="brink_p15_un_remove_earlier">Remove from Earlier</string>
+    <string name="brink_p15_un_clear_earlier">Clear Earlier</string>
+    <string name="brink_p15_un_removed_earlier">Removed from Earlier</string>
+    <string name="brink_p15_un_cleared_earlier">Earlier cleared</string>
+    <!-- Up Next selection toolbar. -->
+    <string name="brink_p15_un_toolbar">Selection toolbar</string>
+    <string name="brink_p15_un_toolbar_shown">Shown in toolbar</string>
+    <string name="brink_p15_un_toolbar_shown_help">Up to three actions appear while you select episodes in Up Next.</string>
+    <string name="brink_p15_un_toolbar_only_more">Only More is shown. Add an action below.</string>
+    <string name="brink_p15_un_toolbar_only_more_short">Only More</string>
+    <string name="brink_p15_un_in_more">In More</string>
+    <string name="brink_p15_un_in_more_help">These stay one tap away in the More menu, in this order.</string>
+    <string name="brink_p15_un_move_to_more">Move %1$s to More</string>
+    <string name="brink_p15_un_add_to_toolbar">Add %1$s to the toolbar</string>
+    <string name="brink_p15_un_restore_defaults">Restore defaults</string>
+    <string name="brink_p15_un_customize_toolbar">Customize toolbar</string>
+    <string name="brink_p15_un_more_actions">More Up Next episode actions</string>
+    <string name="brink_p15_un_like">Like</string>
+    <!-- Speed, sound and skip: every podcast. -->
+    <string name="brink_p15_un_every_podcast">Every podcast</string>
+    <string name="brink_p15_un_apply_all">Apply to all podcasts</string>
+    <string name="brink_p15_un_apply_none">Every podcast already follows these settings.</string>
+    <plurals name="brink_p15_un_apply_footer">
+        <item quantity="one">%1$d podcast carries its own speed, skip or audio settings. Applying clears them so it follows the ones above.</item>
+        <item quantity="other">%1$d podcasts carry their own speed, skip or audio settings. Applying clears them so they all follow the ones above.</item>
+    </plurals>
+    <plurals name="brink_p15_un_podcasts">
+        <item quantity="one">%1$d podcast</item>
+        <item quantity="other">%1$d podcasts</item>
+    </plurals>
+    <string name="brink_p15_un_apply_title">Use these settings for every podcast?</string>
+    <plurals name="brink_p15_un_apply_body">
+        <item quantity="one">%1$d podcast will lose its own speed, skip and audio settings and follow yours instead. How it lists its episodes is left alone.</item>
+        <item quantity="other">%1$d podcasts will lose their own speed, skip and audio settings and follow yours instead. How each lists its episodes is left alone.</item>
+    </plurals>
+    <string name="brink_p15_un_apply_confirm">Use these settings</string>
+    <string name="brink_p15_un_applied_done">Every podcast now follows your settings</string>
+    <string name="brink_p15_un_reset">Reset playback settings</string>
+    <string name="brink_p15_un_reset_title">Reset playback settings for all podcasts?</string>
+    <string name="brink_p15_un_reset_body">This resets speed, skip intervals, audio effects, the episode tap action and every podcast\'s own playback settings. Up Next, your library, downloads and listening history stay unchanged.</string>
+    <string name="brink_p15_un_reset_done">Playback settings reset</string>
+</resources>

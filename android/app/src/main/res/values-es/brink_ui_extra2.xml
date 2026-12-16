@@ -13,11 +13,9 @@
     <string name="brink_ui2_topic_sports">Deportes</string>
     <string name="brink_ui2_topic_entertainment">Entretenimiento</string>
     <string name="brink_ui2_topic_history">Historia</string>
-    <string name="brink_playlist_new_smart">Nueva lista inteligente</string>
     <string name="brink_shortcut_no_downloads">Aún no has descargado nada</string>
     <string name="brink_search_liked">Buscar en los episodios que te gustan</string>
     <string name="brink_collection_liked_episodes">Episodios que te gustan</string>
-    <string name="brink_bookmark_note_unsaved">¿Guardar los cambios?</string>
     <string name="brink_bookmark_note_play_clip">Reproducir clip</string>
     <string name="brink_collection_cleanup">Limpiar</string>
     <string name="brink_collection_play_all">Reproducir todo</string>

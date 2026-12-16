@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Rêza Lêdanê herdem tevlihev bike” vekirî ye. Beşa din bi rasthatinî tê hilbijartin.</string>
+    <string name="brink_p12_after_up_next_list">Piştî Rêza Lêdanê: lîsteya ku te dest pê kir bidomîne</string>
+    <string name="brink_p12_after_up_next_show">Piştî Rêza Lêdanê: heke hebe, ji vê bernameyê bixweber lê bide</string>
+    <string name="brink_p12_after_up_next_stops">Piştî Rêza Lêdanê: lêdan disekine</string>
+    <string name="brink_p12_up_next_settings">Mîhengên Rêza Lêdanê</string>
+    <string name="brink_p12_shuffle_order_once">Rêzê carekê tevlihev bike</string>
+    <string name="brink_p12_auto_added">Bixweber hate zêdekirin</string>
+    <string name="brink_p12_manually_queued">Bi destan hate rêzkirin</string>
+    <string name="brink_p12_not_downloaded">Nehatiye daxistin</string>
+    <string name="brink_p12_playlist_save_limit">Di lîsteya lêdanê de heta 1.000 beşan tomar bike.</string>
+    <string name="brink_p12_unliked">Ecibandin hate rakirin</string>
+    <string name="brink_p12_manage_playlists">Lîsteyên lêdanê birêve bibe</string>
+    <string name="brink_p12_manage_playlists_hint">Ji bo zêdekirina vê beşê li lîsteyeke lêdanê bitikîne. Ji bo rakirinê li lîsteyeke nîşankirî bitikîne.</string>
+    <string name="brink_p12_removed_from_playlist">Ji %1$s hate rakirin</string>
+    <string name="brink_p12_playlist_no_changes">Ti guhertin nehat tomarkirin. Kontrol bike ku beş heye û di lîsteya lêdanê de cih heye.</string>
+    <string name="brink_p12_playlist_play_title">Divê ev lîsteya lêdanê çawa were lêdan?</string>
+    <string name="brink_p12_playlist_play_body">“Wekî ya din lê bide” û “Wekî ya dawî lê bide” tenê beşên kêm zêde dikin û rêza te ya niha diparêzin. Guhertin lêdanê niha dest pê dike û %1$s radike. Rêza te ya berê di Dîroka Rêza Lêdanê de tê tomarkirin.</string>
+    <string name="brink_p12_replace_and_play">Rêza Lêdanê biguherîne û lê bide</string>
+    <string name="brink_p12_playlist_type">Cureyê lîsteya lêdanê</string>
+    <string name="brink_p12_playlist_type_manual">Bi destan</string>
+    <string name="brink_p12_playlist_type_smart">Jîr</string>
+    <string name="brink_p12_smart_rule_guide">Qaîdeyekê hilbijêre da ku beşên lihevhatî bixweber werin zêdekirin.</string>
+    <string name="brink_p12_smart_footer">Beşên lihevhatî bixweber xuya dibin.</string>
+    <string name="brink_p12_manual_footer">Beşan bi xwe ji menûya her beşê hilbijêre.</string>
+    <string name="brink_p12_create_smart_playlist">Lîsteya lêdanê ya jîr biafirîne</string>
+    <string name="brink_p12_filters_daily_limit">Parzûn û sînorê rojane</string>
+    <string name="brink_p12_custom_filters_daily_limit">Parzûnên taybet û sînorê rojane</string>
+    <string name="brink_p12_auto_add_front">Beşên nû diçin destpêka Rêza Lêdanê.</string>
+    <string name="brink_p12_auto_add_end">Beşên nû diçin dawiya Rêza Lêdanê.</string>
+    <string name="brink_p12_auto_add_starts_newest">Dema ev were vekirin, bi beşa herî nû ya heyî dest pê dike, paşê weşanên pêşerojê zêde dike.</string>
+    <string name="brink_p12_episode_filters">Parzûnên beşan</string>
+    <string name="brink_p12_any_length">Her dirêjahî</string>
+    <string name="brink_p12_unknown_length_passes">Beşên ku dirêjahiya wan nayê zanîn ji parzûnên dirêjahiyê derbas dibin.</string>
+    <string name="brink_p12_minimum_length">Dirêjahiya herî kêm</string>
+    <string name="brink_p12_maximum_length">Dirêjahiya herî zêde</string>
+    <string name="brink_p12_episode_title">Sernavê beşê</string>
+    <string name="brink_p12_title_includes">Sernav dihewîne</string>
+    <string name="brink_p12_title_excludes">Sernav nahewîne</string>
+    <string name="brink_p12_any_of_these_words">Her yek ji van peyvan</string>
+    <string name="brink_p12_none_of_these_words">Ti yek ji van peyvan</string>
+    <string name="brink_p12_daily_queue_limit">Sînorê rêzê yê rojane</string>
+    <string name="brink_p12_daily_limit_footer">Zêdekirinên bixweber ên ji vê bernameyê li ser vê cîhazê dihejmêre. Lêdan an rakirina beşekê cih vala nake. Di nîvê şevê de ji nû ve dest pê dike.</string>
+    <string name="brink_p12_filters_future_only">Guhertin li ser weşanên pêşerojê derbas dibin. Beşên ku berê hatine derbaskirin dîsa nayên zêdekirin.</string>
+    <string name="brink_p12_reset_filters">Parzûnan ji nû ve saz bike</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d deq</item>
+        <item quantity="other">%d deq</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Rojê %d</item>
+        <item quantity="other">Rojê %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Bixweber hate daxistin</string>
+    <string name="brink_p12_download_settings">Mîhengên daxistinê</string>
+    <string name="brink_p12_library_search_catalog">Bi heman peyvan di kataloga podkastan de bigere.</string>
+    <string name="brink_p12_search_all_podcasts">Li hemû podkastan bigere</string>
+    <string name="brink_p12_search_your_library">Li pirtûkxaneya xwe bigere</string>
+    <string name="brink_p12_following_status">Tê şopandin. %1$s</string>
+    <string name="brink_p12_alerts_on">Hişyariyên beşên nû vekirî ne.</string>
+    <string name="brink_p12_alerts_off">Hişyariyên beşên nû girtî ne.</string>
+    <string name="brink_p12_alerts_allow">Ji bo hişyariyên beşên nû destûrê bide agahdariyan.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Demjimêra xewê ji bo %d deqeyê hate danîn</item>
+        <item quantity="other">Demjimêra xewê ji bo %d deqeyan hate danîn</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Demjimêra xewê ji bo dawiya vê beşê hate danîn</item>
+        <item quantity="other">Demjimêra xewê ji bo dawiya %d beşan hate danîn</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Demjimêra xewê ji bo dawiya vê bendê hate danîn</item>
+        <item quantity="other">Demjimêra xewê ji bo dawiya %d bendan hate danîn</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Demjimêra xewê %d deqe hate dirêjkirin</item>
+        <item quantity="other">Demjimêra xewê %d deqe hate dirêjkirin</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Demjimêra xewê girtî</string>
+    <string name="brink_p12_now_playing_label">Niha tê lêdan: %1$s, ji %2$s</string>
+    <string name="brink_p12_open_full_player">lêdera tevahî veke</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Hate birin cihê %1$d ji %2$d</item>
+        <item quantity="other">Hate birin cihê %1$d ji %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">ji YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Herî zêde beş di Rêza Lêdanê de</string>
+    <string name="brink_podcast_settings_archive_help">“Arşîvkirina neçalakan” dema ji lêdan, daxistin an kontrolkirina dawî ya beşekê ve dihejmêre. “Yên herî nû bihêle” beşên kevntir ên li derveyî wê hejmarê arşîv dike, lê beşa niha, Rêza Lêdanê û nîşankeran diparêze.</string>
+    <string name="brink_p12_sleep_set_this_episode">Demjimêra xewê ji bo dawiya vê beşê hate danîn</string>
+    <string name="brink_p12_sleep_set_this_chapter">Demjimêra xewê ji bo dawiya vê bendê hate danîn</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Automotive settings activity (BrinkCarSettingsActivity.kt). -->
+    <string name="brink_car_section_sync">Library sync</string>
+    <string name="brink_car_library_load_failed">Your library could not be opened. Close settings and try again.</string>
+    <string name="brink_car_search_no_results">No podcasts match \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Search for a podcast to follow.</string>
+    <string name="brink_car_refresh_episodes">Refresh episodes</string>
+    <string name="brink_car_library_empty">You aren\'t following any podcasts yet. Add some, then browse them from the media screen.</string>
+    <string name="brink_car_speed">Speed</string>
+    <!-- Playback speed option, e.g. "1.5×". %1$s is the locale-formatted number. -->
+    <string name="brink_car_speed_value" translatable="false">%1$s×</string>
+    <string name="brink_car_trim_silence_detail">Shortens pauses in speech</string>
+    <string name="brink_car_volume_boost">Volume boost</string>
+    <string name="brink_car_volume_boost_detail">Louder voices over road noise</string>
+    <string name="brink_car_show_played">Show played episodes</string>
+    <string name="brink_car_show_played_detail">Include played episodes when browsing a podcast</string>
+    <string name="brink_car_metered_downloads">Download on mobile data</string>
+    <string name="brink_car_metered_downloads_detail">Off keeps episode downloads to Wi-Fi</string>
+    <string name="brink_car_downloads_note">Downloaded episodes appear under Library → Downloads on the media screen and play without a connection.</string>
+    <string name="brink_car_notices">Notices</string>
+    <!-- License list entry. %1$s is a library name such as Haze or ZXing. -->
+    <string name="brink_car_library_notices">%1$s notices</string>
+    <string name="brink_car_document_load_failed">This document could not be loaded.</string>
+    <!-- %1$s is the app version name. -->
+    <string name="brink_car_about_version">Brink for cars %1$s</string>
+    <string name="brink_car_about_guest">Listen as a guest or connect your Google account in Library sync.</string>
+    <string name="brink_car_open_source_licences">Open source licences</string>
+</resources>

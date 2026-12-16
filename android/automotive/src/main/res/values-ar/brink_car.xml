@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">مزامنة مكتبة Google غير متاحة في هذا الإصدار.</string>
+    <string name="brink_car_sync_description">استخدم نفس حساب Google الموجود على هاتفك لمزامنة ملفات البودكاست وقوائم التشغيل وتقدم الاستماع.</string>
+    <string name="brink_car_opml_link">رابط HTTPS إلى ملف OPML</string>
+    <string name="brink_car_section_sync">مزامنة المكتبة</string>
+    <string name="brink_car_library_load_failed">لا يمكن فتح مكتبتك. أغلق الإعدادات وحاول مرة أخرى.</string>
+    <string name="brink_car_search_no_results">لا توجد ملفات بودكاست متطابقة مع \"%1$s\".</string>
+    <string name="brink_car_search_prompt">ابحث عن بودكاست لمتابعته.</string>
+    <string name="brink_car_refresh_episodes">تحديث الحلقات</string>
+    <string name="brink_car_library_empty">أنت لا تتابع أي ملفات بودكاست حتى الآن. قم بإضافة بعضها، ثم تصفحها من شاشة الوسائط.</string>
+    <string name="brink_car_speed">السرعة</string>
+    <string name="brink_car_trim_silence_detail">- تقصير فترات التوقف في الكلام</string>
+    <string name="brink_car_volume_boost">زيادة الحجم</string>
+    <string name="brink_car_volume_boost_detail">أصوات أعلى من ضوضاء الطريق</string>
+    <string name="brink_car_show_played">عرض الحلقات التي تم تشغيلها</string>
+    <string name="brink_car_show_played_detail">قم بتضمين الحلقات التي تم تشغيلها عند تصفح البودكاست</string>
+    <string name="brink_car_metered_downloads">التنزيل على بيانات الجوال</string>
+    <string name="brink_car_metered_downloads_detail">يؤدي إيقاف التشغيل إلى الاحتفاظ بتنزيلات الحلقات على شبكة Wi-Fi</string>
+    <string name="brink_car_downloads_note">تظهر الحلقات التي تم تنزيلها ضمن المكتبة → التنزيلات على شاشة الوسائط ويتم تشغيلها بدون اتصال.</string>
+    <string name="brink_car_notices">إشعارات</string>
+    <string name="brink_car_library_notices">%1$s الاشعارات</string>
+    <string name="brink_car_document_load_failed">لا يمكن تحميل هذا المستند.</string>
+    <string name="brink_car_about_version">برينك للسيارات %1$s</string>
+    <string name="brink_car_about_guest">استمع كضيف أو قم بتوصيل حساب Google الخاص بك في مزامنة المكتبة.</string>
+    <string name="brink_car_open_source_licences">تراخيص مفتوحة المصدر</string>
+</resources>

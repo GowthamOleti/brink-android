@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archiva todos los episodios reproducidos del catálogo guardado de %1$s. Se eliminan las copias sin conexión y las entradas pendientes de A continuación. Se conservan el episodio actual, los Me gusta, los marcadores y el historial de escucha.</string>
     <string name="brink_ui_archive_selected_d70bea">Archivar selección</string>
     <string name="brink_ui_archived_eddc81">Archivado</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al llegar al límite, Reproducir a continuación puede sustituir una novedad de Reproducir más tarde de la misma actualización. Los episodios que ya están en A continuación se quedan en la cola.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al llegar al límite, Reproducir a continuación puede reemplazar un lanzamiento de Reproducir al final de la misma actualización. Los episodios que ya están en A continuación siguen en la cola.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio y vídeo</string>
     <string name="brink_ui_audio_only_bdba76">Solo audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Las descargas automáticas están desactivadas en Ajustes → Descargas; actívalas para que esto funcione.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Los ajustes de la cola automática no están disponibles mientras tu biblioteca se carga o se restaura.</string>
     <string name="brink_ui_available_offline_3e5798">Disponible sin conexión</string>
-    <string name="brink_ui_best_day_16161d">Mejor día: %1$s</string>
     <string name="brink_ui_black_b406fb">Negro</string>
     <string name="brink_ui_bookmark_441da1">Marcador</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Añadir marcador en la posición actual</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultura y artes</string>
     <string name="brink_ui_current_folder_5aeab2">Carpeta actual</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cambiar velocidad de reproducción</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Escucha diaria de los últimos 30 días</string>
     <string name="brink_ui_dark_ae1ef0">Oscuro</string>
     <string name="brink_ui_date_followed_462d1d">Fecha de seguimiento</string>
     <string name="brink_ui_days_listened_817604">Días de escucha</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podcasts ocultos</string>
     <string name="brink_ui_hide_transcript_53025e">Ocultar transcripción</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideas y entrevistas</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s en total</string>
     <string name="brink_ui_in_up_next_102205">En A continuación</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">En A continuación. Quitar de A continuación</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodios inactivos</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opciones de la bandeja de entrada</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Incluye todos los podcasts que sigues</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro y outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Reproducción detenida · toca reproducir para reintentar</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Los episodios reproducidos están en Completados.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Los episodios reproducidos están en Completados y los archivados en Archivados.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodios reproducidos</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Reproductor y minirreproductor</string>
     <string name="brink_ui_playing_298c39">Reproduciendo</string>
     <string name="brink_ui_playing_now_885700">Reproduciendo ahora</string>
@@ -357,11 +352,6 @@
         <item quantity="many">Antes del capítulo 1 · %1$d de capítulos</item>
         <item quantity="other">Antes del capítulo 1 · %1$d capítulos</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d día de escucha · mejor día: %2$s</item>
-        <item quantity="many">%1$d de días de escucha · mejor día: %2$s</item>
-        <item quantity="other">%1$d días de escucha · mejor día: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Eliminar %1$d descarga · %2$s</item>
         <item quantity="many">Eliminar %1$d de descargas · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">Guarda el último episodio sin reproducir (%1$d) de %2$s para escucharlo sin conexión. Las descargas siguen tu ajuste de datos móviles.</item>
         <item quantity="many">Guarda los %1$d últimos episodios sin reproducir de %2$s para escucharlos sin conexión. Las descargas siguen tu ajuste de datos móviles.</item>
         <item quantity="other">Guarda los %1$d últimos episodios sin reproducir de %2$s para escucharlos sin conexión. Las descargas siguen tu ajuste de datos móviles.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Seleccionar los %1$d primeros</item>
-        <item quantity="many">Seleccionar los %1$d primeros</item>
-        <item quantity="other">Seleccionar los %1$d primeros</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Mostrando los primeros %1$d de %2$d episodios.</item>

@@ -25,22 +25,62 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
         BrinkLocalFileActions(episode, state, model, shortcuts, detailControls)
         return
     }
+    val current = state.current?.id == episode.id
+    val liked = episode.id in state.liked
+    val played = episode.id in state.completed
+    val inPlaylist = state.playlists.any { episode.id in it.episodeIds }
+    val queueIndex = state.queue.indexOf(episode.id)
+    // iPhone's More order: Share, Watch video, Like, Archive, Playlists, the Up Next set, Mark played.
     // The playing episode can't be archived: confirming used to end in "0 episodes updated; 1 skipped".
     // Archive works as in the Inbox and episode rows: at once, with Undo.
-    val actions = listOf(
-        BrinkIconAction(if (archived) BrinkSymbols.Unarchive else BrinkSymbols.Archive,
-            if (archived) "Unarchive episode" else "Archive episode", writable && (archived || state.current?.id != episode.id)) {
-            feedback(BrinkHaptic.Confirm)
-            if (archived) model.setArchived(listOf(episode.id), false) else model.archiveFromInbox(listOf(episode.id))
-        },
-        BrinkIconAction(BrinkSymbols.Share, "Share episode", shareUrl.startsWith("https://")) {
+    val actions = buildList {
+        add(BrinkIconAction(BrinkSymbols.Share, "Share episode", shareUrl.startsWith("https://")) {
             feedback(BrinkHaptic.Press)
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, "${episode.title} — ${episode.showTitle}\n$shareUrl")
             }, resources.getString(R.string.brink_ui_share_episode_5a0321)))
-        },
-    )
+        })
+        if (BrinkYouTubeFeedUrl.isWatch(episode)) add(BrinkIconAction(BrinkSymbols.OpenInNew, stringResource(R.string.brink_youtube_open)) {
+            feedback(BrinkHaptic.Press); openBrinkLink(context, episode.link.takeIf { BrinkYouTubeFeedUrl.isWatchUrl(it) } ?: episode.audio)
+        })
+        add(BrinkIconAction(if (liked) BrinkSymbols.Favorite else BrinkSymbols.FavoriteBorder,
+            if (liked) stringResource(R.string.brink_ui_unlike_e4fc40) else "Like", writable) {
+            feedback(BrinkHaptic.Confirm); model.like(episode.id)
+        })
+        add(BrinkIconAction(if (archived) BrinkSymbols.Unarchive else BrinkSymbols.Archive,
+            if (archived) "Unarchive episode" else "Archive episode", writable && (archived || !current)) {
+            feedback(BrinkHaptic.Confirm)
+            if (archived) model.setArchived(listOf(episode.id), false) else model.archiveFromInbox(listOf(episode.id))
+        })
+        add(BrinkIconAction(if (inPlaylist) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd,
+            if (inPlaylist) stringResource(R.string.brink_p12_manage_playlists) else "Add to playlist", writable) {
+            feedback(BrinkHaptic.Press); model.requestPlaylist(episode.id)
+        })
+        // A queued episode moves within Up Next or leaves it; the playing one cannot be queued behind itself.
+        if (queueIndex >= 0) {
+            if (queueIndex > 0) add(BrinkIconAction(BrinkSymbols.VerticalAlignTop, "Move to top", writable) {
+                feedback(BrinkHaptic.Confirm); model.moveQueuedTo(episode.id, 0)
+            })
+            if (queueIndex < state.queue.lastIndex) add(BrinkIconAction(BrinkSymbols.VerticalAlignBottom, "Move to bottom", writable) {
+                feedback(BrinkHaptic.Confirm); model.moveQueuedTo(episode.id, state.queue.lastIndex)
+            })
+            add(BrinkIconAction(BrinkSymbols.RemoveCircleOutline, "Remove from Up Next", writable) {
+                feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id)
+            })
+        } else if (!current) {
+            add(BrinkIconAction(BrinkSymbols.PlaylistPlay, "Play next", state.connected && writable) {
+                feedback(BrinkHaptic.Confirm); model.enqueue(episode, next = true)
+            })
+            add(BrinkIconAction(BrinkSymbols.PlaylistAdd, "Play last", state.connected && writable) {
+                feedback(BrinkHaptic.Confirm); model.enqueue(episode, next = false)
+            })
+        }
+        add(BrinkIconAction(if (played) BrinkSymbols.RemoveDone else BrinkSymbols.DoneAll,
+            if (played) "Mark unplayed" else "Mark played", writable) {
+            feedback(BrinkHaptic.Confirm); model.markCompleted(episode.id)
+        })
+    }
     BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
 }
 
@@ -63,7 +103,7 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
     )
     BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
     if (renaming) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_file_e3526a)) },
-        text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }) },
+        text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }, shape = brinkInputShape()) },
         confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
         dismissButton = { TextButton(onClick = { renaming = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (deleting) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_ui_delete_this_file_ee4e10)) },
@@ -77,17 +117,11 @@ private fun BrinkEpisodeActionToolbar(pinned: List<BrinkIconAction>, shortcuts: 
     var menu by remember { mutableStateOf(false) }
     val actions = pinned + BrinkIconAction(BrinkSymbols.MoreHoriz, "More episode actions") { menu = true }
     BrinkIconActionGroup(actions, Modifier.padding(end = BrinkSpacing.space150), primaryPlaying = playing) {
-        DropdownMenuPopup(menu, onDismissRequest = { menu = false }) {
-            DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
-                shortcuts.forEachIndexed { index, action ->
-                    DropdownMenuItem(text = { Text(brinkUiLabel(action.label)) },
-                        shape = when (index) {
-                            0 -> MenuDefaults.leadingItemShape
-                            shortcuts.lastIndex -> MenuDefaults.trailingItemShape
-                            else -> MenuDefaults.middleItemShape
-                        },
-                        leadingIcon = { Icon(action.icon, null) }, enabled = action.enabled,
-                        onClick = { menu = false; action.onClick() })
+        BrinkEpisodePopup(menu, close = { menu = false }) {
+            shortcuts.map { action ->
+                BrinkMenuEntry(brinkUiLabel(action.label), action.enabled, icon = action.icon) {
+                    menu = false
+                    action.onClick()
                 }
             }
         }

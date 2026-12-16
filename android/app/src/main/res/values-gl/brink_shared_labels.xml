@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Alertas de novos episodios</string>
+    <string name="brink_p15_au_alerts">Alertas de novos episodios</string>
+    <string name="brink_p15_au_links_title">Límites de episodios e ligazóns</string>
+    <string name="brink_p15_au_bedtime_not_now">Agora non</string>
+    <string name="brink_p15_au_folder_restore">Restaurar</string>
+    <string name="brink_p15_ex_walk_1_title">Benvido a Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Capítulos</string>
+    <string name="brink_p15_ex_walk_next">Seguinte</string>
+    <string name="brink_p15_ex_walk_done">Comeza a escoitar</string>
+    <string name="brink_p15_ex_walk_skip">Omitir</string>
+    <string name="brink_p15_ex_walk_page">Páxina %1$d de %2$d</string>
+    <string name="brink_p15_ex_tap_details">Detalles do episodio</string>
+    <string name="brink_p15_ex_tap_play">Reproducir</string>
+    <string name="brink_p15_ex_tap_download">Descargar</string>
+    <string name="brink_p15_ex_compact">Tarxetas de episodio compactas</string>
+    <string name="brink_p15_ex_preview">Vista previa</string>
+    <string name="brink_p15_ex_whats_new_unread">Novo</string>
+    <string name="brink_p15_ex_topic_home">Inicio</string>
+    <string name="brink_p15_ex_topic_up_next">A continuación</string>
+    <string name="brink_p15_ex_topic_library">Biblioteca</string>
+    <string name="brink_p15_ex_topic_search">Busca</string>
+    <string name="brink_p15_ex_search_settings">Configuración</string>
+    <string name="brink_p15_un_expanded">Despregado</string>
+    <string name="brink_p15_un_collapsed">Contraído</string>
+    <string name="brink_p15_un_like">Gústame</string>
+    <string name="brink_settings_reminders">Recordatorios de escoita</string>
+</resources>

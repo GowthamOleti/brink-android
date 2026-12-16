@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Запуск</string>
+    <string name="brink_p15_open_brink_to">Открывать Brink на</string>
+    <string name="brink_p15_open_brink_to_help">Выберите страницу, которую вы видите первой при открытии Brink.</string>
+    <string name="brink_p15_page_inbox">Входящие</string>
+    <string name="brink_p15_page_library">Медиатека</string>
+    <string name="brink_p15_page_search">Поиск</string>
+    <string name="brink_p15_inbox_search">Поиск новых эпизодов</string>
+    <string name="brink_p15_inbox_no_matches">Ничего не найдено</string>
+    <string name="brink_p15_inbox_no_matches_body">Попробуйте другое название, подкаст или фразу из описания эпизода.</string>
+    <string name="brink_p15_inbox_caught_up">Вы всё прослушали</string>
+    <string name="brink_p15_inbox_caught_up_body">Эпизоды, которые вы добавили в очередь, дослушали или архивировали, уходят из «Входящих». Ищите их в «Следующих», истории прослушивания или архиве.</string>
+    <string name="brink_p15_inbox_check_new">Проверить новые эпизоды</string>
+    <string name="brink_p15_inbox_heading_tip">Нажмите на заголовок, чтобы свернуть или развернуть его эпизоды.</string>
+    <string name="brink_p15_pill_show_first">Переместить в начало</string>
+    <string name="brink_p15_pill_open_here">Сделать основным во «Входящих»</string>
+    <string name="brink_p15_pill_hide">Скрыть фильтр</string>
+    <string name="brink_p15_group_collapsed">Свёрнуто</string>
+    <string name="brink_p15_group_expanded">Развёрнуто</string>
+    <string name="brink_p15_group_by_genre">По жанрам</string>
+    <string name="brink_p15_group_other">Другое</string>
+    <string name="brink_p15_episodes_per_show">Эпизодов на подкаст</string>
+    <string name="brink_p15_home_layout">Вид главной</string>
+    <string name="brink_p15_home_standard">Стандартный</string>
+    <string name="brink_p15_home_simple">Простой</string>
+    <string name="brink_p15_home_standard_help">Сначала карусель и выбранные вами разделы главной.</string>
+    <string name="brink_p15_home_simple_help">Сначала «Продолжить прослушивание» и ваши «Входящие».</string>
+    <string name="brink_p15_home_simple_inbox_help">Сразу открывать ваши «Входящие».</string>
+    <string name="brink_p15_expected_card">Ожидаемые выпуски</string>
+    <string name="brink_p15_expected_card_help">Карточка с подкастами, которые должны выйти сегодня. Полное расписание остаётся в меню «Входящих».</string>
+    <string name="brink_p15_carousel_source">Показывать в карусели</string>
+    <string name="brink_p15_carousel_cards">Карточки</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d карточка</item>
+        <item quantity="few">%d карточки</item>
+        <item quantity="many">%d карточек</item>
+        <item quantity="other">%d карточки</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Новые эпизоды</string>
+    <string name="brink_p15_carousel_starred">Из избранных подкастов</string>
+    <string name="brink_p15_carousel_new_help">Всё новое из подкастов, на которые вы подписаны.</string>
+    <string name="brink_p15_carousel_up_next_help">Эпизоды из вашей очереди в порядке воспроизведения.</string>
+    <string name="brink_p15_carousel_starred_help">Новые эпизоды подкастов, которые вы слушаете чаще всего.</string>
+    <string name="brink_p15_carousel_empty_new">Пока ничего нового</string>
+    <string name="brink_p15_carousel_empty_new_body">Подпишитесь на подкаст, и его новые эпизоды появятся здесь, готовые к воспроизведению.</string>
+    <string name="brink_p15_carousel_empty_up_next">Очередь пока пуста</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Добавьте эпизод в очередь, и он появится здесь.</string>
+    <string name="brink_p15_carousel_empty_starred">Избранного пока нет</string>
+    <string name="brink_p15_carousel_empty_starred_body">Послушайте подкаст какое-то время, и его новые эпизоды будут первыми в этой карусели.</string>
+    <string name="brink_p15_carousel_show_new">Показать новые эпизоды</string>
+    <string name="brink_p15_auto_added_up_next">Автоматически добавлено в «Следующие»</string>
+    <string name="brink_p15_releases_stale">Данные о выпусках могут быть устаревшими</string>
+    <string name="brink_p15_releases_stale_body">Последнее обновление: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Полный свайп влево</string>
+    <string name="brink_p15_show_limits">Лимиты подкастов</string>
+    <string name="brink_p15_show_limits_help">Задайте подкасту собственное число эпизодов в день.</string>
+    <string name="brink_p15_search_followed_shows">Поиск по подпискам</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Собственный лимит у %d подкаста</item>
+        <item quantity="few">Собственный лимит у %d подкастов</item>
+        <item quantity="many">Собственный лимит у %d подкастов</item>
+        <item quantity="other">Собственный лимит у %d подкаста</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Полный свайп выполняет крайнее действие. Свайп вправо добавляет эпизод в очередь, свайп влево архивирует его или отмечает прослушанным.</string>
+    <string name="brink_p15_your_schedule">Ваше расписание</string>
+    <string name="brink_p15_good_morning">Доброе утро</string>
+    <string name="brink_p15_good_afternoon">Добрый день</string>
+    <string name="brink_p15_good_evening">Добрый вечер</string>
+    <string name="brink_p15_tomorrow">Завтра</string>
+    <string name="brink_p15_next_hour">ближайшего часа</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">ближайшего %d часа</item>
+        <item quantity="few">ближайших %d часов</item>
+        <item quantity="many">ближайших %d часов</item>
+        <item quantity="other">ближайших %d часа</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Сегодня у вас выходит %1$d эпизод: уже вышло — %2$d, ожидается в течение %4$s — %3$d.</item>
+        <item quantity="few">Сегодня у вас выходят %1$d эпизода: уже вышло — %2$d, ожидается в течение %4$s — %3$d.</item>
+        <item quantity="many">Сегодня у вас выходит %1$d эпизодов: уже вышло — %2$d, ожидается в течение %4$s — %3$d.</item>
+        <item quantity="other">Сегодня у вас выходит %1$d эпизода: уже вышло — %2$d, ожидается в течение %4$s — %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Сегодня у вас выходит %1$d эпизод: уже вышло — %2$d, ещё ожидается — %3$d.</item>
+        <item quantity="few">Сегодня у вас выходят %1$d эпизода: уже вышло — %2$d, ещё ожидается — %3$d.</item>
+        <item quantity="many">Сегодня у вас выходит %1$d эпизодов: уже вышло — %2$d, ещё ожидается — %3$d.</item>
+        <item quantity="other">Сегодня у вас выходит %1$d эпизода: уже вышло — %2$d, ещё ожидается — %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Сегодня у вас ожидается %1$d эпизод — пока ничего не вышло, ожидается в течение %2$s.</item>
+        <item quantity="few">Сегодня у вас ожидаются %1$d эпизода — пока ничего не вышло, все ожидаются в течение %2$s.</item>
+        <item quantity="many">Сегодня у вас ожидается %1$d эпизодов — пока ничего не вышло, все ожидаются в течение %2$s.</item>
+        <item quantity="other">Сегодня у вас ожидается %1$d эпизода — пока ничего не вышло, все ожидаются в течение %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Сегодня у вас ожидается %1$d эпизод — пока ничего не вышло.</item>
+        <item quantity="few">Сегодня у вас ожидаются %1$d эпизода — пока ничего не вышло.</item>
+        <item quantity="many">Сегодня у вас ожидается %1$d эпизодов — пока ничего не вышло.</item>
+        <item quantity="other">Сегодня у вас ожидается %1$d эпизода — пока ничего не вышло.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Ожидаемый сегодня %1$d эпизод уже вышел.</item>
+        <item quantity="few">Все %1$d эпизода, ожидаемые сегодня, уже вышли.</item>
+        <item quantity="many">Все %1$d эпизодов, ожидаемых сегодня, уже вышли.</item>
+        <item quantity="other">Все %1$d эпизода, ожидаемые сегодня, уже вышли.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Завтра у вас ожидается %1$d эпизод, около %2$s.</item>
+        <item quantity="few">Завтра у вас ожидаются %1$d эпизода, первый — около %2$s.</item>
+        <item quantity="many">Завтра у вас ожидается %1$d эпизодов, первый — около %2$s.</item>
+        <item quantity="other">Завтра у вас ожидается %1$d эпизода, первый — около %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Завтра у вас ожидается %1$d эпизод.</item>
+        <item quantity="few">Завтра у вас ожидаются %1$d эпизода.</item>
+        <item quantity="many">Завтра у вас ожидается %1$d эпизодов.</item>
+        <item quantity="other">Завтра у вас ожидается %1$d эпизода.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">У вас ожидается %1$d эпизод (%2$s), около %3$s.</item>
+        <item quantity="few">У вас ожидаются %1$d эпизода (%2$s), первый — около %3$s.</item>
+        <item quantity="many">У вас ожидается %1$d эпизодов (%2$s), первый — около %3$s.</item>
+        <item quantity="other">У вас ожидается %1$d эпизода (%2$s), первый — около %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">У вас ожидается %1$d эпизод (%2$s).</item>
+        <item quantity="few">У вас ожидаются %1$d эпизода (%2$s).</item>
+        <item quantity="many">У вас ожидается %1$d эпизодов (%2$s).</item>
+        <item quantity="other">У вас ожидается %1$d эпизода (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Сейчас · %1$s</string>
+    <string name="brink_p15_delayed">Задерживается</string>
+    <string name="brink_p15_new_daily">Новые эпизоды каждый день</string>
+    <string name="brink_p15_usually_drops">Обычно выходит: %1$s</string>
+    <string name="brink_p15_surprise_drop">Внеплановый выпуск</string>
+    <string name="brink_p15_back_after">Снова выходит после перерыва в %1$s</string>
+    <string name="brink_p15_span_pair">%1$s и %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяца</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d год</item>
+        <item quantity="few">%d года</item>
+        <item quantity="many">%d лет</item>
+        <item quantity="other">%d года</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ничего не ожидается</string>
+    <string name="brink_p15_nothing_expected_on">Ни один из ваших подкастов обычно не выходит в этот день (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Ежедневно</string>
+    <string name="brink_p15_cadence_every">Еженедельно: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Еженедельно</string>
+    <string name="brink_p15_cadence_biweekly">Раз в две недели</string>
+    <string name="brink_p15_cadence_monthly">Ежемесячно</string>
+    <string name="brink_p15_cadence_occasional">Время от времени</string>
+    <string name="brink_p15_mark_as_played">Отмечать прослушанным</string>
+    <string name="brink_p15_mark_at_the_end">В самом конце</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Осталась %d мин</item>
+        <item quantity="few">Осталось %d мин</item>
+        <item quantity="many">Осталось %d мин</item>
+        <item quantity="other">Осталось %d мин</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Эпизод считается прослушанным, когда остаётся %d минута, чтобы финальные титры не оставляли его недослушанным. Пауза не учитывается. Если эпизод короче 10 минут, достаточно прослушать 90%%.</item>
+        <item quantity="few">Эпизод считается прослушанным, когда остаётся %d минуты, чтобы финальные титры не оставляли его недослушанным. Пауза не учитывается. Если эпизод короче 10 минут, достаточно прослушать 90%%.</item>
+        <item quantity="many">Эпизод считается прослушанным, когда остаётся %d минут, чтобы финальные титры не оставляли его недослушанным. Пауза не учитывается. Если эпизод короче 10 минут, достаточно прослушать 90%%.</item>
+        <item quantity="other">Эпизод считается прослушанным, когда остаётся %d минуты, чтобы финальные титры не оставляли его недослушанным. Пауза не учитывается. Если эпизод короче 10 минут, достаточно прослушать 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Эпизод считается прослушанным только в самом конце.</string>
+    <string name="brink_p15_rewind_on_resume">Перемотка при возобновлении</string>
+    <string name="brink_p15_rewind_on_resume_help">Повторять немного аудио после перерыва, чтобы вы вспомнили контекст.</string>
+    <string name="brink_p15_rewind_amounts_footer">Длина повтора зависит от того, как долго длилась пауза.</string>
+    <string name="brink_p15_rewind_right_away">Сразу</string>
+    <string name="brink_p15_rewind_after_30_minutes">Через 30 минут</string>
+    <string name="brink_p15_rewind_more_than_a_day">Более 24 часов</string>
+    <string name="brink_p15_rewind_none">Нет</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунды</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Открывать полноэкранный плеер, когда вы запускаете новый эпизод в Brink.</string>
+    <string name="brink_p15_bookmarks">Закладки</string>
+    <string name="brink_p15_one_tap_bookmark">Закладка одним нажатием</string>
+    <string name="brink_p15_one_tap_bookmark_help">Сохранять закладку сразу при нажатии кнопки «Закладка» в плеере. Нажмите и удерживайте кнопку, чтобы добавить заметку.</string>
+    <string name="brink_p15_bookmark_chime">Звук закладки</string>
+    <string name="brink_p15_bookmark_chime_help">Воспроизводить короткий звук при сохранении закладки.</string>
+    <string name="brink_p15_bookmark_saved">Закладка сохранена</string>
+    <string name="brink_p15_bookmark_with_note">Добавить закладку с заметкой</string>
+    <string name="brink_p15_download_upcoming">Загрузить эпизоды из очереди</string>
+    <string name="brink_p15_no_upcoming_downloads">Нет эпизодов в очереди, которые нужно загрузить.</string>
+    <string name="brink_p15_mark_up_next_played">Отметить «Следующие» прослушанными</string>
+    <string name="brink_p15_mark_up_next_played_title">Отметить «Следующие» прослушанными?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d ожидающий эпизод будет отмечен прослушанным и удалён из «Следующих». Порядок можно восстановить из истории очереди «Следующие».</item>
+        <item quantity="few">%d ожидающих эпизода будут отмечены прослушанными и удалены из «Следующих». Порядок можно восстановить из истории очереди «Следующие».</item>
+        <item quantity="many">%d ожидающих эпизодов будут отмечены прослушанными и удалены из «Следующих». Порядок можно восстановить из истории очереди «Следующие».</item>
+        <item quantity="other">%d ожидающего эпизода будут отмечены прослушанными и удалены из «Следующих». Порядок можно восстановить из истории очереди «Следующие».</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Отметить все прослушанными</string>
+    <string name="brink_p15_queue_at_speed">%1$s · на скорости %2$s</string>
+    <string name="brink_p15_history_search">Поиск эпизодов и подкастов</string>
+    <string name="brink_p15_history_all">Все</string>
+    <string name="brink_p15_history_in_progress">Начатые</string>
+    <string name="brink_p15_history_played">Прослушанные</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Сортировка</string>
+    <string name="brink_p15_history_sort_recent">Сначала новые</string>
+    <string name="brink_p15_history_sort_oldest">Сначала старые</string>
+    <string name="brink_p15_history_sort_show">Название подкаста</string>
+    <string name="brink_p15_history_sort_length">Длительность эпизода</string>
+    <string name="brink_p15_history_this_week">Ранее на этой неделе</string>
+    <string name="brink_p15_history_this_month">В этом месяце</string>
+    <string name="brink_p15_history_percent_listened">Прослушано %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Нет начатых эпизодов</string>
+    <string name="brink_p15_history_none_played">Нет прослушанных эпизодов</string>
+    <string name="brink_p15_history_show_all">Показать все</string>
+    <string name="brink_p15_history_remove_selected">Удалить из истории</string>
+    <string name="brink_p15_history_remove_detail">Сохранённые позиции, отметки о прослушивании и статистика останутся.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Удалить %d эпизод из истории?</item>
+        <item quantity="few">Удалить %d эпизода из истории?</item>
+        <item quantity="many">Удалить %d эпизодов из истории?</item>
+        <item quantity="other">Удалить %d эпизода из истории?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Удалить %d эпизод</item>
+        <item quantity="few">Удалить %d эпизода</item>
+        <item quantity="many">Удалить %d эпизодов</item>
+        <item quantity="other">Удалить %d эпизода</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Недавняя активность</string>
+    <string name="brink_p15_stats_share">Поделиться статистикой</string>
+    <string name="brink_p15_privacy_permissions">Разрешения Brink в настройках Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Уведомления, хранилище и другой доступ</string>
+    <string name="brink_p15_privacy_how_title">Как Brink обращается с данными</string>
+    <string name="brink_p15_privacy_no_tracking">Без отслеживания между приложениями</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink не отслеживает вас в приложениях и на сайтах других компаний.</string>
+</resources>

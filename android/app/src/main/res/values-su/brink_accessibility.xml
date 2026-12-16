@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Aksesibilitas</string>
+    <string name="brink_a11y_high_contrast">Ningkatkeun kontrasna</string>
+    <string name="brink_a11y_high_contrast_help">Jieun téks sareng wates langkung jelas. Paké kontras maksimum pikeun transkrip.</string>
+    <string name="brink_a11y_bold_text">Teks tebal</string>
+    <string name="brink_a11y_bold_text_help">Anggo hurup anu langkung kandel pikeun judul, labél sareng téks.</string>
+    <string name="brink_a11y_manual_transcript">Gulung transkrip sacara manual</string>
+    <string name="brink_a11y_manual_transcript_help">Tetep tempat anjeun bari ngadangukeun. Pilih Turutan playback pikeun ngagulung deui sacara otomatis.</string>
+    <string name="brink_a11y_extended_undo">Langkung waktos ngabatalkeun</string>
+    <string name="brink_a11y_extended_undo_help">Pertahankan opsi Batal tersedia setidaknya selama 30 detik.</string>
+    <string name="brink_a11y_system">Pengaturan aksesibilitas Android</string>
+    <string name="brink_a11y_system_help">Saluyukeun ukuran teks, pembesaran, pamaca layar sareng setelan sejenna.</string>
+    <string name="brink_a11y_time">%1$s tina %2$s</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಏಪಲಾ ಷಫಲ್ ಮಲ್ಪುಲೆ ಆನ್ ಉಂಡು. ಬೊಕ್ಕದ ಎಪಿಸೋಡ್‌ನ್ ಯಾದೃಚ್ಛಿಕವಾದ್ ಆಯ್ಕೆ ಮಲ್ಪುವೆರ್.</string>
+    <string name="brink_p12_after_up_next_list">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬೊಕ್ಕ: ಈರ್ ಸುರು ಮಲ್ತಿನ ಪಟ್ಟಿ ಮುಂದುವರಿಪುಂಡು</string>
+    <string name="brink_p12_after_up_next_show">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬೊಕ್ಕ: ಸಿಕ್ಕ್‌ಂಡ ಉಂದೇ ಶೋಡ್ದ್ ಆಟೋಪ್ಲೇ</string>
+    <string name="brink_p12_after_up_next_stops">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬೊಕ್ಕ: ಪ್ಲೇಬ್ಯಾಕ್ ನಿಲ್ಪುಂಡು</string>
+    <string name="brink_p12_up_next_settings">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್ ಲು</string>
+    <string name="brink_p12_shuffle_order_once">ಕ್ರಮನ್ ಒರ ಷಫಲ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p12_auto_added">ತನ್ನಾತೆಗೆ ಸೇರಾಯಿನ</string>
+    <string name="brink_p12_manually_queued">ಕೈಟ್ ಸಾಲ್‌ಗ್ ಸೇರಾಯಿನ</string>
+    <string name="brink_p12_not_downloaded">ಡೌನ್‌ಲೋಡ್ ಆತಿಜಿ</string>
+    <string name="brink_p12_playlist_save_limit">ಒಂಜಿ ಪ್ಲೇಲಿಸ್ಟ್‌ಡ್ 1,000 ಮುಟ್ಟ ಎಪಿಸೋಡ್ ಸೇವ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p12_unliked">ಇಷ್ಟ ದೆತ್ತ್‌ಂಡ್</string>
+    <string name="brink_p12_manage_playlists">ಪ್ಲೇಲಿಸ್ಟ್ ಲೆನ್ ನಿರ್ವಹಿಸಲೆ</string>
+    <string name="brink_p12_manage_playlists_hint">ಈ ಎಪಿಸೋಡ್ ಸೇರಾಯೆರೆ ಪ್ಲೇಲಿಸ್ಟ್‌ನ್ ಟ್ಯಾಪ್ ಮಲ್ಪುಲೆ. ದೆಪ್ಪೆರೆ ಆಯ್ಕೆ ಮಲ್ತಿನ ಪ್ಲೇಲಿಸ್ಟ್‌ನ್ ಟ್ಯಾಪ್ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s ಡ್ದ್ ದೆತ್ತ್‌ಂಡ್</string>
+    <string name="brink_p12_playlist_no_changes">ಒವ್ವೇ ಬದಲಾವಣೆ ಸೇವ್ ಆತಿಜಿ. ಎಪಿಸೋಡ್ ಉಂಡಾ ಬೊಕ್ಕ ಪ್ಲೇಲಿಸ್ಟ್‌ಡ್ ಜಾಗೆ ಉಂಡಾ ಪಂದ್ ತೂಲೆ.</string>
+    <string name="brink_p12_playlist_play_title">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಎಂಚ ಪ್ಲೇ ಆವೊಡು?</string>
+    <string name="brink_p12_playlist_play_body">ಉಂದೆತ ಬೊಕ್ಕ ಪ್ಲೇ ಮಲ್ಪುಲೆ ಬೊಕ್ಕ ಅಕೇರಿಡ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ ಇಜ್ಜಂದಿನ ಎಪಿಸೋಡ್‌ಲೆನ್ ಮಾತ್ರ ಸೇರಾಪುಂಡು ಬೊಕ್ಕ ಇರೆನ ಈತ್ತಿನ ಸಾಲ್‌ನ್ ಅಂಚನೇ ದೀಪುಂಡು. ಬದಲಾಯಿನಗ ಪ್ಲೇಬ್ಯಾಕ್ ಇತ್ತೆನೇ ಸುರು ಆಪುಂಡು ಬೊಕ್ಕ %1$s ದೆಪ್ಪುಂಡು. ಇರೆನ ದುಂಬುದ ಸಾಲ್ ಅಪ್ ನೆಕ್ಸ್ಟ್ ಇತಿಹಾಸಡ್ ಸೇವ್ ಆಪುಂಡು.</string>
+    <string name="brink_p12_replace_and_play">ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬದಲಾಯಿದ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p12_playlist_type">ಪ್ಲೇಲಿಸ್ಟ್‌ದ ಬಗೆ</string>
+    <string name="brink_p12_playlist_type_manual">ಮ್ಯಾನುವಲ್</string>
+    <string name="brink_p12_playlist_type_smart">ಸ್ಮಾರ್ಟ್</string>
+    <string name="brink_p12_smart_rule_guide">ಹೊಂದಾವುನ ಎಪಿಸೋಡ್‌ಲೆನ್ ತನ್ನಾತೆಗೆ ಸೇರಾಯೆರೆ ಒಂಜಿ ನಿಯಮ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p12_smart_footer">ಹೊಂದಾವುನ ಎಪಿಸೋಡ್‌ಲು ತನ್ನಾತೆಗೆ ತೋಜುಂಡು.</string>
+    <string name="brink_p12_manual_footer">ಒವ್ವೇ ಎಪಿಸೋಡ್‌ದ ಮೆನುಡ್ದ್ ಈರೇ ಎಪಿಸೋಡ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.</string>
+    <string name="brink_p12_create_smart_playlist">ಸ್ಮಾರ್ಟ್ ಪ್ಲೇಲಿಸ್ಟ್ ಉಂಡು ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p12_filters_daily_limit">ಫಿಲ್ಟರ್ ಬೊಕ್ಕ ದಿನತ ಮಿತಿ</string>
+    <string name="brink_p12_custom_filters_daily_limit">ಕಸ್ಟಮ್ ಫಿಲ್ಟರ್ ಬೊಕ್ಕ ದಿನತ ಮಿತಿ</string>
+    <string name="brink_p12_auto_add_front">ಪೊಸ ಎಪಿಸೋಡ್‌ಲು ಅಪ್ ನೆಕ್ಸ್ಟ್‌ದ ಸುರುಕು ಪೋಪುಂಡು.</string>
+    <string name="brink_p12_auto_add_end">ಪೊಸ ಎಪಿಸೋಡ್‌ಲು ಅಪ್ ನೆಕ್ಸ್ಟ್‌ದ ಅಕೇರಿಗ್ ಪೋಪುಂಡು.</string>
+    <string name="brink_p12_auto_add_starts_newest">ಉಂದೆನ್ ಆನ್ ಮಲ್ತ್‌ಂಡ ಮಾತೆರೆಡ್ಲಾ ಪೊಸ ಎಪಿಸೋಡ್‌ಡ್ದ್ ಸುರು ಆಪುಂಡು, ಬೊಕ್ಕ ಬರ್ಪಿನ ರಿಲೀಸ್‌ಲೆನ್ ಸೇರಾಪುಂಡು.</string>
+    <string name="brink_p12_episode_filters">ಎಪಿಸೋಡ್ ಫಿಲ್ಟರ್ ಲು</string>
+    <string name="brink_p12_any_length">ಒವ್ವೇ ಉದ್ದ</string>
+    <string name="brink_p12_unknown_length_passes">ಉದ್ದ ಗೊತ್ತಿಜ್ಜಂದಿನ ಎಪಿಸೋಡ್‌ಲು ಉದ್ದದ ಫಿಲ್ಟರ್ ದಾಂಟುಂಡು.</string>
+    <string name="brink_p12_minimum_length">ಕನಿಷ್ಠ ಉದ್ದ</string>
+    <string name="brink_p12_maximum_length">ಗರಿಷ್ಠ ಉದ್ದ</string>
+    <string name="brink_p12_episode_title">ಎಪಿಸೋಡ್‌ದ ಶೀರ್ಷಿಕೆ</string>
+    <string name="brink_p12_title_includes">ಶೀರ್ಷಿಕೆಡ್ ಉಂಡು</string>
+    <string name="brink_p12_title_excludes">ಶೀರ್ಷಿಕೆಡ್ ಇಜ್ಜಿ</string>
+    <string name="brink_p12_any_of_these_words">ಉಂದೆಟ್ಟ್ ಒವ್ವೇ ಪದ</string>
+    <string name="brink_p12_none_of_these_words">ಉಂದೆಟ್ಟ್ ಒಂಜಿ ಪದಲಾ ಇಜ್ಜಿ</string>
+    <string name="brink_p12_daily_queue_limit">ದಿನತ ಸಾಲ್ ಮಿತಿ</string>
+    <string name="brink_p12_daily_limit_footer">ಈ ಡಿವೈಸ್‌ಡ್ ಈ ಶೋಡ್ದ್ ತನ್ನಾತೆಗೆ ಸೇರಾಯಿನ ಎಪಿಸೋಡ್‌ಲೆನ್ ಲೆಕ್ಕ ಮಲ್ಪುಂಡು. ಎಪಿಸೋಡ್ ಪ್ಲೇ ಮಲ್ತ್‌ಂಡ ಅತ್ತ್‌ಂಡ ದೆತ್ತ್‌ಂಡ ಜಾಗೆ ಕಾಲಿ ಆಪುಜಿ. ನಡುರಾತ್ರೆ ರೀಸೆಟ್ ಆಪುಂಡು.</string>
+    <string name="brink_p12_filters_future_only">ಬದಲಾವಣೆಲು ಬರ್ಪಿನ ರಿಲೀಸ್‌ಲೆಗ್ ಅನ್ವಯ ಆಪುಂಡು. ದುಂಬೇ ಬುಡ್ತಿನ ಎಪಿಸೋಡ್‌ಲೆನ್ ಕುಡ ಸೇರಾಪುಜಿ.</string>
+    <string name="brink_p12_reset_filters">ಫಿಲ್ಟರ್ ಲೆನ್ ರೀಸೆಟ್ ಮಲ್ಪುಲೆ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d ನಿಮಿಷ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">ದಿನೊಗು %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ತನ್ನಾತೆಗೆ ಡೌನ್‌ಲೋಡ್ ಆಂಡ್</string>
+    <string name="brink_p12_download_settings">ಡೌನ್‌ಲೋಡ್ ಸೆಟ್ಟಿಂಗ್ ಲು</string>
+    <string name="brink_p12_library_search_catalog">ಉಂದೇ ಪದೊಲೆಡ್ ಪಾಡ್‌ಕಾಸ್ಟ್ ಕ್ಯಾಟಲಾಗ್‌ಡ್ ನಾಡ್ಲೆ.</string>
+    <string name="brink_p12_search_all_podcasts">ಮಾತ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಲೆಡ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_p12_search_your_library">ಇರೆನ ಲೈಬ್ರೆರಿಡ್ ನಾಡ್ಲೆ</string>
+    <string name="brink_p12_following_status">ಫಾಲೋ ಮಲ್ತಿನವು. %1$s</string>
+    <string name="brink_p12_alerts_on">ಪೊಸ ಎಪಿಸೋಡ್ ಅಲರ್ಟ್‌ಲು ಆನ್ ಉಂಡು.</string>
+    <string name="brink_p12_alerts_off">ಪೊಸ ಎಪಿಸೋಡ್ ಅಲರ್ಟ್‌ಲು ಆಫ್ ಉಂಡು.</string>
+    <string name="brink_p12_alerts_allow">ಪೊಸ ಎಪಿಸೋಡ್ ಅಲರ್ಟ್‌ಲು ಪಡೆಯೆರೆ ನೋಟಿಫಿಕೇಶನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಲೆ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ %d ನಿಮಿಷೊಗು ಸೆಟ್ ಆಂಡ್</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ %d ಎಪಿಸೋಡ್‌ಲೆನ ಅಕೇರಿ ಮುಟ್ಟ ಸೆಟ್ ಆಂಡ್</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ %d ಅಧ್ಯಾಯೊಲೆನ ಅಕೇರಿ ಮುಟ್ಟ ಸೆಟ್ ಆಂಡ್</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">ಸ್ಲೀಪ್ ಟೈಮರ್ %d ನಿಮಿಷ ಜಾಸ್ತಿ ಆಂಡ್</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ಸ್ಲೀಪ್ ಟೈಮರ್ ಆಫ್</string>
+    <string name="brink_p12_now_playing_label">ಇತ್ತೆ ಪ್ಲೇ ಆವೊಂದುಂಡು: %1$s, %2$s ಡ್ದ್</string>
+    <string name="brink_p12_open_full_player">ಪೂರ್ತಿ ಪ್ಲೇಯರ್ ದೆಪ್ಪುಲೆ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d ಟ್ %1$d ನೇ ಜಾಗೆಗ್ ಸರಿಸಾಯಿನ</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube ಡ್ದ್</string>
+    <string name="brink_podcast_settings_queue_limit">ಅಪ್ ನೆಕ್ಸ್ಟ್‌ಡ್ ಗರಿಷ್ಠ ಎಪಿಸೋಡ್‌ಲು</string>
+    <string name="brink_podcast_settings_archive_help">ನಿಷ್ಕ್ರಿಯೊನು ಸಂಗ್ರಹ ಮಲ್ಪುಲೆ ಎಪಿಸೋಡ್ ಅಕೇರಿಗ್ ಪ್ಲೇ, ಡೌನ್‌ಲೋಡ್ ಅತ್ತ್‌ಂಡ ಸ್ಕ್ಯಾನ್ ಆಯಿಡ್ದ್ ಬೊಕ್ಕದ ಸಮಯೊನು ಲೆಕ್ಕ ಮಲ್ಪುಂಡು. ಪೊಸತ್ತ್‌ನ್ ದೀಲೆ ಆ ಸಂಖ್ಯೆಡ್ದ್ ಪರತ್ತ್ ಎಪಿಸೋಡ್‌ಲೆನ್ ಸಂಗ್ರಹ ಮಲ್ಪುಂಡು, ಬೊಕ್ಕ ಈತ್ತಿನ ಎಪಿಸೋಡ್, ಅಪ್ ನೆಕ್ಸ್ಟ್ ಬೊಕ್ಕ ಬುಕ್‌ಮಾರ್ಕ್‌ಲೆನ್ ದೀಪುಂಡು.</string>
+    <string name="brink_p12_sleep_set_this_episode">ಸ್ಲೀಪ್ ಟೈಮರ್ 1 ಎಪಿಸೋಡ್‌ಲೆನ ಅಕೇರಿ ಮುಟ್ಟ ಸೆಟ್ ಆಂಡ್</string>
+    <string name="brink_p12_sleep_set_this_chapter">ಸ್ಲೀಪ್ ಟೈಮರ್ 1 ಅಧ್ಯಾಯೊಲೆನ ಅಕೇರಿ ಮುಟ್ಟ ಸೆಟ್ ಆಂಡ್</string>
+</resources>

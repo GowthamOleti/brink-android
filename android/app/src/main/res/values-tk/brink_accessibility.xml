@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Elýeterlilik</string>
+    <string name="brink_a11y_high_contrast">Kontrasty ýokarlandyryň</string>
+    <string name="brink_a11y_high_contrast_help">Teksti we serhetleri has düşnükli ediň. Transazgylar üçin iň ýokary kontrast ulanyň.</string>
+    <string name="brink_a11y_bold_text">Goýy tekst</string>
+    <string name="brink_a11y_bold_text_help">Sözbaşylar, ýazgylar we tekst üçin has galyň harplary ulanyň.</string>
+    <string name="brink_a11y_manual_transcript">Transazgylary el bilen aýlaň</string>
+    <string name="brink_a11y_manual_transcript_help">Dinlemek dowam edende ýeriňizi saklamak. Skrolllemek otomatik bolmalydyr, \"Aýtdyryň\" düwmesini saýlaň.</string>
+    <string name="brink_a11y_extended_undo">Yza gaýtarmak üçin has köp wagt</string>
+    <string name="brink_a11y_extended_undo_help">Ýaýyrmak 30 sekuntdan az bolmaslydyr.</string>
+    <string name="brink_a11y_system">Android-iň erkinlik derejesi soňurlary</string>
+    <string name="brink_a11y_system_help">Tekstiň ululygyny, ulaldylmagyny, ekrany okaýjylary we beýleki sazlamalary sazlaň.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

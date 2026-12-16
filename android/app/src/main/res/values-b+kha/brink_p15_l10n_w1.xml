@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Ka jingsdang</string>
+    <string name="brink_p15_open_brink_to">Plie ia ka Brink sha</string>
+    <string name="brink_p15_open_brink_to_help">Jied ia ka sla ba me peit nyngkong haba plie ka Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Ka jaka ban pule ki kot</string>
+    <string name="brink_p15_page_search">Wad</string>
+    <string name="brink_p15_inbox_search">Wad ki episod thymmai</string>
+    <string name="brink_p15_inbox_no_matches">Ym don kiba iadei</string>
+    <string name="brink_p15_inbox_no_matches_body">Pruh ia kawei pat ka kyrteng, show, lane ka jingthoh na ka jingbatai jong ka episod.</string>
+    <string name="brink_p15_inbox_caught_up">Lah peit baroh</string>
+    <string name="brink_p15_inbox_caught_up_body">Ki episod ba me buh ha ka queue, pynkut lane buh ha Dulir barim kin mih noh na ka Inbox. Peit ha Hadien, Ka history jong ka jingïohi lane Dulir barim.</string>
+    <string name="brink_p15_inbox_check_new">Peit lada don ki episod thymmai</string>
+    <string name="brink_p15_inbox_heading_tip">Nion ia ka kyrteng khlieh ban pynkhyllem lane pynsnieh ia ki episod jong ka.</string>
+    <string name="brink_p15_pill_show_first">Buh shaphrang</string>
+    <string name="brink_p15_pill_open_here">Sdang ia ka Inbox na kane ka filter</string>
+    <string name="brink_p15_pill_hide">Buh noh ia ka filter</string>
+    <string name="brink_p15_group_collapsed">La pynkhyllem</string>
+    <string name="brink_p15_group_expanded">La pynsnieh</string>
+    <string name="brink_p15_group_by_genre">Da ka jait</string>
+    <string name="brink_p15_group_other">Kiwei</string>
+    <string name="brink_p15_episodes_per_show">Ki episod man ka show</string>
+    <string name="brink_p15_home_layout">Ka rukom Sla Kongsan</string>
+    <string name="brink_p15_home_standard">Kaba khraw</string>
+    <string name="brink_p15_home_simple">Kaba suki</string>
+    <string name="brink_p15_home_standard_help">Sdang da ka carousel bad ki bynta Sla Kongsan ba me la jied.</string>
+    <string name="brink_p15_home_simple_help">Sdang da ka Continue Listening bad ka Inbox jong me.</string>
+    <string name="brink_p15_home_simple_inbox_help">Plie beit sha ka Inbox jong me.</string>
+    <string name="brink_p15_expected_card">Ki jingmih ba la khmih lynti</string>
+    <string name="brink_p15_expected_card_help">Ka card kaba pyni ia ki show kiba dei ban mih mynta ka sngi. Ka thup kam baroh kan sah ha ka menu jong ka Inbox.</string>
+    <string name="brink_p15_carousel_source">Pyni ha ka carousel</string>
+    <string name="brink_p15_carousel_cards">Ki card</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d card</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Ki episod thymmai</string>
+    <string name="brink_p15_carousel_starred">Na ki show ba me la buh dak lympung</string>
+    <string name="brink_p15_carousel_new_help">Baroh kiba thymmai na ki show ba me bud.</string>
+    <string name="brink_p15_carousel_up_next_help">Ki episod ba me la buh ha ka queue, ha ka rukom ba kin sawa.</string>
+    <string name="brink_p15_carousel_starred_help">Ki episod thymmai na ki show ba me ïohi tam.</string>
+    <string name="brink_p15_carousel_empty_new">Ym don kano kano kaba thymmai mynta</string>
+    <string name="brink_p15_carousel_empty_new_body">Bud ia ka show bad ki episod thymmai jong ka kin paw hangne, ba la khreh ban pynsawa.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ym pat don kano kano ha ka queue</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Bun ia ka episod sha ka queue jong me bad kan ieng ha ka kyrdan hangne.</string>
+    <string name="brink_p15_carousel_empty_starred">Ym pat don kiba me sngewbha</string>
+    <string name="brink_p15_carousel_empty_starred_body">Ïohi ia ka show shipor bad ki episod thymmai jong ka kin ialam ia kane ka carousel.</string>
+    <string name="brink_p15_carousel_show_new">Pyni ia ki episod thymmai</string>
+    <string name="brink_p15_auto_added_up_next">La pynbiang hi sha Hadien</string>
+    <string name="brink_p15_releases_stale">Ki jingmih lah ban long kiba la jah</string>
+    <string name="brink_p15_releases_stale_body">Ka jingpynkhreh kaba khatduh: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Swipe baroh sha kadiang</string>
+    <string name="brink_p15_show_limits">Ki jingkhang jong ki show</string>
+    <string name="brink_p15_show_limits_help">Ai ia ka show ka jong ka hi ka jingbun episod man ka sngi.</string>
+    <string name="brink_p15_search_followed_shows">Wad ia ki show ba me bud</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d ki show ki don ka jingkhang jong ki hi</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ka swipe baroh ka pyntrei ia ka kam kaba shataiew tam. Swipe sha kamon ka buh ia ka episod ha ka queue; swipe sha kadiang ka buh ia ka ha Dulir barim lane ka thoh ba la sngap.</string>
+    <string name="brink_p15_your_schedule">Ka thup kam jong me</string>
+    <string name="brink_p15_good_morning">Khublei mynstep</string>
+    <string name="brink_p15_good_afternoon">Khublei mynsngi</string>
+    <string name="brink_p15_good_evening">Khublei la janmiet</string>
+    <string name="brink_p15_tomorrow">Lashai</string>
+    <string name="brink_p15_next_hour">ka kynta kaba bud</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">ki %d kynta kiba bud</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Me don %1$d ki episod kiba mih mynta ka sngi — %2$d ki la mih, bad %3$d ki dang khmih lynti ha %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Me don %1$d ki episod kiba mih mynta ka sngi — %2$d ki la mih, bad %3$d ki dang khmih lynti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti mynta ka sngi — ym pat mih ei ei, kin mih ha %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti mynta ka sngi — ym pat mih ei ei.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Baroh %1$d ki episod ba la khmih lynti mynta ka sngi ki la mih.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti lashai, ban sdang hajan %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti lashai.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti ha ka %2$s, ban sdang hajan %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Me don %1$d ki episod ba la khmih lynti ha ka %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Mynta · %1$s</string>
+    <string name="brink_p15_delayed">La slem</string>
+    <string name="brink_p15_new_daily">Ki episod thymmai man ka sngi</string>
+    <string name="brink_p15_usually_drops">Ka mih kham ha ka %1$s</string>
+    <string name="brink_p15_surprise_drop">Ka jingmih ba ym la khmih lynti</string>
+    <string name="brink_p15_back_after">La wan phai hadien %1$s</string>
+    <string name="brink_p15_span_pair">%1$s bad %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d sngi</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d bnai</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d snem</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ym don kaba la khmih lynti</string>
+    <string name="brink_p15_nothing_expected_on">Ym don show ba me bud kaba mih kham ha ka %1$s.</string>
+    <string name="brink_p15_cadence_daily">Man ka sngi</string>
+    <string name="brink_p15_cadence_every">Man ka taiew: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Man ka taiew</string>
+    <string name="brink_p15_cadence_biweekly">Man ar taiew</string>
+    <string name="brink_p15_cadence_monthly">Man ka bnai</string>
+    <string name="brink_p15_cadence_occasional">Katba don</string>
+    <string name="brink_p15_mark_as_played">Thoh ba la sngap</string>
+    <string name="brink_p15_mark_at_the_end">Ha kaba kut</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d minit ba sah</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Pynkut haba dang sah %d minit, khnang ba ki bynta kut kim ieh ia ka episod ba ym pat kut. Ka jingpynsangeh ym jan da ju ïap. Ha kiba duna ia ki 10 minit, ka 90%% ba la pynsawa ka biang.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Pynkut tang ha kaba kut tam.</string>
+    <string name="brink_p15_rewind_on_resume">Pyndonkam phai dien haba bteng</string>
+    <string name="brink_p15_rewind_on_resume_help">Pynsawa biang shibit ka sur hadien ba me la jngai, khnang ba me kynmaw biang ia ka jingkren.</string>
+    <string name="brink_p15_rewind_amounts_footer">Katno ban pynsawa biang ka shong ha katno ka por ba me la pynsangeh.</string>
+    <string name="brink_p15_rewind_right_away">Shisha</string>
+    <string name="brink_p15_rewind_after_30_minutes">Hadien 30 minit</string>
+    <string name="brink_p15_rewind_more_than_a_day">Kham bun ban ia 24 kynta</string>
+    <string name="brink_p15_rewind_none">Ym don</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d sekhon</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d minit</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Pyni ia ka player baroh haba me sdang ia ka episod thymmai ha Brink.</string>
+    <string name="brink_p15_bookmarks">Ki dak kot</string>
+    <string name="brink_p15_one_tap_bookmark">Dak kot da kawei ka jingnion</string>
+    <string name="brink_p15_one_tap_bookmark_help">Buh ia ka dak kot shisha haba me nion ia ka Dak kot ha ka player. Kem bad bat ia ka buttom ban bun ia ka jingthoh.</string>
+    <string name="brink_p15_bookmark_chime">Ka sur dak kot</string>
+    <string name="brink_p15_bookmark_chime_help">Pynsawa ia ka sur kaba lyngkot man ka por ba la buh ka dak kot.</string>
+    <string name="brink_p15_bookmark_saved">La buh ia ka dak kot</string>
+    <string name="brink_p15_bookmark_with_note">Bun ia ka dak kot bad ka jingthoh</string>
+    <string name="brink_p15_download_upcoming">Pynrung ia ki episod kiba dang wan</string>
+    <string name="brink_p15_no_upcoming_downloads">Ym don ki episod kiba dang wan kiba dei ban pynrung.</string>
+    <string name="brink_p15_mark_up_next_played">Thoh ia Hadien ba la sngap</string>
+    <string name="brink_p15_mark_up_next_played_title">Thoh ia Hadien ba la sngap?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">%d ki episod kiba dang ap kin thoh ba la sngap bad kin mih noh na Hadien. Me lah ban pynphai biang ia ka rukom na Ka histori Hadien.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Thoh baroh ba la sngap</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ha %2$s</string>
+    <string name="brink_p15_history_search">Wad ia ki episod bad ki show</string>
+    <string name="brink_p15_history_all">Baroh-ar</string>
+    <string name="brink_p15_history_in_progress">Kiba dang ïohi</string>
+    <string name="brink_p15_history_played">La sngap</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Pynsaphrinag</string>
+    <string name="brink_p15_history_sort_recent">Kiba thymmai nyngkong</string>
+    <string name="brink_p15_history_sort_oldest">Kiba tymmen nyngkong</string>
+    <string name="brink_p15_history_sort_show">Ka kyrteng show</string>
+    <string name="brink_p15_history_sort_length">Ka jingjrong jong ka episod</string>
+    <string name="brink_p15_history_this_week">Lypa kane ka taiew</string>
+    <string name="brink_p15_history_this_month">Kane ka bnai</string>
+    <string name="brink_p15_history_percent_listened">La ïohi %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Ym don ki episod kiba dang ïohi</string>
+    <string name="brink_p15_history_none_played">Ym don ki episod kiba la sngap</string>
+    <string name="brink_p15_history_show_all">Pyni baroh</string>
+    <string name="brink_p15_history_remove_selected">Pynlait na ka history</string>
+    <string name="brink_p15_history_remove_detail">Ki jaka ba la buh, ki dak ba la sngap bad ki stats jong ka jingïohi kin sah.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Pynlait ia %d ki episod na ka history?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Pynlait ia %d ki episod</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ki kam kiba dang shen</string>
+    <string name="brink_p15_stats_share">Sam ia ki stats</string>
+    <string name="brink_p15_privacy_permissions">Ki jingbit jong ka Brink ha ki jingpynbeit Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Ki jingpynbna, ka jaka buh bad kiwei pat ki jingïoh lynti</string>
+    <string name="brink_p15_privacy_how_title">Kumno ka Brink ka pyndonkam ia ki data</string>
+    <string name="brink_p15_privacy_no_tracking">Ym bud lynti ha ki app</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Ka Brink ym bud lynti ia me ha ki app lane ki website jong kiwei ki kompeni.</string>
+</resources>

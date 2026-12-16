@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Дневен лимит за Входящи</string>
+    <string name="brink_inbox_releases_per_day">На ден: %1$d</string>
+    <string name="brink_inbox_more_daily_releases">Още от %2$s: %1$d</string>
+    <string name="brink_inbox_fewer_daily_releases">Показвай по-малко издания от %1$s</string>
+</resources>

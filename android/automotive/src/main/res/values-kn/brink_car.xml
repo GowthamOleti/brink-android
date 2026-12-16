@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ Google ಲೈಬ್ರರಿ ಸಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="brink_car_sync_description">ನಿಮ್ಮ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು, ಪ್ಲೇಪಟ್ಟಿಗಳು ಮತ್ತು ಆಲಿಸುವಿಕೆಯ ಪ್ರಗತಿಯನ್ನು ಸಿಂಕ್ ಮಾಡಲು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿರುವ ಅದೇ Google ಖಾತೆಯನ್ನು ಬಳಸಿ.</string>
+    <string name="brink_car_opml_link">OPML ಫೈಲ್‌ಗೆ HTTPS ಲಿಂಕ್</string>
+    <string name="brink_car_section_sync">ಲೈಬ್ರರಿ ಸಿಂಕ್</string>
+    <string name="brink_car_library_load_failed">ನಿಮ್ಮ ಲೈಬ್ರರಿಯನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮುಚ್ಚಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="brink_car_search_no_results">ಯಾವುದೇ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು \"%1$s\" ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.</string>
+    <string name="brink_car_search_prompt">ಅನುಸರಿಸಲು ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್‌ಗಾಗಿ ಹುಡುಕಿ.</string>
+    <string name="brink_car_refresh_episodes">ಸಂಚಿಕೆಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ</string>
+    <string name="brink_car_library_empty">ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಅನುಸರಿಸುತ್ತಿಲ್ಲ. ಕೆಲವನ್ನು ಸೇರಿಸಿ, ನಂತರ ಅವುಗಳನ್ನು ಮಾಧ್ಯಮ ಪರದೆಯಿಂದ ಬ್ರೌಸ್ ಮಾಡಿ.</string>
+    <string name="brink_car_speed">ವೇಗ</string>
+    <string name="brink_car_trim_silence_detail">ಭಾಷಣದಲ್ಲಿ ವಿರಾಮಗಳನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ</string>
+    <string name="brink_car_volume_boost">ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್</string>
+    <string name="brink_car_volume_boost_detail">ರಸ್ತೆಯ ಶಬ್ದದ ಮೇಲೆ ದೊಡ್ಡ ಧ್ವನಿಗಳು</string>
+    <string name="brink_car_show_played">ಆಡಿದ ಸಂಚಿಕೆಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="brink_car_show_played_detail">ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್ ಬ್ರೌಸ್ ಮಾಡುವಾಗ ಆಡಿದ ಎಪಿಸೋಡ್‌ಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="brink_car_metered_downloads">ಮೊಬೈಲ್ ಡೇಟಾದಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="brink_car_metered_downloads_detail">Wi-Fi ಗೆ ಸಂಚಿಕೆ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ</string>
+    <string name="brink_car_downloads_note">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಸಂಚಿಕೆಗಳು ಮಾಧ್ಯಮದ ಪರದೆಯಲ್ಲಿ ಲೈಬ್ರರಿ → ಡೌನ್‌ಲೋಡ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಗೋಚರಿಸುತ್ತವೆ ಮತ್ತು ಸಂಪರ್ಕವಿಲ್ಲದೆ ಪ್ಲೇ ಆಗುತ್ತವೆ.</string>
+    <string name="brink_car_notices">ಸೂಚನೆಗಳು</string>
+    <string name="brink_car_library_notices">%1$s ಸೂಚನೆಗಳು</string>
+    <string name="brink_car_document_load_failed">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.</string>
+    <string name="brink_car_about_version">ಕಾರುಗಳಿಗಾಗಿ ಬ್ರಿಂಕ್ %1$s</string>
+    <string name="brink_car_about_guest">ಅತಿಥಿಯಾಗಿ ಆಲಿಸಿ ಅಥವಾ ಲೈಬ್ರರಿ ಸಿಂಕ್‌ನಲ್ಲಿ ನಿಮ್ಮ Google ಖಾತೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="brink_car_open_source_licences">ಮುಕ್ತ ಮೂಲ ಪರವಾನಗಿಗಳು</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">સુલભતા</string>
+    <string name="brink_a11y_high_contrast">કોન્ટ્રાસ્ટ વધારો</string>
+    <string name="brink_a11y_high_contrast_help">ટેક્સ્ટ અને કિનારીઓને સ્પષ્ટ બનાવો. ટ્રાન્સક્રિપ્ટ માટે મહત્તમ કોન્ટ્રાસ્ટનો ઉપયોગ કરો.</string>
+    <string name="brink_a11y_bold_text">ઘાટા અક્ષરો</string>
+    <string name="brink_a11y_bold_text_help">હેડિંગ, લેબલ્સ અને ટેક્સ્ટ માટે ગાઢ અક્ષરોનો ઉપયોગ કરો.</string>
+    <string name="brink_a11y_manual_transcript">ટ્રાન્સક્રિપ્ટ્સને મેન્યુઅલી સ્ક્રોલ કરો</string>
+    <string name="brink_a11y_manual_transcript_help">વાંચતી વખતે તમારું સ્થાન રાખો. ફરીથી સ્વયંચાલિત સ્કોલિંગ માટે \'પ્લેબેક અનુસરો\' ચૂકો.</string>
+    <string name="brink_a11y_extended_undo">પૂર્વવત્ કરવા માટે વધુ સમય</string>
+    <string name="brink_a11y_extended_undo_help">બાતિલ કરવા માટે ઓછામાં ઓછા 30 સેકન્ડ સુધી સમય રાખો.</string>
+    <string name="brink_a11y_system">એન્ડ્રોઇડ સુલભતા સેટિંગ્સ</string>
+    <string name="brink_a11y_system_help">ટેક્સ્ટનું કદ, વિસ્તૃતીકરણ, સ્ક્રીન રીડર્સ અને અન્ય સેટિંગ્સને સમાયોજિત કરો.</string>
+    <string name="brink_a11y_time">%2$sમાંથી %1$s</string>
+</resources>

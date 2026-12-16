@@ -153,7 +153,7 @@ private fun BrinkWatchTransport(pauses: Boolean, enabled: Boolean, height: andro
     ButtonGroup(Modifier.fillMaxWidth().height(height)) {
         FilledTonalIconButton(onClick = onBack, enabled = enabled, interactionSource = back,
             shapes = IconButtonDefaults.animatedShapes(), modifier = Modifier.weight(1f).animateWidth(back).fillMaxHeight()) {
-            WatchIcon(R.drawable.ic_skip_back, stringResource(R.string.brink_watch_skip_back))
+            WatchIcon(R.drawable.ic_skip_back, description = stringResource(R.string.brink_watch_skip_back))
         }
         FilledIconButton(onClick = {
             haptics.performHapticFeedback(if (pauses) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn)
@@ -161,11 +161,11 @@ private fun BrinkWatchTransport(pauses: Boolean, enabled: Boolean, height: andro
         }, enabled = enabled, interactionSource = toggle, shapes = IconButtonDefaults.animatedShapes(),
             modifier = Modifier.weight(1.5f).animateWidth(toggle).fillMaxHeight()) {
             WatchIcon(if (pauses) R.drawable.ic_pause else R.drawable.ic_play,
-                stringResource(if (pauses) R.string.brink_watch_pause else R.string.brink_watch_play), Modifier.size(30.dp))
+                Modifier.size(30.dp), description = stringResource(if (pauses) R.string.brink_watch_pause else R.string.brink_watch_play))
         }
         FilledTonalIconButton(onClick = onForward, enabled = enabled, interactionSource = forward,
             shapes = IconButtonDefaults.animatedShapes(), modifier = Modifier.weight(1f).animateWidth(forward).fillMaxHeight()) {
-            WatchIcon(R.drawable.ic_skip_forward, stringResource(R.string.brink_watch_skip_forward))
+            WatchIcon(R.drawable.ic_skip_forward, description = stringResource(R.string.brink_watch_skip_forward))
         }
     }
 }
@@ -187,7 +187,7 @@ internal fun LocalPlayerScreen(state: BrinkLocalState?, local: BrinkLocalPlayer,
 
 @Composable
 internal fun PhoneScreen(remote: BrinkPhoneUi, send: (BrinkRemoteCommand) -> Unit,
-    saved: List<BrinkWatchEpisode>, onSave: (BrinkRemoteEpisode, Long) -> Unit) {
+    saved: List<BrinkWatchEpisode>, onTakeOver: (BrinkWatchEpisode) -> Unit, onSave: (BrinkRemoteEpisode, Long) -> Unit) {
     val state = remote.state
     val now = rememberNow(state?.phase == BrinkRemotePhase.Playing)
     val current = state?.current
@@ -201,19 +201,21 @@ internal fun PhoneScreen(remote: BrinkPhoneUi, send: (BrinkRemoteCommand) -> Uni
     }
     val haptics = LocalHapticFeedback.current
     val exists = saved.any { it.id == current.id }
+    val copy = saved.firstOrNull { it.id == current.id && BrinkWatchQueue.eligible(it) && remote.takeoverSupported }
     val canSave = !exists && (current.downloadable || remote.peerSupported) && saved.size < BrinkWatchStoragePolicy.MAX_EPISODES
     BrinkWatchNowPlaying(
         title = current.title,
-        subtitle = remote.message ?: if (remote.stale(now)) stringResource(R.string.brink_watch_reconnecting) else current.showTitle,
-        pauses = state.phase.pauses, enabled = remote.link == BrinkPhoneLink.Connected && !remote.stale(now),
+        subtitle = remote.message ?: if (remote.stale()) stringResource(R.string.brink_watch_reconnecting) else current.showTitle,
+        pauses = state.phase.pauses, enabled = remote.link == BrinkPhoneLink.Connected && !remote.stale(),
         positionMs = remote.position(now), durationMs = state.durationMs,
         onBack = { send(BrinkRemoteCommand.SkipBack) }, onForward = { send(BrinkRemoteCommand.SkipForward) },
         onToggle = { send(if (state.phase.pauses) BrinkRemoteCommand.Pause else BrinkRemoteCommand.Play) },
-        edgeLabel = stringResource(if (exists) R.string.brink_watch_saved else R.string.brink_watch_save),
-        edgeIcon = if (exists) R.drawable.ic_check else R.drawable.ic_download, edgeEnabled = canSave,
+        edgeLabel = stringResource(if (copy != null) R.string.brink_watch_play_here else if (exists) R.string.brink_watch_saved else R.string.brink_watch_save),
+        edgeIcon = if (copy != null) R.drawable.ic_play else if (exists) R.drawable.ic_check else R.drawable.ic_download,
+        edgeEnabled = canSave || (copy != null && !remote.transferring && remote.link == BrinkPhoneLink.Connected && !remote.stale()),
         onEdge = {
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-            onSave(current, remote.position(SystemClock.elapsedRealtime()))
+            if (copy != null) onTakeOver(copy) else onSave(current, remote.position(SystemClock.elapsedRealtime()))
         },
     )
 }
@@ -221,7 +223,7 @@ internal fun PhoneScreen(remote: BrinkPhoneUi, send: (BrinkRemoteCommand) -> Uni
 /** Scrolling settings for watch playback: position, handoff, speed, effects, volume and sleep timer. */
 @Composable
 internal fun PlayerOptionsScreen(state: BrinkLocalState?, local: BrinkLocalPlayer, message: String?,
-    canHandoff: Boolean, onPhone: (String, Long) -> Unit, onTimerSet: () -> Unit) {
+    nextTitle: String?, onQueue: () -> Unit, canHandoff: Boolean, onPhone: (String, Long) -> Unit, onTimerSet: () -> Unit) {
     val haptics = LocalHapticFeedback.current
     val speed = state?.speed ?: 1f
     val sleepUntil = state?.sleepUntil ?: 0L
@@ -236,6 +238,10 @@ internal fun PlayerOptionsScreen(state: BrinkLocalState?, local: BrinkLocalPlaye
                     steps = 19, valueRange = 0f..1f, modifier = Modifier.fillMaxWidth().semantics { contentDescription = label })
             }
             item { WatchNoteText(playbackTime(state.positionMs, state.durationMs)) }
+        }
+        item {
+            WatchCatalogRow(stringResource(R.string.watch_up_next), nextTitle, R.drawable.ic_up_next,
+                this, detailLines = 2, onClick = onQueue)
         }
         if (state != null && canHandoff) item {
             WatchCatalogRow(stringResource(R.string.brink_watch_continue_on_phone), icon = R.drawable.ic_phone, scope = this) {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">رسٲیی</string>
+    <string name="brink_a11y_high_contrast">کنٹراسٹ بٔڑٲوِو</string>
+    <string name="brink_a11y_high_contrast_help">لِکھٲیی تہٕ کِنارٕ صاف ہٲوِو۔ نقلہٕ خٲطرٕ زیادٕ کنٹراسٹ کٔرِو۔</string>
+    <string name="brink_a11y_bold_text">موٚٹ اَکھر</string>
+    <string name="brink_a11y_bold_text_help">عنوان، لیبل تہٕ متن موٚٹ ہٲوِو۔</string>
+    <string name="brink_a11y_manual_transcript">نقل کٔرِو اَتھہٕ سۭتۍ سکرول</string>
+    <string name="brink_a11y_manual_transcript_help">خودکار سکرول خٲطرٕ «پلے بیک کٔرو فالو» ژٲرِو۔</string>
+    <string name="brink_a11y_extended_undo">واپس کرنس خٲطرٕ زیادٕ وَقت</string>
+    <string name="brink_a11y_extended_undo_help">«واپس کرو» کم از کم 30 سیکنڈن تام ہٲوِو۔</string>
+    <string name="brink_a11y_system">Android · رسٲیی · ترتیبات</string>
+    <string name="brink_a11y_system_help">اَکھرن ہُند سائز، زُوم تہٕ سکرین ریڈر</string>
+    <string name="brink_a11y_time">%2$s منٛزٕ %1$s</string>
+</resources>

@@ -86,33 +86,57 @@ internal object BrinkArtworkTones {
     }
 
     fun sample(pixels: IntArray, width: Int, height: Int, aspectRatio: Float): BrinkArtworkSwatch? {
-        val colors = mutableMapOf<Int, Int>()
+        // 12-bit color buckets (0..4095) in a flat primitive array: zero boxing or HashMap nodes per pixel.
+        val counts = IntArray(4096)
+        val firstPixels = IntArray(4096)
         val hues = IntArray(HUE_BUCKETS * 4)
         var visible = 0
+        var dominantKey = -1
+        var dominantCount = 0
         for (pixel in pixels) {
             if (pixel ushr 24 < 200) continue
             visible++
             val key = colorBucket(pixel)
-            colors[key] = (colors[key] ?: 0) + 1
+            val nextCount = counts[key] + 1
+            if (nextCount == 1) firstPixels[key] = pixel
+            counts[key] = nextCount
+            if (nextCount > dominantCount) {
+                dominantCount = nextCount
+                dominantKey = key
+            }
             val red = pixel ushr 16 and 255
             val green = pixel ushr 8 and 255
             val blue = pixel and 255
             val highest = maxOf(red, green, blue)
-            if (highest < 30 || highest - minOf(red, green, blue) < 18) continue
-            val bin = (hue(Color(pixel)) * (HUE_BUCKETS / 360f)).toInt().coerceAtMost(HUE_BUCKETS - 1) * 4
+            val lowest = minOf(red, green, blue)
+            val delta = highest - lowest
+            if (highest < 30 || delta < 18) continue
+            val hueDeg = hueFromRgb(red, green, blue, highest, delta)
+            val bin = (hueDeg * (HUE_BUCKETS / 360f)).toInt().coerceAtMost(HUE_BUCKETS - 1) * 4
             hues[bin]++
             hues[bin + 1] += red
             hues[bin + 2] += green
             hues[bin + 3] += blue
         }
-        val dominantKey = colors.maxByOrNull { it.value }?.key ?: return null
-        val dominant = Color(pixels.first { it ushr 24 >= 200 && colorBucket(it) == dominantKey }).copy(alpha = 1f)
+        if (dominantKey < 0) return null
+        val dominant = Color(firstPixels[dominantKey]).copy(alpha = 1f)
         return swatch(dominant, accentFamily(hues, visible)).copy(
             showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
             playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
             dominant = dominant,
             aspectRatio = aspectRatio,
         )
+    }
+
+    private fun hueFromRgb(red: Int, green: Int, blue: Int, highest: Int, delta: Int): Float {
+        if (delta < 11) return 0f
+        val d = delta.toFloat()
+        val sector = when (highest) {
+            red -> ((green - blue) / d) % 6f
+            green -> (blue - red) / d + 2f
+            else -> (red - green) / d + 4f
+        }
+        return ((sector * 60f) + 360f) % 360f
     }
 
     private fun colorBucket(pixel: Int): Int =

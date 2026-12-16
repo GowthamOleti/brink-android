@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">ຈັດເກັບທຸກຕອນທີ່ຫຼິ້ນແລ້ວໃນຄັງທີ່ບັນທຶກໄວ້ຂອງ %1$s. ສຳເນົາອອບລາຍ ແລະ ລາຍການຄິວທີ່ລໍຖ້າຈະຖືກລຶບອອກ. ຕອນປັດຈຸບັນ, ລາຍການທີ່ມັກ, ບຸກມາກ ແລະ ປະຫວັດການຟັງຈະຖືກເກັບໄວ້.</string>
     <string name="brink_ui_archive_selected_d70bea">ຈັດເກັບທີ່ເລືອກ</string>
     <string name="brink_ui_archived_eddc81">ຈັດເກັບແລ້ວ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ເມື່ອຮອດຂີດຈຳກັດ, ຫຼິ້ນຕໍ່ໄປສາມາດແທນທີ່ຕອນຫຼິ້ນພາຍຫຼັງຈາກການຣີເຟຣຊດຽວກັນ. ຕອນທີ່ຢູ່ໃນຕໍ່ໄປແລ້ວຍັງຢູ່ໃນຄິວ.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ເມື່ອຮອດຂີດຈຳກັດ, ຫຼິ້ນຕໍ່ໄປ ອາດແທນທີ່ຕອນ ຫຼິ້ນສຸດທ້າຍ ຈາກການໂຫຼດຄືນຄັ້ງດຽວກັນ. ຕອນທີ່ຢູ່ໃນຕໍ່ໄປແລ້ວຈະຍັງຢູ່ໃນຄິວ.</string>
     <string name="brink_ui_audio_and_video_0b7345">ສຽງ ແລະ ວິດີໂອ</string>
     <string name="brink_ui_audio_only_bdba76">ສຽງເທົ່ານັ້ນ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ການດາວໂຫຼດອັດຕະໂນມັດປິດຢູ່ໃນການຕັ້ງຄ່າ → ດາວໂຫຼດ; ເປີດມັນເພື່ອໃຫ້ສິ່ງນີ້ເຮັດວຽກ.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ການຕັ້ງຄ່າຄິວອັດຕະໂນມັດບໍ່ສາມາດໃຊ້ໄດ້ໃນຂະນະທີ່ຄັງຂອງທ່ານກຳລັງໂຫຼດ ຫຼື ກູ້ຄືນ.</string>
     <string name="brink_ui_available_offline_3e5798">ມີແບບອອບລາຍ</string>
-    <string name="brink_ui_best_day_16161d">ມື້ທີ່ດີທີ່ສຸດ %1$s</string>
     <string name="brink_ui_black_b406fb">ດຳ</string>
     <string name="brink_ui_bookmark_441da1">ບຸກມາກ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ບຸກມາກຕຳແໜ່ງປັດຈຸບັນ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ວັດທະນະທຳ ແລະ ສິລະປະ</string>
     <string name="brink_ui_current_folder_5aeab2">ໂຟນເດີປັດຈຸບັນ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ສະຫຼັບຄວາມໄວການຫຼິ້ນ</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ການຟັງລາຍວັນໃນ 30 ມື້ທີ່ຜ່ານມາ</string>
     <string name="brink_ui_dark_ae1ef0">ມືດ</string>
     <string name="brink_ui_date_followed_462d1d">ວັນທີຕິດຕາມ</string>
     <string name="brink_ui_days_listened_817604">ມື້ທີ່ຟັງ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">ລາຍການທີ່ເຊື່ອງ</string>
     <string name="brink_ui_hide_transcript_53025e">ເຊື່ອງການຖອດຂໍ້ຄວາມ</string>
     <string name="brink_ui_ideas_interviews_6a9add">ແນວຄິດ ແລະ ການສຳພາດ</string>
-    <string name="brink_ui_in_total_9fdc22">ທັງໝົດ %1$s</string>
     <string name="brink_ui_in_up_next_102205">ໃນຕໍ່ໄປ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">ໃນຕໍ່ໄປ. ເອົາອອກຈາກຕໍ່ໄປ</string>
-    <string name="brink_ui_inactive_episodes_010081">ຕອນທີ່ບໍ່ເຄື່ອນໄຫວ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ຕົວເລືອກອິນບັອກ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ລວມທຸກລາຍການທີ່ຕິດຕາມ</string>
     <string name="brink_ui_intro_and_outro_32444e">ອິນໂທຣ ແລະ ເອົາໂທຣ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ການຫຼິ້ນຢຸດແລ້ວ · ແຕະຫຼິ້ນເພື່ອລອງໃໝ່</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ຕອນທີ່ຫຼິ້ນແລ້ວຢູ່ໃນສຳເລັດແລ້ວ.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ຕອນທີ່ຫຼິ້ນແລ້ວຢູ່ໃນສຳເລັດແລ້ວ, ຕອນທີ່ຈັດເກັບແລ້ວຢູ່ໃນຈັດເກັບແລ້ວ.</string>
-    <string name="brink_ui_played_episodes_fcf595">ຕອນທີ່ຫຼິ້ນແລ້ວ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ເຄື່ອງຫຼິ້ນ ແລະ ມິນິເຄື່ອງຫຼິ້ນ</string>
     <string name="brink_ui_playing_298c39">ກຳລັງຫຼິ້ນ</string>
     <string name="brink_ui_playing_now_885700">ກຳລັງຫຼິ້ນຢູ່ດຽວນີ້</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">ກ່ອນບົດທີ 1 · %1$d ບົດ</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">ຟັງ %1$d ມື້ · ມື້ທີ່ດີທີ່ສຸດ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">ລຶບການດາວໂຫຼດ %1$d ລາຍການ · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">ບັນທຶກ %1$d ຕອນໃໝ່ລ່າສຸດທີ່ຍັງບໍ່ໄດ້ຫຼິ້ນຂອງ %2$s ເພື່ອຟັງແບບອອບລາຍ. ການດາວໂຫຼດເປັນໄປຕາມການຕັ້ງຄ່າອິນເຕີເນັດມືຖືຂອງທ່ານ.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">ເລືອກ %1$d ທຳອິດ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">ສະແດງ %1$d ທຳອິດຈາກ %2$d ຕອນ.</item>

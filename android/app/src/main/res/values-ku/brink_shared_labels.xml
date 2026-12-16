@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Hişyariyên beşê nû</string>
+    <string name="brink_p15_au_alerts">Hişyariyên beşê nû</string>
+    <string name="brink_p15_au_links_title">Sînor û girêdanên beşan</string>
+    <string name="brink_p15_au_bedtime_not_now">Ne niha</string>
+    <string name="brink_p15_au_folder_restore">Vegerandin</string>
+    <string name="brink_p15_ex_walk_1_title">Bi xêr hatî Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Beşên</string>
+    <string name="brink_p15_ex_walk_next">Pêş</string>
+    <string name="brink_p15_ex_walk_done">Dest bi guhdarîkirinê bikin</string>
+    <string name="brink_p15_ex_walk_skip">Derbas bike</string>
+    <string name="brink_p15_ex_walk_page">Rûpel %1$d ji %2$d</string>
+    <string name="brink_p15_ex_tap_details">Detayên Episode</string>
+    <string name="brink_p15_ex_tap_play">Lê bide</string>
+    <string name="brink_p15_ex_compact">Kartên beşan ên kompakt</string>
+    <string name="brink_p15_ex_preview">Pêşnerîn</string>
+    <string name="brink_p15_ex_whats_new_unread">Nşh</string>
+    <string name="brink_p15_ex_topic_home">Destpêk</string>
+    <string name="brink_p15_ex_topic_up_next">Rêza Lêdanê</string>
+    <string name="brink_p15_ex_topic_library">Pirtûkxane</string>
+    <string name="brink_p15_ex_topic_search">Lêgerîn</string>
+    <string name="brink_p15_ex_search_settings">Mîheng</string>
+    <string name="brink_p15_un_expanded">Vekirî</string>
+    <string name="brink_p15_un_collapsed">Girtî</string>
+    <string name="brink_p15_un_like">Hez bike</string>
+    <string name="brink_settings_reminders">Guhdarîkirina bîranînan</string>
+</resources>

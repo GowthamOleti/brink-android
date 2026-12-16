@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google-bibliotekssynkronisering er ikke tilgængelig i denne build.</string>
+    <string name="brink_car_sync_description">Brug den samme Google-konto som på din telefon til at synkronisere dine podcasts, afspilningslister og lyttefremskridt.</string>
+    <string name="brink_car_opml_link">HTTPS-link til en OPML-fil</string>
+    <string name="brink_car_section_sync">Bibliotek synkronisering</string>
+    <string name="brink_car_library_load_failed">Dit bibliotek kunne ikke åbnes. Luk indstillingerne, og prøv igen.</string>
+    <string name="brink_car_search_no_results">Ingen podcasts matcher \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Søg efter en podcast at følge.</string>
+    <string name="brink_car_refresh_episodes">Opdater afsnit</string>
+    <string name="brink_car_library_empty">Du følger ingen podcasts endnu. Tilføj nogle, og gennemse dem derefter fra medieskærmen.</string>
+    <string name="brink_car_speed">Hastighed</string>
+    <string name="brink_car_trim_silence_detail">Forkorter pauser i tale</string>
+    <string name="brink_car_volume_boost">Volumen boost</string>
+    <string name="brink_car_volume_boost_detail">Højere stemmer over vejstøj</string>
+    <string name="brink_car_show_played">Vis afspillede afsnit</string>
+    <string name="brink_car_show_played_detail">Inkluder afspillede episoder, når du gennemser en podcast</string>
+    <string name="brink_car_metered_downloads">Download på mobildata</string>
+    <string name="brink_car_metered_downloads_detail">Off holder episodedownloads til Wi-Fi</string>
+    <string name="brink_car_downloads_note">Downloadede episoder vises under Bibliotek → Downloads på medieskærmen og afspilles uden forbindelse.</string>
+    <string name="brink_car_notices">Meddelelser</string>
+    <string name="brink_car_library_notices">%1$smeddelelser</string>
+    <string name="brink_car_document_load_failed">Dette dokument kunne ikke indlæses.</string>
+    <string name="brink_car_about_version">Brink for biler %1$s</string>
+    <string name="brink_car_about_guest">Lyt som gæst, eller tilslut din Google-konto i bibliotekssynkronisering.</string>
+    <string name="brink_car_open_source_licences">Open source-licenser</string>
+</resources>

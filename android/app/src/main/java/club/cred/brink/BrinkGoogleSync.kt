@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.content.Context
 import android.util.AtomicFile
 import android.net.ConnectivityManager
@@ -31,6 +33,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -132,8 +135,6 @@ internal object BrinkGoogleSync {
 
     /** Wakes the foreground loop: an edit's item change goes out within seconds instead of at the next check. */
     private val edits = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
-    /** How often an open app asks for other phones' item changes between library checks. */
-    internal const val ITEM_POLL_MS = 30_000L
     /** Edits within this window go out together. */
     private const val EDIT_BATCH_MS = 1_500L
 
@@ -144,17 +145,33 @@ internal object BrinkGoogleSync {
         return edited
     }
 
-    /**
-     * Waits [total] before the next library check, exchanging item changes every [ITEM_POLL_MS] so edits from another
-     * phone show up within half a minute. An edit here returns at once so it is sent without waiting.
-     */
-    private suspend fun pollItems(context: Context, model: BrinkViewModel, total: Long) {
-        var left = total
-        while (left > 0) {
-            val slice = minOf(left, ITEM_POLL_MS)
-            if (awaitEdit(slice)) return
-            left -= slice
-            if (left > 0) BrinkLinkedLibrary.synchronize(context, model)
+    // All owners run on Main. The shared socket holds only the application context.
+    private var visible: BrinkViewModel? = null
+    private val progressChanged = java.util.concurrent.atomic.AtomicBoolean()
+    fun publishPlayback() {
+        progressChanged.set(true)
+        BrinkLiveChannel.edited()
+    }
+
+    suspend fun listen(context: Context) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available) return
+        val app = context.applicationContext
+        BrinkLiveChannel.hold(app, token = {
+            val email = BrinkGoogleAccounts.email(app)
+            BrinkGoogleSyncSessionStore.read(app)?.takeIf {
+                email != null && it.email.equals(email, true) && it.expiresAt > Instant.now()
+            }?.also {
+                checkOwner(app, it.email, it.userId)
+                val owner = BrinkStorage.preferences(app, "brink-linked-sync-owner").getString("account", null)
+                check(owner == null || owner == it.userId)
+            }?.token
+        }) { joined ->
+            val service = BrinkLinkedLibrary.service.get()
+            val publish = progressChanged.getAndSet(false) || joined
+            val current = if (publish) service?.flushLivePosition() else null
+            val retry = BrinkLinkedLibrary.synchronize(app, visible, queueOnly = true, positionId = current)
+            if (retry && publish) progressChanged.set(true)
+            retry
         }
     }
 
@@ -172,7 +189,7 @@ internal object BrinkGoogleSync {
     suspend fun checkOnSignIn(context: Context, email: String) {
         withContext(Dispatchers.IO) {
             brinkCheck(BrinkGoogleAccounts.email(context).equals(email, ignoreCase = true), R.string.brink_ui2_sync_account_changed)
-            check(BrinkDriveBackup.prefs(context).edit().putString(SIGN_IN_RECOVERY, email).commit())
+            check(BrinkDriveBackup.prefs(context).commitChanges { putString(SIGN_IN_RECOVERY, email) })
         }
         refresh()
     }
@@ -189,6 +206,7 @@ internal object BrinkGoogleSync {
 
     fun schedule(context: Context) {
         val manager = WorkManager.getInstance(context)
+        manager.cancelUniqueWork("brink-account-deltas")
         if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED && BrinkGoogleSyncClient.available && active(context)) {
             val task = PeriodicWorkRequestBuilder<BrinkGoogleSyncWorker>(15, TimeUnit.MINUTES)
                 .setConstraints(constraints(context)).build()
@@ -198,6 +216,17 @@ internal object BrinkGoogleSync {
             manager.cancelUniqueWork(SOON)
         }
         refresh()
+    }
+
+    /** Media hosts can pause or edit playback with no activity on screen. Only exchange item deltas. */
+    fun playbackChanged(context: Context) {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available ||
+            BrinkGoogleAccounts.email(context) == null) return
+        publishPlayback()
+        val work = OneTimeWorkRequestBuilder<BrinkPlaybackSyncWorker>()
+            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            .setInitialDelay(1, TimeUnit.SECONDS).build()
+        WorkManager.getInstance(context).enqueueUniqueWork("brink-playback-sync", ExistingWorkPolicy.KEEP, work)
     }
 
     fun syncSoon(context: Context) {
@@ -213,16 +242,27 @@ internal object BrinkGoogleSync {
     @Suppress("UNUSED_PARAMETER")
     internal fun deltaAllowed(wifiOnly: Boolean, metered: Boolean, explicitlyRequested: Boolean): Boolean = true
 
-    suspend fun observe(context: Context, model: BrinkViewModel) {
-        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return
-        val ready = model.state.map { it.loaded && !it.loadFailed && !it.playing }.distinctUntilChanged()
-        combine(changed, ready) { _, canCheck -> canCheck }.collectLatest { canCheck ->
-            if (!canCheck) return@collectLatest
+    suspend fun observe(context: Context, model: BrinkViewModel) = kotlinx.coroutines.coroutineScope {
+        if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return@coroutineScope
+        visible = model
+        val live = launch { listen(context.applicationContext) }
+        try { observeEdits(context, model) }
+        finally {
+            live.cancel()
+            if (visible === model) visible = null
+        }
+    }
+
+    private suspend fun observeEdits(context: Context, model: BrinkViewModel) {
+        val ready = model.state.map { if (it.loaded && !it.loadFailed) it.playing else null }.distinctUntilChanged()
+        combine(changed, ready) { _, playing -> playing }.collectLatest { playing ->
+            if (playing == null) return@collectLatest
+            if (playing) return@collectLatest
             connectSignedInAccount(context)
             while (currentCoroutineContext().isActive) {
                 if (recoveringOnSignIn(context)) {
                     attempt(context, model)
-                    delay(if (recovery.value.pending) 1_000 else 120_000)
+                    if (recovery.value.pending) delay(1_000)
                     continue
                 }
                 val explicit = requested.get()
@@ -235,7 +275,8 @@ internal object BrinkGoogleSync {
                 // waits for the edits to settle.
                 if (settle > 0) { awaitEdit(settle); continue }
                 attempt(context, model)
-                pollItems(context, model, if (mutable.value == BrinkGoogleSyncPhase.Waiting) 15_000 else 120_000)
+                edits.receive()
+                delay(EDIT_BATCH_MS)
             }
         }
     }
@@ -281,7 +322,7 @@ internal object BrinkGoogleSync {
             catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { BrinkSignInRecovery.Failed }
             withContext(Dispatchers.IO + NonCancellable) {
-                BrinkDriveBackup.prefs(context).edit().remove(SIGN_IN_RECOVERY).commit()
+                BrinkDriveBackup.prefs(context).commitChanges { remove(SIGN_IN_RECOVERY) }
             }
             recovery.value = result
             return@withLock false
@@ -356,16 +397,16 @@ internal object BrinkGoogleSync {
             if (remote != null && (local.owner == null || remote.id != local.baseline)) {
                 val foreground = model ?: return@withLock false
                 if (session == null && !foreground.canAutomaticallyRecover()) {
-                    prefs.edit().putBoolean("restoreChecked", true).apply()
+                    prefs.edit { putBoolean("restoreChecked", true) }
                     mutable.value = if (BrinkGoogleSyncClient.available) BrinkGoogleSyncPhase.Reconnect else BrinkGoogleSyncPhase.Off
                     return@withLock false
                 }
                 restore(context, foreground, drive, session, account, head, remote, local, prefs.getBoolean("importedAudio", false))
-                prefs.edit().putBoolean("restoreChecked", true).apply()
+                prefs.edit { putBoolean("restoreChecked", true) }
                 return@withLock false
             }
             if (session == null) {
-                prefs.edit().putBoolean("restoreChecked", true).apply()
+                prefs.edit { putBoolean("restoreChecked", true) }
                 mutable.value = if (BrinkGoogleSyncClient.available) BrinkGoogleSyncPhase.Reconnect else BrinkGoogleSyncPhase.NoBackup
                 return@withLock false
             }
@@ -451,8 +492,9 @@ internal object BrinkGoogleSync {
                 if (error.status != 404) throw error
                 false
             }
-            val merged = if (useRemote && !preserveLinked) null else
-                merge(context, drive, local.baseline, downloaded, includeAudio, preserveLinked)
+            val preserveQueue = session != null && local.owner != null
+            val merged = if (useRemote && !preserveLinked && !preserveQueue) null else
+                merge(context, drive, local.baseline, downloaded, includeAudio, preserveLinked, preserveQueue)
             try {
                 val prepared = merged ?: downloaded
                 BrinkCloudAudio.download(context, drive, prepared)
@@ -477,7 +519,7 @@ internal object BrinkGoogleSync {
 
     private suspend fun merge(
         context: Context, drive: BrinkDriveClient, baselineId: String?, remote: BrinkPreparedBackup, includeAudio: Boolean,
-        preserveLinked: Boolean,
+        preserveLinked: Boolean, preserveQueue: Boolean,
     ): BrinkPreparedBackup {
         val refs = BrinkCloudAudio.references(context, drive, uploadNew = includeAudio)
         return BrinkBackupSnapshot.afterPendingWrites(context, refs).use { local ->
@@ -488,7 +530,7 @@ internal object BrinkGoogleSync {
                     brinkCheck(file.isFile, R.string.brink_ui2_sync_local_baseline_missing)
                     file.inputStream().use { BrinkPreparedBackup.fromInput(context, it, cloudAudio = true) { job.ensureActive() } }
                 }
-                baseline.use { BrinkCloudLibraryMerge.prepare(context, it, local, remote, includeAudio, preserveLinked) { job.ensureActive() } }
+                baseline.use { BrinkCloudLibraryMerge.prepare(context, it, local, remote, includeAudio, preserveLinked, preserveQueue) { job.ensureActive() } }
             }
         }
     }
@@ -519,7 +561,7 @@ internal object BrinkGoogleSync {
             return true
         }
         withContext(Dispatchers.IO) { acknowledge(context, session, backup.id, revision) }
-        BrinkDriveBackup.prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
+        BrinkDriveBackup.prefs(context).edit { putLong("lastBackup", System.currentTimeMillis()).remove("problem") }
         val current = withContext(Dispatchers.IO) { BrinkStorage.googleSyncState(context).revision }
         mutable.value = if (current == revision) BrinkGoogleSyncPhase.Saved else BrinkGoogleSyncPhase.Waiting
         drive.pruneSyncBackups(backup)
@@ -585,8 +627,13 @@ internal object BrinkGoogleSync {
 class BrinkGoogleSyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
         if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) return Result.success()
-        // WorkManager enforces the configured network constraint; don't make a failed Drive snapshot block deltas.
-        BrinkLinkedLibrary.synchronize(applicationContext)
         return if (BrinkGoogleSync.attempt(applicationContext)) Result.retry() else Result.success()
+    }
+}
+
+class BrinkPlaybackSyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+    override suspend fun doWork(): Result {
+        return if (BrinkLinkedLibrary.synchronize(applicationContext) && runAttemptCount < 3) Result.retry()
+        else Result.success()
     }
 }

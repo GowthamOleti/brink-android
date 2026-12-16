@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Következő megjelenés</string>
+    <string name="brink_inbox_release_time_unconfirmed">Ma · az időpont nincs megerősítve</string>
+    <string name="brink_inbox_release_today_around">Várható: kb. %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Általában eddig: %1$s</string>
+</resources>

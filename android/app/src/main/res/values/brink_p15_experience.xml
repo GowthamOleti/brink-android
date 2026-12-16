@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings experience parity with iPhone (12-15): walkthrough, tap action, motion and sound, Help, deep settings search. -->
+<resources>
+    <string name="brink_voice_glow">Voice Glow</string>
+    <string name="brink_voice_glow_help">Light up the bottom of the player strip in time with speech. Uses the cover colors and follows your motion and battery settings.</string>
+    <!-- Feature walkthrough (iPhone onboarding pages) -->
+    <string name="brink_p15_ex_walk_open">Tap here for a walkthrough</string>
+    <string name="brink_p15_ex_walk_1_title">Welcome to Brink</string>
+    <string name="brink_p15_ex_walk_1_body">Every new episode from the shows you follow, waiting on Home.</string>
+    <string name="brink_p15_ex_walk_2_title">Transcripts</string>
+    <string name="brink_p15_ex_walk_2_body">Read along, search the words, revisit the line that stuck.</string>
+    <string name="brink_p15_ex_walk_3_title">Chapters</string>
+    <string name="brink_p15_ex_walk_3_body">Jump straight to the part you want, and skip the chapters you don\'t.</string>
+    <string name="brink_p15_ex_walk_4_title">Search and Discover</string>
+    <string name="brink_p15_ex_walk_4_body">Unlimited podcasts, one search away — by show, host, guest or topic.</string>
+    <string name="brink_p15_ex_walk_5_title">Made for Listening</string>
+    <string name="brink_p15_ex_walk_5_body">Speed, sleep timer, bookmarks and the transcript — one tap from play.</string>
+    <string name="brink_p15_ex_walk_next">Next</string>
+    <string name="brink_p15_ex_walk_done">Start listening</string>
+    <string name="brink_p15_ex_walk_skip">Skip</string>
+    <string name="brink_p15_ex_walk_page">Page %1$d of %2$d</string>
+    <string name="brink_p15_ex_walk_help">Feature walkthrough</string>
+    <string name="brink_p15_ex_walk_help_detail">A quick tour of what Brink can do.</string>
+
+    <!-- Tap an episode title -->
+    <string name="brink_p15_ex_tap_section">Tapping episodes</string>
+    <string name="brink_p15_ex_tap_title">Tap an episode title</string>
+    <string name="brink_p15_ex_tap_details">Episode details</string>
+    <string name="brink_p15_ex_tap_play">Play</string>
+    <string name="brink_p15_ex_tap_download">Download</string>
+    <string name="brink_p15_ex_tap_everywhere">Also use in Inbox, Search and shows</string>
+    <string name="brink_p15_ex_tap_everywhere_help">Inbox, Search and show pages open episode details. Turn on the switch to use your Library choice on this device.</string>
+    <string name="brink_p15_ex_tap_download_help">Download plays the episode if it\'s already downloaded, downloading or unavailable to download.</string>
+    <string name="brink_p15_ex_tap_buttons_help">The Play and Download buttons always keep their own actions.</string>
+    <string name="brink_p15_ex_tap_up_next">Tap an episode in Up Next</string>
+    <string name="brink_p15_ex_tap_up_next_help">Hold a row to reorder with either choice.</string>
+
+    <!-- Motion and sound -->
+    <string name="brink_p15_ex_motion_section">Motion and sound</string>
+    <string name="brink_p15_ex_reduce">Reduce animations</string>
+    <string name="brink_p15_ex_reduce_help">Brink always respects the system Remove animations setting. This extra switch keeps motion restrained even when the system setting is off.</string>
+    <string name="brink_p15_ex_minimise">Minimise tab bar on scroll</string>
+    <string name="brink_p15_ex_minimise_help">Tuck the tab bar away as you scroll down. Scroll up to bring it back.</string>
+    <string name="brink_p15_ex_sounds">Interface sounds</string>
+    <string name="brink_p15_ex_sounds_help">Hear a chime when a bookmark is saved or the sleep timer is extended.</string>
+    <string name="brink_p15_ex_compact">Compact episode cards</string>
+    <string name="brink_p15_ex_compact_help">Show artwork, title and details in a shorter card, so more episodes fit on screen.</string>
+    <string name="brink_p15_ex_preview">Preview</string>
+    <string name="brink_p15_ex_preview_title">How to Listen Better</string>
+    <string name="brink_p15_ex_preview_meta">Today · 42 min</string>
+    <string name="brink_p15_ex_appearance_footnote">Theme changes Home, Library, Discover, Search and Settings. Show pages and the player take their colours from each show\'s artwork.</string>
+    <string name="brink_p15_ex_shuffle_help">When an episode ends, Brink picks the next one from Up Next at random.</string>
+
+    <!-- Home sections -->
+    <string name="brink_p15_ex_show_all_sections">Show all sections</string>
+    <string name="brink_p15_ex_show_all_sections_help">Put every hidden section back on Home.</string>
+
+    <!-- Help: Learn the app and What's new -->
+    <string name="brink_p15_ex_learn_section">Learn Brink</string>
+    <string name="brink_p15_ex_learn">Learn the app</string>
+    <string name="brink_p15_ex_learn_detail">Short guides to every part of Brink.</string>
+    <string name="brink_p15_ex_whats_new">What\'s new</string>
+    <string name="brink_p15_ex_whats_new_detail">Version %1$s</string>
+    <string name="brink_p15_ex_whats_new_unread">New</string>
+    <string name="brink_p15_ex_new_1_title">Find any setting</string>
+    <string name="brink_p15_ex_new_1_body">Settings search now finds individual settings, opens their page and highlights the row.</string>
+    <string name="brink_p15_ex_new_2_title">Choose what a tap does</string>
+    <string name="brink_p15_ex_new_2_body">Tap an episode title to open details, play it or download it. Find it in Settings › General.</string>
+    <string name="brink_p15_ex_new_3_title">Calmer motion</string>
+    <string name="brink_p15_ex_new_3_body">Reduce animations and Interface sounds sit in Settings › Appearance, with a tab bar that tucks away as you scroll.</string>
+    <string name="brink_p15_ex_new_4_title">A guided tour</string>
+    <string name="brink_p15_ex_new_4_body">Take the feature walkthrough or read short guides any time from Settings › Help.</string>
+    <string name="brink_p15_ex_topic_home">Home</string>
+    <string name="brink_p15_ex_topic_home_body">New episodes from the shows you follow arrive on Home. The carousel at the top holds what to play next; tap a card to open its episode.</string>
+    <string name="brink_p15_ex_topic_up_next">Up Next</string>
+    <string name="brink_p15_ex_topic_up_next_body">Up Next is your queue, played from the top down. Swipe an episode to add it, and hold a row to reorder.</string>
+    <string name="brink_p15_ex_topic_library">Library</string>
+    <string name="brink_p15_ex_topic_library_body">Your followed shows, downloads, liked episodes, history and playlists all live in Library.</string>
+    <string name="brink_p15_ex_topic_search">Search</string>
+    <string name="brink_p15_ex_topic_search_body">Search by show, host, guest or topic. Discover has charts and picks by genre for when you want something new.</string>
+    <string name="brink_p15_ex_topic_profile">Profile and Settings</string>
+    <string name="brink_p15_ex_topic_profile_body">Profile holds your listening stats. Settings tunes playback, downloads, notifications and Home, and its search finds any single setting.</string>
+    <string name="brink_p15_ex_topic_show">The show page</string>
+    <string name="brink_p15_ex_topic_show_body">Open a show to follow it, browse every episode and give it its own playback, notification and download settings.</string>
+    <string name="brink_p15_ex_topic_episode">The episode page</string>
+    <string name="brink_p15_ex_topic_episode_body">An episode\'s page has its notes, chapters and transcript, with play, download, share and bookmark one tap away.</string>
+    <string name="brink_p15_ex_topic_player">The player</string>
+    <string name="brink_p15_ex_topic_player_body">Tap the mini player to open the full player. Change speed, set a sleep timer, skip chapters and save bookmarks from there. Swipe down to close it.</string>
+    <string name="brink_p15_ex_topic_actions">Follow, like, star, bookmark, archive</string>
+    <string name="brink_p15_ex_topic_actions_body">Follow a show to get its new episodes. Like an episode to keep it, star it to pin it on Home, bookmark a moment to come back to it, and archive what you\'re done with.</string>
+    <string name="brink_p15_ex_topic_downloads">Downloads and offline</string>
+    <string name="brink_p15_ex_topic_downloads_body">Download episodes to listen without a connection. Settings › Downloads can fetch new episodes for you and clean up after you listen.</string>
+    <string name="brink_p15_ex_topic_transcripts">Transcripts and chapters</string>
+    <string name="brink_p15_ex_topic_transcripts_body">When a show has them, chapters and transcripts appear on the episode page and in the player. Tap a line or a chapter to jump there.</string>
+
+    <!-- Settings search -->
+    <string name="brink_p15_ex_search_settings">Settings</string>
+</resources>

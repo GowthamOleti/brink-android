@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">起動</string>
+    <string name="brink_p15_open_brink_to">Brink の起動画面</string>
+    <string name="brink_p15_open_brink_to_help">Brink を開いたときに最初に表示するページを選択します。</string>
+    <string name="brink_p15_page_inbox">受信ボックス</string>
+    <string name="brink_p15_page_library">ライブラリ</string>
+    <string name="brink_p15_page_search">検索</string>
+    <string name="brink_p15_inbox_search">新規エピソードを検索</string>
+    <string name="brink_p15_inbox_no_matches">一致する項目なし</string>
+    <string name="brink_p15_inbox_no_matches_body">別のタイトル、番組名、またはエピソード説明の語句で試してください。</string>
+    <string name="brink_p15_inbox_caught_up">すべてチェック済み</string>
+    <string name="brink_p15_inbox_caught_up_body">キューに追加、再生完了、またはアーカイブしたエピソードは受信ボックスから外れます。次に再生、再生履歴、アーカイブを確認してください。</string>
+    <string name="brink_p15_inbox_check_new">新規エピソードを確認</string>
+    <string name="brink_p15_inbox_heading_tip">見出しをタップすると、そのエピソードを折りたたんだり展開したりできます。</string>
+    <string name="brink_p15_pill_show_first">先頭に移動</string>
+    <string name="brink_p15_pill_open_here">受信ボックスの初期表示にする</string>
+    <string name="brink_p15_pill_hide">フィルタを非表示</string>
+    <string name="brink_p15_group_collapsed">折りたたみ</string>
+    <string name="brink_p15_group_expanded">展開</string>
+    <string name="brink_p15_group_by_genre">ジャンル別</string>
+    <string name="brink_p15_group_other">その他</string>
+    <string name="brink_p15_episodes_per_show">番組ごとのエピソード数</string>
+    <string name="brink_p15_home_layout">ホームのレイアウト</string>
+    <string name="brink_p15_home_standard">標準</string>
+    <string name="brink_p15_home_simple">シンプル</string>
+    <string name="brink_p15_home_standard_help">カルーセルと選択したホームのセクションから始めます。</string>
+    <string name="brink_p15_home_simple_help">続きを聴くと受信ボックスから始めます。</string>
+    <string name="brink_p15_home_simple_inbox_help">受信ボックスを直接開きます。</string>
+    <string name="brink_p15_expected_card">配信予定</string>
+    <string name="brink_p15_expected_card_help">今日配信予定の番組を示すカードです。スケジュール全体は受信ボックスのメニューから確認できます。</string>
+    <string name="brink_p15_carousel_source">カルーセルに表示する内容</string>
+    <string name="brink_p15_carousel_cards">カード</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d枚のカード</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">新規エピソード</string>
+    <string name="brink_p15_carousel_starred">スター付きの番組から</string>
+    <string name="brink_p15_carousel_new_help">フォロー中の番組の新着すべて。</string>
+    <string name="brink_p15_carousel_up_next_help">キューに追加したエピソードを再生順に表示します。</string>
+    <string name="brink_p15_carousel_starred_help">よく聴く番組の新規エピソード。</string>
+    <string name="brink_p15_carousel_empty_new">現在新着はありません</string>
+    <string name="brink_p15_carousel_empty_new_body">番組をフォローすると、新規エピソードがここに表示され、すぐに再生できます。</string>
+    <string name="brink_p15_carousel_empty_up_next">キューはまだ空です</string>
+    <string name="brink_p15_carousel_empty_up_next_body">エピソードをキューに追加すると、ここに並びます。</string>
+    <string name="brink_p15_carousel_empty_starred">お気に入りはまだありません</string>
+    <string name="brink_p15_carousel_empty_starred_body">番組をしばらく聴くと、その新規エピソードがこのカルーセルの先頭に表示されます。</string>
+    <string name="brink_p15_carousel_show_new">新規エピソードを表示</string>
+    <string name="brink_p15_auto_added_up_next">次に再生に自動追加</string>
+    <string name="brink_p15_releases_stale">配信情報が古い可能性があります</string>
+    <string name="brink_p15_releases_stale_body">最終更新: %1$s</string>
+    <string name="brink_p15_swipe_left_edge">左に完全スワイプ</string>
+    <string name="brink_p15_show_limits">番組ごとの上限</string>
+    <string name="brink_p15_show_limits_help">番組ごとに1日のエピソード数を個別に設定します。</string>
+    <string name="brink_p15_search_followed_shows">フォロー中の番組を検索</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d件の番組に個別の上限があります</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">完全にスワイプすると、一番外側のアクションが実行されます。右にスワイプするとエピソードをキューに追加し、左にスワイプするとアーカイブまたは再生済みにします。</string>
+    <string name="brink_p15_your_schedule">スケジュール</string>
+    <string name="brink_p15_good_morning">おはようございます</string>
+    <string name="brink_p15_good_afternoon">こんにちは</string>
+    <string name="brink_p15_good_evening">こんばんは</string>
+    <string name="brink_p15_tomorrow">明日</string>
+    <string name="brink_p15_next_hour">今後1時間</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">今後%d時間</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">今日配信予定のエピソードは%1$d本です。%2$d本は配信済み、%3$d本は%4$s以内に配信予定です。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">今日配信予定のエピソードは%1$d本です。%2$d本は配信済み、%3$d本はまだ配信待ちです。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">今日配信予定のエピソードは%1$d本です。まだ配信されておらず、%2$s以内に配信予定です。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">今日配信予定のエピソードは%1$d本です。まだ配信されていません。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">今日配信予定の%1$d本のエピソードはすべて配信済みです。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">明日は%1$d本のエピソードが%2$s頃から配信予定です。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">明日は%1$d本のエピソードが配信予定です。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$sは%1$d本のエピソードが%3$s頃から配信予定です。</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$sは%1$d本のエピソードが配信予定です。</item>
+    </plurals>
+    <string name="brink_p15_now">現在 · %1$s</string>
+    <string name="brink_p15_delayed">遅延</string>
+    <string name="brink_p15_new_daily">毎日新規エピソード</string>
+    <string name="brink_p15_usually_drops">通常は%1$sに配信</string>
+    <string name="brink_p15_surprise_drop">サプライズ配信</string>
+    <string name="brink_p15_back_after">%1$sぶりに再開</string>
+    <string name="brink_p15_span_pair">%1$s%2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d日</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%dか月</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d年</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">配信予定なし</string>
+    <string name="brink_p15_nothing_expected_on">%1$sに通常配信されるフォロー中の番組はありません。</string>
+    <string name="brink_p15_cadence_daily">毎日</string>
+    <string name="brink_p15_cadence_every">毎週%1$s</string>
+    <string name="brink_p15_cadence_weekly">毎週</string>
+    <string name="brink_p15_cadence_biweekly">隔週</string>
+    <string name="brink_p15_cadence_monthly">毎月</string>
+    <string name="brink_p15_cadence_occasional">不定期</string>
+    <string name="brink_p15_mark_as_played">再生済みにする</string>
+    <string name="brink_p15_mark_at_the_end">最後まで再生したとき</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">残り%d分</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">残り%d分で完了扱いにするため、エンディングで未完了になりません。一時停止は対象外です。10分未満のエピソードは90%%再生で完了になります。</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">最後まで再生したときだけ完了にします。</string>
+    <string name="brink_p15_rewind_on_resume">再開時に巻き戻す</string>
+    <string name="brink_p15_rewind_on_resume_help">しばらく離れていた後、少し前から再生して内容を思い出せるようにします。</string>
+    <string name="brink_p15_rewind_amounts_footer">巻き戻す長さは一時停止していた時間によって変わります。</string>
+    <string name="brink_p15_rewind_right_away">すぐに</string>
+    <string name="brink_p15_rewind_after_30_minutes">30分後</string>
+    <string name="brink_p15_rewind_more_than_a_day">24時間以上</string>
+    <string name="brink_p15_rewind_none">なし</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d秒</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d分</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink で新しいエピソードを再生し始めたときに、フルプレーヤーを表示します。</string>
+    <string name="brink_p15_bookmarks">ブックマーク</string>
+    <string name="brink_p15_one_tap_bookmark">ワンタップでブックマーク</string>
+    <string name="brink_p15_one_tap_bookmark_help">プレーヤーでブックマークをタップするとすぐに保存します。ボタンを長押しするとメモを追加できます。</string>
+    <string name="brink_p15_bookmark_chime">ブックマーク効果音</string>
+    <string name="brink_p15_bookmark_chime_help">ブックマークを保存するたびに短い音を鳴らします。</string>
+    <string name="brink_p15_bookmark_saved">ブックマークを保存しました</string>
+    <string name="brink_p15_bookmark_with_note">メモ付きでブックマークを追加</string>
+    <string name="brink_p15_download_upcoming">次のエピソードをダウンロード</string>
+    <string name="brink_p15_no_upcoming_downloads">ダウンロードが必要な次のエピソードはありません。</string>
+    <string name="brink_p15_mark_up_next_played">次に再生を再生済みにする</string>
+    <string name="brink_p15_mark_up_next_played_title">次に再生を再生済みにしますか？</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">待機中の%d件のエピソードが再生済みになり、次に再生から外れます。次に再生の履歴から順番を復元できます。</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">すべて再生済みにする</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$sで再生</string>
+    <string name="brink_p15_history_search">エピソードと番組を検索</string>
+    <string name="brink_p15_history_all">すべて</string>
+    <string name="brink_p15_history_in_progress">聴きかけ</string>
+    <string name="brink_p15_history_played">再生済み</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">並べ替え</string>
+    <string name="brink_p15_history_sort_recent">新しい順</string>
+    <string name="brink_p15_history_sort_oldest">古い順</string>
+    <string name="brink_p15_history_sort_show">番組名</string>
+    <string name="brink_p15_history_sort_length">エピソードの長さ</string>
+    <string name="brink_p15_history_this_week">今週</string>
+    <string name="brink_p15_history_this_month">今月</string>
+    <string name="brink_p15_history_percent_listened">%1$d%%再生</string>
+    <string name="brink_p15_history_none_in_progress">聴きかけのエピソードはありません</string>
+    <string name="brink_p15_history_none_played">再生済みのエピソードはありません</string>
+    <string name="brink_p15_history_show_all">すべて表示</string>
+    <string name="brink_p15_history_remove_selected">履歴から削除</string>
+    <string name="brink_p15_history_remove_detail">再生位置、再生済みの記録、再生統計は残ります。</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">%d件のエピソードを履歴から削除しますか？</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">%d件のエピソードを削除</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">最近のアクティビティ</string>
+    <string name="brink_p15_stats_share">統計を共有</string>
+    <string name="brink_p15_privacy_permissions">Android 設定の Brink の権限</string>
+    <string name="brink_p15_privacy_permissions_detail">通知、ストレージ、その他のアクセス</string>
+    <string name="brink_p15_privacy_how_title">Brink のデータの扱い</string>
+    <string name="brink_p15_privacy_no_tracking">アプリをまたいだトラッキングなし</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink は他社のアプリやウェブサイトをまたいであなたを追跡しません。</string>
+</resources>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Blanda altíð bíðirøð er tendrað. Næsti partur verður valdur av tilvild.</string>
+    <string name="brink_p12_after_up_next_list">Eftir bíðirøð: halt fram við listanum, tú byrjaði</string>
+    <string name="brink_p12_after_up_next_show">Eftir bíðirøð: spæl sjálvvirkandi frá hesum podkasti, um møguligt</string>
+    <string name="brink_p12_after_up_next_stops">Eftir bíðirøð: avspælingin steðgar</string>
+    <string name="brink_p12_up_next_settings">Innstillingar fyri bíðirøð</string>
+    <string name="brink_p12_shuffle_order_once">Blanda raðfylgjuna eina ferð</string>
+    <string name="brink_p12_auto_added">Lagt afturat sjálvvirkandi</string>
+    <string name="brink_p12_manually_queued">Settur í bíðirøð við hond</string>
+    <string name="brink_p12_not_downloaded">Ikki tikið niður</string>
+    <string name="brink_p12_playlist_save_limit">Goym upp til 1.000 partar í einum spælilista.</string>
+    <string name="brink_p12_unliked">Dámar ikki longur</string>
+    <string name="brink_p12_manage_playlists">Stýr spælilistar</string>
+    <string name="brink_p12_manage_playlists_hint">Trýst á ein spælilista fyri at leggja henda partin afturat. Trýst á ein merktan spælilista fyri at taka hann burtur.</string>
+    <string name="brink_p12_removed_from_playlist">Tikið burtur úr %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Ongar broytingar goymdar. Kanna, at parturin er tøkur, og at pláss er í spælilistanum.</string>
+    <string name="brink_p12_playlist_play_title">Hvussu skal hesin spælilistin spælast?</string>
+    <string name="brink_p12_playlist_play_body">Spæl næst og Spæl síðst leggja bert manglandi partar afturat og varðveita tína núverandi bíðirøð. At skifta út byrjar avspælingina beinanvegin og tekur %1$s burtur. Tín fyrra bíðirøð verður goymd í søguni hjá bíðirøð.</string>
+    <string name="brink_p12_replace_and_play">Skift bíðirøð út og spæl</string>
+    <string name="brink_p12_playlist_type">Slag av spælilista</string>
+    <string name="brink_p12_playlist_type_manual">Við hond</string>
+    <string name="brink_p12_playlist_type_smart">Snildur</string>
+    <string name="brink_p12_smart_rule_guide">Vel eina reglu fyri at leggja samsvarandi partar afturat sjálvvirkandi.</string>
+    <string name="brink_p12_smart_footer">Samsvarandi partar koma sjálvvirkandi.</string>
+    <string name="brink_p12_manual_footer">Vel sjálv/ur partar úr valmyndini á einum parti.</string>
+    <string name="brink_p12_create_smart_playlist">Ger snildan spælilista</string>
+    <string name="brink_p12_filters_daily_limit">Filtur og dagligt mark</string>
+    <string name="brink_p12_custom_filters_daily_limit">Tillagað filtur og dagligt mark</string>
+    <string name="brink_p12_auto_add_front">Nýggir partar fara fremst í bíðirøðina.</string>
+    <string name="brink_p12_auto_add_end">Nýggir partar fara aftast í bíðirøðina.</string>
+    <string name="brink_p12_auto_add_starts_newest">Tá ið tú tendrar hetta, verður byrjað við nýggjasta tøka partinum, og síðan verða komandi útgávur lagdar afturat.</string>
+    <string name="brink_p12_episode_filters">Partafiltur</string>
+    <string name="brink_p12_any_length">Hvør sum helst longd</string>
+    <string name="brink_p12_unknown_length_passes">Partar við ókendari longd sleppa ígjøgnum longdarfiltrini.</string>
+    <string name="brink_p12_minimum_length">Minsta longd</string>
+    <string name="brink_p12_maximum_length">Mesta longd</string>
+    <string name="brink_p12_episode_title">Heiti á parti</string>
+    <string name="brink_p12_title_includes">Heiti inniheldur</string>
+    <string name="brink_p12_title_excludes">Heiti inniheldur ikki</string>
+    <string name="brink_p12_any_of_these_words">Eitt av hesum orðum</string>
+    <string name="brink_p12_none_of_these_words">Einki av hesum orðum</string>
+    <string name="brink_p12_daily_queue_limit">Dagligt mark fyri bíðirøð</string>
+    <string name="brink_p12_daily_limit_footer">Telur sjálvvirkandi viðbøtur frá hesum podkasti á hesi eind. At spæla ella taka ein part burtur gevur ikki pláss aftur. Verður nullstillað við midnátt.</string>
+    <string name="brink_p12_filters_future_only">Broytingar galda fyri komandi útgávur. Partar, sum longu eru loypnir um, verða ikki lagdir afturat aftur.</string>
+    <string name="brink_p12_reset_filters">Nullstilla filtur</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min.</item>
+        <item quantity="other">%d min.</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d um dagin</item>
+        <item quantity="other">%d um dagin</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Tikið niður sjálvvirkandi</string>
+    <string name="brink_p12_download_settings">Innstillingar fyri niðurtøkur</string>
+    <string name="brink_p12_library_search_catalog">Leita í podkastskránni við somu orðum.</string>
+    <string name="brink_p12_search_all_podcasts">Leita í øllum podkastum</string>
+    <string name="brink_p12_search_your_library">Leita í tínum bókasavni</string>
+    <string name="brink_p12_following_status">Fylgir. %1$s</string>
+    <string name="brink_p12_alerts_on">Fráboðanir um nýggjar partar eru tendraðar.</string>
+    <string name="brink_p12_alerts_off">Fráboðanir um nýggjar partar eru sløktar.</string>
+    <string name="brink_p12_alerts_allow">Loyv fráboðanum fyri at fáa boð um nýggjar partar.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Svøvntíðarmátari settur til %d minutt</item>
+        <item quantity="other">Svøvntíðarmátari settur til %d minuttir</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Svøvntíðarmátari settur til endan á hesum parti</item>
+        <item quantity="other">Svøvntíðarmátari settur til endan á %d pørtum</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Svøvntíðarmátari settur til endan á hesum kapitli</item>
+        <item quantity="other">Svøvntíðarmátari settur til endan á %d kapitlum</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Svøvntíðarmátari longdur við %d minutt</item>
+        <item quantity="other">Svøvntíðarmátari longdur við %d minuttum</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Svøvntíðarmátari sløktur</string>
+    <string name="brink_p12_now_playing_label">Spælir nú: %1$s, frá %2$s</string>
+    <string name="brink_p12_open_full_player">lat allan spælaran upp</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Fluttur í pláss %1$d av %2$d</item>
+        <item quantity="other">Fluttur í pláss %1$d av %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">frá YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Mest partar í bíðirøð</string>
+    <string name="brink_podcast_settings_archive_help">Legg óvirknar í skjalasavn telur tíðina, síðan ein partur seinast varð spældur, tikin niður ella skannaður. Varðveit nýggjastu leggur eldri partar umframt hetta tal í skjalasavn, men varðveitir núverandi part, bíðirøðina og bókamerki.</string>
+    <string name="brink_p12_sleep_set_this_episode">Svøvntíðarmátari settur til endan á hesum parti</string>
+    <string name="brink_p12_sleep_set_this_chapter">Svøvntíðarmátari settur til endan á hesum kapitli</string>
+</resources>

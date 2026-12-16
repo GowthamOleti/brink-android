@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Atkomuleiki</string>
+    <string name="brink_a11y_high_contrast">Øk um kontrastin</string>
+    <string name="brink_a11y_high_contrast_help">Ger tekst og mørk greiðari. Brúka mest møguligan kontrast til uppskriftir.</string>
+    <string name="brink_a11y_bold_text">Feit skrift</string>
+    <string name="brink_a11y_bold_text_help">Brúka tjúkkari bókstavir til yvirskriftir, merki og tekst.</string>
+    <string name="brink_a11y_manual_transcript">Rulla uppskriftir manuelt</string>
+    <string name="brink_a11y_manual_transcript_help">Vel «Fylg við avspælingini» fyri at rulla sjálvvirkandi aftur.</string>
+    <string name="brink_a11y_extended_undo">Meira tíð at angra</string>
+    <string name="brink_a11y_extended_undo_help">Vís “Angra” í minsta lagi í 30 sekund.</string>
+    <string name="brink_a11y_system">Android · Atkomuleiki · Innstillingar</string>
+    <string name="brink_a11y_system_help">Stilla tekststødd, forstørring, skermlesarar og aðrar innstillingar.</string>
+    <string name="brink_a11y_time">%1$s av %2$s</string>
+</resources>

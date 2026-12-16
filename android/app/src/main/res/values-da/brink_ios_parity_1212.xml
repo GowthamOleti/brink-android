@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Bland altid køen er slået til. Det næste afsnit vælges tilfældigt.</string>
+    <string name="brink_p12_after_up_next_list">Efter køen: fortsæt den liste, du startede</string>
+    <string name="brink_p12_after_up_next_show">Efter køen: afspil automatisk fra denne podcast, hvis muligt</string>
+    <string name="brink_p12_after_up_next_stops">Efter køen: afspilningen stopper</string>
+    <string name="brink_p12_up_next_settings">Indstillinger for kø</string>
+    <string name="brink_p12_shuffle_order_once">Bland rækkefølgen én gang</string>
+    <string name="brink_p12_auto_added">Tilføjet automatisk</string>
+    <string name="brink_p12_manually_queued">Sat i kø manuelt</string>
+    <string name="brink_p12_not_downloaded">Ikke overført</string>
+    <string name="brink_p12_playlist_save_limit">Gem op til 1.000 afsnit i en afspilningsliste.</string>
+    <string name="brink_p12_unliked">Synes ikke længere godt om</string>
+    <string name="brink_p12_manage_playlists">Administrer afspilningslister</string>
+    <string name="brink_p12_manage_playlists_hint">Tryk på en afspilningsliste for at tilføje dette afsnit. Tryk på en markeret afspilningsliste for at fjerne det.</string>
+    <string name="brink_p12_removed_from_playlist">Fjernet fra %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Ingen ændringer gemt. Tjek, at afsnittet er tilgængeligt, og at afspilningslisten har plads.</string>
+    <string name="brink_p12_playlist_play_title">Hvordan skal denne afspilningsliste afspilles?</string>
+    <string name="brink_p12_playlist_play_body">Afspil som næste og Afspil som sidste tilføjer kun manglende afsnit og bevarer din nuværende kø. Erstat starter afspilningen nu og fjerner %1$s. Din tidligere kø gemmes i køhistorikken.</string>
+    <string name="brink_p12_replace_and_play">Erstat køen og afspil</string>
+    <string name="brink_p12_playlist_type">Type af afspilningsliste</string>
+    <string name="brink_p12_playlist_type_manual">Manuel</string>
+    <string name="brink_p12_playlist_type_smart">Smart</string>
+    <string name="brink_p12_smart_rule_guide">Vælg en regel for automatisk at tilføje matchende afsnit.</string>
+    <string name="brink_p12_smart_footer">Matchende afsnit vises automatisk.</string>
+    <string name="brink_p12_manual_footer">Vælg selv afsnit fra et afsnits menu.</string>
+    <string name="brink_p12_create_smart_playlist">Opret smart afspilningsliste</string>
+    <string name="brink_p12_filters_daily_limit">Filtre og daglig grænse</string>
+    <string name="brink_p12_custom_filters_daily_limit">Tilpassede filtre og daglig grænse</string>
+    <string name="brink_p12_auto_add_front">Nye afsnit kommer forrest i køen.</string>
+    <string name="brink_p12_auto_add_end">Nye afsnit kommer bagerst i køen.</string>
+    <string name="brink_p12_auto_add_starts_newest">Når du slår dette til, startes der med det nyeste tilgængelige afsnit, og derefter tilføjes kommende udgivelser.</string>
+    <string name="brink_p12_episode_filters">Afsnitsfiltre</string>
+    <string name="brink_p12_any_length">Enhver længde</string>
+    <string name="brink_p12_unknown_length_passes">Afsnit med ukendt længde kommer igennem længdefiltrene.</string>
+    <string name="brink_p12_minimum_length">Minimumslængde</string>
+    <string name="brink_p12_maximum_length">Maksimumslængde</string>
+    <string name="brink_p12_episode_title">Afsnitstitel</string>
+    <string name="brink_p12_title_includes">Titel indeholder</string>
+    <string name="brink_p12_title_excludes">Titel indeholder ikke</string>
+    <string name="brink_p12_any_of_these_words">Et af disse ord</string>
+    <string name="brink_p12_none_of_these_words">Ingen af disse ord</string>
+    <string name="brink_p12_daily_queue_limit">Daglig køgrænse</string>
+    <string name="brink_p12_daily_limit_footer">Tæller automatiske tilføjelser fra denne podcast på denne enhed. At afspille eller fjerne et afsnit frigør ikke en plads. Nulstilles ved midnat.</string>
+    <string name="brink_p12_filters_future_only">Ændringer gælder for kommende udgivelser. Afsnit, der allerede er sprunget over, tilføjes ikke igen.</string>
+    <string name="brink_p12_reset_filters">Nulstil filtre</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min.</item>
+        <item quantity="other">%d min.</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d om dagen</item>
+        <item quantity="other">%d om dagen</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Overført automatisk</string>
+    <string name="brink_p12_download_settings">Indstillinger for overførsler</string>
+    <string name="brink_p12_library_search_catalog">Søg i podcastkataloget med de samme ord.</string>
+    <string name="brink_p12_search_all_podcasts">Søg i alle podcasts</string>
+    <string name="brink_p12_search_your_library">Søg i dit bibliotek</string>
+    <string name="brink_p12_following_status">Følger. %1$s</string>
+    <string name="brink_p12_alerts_on">Notifikationer om nye afsnit er slået til.</string>
+    <string name="brink_p12_alerts_off">Notifikationer om nye afsnit er slået fra.</string>
+    <string name="brink_p12_alerts_allow">Tillad notifikationer for at få besked om nye afsnit.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Sleep timer indstillet til %d minut</item>
+        <item quantity="other">Sleep timer indstillet til %d minutter</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Sleep timer indstillet til slutningen af dette afsnit</item>
+        <item quantity="other">Sleep timer indstillet til slutningen af %d afsnit</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Sleep timer indstillet til slutningen af dette kapitel</item>
+        <item quantity="other">Sleep timer indstillet til slutningen af %d kapitler</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Sleep timer forlænget med %d minut</item>
+        <item quantity="other">Sleep timer forlænget med %d minutter</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Sleep timer slået fra</string>
+    <string name="brink_p12_now_playing_label">Afspiller nu: %1$s, fra %2$s</string>
+    <string name="brink_p12_open_full_player">åbn den fulde afspiller</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Flyttet til position %1$d af %2$d</item>
+        <item quantity="other">Flyttet til position %1$d af %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">fra YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. antal afsnit i køen</string>
+    <string name="brink_podcast_settings_archive_help">Arkivér inaktive tæller tiden, siden et afsnit sidst blev afspillet, overført eller scannet. Behold seneste arkiverer ældre afsnit ud over det antal, men beholder det aktuelle afsnit, køen og bogmærker.</string>
+    <string name="brink_p12_sleep_set_this_episode">Sleep timer indstillet til slutningen af dette afsnit</string>
+    <string name="brink_p12_sleep_set_this_chapter">Sleep timer indstillet til slutningen af dette kapitel</string>
+</resources>

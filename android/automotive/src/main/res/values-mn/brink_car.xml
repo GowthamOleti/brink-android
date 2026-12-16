@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google номын сангийн синк хийх боломжгүй.</string>
+    <string name="brink_car_sync_description">Подкаст, тоглуулах жагсаалт болон сонсголын явц зэргийг синк хийхийн тулд утсан дээрх Google акаунтыг ашиглана уу.</string>
+    <string name="brink_car_opml_link">OPML файл руу HTTPS холбоос</string>
+    <string name="brink_car_section_sync">Номын сангийн синхрончлол</string>
+    <string name="brink_car_library_load_failed">Таны номын санг нээж чадсангүй. Тохиргоог хааж, дахин оролдоно уу.</string>
+    <string name="brink_car_search_no_results">\"%1$s\"-тэй тохирох подкаст байхгүй байна.</string>
+    <string name="brink_car_search_prompt">Дагах подкаст хайх.</string>
+    <string name="brink_car_refresh_episodes">Ангиудыг сэргээх</string>
+    <string name="brink_car_library_empty">Та одоогоор ямар ч подкаст дагааагүй байна. Заримыг нэмээд медиа дэлгэцээс хайна уу.</string>
+    <string name="brink_car_speed">Хурд</string>
+    <string name="brink_car_trim_silence_detail">Ярианы завсарлагыг богиносгодог</string>
+    <string name="brink_car_volume_boost">Дууны хэмжээг нэмэгдүүлэх</string>
+    <string name="brink_car_volume_boost_detail">Замын чимээ шуугианаас илүү чанга дуу хоолой</string>
+    <string name="brink_car_show_played">Тоглосон ангиудыг харуулах</string>
+    <string name="brink_car_show_played_detail">Подкаст үзэх үед тоглосон ангиудыг оруулаарай</string>
+    <string name="brink_car_metered_downloads">Мобайл дата дээр татаж авах</string>
+    <string name="brink_car_metered_downloads_detail">Унтраах нь ангиллын татан авалтыг Wi-Fi-д хадгалдаг</string>
+    <string name="brink_car_downloads_note">Татаж авсан ангиуд нь хэвлэл мэдээллийн дэлгэц дээрх Номын сан → Татаж авах хэсэгт гарч ирэх ба холболтгүйгээр тоглоорой.</string>
+    <string name="brink_car_notices">Мэдэгдэл</string>
+    <string name="brink_car_library_notices">%1$s мэдэгдэл</string>
+    <string name="brink_car_document_load_failed">Энэ баримт бичгийг ачаалж чадсангүй.</string>
+    <string name="brink_car_about_version">Brink for cars %1$s</string>
+    <string name="brink_car_about_guest">Зочны хувиар сонсох эсвэл номын сангийн синк дээр Google бүртгэлээ холбоно уу.</string>
+    <string name="brink_car_open_source_licences">Нээлттэй эхийн лицензүүд</string>
+</resources>

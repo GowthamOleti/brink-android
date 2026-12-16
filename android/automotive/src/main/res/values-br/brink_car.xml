@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">N\'eo ket hegerz sinkronelaat al levraoueg Google er stumm-mañ.</string>
+    <string name="brink_car_sync_description">Implijit ar memes kont Google hag ho pellgomzer evit sinkronizañ ho podkastoù, ho rolloù-c\'hoari hag ho mont en-dro selaou.</string>
+    <string name="brink_car_opml_link">Liamm HTTPS d\'ur restr OPML</string>
+    <string name="brink_car_section_sync">Sinkronelaat al levraoueg</string>
+    <string name="brink_car_library_load_failed">N\'hall ket ho levraoueg bezañ digoret. Serrit an arventennoù ha klaskit en-dro.</string>
+    <string name="brink_car_search_no_results">Podkast ebet ne glot gant \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Klask ur podkast da heuliañ.</string>
+    <string name="brink_car_refresh_episodes">Freskaat an abadennoù</string>
+    <string name="brink_car_library_empty">N\'emaoc\'h ket o heuliañ podkast ebet c\'hoazh. Ouzhpennit un nebeud, ha goude-se merdeit anezho diwar ar skramm media.</string>
+    <string name="brink_car_speed">Tizh</string>
+    <string name="brink_car_trim_silence_detail">Berraat a ra ar paouezoù er gomz</string>
+    <string name="brink_car_volume_boost">Kreskiñ ar vouezh</string>
+    <string name="brink_car_volume_boost_detail">Mouezhioù kreñvoc\'h eget trouz an hentoù</string>
+    <string name="brink_car_show_played">Abadenn rannoù c\'hoariet</string>
+    <string name="brink_car_show_played_detail">Lakaat rannoù c\'hoariet pa vezit o merdeiñ ur podkast</string>
+    <string name="brink_car_metered_downloads">Pellgargañ war ar roadennoù hezoug</string>
+    <string name="brink_car_metered_downloads_detail">Diweredekaet e vez pellgargañ an abadennoù war Wi-Fi</string>
+    <string name="brink_car_downloads_note">An abadennoù pellgarget a zeu war wel dindan Levraoueg → Pellgargadennoù war ar skramm media ha c\'hoari a reont hep kevreadenn.</string>
+    <string name="brink_car_notices">Kemennadennoù</string>
+    <string name="brink_car_library_notices">%1$s kemennadennoù</string>
+    <string name="brink_car_document_load_failed">N\'hall ket an teul-mañ bezañ karget.</string>
+    <string name="brink_car_about_version">Brink evit ar c\'hirri %1$s</string>
+    <string name="brink_car_about_guest">Selaouit evel pedet pe kevreit ho kont Google e sinkronelaat al levraoueg.</string>
+    <string name="brink_car_open_source_licences">Aotreoù tarzh digor</string>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iPhone playlist parity (15 Dec): rules, page view, card menu, suggestions. English only for now. -->
+<resources>
+    <!-- Smart rules -->
+    <string name="brink_p15_playlist_length">Playlist length</string>
+    <string name="brink_p15_playlist_length_help">Set the total time for the whole playlist. Brink skips episodes that don’t fit or have no known length.</string>
+    <string name="brink_p15_playlist_length_total">Up to %1$s total</string>
+    <string name="brink_p15_playlist_length_shorter">5 minutes shorter</string>
+    <string name="brink_p15_playlist_length_longer">5 minutes longer</string>
+    <string name="brink_p15_rule_liked">Liked</string>
+    <string name="brink_p15_liked_all">All episodes</string>
+    <string name="brink_p15_liked_only">Only liked</string>
+    <string name="brink_p15_liked_exclude">Exclude liked</string>
+    <string name="brink_p15_rule_show_limits_summary">%1$s · Show limits</string>
+    <string name="brink_p15_show_episode_limit">%1$s episode limit</string>
+    <plurals name="brink_p15_latest_episodes">
+        <item quantity="one">Latest episode</item>
+        <item quantity="other">Latest %d episodes</item>
+    </plurals>
+    <string name="brink_p15_duration_custom">Custom range</string>
+    <string name="brink_p15_duration_any">Any length</string>
+    <string name="brink_p15_duration_short">Under 20 min</string>
+    <string name="brink_p15_duration_medium">20–40 min</string>
+    <string name="brink_p15_duration_long">Over 40 min</string>
+    <string name="brink_p15_duration_under_hour">Under 1 hour</string>
+    <string name="brink_p15_duration_over_hour">Over 1 hour</string>
+
+    <!-- Playlist page -->
+    <string name="brink_p15_playlist_sort_by">Sort by</string>
+    <string name="brink_p15_sort_manual">Manual order</string>
+    <string name="brink_p15_sort_playlist_order">Playlist order</string>
+    <string name="brink_p15_sort_newest">Newest</string>
+    <string name="brink_p15_sort_oldest">Oldest</string>
+    <string name="brink_p15_playlist_sort_shortest">Shortest</string>
+    <string name="brink_p15_playlist_sort_longest">Longest</string>
+    <string name="brink_p15_sort_episode_title">Episode title</string>
+    <string name="brink_p15_sort_show_name">Show name</string>
+    <string name="brink_p15_filter_by_show">Filter by show</string>
+    <string name="brink_p15_clear_filter">Clear filter · %1$s</string>
+    <string name="brink_p15_show_archived">Show archived</string>
+    <string name="brink_p15_hide_archived">Hide archived</string>
+    <string name="brink_p15_archive_all">Archive all</string>
+    <string name="brink_p15_unarchive_all">Unarchive all</string>
+    <plurals name="brink_p15_archive_n_title">
+        <item quantity="one">Archive %d episode?</item>
+        <item quantity="other">Archive %d episodes?</item>
+    </plurals>
+    <plurals name="brink_p15_unarchive_n_title">
+        <item quantity="one">Unarchive %d episode?</item>
+        <item quantity="other">Unarchive %d episodes?</item>
+    </plurals>
+    <string name="brink_p15_archive_n_body">They stay in this playlist and come back when you unarchive them.</string>
+    <string name="brink_p15_bulk_first_100">Brink changes up to 100 episodes at a time.</string>
+    <string name="brink_p15_all_caught_up">All caught up</string>
+    <string name="brink_p15_all_caught_up_body">Archived episodes are hidden. Choose Show archived in this playlist’s menu to see them.</string>
+    <string name="brink_p15_remove_from_playlist">Remove from playlist</string>
+    <plurals name="brink_p15_remove_n_title">
+        <item quantity="one">Remove %d episode?</item>
+        <item quantity="other">Remove %d episodes?</item>
+    </plurals>
+    <string name="brink_p15_remove_n_body">They leave this playlist. Downloads, likes and listening history stay.</string>
+    <plurals name="brink_p15_playlist_removed">
+        <item quantity="one">Removed %d episode from the playlist</item>
+        <item quantity="other">Removed %d episodes from the playlist</item>
+    </plurals>
+    <string name="brink_p15_download_automatically">Download automatically</string>
+    <string name="brink_p15_matched">Matched: %1$s</string>
+    <string name="brink_p15_match_followed">followed show: %1$s</string>
+    <string name="brink_p15_match_liked">liked</string>
+    <string name="brink_p15_match_not_liked">not liked</string>
+    <string name="brink_p15_match_downloaded">downloaded</string>
+    <string name="brink_p15_match_not_downloaded">not downloaded</string>
+    <string name="brink_p15_match_unplayed">unplayed</string>
+    <string name="brink_p15_match_unfinished">unfinished</string>
+    <string name="brink_p15_match_in_progress">in progress</string>
+    <string name="brink_p15_match_played">played</string>
+    <string name="brink_p15_match_released">released %1$s</string>
+    <string name="brink_p15_match_length">%1$s long</string>
+    <string name="brink_p15_match_video">video</string>
+    <string name="brink_p15_match_audio">audio</string>
+
+    <!-- Playlists grid -->
+    <string name="brink_p15_total">%1$s total</string>
+    <string name="brink_p15_reorder_playlists">Reorder playlists</string>
+    <string name="brink_p15_reorder_hint">Touch and hold a playlist, then drag it.</string>
+    <string name="brink_p15_reorder_done">Done</string>
+    <plurals name="brink_p15_download_n_title">
+        <item quantity="one">Download %d episode?</item>
+        <item quantity="other">Download %d episodes?</item>
+    </plurals>
+    <string name="brink_p15_download_n_body">Downloads follow your mobile data setting. Brink downloads up to 100 episodes at a time.</string>
+    <string name="brink_p15_download_all">Download all</string>
+    <string name="brink_p15_nothing_to_download">Everything in this playlist is already downloaded.</string>
+    <string name="brink_p15_delete_all_playlists">Delete all playlists</string>
+    <string name="brink_p15_delete_all_playlists_title">Delete all playlists?</string>
+    <string name="brink_p15_delete_all_playlists_body">This deletes every manual and smart playlist across your synced devices and stops their automatic downloads. Episodes, downloads and listening history stay.</string>
+    <string name="brink_p15_suggest_under_hour">Episodes under 1 hour</string>
+    <string name="brink_p15_suggest_over_hour">Episodes over 1 hour</string>
+    <string name="brink_p15_caption_commute">For the commute</string>
+    <string name="brink_p15_caption_long_drive">For a long drive</string>
+    <string name="brink_p15_caption_from_follows">From shows you follow</string>
+    <string name="brink_p15_caption_follow_to_fill">Follow shows to fill it</string>
+    <string name="brink_p15_caption_last_14_days">Last 14 days</string>
+    <string name="brink_p15_caption_pick_up">Pick up where you left off</string>
+    <string name="brink_p15_caption_including_played">Including played episodes</string>
+</resources>

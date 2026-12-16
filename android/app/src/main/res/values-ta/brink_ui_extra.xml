@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s-இன் சேமிக்கப்பட்ட பட்டியலில் இயக்கிய ஒவ்வொரு எபிசோடும் காப்பகப்படுத்தப்படும். ஆஃப்லைன் நகல்களும் நிலுவையில் உள்ள வரிசை உள்ளீடுகளும் நீக்கப்படும். தற்போதைய எபிசோடு, விருப்பங்கள், புக்மார்க்குகள், கேட்ட வரலாறு அப்படியே இருக்கும்.</string>
     <string name="brink_ui_archive_selected_d70bea">தேர்ந்தெடுத்தவற்றைக் காப்பகப்படுத்து</string>
     <string name="brink_ui_archived_eddc81">காப்பகப்படுத்தப்பட்டது</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">வரம்பை எட்டும்போது, அதே புதுப்பிப்பில் வந்த “பின்னர் இயக்கு” எபிசோடை “அடுத்து இயக்கு” மாற்றலாம். ஏற்கெனவே அடுத்தது வரிசையில் உள்ள எபிசோடுகள் அப்படியே இருக்கும்.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">வரம்பை எட்டியதும், அதே புதுப்பிப்பில் வந்த கடைசியாக இயக்கு வெளியீட்டை அடுத்து இயக்கு மாற்றக்கூடும். ஏற்கெனவே அடுத்தது பட்டியலில் உள்ள எபிசோடுகள் வரிசையிலேயே இருக்கும்.</string>
     <string name="brink_ui_audio_and_video_0b7345">ஆடியோ மற்றும் வீடியோ</string>
     <string name="brink_ui_audio_only_bdba76">ஆடியோ மட்டும்</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">அமைப்புகள் → பதிவிறக்கங்களில் தானியங்கு பதிவிறக்கங்கள் முடக்கப்பட்டுள்ளன; இது செயல்பட அவற்றை இயக்கவும்.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">உங்கள் நூலகம் ஏற்றப்படும்போது அல்லது மீட்கப்படும்போது தானியங்கு வரிசை அமைப்புகள் கிடைக்காது.</string>
     <string name="brink_ui_available_offline_3e5798">ஆஃப்லைனில் கிடைக்கும்</string>
-    <string name="brink_ui_best_day_16161d">சிறந்த நாள் %1$s</string>
     <string name="brink_ui_black_b406fb">கருப்பு</string>
     <string name="brink_ui_bookmark_441da1">புக்மார்க்</string>
     <string name="brink_ui_bookmark_current_position_1a8553">தற்போதைய இடத்தை புக்மார்க் செய்</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">கலாச்சாரம் &amp; கலைகள்</string>
     <string name="brink_ui_current_folder_5aeab2">தற்போதைய கோப்புறை</string>
     <string name="brink_ui_cycle_playback_speed_0405db">இயக்க வேகத்தை மாற்று</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">கடந்த 30 நாட்களின் தினசரி கேட்டல்</string>
     <string name="brink_ui_dark_ae1ef0">அடர்</string>
     <string name="brink_ui_date_followed_462d1d">பின்தொடர்ந்த தேதி</string>
     <string name="brink_ui_days_listened_817604">கேட்ட நாட்கள்</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">மறைக்கப்பட்ட ஷோக்கள்</string>
     <string name="brink_ui_hide_transcript_53025e">டிரான்ஸ்கிரிப்டை மறை</string>
     <string name="brink_ui_ideas_interviews_6a9add">யோசனைகள் &amp; நேர்காணல்கள்</string>
-    <string name="brink_ui_in_total_9fdc22">மொத்தம் %1$s</string>
     <string name="brink_ui_in_up_next_102205">அடுத்தது வரிசையில்</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">அடுத்தது வரிசையில் உள்ளது. அடுத்தது வரிசையிலிருந்து நீக்கு</string>
-    <string name="brink_ui_inactive_episodes_010081">செயலற்ற எபிசோடுகள்</string>
     <string name="brink_ui_inbox_options_2cfaa5">இன்பாக்ஸ் விருப்பங்கள்</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">பின்தொடரும் அனைத்து ஷோக்களும் அடங்கும்</string>
     <string name="brink_ui_intro_and_outro_32444e">அறிமுகமும் நிறைவும்</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">இயக்கம் நின்றது · மீண்டும் முயல இயக்கு என்பதைத் தட்டவும்</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">இயக்கிய எபிசோடுகள் “முடிந்தவை” என்பதன் கீழ் இருக்கும்.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">இயக்கிய எபிசோடுகள் “முடிந்தவை” என்பதன் கீழும், காப்பகப்படுத்தியவை “காப்பகப்படுத்தப்பட்டவை” என்பதன் கீழும் இருக்கும்.</string>
-    <string name="brink_ui_played_episodes_fcf595">இயக்கிய எபிசோடுகள்</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">பிளேயர் மற்றும் மினி-பிளேயர்</string>
     <string name="brink_ui_playing_298c39">இயங்குகிறது</string>
     <string name="brink_ui_playing_now_885700">இப்போது இயங்குகிறது</string>
@@ -355,10 +350,6 @@
         <item quantity="one">அத்தியாயம் 1-க்கு முன் · %1$d அத்தியாயம்</item>
         <item quantity="other">அத்தியாயம் 1-க்கு முன் · %1$d அத்தியாயங்கள்</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d நாள் கேட்டது · சிறந்த நாள் %2$s</item>
-        <item quantity="other">%1$d நாட்கள் கேட்டது · சிறந்த நாள் %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d பதிவிறக்கத்தை நீக்கு · %2$s</item>
         <item quantity="other">%1$d பதிவிறக்கங்களை நீக்கு · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s இன் புதிய %1$d இயக்காத எபிசோடை ஆஃப்லைன் கேட்டலுக்குச் சேமி. பதிவிறக்கங்கள் உங்கள் மொபைல் டேட்டா அமைப்பைப் பின்பற்றும்.</item>
         <item quantity="other">%2$s இன் புதிய %1$d இயக்காத எபிசோடுகளை ஆஃப்லைன் கேட்டலுக்குச் சேமி. பதிவிறக்கங்கள் உங்கள் மொபைல் டேட்டா அமைப்பைப் பின்பற்றும்.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">முதல் %1$d ஐத் தேர்ந்தெடு</item>
-        <item quantity="other">முதல் %1$d ஐத் தேர்ந்தெடு</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d எபிசோடில் முதல் %1$d காட்டப்படுகிறது.</item>

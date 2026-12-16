@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">உரைநகலில் ஒரு பகுதியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_use_passage">தேர்வைப் பயன்படுத்தவும்</string>
+    <string name="brink_passage_missing">இந்தப் புக்மார்க்கின் அருகே நேரக் குறியீடுள்ள உரைநகல் இல்லை. எபிசோடின் உரைநகலைத் திறக்கவும் அல்லது மேற்கோளைத் தட்டச்சு செய்யவும்.</string>
+    <string name="brink_metered_paused">வரம்புள்ள தரவு இணைப்பில் பிளேபேக் இடைநிறுத்தப்பட்டது</string>
+    <string name="brink_play_linked_clip">கிளிப்பை இயக்கு · %1$s–%2$s</string>
+</resources>

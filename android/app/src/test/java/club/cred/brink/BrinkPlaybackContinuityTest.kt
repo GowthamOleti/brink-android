@@ -13,17 +13,28 @@ class BrinkPlaybackContinuityTest {
         BrinkEpisodePreviewPage(page, offset + page.size, rows.size, 7)
     }
 
-    @Test fun intelligentResumptionMatchesUpstreamThresholds() {
-        assertEquals(0, BrinkIntelligentResumption.rewindMs(5 * 60_000L))
-        assertEquals(10_000, BrinkIntelligentResumption.rewindMs(5 * 60_000L + 1))
-        assertEquals(15_000, BrinkIntelligentResumption.rewindMs(60 * 60_000L + 1))
-        assertEquals(30_000, BrinkIntelligentResumption.rewindMs(24 * 60 * 60_000L + 1))
+    @Test fun rewindOnResumeUsesTheIphoneBandsAndDefaults() {
+        assertEquals(10_000, BrinkIntelligentResumption.rewindMs(1_000))
+        assertEquals(10_000, BrinkIntelligentResumption.rewindMs(30 * 60_000L - 1))
+        assertEquals(30_000, BrinkIntelligentResumption.rewindMs(30 * 60_000L))
+        assertEquals(30_000, BrinkIntelligentResumption.rewindMs(24 * 60 * 60_000L))
+        assertEquals(120_000, BrinkIntelligentResumption.rewindMs(24 * 60 * 60_000L + 1))
+        assertEquals(0, BrinkIntelligentResumption.rewindMs(-1))
+    }
+
+    @Test fun rewindOnResumeFollowsTheChosenAmounts() {
+        val chosen = BrinkPlaybackSettings(resumeRewindShortSeconds = 0, resumeRewindLongerSeconds = 15, resumeRewindDaySeconds = 300)
+        assertEquals(0, BrinkIntelligentResumption.rewindMs(60_000, chosen))
+        assertEquals(15_000, BrinkIntelligentResumption.rewindMs(2 * 60 * 60_000L, chosen))
+        assertEquals(300_000, BrinkIntelligentResumption.rewindMs(3 * 24 * 60 * 60_000L, chosen))
+        assertEquals(120_000, BrinkIntelligentResumption.resumePosition(BrinkPauseRecord("a", 120_000, 0), "a", 120_000, 60_000, settings = chosen))
     }
 
     @Test fun intelligentResumptionOnlyAppliesToTheUnmovedPausedEpisode() {
         val record = BrinkPauseRecord("a", 120_000, 1_000)
         val day = 1_000 + 25 * 60 * 60_000L
-        assertEquals(90_000, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, day))
+        assertEquals(0, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, day))
+        assertEquals(90_000, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, 1_000 + 60 * 60_000L))
         assertEquals(120_000, BrinkIntelligentResumption.resumePosition(record, "b", 120_000, day))
         assertEquals(60_000, BrinkIntelligentResumption.resumePosition(record, "a", 60_000, day)) // seeked after pause
         assertEquals(120_500, BrinkIntelligentResumption.resumePosition(record, "a", 120_500, day, soughtSincePause = true))

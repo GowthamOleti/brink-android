@@ -8,6 +8,33 @@ import kotlinx.coroutines.CancellationException
 class BrinkOnboardingPolicyTest {
     private val policy = BrinkOnboardingPolicy
 
+    @Test fun englishKeepsDefaultTopicsAndOtherLanguagesChangeTilesAndSkippedSuggestions() {
+        assertEquals(policy.topics, policy.topicsFor("en"))
+        val hindi = policy.topicsFor("hi")
+        val telugu = policy.topicsFor("te")
+        assertEquals(listOf("Comedy", "News", "Business", "Sports"), hindi.take(4).map { it.name })
+        assertEquals(listOf("Entertainment", "Music", "Comedy", "History"), telugu.take(4).map { it.name })
+        assertEquals(telugu.take(4), policy.suggestionTopics(emptyList(), telugu))
+        assertEquals(listOf("Music"), policy.suggestionTopics(listOf("Music"), telugu).map { it.name })
+        assertFalse(hindi.any { it.name == "Music" })
+        assertEquals(telugu.size, telugu.distinctBy { it.name }.size)
+    }
+
+    @Test fun selectedTopicsSurviveLanguageChangesAndCanBeRemovedOnReplay() {
+        val selected = setOf("Music", "Tech")
+        val choices = policy.topicsFor("en", selected)
+        assertTrue(choices.map { it.name }.containsAll(selected))
+        assertEquals(setOf("Tech"), policy.mergeTopics(selected, listOf("Tech"), true, choices))
+        assertEquals(listOf(1310, 1489), BrinkPodcastCharts.categories(setOf("Music", "News")).map { it.genre })
+    }
+
+    @Test fun directorySearchSeparatesLanguagesSharingTheSameStorefront() {
+        val space = policy.topics.single { it.name == "Space" }
+        assertEquals("Hindi अंतरिक्ष", policy.directoryQuery(space, "Hindi", "अंतरिक्ष"))
+        assertEquals("Telugu అంతరిక్షం", policy.directoryQuery(space, "Telugu", "అంతరిక్షం"))
+        assertEquals(space.query, policy.directoryQuery(space, "", "Space"))
+    }
+
     @Test fun firstRunIncludesImportAndReplayStartsAtTopics() {
         assertEquals(BrinkOnboardingPage.Welcome, policy.firstPage(replay = false, signedInWithGoogle = false))
         assertEquals(BrinkOnboardingPage.Intro, policy.firstPage(replay = false, signedInWithGoogle = true))
@@ -57,7 +84,7 @@ class BrinkOnboardingPolicyTest {
         assertEquals(6, target)
         assertEquals(1, policy.remaining(followed, listOf(followed.first(), followed.first()), target))
         assertEquals(0, policy.remaining(followed, listOf(sixth, sixth), target))
-        assertFalse(policy.canFinish(replay = false, followedCount = followed.size))
+        assertTrue(policy.canFinish(replay = false, followedCount = followed.size))
         assertTrue(policy.canFinish(replay = false, followedCount = (followed + sixth).size))
         assertTrue(policy.canFinish(replay = true, followedCount = 0))
         assertTrue(policy.suggestionTopics(emptyList()).isNotEmpty())
@@ -71,7 +98,7 @@ class BrinkOnboardingPolicyTest {
         assertFalse(policy.offersFollowSkip(replay = false, offline = false, loading = true, hasSuggestions = false))
         assertFalse(policy.offersFollowSkip(replay = true, offline = true, loading = false, hasSuggestions = false))
         assertTrue(policy.canFinish(replay = false, followedCount = 0, skippedFollows = true))
-        assertFalse(policy.canFinish(replay = false, followedCount = 0, skippedFollows = false))
+        assertTrue(policy.canFinish(replay = false, followedCount = 0, skippedFollows = false))
     }
 
     @Test fun firstRunMergesRestoredTopicsWhileReplayUpdatesOnlyCurrentCatalogChoices() {

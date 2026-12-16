@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google ላይብረሪ ማመሳሰል በዚህ ግንባታ ውስጥ የለም።</string>
+    <string name="brink_car_sync_description">የእርስዎን ፖድካስቶች፣ አጫዋች ዝርዝሮች እና የማዳመጥ ሂደት ለማመሳሰል በስልክዎ ላይ ያለውን የጉግል መለያ ይጠቀሙ።</string>
+    <string name="brink_car_opml_link">HTTPS ወደ OPML ፋይል ያገናኛል።</string>
+    <string name="brink_car_section_sync">የቤተ መፃህፍት አመሳስል።</string>
+    <string name="brink_car_library_load_failed">ቤተ-መጽሐፍትዎ ሊከፈት አልቻለም። ቅንብሮችን ዝጋ እና እንደገና ሞክር።</string>
+    <string name="brink_car_search_no_results">ምንም ፖድካስቶች ከ«%1$s» ጋር አይዛመዱም።</string>
+    <string name="brink_car_search_prompt">ለመከተል ፖድካስት ፈልግ።</string>
+    <string name="brink_car_refresh_episodes">ክፍሎችን ያድሱ</string>
+    <string name="brink_car_library_empty">እስካሁን ምንም ፖድካስቶች እየተከተሉ አይደሉም። ጥቂቱን ጨምሩ፣ከዛም ከመገናኛ ስክሪኑ ያስሱዋቸው።</string>
+    <string name="brink_car_speed">ፍጥነት</string>
+    <string name="brink_car_trim_silence_detail">በንግግር ውስጥ ለአፍታ ማቆምን ያሳጥራል።</string>
+    <string name="brink_car_volume_boost">የድምጽ መጠን መጨመር</string>
+    <string name="brink_car_volume_boost_detail">ከመንገድ ጫጫታ በላይ ከፍ ያሉ ድምፆች</string>
+    <string name="brink_car_show_played">የተጫወቱትን ክፍሎች አሳይ</string>
+    <string name="brink_car_show_played_detail">ፖድካስት ሲያስሱ የተጫወቱትን ክፍሎች ያካትቱ</string>
+    <string name="brink_car_metered_downloads">በተንቀሳቃሽ ስልክ ውሂብ ላይ አውርድ</string>
+    <string name="brink_car_metered_downloads_detail">ጠፍቷል የትዕይንት ክፍል ማውረዶችን ወደ Wi-Fi ያቆያል</string>
+    <string name="brink_car_downloads_note">የወረዱ ክፍሎች በቤተ-መጽሐፍት → በሚዲያ ስክሪን ላይ የሚወርዱ እና ያለ ግንኙነት ይጫወታሉ።</string>
+    <string name="brink_car_notices">ማሳሰቢያዎች</string>
+    <string name="brink_car_library_notices">%1$s ማሳሰቢያዎች</string>
+    <string name="brink_car_document_load_failed">ይህ ሰነድ ሊጫን አልቻለም።</string>
+    <string name="brink_car_about_version">አፋፍ ለመኪና %1$s</string>
+    <string name="brink_car_about_guest">እንደ እንግዳ ያዳምጡ ወይም የጉግል መለያዎን በቤተ-መጽሐፍት ማመሳሰል ውስጥ ያገናኙት።</string>
+    <string name="brink_car_open_source_licences">ክፍት ምንጭ ፈቃዶች</string>
+</resources>

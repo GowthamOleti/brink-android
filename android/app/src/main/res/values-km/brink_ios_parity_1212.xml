@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ការច្របល់បន្ទាប់ជានិច្ចកំពុងបើក។ វគ្គបន្ទាប់ត្រូវបានជ្រើសដោយចៃដន្យ។</string>
+    <string name="brink_p12_after_up_next_list">ក្រោយបន្ទាប់៖ បន្តបញ្ជីដែលអ្នកបានចាប់ផ្ដើម</string>
+    <string name="brink_p12_after_up_next_show">ក្រោយបន្ទាប់៖ ចាក់ស្វ័យប្រវត្តិពីកម្មវិធីនេះ ប្រសិនបើមាន</string>
+    <string name="brink_p12_after_up_next_stops">ក្រោយបន្ទាប់៖ ការចាក់ឈប់</string>
+    <string name="brink_p12_up_next_settings">ការកំណត់បន្ទាប់</string>
+    <string name="brink_p12_shuffle_order_once">ច្របល់លំដាប់ម្ដង</string>
+    <string name="brink_p12_auto_added">បានបន្ថែមស្វ័យប្រវត្តិ</string>
+    <string name="brink_p12_manually_queued">បានបន្ថែមដោយដៃ</string>
+    <string name="brink_p12_not_downloaded">មិនទាន់បានទាញយក</string>
+    <string name="brink_p12_playlist_save_limit">រក្សាទុកបានរហូតដល់ 1,000 វគ្គក្នុងបញ្ជីចាក់មួយ។</string>
+    <string name="brink_p12_unliked">បានឈប់ចូលចិត្ត</string>
+    <string name="brink_p12_manage_playlists">គ្រប់គ្រងបញ្ជីចាក់</string>
+    <string name="brink_p12_manage_playlists_hint">ចុចបញ្ជីចាក់ដើម្បីបន្ថែមវគ្គនេះ។ ចុចបញ្ជីចាក់ដែលបានធីកដើម្បីដកវាចេញ។</string>
+    <string name="brink_p12_removed_from_playlist">បានដកចេញពី %1$s</string>
+    <string name="brink_p12_playlist_no_changes">មិនបានរក្សាទុកការផ្លាស់ប្ដូរទេ។ សូមពិនិត្យថាវគ្គនេះអាចប្រើបាន ហើយបញ្ជីចាក់នៅមានកន្លែងទំនេរ។</string>
+    <string name="brink_p12_playlist_play_title">តើបញ្ជីចាក់នេះគួរចាក់បែបណា?</string>
+    <string name="brink_p12_playlist_play_body">ចាក់បន្ទាប់ និង ចាក់ចុងក្រោយ បន្ថែមតែវគ្គដែលខ្វះ ហើយរក្សាជួរបច្ចុប្បន្នរបស់អ្នក។ ការជំនួសចាប់ផ្ដើមចាក់ភ្លាម ហើយដក %1$s ចេញ។ ជួរមុនរបស់អ្នកត្រូវបានរក្សាទុកក្នុងប្រវត្តិបន្ទាប់។</string>
+    <string name="brink_p12_replace_and_play">ជំនួសបន្ទាប់ ហើយចាក់</string>
+    <string name="brink_p12_playlist_type">ប្រភេទបញ្ជីចាក់</string>
+    <string name="brink_p12_playlist_type_manual">ដោយដៃ</string>
+    <string name="brink_p12_playlist_type_smart">ឆ្លាតវៃ</string>
+    <string name="brink_p12_smart_rule_guide">ជ្រើសច្បាប់មួយដើម្បីបន្ថែមវគ្គដែលត្រូវគ្នាដោយស្វ័យប្រវត្តិ។</string>
+    <string name="brink_p12_smart_footer">វគ្គដែលត្រូវគ្នានឹងបង្ហាញដោយស្វ័យប្រវត្តិ។</string>
+    <string name="brink_p12_manual_footer">ជ្រើសវគ្គដោយខ្លួនឯងពីម៉ឺនុយរបស់វគ្គណាមួយ។</string>
+    <string name="brink_p12_create_smart_playlist">បង្កើតបញ្ជីចាក់ឆ្លាតវៃ</string>
+    <string name="brink_p12_filters_daily_limit">តម្រង និងដែនកំណត់ប្រចាំថ្ងៃ</string>
+    <string name="brink_p12_custom_filters_daily_limit">តម្រងផ្ទាល់ខ្លួន និងដែនកំណត់ប្រចាំថ្ងៃ</string>
+    <string name="brink_p12_auto_add_front">វគ្គថ្មីទៅខាងមុខបន្ទាប់។</string>
+    <string name="brink_p12_auto_add_end">វគ្គថ្មីទៅខាងចុងបន្ទាប់។</string>
+    <string name="brink_p12_auto_add_starts_newest">ការបើកនេះចាប់ផ្ដើមពីវគ្គថ្មីបំផុតដែលមាន រួចបន្ថែមវគ្គដែលចេញនាពេលអនាគត។</string>
+    <string name="brink_p12_episode_filters">តម្រងវគ្គ</string>
+    <string name="brink_p12_any_length">ប្រវែងណាក៏បាន</string>
+    <string name="brink_p12_unknown_length_passes">វគ្គដែលមិនដឹងប្រវែងនឹងឆ្លងកាត់តម្រងប្រវែង។</string>
+    <string name="brink_p12_minimum_length">ប្រវែងអប្បបរមា</string>
+    <string name="brink_p12_maximum_length">ប្រវែងអតិបរមា</string>
+    <string name="brink_p12_episode_title">ចំណងជើងវគ្គ</string>
+    <string name="brink_p12_title_includes">ចំណងជើងមាន</string>
+    <string name="brink_p12_title_excludes">ចំណងជើងមិនមាន</string>
+    <string name="brink_p12_any_of_these_words">ពាក្យណាមួយក្នុងចំណោមនេះ</string>
+    <string name="brink_p12_none_of_these_words">គ្មានពាក្យណាមួយក្នុងចំណោមនេះ</string>
+    <string name="brink_p12_daily_queue_limit">ដែនកំណត់ជួរប្រចាំថ្ងៃ</string>
+    <string name="brink_p12_daily_limit_footer">រាប់ការបន្ថែមស្វ័យប្រវត្តិពីកម្មវិធីនេះនៅលើឧបករណ៍នេះ។ ការចាក់ ឬដកវគ្គចេញមិនធ្វើឲ្យទំនេរកន្លែងទេ។ កំណត់ឡើងវិញនៅពាក់កណ្ដាលអធ្រាត្រ។</string>
+    <string name="brink_p12_filters_future_only">ការផ្លាស់ប្ដូរអនុវត្តចំពោះវគ្គដែលចេញនាពេលអនាគត។ វគ្គដែលបានរំលងរួចនឹងមិនត្រូវបានបន្ថែមម្ដងទៀតទេ។</string>
+    <string name="brink_p12_reset_filters">កំណត់តម្រងឡើងវិញ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d នាទី</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d ក្នុងមួយថ្ងៃ</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">បានទាញយកស្វ័យប្រវត្តិ</string>
+    <string name="brink_p12_download_settings">ការកំណត់ការទាញយក</string>
+    <string name="brink_p12_library_search_catalog">ស្វែងរកកាតាឡុកផតខាស់ដោយប្រើពាក្យដដែល។</string>
+    <string name="brink_p12_search_all_podcasts">ស្វែងរកផតខាស់ទាំងអស់</string>
+    <string name="brink_p12_search_your_library">ស្វែងរកបណ្ណាល័យរបស់អ្នក</string>
+    <string name="brink_p12_following_status">កំពុងតាម។ %1$s</string>
+    <string name="brink_p12_alerts_on">ការជូនដំណឹងវគ្គថ្មីកំពុងបើក។</string>
+    <string name="brink_p12_alerts_off">ការជូនដំណឹងវគ្គថ្មីកំពុងបិទ។</string>
+    <string name="brink_p12_alerts_allow">អនុញ្ញាតការជូនដំណឹង ដើម្បីទទួលការជូនដំណឹងវគ្គថ្មី។</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">បានកំណត់កម្មវិធីកំណត់ម៉ោងគេងរយៈពេល %d នាទី</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">បានកំណត់កម្មវិធីកំណត់ម៉ោងគេងនៅចុងបញ្ចប់ %d វគ្គ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">បានកំណត់កម្មវិធីកំណត់ម៉ោងគេងនៅចុងបញ្ចប់ %d ជំពូក</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">បានពន្យារកម្មវិធីកំណត់ម៉ោងគេង %d នាទី</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">កម្មវិធីកំណត់ម៉ោងគេងបានបិទ</string>
+    <string name="brink_p12_now_playing_label">កំពុងចាក់៖ %1$s ពី %2$s</string>
+    <string name="brink_p12_open_full_player">បើកកម្មវិធីចាក់ពេញ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">បានផ្លាស់ទីទៅទីតាំង %1$d នៃ %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">ពី YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">ចំនួនវគ្គអតិបរមាក្នុងបន្ទាប់</string>
+    <string name="brink_podcast_settings_archive_help">បណ្ណសារអសកម្ម រាប់ពេលវេលាចាប់តាំងពីវគ្គមួយត្រូវបានចាក់ ទាញយក ឬស្កេនចុងក្រោយ។ រក្សាថ្មីបំផុត ដាក់បណ្ណសារវគ្គចាស់ៗដែលលើសចំនួននោះ ខណៈរក្សាវគ្គបច្ចុប្បន្ន បន្ទាប់ និងចំណាំ។</string>
+    <string name="brink_p12_sleep_set_this_episode">បានកំណត់កម្មវិធីកំណត់ម៉ោងគេងនៅចុងបញ្ចប់ 1 វគ្គ</string>
+    <string name="brink_p12_sleep_set_this_chapter">បានកំណត់កម្មវិធីកំណត់ម៉ោងគេងនៅចុងបញ្ចប់ 1 ជំពូក</string>
+</resources>

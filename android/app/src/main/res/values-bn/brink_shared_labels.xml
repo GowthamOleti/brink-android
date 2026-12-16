@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">নতুন পর্বের সতর্কতা</string>
+    <string name="brink_p15_au_alerts">নতুন পর্বের সতর্কতা</string>
+    <string name="brink_p15_au_links_title">পর্বের সীমা ও লিংক</string>
+    <string name="brink_p15_au_bedtime_not_now">এখন না</string>
+    <string name="brink_p15_au_folder_restore">পুনরুদ্ধার করুন</string>
+    <string name="brink_p15_ex_walk_1_title">Brink-এ স্বাগতম</string>
+    <string name="brink_p15_ex_walk_3_title">অধ্যায়</string>
+    <string name="brink_p15_ex_walk_next">পরবর্তী</string>
+    <string name="brink_p15_ex_walk_done">শুনতে শুরু করুন</string>
+    <string name="brink_p15_ex_walk_skip">এড়িয়ে যান</string>
+    <string name="brink_p15_ex_walk_page">পৃষ্ঠা %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">পর্বের বিবরণ</string>
+    <string name="brink_p15_ex_tap_play">চালান</string>
+    <string name="brink_p15_ex_tap_download">ডাউনলোড করুন</string>
+    <string name="brink_p15_ex_compact">ছোট পর্ব কার্ড</string>
+    <string name="brink_p15_ex_preview">পূর্বরূপ</string>
+    <string name="brink_p15_ex_whats_new_unread">নতুন</string>
+    <string name="brink_p15_ex_topic_home">হোম</string>
+    <string name="brink_p15_ex_topic_up_next">আপ নেক্সট</string>
+    <string name="brink_p15_ex_topic_library">লাইব্রেরি</string>
+    <string name="brink_p15_ex_search_settings">সেটিংস</string>
+    <string name="brink_p15_un_expanded">প্রসারিত</string>
+    <string name="brink_p15_un_collapsed">সংকুচিত</string>
+    <string name="brink_p15_un_like">পছন্দ করুন</string>
+    <string name="brink_settings_reminders">শ্রবণ অনুস্মারক</string>
+</resources>

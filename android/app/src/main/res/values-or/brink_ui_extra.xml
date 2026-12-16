@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ର ସଞ୍ଚିତ ତାଲିକାର ପ୍ରତ୍ୟେକ ଶୁଣାଯାଇଥିବା ଏପିସୋଡ୍ ଅଭିଲେଖାଗାରରେ ରଖନ୍ତୁ। ଅଫଲାଇନ୍ କପି ଏବଂ ଆଗାମୀ ତାଲିକାର ବାକି ଥିବା ଏଣ୍ଟ୍ରି ହଟାଯାଏ। ବର୍ତ୍ତମାନର ଏପିସୋଡ୍, ପସନ୍ଦ, ବୁକମାର୍କ ଏବଂ ଶୁଣିବା ଇତିହାସ ରହେ।</string>
     <string name="brink_ui_archive_selected_d70bea">ବଛାଯାଇଥିବା ଅଭିଲେଖାଗାରରେ ରଖନ୍ତୁ</string>
     <string name="brink_ui_archived_eddc81">ଅଭିଲେଖିତ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ସୀମାରେ, “ପରେ ଚଲାନ୍ତୁ” ସେହି ରିଫ୍ରେସର “ପରେ ଚଲାଇବା” ରିଲିଜ୍ ବଦଳାଇପାରେ। ଆଗାମୀ ତାଲିକାରେ ପୂର୍ବରୁ ଥିବା ଏପିସୋଡ୍ ଧାଡ଼ିରେ ରହେ।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ସୀମାରେ ପହଞ୍ଚିଲେ, ଏହା ପରେ ଚଲାନ୍ତୁ ସମାନ ରିଫ୍ରେସ୍‌ର ଏକ ଶେଷରେ ଚଲାନ୍ତୁ ରିଲିଜ୍‌କୁ ବଦଳାଇପାରେ। ଆଗାମୀ ତାଲିକାରେ ପୂର୍ବରୁ ଥିବା ଏପିସୋଡ୍ କ୍ୟୁରେ ରହିବ।</string>
     <string name="brink_ui_audio_and_video_0b7345">ଅଡିଓ ଏବଂ ଭିଡିଓ</string>
     <string name="brink_ui_audio_only_bdba76">କେବଳ ଅଡିଓ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ସେଟିଂସ → ଡାଉନଲୋଡ୍ ରେ ସ୍ୱୟଂଚାଳିତ ଡାଉନଲୋଡ୍ ବନ୍ଦ ଅଛି; ଏହା କାମ କରିବାକୁ ସେଗୁଡ଼ିକୁ ଚାଲୁ କରନ୍ତୁ।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ ଲୋଡ୍ କିମ୍ବା ପୁନରୁଦ୍ଧାର ହେଉଥିବା ସମୟରେ ସ୍ୱୟଂଚାଳିତ ଧାଡ଼ି ସେଟିଂସ ଉପଲବ୍ଧ ନୁହେଁ।</string>
     <string name="brink_ui_available_offline_3e5798">ଅଫଲାଇନ୍‌ରେ ଉପଲବ୍ଧ</string>
-    <string name="brink_ui_best_day_16161d">ସର୍ବୋତ୍ତମ ଦିନ %1$s</string>
     <string name="brink_ui_black_b406fb">କଳା</string>
     <string name="brink_ui_bookmark_441da1">ବୁକମାର୍କ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ବର୍ତ୍ତମାନର ସ୍ଥାନ ବୁକମାର୍କ କରନ୍ତୁ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ସଂସ୍କୃତି ଏବଂ କଳା</string>
     <string name="brink_ui_current_folder_5aeab2">ବର୍ତ୍ତମାନର ଫୋଲ୍ଡର</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ପ୍ଲେବ୍ୟାକ୍ ଗତି ବଦଳାନ୍ତୁ</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ଗତ ୩୦ ଦିନର ଦୈନିକ ଶୁଣିବା</string>
     <string name="brink_ui_dark_ae1ef0">ଗାଢ଼</string>
     <string name="brink_ui_date_followed_462d1d">ଅନୁସରଣ ତାରିଖ</string>
     <string name="brink_ui_days_listened_817604">ଶୁଣାଯାଇଥିବା ଦିନ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">ଲୁଚାଯାଇଥିବା ଶୋ</string>
     <string name="brink_ui_hide_transcript_53025e">ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଲୁଚାନ୍ତୁ</string>
     <string name="brink_ui_ideas_interviews_6a9add">ଧାରଣା ଏବଂ ସାକ୍ଷାତକାର</string>
-    <string name="brink_ui_in_total_9fdc22">ମୋଟ %1$s</string>
     <string name="brink_ui_in_up_next_102205">ଆଗାମୀ ତାଲିକାରେ</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">ଆଗାମୀ ତାଲିକାରେ ଅଛି। ଆଗାମୀ ତାଲିକାରୁ ହଟାନ୍ତୁ</string>
-    <string name="brink_ui_inactive_episodes_010081">ନିଷ୍କ୍ରିୟ ଏପିସୋଡ୍</string>
     <string name="brink_ui_inbox_options_2cfaa5">ଇନବକ୍ସ ବିକଳ୍ପ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ଅନୁସରଣ କରାଯାଇଥିବା ସମସ୍ତ ଶୋ ଅନ୍ତର୍ଭୁକ୍ତ</string>
     <string name="brink_ui_intro_and_outro_32444e">ଇଣ୍ଟ୍ରୋ ଏବଂ ଆଉଟ୍ରୋ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ପ୍ଲେବ୍ୟାକ୍ ବନ୍ଦ ହୋଇଗଲା · ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ଚଲାନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ଶୁଣାଯାଇଥିବା ଏପିସୋଡ୍ “ସମାପ୍ତ”ରେ ଅଛି।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ଶୁଣାଯାଇଥିବା ଏପିସୋଡ୍ “ସମାପ୍ତ”ରେ, ଅଭିଲେଖିତ ଏପିସୋଡ୍ “ଅଭିଲେଖିତ”ରେ ଅଛି।</string>
-    <string name="brink_ui_played_episodes_fcf595">ଶୁଣାଯାଇଥିବା ଏପିସୋଡ୍</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ପ୍ଲେୟାର ଏବଂ ମିନି-ପ୍ଲେୟାର</string>
     <string name="brink_ui_playing_298c39">ଚାଲୁଛି</string>
     <string name="brink_ui_playing_now_885700">ବର୍ତ୍ତମାନ ଚାଲୁଛି</string>
@@ -355,10 +350,6 @@
         <item quantity="one">ଅଧ୍ୟାୟ ୧ ପୂର୍ବରୁ · %1$d ଅଧ୍ୟାୟ</item>
         <item quantity="other">ଅଧ୍ୟାୟ ୧ ପୂର୍ବରୁ · %1$d ଅଧ୍ୟାୟ</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d ଦିନ ଶୁଣାଗଲା · ସର୍ବୋତ୍ତମ ଦିନ %2$s</item>
-        <item quantity="other">%1$d ଦିନ ଶୁଣାଗଲା · ସର୍ବୋତ୍ତମ ଦିନ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ଡାଉନଲୋଡ୍ ଡିଲିଟ୍ କରନ୍ତୁ · %2$s</item>
         <item quantity="other">%1$d ଡାଉନଲୋଡ୍ ଡିଲିଟ୍ କରନ୍ତୁ · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s ର ସବୁଠାରୁ ନୂଆ %1$d ନଶୁଣା ଏପିସୋଡ୍ ଅଫଲାଇନ୍ ଶୁଣିବା ପାଇଁ ସଞ୍ଚୟ କରନ୍ତୁ। ଡାଉନଲୋଡ୍ ଆପଣଙ୍କ ମୋବାଇଲ୍-ଡାଟା ସେଟିଂ ଅନୁସରଣ କରେ।</item>
         <item quantity="other">%2$s ର ସବୁଠାରୁ ନୂଆ %1$d ନଶୁଣା ଏପିସୋଡ୍ ଅଫଲାଇନ୍ ଶୁଣିବା ପାଇଁ ସଞ୍ଚୟ କରନ୍ତୁ। ଡାଉନଲୋଡ୍ ଆପଣଙ୍କ ମୋବାଇଲ୍-ଡାଟା ସେଟିଂ ଅନୁସରଣ କରେ।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">ପ୍ରଥମ %1$d ବାଛନ୍ତୁ</item>
-        <item quantity="other">ପ୍ରଥମ %1$d ବାଛନ୍ତୁ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d ମଧ୍ୟରୁ ପ୍ରଥମ %1$d ଏପିସୋଡ୍ ଦେଖାଯାଉଛି।</item>

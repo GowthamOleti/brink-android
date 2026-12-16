@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ການເລີ່ມຕົ້ນ</string>
+    <string name="brink_p15_open_brink_to">ເປີດ Brink ໄປທີ່</string>
+    <string name="brink_p15_open_brink_to_help">ເລືອກໜ້າທຳອິດທີ່ທ່ານເຫັນເມື່ອເປີດ Brink.</string>
+    <string name="brink_p15_page_inbox">ອິນບັອກ</string>
+    <string name="brink_p15_page_library">ຄັງ</string>
+    <string name="brink_p15_page_search">ຊອກຫາ</string>
+    <string name="brink_p15_inbox_search">ຊອກຫາຕອນໃໝ່</string>
+    <string name="brink_p15_inbox_no_matches">ບໍ່ພົບລາຍການທີ່ກົງກັນ</string>
+    <string name="brink_p15_inbox_no_matches_body">ລອງໃຊ້ຊື່ອື່ນ, ລາຍການອື່ນ ຫຼື ວະລີຈາກຄຳອະທິບາຍຕອນ.</string>
+    <string name="brink_p15_inbox_caught_up">ຕິດຕາມຄົບແລ້ວ</string>
+    <string name="brink_p15_inbox_caught_up_body">ຕອນທີ່ທ່ານເພີ່ມເຂົ້າຄິວ, ຟັງຈົບ ຫຼື ຈັດເກັບ ຈະອອກຈາກອິນບັອກ. ເບິ່ງໄດ້ໃນ ຕໍ່ໄປ, ປະຫວັດການຟັງ ຫຼື ຈັດເກັບ.</string>
+    <string name="brink_p15_inbox_check_new">ກວດຫາຕອນໃໝ່</string>
+    <string name="brink_p15_inbox_heading_tip">ແຕະຫົວຂໍ້ເພື່ອຫຍໍ້ ຫຼື ຂະຫຍາຍຕອນຂອງມັນ.</string>
+    <string name="brink_p15_pill_show_first">ຍ້າຍໄປທຳອິດ</string>
+    <string name="brink_p15_pill_open_here">ເລີ່ມອິນບັອກດ້ວຍຕົວກອງນີ້</string>
+    <string name="brink_p15_pill_hide">ເຊື່ອງຕົວກອງ</string>
+    <string name="brink_p15_group_collapsed">ຫຍໍ້ແລ້ວ</string>
+    <string name="brink_p15_group_expanded">ຂະຫຍາຍແລ້ວ</string>
+    <string name="brink_p15_group_by_genre">ຕາມປະເພດ</string>
+    <string name="brink_p15_group_other">ອື່ນໆ</string>
+    <string name="brink_p15_episodes_per_show">ຈຳນວນຕອນຕໍ່ລາຍການ</string>
+    <string name="brink_p15_home_layout">ໂຄງຮ່າງໜ້າຫຼັກ</string>
+    <string name="brink_p15_home_standard">ມາດຕະຖານ</string>
+    <string name="brink_p15_home_simple">ລຽບງ່າຍ</string>
+    <string name="brink_p15_home_standard_help">ເລີ່ມດ້ວຍພາບໝຸນ ແລະ ພາກສ່ວນໜ້າຫຼັກທີ່ທ່ານເລືອກ.</string>
+    <string name="brink_p15_home_simple_help">ເລີ່ມດ້ວຍ ຟັງຕໍ່ ແລະ ອິນບັອກຂອງທ່ານ.</string>
+    <string name="brink_p15_home_simple_inbox_help">ເປີດໄປທີ່ອິນບັອກຂອງທ່ານໂດຍກົງ.</string>
+    <string name="brink_p15_expected_card">ກຳນົດການເຜີຍແຜ່</string>
+    <string name="brink_p15_expected_card_help">ບັດທີ່ສະແດງວ່າລາຍການໃດມີກຳນົດອອກມື້ນີ້. ຕາຕະລາງເຕັມຍັງຢູ່ໃນເມນູອິນບັອກ.</string>
+    <string name="brink_p15_carousel_source">ສະແດງໃນພາບໝຸນ</string>
+    <string name="brink_p15_carousel_cards">ບັດ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d ບັດ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ຕອນໃໝ່</string>
+    <string name="brink_p15_carousel_starred">ຈາກລາຍການທີ່ທ່ານໃສ່ດາວ</string>
+    <string name="brink_p15_carousel_new_help">ທຸກສິ່ງໃໝ່ຈາກລາຍການທີ່ທ່ານຕິດຕາມ.</string>
+    <string name="brink_p15_carousel_up_next_help">ຕອນທີ່ທ່ານເພີ່ມເຂົ້າຄິວ, ຕາມລຳດັບການຫຼິ້ນ.</string>
+    <string name="brink_p15_carousel_starred_help">ຕອນໃໝ່ຈາກລາຍການທີ່ທ່ານຟັງຫຼາຍທີ່ສຸດ.</string>
+    <string name="brink_p15_carousel_empty_new">ຕອນນີ້ຍັງບໍ່ມີຫຍັງໃໝ່</string>
+    <string name="brink_p15_carousel_empty_new_body">ຕິດຕາມລາຍການ ແລ້ວຕອນໃໝ່ຂອງມັນຈະປາກົດຢູ່ນີ້, ພ້ອມຫຼິ້ນ.</string>
+    <string name="brink_p15_carousel_empty_up_next">ຍັງບໍ່ມີຫຍັງໃນຄິວ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ເພີ່ມຕອນເຂົ້າຄິວຂອງທ່ານ ແລ້ວມັນຈະລຽງຢູ່ນີ້.</string>
+    <string name="brink_p15_carousel_empty_starred">ຍັງບໍ່ມີລາຍການທີ່ມັກ</string>
+    <string name="brink_p15_carousel_empty_starred_body">ຟັງລາຍການໃດໜຶ່ງສັກໄລຍະ ແລ້ວຕອນໃໝ່ຂອງມັນຈະນຳໜ້າພາບໝຸນນີ້.</string>
+    <string name="brink_p15_carousel_show_new">ສະແດງຕອນໃໝ່</string>
+    <string name="brink_p15_auto_added_up_next">ເພີ່ມເຂົ້າ ຕໍ່ໄປ ອັດຕະໂນມັດ</string>
+    <string name="brink_p15_releases_stale">ຂໍ້ມູນການເຜີຍແຜ່ອາດບໍ່ເປັນປັດຈຸບັນ</string>
+    <string name="brink_p15_releases_stale_body">ອັບເດດລ່າສຸດ %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">ປັດຊ້າຍຈົນສຸດ</string>
+    <string name="brink_p15_show_limits">ຂີດຈຳກັດຂອງແຕ່ລະລາຍການ</string>
+    <string name="brink_p15_show_limits_help">ກຳນົດຈຳນວນຕອນຕໍ່ມື້ໃຫ້ລາຍການໃດໜຶ່ງໂດຍສະເພາະ.</string>
+    <string name="brink_p15_search_followed_shows">ຊອກຫາລາຍການທີ່ຕິດຕາມ</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d ລາຍການມີຂີດຈຳກັດຂອງຕົນເອງ</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ການປັດຈົນສຸດຈະເຮັດຄຳສັ່ງທີ່ຢູ່ນອກສຸດ. ປັດຂວາເພື່ອເພີ່ມຕອນເຂົ້າຄິວ; ປັດຊ້າຍເພື່ອຈັດເກັບ ຫຼື ໝາຍວ່າຟັງແລ້ວ.</string>
+    <string name="brink_p15_your_schedule">ຕາຕະລາງຂອງທ່ານ</string>
+    <string name="brink_p15_good_morning">ສະບາຍດີຕອນເຊົ້າ</string>
+    <string name="brink_p15_good_afternoon">ສະບາຍດີຕອນບ່າຍ</string>
+    <string name="brink_p15_good_evening">ສະບາຍດີຕອນແລງ</string>
+    <string name="brink_p15_tomorrow">ມື້ອື່ນ</string>
+    <string name="brink_p15_next_hour">1 ຊົ່ວໂມງຂ້າງໜ້າ</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d ຊົ່ວໂມງຂ້າງໜ້າ</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">ມື້ນີ້ທ່ານມີ %1$d ຕອນທີ່ຈະອອກ — ອອກແລ້ວ %2$d ຕອນ ແລະ ຄາດວ່າຈະອອກອີກ %3$d ຕອນພາຍໃນ %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">ມື້ນີ້ທ່ານມີ %1$d ຕອນທີ່ຈະອອກ — ອອກແລ້ວ %2$d ຕອນ ແລະ ຍັງລໍອີກ %3$d ຕອນ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">ມື້ນີ້ທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກ — ຍັງບໍ່ທັນອອກ, ຄາດວ່າຈະອອກພາຍໃນ %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">ມື້ນີ້ທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກ — ຍັງບໍ່ທັນອອກ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">ທັງ %1$d ຕອນທີ່ຄາດວ່າຈະອອກມື້ນີ້ ອອກແລ້ວ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">ມື້ອື່ນທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກ, ເລີ່ມປະມານ %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">ມື້ອື່ນທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">ທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກໃນ %2$s, ເລີ່ມປະມານ %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">ທ່ານມີ %1$d ຕອນທີ່ຄາດວ່າຈະອອກໃນ %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">ຕອນນີ້ · %1$s</string>
+    <string name="brink_p15_delayed">ລ່າຊ້າ</string>
+    <string name="brink_p15_new_daily">ຕອນໃໝ່ທຸກມື້</string>
+    <string name="brink_p15_usually_drops">ປົກກະຕິອອກໃນ %1$s</string>
+    <string name="brink_p15_surprise_drop">ອອກແບບບໍ່ຄາດຄິດ</string>
+    <string name="brink_p15_back_after">ກັບມາຫຼັງຈາກ %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ແລະ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d ມື້</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d ເດືອນ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d ປີ</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ບໍ່ມີກຳນົດອອກ</string>
+    <string name="brink_p15_nothing_expected_on">ບໍ່ມີລາຍການທີ່ທ່ານຕິດຕາມທີ່ປົກກະຕິອອກໃນ %1$s.</string>
+    <string name="brink_p15_cadence_daily">ທຸກມື້</string>
+    <string name="brink_p15_cadence_every">ທຸກ %1$s</string>
+    <string name="brink_p15_cadence_weekly">ທຸກອາທິດ</string>
+    <string name="brink_p15_cadence_biweekly">ທຸກສອງອາທິດ</string>
+    <string name="brink_p15_cadence_monthly">ທຸກເດືອນ</string>
+    <string name="brink_p15_cadence_occasional">ເປັນບາງຄັ້ງ</string>
+    <string name="brink_p15_mark_as_played">ໝາຍວ່າຟັງແລ້ວ</string>
+    <string name="brink_p15_mark_at_the_end">ເມື່ອຫຼິ້ນຈົບ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">ເຫຼືອ %d ນາທີ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">ນັບວ່າຈົບເມື່ອເຫຼືອ %d ນາທີ ເພື່ອບໍ່ໃຫ້ສ່ວນທ້າຍເຮັດໃຫ້ຕອນຄ້າງບໍ່ຈົບ. ການຢຸດຊົ່ວຄາວບໍ່ນັບ. ຕອນທີ່ສັ້ນກວ່າ 10 ນາທີ ນັບວ່າຈົບເມື່ອຟັງໄດ້ 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">ນັບວ່າຈົບເມື່ອຫຼິ້ນຮອດທ້າຍສຸດເທົ່ານັ້ນ.</string>
+    <string name="brink_p15_rewind_on_resume">ຍ້ອນກັບເມື່ອຫຼິ້ນຕໍ່</string>
+    <string name="brink_p15_rewind_on_resume_help">ຫຼິ້ນສຽງຄືນເລັກນ້ອຍຫຼັງຈາກທ່ານບໍ່ໄດ້ຟັງໄລຍະໜຶ່ງ, ເພື່ອໃຫ້ທ່ານຈັບເນື້ອໃນໄດ້ຄືນ.</string>
+    <string name="brink_p15_rewind_amounts_footer">ໄລຍະທີ່ຍ້ອນກັບໄປຟັງຄືນຂຶ້ນກັບວ່າທ່ານຢຸດໄວ້ດົນປານໃດ.</string>
+    <string name="brink_p15_rewind_right_away">ທັນທີ</string>
+    <string name="brink_p15_rewind_after_30_minutes">ຫຼັງຈາກ 30 ນາທີ</string>
+    <string name="brink_p15_rewind_more_than_a_day">ຫຼາຍກວ່າ 24 ຊົ່ວໂມງ</string>
+    <string name="brink_p15_rewind_none">ບໍ່ມີ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d ວິນາທີ</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d ນາທີ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">ສະແດງເຄື່ອງຫຼິ້ນແບບເຕັມເມື່ອທ່ານເລີ່ມຕອນໃໝ່ໃນ Brink.</string>
+    <string name="brink_p15_bookmarks">ບຸກມາກ</string>
+    <string name="brink_p15_one_tap_bookmark">ບຸກມາກແຕະດຽວ</string>
+    <string name="brink_p15_one_tap_bookmark_help">ບັນທຶກບຸກມາກທັນທີເມື່ອທ່ານແຕະ ບຸກມາກ ໃນເຄື່ອງຫຼິ້ນ. ແຕະປຸ່ມຄ້າງໄວ້ເພື່ອເພີ່ມບັນທຶກ.</string>
+    <string name="brink_p15_bookmark_chime">ສຽງບຸກມາກ</string>
+    <string name="brink_p15_bookmark_chime_help">ຫຼິ້ນສຽງສັ້ນໆທຸກຄັ້ງທີ່ບັນທຶກບຸກມາກ.</string>
+    <string name="brink_p15_bookmark_saved">ບັນທຶກບຸກມາກແລ້ວ</string>
+    <string name="brink_p15_bookmark_with_note">ເພີ່ມບຸກມາກພ້ອມບັນທຶກ</string>
+    <string name="brink_p15_download_upcoming">ດາວໂຫຼດຕອນທີ່ຈະມາເຖິງ</string>
+    <string name="brink_p15_no_upcoming_downloads">ບໍ່ມີຕອນທີ່ຈະມາເຖິງທີ່ຕ້ອງດາວໂຫຼດ.</string>
+    <string name="brink_p15_mark_up_next_played">ໝາຍ ຕໍ່ໄປ ວ່າຟັງແລ້ວ</string>
+    <string name="brink_p15_mark_up_next_played_title">ໝາຍ ຕໍ່ໄປ ວ່າຟັງແລ້ວບໍ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">%d ຕອນທີ່ລໍຢູ່ຈະຖືກໝາຍວ່າຟັງແລ້ວ ແລະ ອອກຈາກ ຕໍ່ໄປ. ທ່ານສາມາດກູ້ຄືນລຳດັບໄດ້ຈາກປະຫວັດ ຕໍ່ໄປ.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ໝາຍທັງໝົດວ່າຟັງແລ້ວ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ທີ່ %2$s</string>
+    <string name="brink_p15_history_search">ຊອກຫາຕອນ ແລະ ລາຍການ</string>
+    <string name="brink_p15_history_all">ທັງໝົດ</string>
+    <string name="brink_p15_history_in_progress">ກຳລັງຟັງ</string>
+    <string name="brink_p15_history_played">ຟັງແລ້ວ</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ຈັດລຽງ</string>
+    <string name="brink_p15_history_sort_recent">ລ່າສຸດກ່ອນ</string>
+    <string name="brink_p15_history_sort_oldest">ເກົ່າສຸດກ່ອນ</string>
+    <string name="brink_p15_history_sort_show">ຊື່ລາຍການ</string>
+    <string name="brink_p15_history_sort_length">ຄວາມຍາວຕອນ</string>
+    <string name="brink_p15_history_this_week">ກ່ອນໜ້ານີ້ໃນອາທິດນີ້</string>
+    <string name="brink_p15_history_this_month">ເດືອນນີ້</string>
+    <string name="brink_p15_history_percent_listened">ຟັງແລ້ວ %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">ບໍ່ມີຕອນທີ່ກຳລັງຟັງ</string>
+    <string name="brink_p15_history_none_played">ບໍ່ມີຕອນທີ່ຟັງແລ້ວ</string>
+    <string name="brink_p15_history_show_all">ສະແດງທັງໝົດ</string>
+    <string name="brink_p15_history_remove_selected">ເອົາອອກຈາກປະຫວັດ</string>
+    <string name="brink_p15_history_remove_detail">ຕຳແໜ່ງທີ່ບັນທຶກໄວ້, ເຄື່ອງໝາຍຟັງແລ້ວ ແລະ ສະຖິຕິການຟັງຍັງຄົງຢູ່.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">ເອົາ %d ຕອນອອກຈາກປະຫວັດບໍ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">ເອົາ %d ຕອນອອກ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ກິດຈະກຳຫຼ້າສຸດ</string>
+    <string name="brink_p15_stats_share">ແບ່ງປັນສະຖິຕິ</string>
+    <string name="brink_p15_privacy_permissions">ສິດຂອງ Brink ໃນການຕັ້ງຄ່າ Android</string>
+    <string name="brink_p15_privacy_permissions_detail">ການແຈ້ງເຕືອນ, ບ່ອນຈັດເກັບຂໍ້ມູນ ແລະ ການເຂົ້າເຖິງອື່ນໆ</string>
+    <string name="brink_p15_privacy_how_title">Brink ຈັດການຂໍ້ມູນແນວໃດ</string>
+    <string name="brink_p15_privacy_no_tracking">ບໍ່ມີການຕິດຕາມຂ້າມແອັບ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ບໍ່ຕິດຕາມທ່ານໃນແອັບ ຫຼື ເວັບໄຊຂອງບໍລິສັດອື່ນ.</string>
+</resources>

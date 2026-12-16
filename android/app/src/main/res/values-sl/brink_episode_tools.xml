@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Izberite odlomek prepisa</string>
+    <string name="brink_use_passage">Uporabi izbor</string>
+    <string name="brink_passage_missing">V bližini tega zaznamka ni časovno omejenega prepisa. Odprite prepis epizode ali ročno vnesite citat.</string>
+    <string name="brink_metered_paused">Predvajanje je zaustavljeno na izmerjenih podatkih</string>
+    <string name="brink_play_linked_clip">Predvajaj izsek · %1$s–%2$s</string>
+</resources>

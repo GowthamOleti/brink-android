@@ -23,59 +23,58 @@ internal fun BrinkLibraryPresentation.titleRes() = when (this) {
 private enum class LibraryMenu(val title: Int) {
     Main(R.string.brink_library_display_options), Sort(R.string.brink_library_sort_by),
     Layout(R.string.brink_ui_layout_a51190), Badges(R.string.brink_ui_badges_185d8e),
-    Default(R.string.brink_library_default_view),
+    Default(R.string.brink_library_default_view), Episodes(R.string.brink_p15_lib_episode_settings),
 }
 
 @Composable
 internal fun BrinkLibraryHeader(
     state: BrinkState,
     model: BrinkViewModel,
-    presentation: BrinkLibraryPresentation,
     followedCount: Int,
-    onCreate: () -> Unit,
+    onPlaylists: () -> Unit,
     onProfile: (() -> Unit)?,
     onSetDefault: (BrinkLibraryPresentation) -> Unit,
     onShare: () -> Unit,
     onArrangeShows: () -> Unit,
     onArrangeFolders: () -> Unit,
+    onSuggestFolders: (() -> Unit)? = null,
+    openSettings: ((BrinkSettingsCategory) -> Unit)? = null,
 ) {
     var menu by remember { mutableStateOf<LibraryMenu?>(null) }
     val settings = state.librarySettings
-    val feedback = LocalBrinkFeedback.current
-    val actions = buildList {
-            if (presentation == BrinkLibraryPresentation.Folders) {
-                add(BrinkIconAction(BrinkSymbols.Add, stringResource(R.string.brink_ui_new_folder_cf28f4), !state.restoring) {
-                    feedback(BrinkHaptic.Press)
-                    onCreate()
-                })
-            }
-            add(BrinkIconAction(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_library_display_options)) { menu = LibraryMenu.Main })
-        }
+    val actions = listOf(BrinkIconAction(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_library_display_options)) {
+        menu = LibraryMenu.Main
+    })
     val controls: @Composable () -> Unit = {
-            DropdownMenu(expanded = menu != null, onDismissRequest = { menu = null }) {
+            BrinkMoreMenu(expanded = menu != null, onDismissRequest = { menu = null }) {
                 val current = menu
                 if (current != null && current != LibraryMenu.Main) {
-                    DropdownMenuItem(text = { Text(stringResource(current.title)) },
+                    BrinkMoreItem(text = { Text(stringResource(current.title)) },
                         leadingIcon = { Icon(BrinkSymbols.ArrowBack, null) }, onClick = { menu = LibraryMenu.Main })
                     HorizontalDivider()
                 }
                 when (current) {
                     null, LibraryMenu.Main -> {
                         LibraryMenu.entries.drop(1).forEach { option ->
-                            DropdownMenuItem(text = { Text(stringResource(option.title)) }, onClick = { menu = option })
+                            BrinkMoreItem(text = { Text(stringResource(option.title)) }, onClick = { menu = option })
                         }
                         HorizontalDivider()
+                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_playlists_dcd0a4)) },
+                            leadingIcon = { Icon(BrinkSymbols.Playlists, null) }, onClick = { menu = null; onPlaylists() })
                         LibraryMenuOption(stringResource(R.string.brink_library_hide_played), settings.hidePlayedPodcasts) {
                             menu = null
                             model.updateLibrarySettings { it.copy(hidePlayedPodcasts = !it.hidePlayedPodcasts) }
                         }
-                        if (followedCount > 1) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_reorder_shows)) },
+                        if (followedCount > 1) BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_reorder_shows)) },
                             onClick = { menu = null; onArrangeShows() })
-                        if (state.folders.size > 1) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_reorder_folders)) },
+                        if (state.folders.size > 1) BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_reorder_folders)) },
                             onClick = { menu = null; onArrangeFolders() })
+                        if (onSuggestFolders != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_lib_add_suggested)) },
+                            leadingIcon = { Icon(BrinkSymbols.Folder, null) }, enabled = !state.restoring,
+                            onClick = { menu = null; onSuggestFolders() })
                         if (followedCount > 0) {
                             HorizontalDivider()
-                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) }, enabled = !state.sharing,
+                            BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_share_shows)) }, enabled = !state.sharing,
                                 onClick = { menu = null; onShare() })
                         }
                     }
@@ -90,6 +89,7 @@ internal fun BrinkLibraryHeader(
                         val label = when (option) {
                             BrinkLibraryLayout.LargeGrid -> stringResource(R.string.brink_library_large_grid)
                             BrinkLibraryLayout.SmallGrid -> stringResource(R.string.brink_library_compact_grid)
+                            BrinkLibraryLayout.DenseGrid -> stringResource(R.string.brink_library_dense_grid)
                             BrinkLibraryLayout.List -> brinkUiLabel(option.label)
                         }
                         LibraryMenuOption(label, settings.layout == option) {
@@ -102,6 +102,19 @@ internal fun BrinkLibraryHeader(
                             menu = null
                             model.updateLibrarySettings { it.copy(badge = option) }
                         }
+                    }
+                    // iPhone's Library "Episode settings": where episode lists, cards and swipes are set.
+                    LibraryMenu.Episodes -> {
+                        if (openSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_lib_episode_limits)) },
+                            leadingIcon = { Icon(BrinkSymbols.Tune, null) },
+                            onClick = { menu = null; openSettings(BrinkSettingsCategory.Inbox) })
+                        LibraryMenuOption(stringResource(R.string.brink_p15_lib_compact_cards), settings.inbox.compact) {
+                            menu = null
+                            model.updateLibrarySettings { it.copy(inbox = it.inbox.copy(compact = !it.inbox.compact)) }
+                        }
+                        if (openSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_lib_swipe_actions)) },
+                            leadingIcon = { Icon(BrinkSymbols.UpNext, null) },
+                            onClick = { menu = null; openSettings(BrinkSettingsCategory.UpNext) })
                     }
                     LibraryMenu.Default -> BrinkLibraryPresentation.entries.forEach { option ->
                         LibraryMenuOption(stringResource(option.titleRes()), settings.presentation == option) {
@@ -127,6 +140,8 @@ internal fun BrinkLibraryFolderHeader(
     edit: () -> Unit,
     share: () -> Unit,
     remove: () -> Unit,
+    largeTiles: Boolean = false,
+    onToggleTiles: (() -> Unit)? = null,
 ) {
     var menu by remember(folder.key) { mutableStateOf(false) }
     val saved = folder.saved
@@ -148,11 +163,15 @@ internal fun BrinkLibraryFolderHeader(
             }
         }
         if (actions.isNotEmpty()) BrinkIconActionGroup(actions) {
-            DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
+            BrinkMoreMenu(menu, onDismissRequest = { menu = false }) {
+                BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
                     enabled = folder.shows.isNotEmpty() && !state.sharing, onClick = { menu = false; share() })
+                // iPhone folder page: larger or smaller tiles for this visit.
+                if (onToggleTiles != null) BrinkMoreItem(
+                    text = { Text(stringResource(if (largeTiles) R.string.brink_p15_lib_smaller_tiles else R.string.brink_p15_lib_larger_tiles)) },
+                    leadingIcon = { Icon(BrinkSymbols.Dashboard, null) }, onClick = { menu = false; onToggleTiles() })
                 if (saved != null) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
                         enabled = !state.restoring, onClick = { menu = false; remove() })
                     HorizontalDivider()
                     Text(stringResource(R.string.brink_library_sort_by), Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100),
@@ -176,7 +195,7 @@ internal fun BrinkLibraryFolderHeader(
 @Composable
 private fun LibraryMenuOption(label: String, checked: Boolean, onClick: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    DropdownMenuItem(text = { Text(label) }, onClick = { feedback(BrinkHaptic.Selection); onClick() },
+    BrinkMoreItem(text = { Text(label) }, onClick = { feedback(BrinkHaptic.Selection); onClick() },
         trailingIcon = { if (checked) Icon(BrinkSymbols.Check, stringResource(R.string.brink_library_selected)) })
 }
 
@@ -185,7 +204,8 @@ internal fun BrinkLibraryShowOrderSheet(followed: List<Show>, settings: BrinkLib
     val titles = remember(followed) { followed.associate { it.id to it.title } }
     val orderedFollows = remember(followed) { followed.sortedBy { it.title.lowercase(Locale.ROOT) }.map { it.id } }
     val order = remember(orderedFollows, settings.customOrder) { BrinkLibraryPolicy.customOrder(settings, orderedFollows) }
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_library_reorder_shows), onDismiss) { _ ->
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_library_reorder_shows), onDismiss, headerIcon = BrinkSymbols.Reorder,
+        itemSpacing = ListItemDefaults.SegmentedGap) { _ ->
         item {
             Text(stringResource(R.string.brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7),
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = BrinkSpacing.space150))
@@ -204,7 +224,8 @@ internal fun BrinkLibraryShowOrderSheet(followed: List<Show>, settings: BrinkLib
 
 @Composable
 internal fun BrinkLibraryFolderOrderSheet(folders: List<BrinkFolder>, model: BrinkViewModel, onDismiss: () -> Unit) {
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_library_reorder_folders), onDismiss) { _ ->
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_library_reorder_folders), onDismiss, headerIcon = BrinkSymbols.Reorder,
+        itemSpacing = ListItemDefaults.SegmentedGap) { _ ->
         items(folders.size, key = { folders[it].id }) { index ->
             val folder = folders[index]
             LibraryOrderRow(folder.name, index, folders.lastIndex) { offset -> model.moveFolder(folder.id, offset) }
@@ -214,14 +235,14 @@ internal fun BrinkLibraryFolderOrderSheet(folders: List<BrinkFolder>, model: Bri
 
 @Composable
 private fun LibraryOrderRow(name: String, position: Int, lastIndex: Int, moveToTop: Boolean = false, onMove: (Int) -> Unit) {
-    ListItem(trailingContent = {
+    SegmentedListItem(shapes = ListItemDefaults.segmentedShapes(position, lastIndex + 1),
+        content = { Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        trailingContent = {
             BrinkIconActionGroup(buildList {
                 if (moveToTop) add(BrinkIconAction(BrinkSymbols.VerticalAlignTop,
                     stringResource(R.string.brink_library_move_to_top, name), position > 0) { onMove(-position) })
                 add(BrinkIconAction(BrinkSymbols.KeyboardArrowUp, stringResource(R.string.brink_library_move_up, name), position > 0) { onMove(-1) })
                 add(BrinkIconAction(BrinkSymbols.KeyboardArrowDown, stringResource(R.string.brink_library_move_down, name), position < lastIndex) { onMove(1) })
             })
-        }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
+        }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
 }

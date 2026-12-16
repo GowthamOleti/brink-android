@@ -23,7 +23,7 @@ internal class BrinkWatchPrivateTransfer(private val library: BrinkWatchLibrary,
         if (episode.transferDigest != info.digest || episode.transferSize != info.size || part.length() > info.size) part.delete()
         val start = part.length()
         val other = library.savedBytes(episode.id)
-        if (!BrinkWatchStoragePolicy.allows(info.size - start, other + start, part.parentFile?.usableSpace ?: 0))
+        if (!BrinkWatchStoragePolicy.allows(info.size - start, other + start, part.parentFile?.watchFreeBytes() ?: 0))
             return BrinkWatchPrivateResult.Finished(BrinkWatchTransferOutcome.NoSpace)
         if (!library.update(episode.id) { if (it.replica != episode.replica) it else it.copy(state = BrinkWatchDownloadState.Downloading, transferDigest = info.digest,
                 transferSize = info.size, downloadedBytes = start, totalBytes = info.size, failure = "") })
@@ -42,7 +42,7 @@ internal class BrinkWatchPrivateTransfer(private val library: BrinkWatchLibrary,
                 if (chunk.id != episode.id || chunk.digest != info.digest || chunk.offset != offset ||
                     chunk.bytes.size.toLong() != minOf(BrinkWearPeerProtocol.CHUNK_BYTES.toLong(), info.size - offset))
                     return failed("The phone copy could not be verified")
-                if (!BrinkWatchStoragePolicy.allows(chunk.bytes.size.toLong(), other + offset, part.parentFile?.usableSpace ?: 0))
+                if (!BrinkWatchStoragePolicy.allows(chunk.bytes.size.toLong(), other + offset, part.parentFile?.watchFreeBytes() ?: 0))
                     return BrinkWatchPrivateResult.Finished(BrinkWatchTransferOutcome.NoSpace)
                 out.write(chunk.bytes); offset += chunk.bytes.size
                 if (offset - reported >= 512 * 1024 && clock() - lastReport >= 1000) {

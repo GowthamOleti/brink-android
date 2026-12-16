@@ -1,0 +1,26 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ལེའུ་གསར་པའི་ཉེན་བརྡ།</string>
+    <string name="brink_p15_au_alerts">ལེའུ་གསར་པའི་ཉེན་བརྡ།</string>
+    <string name="brink_p15_au_links_title">ལེ་ཚན་ཚད་བཀག་དང་སྦྲེལ་ཐག</string>
+    <string name="brink_p15_au_bedtime_not_now">ད་ལྟ་མིན</string>
+    <string name="brink_p15_au_folder_restore">བསྐྱར་གསོ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink ལ་ཕེབས་པར་དགའ་བསུ་ཞུ།</string>
+    <string name="brink_p15_ex_walk_3_title">ལེའུ།</string>
+    <string name="brink_p15_ex_walk_next">རྗེས་མ།</string>
+    <string name="brink_p15_ex_walk_done">ཉན་འགོ་བཙུགས།</string>
+    <string name="brink_p15_ex_walk_skip">མཆོང་།</string>
+    <string name="brink_p15_ex_walk_page">ཤོག་ངོས་ %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">ལེ་ཚན་ཞིབ་ཕྲ།</string>
+    <string name="brink_p15_ex_tap_play">གཏོང་།</string>
+    <string name="brink_p15_ex_tap_download">ཕབ་ལེན</string>
+    <string name="brink_p15_ex_compact">ལེ་ཚན་བྱང་བུ་ཆུང་ཆུང་།</string>
+    <string name="brink_p15_ex_preview">སྔོན་ལྟ།</string>
+    <string name="brink_p15_ex_whats_new_unread">གསར</string>
+    <string name="brink_p15_ex_topic_home">གཙོ་ངོས</string>
+    <string name="brink_p15_ex_topic_up_next">རྗེས་མ།</string>
+    <string name="brink_p15_ex_search_settings">སྒྲིག་སྟངས།</string>
+    <string name="brink_p15_un_expanded">བཀྲམ་ཟིན།</string>
+    <string name="brink_p15_un_collapsed">བསྡུས་ཟིན།</string>
+    <string name="brink_p15_un_like">དགའ་པོ།</string>
+    <string name="brink_settings_reminders">དྲན་སྐུལ་ཉན་པ།</string>
+</resources>

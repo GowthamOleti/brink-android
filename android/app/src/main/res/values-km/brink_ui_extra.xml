@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">ដាក់ភាគដែលបានចាក់ទាំងអស់ក្នុងកាតាឡុកដែលបានរក្សាទុករបស់ %1$s ក្នុងបណ្ណសារ។ ច្បាប់ចម្លងក្រៅបណ្តាញ និងធាតុដែលកំពុងរង់ចាំក្នុងជួរនឹងត្រូវដកចេញ។ ភាគបច្ចុប្បន្ន ការចូលចិត្ត ចំណាំ និងប្រវត្តិស្តាប់នឹងត្រូវរក្សាទុក។</string>
     <string name="brink_ui_archive_selected_d70bea">ដាក់ក្នុងបណ្ណសារដែលបានជ្រើស</string>
     <string name="brink_ui_archived_eddc81">បានដាក់ក្នុងបណ្ណសារ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">នៅពេលដល់ដែនកំណត់ ចាក់បន្ទាប់អាចជំនួសភាគចាក់ពេលក្រោយពីការផ្ទុកឡើងវិញដូចគ្នា។ ភាគដែលមានក្នុងបន្ទាប់រួចហើយនៅតែស្ថិតក្នុងជួរ។</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">នៅពេលដល់ដែនកំណត់ ចាក់បន្ទាប់ អាចជំនួសវគ្គ ចាក់ចុងក្រោយ ពីការផ្ទុកឡើងវិញដដែល។ វគ្គដែលមានក្នុងបន្ទាប់រួចហើយនៅតែក្នុងជួរ។</string>
     <string name="brink_ui_audio_and_video_0b7345">អូឌីយ៉ូ និងវីដេអូ</string>
     <string name="brink_ui_audio_only_bdba76">អូឌីយ៉ូតែប៉ុណ្ណោះ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ការទាញយកដោយស្វ័យប្រវត្តិត្រូវបានបិទក្នុងការកំណត់ → ការទាញយក សូមបើកវាដើម្បីឱ្យមុខងារនេះដំណើរការ។</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ការកំណត់ជួរស្វ័យប្រវត្តិមិនអាចប្រើបានទេ ខណៈពេលដែលបណ្ណាល័យរបស់អ្នកកំពុងផ្ទុក ឬស្តារ។</string>
     <string name="brink_ui_available_offline_3e5798">មានក្រៅបណ្តាញ</string>
-    <string name="brink_ui_best_day_16161d">ថ្ងៃល្អបំផុត %1$s</string>
     <string name="brink_ui_black_b406fb">ខ្មៅ</string>
     <string name="brink_ui_bookmark_441da1">ចំណាំ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ចំណាំទីតាំងបច្ចុប្បន្ន</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">វប្បធម៌ និងសិល្បៈ</string>
     <string name="brink_ui_current_folder_5aeab2">ថតបច្ចុប្បន្ន</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ប្តូរល្បឿនចាក់</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">ការស្តាប់ប្រចាំថ្ងៃក្នុងរយៈពេល ៣០ ថ្ងៃចុងក្រោយ</string>
     <string name="brink_ui_dark_ae1ef0">ងងឹត</string>
     <string name="brink_ui_date_followed_462d1d">កាលបរិច្ឆេទតាមដាន</string>
     <string name="brink_ui_days_listened_817604">ថ្ងៃដែលបានស្តាប់</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">កម្មវិធីដែលបានលាក់</string>
     <string name="brink_ui_hide_transcript_53025e">លាក់ប្រតិចារិក</string>
     <string name="brink_ui_ideas_interviews_6a9add">គំនិត និងបទសម្ភាសន៍</string>
-    <string name="brink_ui_in_total_9fdc22">សរុប %1$s</string>
     <string name="brink_ui_in_up_next_102205">ក្នុងបន្ទាប់</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">ក្នុងបន្ទាប់។ ដកចេញពីបន្ទាប់</string>
-    <string name="brink_ui_inactive_episodes_010081">ភាគដែលមិនសកម្ម</string>
     <string name="brink_ui_inbox_options_2cfaa5">ជម្រើសប្រអប់សំបុត្រ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">រួមបញ្ចូលកម្មវិធីដែលបានតាមដានទាំងអស់</string>
     <string name="brink_ui_intro_and_outro_32444e">អារម្ភកថា និងបទបិទ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ការចាក់បានឈប់ · ចុចចាក់ដើម្បីសាកម្តងទៀត</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ភាគដែលបានចាក់នៅក្រោមបានបញ្ចប់។</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ភាគដែលបានចាក់នៅក្រោមបានបញ្ចប់ ភាគដែលបានដាក់ក្នុងបណ្ណសារនៅក្រោមបានដាក់ក្នុងបណ្ណសារ។</string>
-    <string name="brink_ui_played_episodes_fcf595">ភាគដែលបានចាក់</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ផ្ទាំងចាក់ និងផ្ទាំងចាក់តូច</string>
     <string name="brink_ui_playing_298c39">កំពុងចាក់</string>
     <string name="brink_ui_playing_now_885700">កំពុងចាក់ឥឡូវនេះ</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">មុនជំពូកទី ១ · %1$d ជំពូក</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">ស្តាប់ %1$d ថ្ងៃ · ថ្ងៃល្អបំផុត %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">លុបការទាញយក %1$d · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">រក្សាទុក %1$d ភាគថ្មីបំផុតដែលមិនទាន់បានចាក់របស់ %2$s សម្រាប់ស្តាប់ក្រៅបណ្តាញ។ ការទាញយកធ្វើតាមការកំណត់ទិន្នន័យចល័តរបស់អ្នក។</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">ជ្រើសរើស %1$d ដំបូង</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">កំពុងបង្ហាញ %1$d ដំបូងក្នុងចំណោម %2$d ភាគ។</item>

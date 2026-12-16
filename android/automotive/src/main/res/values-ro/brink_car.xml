@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Sincronizarea bibliotecii Google nu este disponibilă în această versiune.</string>
+    <string name="brink_car_sync_description">Utilizați același cont Google ca pe telefon pentru a vă sincroniza podcasturile, listele de redare și progresul de ascultare.</string>
+    <string name="brink_car_opml_link">Link HTTPS către un fișier OPML</string>
+    <string name="brink_car_section_sync">Sincronizarea bibliotecii</string>
+    <string name="brink_car_library_load_failed">Biblioteca dvs. nu a putut fi deschisă. Închideți setările și încercați din nou.</string>
+    <string name="brink_car_search_no_results">Niciun podcast nu se potrivește cu „%1$s”.</string>
+    <string name="brink_car_search_prompt">Căutați un podcast de urmărit.</string>
+    <string name="brink_car_refresh_episodes">Actualizează episoade</string>
+    <string name="brink_car_library_empty">Nu urmăriți încă niciun podcast. Adăugați câteva, apoi răsfoiți-le de pe ecranul media.</string>
+    <string name="brink_car_speed">Viteza</string>
+    <string name="brink_car_trim_silence_detail">Scurtează pauzele în vorbire</string>
+    <string name="brink_car_volume_boost">Creșterea volumului</string>
+    <string name="brink_car_volume_boost_detail">Voci mai puternice peste zgomotul drumului</string>
+    <string name="brink_car_show_played">Afișează episoadele redate</string>
+    <string name="brink_car_show_played_detail">Includeți episoade redate atunci când răsfoiți un podcast</string>
+    <string name="brink_car_metered_downloads">Descărcați pe date mobile</string>
+    <string name="brink_car_metered_downloads_detail">Oprit păstrează descărcările de episoade pe Wi-Fi</string>
+    <string name="brink_car_downloads_note">Episoadele descărcate apar sub Bibliotecă → Descărcări pe ecranul media și sunt redate fără conexiune.</string>
+    <string name="brink_car_notices">Notificări</string>
+    <string name="brink_car_library_notices">%1$s notificări</string>
+    <string name="brink_car_document_load_failed">Acest document nu a putut fi încărcat.</string>
+    <string name="brink_car_about_version">Brink pentru mașini %1$s</string>
+    <string name="brink_car_about_guest">Ascultă ca invitat sau conectează-ți contul Google în sincronizarea bibliotecii.</string>
+    <string name="brink_car_open_source_licences">Licențe open source</string>
+</resources>

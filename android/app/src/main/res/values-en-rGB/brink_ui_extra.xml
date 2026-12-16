@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archive every played episode in %1$s’s saved catalogue. Offline copies and pending queue entries are removed. The current episode, likes, bookmarks and listening history are kept.</string>
     <string name="brink_ui_archive_selected_d70bea">Archive selected</string>
     <string name="brink_ui_archived_eddc81">Archived</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">At the limit, Play Next can replace a Play Later release from the same refresh. Episodes already in Up Next stay queued.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">At the limit, Play next can replace a Play last release from the same refresh. Episodes already in Up Next stay queued.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio and video</string>
     <string name="brink_ui_audio_only_bdba76">Audio only</string>
-    <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatic downloads are off in Settings → Downloads; turn them on for this to work.</string>
+    <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Turn on automatic downloads in Settings → Automatic downloads.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automatic queue settings are unavailable while your library is loading or restoring.</string>
     <string name="brink_ui_available_offline_3e5798">Available offline</string>
-    <string name="brink_ui_best_day_16161d">Best day %1$s</string>
     <string name="brink_ui_black_b406fb">Black</string>
     <string name="brink_ui_bookmark_441da1">Bookmark</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bookmark current position</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Culture &amp; Arts</string>
     <string name="brink_ui_current_folder_5aeab2">Current folder</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cycle playback speed</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Daily listening for the last 30 days</string>
     <string name="brink_ui_dark_ae1ef0">Dark</string>
     <string name="brink_ui_date_followed_462d1d">Date followed</string>
     <string name="brink_ui_days_listened_817604">Days listened</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Hidden shows</string>
     <string name="brink_ui_hide_transcript_53025e">Hide transcript</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideas &amp; Interviews</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s in total</string>
     <string name="brink_ui_in_up_next_102205">In Up Next</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">In Up Next. Remove from Up Next</string>
-    <string name="brink_ui_inactive_episodes_010081">Inactive episodes</string>
     <string name="brink_ui_inbox_options_2cfaa5">Inbox options</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Includes all followed shows</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro and outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Playback stopped · tap play to retry</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Played episodes are under Completed.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Played episodes are under Completed, archived ones under Archived.</string>
-    <string name="brink_ui_played_episodes_fcf595">Played episodes</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Player and mini-player</string>
     <string name="brink_ui_playing_298c39">Playing</string>
     <string name="brink_ui_playing_now_885700">Playing now</string>
@@ -288,7 +283,7 @@
     <string name="brink_ui_show_name_67dcc3">Show name</string>
     <string name="brink_ui_show_notes_448a56">Show notes</string>
     <string name="brink_ui_shuffle_current_order_c50f1e">Shuffle current order</string>
-    <string name="brink_ui_skipped_clear_a_checkbox_to_skip_a_chapt_06db6d">%1$d skipped. Clear a checkbox to skip a chapter while listening.</string>
+    <string name="brink_ui_skipped_clear_a_checkbox_to_skip_a_chapt_06db6d">Skipped: %1$d. Clear a checkbox to skip a chapter while listening.</string>
     <string name="brink_ui_skipping_22c22c">Skipping</string>
     <string name="brink_ui_sleep_timer_15_minutes_764b0e">Sleep timer: 15 minutes</string>
     <string name="brink_ui_sleep_timer_30_minutes_010e1f">Sleep timer: 30 minutes</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Before chapter 1 · %1$d chapter</item>
         <item quantity="other">Before chapter 1 · %1$d chapters</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d day listened · best day %2$s</item>
-        <item quantity="other">%1$d days listened · best day %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Delete %1$d download · %2$s</item>
         <item quantity="other">Delete %1$d downloads · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Save the newest %1$d unplayed episode of %2$s for offline listening. Downloads follow your mobile-data setting.</item>
         <item quantity="other">Save the newest %1$d unplayed episodes of %2$s for offline listening. Downloads follow your mobile-data setting.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Select first %1$d</item>
-        <item quantity="other">Select first %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Showing the first %1$d of %2$d episode.</item>

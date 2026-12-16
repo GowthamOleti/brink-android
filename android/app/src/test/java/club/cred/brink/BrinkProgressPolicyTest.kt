@@ -4,8 +4,22 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import java.time.LocalDate
+import java.time.ZoneId
 
 class BrinkProgressPolicyTest {
+    @Test fun historyShortcutCountsTheLastSevenLocalDaysIncludingToday() {
+        val today = LocalDate.of(2026, 3, 10)
+        val zone = ZoneId.of("America/New_York")
+        val start = today.minusDays(6).atStartOfDay(zone).toInstant().toEpochMilli()
+        val tomorrow = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val history = listOf(0L, start - 1, start, tomorrow - 1, tomorrow).mapIndexed { id, at ->
+            ListeningEntry("episode-$id", 0, 0, at)
+        }
+        assertEquals(2, BrinkProgressPolicy.historyThisWeekCount(history, today, zone))
+        assertEquals(0, BrinkProgressPolicy.historyThisWeekCount(emptyList(), today, zone))
+    }
+
     @Test fun moreThan500EpisodesRetainEveryIndependentResume() {
         var snapshot = ListeningSnapshot(emptyList(), emptySet(), 0)
         repeat(501) { index ->
@@ -43,10 +57,12 @@ class BrinkProgressPolicyTest {
             "episode", 60_000, 100, true, 1)
         assertEquals(0L, BrinkProgressPolicy.position(finished, "episode"))
         val replayed = BrinkProgressPolicy.replay(finished, "episode", 2)
-        assertFalse("episode" in replayed.completed)
+        // Like iOS 12-12, replaying keeps the episode played until the listener marks it otherwise.
+        assertTrue("episode" in replayed.completed)
         assertEquals(0L, BrinkProgressPolicy.position(replayed, "episode"))
         val progressed = BrinkProgressPolicy.record(replayed, "episode", 3_000, 40, false, 3)
-        assertEquals(3_000L, BrinkProgressPolicy.position(progressed, "episode"))
+        // The resume row keeps the replay's place; BrinkProgress resumes it while the episode is marked replaying.
+        assertEquals(3_000L, progressed.resumes.getValue("episode").positionMs)
         assertEquals(140L, progressed.resumes.getValue("episode").listenedMs)
     }
 

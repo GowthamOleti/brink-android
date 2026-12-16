@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_accessibility">Accessibilité</string>
+    <string name="brink_a11y_high_contrast">Augmenter le contraste</string>
+    <string name="brink_a11y_high_contrast_help">Renforcer le contraste du texte et des bordures sur les fonds neutres et utiliser le contraste maximal pour les transcriptions.</string>
+    <string name="brink_a11y_bold_text">Texte en gras</string>
+    <string name="brink_a11y_bold_text_help">Épaissir les caractères des titres, des libellés et du corps du texte.</string>
+    <string name="brink_a11y_manual_transcript">Faire défiler les transcriptions manuellement</string>
+    <string name="brink_a11y_manual_transcript_help">Gardez votre position pendant l’écoute. Pour rétablir le défilement automatique, choisissez Suivre la lecture dans la transcription.</string>
+    <string name="brink_a11y_extended_undo">Plus de temps pour annuler</string>
+    <string name="brink_a11y_extended_undo_help">Garder l’option Annuler disponible pendant au moins 30 secondes.</string>
+    <string name="brink_a11y_system">Paramètres d’accessibilité Android</string>
+    <string name="brink_a11y_system_help">Réglez la taille du texte, l’agrandissement, les lecteurs d’écran et les autres paramètres de l’appareil.</string>
+    <string name="brink_a11y_time">%1$s sur %2$s</string>
+</resources>

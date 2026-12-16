@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s-नि थिंनाय कैटालगआव दामनाय जानाय गासैबो एपिसोडखौ आर्काइभ खालाम। अफलाइन कपि आरो उननि-आव थानाय फोरखौ मेटायो। दिनै एपिसोड, मोजां मोनो, बुकमार्क आरो जारिमिन थायो।</string>
     <string name="brink_ui_archive_selected_d70bea">बाछिनाय आर्काइभ</string>
     <string name="brink_ui_archived_eddc81">आर्काइभ खालामनाय</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सिमायाव, Play Next-आ बे रिफ्रेसनि Play Later-खौ सोलायनो हागौ। उननि-आव थानाय एपिसोडफोर थायो।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">सीमायाव सौहैब्ला, उनाव दाम आ अब्लानि रिफ्रेसनि मोनसे जोबथायाव दाम रिलिजनि जायगा लानो हायो। सिगांनिफ्राय उननियाव थानाय एपिसडफोरा सारियाव थायो।</string>
     <string name="brink_ui_audio_and_video_0b7345">अडियो आरो भिडिय</string>
     <string name="brink_ui_audio_only_bdba76">अडियो जेबो</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">सेटिंस → डाउनलोडफोरआव गावनो डाउनलोड बन्द; बे खालामनो खुलाइहो।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">लाइब्रेरि लोड नामा रिस्टोर जानाय समायाव गावनो उननि सेटिंस थाखाङो।</string>
     <string name="brink_ui_available_offline_3e5798">अफलाइनाव मोनो</string>
-    <string name="brink_ui_best_day_16161d">सिमाङ्गोय सान %1$s</string>
     <string name="brink_ui_black_b406fb">गोसो</string>
     <string name="brink_ui_bookmark_441da1">बुकमार्क</string>
     <string name="brink_ui_bookmark_current_position_1a8553">दिनै थाखायखौ बुकमार्क खालाम</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">कल्चार आरो आर्ट</string>
     <string name="brink_ui_current_folder_5aeab2">दिनैनि फोल्डार</string>
     <string name="brink_ui_cycle_playback_speed_0405db">प्लेब्याक स्पिड सोलाय</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">सिफानि ३० सानहोनि सानारि नुनाय</string>
     <string name="brink_ui_dark_ae1ef0">दिन्थि</string>
     <string name="brink_ui_date_followed_462d1d">उनसं सान</string>
     <string name="brink_ui_days_listened_817604">नुनाय सानफोर</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">खुन्थाय शोफोर</string>
     <string name="brink_ui_hide_transcript_53025e">ट्रांसक्रिप्ट खुन्थाय</string>
     <string name="brink_ui_ideas_interviews_6a9add">आइडिया आरो इन्टारभिउ</string>
-    <string name="brink_ui_in_total_9fdc22">गासैबो %1$s</string>
     <string name="brink_ui_in_up_next_102205">उननि-आव</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">उननि-आव। उननिनिफ्राय सोराय</string>
-    <string name="brink_ui_inactive_episodes_010081">जागायखै एपिसोडफोर</string>
     <string name="brink_ui_inbox_options_2cfaa5">इनबक्स अप्सन</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">उनसंनाय गासैबो शोफोर सोमोन्दै</string>
     <string name="brink_ui_intro_and_outro_32444e">इन्ट्रो आरो आउट्रो</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">प्लेब्याक थानाय · फिन नाजानो दाम थिप</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">दामनाय जानाय एपिसोडफोर जोबथा जानायआव।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">दामनाय जानाय एपिसोडफोर जोबथा जानायआव, आर्काइभ जानायफोर आर्काइभ खालामनायआव।</string>
-    <string name="brink_ui_played_episodes_fcf595">दामनाय जानाय एपिसोडफोर</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">प्लेयार आरो मिनि-प्लेयार</string>
     <string name="brink_ui_playing_298c39">दामायैबाय</string>
     <string name="brink_ui_playing_now_885700">दिनै दामायैबाय</string>
@@ -355,10 +350,6 @@
         <item quantity="one">अध्याय १ निसिनि · %1$d अध्याय</item>
         <item quantity="other">अध्याय १ निसिनि · %1$d अध्यायफोर</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d सान नुनाय · गोजाम सान %2$s</item>
-        <item quantity="other">%1$d सान नुनाय · गोजाम सान %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d डाउनलोड मेटाय · %2$s</item>
         <item quantity="other">%1$d डाउनलोडफोर मेटाय · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">अफलाइनआव नुनो %2$s-नि गोदान दामनाय गैयाखै %1$d एपिसोड थिं। डाउनलोडफोर मोबाइल डेटा सेटिंस मावनो।</item>
         <item quantity="other">अफलाइनआव नुनो %2$s-नि गोदान दामनाय गैयाखै %1$d एपिसोडफोर थिं। डाउनलोडफोर मोबाइल डेटा सेटिंस मावनो।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">गुबुन %1$d बाछि</item>
-        <item quantity="other">गुबुन %1$d बाछि</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d एपिसोडनि गुबुन %1$d नुनायैबाय।</item>

@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import club.cred.brink.BrinkSearchPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +56,8 @@ import club.cred.brink.BrinkRepository
 import club.cred.brink.BrinkShowFilter
 import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkState
+import club.cred.brink.BrinkQueueListeningTime
+import club.cred.brink.BrinkQueueDuration
 import club.cred.brink.BrinkViewModel
 import club.cred.brink.Episode
 import club.cred.brink.Show
@@ -152,15 +156,20 @@ internal fun clock(ms: Long): String {
 internal fun episodeStatus(episode: Episode, state: BrinkState): String {
     if (episode.id in state.completed) return "Played"
     val position = state.resumes[episode.id]?.positionMs ?: 0
-    val total = episode.durationSeconds * 1000
-    return if (position > 0 && total > position) "${minutes((total - position) / 1000)} left" else minutes(episode.durationSeconds)
+    val total = BrinkQueueListeningTime.duration(episode.durationSeconds)
+    if (position <= 0) return minutes(episode.durationSeconds)
+    if (total <= position) return "Resume at ${clock(position)}"
+    val left = BrinkQueueListeningTime.remaining(BrinkQueueDuration(episode.id, episode.showId, total),
+        state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences,
+        state.playbackSettings.adjustRemainingTime) ?: return ""
+    return "${minutes((left / 1000).coerceAtLeast(1))} left"
 }
 
 /** Listening progress for a card bar; null when the episode is unstarted or finished. */
 internal fun progressOf(episode: Episode, state: BrinkState): Float? {
     if (episode.id in state.completed) return null
     val position = state.resumes[episode.id]?.positionMs ?: return null
-    val total = episode.durationSeconds * 1000
+    val total = BrinkQueueListeningTime.duration(episode.durationSeconds)
     return if (total <= 0 || position <= 0) null else (position.toFloat() / total).coerceIn(.02f, 1f)
 }
 
@@ -248,9 +257,15 @@ internal fun TvSearch(model: BrinkViewModel, state: BrinkState, query: String, o
     LaunchedEffect(Unit) {
         if (query.trim().length >= 2) model.searchRemote(query, immediate = true) else model.loadDiscover()
     }
+    var resolving by remember { mutableStateOf(false) }
+    DisposableEffect(query) { onDispose { if (resolving) { model.cancelEpisodeResolution(); resolving = false } } }
     DisposableEffect(Unit) { onDispose { model.stopSearch() } }
     val searching = query.trim().length >= 2
-    val rows = if (searching) state.searchShows else state.discoveryShows
+    val matches = searching && state.searchQuery == BrinkSearchPolicy.requestKey(query)
+    val rows = if (!searching) state.discoveryShows else if (matches) state.searchShows else emptyList()
+    val results = if (matches) state.searchEpisodes else emptyList()
+    var episodesOnly by rememberSaveable(query) { mutableStateOf(false) }
+    val showEpisodes = results.isNotEmpty() && (episodesOnly || rows.isEmpty())
     val focus = rememberInitialFocus()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -264,10 +279,10 @@ internal fun TvSearch(model: BrinkViewModel, state: BrinkState, query: String, o
         contentPadding = PaddingValues(horizontal = TvHorizontalMargin, vertical = BrinkSpacing.space200),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space250)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            PhoneTextField(query, { onQuery(it); model.searchRemote(it) }, Modifier.fillMaxWidth().focusRequester(focus)
+            PhoneTextField(query, { onQuery(it); model.searchRemote(it); if (it.trim().length < 2) model.loadDiscover() }, Modifier.fillMaxWidth().focusRequester(focus)
                 .onPreviewKeyEvent { event ->
                     val key = event.nativeKeyEvent
-                    if (key.action != KeyEvent.ACTION_DOWN || key.keyCode != KeyEvent.KEYCODE_DPAD_DOWN || rows.isEmpty())
+                    if (key.action != KeyEvent.ACTION_DOWN || key.keyCode != KeyEvent.KEYCODE_DPAD_DOWN)
                         return@onPreviewKeyEvent false
                     keyboard?.hide()
                     focusManager.moveFocus(FocusDirection.Down)
@@ -276,18 +291,54 @@ internal fun TvSearch(model: BrinkViewModel, state: BrinkState, query: String, o
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { model.searchRemote(query, immediate = true); keyboard?.hide() }))
         }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(BrinkSpacing.space100),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                if (!searching) {
+                    listOf("Comedy", "History", "Science", "True crime", "Business", "Sports", "Technology").forEach { topic ->
+                        TvAction(topic, { keyboard?.hide(); onQuery(topic); model.searchRemote(topic, immediate = true) })
+                    }
+                } else {
+                    TvAction("Podcasts (${rows.size})", { episodesOnly = false }, primary = !showEpisodes, enabled = rows.isNotEmpty())
+                    TvAction("Episodes (${results.size})", { episodesOnly = true }, primary = showEpisodes, enabled = results.isNotEmpty())
+                    TvAction("Clear", { onQuery(""); model.searchRemote(""); model.loadDiscover(); focus.requestFocus() })
+                }
+            }
+        }
         val error = if (searching) state.searchError else state.discoveryError
         val busy = if (searching) state.searching else state.discovering
         item(span = { GridItemSpan(maxLineSpan) }) {
             when {
+                showEpisodes -> Text(state.searchCorrection?.let { "Episodes for “$it”" } ?: "Episodes", style = MaterialTheme.typography.titleLarge)
                 busy && rows.isEmpty() -> PhoneProgress(color = MaterialTheme.colorScheme.onSurface)
-                error != null && rows.isEmpty() -> Text(stringResource(error), style = MaterialTheme.typography.bodyLarge)
+                error != null && rows.isEmpty() -> TvAction("Try again", {
+                    if (searching) model.searchRemote(query, immediate = true) else model.loadDiscover(force = true)
+                })
                 rows.isEmpty() -> Text(if (searching) "No podcasts match \"${query.trim()}\"." else "Popular podcasts appear here.",
                     style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else -> Text(if (searching) "Results" else "Popular podcasts", style = MaterialTheme.typography.titleLarge)
             }
         }
-        items(rows.take(60), key = { it.id }) { show ->
+        if (showEpisodes) items(results.size, span = { GridItemSpan(maxLineSpan) }) { index ->
+            val result = results[index]
+            TvTile(onClick = {
+                resolving = true
+                model.resolveLink(result.request) { id ->
+                    resolving = false
+                    navigate(TvRoute.EpisodeDetails(id))
+                }
+            }, modifier = Modifier.fillMaxWidth().tvRestorable("search:$query:$index"), focusedScale = 1.02f) {
+                Row(Modifier.padding(BrinkSpacing.space150), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
+                    Artwork(result.artworkUrl, Modifier.size(72.dp), decodePx = 160)
+                    Column(Modifier.weight(1f)) {
+                        Text(result.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(listOf(result.showTitle, minutes(result.durationMs / 1000)).filter(String::isNotBlank).joinToString(" · "),
+                            style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        } else items(rows.take(60), key = { it.id }) { show ->
             ShowCard(show, { model.openShow(show.id)?.let { navigate(TvRoute.Show(it)) } })
         }
     }
@@ -306,7 +357,8 @@ internal fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, na
     val colors = rememberEdgeArtworkTheme(show.artwork, show.artworkUrl).colors
     ArtworkTheme(colors) {
         val listState = rememberLazyListState()
-        val episodes = rememberBrinkShowEpisodes(show, BrinkShowFilter.Episodes, state, model, listState, firstEpisodeRow = 1, includeGroupHeaders = false)
+        var filter by rememberSaveable(show.id) { mutableStateOf(BrinkShowFilter.Episodes) }
+        val episodes = rememberBrinkShowEpisodes(show, filter, state, model, listState, firstEpisodeRow = 1, includeGroupHeaders = false)
         val index = episodes.index
         val focus = rememberInitialFocus()
         Row(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
@@ -327,7 +379,16 @@ internal fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, na
             }
             LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
                 contentPadding = PaddingValues(vertical = BrinkSpacing.space100, horizontal = BrinkSpacing.space100)) {
-                item { Text(if (episodes.total > 0) "${episodes.total} episodes" else "Episodes", style = MaterialTheme.typography.titleLarge) }
+                stickyHeader {
+                    Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                        .horizontalScroll(rememberScrollState()).padding(BrinkSpacing.space100),
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                        BrinkShowFilter.entries.forEach { choice ->
+                            TvAction(stringResource(choice.label) + if (choice == filter) " (${episodes.total})" else "",
+                                { filter = choice; listState.requestScrollToItem(0) }, primary = filter == choice)
+                        }
+                    }
+                }
                 if (index != null) items(episodes.visibleCount, key = index::idAt) { position ->
                     val episode = episodes.previewAt(position)
                     if (episode == null) Spacer(Modifier.fillMaxWidth().height(80.dp))
@@ -338,7 +399,7 @@ internal fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, na
                     episodes.loading -> item { PhoneProgress(color = MaterialTheme.colorScheme.onSurface) }
                     episodes.hasMore -> item { TvAction("Load more episodes", episodes.more) }
                     episodes.visibleCount == 0 && show.id in state.loadingShows -> item { PhoneProgress(color = MaterialTheme.colorScheme.onSurface) }
-                    episodes.visibleCount == 0 -> item { Text("No episodes yet.", style = MaterialTheme.typography.bodyLarge) }
+                    episodes.visibleCount == 0 -> item { Text("No episodes in this view.", style = MaterialTheme.typography.bodyLarge) }
                 }
             }
         }
@@ -390,7 +451,7 @@ internal fun TvEpisode(model: BrinkViewModel, state: BrinkState, route: TvRoute.
     ArtworkTheme(colors) {
         val isCurrent = state.current?.id == preview.id
         val queued = preview.id in state.queueSet
-        val linkStart = state.linkStart?.takeIf { it.first == preview.id }?.second
+        val linkStart = state.linkStart?.takeIf { it.episodeId == preview.id }?.startMs
         val focus = rememberInitialFocus(preview.id)
         Row(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space500)) {
@@ -430,6 +491,7 @@ internal fun TvEpisode(model: BrinkViewModel, state: BrinkState, route: TvRoute.
                     // One button whose label flips, so focus stays on it after the viewer queues or removes the episode.
                     if (!isCurrent || queued) TvAction(if (queued) "Remove from Up Next" else "Play next",
                         { if (queued) model.removeQueued(preview.id) else model.enqueue(preview, next = true) })
+                    if (!isCurrent && !queued) TvAction("Play last", { model.enqueue(preview) })
                     TvAction(if (preview.id in state.completed) "Mark unplayed" else "Mark played", { model.markCompleted(preview.id) })
                     val liked = preview.id in state.liked
                     TvRoundAction(if (liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, if (liked) "Liked" else "Like",

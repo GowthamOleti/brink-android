@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Επόμενη κυκλοφορία</string>
+    <string name="brink_inbox_release_time_unconfirmed">Σήμερα · η ώρα δεν έχει επιβεβαιωθεί</string>
+    <string name="brink_inbox_release_today_around">Αναμένεται περίπου: %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Συνήθως έως τις %1$s</string>
+</resources>

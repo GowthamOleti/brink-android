@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google লাইব্রেরি সিঙ্ক এই বিল্ডে অনুপলব্ধ৷</string>
+    <string name="brink_car_sync_description">আপনার পডকাস্ট, প্লেলিস্ট এবং শোনার অগ্রগতি সিঙ্ক করতে আপনার ফোনের মতো একই Google অ্যাকাউন্ট ব্যবহার করুন।</string>
+    <string name="brink_car_opml_link">একটি OPML ফাইলে HTTPS লিঙ্ক</string>
+    <string name="brink_car_section_sync">লাইব্রেরি সিঙ্ক</string>
+    <string name="brink_car_library_load_failed">আপনার লাইব্রেরি খোলা যাবে না. সেটিংস বন্ধ করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="brink_car_search_no_results">কোন পডকাস্ট \"%1$s\" এর সাথে মেলে না।</string>
+    <string name="brink_car_search_prompt">অনুসরণ করার জন্য একটি পডকাস্ট খুঁজুন।</string>
+    <string name="brink_car_refresh_episodes">পর্ব রিফ্রেশ করুন</string>
+    <string name="brink_car_library_empty">আপনি এখনও কোনো পডকাস্ট অনুসরণ করছেন না. কিছু যোগ করুন, তারপর মিডিয়া স্ক্রীন থেকে সেগুলি ব্রাউজ করুন৷</string>
+    <string name="brink_car_speed">গতি</string>
+    <string name="brink_car_trim_silence_detail">বক্তৃতায় বিরতি ছোট করে</string>
+    <string name="brink_car_volume_boost">ভলিউম বুস্ট</string>
+    <string name="brink_car_volume_boost_detail">রাস্তার কোলাহলের উপর জোরে আওয়াজ</string>
+    <string name="brink_car_show_played">খেলা পর্ব দেখান</string>
+    <string name="brink_car_show_played_detail">একটি পডকাস্ট ব্রাউজ করার সময় প্লে করা পর্বগুলি অন্তর্ভুক্ত করুন৷</string>
+    <string name="brink_car_metered_downloads">মোবাইল ডেটাতে ডাউনলোড করুন</string>
+    <string name="brink_car_metered_downloads_detail">ওয়াই-ফাইতে পর্ব ডাউনলোড বন্ধ রাখে</string>
+    <string name="brink_car_downloads_note">ডাউনলোড করা পর্বগুলি লাইব্রেরির অধীনে প্রদর্শিত হয় → ডাউনলোডগুলি মিডিয়া স্ক্রিনে এবং কোনও সংযোগ ছাড়াই চালায়৷</string>
+    <string name="brink_car_notices">নোটিশ</string>
+    <string name="brink_car_library_notices">%1$s নোটিশ</string>
+    <string name="brink_car_document_load_failed">এই নথি লোড করা যাবে না.</string>
+    <string name="brink_car_about_version">গাড়ির জন্য পাড় %1$s</string>
+    <string name="brink_car_about_guest">অতিথি হিসাবে শুনুন বা লাইব্রেরি সিঙ্কে আপনার Google অ্যাকাউন্ট সংযুক্ত করুন৷</string>
+    <string name="brink_car_open_source_licences">ওপেন সোর্স লাইসেন্স</string>
+</resources>

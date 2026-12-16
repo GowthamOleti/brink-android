@@ -31,6 +31,8 @@ class MainActivity : ComponentActivity() {
     private val desktopShortcuts = BrinkDesktopShortcuts()
     private var pendingLaunch by mutableStateOf<BrinkShortcutRequest?>(null)
     private var pendingImport by mutableStateOf<android.net.Uri?>(null)
+    /** An opened "Share shows" link (trybrink.app/list#…); the list lives in the link itself. */
+    private var pendingShowList by mutableStateOf<String?>(null)
     private var pictureInPicture by mutableStateOf(false)
     private val model: BrinkViewModel by viewModels()
     private val appleAccess: BrinkAppleAccessViewModel by viewModels()
@@ -46,7 +48,10 @@ class MainActivity : ComponentActivity() {
             val ratio = (window.width.toFloat() / window.height).coerceIn(.42f, 2.38f)
             setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
         }
-        if (Build.VERSION.SDK_INT >= 31) setAutoEnterEnabled(window.eligible)
+        if (window.eligible) {
+            model.videoBounds()?.let { setSourceRectHint(it) }
+            if (Build.VERSION.SDK_INT >= 31) setAutoEnterEnabled(true)
+        }
     }.build()
     override fun attachBaseContext(newBase: android.content.Context) { super.attachBaseContext(BrinkAppLanguages.wrap(newBase)) }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +62,8 @@ class MainActivity : ComponentActivity() {
             else BrinkLaunchRequestState.restore(savedInstanceState)
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
+        pendingShowList = if (savedInstanceState == null) BrinkIncomingShowLists.parse(intent)
+            else savedInstanceState.getString("brink.pendingShowList")?.takeIf(BrinkShowListLink::isShowListLink)
         handleAppleSignInReturn(intent)
         enableEdgeToEdge()
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
@@ -84,6 +91,9 @@ class MainActivity : ComponentActivity() {
                 }
                 pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
                     BrinkIncomingPodcastList(uri, state, model) { pendingImport = null }
+                } }
+                pendingShowList?.let { link -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
+                    BrinkSharedShowListSheet(link, state, model) { pendingShowList = null }
                 } }
             }
             }
@@ -119,6 +129,7 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         pendingLaunch = parseLaunch(intent)
         pendingImport = BrinkIncomingPodcastLists.parse(intent)
+        BrinkIncomingShowLists.parse(intent)?.let { pendingShowList = it }
         handleAppleSignInReturn(intent)
     }
     private fun handleAppleSignInReturn(intent: Intent) {
@@ -127,7 +138,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun parseLaunch(intent: Intent): BrinkShortcutRequest? = BrinkExternalLaunchIntents.parse(intent)
+    private fun parseLaunch(intent: Intent): BrinkShortcutRequest? = BrinkExternalLaunchIntents.parse(intent)?.also {
+        if (intent.action == BrinkLauncherShortcuts.ACTION && it.target == BrinkShortcutTarget.Resume) {
+            BrinkLauncherShortcuts.reportResume(this)
+        }
+    }
         ?: if (Build.VERSION.SDK_INT >= 37) BrinkEpisodeHandoff.parse(intent) else null
 
     @androidx.annotation.RequiresApi(37)
@@ -169,6 +184,7 @@ class MainActivity : ComponentActivity() {
     }
     override fun onSaveInstanceState(outState: Bundle) {
         pendingImport?.let { outState.putString("brink.pendingOpml", it.toString()) }
+        pendingShowList?.let { outState.putString("brink.pendingShowList", it) }
         BrinkLaunchRequestState.save(this, outState, pendingLaunch)
         super.onSaveInstanceState(outState)
     }

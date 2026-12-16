@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Бұл жинақта Google кітапханасын синхрондау мүмкін емес.</string>
+    <string name="brink_car_sync_description">Подкасттарды, ойнату тізімдерін және тыңдау барысын синхрондау үшін телефондағыдай Google есептік жазбасын пайдаланыңыз.</string>
+    <string name="brink_car_opml_link">OPML файлына HTTPS сілтемесі</string>
+    <string name="brink_car_section_sync">Кітапхананы синхрондау</string>
+    <string name="brink_car_library_load_failed">Кітапханаңызды ашу мүмкін болмады. Параметрлерді жауып, әрекетті қайталаңыз.</string>
+    <string name="brink_car_search_no_results">\"%1$s\" белгісіне сәйкес подкаст жоқ.</string>
+    <string name="brink_car_search_prompt">Жазылатын подкастты іздеңіз.</string>
+    <string name="brink_car_refresh_episodes">Эпизодтарды жаңарту</string>
+    <string name="brink_car_library_empty">Сіз әлі ешқандай подкастқа жазылмайсыз. Кейбірін қосыңыз, содан кейін оларды медиа экранынан шолыңыз.</string>
+    <string name="brink_car_speed">Жылдамдық</string>
+    <string name="brink_car_trim_silence_detail">Сөйлеудегі үзілістерді қысқартады</string>
+    <string name="brink_car_volume_boost">Дыбыс деңгейін арттыру</string>
+    <string name="brink_car_volume_boost_detail">Жолдың шуынан қаттырақ дауыстар</string>
+    <string name="brink_car_show_played">Ойнатылған эпизодтарды көрсету</string>
+    <string name="brink_car_show_played_detail">Подкастты шолу кезінде ойнатылған эпизодтарды қосыңыз</string>
+    <string name="brink_car_metered_downloads">Мобильді деректерге жүктеп алыңыз</string>
+    <string name="brink_car_metered_downloads_detail">«Өшірулі» эпизодты Wi-Fi желісіне жүктеп алуды сақтайды</string>
+    <string name="brink_car_downloads_note">Жүктелген эпизодтар медиа экранында Кітапхана → Жүктеулер астында пайда болады және қосылымсыз ойнатылады.</string>
+    <string name="brink_car_notices">Ескертулер</string>
+    <string name="brink_car_library_notices">%1$s ескертулер</string>
+    <string name="brink_car_document_load_failed">Бұл құжатты жүктеу мүмкін емес.</string>
+    <string name="brink_car_about_version">Brink for cars %1$s</string>
+    <string name="brink_car_about_guest">Қонақ ретінде тыңдаңыз немесе Google есептік жазбаңызды Кітапхана синхрондауға қосыңыз.</string>
+    <string name="brink_car_open_source_licences">Ашық бастапқы лицензиялар</string>
+</resources>

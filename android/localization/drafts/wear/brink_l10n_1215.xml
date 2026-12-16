@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tile and complication picker label. -->
+    <string name="brink_watch_tile_label">Brink saved episodes</string>
+
+    <!-- Home and Up Next. -->
+    <string name="brink_watch_on_this_watch">On this watch</string>
+    <string name="brink_watch_playing_on_watch">Playing on watch</string>
+    <string name="brink_watch_paused_on_watch">Paused on watch</string>
+    <string name="brink_watch_phone">Phone</string>
+    <string name="brink_watch_up_next">Up Next</string>
+    <plurals name="brink_watch_episode_count">
+        <item quantity="one">%1$d episode</item>
+        <item quantity="other">%1$d episodes</item>
+    </plurals>
+    <string name="brink_watch_up_next_empty">Up Next on your phone is empty</string>
+    <string name="brink_watch_full">Watch is full</string>
+    <string name="brink_watch_copy_phone_download">Copy phone download</string>
+    <plurals name="brink_watch_more_on_phone">
+        <item quantity="one">+%1$d more on your phone</item>
+        <item quantity="other">+%1$d more on your phone</item>
+    </plurals>
+    <string name="brink_watch_downloads_empty">Save episodes from Up Next to listen without your phone. Connect Bluetooth headphones to play.</string>
+
+    <!-- Position sync between watch and phone. -->
+    <string name="brink_watch_sync_conflict">This episode changed on both devices. Choose the position to keep.</string>
+    <string name="brink_watch_keep_watch_position">Keep watch position</string>
+    <string name="brink_watch_use_phone_position">Use phone position</string>
+    <string name="brink_watch_sync_busy">Sync will continue after phone playback pauses.</string>
+    <string name="brink_watch_sync_missing">This episode is no longer in the phone library. Your watch copy is kept.</string>
+
+    <!-- Phone connection and phone playback state. -->
+    <string name="brink_watch_open_on_phone">Open Brink on your phone</string>
+    <string name="brink_watch_phase_empty">Nothing playing</string>
+    <string name="brink_watch_phase_paused">Paused on phone</string>
+    <string name="brink_watch_phase_playing">Playing on phone</string>
+    <string name="brink_watch_phase_buffering">Loading on phone…</string>
+    <string name="brink_watch_phase_error">Playback stopped</string>
+    <string name="brink_watch_phase_restoring">Phone is restoring</string>
+    <string name="brink_watch_phone_no_reply">The phone didn’t reply. Try again.</string>
+    <string name="brink_watch_phone_browse_unavailable">Connect to a phone running the latest Brink and try again.</string>
+    <string name="brink_watch_phone_unreachable">The phone couldn’t be reached.</string>
+    <string name="brink_watch_handoff_failed">Couldn’t continue on phone. Resume on watch to keep listening.</string>
+
+    <!-- Episode status lines. -->
+    <!-- Joins two short status parts, e.g. "Ready · 30 min". -->
+    <string name="brink_watch_detail_pair">%1$s · %2$s</string>
+    <string name="brink_watch_played">Played</string>
+    <!-- %1$s is the playback position, e.g. "2:00 in". -->
+    <string name="brink_watch_position_in">%1$s in</string>
+    <string name="brink_watch_ready">Ready</string>
+    <!-- %1$s is a formatted percentage, e.g. "50%". -->
+    <string name="brink_watch_saving_percent">Saving %1$s</string>
+    <string name="brink_watch_saving">Saving…</string>
+    <string name="brink_watch_waiting_to_save">Waiting to save</string>
+    <string name="brink_watch_could_not_save">Couldn’t save</string>
+    <string name="brink_watch_phone_only">Phone only</string>
+    <string name="brink_watch_tap_to_save">Tap to save</string>
+
+    <!-- Phone library browsing. -->
+    <string name="brink_watch_no_episodes_page">No episodes on this page</string>
+    <string name="brink_watch_browse_empty">No episodes found</string>
+    <string name="brink_watch_available_on_phone">Available on phone</string>
+    <string name="brink_watch_storage_limit">Watch storage limit reached</string>
+    <string name="brink_watch_save_to_watch">Save to watch</string>
+
+    <!-- Why a download to the watch stopped. -->
+    <string name="brink_watch_failure_too_large">Too large for the watch</string>
+    <string name="brink_watch_failure_no_space">Not enough space on the watch</string>
+    <string name="brink_watch_failure_stream_only">This episode is only available to stream on your phone</string>
+    <string name="brink_watch_failure_phone_reconnect">Reconnect your phone to resume the copy</string>
+    <string name="brink_watch_failure_phone_download_first">Keep the phone connected and download this episode on the phone first</string>
+    <string name="brink_watch_failure_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="brink_watch_failure_needs_wifi">Connect your watch to Wi-Fi and retry</string>
+    <string name="brink_watch_failure_connection_lost">Connection lost</string>
+    <string name="brink_watch_failure_file">Couldn’t save the file</string>
+    <string name="brink_watch_failure_unexpected_partial">The server sent an unexpected partial response</string>
+    <string name="brink_watch_failure_part_mismatch">The saved part no longer matches the file</string>
+    <!-- %1$d is an HTTP status code, e.g. 404. -->
+    <string name="brink_watch_failure_server">The server returned error %1$d</string>
+    <string name="brink_watch_failure_ended_early">Download ended early</string>
+    <string name="brink_watch_failure_wrong_episode">The phone returned the wrong episode</string>
+    <string name="brink_watch_failure_phone_copy_changed">The phone copy changed or disconnected. Retry to resume.</string>
+    <string name="brink_watch_failure_phone_copy_unverified">The phone copy couldn’t be verified</string>
+    <string name="brink_watch_failure_verification">Copy verification failed. Retry to copy it again.</string>
+
+    <!-- Tile and complication. -->
+    <plurals name="brink_watch_tile_saved">
+        <item quantity="one">%1$d saved on watch</item>
+        <item quantity="other">%1$d saved on watch</item>
+    </plurals>
+    <string name="brink_watch_tile_empty">Open Brink to save episodes</string>
+    <plurals name="brink_watch_tile_open_description">
+        <item quantity="one">Open %1$d saved episode on watch</item>
+        <item quantity="other">Open %1$d saved episodes on watch</item>
+    </plurals>
+    <!-- Tile edge button. -->
+    <string name="brink_watch_tile_open">Open</string>
+    <plurals name="brink_watch_complication_description">
+        <item quantity="one">%1$d episode saved on watch. Open Brink.</item>
+        <item quantity="other">%1$d episodes saved on watch. Open Brink.</item>
+    </plurals>
+    <!-- Short complication title under the saved-episode count. Keep it very short. -->
+    <string name="brink_watch_complication_title">saved</string>
+    <plurals name="brink_watch_complication_long">
+        <item quantity="one">%1$d episode saved on watch</item>
+        <item quantity="other">%1$d episodes saved on watch</item>
+    </plurals>
+</resources>

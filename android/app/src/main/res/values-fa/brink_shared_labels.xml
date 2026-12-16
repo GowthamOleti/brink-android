@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">هشدارهای قسمت جدید</string>
+    <string name="brink_p15_au_alerts">هشدارهای قسمت جدید</string>
+    <string name="brink_p15_au_links_title">محدودیت قسمت‌ها و پیوندها</string>
+    <string name="brink_p15_au_bedtime_not_now">الان نه</string>
+    <string name="brink_p15_au_folder_restore">بازیابی کنید</string>
+    <string name="brink_p15_ex_walk_1_title">به Brink خوش آمدید</string>
+    <string name="brink_p15_ex_walk_3_title">فصل ها</string>
+    <string name="brink_p15_ex_walk_next">بعدی</string>
+    <string name="brink_p15_ex_walk_done">شروع به گوش دادن کنید</string>
+    <string name="brink_p15_ex_walk_skip">رد شدن</string>
+    <string name="brink_p15_ex_walk_page">صفحهٔ %1$d از %2$d</string>
+    <string name="brink_p15_ex_tap_details">جزئیات اپیزود</string>
+    <string name="brink_p15_ex_tap_play">پخش</string>
+    <string name="brink_p15_ex_tap_download">دانلود کنید</string>
+    <string name="brink_p15_ex_compact">کارت‌های فشردهٔ قسمت</string>
+    <string name="brink_p15_ex_preview">پیش نمایش</string>
+    <string name="brink_p15_ex_whats_new_unread">جدید</string>
+    <string name="brink_p15_ex_topic_home">صفحه اصلی</string>
+    <string name="brink_p15_ex_topic_up_next">صف پخش</string>
+    <string name="brink_p15_ex_topic_library">کتابخانه</string>
+    <string name="brink_p15_ex_search_settings">تنظیمات</string>
+    <string name="brink_p15_un_expanded">بازشده</string>
+    <string name="brink_p15_un_collapsed">جمع‌شده</string>
+    <string name="brink_p15_un_like">پسندیدن</string>
+    <string name="brink_settings_reminders">یادآوری گوش دادن</string>
+</resources>

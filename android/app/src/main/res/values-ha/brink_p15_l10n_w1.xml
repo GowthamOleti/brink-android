@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Farawa</string>
+    <string name="brink_p15_open_brink_to">Buɗe Brink a</string>
+    <string name="brink_p15_open_brink_to_help">Zaɓi shafin farko da za ka gani idan Brink ta buɗe.</string>
+    <string name="brink_p15_page_inbox">Akwati mai shiga</string>
+    <string name="brink_p15_page_library">Laburare</string>
+    <string name="brink_p15_page_search">Bincika</string>
+    <string name="brink_p15_inbox_search">Bincika sababbin shirye-shirye</string>
+    <string name="brink_p15_inbox_no_matches">Babu abin da ya dace</string>
+    <string name="brink_p15_inbox_no_matches_body">Gwada wani take, podcast, ko jumla daga bayanin shiri.</string>
+    <string name="brink_p15_inbox_caught_up">Ka gama komai</string>
+    <string name="brink_p15_inbox_caught_up_body">Shirye-shiryen da ka saka a layi, ka gama ko ka ajiye a taska suna barin Akwati mai shiga. Duba Jerin Na Gaba, Tarihin sauraro ko Taska.</string>
+    <string name="brink_p15_inbox_check_new">Duba sababbin shirye-shirye</string>
+    <string name="brink_p15_inbox_heading_tip">Taɓa kanun labari don naɗe ko buɗe shirye-shiryensa.</string>
+    <string name="brink_p15_pill_show_first">Mayar zuwa farko</string>
+    <string name="brink_p15_pill_open_here">Fara Akwati mai shiga da wannan matattara</string>
+    <string name="brink_p15_pill_hide">Ɓoye matattara</string>
+    <string name="brink_p15_group_collapsed">An naɗe</string>
+    <string name="brink_p15_group_expanded">An buɗe</string>
+    <string name="brink_p15_group_by_genre">Bisa nau\'i</string>
+    <string name="brink_p15_group_other">Sauran</string>
+    <string name="brink_p15_episodes_per_show">Shirye-shirye a kowane podcast</string>
+    <string name="brink_p15_home_layout">Tsarin Gida</string>
+    <string name="brink_p15_home_standard">Na yau da kullum</string>
+    <string name="brink_p15_home_simple">Mai sauƙi</string>
+    <string name="brink_p15_home_standard_help">Fara da carousel da sassan Gida da ka zaɓa.</string>
+    <string name="brink_p15_home_simple_help">Fara da Ci gaba da Sauraro da Akwati mai shiga naka.</string>
+    <string name="brink_p15_home_simple_inbox_help">Buɗe kai tsaye zuwa Akwati mai shiga naka.</string>
+    <string name="brink_p15_expected_card">Fitowar da ake tsammani</string>
+    <string name="brink_p15_expected_card_help">Katin da ke nuna podcasts da ake tsammanin fitowarsu yau. Cikakken jadawalin yana nan a menu na Akwati mai shiga.</string>
+    <string name="brink_p15_carousel_source">Nuna a carousel</string>
+    <string name="brink_p15_carousel_cards">Katuna</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">Kati %d</item>
+        <item quantity="other">Katuna %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Sababbin shirye-shirye</string>
+    <string name="brink_p15_carousel_starred">Daga podcasts ɗinka masu tauraro</string>
+    <string name="brink_p15_carousel_new_help">Duk sabon abu daga podcasts da kake bi.</string>
+    <string name="brink_p15_carousel_up_next_help">Shirye-shiryen da ka saka a layi, bisa tsarin kunnawa.</string>
+    <string name="brink_p15_carousel_starred_help">Sababbin shirye-shirye daga podcasts da ka fi saurara.</string>
+    <string name="brink_p15_carousel_empty_new">Babu sabon abu a yanzu</string>
+    <string name="brink_p15_carousel_empty_new_body">Bi podcast kuma sababbin shirye-shiryensa za su bayyana a nan, a shirye don kunnawa.</string>
+    <string name="brink_p15_carousel_empty_up_next">Babu abin da ke a layi tukuna</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Ƙara shiri a layinka kuma zai jeru a nan.</string>
+    <string name="brink_p15_carousel_empty_starred">Babu waɗanda ka fi so tukuna</string>
+    <string name="brink_p15_carousel_empty_starred_body">Saurari podcast na ɗan lokaci kuma sababbin shirye-shiryensa za su jagoranci wannan carousel.</string>
+    <string name="brink_p15_carousel_show_new">Nuna sababbin shirye-shirye</string>
+    <string name="brink_p15_auto_added_up_next">An ƙara kai tsaye zuwa Jerin Na Gaba</string>
+    <string name="brink_p15_releases_stale">Fitowar na iya zama tsofaffi</string>
+    <string name="brink_p15_releases_stale_body">An sabunta na ƙarshe %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Cikakken zamewa hagu</string>
+    <string name="brink_p15_show_limits">Iyakokin podcast</string>
+    <string name="brink_p15_show_limits_help">Ba podcast adadin shirye-shiryensa na kowace rana.</string>
+    <string name="brink_p15_search_followed_shows">Bincika podcasts da kake bi</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">Podcast %d yana da iyakarsa</item>
+        <item quantity="other">Podcasts %d suna da iyakarsu</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Cikakken zamewa yana aiwatar da aikin da ke can ƙarshe. Zamewa dama yana saka shirin a layi; zamewa hagu yana ajiye shi a taska ko yi masa alama an saurara.</string>
+    <string name="brink_p15_your_schedule">Jadawalinka</string>
+    <string name="brink_p15_good_morning">Barka da safiya</string>
+    <string name="brink_p15_good_afternoon">Barka da rana</string>
+    <string name="brink_p15_good_evening">Barka da yamma</string>
+    <string name="brink_p15_tomorrow">Gobe</string>
+    <string name="brink_p15_next_hour">awa mai zuwa</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">awa %d mai zuwa</item>
+        <item quantity="other">awanni %d masu zuwa</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Kana da shiri %1$d da zai fito yau — %2$d ya riga ya fito kuma ana tsammanin %3$d a cikin %4$s.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da za su fito yau — %2$d sun riga sun fito kuma ana tsammanin %3$d a cikin %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Kana da shiri %1$d da zai fito yau — %2$d ya riga ya fito kuma har yanzu ana tsammanin %3$d.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da za su fito yau — %2$d sun riga sun fito kuma har yanzu ana tsammanin %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani yau — bai fito ba tukuna, ana tsammaninsa a cikin %2$s.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani yau — babu wanda ya fito tukuna, ana tsammanin duka a cikin %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani yau — bai fito ba tukuna.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani yau — babu wanda ya fito tukuna.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Shirinka %1$d da ake tsammani yau ya riga ya fito.</item>
+        <item quantity="other">Duka shirye-shirye %1$d da ake tsammani yau sun riga sun fito.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani gobe, wajen %2$s.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani gobe, farawa wajen %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani gobe.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani gobe.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani ranar %2$s, wajen %3$s.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani ranar %2$s, farawa wajen %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Kana da shiri %1$d da ake tsammani ranar %2$s.</item>
+        <item quantity="other">Kana da shirye-shirye %1$d da ake tsammani ranar %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Yanzu · %1$s</string>
+    <string name="brink_p15_delayed">An jinkirta</string>
+    <string name="brink_p15_new_daily">Sababbin shirye-shirye kowace rana</string>
+    <string name="brink_p15_usually_drops">Yawanci yana fitowa ranar %1$s</string>
+    <string name="brink_p15_surprise_drop">Fitowar ba-zata</string>
+    <string name="brink_p15_back_after">Ya dawo bayan %1$s</string>
+    <string name="brink_p15_span_pair">%1$s da %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">kwana %d</item>
+        <item quantity="other">kwanaki %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">wata %d</item>
+        <item quantity="other">watanni %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">shekara %d</item>
+        <item quantity="other">shekaru %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Babu abin da ake tsammani</string>
+    <string name="brink_p15_nothing_expected_on">Babu podcast da kake bi da yawanci yake fitowa ranar %1$s.</string>
+    <string name="brink_p15_cadence_daily">Kowace rana</string>
+    <string name="brink_p15_cadence_every">Kowace ranar %1$s</string>
+    <string name="brink_p15_cadence_weekly">Kowane mako</string>
+    <string name="brink_p15_cadence_biweekly">Kowane mako biyu</string>
+    <string name="brink_p15_cadence_monthly">Kowane wata</string>
+    <string name="brink_p15_cadence_occasional">Lokaci-lokaci</string>
+    <string name="brink_p15_mark_as_played">Yi alama an saurara</string>
+    <string name="brink_p15_mark_at_the_end">A ƙarshe</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Saura minti %d</item>
+        <item quantity="other">Saura minti %d</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Kammala idan saura minti %d, don kada rufewar shiri ta bar shi ba a gama ba. Dakatarwa ba ta ƙirguwa. Ƙasa da minti 10, sauraron 90%% yana ƙirguwa.</item>
+        <item quantity="other">Kammala idan saura mintuna %d, don kada rufewar shiri ta bar shi ba a gama ba. Dakatarwa ba ta ƙirguwa. Ƙasa da minti 10, sauraron 90%% yana ƙirguwa.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Kammala a can ƙarshe kawai.</string>
+    <string name="brink_p15_rewind_on_resume">Koma baya idan an ci gaba</string>
+    <string name="brink_p15_rewind_on_resume_help">Sake kunna ɗan sauti bayan ka daɗe ba ka nan, don ka tuna mahallin.</string>
+    <string name="brink_p15_rewind_amounts_footer">Yawan abin da za a sake kunnawa ya dogara da tsawon lokacin da ka dakata.</string>
+    <string name="brink_p15_rewind_right_away">Nan take</string>
+    <string name="brink_p15_rewind_after_30_minutes">Bayan minti 30</string>
+    <string name="brink_p15_rewind_more_than_a_day">Fiye da awa 24</string>
+    <string name="brink_p15_rewind_none">Babu</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">daƙiƙa %d</item>
+        <item quantity="other">daƙiƙoƙi %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">minti %d</item>
+        <item quantity="other">mintuna %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Nuna cikakken mai kunnawa idan ka fara sabon shiri a Brink.</string>
+    <string name="brink_p15_bookmarks">Alamomi</string>
+    <string name="brink_p15_one_tap_bookmark">Alama da taɓawa ɗaya</string>
+    <string name="brink_p15_one_tap_bookmark_help">Ajiye alama nan take idan ka taɓa Alama a mai kunnawa. Taɓa ka riƙe maɓallin don ƙara bayani.</string>
+    <string name="brink_p15_bookmark_chime">Ƙarar alama</string>
+    <string name="brink_p15_bookmark_chime_help">Kunna gajeriyar ƙara duk lokacin da aka ajiye alama.</string>
+    <string name="brink_p15_bookmark_saved">An ajiye alama</string>
+    <string name="brink_p15_bookmark_with_note">Ƙara alama tare da bayani</string>
+    <string name="brink_p15_download_upcoming">Zazzage shirye-shirye masu zuwa</string>
+    <string name="brink_p15_no_upcoming_downloads">Babu shirye-shirye masu zuwa da ke buƙatar zazzagewa.</string>
+    <string name="brink_p15_mark_up_next_played">Yi wa Jerin Na Gaba alama an saurara</string>
+    <string name="brink_p15_mark_up_next_played_title">Yi wa Jerin Na Gaba alama an saurara?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Shiri %d da ke jira za a yi masa alama an saurara kuma zai bar Jerin Na Gaba. Za ka iya maido da tsarin daga Tarihin Jerin Na Gaba.</item>
+        <item quantity="other">Shirye-shirye %d da ke jira za a yi musu alama an saurara kuma za su bar Jerin Na Gaba. Za ka iya maido da tsarin daga Tarihin Jerin Na Gaba.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Yi wa duka alama an saurara</string>
+    <string name="brink_p15_queue_at_speed">%1$s · a %2$s</string>
+    <string name="brink_p15_history_search">Bincika shirye-shirye da podcasts</string>
+    <string name="brink_p15_history_all">Duka</string>
+    <string name="brink_p15_history_in_progress">Ana kan sauraro</string>
+    <string name="brink_p15_history_played">An saurara</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Tsara</string>
+    <string name="brink_p15_history_sort_recent">Na kwanan nan da farko</string>
+    <string name="brink_p15_history_sort_oldest">Mafi tsufa da farko</string>
+    <string name="brink_p15_history_sort_show">Sunan podcast</string>
+    <string name="brink_p15_history_sort_length">Tsawon shiri</string>
+    <string name="brink_p15_history_this_week">A farkon wannan makon</string>
+    <string name="brink_p15_history_this_month">Wannan watan</string>
+    <string name="brink_p15_history_percent_listened">An saurari %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Babu shirye-shiryen da ake kan saurara</string>
+    <string name="brink_p15_history_none_played">Babu shirye-shiryen da aka saurara</string>
+    <string name="brink_p15_history_show_all">Nuna duka</string>
+    <string name="brink_p15_history_remove_selected">Cire daga tarihi</string>
+    <string name="brink_p15_history_remove_detail">Wuraren da aka ajiye, alamomin an saurara da ƙididdigar sauraro za su kasance.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Cire shiri %d daga tarihi?</item>
+        <item quantity="other">Cire shirye-shirye %d daga tarihi?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Cire shiri %d</item>
+        <item quantity="other">Cire shirye-shirye %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ayyukan kwanan nan</string>
+    <string name="brink_p15_stats_share">Raba ƙididdiga</string>
+    <string name="brink_p15_privacy_permissions">Izinin Brink a saitunan Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Sanarwa, adana da sauran damar shiga</string>
+    <string name="brink_p15_privacy_how_title">Yadda Brink ke sarrafa bayanai</string>
+    <string name="brink_p15_privacy_no_tracking">Babu bin diddigi tsakanin manhajoji</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ba ta bin diddiginka a manhajoji ko shafukan yanar gizo na wasu kamfanoni.</string>
+</resources>

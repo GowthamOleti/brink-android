@@ -38,6 +38,15 @@ internal object BrinkDownloadPlaylistCandidates {
         if (!key.startsWith("smart:")) return Page(emptyList(), 0)
         val collections = BrinkCollectionsStore(context).snapshot()
         val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return Page(emptyList(), 0)
+        playlist.rules.resultLimit?.let { limit ->
+            val rules = ruleContext(context, null, collections, downloads)
+            val ranked = BrinkSmartPlaylistEngine.evaluate(BrinkCatalogStore.browsePreviews(context), playlist.rules, rules, limit)
+            val start = offset.takeIf { it in ranked.episodes.indices } ?: 0
+            val eligible = ranked.episodes.asSequence().drop(start).withIndex()
+                .filter { (_, episode) -> episode.id !in downloads && episode.id !in rules.archived }.take(10).toList()
+            val next = if (eligible.size < 10) 0 else (start + eligible.last().index + 1).takeIf { it < ranked.episodes.size } ?: 0
+            return Page(eligible.map { it.value }, next)
+        }
         val page = BrinkCatalogStore.previewPage(context, offset, 128)
         val contextRules = ruleContext(context, page.episodes.mapTo(HashSet()) { it.id }, collections, downloads)
         val matched = BrinkSmartPlaylistEngine.evaluate(page.episodes.asSequence().filter { it.id !in downloads && !BrinkArchiveStore(context).isArchived(it.id) }, playlist.rules, contextRules, 10).episodes
@@ -90,7 +99,14 @@ internal object BrinkDownloadPlaylistCandidates {
         val collections = BrinkCollectionsStore(context).snapshot()
         val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return false
         val episode = BrinkCatalogStore.preview(context, episodeId) ?: return false
-        val download = BrinkDownloads(context).lookup(episodeId)
+        val downloads = BrinkDownloads(context)
+        if (playlist.rules.resultLimit != null) {
+            val rules = ruleContext(context, null, collections, downloads.snapshot())
+            return BrinkSmartPlaylistEngine.contains(episode, playlist.rules, rules) { shows ->
+                shows.asSequence().flatMap { BrinkCatalogStore.browsePreviews(context, it) }
+            }
+        }
+        val download = downloads.lookup(episodeId)
         val rules = ruleContext(context, setOf(episodeId), collections, if (download == null) emptyMap() else mapOf(episodeId to download))
         return BrinkSmartPlaylistEngine.evaluate(sequenceOf(episode), playlist.rules, rules, 1).episodes.isNotEmpty()
     }
@@ -105,7 +121,8 @@ internal object BrinkDownloadPlaylistCandidates {
             progress.getStringSet("completed", emptySet()).orEmpty(), inProgress,
             downloads.filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys,
             native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(),
-            pageIds?.asSequence()?.filter { BrinkArchiveStore(context).isArchived(it) }?.toSet() ?: BrinkArchiveStore(context).snapshot())
+            pageIds?.asSequence()?.filter { BrinkArchiveStore(context).isArchived(it) }?.toSet() ?: BrinkArchiveStore(context).snapshot(),
+            BrinkPlaylistGenres.fromCatalog(context))
     }
 
 }

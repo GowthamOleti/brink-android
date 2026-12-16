@@ -1,0 +1,7 @@
+<resources>
+    <string name="brink_choose_passage">Choose transcript passage</string>
+    <string name="brink_use_passage">Use selection</string>
+    <string name="brink_passage_missing">No timed transcript is saved near this bookmark. Open the episode transcript first, or enter the quote manually.</string>
+    <string name="brink_metered_paused">Playback paused on metered data</string>
+    <string name="brink_play_linked_clip">Play clip · %1$s–%2$s</string>
+</resources>

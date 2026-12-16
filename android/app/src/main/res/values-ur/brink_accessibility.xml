@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ایکسیسبیلٹی</string>
+    <string name="brink_a11y_high_contrast">تضاد میں اضافہ کریں۔</string>
+    <string name="brink_a11y_high_contrast_help">متن اور بارڈرز کو واضح کریں۔ ٹرانسکرپٹس کے لیے زیادہ سے زیادہ کنٹراسٹ استعمال کریں۔</string>
+    <string name="brink_a11y_bold_text">متن کو فونٹ کریں</string>
+    <string name="brink_a11y_bold_text_help">عنوانات، لیبلز اور متن کے لیے موٹے حروف کا استعمال کریں۔</string>
+    <string name="brink_a11y_manual_transcript">ٹرانسکرپٹس کو دستی طور پر اسکرول کریں۔</string>
+    <string name="brink_a11y_manual_transcript_help">سننے کے دوران اپنی جگہ برقرار رکھیں۔ دوبارہ خودکار اسکرولنگ کے لیے \'پلے بیک کی پیروی کریں۔\' منتخب کریں۔</string>
+    <string name="brink_a11y_extended_undo">کالعدم کرنے کے لیے مزید وقت</string>
+    <string name="brink_a11y_extended_undo_help">واپس کا آپشن کم از کم 30 سیکنڈ کے لیے دستیاب رکھیں۔</string>
+    <string name="brink_a11y_system">Android ایکسیسبیلٹی کی سیٹنگز</string>
+    <string name="brink_a11y_system_help">ٹیکسٹ سائز، میگنیفیکیشن، اسکرین ریڈرز اور دیگر سیٹنگز کو ایڈجسٹ کریں۔</string>
+    <string name="brink_a11y_time">%1$s از %2$s</string>
+</resources>

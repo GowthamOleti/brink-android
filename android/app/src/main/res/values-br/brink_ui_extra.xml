@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Diellaouit pep rann lennet e katalog enrollet %1$s. Dilemet e vo ar c\'hopioù ezlinenn hag an enankadoù e gortoz er roll. Miret e vo ar rann red, ar re blijet, ar sinedoù hag istor ar selaouiñ.</string>
     <string name="brink_ui_archive_selected_d70bea">Diellaouiñ ar re diuzet</string>
     <string name="brink_ui_archived_eddc81">Diellaouet</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pa vez tizhet ar bonn, e c\'hall \"Lenn da heul\" erlec\'hiañ un enankad \"Lenn diwezhatoc\'h\" eus an hevelep freskadur. Ar rannoù zo dija e War-lerc\'h a chomo er roll.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pa vez tizhet ar vevenn e c\'hall Lenn da heul erlec\'hiañ un embannadur Lenn e fin eus an hevelep freskadur. Ar pennadoù zo e War-lerc\'h dija a chom er roll.</string>
     <string name="brink_ui_audio_and_video_0b7345">Son ha video</string>
     <string name="brink_ui_audio_only_bdba76">Son hepken</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Distaolet eo ar pellgargadennoù emgefre e Arventennoù → Pellgargadennoù; lugit anezho evit ma oberio.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">N\'eo ket hegerz arventennoù ar roll emgefre keit ha ma vez kargañ pe assavet al levraoueg.</string>
     <string name="brink_ui_available_offline_3e5798">Hegerz ezlinenn</string>
-    <string name="brink_ui_best_day_16161d">An devezh gwellañ %1$s</string>
     <string name="brink_ui_black_b406fb">Du</string>
     <string name="brink_ui_bookmark_441da1">Sined</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Sinedañ al lec\'h red</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Sevenadur ha arz</string>
     <string name="brink_ui_current_folder_5aeab2">An teuliad red</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cheñch tizh al lenn</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Selaouiñ pemdez en 30 devezh diwezhañ</string>
     <string name="brink_ui_dark_ae1ef0">Teñval</string>
     <string name="brink_ui_date_followed_462d1d">Deiziad ar heuliañ</string>
     <string name="brink_ui_days_listened_817604">Devezhioù selaouet</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Abadennoù kuzhet</string>
     <string name="brink_ui_hide_transcript_53025e">Kuzhat an treuzskrivadur</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideoù ha atersadennoù</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s en holl</string>
     <string name="brink_ui_in_up_next_102205">E War-lerc\'h</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">E War-lerc\'h. Lemel diouzh War-lerc\'h</string>
-    <string name="brink_ui_inactive_episodes_010081">Rannoù didalvoudus</string>
     <string name="brink_ui_inbox_options_2cfaa5">Dibaboù ar poest degemer</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Eno emañ an holl abadennoù heuliet</string>
     <string name="brink_ui_intro_and_outro_32444e">Digoradur ha serradur</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Ehanet eo al lenn · stokit war lenn evit klask adarre</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Ar rannoù lennet a zo e echu.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Ar rannoù lennet a zo e echu, ar re ziellaouet e diellaouet.</string>
-    <string name="brink_ui_played_episodes_fcf595">Rannoù lennet</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Lenner ha lenner bihan</string>
     <string name="brink_ui_playing_298c39">O lenn</string>
     <string name="brink_ui_playing_now_885700">O lenn bremañ</string>
@@ -361,13 +356,6 @@
         <item quantity="many">A-raok pennad 1 · %1$d pennad</item>
         <item quantity="other">A-raok pennad 1 · %1$d pennad</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d devezh selaouet · an devezh gwellañ %2$s</item>
-        <item quantity="two">%1$d devezh selaouet · an devezh gwellañ %2$s</item>
-        <item quantity="few">%1$d devezh selaouet · an devezh gwellañ %2$s</item>
-        <item quantity="many">%1$d devezh selaouet · an devezh gwellañ %2$s</item>
-        <item quantity="other">%1$d devezh selaouet · an devezh gwellañ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Dilemel %1$d pellgargadenn · %2$s</item>
         <item quantity="two">Dilemel %1$d pellgargadenn · %2$s</item>
@@ -437,13 +425,6 @@
         <item quantity="few">Enrollañ an %1$d rann nevesañ n\'int ket bet lennet eus %2$s evit selaouiñ ezlinenn. Ar pellgargadennoù a heul arventenn ho roadennoù hezoug.</item>
         <item quantity="many">Enrollañ an %1$d rann nevesañ n\'int ket bet lennet eus %2$s evit selaouiñ ezlinenn. Ar pellgargadennoù a heul arventenn ho roadennoù hezoug.</item>
         <item quantity="other">Enrollañ an %1$d rann nevesañ n\'int ket bet lennet eus %2$s evit selaouiñ ezlinenn. Ar pellgargadennoù a heul arventenn ho roadennoù hezoug.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Diuzañ an %1$d kentañ</item>
-        <item quantity="two">Diuzañ an %1$d kentañ</item>
-        <item quantity="few">Diuzañ an %1$d kentañ</item>
-        <item quantity="many">Diuzañ an %1$d kentañ</item>
-        <item quantity="other">Diuzañ an %1$d kentañ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">O tiskouez an %1$d kentañ diwar %2$d rann.</item>

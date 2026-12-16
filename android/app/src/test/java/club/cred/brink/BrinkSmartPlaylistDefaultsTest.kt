@@ -1,11 +1,39 @@
 package club.cred.brink
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BrinkSmartPlaylistDefaultsTest {
     private val newReleases = BrinkSmartPlaylistDefaults.Template.NewReleases
+
+    @Test fun starterTemplatesUseTheTopGenreAndKeepStableIds() {
+        fun show(id: String, vararg genres: String, category: String = "") =
+            Show(id, id, "", category, "", 0, emptyList(), genres = genres.toList())
+        val shows = listOf(show("one", "Science", "science", "Comedy", "Podcasts"),
+            show("two", "science"), show("three", category = "Science"), show("four", "Comedy"))
+        val starters = BrinkSmartPlaylistDefaults.starters(shows, "New Releases", "Under 1 Hour")
+
+        assertEquals(listOf("New Releases", "Science", "Under 1 Hour"), starters.map { it.name })
+        assertEquals(14, starters[0].rules.releasedWithinDays)
+        assertEquals(setOf("Science"), starters[1].rules.genres)
+        assertEquals(3600, starters[2].rules.maxDurationSec)
+        assertTrue(starters.all { it.rules.status == BrinkSmartStatus.Unfinished })
+        assertEquals(starters.map { it.id },
+            BrinkSmartPlaylistDefaults.starters(shows.reversed(), "Nouveautés", "Moins d’une heure").map { it.id })
+        assertEquals(listOf(starters.first(), starters.last()),
+            BrinkSmartPlaylistDefaults.starters(listOf(show("none", "Podcasts")), "New Releases", "Under 1 Hour"))
+    }
+
+    @Test fun composerNeedsAnEpisodeRuleToMakeAPlaylistSmart() {
+        val default = BrinkPlaylistComposerPolicy.defaultRules
+        assertFalse(BrinkPlaylistComposerPolicy.createsSmartPlaylist(default))
+        assertFalse(BrinkPlaylistComposerPolicy.createsSmartPlaylist(default.copy(resultLimit = 10, sort = BrinkSmartSort.Oldest)))
+        assertTrue(BrinkPlaylistComposerPolicy.createsSmartPlaylist(default.copy(genres = setOf("History"))))
+        assertTrue(BrinkPlaylistComposerPolicy.createsSmartPlaylist(default.copy(status = BrinkSmartStatus.Completed)))
+    }
 
     @Test fun aSuggestionSavesUnderItsFixedIdOnceEvenWhenTappedTwice() {
         val first = BrinkSmartPlaylistDefaults.withTemplate(emptyList(), newReleases, " New Releases ")!!

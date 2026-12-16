@@ -47,13 +47,14 @@ class BrinkBookmarksStoreTest {
         val remote = Bookmark("another-episode", 40_000, "Headphone moment")
         ui.add(original)
         val staleUiSnapshot = ui.snapshot()
-        assertEquals(listOf(original), staleUiSnapshot)
+        assertEquals(listOf(original), staleUiSnapshot.unstamped())
+        assertTrue(staleUiSnapshot.single().createdAt > 0)
         headphones.add(remote)
         ui.edit(staleUiSnapshot.single(), "  Edited note  ")
-        assertEquals(listOf(original.copy(note = "Edited note"), remote), ui.snapshot())
+        assertEquals(listOf(original.copy(note = "Edited note"), remote), ui.snapshot().unstamped())
         assertEquals(3L, ui.revision())
         ui.remove(original.copy(note = "Edited note"))
-        assertEquals(listOf(remote), headphones.snapshot())
+        assertEquals(listOf(remote), headphones.snapshot().unstamped())
         assertEquals(4L, headphones.revision())
     }
 
@@ -67,7 +68,7 @@ class BrinkBookmarksStoreTest {
         store.remove(original)
         store.edit(Bookmark("missing", 0), "Missing edit")
         store.remove(Bookmark("missing", 0))
-        assertEquals(listOf(original.copy(note = "Latest")), store.snapshot())
+        assertEquals(listOf(original.copy(note = "Latest")), store.snapshot().unstamped())
         assertEquals(revision, store.revision())
     }
 
@@ -81,7 +82,7 @@ class BrinkBookmarksStoreTest {
         store.remove(first)
         val revision = store.revision()
         store.remove(first)
-        assertEquals(listOf(second), store.snapshot())
+        assertEquals(listOf(second), store.snapshot().unstamped())
         assertEquals(revision, store.revision())
         assertEquals("[\"queued\"]", prefs.getString("queue", null))
         assertEquals(1.7f, prefs.getFloat("speed", 0f))
@@ -96,7 +97,7 @@ class BrinkBookmarksStoreTest {
         assertThrows(IllegalArgumentException::class.java) { store.add(Bookmark("episode", -1)) }
         assertThrows(IllegalArgumentException::class.java) { store.add(Bookmark("other", 0, "x".repeat(20_001))) }
         assertThrows(IllegalArgumentException::class.java) { store.edit(valid, "x".repeat(20_001)) }
-        assertEquals(listOf(valid), store.snapshot())
+        assertEquals(listOf(valid), store.snapshot().unstamped())
         assertEquals(revision, store.revision())
     }
 
@@ -129,7 +130,7 @@ class BrinkBookmarksStoreTest {
         folders.move(bookmark, second.id)
         assertEquals(second.id, folders.folderFor(bookmark.episodeId, bookmark.positionMs))
         assertEquals(revision, bank.revision())
-        assertEquals(listOf(bookmark), bank.snapshot())
+        assertEquals(listOf(bookmark), bank.snapshot().unstamped())
 
         bank.edit(bookmark, "Edited")
         val saved = bank.snapshot().single()
@@ -164,7 +165,10 @@ class BrinkBookmarksStoreTest {
         BrinkBookmarksStore(context).add(value)
         BrinkStorage.closeForTests()
         val reopened = BrinkBookmarksStore(context)
-        assertEquals(listOf(value), reopened.snapshot())
+        assertEquals(listOf(value), reopened.snapshot().unstamped())
         assertEquals(1L, reopened.revision())
     }
 }
+
+/** Adding stamps a creation time; these tests compare the rest of each row. */
+private fun List<Bookmark>.unstamped(): List<Bookmark> = map { it.copy(createdAt = 0) }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Pieejamība</string>
+    <string name="brink_a11y_high_contrast">Palieliniet kontrastu</string>
+    <string name="brink_a11y_high_contrast_help">Padariet tekstu un apmales skaidrākus. Transkriptiem izmantojiet maksimālo kontrastu.</string>
+    <string name="brink_a11y_bold_text">Treknraksts</string>
+    <string name="brink_a11y_bold_text_help">Virsrakstiem, etiķetēm un tekstam izmantojiet biezākus burtus.</string>
+    <string name="brink_a11y_manual_transcript">Ritiniet stenogrammas manuāli</string>
+    <string name="brink_a11y_manual_transcript_help">Saglabāt vietu klausoties. Izvēlēties \"Sekojiet atskaņošanai\", lai atkal pagrieztu automātiski.</string>
+    <string name="brink_a11y_extended_undo">Vairāk laika atsaukt</string>
+    <string name="brink_a11y_extended_undo_help">Saglabāt atcelšanas funkciju vismaz 30 sekundēm.</string>
+    <string name="brink_a11y_system">Androida pieejamības iestatījumi</string>
+    <string name="brink_a11y_system_help">Pielāgojiet teksta lielumu, palielinājumu, ekrāna lasītājus un citus iestatījumus.</string>
+    <string name="brink_a11y_time">%1$s no %2$s</string>
+</resources>

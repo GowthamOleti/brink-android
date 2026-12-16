@@ -19,7 +19,7 @@
     <string name="brink_sync_recovery_permission">اسمح بالوصول إلى Google Drive للبحث عن نسخة Brink الاحتياطية</string>
     <string name="brink_sync_recovery_failed">تعذّر على Brink البحث عن نسخة احتياطية. مكتبتك آمنة على هذا الهاتف.</string>
     <string name="brink_sync_recovery_retry">البحث عن نسخة احتياطية</string>
-    <string name="brink_backup_cloud_included">يحتفظ Google Drive بنسخ خاصة من برامج البودكاست التي تتابعها والإعجابات وقائمة الانتظار وقوائم التشغيل والإشارات المرجعية وتقدّم الاستماع وإحصاءاته وملفك الشخصي وتفضيلاتك. بعد الاستعادة، تُسترجع ملاحظات الحلقات من موجز كل بودكاست، ويمكنك تنزيل الحلقات مجددًا. فعّل النسخ الاحتياطي للصوت المستورد لحفظ ملفاتك الخاصة.</string>
+    <string name="brink_backup_cloud_included">يحتفظ Google Drive بنسخ خاصة من البرامج التي تتابعها والإعجابات وقائمة «التالي» وقوائم التشغيل والإشارات المرجعية وتقدّم الاستماع وإحصاءاته وملفك الشخصي وتفضيلاتك. بعد الاستعادة، تُسترجع ملاحظات الحلقات من موجز كل بودكاست، ويمكنك تنزيل الحلقات مجددًا. فعّل النسخ الاحتياطي للصوت المستورد لحفظ ملفاتك الخاصة.</string>
     <string name="brink_link_title">المزامنة مع iPhone</string>
     <string name="brink_link_accounts">ربط حسابَي Apple وGoogle</string>
     <string name="brink_link_sign_in_both">سجّل الدخول باستخدام Google وApple لمشاركة مكتبتك في Brink مع iPhone.</string>
@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">تعذّر على Brink التحقق من ربط مكتبتك. حاول مجددًا عند الاتصال بالإنترنت.</string>
     <string name="brink_link_disconnect">إلغاء ربط المكتبة</string>
     <string name="brink_link_disconnect_detail">سيتوقف Android وiPhone عن مشاركة التغييرات. ستظل مكتباتك ونسخك الاحتياطية المحفوظة متاحة.</string>
-    <string name="brink_link_apple_account">حساب Apple</string>
     <string name="brink_link_apple_signed_in">تم تسجيل الدخول باستخدام Apple</string>
-    <string name="brink_link_checking_apple">جارٍ التحقق من تسجيل الدخول باستخدام Apple…</string>
     <string name="brink_link_verify_apple">التحقق من تسجيل الدخول باستخدام Apple</string>
 </resources>

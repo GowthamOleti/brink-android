@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink에서 라이브러리 연결을 확인하지 못했습니다. 인터넷에 연결한 후 다시 시도하세요.</string>
     <string name="brink_link_disconnect">라이브러리 연결 해제</string>
     <string name="brink_link_disconnect_detail">Android와 iPhone 간에 변경사항 공유가 중단됩니다. 저장된 라이브러리와 백업은 계속 이용할 수 있습니다.</string>
-    <string name="brink_link_apple_account">Apple 계정</string>
     <string name="brink_link_apple_signed_in">Apple로 로그인함</string>
-    <string name="brink_link_checking_apple">Apple 로그인 확인 중…</string>
     <string name="brink_link_verify_apple">Apple 로그인 확인</string>
 </resources>

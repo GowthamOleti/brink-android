@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">সুলভতা</string>
+    <string name="brink_a11y_high_contrast">কনট্ৰাষ্ট বৃদ্ধি কৰক</string>
+    <string name="brink_a11y_high_contrast_help">লিখনী আৰু সীমা স্পষ্ট কৰক। ট্ৰান্সক্ৰিপ্টৰ বাবে সৰ্বাধিক কনট্ৰাষ্ট ব্যৱহাৰ কৰক।</string>
+    <string name="brink_a11y_bold_text">গাঢ় আখৰ</string>
+    <string name="brink_a11y_bold_text_help">শিৰোনাম, লেবেল আৰু লিখনীৰ বাবে ডাঠ আখৰ ব্যৱহাৰ কৰক।</string>
+    <string name="brink_a11y_manual_transcript">ট্ৰান্সক্ৰিপ্টসমূহ হস্তচালিতভাৱে স্ক্ৰল কৰক</string>
+    <string name="brink_a11y_manual_transcript_help">আকৌ স্বয়ংক্ৰিয়ভাৱে স্ক্ৰ’ল কৰিবলৈ “প্লেবেক অনুসৰণ কৰক” বাছক।</string>
+    <string name="brink_a11y_extended_undo">পূৰ্বৱৰ্তী অৱস্থালৈ ঘূৰাই আনিবলৈ অধিক সময়</string>
+    <string name="brink_a11y_extended_undo_help">“পূৰ্বলৈ ঘূৰাওক” বিকল্পটো কমেও 30 ছেকেণ্ডৰ বাবে দেখুৱাওক।</string>
+    <string name="brink_a11y_system">Android · সুলভতা · ছেটিংছ</string>
+    <string name="brink_a11y_system_help">লিখনীৰ আকাৰ, বৃদ্ধি, পৰ্দা ৰিডাৰ আৰু অন্যান্য সংহতিসমূহ সামঞ্জস্য কৰক।</string>
+    <string name="brink_a11y_time">%2$sৰ ভিতৰত %1$s</string>
+</resources>

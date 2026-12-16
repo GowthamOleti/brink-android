@@ -13,6 +13,10 @@ internal object BrinkCatalogCodec {
             if (show.podroll.isNotEmpty()) put("podroll", JSONArray().apply { show.podroll.forEach { put(JSONObject().put("feedUrl", it.feedUrl).put("title", it.title)) } })
             if (show.publisherFeeds.isNotEmpty()) put("publisherFeeds", JSONArray().apply { show.publisherFeeds.forEach { put(JSONObject().put("feedUrl", it.feedUrl).put("title", it.title)) } })
             if (show.genres.isNotEmpty()) put("genres", JSONArray(show.genres))
+            if (show.persons.isNotEmpty()) put("persons", BrinkFeedMetadata.personsJson(show.persons))
+            if (show.funding.isNotEmpty()) put("funding", BrinkFeedMetadata.fundingJson(show.funding))
+            show.explicit?.let { put("explicit", it) }
+            if (show.language.isNotEmpty()) put("language", show.language)
         }
 
     fun episode(episode: Episode): JSONObject = JSONObject().put("id", episode.id).put("showId", episode.showId)
@@ -23,6 +27,10 @@ internal object BrinkCatalogCodec {
         .apply { episode.seasonNumber?.takeIf { it > 0 }?.let { put("seasonNumber", it) } }
         .apply { if (episode.mimeType.isNotEmpty()) put("mimeType", episode.mimeType) }
         .apply { episode.publisherHlsUrl?.let { put("publisherHlsUrl", it) } }
+        .apply { episode.episodeNumber?.takeIf { it > 0 }?.let { put("episodeNumber", it) } }
+        .apply { if (episode.episodeType.isNotEmpty()) put("episodeType", episode.episodeType) }
+        .apply { if (episode.persons.isNotEmpty()) put("persons", BrinkFeedMetadata.personsJson(episode.persons)) }
+        .apply { if (episode.location.isNotEmpty()) put("location", episode.location) }
         .put("link", episode.link).put("chaptersUrl", episode.chaptersUrl).put("transcripts", JSONArray(episode.transcriptUrls))
         .put("chapters", JSONArray().apply {
             episode.chapters.forEach { chapter ->
@@ -36,7 +44,11 @@ internal object BrinkCatalogCodec {
         headerDescription(header.optString("description")), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
         header.optString("feedUrl"), BrinkArtworkLinks.secure(header.optString("artworkUrl")), header.optString("link"),
         BrinkShowLinksPolicy.podroll(header.optJSONArray("podroll")), BrinkShowLinksPolicy.podroll(header.optJSONArray("publisherFeeds")),
-        BrinkShowGenres.fromJson(header.optJSONArray("genres")))
+        BrinkShowGenres.fromJson(header.optJSONArray("genres")),
+        persons = BrinkFeedMetadata.persons(header.optJSONArray("persons")),
+        funding = BrinkFeedMetadata.funding(header.optJSONArray("funding")),
+        explicit = header.opt("explicit") as? Boolean,
+        language = BrinkFeedMetadata.language(header.optString("language")))
 
     // Episode rows carry their own show identity, even in legacy backups.
     fun episode(row: JSONObject, detailsLoaded: Boolean = true): Episode {
@@ -54,14 +66,19 @@ internal object BrinkCatalogCodec {
                 seasonNumber = (row.opt("seasonNumber") as? Number)?.let { value ->
                     value.toInt().takeIf { it > 0 && value.toDouble() == it.toDouble() }
                 }, mimeType = BrinkMediaTypePolicy.normalize(row.optString("mimeType")),
-                publisherHlsUrl = BrinkPublisherVideo.httpsUrl(row.optString("publisherHlsUrl")))
+                publisherHlsUrl = BrinkPublisherVideo.httpsUrl(row.optString("publisherHlsUrl")),
+                episodeNumber = episodeNumber(row),
+                episodeType = BrinkFeedMetadata.episodeType(row.optString("episodeType")),
+                persons = if (detailsLoaded) BrinkFeedMetadata.persons(row.optJSONArray("persons")) else emptyList(),
+                location = if (detailsLoaded) BrinkFeedMetadata.location(row.optString("location")) else "")
     }
 
     /** Small browse row: no rich notes or chapter payload. IDs and media URLs stay exact. */
     fun preview(raw: JSONObject): JSONObject = JSONObject().apply {
         // Whitelist browse fields: an unknown legacy rich-body field must not leak into previews.
         for (key in listOf("id", "showId", "title", "showTitle", "audio", "duration", "date", "artwork", "artworkUrl",
-            "feedUrl", "guid", "publishedAt", "link", "chaptersUrl", "transcripts", "seasonNumber", "mimeType", "publisherHlsUrl")) {
+            "feedUrl", "guid", "publishedAt", "link", "chaptersUrl", "transcripts", "seasonNumber", "mimeType", "publisherHlsUrl",
+            "episodeNumber", "episodeType")) {
             if (raw.has(key)) put(key, raw.get(key))
         }
         put("description", previewText(raw.optString("description")))
@@ -83,7 +100,11 @@ internal object BrinkCatalogCodec {
         return value.substring(0, end)
     }
     fun uiEpisode(episode: Episode): Episode = if (!episode.detailsLoaded) episode else
-        episode.copy(description = previewText(episode.description), notesHtml = "", chapters = emptyList(), detailsLoaded = false)
+        episode.copy(description = previewText(episode.description), notesHtml = "", chapters = emptyList(), detailsLoaded = false,
+            persons = emptyList(), location = "")
+    internal fun episodeNumber(row: JSONObject): Int? = (row.opt("episodeNumber") as? Number)?.let { value ->
+        value.toInt().takeIf { it > 0 && value.toDouble() == it.toDouble() }
+    }
     fun uiShow(show: Show): Show = if (show.episodes.none { it.detailsLoaded }) show else
         show.copy(episodes = show.episodes.map(::uiEpisode))
 

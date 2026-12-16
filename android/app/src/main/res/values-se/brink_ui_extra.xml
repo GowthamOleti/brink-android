@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Bija buot čuojahuvvon episohtaid arkiivii %1$s vurkejuvvon kataloggas. Offline-kopiat ja vuordi bistevaš sajit jávket. Dálá episohtta, liikon episohtat, girjemearkkat ja guldalanhistorjá leat báhtareamen.</string>
     <string name="brink_ui_archive_selected_d70bea">Bija válljejuvvon arkiivii</string>
     <string name="brink_ui_archived_eddc81">Arkiveren</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Rájis sáhttá Čuojat boahtte buhtadit Čuojat maŋŋelis -almmuheami seamma ođasmahttimis. Episohtat mat leat juo Boahtte-listtus, báhtet dohko.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Rádjái joavdan, Čuojat čuovvovažžan sáhttá buhttet Čuojat maŋimužžan -oasi seamma ođasmahttimis. Oasit mat leat juo Boahtte:s, bissot jorus.</string>
     <string name="brink_ui_audio_and_video_0b7345">Jietna ja video</string>
     <string name="brink_ui_audio_only_bdba76">Dušše jietna</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automáhtalaš viežžamat leat jaskan Ásahusat → Laddamat -oasis; bija daid beallái vai dát doaibmá.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automáhtalaš vuorddi ásahusat eai leat olámuttos dan botta go girjerádju lea viežžamin dahje ruovttoluotta biddjomin.</string>
     <string name="brink_ui_available_offline_3e5798">Olámuttos offline</string>
-    <string name="brink_ui_best_day_16161d">Buoremus beaivi %1$s</string>
     <string name="brink_ui_black_b406fb">Čáhppat</string>
     <string name="brink_ui_bookmark_441da1">Girjemearka</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bija girjemearka dálá sadjái</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultuvra ja dáidda</string>
     <string name="brink_ui_current_folder_5aeab2">Dálá máhppa</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Molson čuojahanjođu</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Beaivválaš guldalan maŋimus 30 beaivvi</string>
     <string name="brink_ui_dark_ae1ef0">Sevdnjes</string>
     <string name="brink_ui_date_followed_462d1d">Čuovvunbeaivi</string>
     <string name="brink_ui_days_listened_817604">Guldaluvvon beaivvit</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Čiehkádusas prográmmat</string>
     <string name="brink_ui_hide_transcript_53025e">Čiega čálus</string>
     <string name="brink_ui_ideas_interviews_6a9add">Jurddašeamit ja gažaldallamat</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s oktiibuot</string>
     <string name="brink_ui_in_up_next_102205">Boahtte-listtus</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Boahtte-listtus. Váldde eret Boahtte-listtus</string>
-    <string name="brink_ui_inactive_episodes_010081">Ii-aktiivvalaš episohtat</string>
     <string name="brink_ui_inbox_options_2cfaa5">Sisaboksa válljejumit</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Sisttisdoallá buot čuvvon prográmmaid</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro ja outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Čuojaheapmi bisánii · deaddil čuojat vai geahččalat ođđasit</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Čuojahuvvon episohtat leat Gárvvis-oasis.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Čuojahuvvon episohtat leat Gárvvis-oasis, arkiverejuvvon episohtat Arkiveren-oasis.</string>
-    <string name="brink_ui_played_episodes_fcf595">Čuojahuvvon episohtat</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Čuojaheaddji ja miniččuojaheaddji</string>
     <string name="brink_ui_playing_298c39">Čuojaha</string>
     <string name="brink_ui_playing_now_885700">Čuojaha dál</string>
@@ -357,11 +352,6 @@
         <item quantity="two">Ovdal kapihttala 1 · %1$d kapihttal</item>
         <item quantity="other">Ovdal kapihttala 1 · %1$d kapihttal</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d beaivi guldaluvvon · buoremus beaivi %2$s</item>
-        <item quantity="two">%1$d beaivvi guldaluvvon · buoremus beaivi %2$s</item>
-        <item quantity="other">%1$d beaivvi guldaluvvon · buoremus beaivi %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Sihko %1$d viežžan · %2$s</item>
         <item quantity="two">Sihko %1$d viežžama · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">Vurke odđaseamos ii-čuojahuvvon episohta (%1$d) %2$s offline-guldalan várás. Viežžamat čuvvot mobiladáhta ásahusa.</item>
         <item quantity="two">Vurke odđaseamos %1$d ii-čuojahuvvon episohta %2$s offline-guldalan várás. Viežžamat čuvvot mobiladáhta ásahusa.</item>
         <item quantity="other">Vurke odđaseamos %1$d ii-čuojahuvvon episohta %2$s offline-guldalan várás. Viežžamat čuvvot mobiladáhta ásahusa.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Vállje vuosttaš %1$d</item>
-        <item quantity="two">Vállje vuosttaš %1$d</item>
-        <item quantity="other">Vállje vuosttaš %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Čájeha vuosttaš episohta (%1$d) %2$d episohtas.</item>

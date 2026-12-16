@@ -25,7 +25,7 @@ internal class BrinkArchiveStore(context: Context) {
     private val app = context.applicationContext
     private val prefs = BrinkStorage.preferences(app, FAMILY)
     fun revision(): Long = prefs.getLong("revision", 0)
-    private fun changed() { check(prefs.edit().putLong("revision", revision() + 1).commit()) }
+    private fun changed() { check(prefs.commitChanges { putLong("revision", revision() + 1) }) }
     fun settings(): BrinkRetentionSettings = decodeSettings(JSONObject(prefs.getString("settings", "{}")!!))
     fun showSettings(): Map<String, BrinkRetentionOverrides> {
         val json = JSONObject(prefs.getString("shows", "{}")!!)
@@ -33,20 +33,20 @@ internal class BrinkArchiveStore(context: Context) {
     }
     fun overrides(): Map<String, BrinkRetentionOverrides> = showSettings()
     fun saveSettings(value: BrinkRetentionSettings) = BrinkStorage.transaction(app) {
-        value.validated(); if (settings() != value) { check(prefs.edit().putString("settings", settingsJson(value).toString()).commit()); changed() }
+        value.validated(); if (settings() != value) { check(prefs.commitChanges { putString("settings", settingsJson(value).toString()) }); changed() }
     }
     fun saveShowSettings(id: String, value: BrinkRetentionOverrides) = BrinkStorage.transaction(app) {
         require(id.isNotBlank() && id.length <= 4096); value.validated()
         val json = JSONObject(prefs.getString("shows", "{}")!!)
         if ((showSettings()[id] ?: BrinkRetentionOverrides()) != value) {
             if (value == BrinkRetentionOverrides()) json.remove(id) else json.put(id, overridesJson(value))
-            check(prefs.edit().putString("shows", json.toString()).commit()); changed()
+            check(prefs.commitChanges { putString("shows", json.toString()) }); changed()
         }
     }
     fun saveOverrides(id: String, value: BrinkRetentionOverrides) = saveShowSettings(id, value)
-    private fun digest(id: String) = MessageDigest.getInstance("SHA-256").digest(id.toByteArray()).joinToString("") { "%02x".format(it) }
+    private fun digest(id: String) = BrinkDigests.sha256Hex(id)
     private fun key(id: String) = PREFIX + "entry/" + digest(id)
-    private fun bucket(id: String): Int = (MessageDigest.getInstance("SHA-256").digest(id.toByteArray())[0].toInt() and 255) % 64
+    private fun bucket(id: String): Int = (BrinkDigests.sha256Bytes(id)[0].toInt() and 255) % 64
     private fun count(): Int = JSONObject(BrinkStorage.read(app, PREFIX + "root") ?: "{}").optInt("count", 0)
     fun entry(id: String): BrinkArchiveEntry? = BrinkStorage.read(app, key(id))?.let { decodeEntry(JSONObject(it)) }
     fun isArchived(id: String): Boolean = entry(id)?.archived == true
@@ -68,8 +68,8 @@ internal class BrinkArchiveStore(context: Context) {
         val modified = if (present) ids.add(id) else ids.remove(id)
         if (modified) {
             BrinkStorage.write(app, name, JSONArray(ids.toList()).toString())
-            if (kind == "pending") check(prefs.edit().putInt("pendingCount",
-                (prefs.getInt("pendingCount", 0) + if (present) 1 else -1).coerceAtLeast(0)).commit())
+            if (kind == "pending") check(prefs.commitChanges { putInt("pendingCount",
+                (prefs.getInt("pendingCount", 0) + if (present) 1 else -1).coerceAtLeast(0)) })
         }
     }
     fun snapshot(): Set<String> = BrinkStorage.transaction(app) {
@@ -87,15 +87,62 @@ internal class BrinkArchiveStore(context: Context) {
         var modifications = 0
         val completed = if (archived) emptySet() else BrinkStorage.preferences(app, "brink-progress")
             .getStringSet("completed", emptySet()).orEmpty()
+        // Batch bucket, index-page and pendingCount writes so bulk archiving writes each touched record once.
+        val archivedBuckets = HashMap<Int, LinkedHashSet<String>>()
+        val archivedDirty = HashSet<Int>()
+        val pendingBuckets = HashMap<Int, LinkedHashSet<String>>()
+        val pendingDirty = HashSet<Int>()
+        var pendingDelta = 0
+        var totalCount = -1
+        val dirtyPages = HashMap<Int, JSONArray>()
+        fun loadBucket(cache: HashMap<Int, LinkedHashSet<String>>, kind: String, b: Int): LinkedHashSet<String> =
+            cache.getOrPut(b) {
+                val old = JSONArray(BrinkStorage.read(app, PREFIX + kind + "/" + b) ?: "[]")
+                LinkedHashSet<String>(old.length() + 4).apply { repeat(old.length()) { add(old.getString(it)) } }
+            }
         for (id in ids) {
             require(id.isNotBlank() && id.length <= 4096)
-            val old = entry(id)
+            val entryKey = key(id)
+            val existingRaw = BrinkStorage.read(app, entryKey)
+            val old = existingRaw?.let { decodeEntry(JSONObject(it)) }
             if (old?.archived == archived || (!archived && old == null)) continue
             val updated = (old ?: BrinkArchiveEntry(id, seen = now)).copy(archived = archived,
                 interaction = now, excludeLimit = if (archived) false else true, pendingDelete = archived && pending,
                 completed = if (!archived && id in completed && old?.completed == 0L) now else old?.completed ?: 0)
-            put(updated); updateBucket("archived", id, archived); updateBucket("pending", id, updated.pendingDelete)
+            if (existingRaw == null) {
+                if (totalCount < 0) totalCount = count()
+                val pageIndex = totalCount / PAGE
+                val page = dirtyPages.getOrPut(pageIndex) {
+                    JSONArray(BrinkStorage.read(app, PREFIX + "ids/" + pageIndex) ?: "[]")
+                }
+                page.put(id)
+                totalCount++
+            }
+            BrinkStorage.write(app, entryKey, entryJson(updated).toString())
+            val b = bucket(id)
+            val archivedSet = loadBucket(archivedBuckets, "archived", b)
+            if (if (archived) archivedSet.add(id) else archivedSet.remove(id)) archivedDirty.add(b)
+            val pendingSet = loadBucket(pendingBuckets, "pending", b)
+            if (if (updated.pendingDelete) pendingSet.add(id) else pendingSet.remove(id)) {
+                pendingDirty.add(b)
+                pendingDelta += if (updated.pendingDelete) 1 else -1
+            }
             modifications++
+        }
+        if (dirtyPages.isNotEmpty()) {
+            dirtyPages.forEach { (pageIndex, page) -> BrinkStorage.write(app, PREFIX + "ids/" + pageIndex, page.toString()) }
+            BrinkStorage.write(app, PREFIX + "root", JSONObject().put("count", totalCount).toString())
+        }
+        archivedDirty.forEach { b ->
+            BrinkStorage.write(app, PREFIX + "archived/" + b, JSONArray(archivedBuckets.getValue(b).toList()).toString())
+        }
+        pendingDirty.forEach { b ->
+            BrinkStorage.write(app, PREFIX + "pending/" + b, JSONArray(pendingBuckets.getValue(b).toList()).toString())
+        }
+        if (pendingDelta != 0) {
+            check(prefs.commitChanges {
+                putInt("pendingCount", (prefs.getInt("pendingCount", 0) + pendingDelta).coerceAtLeast(0))
+            })
         }
         if (modifications > 0) changed()
         modifications
@@ -178,10 +225,10 @@ internal class BrinkArchiveStore(context: Context) {
         validate(document)
         val previousRevision = revision()
         BrinkStorage.removeArchiveRecords(app)
-        check(prefs.edit().clear().putLong("revision", previousRevision).commit())
+        check(prefs.commitChanges { clear().putLong("revision", previousRevision) })
         if (document.length() > 0) {
-            check(prefs.edit().putString("settings", document.getJSONObject("settings").toString())
-                .putString("shows", document.getJSONObject("shows").toString()).commit())
+            check(prefs.commitChanges { putString("settings", document.getJSONObject("settings").toString())
+                .putString("shows", document.getJSONObject("shows").toString()) })
             val now = System.currentTimeMillis()
             val completed = BrinkStorage.preferences(app, "brink-progress").getStringSet("completed", emptySet()).orEmpty()
             val rows = document.getJSONArray("entries")

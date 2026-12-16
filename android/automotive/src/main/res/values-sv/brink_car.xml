@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google bibliotekssynkronisering är inte tillgänglig i den här versionen.</string>
+    <string name="brink_car_sync_description">Använd samma Google-konto som på din telefon för att synkronisera dina poddar, spellistor och lyssningsförlopp.</string>
+    <string name="brink_car_opml_link">HTTPS-länk till en OPML-fil</string>
+    <string name="brink_car_section_sync">Bibliotekssynkronisering</string>
+    <string name="brink_car_library_load_failed">Ditt bibliotek kunde inte öppnas. Stäng inställningarna och försök igen.</string>
+    <string name="brink_car_search_no_results">Inga poddar matchar \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Sök efter en podcast att följa.</string>
+    <string name="brink_car_refresh_episodes">Uppdatera avsnitt</string>
+    <string name="brink_car_library_empty">Du följer inga poddar än. Lägg till några och bläddra sedan i dem från mediaskärmen.</string>
+    <string name="brink_car_speed">Hastighet</string>
+    <string name="brink_car_trim_silence_detail">Förkortar pauser i tal</string>
+    <string name="brink_car_volume_boost">Volymökning</string>
+    <string name="brink_car_volume_boost_detail">Högre röster över vägbuller</string>
+    <string name="brink_car_show_played">Visa uppspelade avsnitt</string>
+    <string name="brink_car_show_played_detail">Inkludera uppspelade avsnitt när du bläddrar i en podcast</string>
+    <string name="brink_car_metered_downloads">Ladda ner på mobildata</string>
+    <string name="brink_car_metered_downloads_detail">Av håller avsnittsnedladdningar till Wi-Fi</string>
+    <string name="brink_car_downloads_note">Nedladdade avsnitt visas under Bibliotek → Nedladdningar på mediaskärmen och spelas upp utan anslutning.</string>
+    <string name="brink_car_notices">Notiser</string>
+    <string name="brink_car_library_notices">%1$s notiser</string>
+    <string name="brink_car_document_load_failed">Detta dokument kunde inte laddas.</string>
+    <string name="brink_car_about_version">Brink för bilar %1$s</string>
+    <string name="brink_car_about_guest">Lyssna som gäst eller anslut ditt Google-konto i bibliotekssynkronisering.</string>
+    <string name="brink_car_open_source_licences">Licenser med öppen källkod</string>
+</resources>

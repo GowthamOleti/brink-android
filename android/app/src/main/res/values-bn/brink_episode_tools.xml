@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ট্রান্সক্রিপ্ট প্যাসেজ বেছে নিন</string>
+    <string name="brink_use_passage">নির্বাচন ব্যবহার করুন</string>
+    <string name="brink_passage_missing">এই বুকমার্কের কাছাকাছি কোন টাইমড ট্রান্সক্রিপ্ট নেই। পর্বের প্রতিলিপি খুলুন বা ম্যানুয়ালি উদ্ধৃতি লিখুন।</string>
+    <string name="brink_metered_paused">মিটার করা ডেটাতে প্লেব্যাক বিরাম দেওয়া হয়েছে</string>
+    <string name="brink_play_linked_clip">ক্লিপ চালান · %1$s–%2$s</string>
+</resources>

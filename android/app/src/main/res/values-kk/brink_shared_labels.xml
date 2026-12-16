@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Жаңа эпизод ескертулері</string>
+    <string name="brink_p15_au_alerts">Жаңа эпизод ескертулері</string>
+    <string name="brink_p15_au_links_title">Эпизод шектері мен сілтемелер</string>
+    <string name="brink_p15_au_bedtime_not_now">Қазір емес</string>
+    <string name="brink_p15_au_folder_restore">Қалпына келтіру</string>
+    <string name="brink_p15_ex_walk_1_title">Қош келдіңіз Brink</string>
+    <string name="brink_p15_ex_walk_3_title">тараулар</string>
+    <string name="brink_p15_ex_walk_next">Келесі бет</string>
+    <string name="brink_p15_ex_walk_done">Тыңдауды бастаңыз</string>
+    <string name="brink_p15_ex_walk_skip">Өткізу</string>
+    <string name="brink_p15_ex_walk_page">%2$d беттің %1$d-беті</string>
+    <string name="brink_p15_ex_tap_details">Эпизод мәліметтері</string>
+    <string name="brink_p15_ex_tap_play">Ойнату</string>
+    <string name="brink_p15_ex_tap_download">Жүктеп алу</string>
+    <string name="brink_p15_ex_compact">Шағын эпизод карталары</string>
+    <string name="brink_p15_ex_preview">Алдын ала қарау</string>
+    <string name="brink_p15_ex_whats_new_unread">Жаңа</string>
+    <string name="brink_p15_ex_topic_home">Басты бет</string>
+    <string name="brink_p15_ex_topic_up_next">Келесі</string>
+    <string name="brink_p15_ex_topic_library">Кітапхана</string>
+    <string name="brink_p15_ex_topic_search">Іздеу</string>
+    <string name="brink_p15_ex_search_settings">Параметрлер</string>
+    <string name="brink_p15_un_expanded">Жайылған</string>
+    <string name="brink_p15_un_collapsed">Жиылған</string>
+    <string name="brink_p15_un_like">Ұнату</string>
+    <string name="brink_settings_reminders">Еске салғыштарды тыңдау</string>
+</resources>

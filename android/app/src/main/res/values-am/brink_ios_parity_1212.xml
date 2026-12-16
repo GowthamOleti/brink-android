@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ቀጣይን ሁልጊዜ በዘፈቀደ አቀላቅል በርቷል። ቀጣዩ ክፍል በዘፈቀደ ይመረጣል።</string>
+    <string name="brink_p12_after_up_next_list">ከቀጣይ በኋላ፦ የጀመሩትን ዝርዝር ይቀጥሉ</string>
+    <string name="brink_p12_after_up_next_show">ከቀጣይ በኋላ፦ ካለ ከዚህ ትዕይንት በራስ-ሰር አጫውት</string>
+    <string name="brink_p12_after_up_next_stops">ከቀጣይ በኋላ፦ መልሶ ማጫወት ይቆማል</string>
+    <string name="brink_p12_up_next_settings">የቀጣይ ቅንብሮች</string>
+    <string name="brink_p12_shuffle_order_once">ቅደም ተከተሉን አንድ ጊዜ አቀላቅል</string>
+    <string name="brink_p12_auto_added">በራስ-ሰር የታከለ</string>
+    <string name="brink_p12_manually_queued">በእጅ ወደ ወረፋ የታከለ</string>
+    <string name="brink_p12_not_downloaded">አልወረደም</string>
+    <string name="brink_p12_playlist_save_limit">በአጫዋች ዝርዝር ውስጥ እስከ 1,000 ክፍሎችን ያስቀምጡ።</string>
+    <string name="brink_p12_unliked">መውደዱ ተወግዷል</string>
+    <string name="brink_p12_manage_playlists">አጫዋች ዝርዝሮችን አስተዳድር</string>
+    <string name="brink_p12_manage_playlists_hint">ይህን ክፍል ለማከል አጫዋች ዝርዝርን መታ ያድርጉ። ለማስወገድ ምልክት የተደረገበትን አጫዋች ዝርዝር መታ ያድርጉ።</string>
+    <string name="brink_p12_removed_from_playlist">ከ%1$s ተወግዷል</string>
+    <string name="brink_p12_playlist_no_changes">ምንም ለውጦች አልተቀመጡም። ክፍሉ መገኘቱን እና አጫዋች ዝርዝሩ ቦታ እንዳለው ያረጋግጡ።</string>
+    <string name="brink_p12_playlist_play_title">ይህ አጫዋች ዝርዝር እንዴት ይጫወት?</string>
+    <string name="brink_p12_playlist_play_body">ቀጥሎ አጫውት እና መጨረሻ ላይ አጫውት የጎደሉ ክፍሎችን ብቻ ያክላሉ እና የአሁኑን ወረፋዎን ይጠብቃሉ። መተካት አሁኑኑ መልሶ ማጫወትን ይጀምራል እና %1$s ያስወግዳል። የቀድሞው ወረፋዎ በቀጣይ ታሪክ ውስጥ ይቀመጣል።</string>
+    <string name="brink_p12_replace_and_play">ቀጣይን ተካ እና አጫውት</string>
+    <string name="brink_p12_playlist_type">የአጫዋች ዝርዝር አይነት</string>
+    <string name="brink_p12_playlist_type_manual">በእጅ</string>
+    <string name="brink_p12_playlist_type_smart">ብልህ</string>
+    <string name="brink_p12_smart_rule_guide">ተዛማጅ ክፍሎችን በራስ-ሰር ለማከል ደንብ ይምረጡ።</string>
+    <string name="brink_p12_smart_footer">ተዛማጅ ክፍሎች በራስ-ሰር ይታያሉ።</string>
+    <string name="brink_p12_manual_footer">ከማንኛውም ክፍል ምናሌ ክፍሎችን ራስዎ ይምረጡ።</string>
+    <string name="brink_p12_create_smart_playlist">ብልህ አጫዋች ዝርዝር ፍጠር</string>
+    <string name="brink_p12_filters_daily_limit">ማጣሪያዎች እና ዕለታዊ ገደብ</string>
+    <string name="brink_p12_custom_filters_daily_limit">ብጁ ማጣሪያዎች እና ዕለታዊ ገደብ</string>
+    <string name="brink_p12_auto_add_front">አዲስ ክፍሎች ወደ ቀጣይ መጀመሪያ ይሄዳሉ።</string>
+    <string name="brink_p12_auto_add_end">አዲስ ክፍሎች ወደ ቀጣይ መጨረሻ ይሄዳሉ።</string>
+    <string name="brink_p12_auto_add_starts_newest">ይህን ማብራት በጣም አዲስ በሆነው የሚገኝ ክፍል ይጀምራል፣ ከዚያ የወደፊት ልቀቶችን ያክላል።</string>
+    <string name="brink_p12_episode_filters">የክፍል ማጣሪያዎች</string>
+    <string name="brink_p12_any_length">ማንኛውም ርዝመት</string>
+    <string name="brink_p12_unknown_length_passes">ርዝመታቸው የማይታወቅ ክፍሎች የርዝመት ማጣሪያዎችን ያልፋሉ።</string>
+    <string name="brink_p12_minimum_length">ዝቅተኛ ርዝመት</string>
+    <string name="brink_p12_maximum_length">ከፍተኛ ርዝመት</string>
+    <string name="brink_p12_episode_title">የክፍል ርዕስ</string>
+    <string name="brink_p12_title_includes">ርዕሱ የሚያካትተው</string>
+    <string name="brink_p12_title_excludes">ርዕሱ የማያካትተው</string>
+    <string name="brink_p12_any_of_these_words">ከእነዚህ ቃላት ማንኛቸውም</string>
+    <string name="brink_p12_none_of_these_words">ከእነዚህ ቃላት አንዳቸውም</string>
+    <string name="brink_p12_daily_queue_limit">ዕለታዊ የወረፋ ገደብ</string>
+    <string name="brink_p12_daily_limit_footer">በዚህ መሣሪያ ላይ ከዚህ ትዕይንት የተደረጉ ራስ-ሰር ጭማሪዎችን ይቆጥራል። ክፍልን ማጫወት ወይም ማስወገድ ቦታ አያስለቅቅም። እኩለ ሌሊት ላይ ዳግም ይጀመራል።</string>
+    <string name="brink_p12_filters_future_only">ለውጦች ለወደፊት ልቀቶች ይተገበራሉ። አስቀድመው የተዘለሉ ክፍሎች እንደገና አይታከሉም።</string>
+    <string name="brink_p12_reset_filters">ማጣሪያዎችን ዳግም አስጀምር</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d ደቂቃ</item>
+        <item quantity="other">%d ደቂቃ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">በቀን %d</item>
+        <item quantity="other">በቀን %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">በራስ-ሰር የወረደ</string>
+    <string name="brink_p12_download_settings">የማውረድ ቅንብሮች</string>
+    <string name="brink_p12_library_search_catalog">የፖድካስት ካታሎጉን በተመሳሳይ ቃላት ይፈልጉ።</string>
+    <string name="brink_p12_search_all_podcasts">ሁሉንም ፖድካስቶች ፈልግ</string>
+    <string name="brink_p12_search_your_library">ቤተ መፃህፍትዎን ይፈልጉ</string>
+    <string name="brink_p12_following_status">በመከተል ላይ። %1$s</string>
+    <string name="brink_p12_alerts_on">የአዲስ ክፍል ማንቂያዎች በርተዋል።</string>
+    <string name="brink_p12_alerts_off">የአዲስ ክፍል ማንቂያዎች ጠፍተዋል።</string>
+    <string name="brink_p12_alerts_allow">የአዲስ ክፍል ማንቂያዎችን ለማግኘት ማሳወቂያዎችን ይፍቀዱ።</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ደቂቃ ተቀናብሯል</item>
+        <item quantity="other">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ደቂቃዎች ተቀናብሯል</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ክፍሎች መጨረሻ ተቀናብሯል</item>
+        <item quantity="other">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ክፍሎች መጨረሻ ተቀናብሯል</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ምዕራፎች መጨረሻ ተቀናብሯል</item>
+        <item quantity="other">የእንቅልፍ ሰዓት ቆጣሪ ለ%d ምዕራፎች መጨረሻ ተቀናብሯል</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">የእንቅልፍ ሰዓት ቆጣሪ በ%d ደቂቃ ተራዝሟል</item>
+        <item quantity="other">የእንቅልፍ ሰዓት ቆጣሪ በ%d ደቂቃዎች ተራዝሟል</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">የእንቅልፍ ሰዓት ቆጣሪ ጠፍቷል</string>
+    <string name="brink_p12_now_playing_label">አሁን በመጫወት ላይ፦ %1$s፣ ከ%2$s</string>
+    <string name="brink_p12_open_full_player">ሙሉውን ማጫወቻ ክፈት</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">ወደ ቦታ %1$d ከ%2$d ተወስዷል</item>
+        <item quantity="other">ወደ ቦታ %1$d ከ%2$d ተወስዷል</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">ከYouTube</string>
+    <string name="brink_podcast_settings_queue_limit">በቀጣይ ውስጥ ከፍተኛ ክፍሎች</string>
+    <string name="brink_podcast_settings_archive_help">የቦዘኑትን አስቀምጥ አንድ ክፍል ለመጨረሻ ጊዜ ከተጫወተ፣ ከወረደ ወይም ከተቃኘ ጀምሮ ያለውን ጊዜ ይቆጥራል። የቅርብ ጊዜዎቹን አቆይ የአሁኑን ክፍል፣ ቀጣይ እና ዕልባቶችን እየጠበቀ ከዚያ ቁጥር በላይ ያሉ የቆዩ ክፍሎችን ወደ ማህደር ያስገባል።</string>
+    <string name="brink_p12_sleep_set_this_episode">የእንቅልፍ ሰዓት ቆጣሪ ለዚህ ክፍል መጨረሻ ተቀናብሯል</string>
+    <string name="brink_p12_sleep_set_this_chapter">የእንቅልፍ ሰዓት ቆጣሪ ለዚህ ምዕራፍ መጨረሻ ተቀናብሯል</string>
+</resources>

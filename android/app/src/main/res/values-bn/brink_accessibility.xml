@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">অ্যাক্সেসযোগ্যতা</string>
+    <string name="brink_a11y_high_contrast">বৈসাদৃশ্য বাড়ান</string>
+    <string name="brink_a11y_high_contrast_help">পাঠ্য এবং সীমানা আরও পরিষ্কার করুন। ট্রান্সক্রিপ্টের জন্য সর্বাধিক বৈসাদৃশ্য ব্যবহার করুন।</string>
+    <string name="brink_a11y_bold_text">মোটা অক্ষর</string>
+    <string name="brink_a11y_bold_text_help">শিরোনাম, লেবেল এবং পাঠ্যের জন্য মোটা অক্ষর ব্যবহার করুন।</string>
+    <string name="brink_a11y_manual_transcript">ম্যানুয়ালি প্রতিলিপি স্ক্রোল করুন</string>
+    <string name="brink_a11y_manual_transcript_help">শোনাতে গিয়ে স্থান রাখুন। আবার স্বয়ংক্রিয়ভাবে স্ক্রল করার জন্য \'প্লেব্যাক অনুসরণ করুন\' নির্বাচন করুন।</string>
+    <string name="brink_a11y_extended_undo">পূর্বাবস্থায় ফেরাতে আরও সময়</string>
+    <string name="brink_a11y_extended_undo_help">কমপক্ষে 30 সেকেন্ডের জন্য পূর্বাবস্থায় উপলব্ধ রাখুন।</string>
+    <string name="brink_a11y_system">অ্যান্ড্রয়েড অ্যাক্সেসযোগ্যতা সেটিংস</string>
+    <string name="brink_a11y_system_help">টেক্সট সাইজ, ম্যাগনিফিকেশন, স্ক্রিন রিডার এবং অন্যান্য সেটিংস সামঞ্জস্য করুন।</string>
+    <string name="brink_a11y_time">%2$s-এর মধ্যে %1$s</string>
+</resources>

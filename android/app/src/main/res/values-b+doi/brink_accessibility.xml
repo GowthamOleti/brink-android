@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">पहुँच योग्यता</string>
+    <string name="brink_a11y_high_contrast">कंट्रास्ट बढ़ाओ</string>
+    <string name="brink_a11y_high_contrast_help">पाठ ते सीमाएं गी होर साफ करो। ट्रांसक्रिप्टें लेई मती थमां मती कंट्रास्ट दा इस्तेमाल करो।</string>
+    <string name="brink_a11y_bold_text">पाठ को मोटा बनाओ</string>
+    <string name="brink_a11y_bold_text_help">हेडिंग, लेबल ते पाठ आस्तै मोटे अक्षरें दा इस्तेमाल करो।</string>
+    <string name="brink_a11y_manual_transcript">ट्रांसक्रिप्टें गी मैन्युअल रूप कन्नै स्क्रॉल करो</string>
+    <string name="brink_a11y_manual_transcript_help">सुनते समय अपनी जगह रखो। फिर से स्वचालित रूप से स्क्रॉल करने के लिए \'प्लेबैक दा पालन करो\' चुनो।</string>
+    <string name="brink_a11y_extended_undo">पूर्ववत करने दा होर समां</string>
+    <string name="brink_a11y_extended_undo_help">उलट को कम से कम 30 सेकंड के लिए उपलब्ध रखो।</string>
+    <string name="brink_a11y_system">Android पहुँच योग्यता सेटिंग्स</string>
+    <string name="brink_a11y_system_help">पाठ आकार, आवर्धन, स्क्रीन रीडर ते होर सेटिंग्स गी समायोजित करो।</string>
+    <string name="brink_a11y_time">%2$s चा %1$s</string>
+</resources>

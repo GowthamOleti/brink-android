@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arkibkan setiap episod yang telah dimainkan dalam katalog tersimpan %1$s. Salinan luar talian dan entri baris gilir yang belum selesai akan dialih keluar. Episod semasa, suka, penanda buku dan sejarah mendengar dikekalkan.</string>
     <string name="brink_ui_archive_selected_d70bea">Arkibkan yang dipilih</string>
     <string name="brink_ui_archived_eddc81">Diarkibkan</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pada had, Main Seterusnya boleh menggantikan keluaran Main Kemudian daripada muat semula yang sama. Episod yang sudah ada dalam Seterusnya kekal dalam baris gilir.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Apabila had dicapai, Main seterusnya boleh menggantikan keluaran Main terakhir daripada muat semula yang sama. Episod yang sudah ada dalam Seterusnya kekal dalam baris gilir.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio dan video</string>
     <string name="brink_ui_audio_only_bdba76">Audio sahaja</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Muat turun automatik dimatikan dalam Tetapan → Muat turun; hidupkannya supaya ini berfungsi.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Tetapan baris gilir automatik tidak tersedia semasa pustaka anda dimuatkan atau dipulihkan.</string>
     <string name="brink_ui_available_offline_3e5798">Tersedia luar talian</string>
-    <string name="brink_ui_best_day_16161d">Hari terbaik %1$s</string>
     <string name="brink_ui_black_b406fb">Hitam</string>
     <string name="brink_ui_bookmark_441da1">Penanda buku</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Tanda kedudukan semasa</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Budaya &amp; Seni</string>
     <string name="brink_ui_current_folder_5aeab2">Folder semasa</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Tukar kelajuan main</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Pendengaran harian untuk 30 hari lepas</string>
     <string name="brink_ui_dark_ae1ef0">Gelap</string>
     <string name="brink_ui_date_followed_462d1d">Tarikh diikuti</string>
     <string name="brink_ui_days_listened_817604">Hari mendengar</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Rancangan tersembunyi</string>
     <string name="brink_ui_hide_transcript_53025e">Sembunyikan transkrip</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idea &amp; Temu bual</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s jumlah</string>
     <string name="brink_ui_in_up_next_102205">Dalam Seterusnya</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Dalam Seterusnya. Alih keluar daripada Seterusnya</string>
-    <string name="brink_ui_inactive_episodes_010081">Episod tidak aktif</string>
     <string name="brink_ui_inbox_options_2cfaa5">Pilihan Peti Masuk</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Termasuk semua rancangan yang diikuti</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro dan outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Main balik berhenti · ketik main untuk cuba lagi</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Episod yang telah dimainkan berada di bawah Selesai.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Episod yang telah dimainkan berada di bawah Selesai, yang diarkibkan di bawah Diarkibkan.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episod yang telah dimainkan</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Pemain dan mini pemain</string>
     <string name="brink_ui_playing_298c39">Sedang dimainkan</string>
     <string name="brink_ui_playing_now_885700">Sedang dimainkan sekarang</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Sebelum bab 1 · %1$d bab</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d hari mendengar · hari terbaik %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Padam %1$d muat turun · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Simpan %1$d episod belum dimainkan terbaharu daripada %2$s untuk didengar luar talian. Muat turun mengikut tetapan data mudah alih anda.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Pilih %1$d pertama</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">Memaparkan %1$d pertama daripada %2$d episod.</item>

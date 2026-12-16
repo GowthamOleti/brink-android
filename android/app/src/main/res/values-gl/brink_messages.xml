@@ -30,15 +30,15 @@
     <string name="brink_msg_artwork_will_refresh_as_it_appears_2c7c92">As portadas actualizaranse a medida que aparezan</string>
     <string name="brink_msg_artwork_could_not_be_refreshed_try_again_297c07">Non se puido actualizar as portadas. Tenta de novo.</string>
     <string name="brink_msg_playback_changed_try_again_a708ed">A reprodución cambiou. Tenta de novo.</string>
-    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">A continuación baleirouse. Restáurao desde o historial da cola.</string>
+    <string name="brink_msg_up_next_cleared_restore_it_from_queue_hi_8b44df">Baleirouse A continuación. Restáurao desde o historial de A continuación.</string>
     <string name="brink_msg_playback_could_not_end_try_again_8adbc4">A reprodución non puido rematar. Tenta de novo.</string>
     <string name="brink_msg_this_ad_chapter_could_not_be_skipped_saf_eed7ea">Este capítulo publicitario non se puido omitir de forma segura.</string>
     <string name="brink_msg_playback_changed_open_episode_actions_ag_0afb81">A reprodución cambiou. Volve abrir as accións do episodio.</string>
     <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">As accións do episodio non puideron rematar. Tenta de novo.</string>
     <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">A cola cambiou, pero non se puido gardar o seu historial de desfacer.</string>
     <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">Non se puido ordenar A continuación. Tenta de novo.</string>
-    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Este historial da cola pertence a unha biblioteca anterior.</string>
-    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Non se puido restaurar o historial da cola. Tenta de novo.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Este historial de A continuación pertence a unha biblioteca anterior.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Non se puido restaurar o historial de A continuación. Téntao de novo.</string>
     <string name="brink_msg_removed_from_up_next_410e02">Retirado de A continuación</string>
     <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">A reprodución cambiou antes da edición da cola. Tenta de novo.</string>
     <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Non se puido engadir o pasaxe aos marcadores.</string>
@@ -94,8 +94,8 @@
     <string name="brink_msg_up_next_is_already_in_this_order_574c59">A continuación xa ten esta orde</string>
     <string name="brink_msg_queue_sorted_saving_will_retry_747997">Cola ordenada. Tentarase gardar de novo.</string>
     <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">Cola ordenada. Non se puido gardar o historial de desfacer.</string>
-    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Cola ordenada · Desfacer no historial da cola</string>
-    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">A cola cambiou. Volve abrir o historial da cola e tenta de novo.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">Cola ordenada · Desfacer no historial de A continuación</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">A cola cambiou. Volve abrir o historial de A continuación e téntao de novo.</string>
     <string name="brink_msg_up_next_restored_4bc669">A continuación restaurado</string>
     <string name="brink_msg_no_episodes_to_add_46f603">Non hai episodios que engadir</string>
     <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">Non se puido gardar o historial de desfacer</string>
@@ -131,167 +131,134 @@
     <string name="brink_msg_replace_library_d569e7">Substituír biblioteca</string>
     <plurals name="brink_msg_episodes_archived_5adcaf">
         <item quantity="one">%1$d episodio arquivado</item>
-        <item quantity="many">%1$d de episodios arquivados</item>
         <item quantity="other">%1$d episodios arquivados</item>
     </plurals>
     <plurals name="brink_msg_episodes_unarchived_887c5d">
         <item quantity="one">%1$d episodio desarquivado</item>
-        <item quantity="many">%1$d de episodios desarquivados</item>
         <item quantity="other">%1$d episodios desarquivados</item>
     </plurals>
     <plurals name="brink_msg_episodes_playing_next_0b2a36">
         <item quantity="one">%1$d episodio reproducirase a continuación</item>
-        <item quantity="many">%1$d de episodios reproduciranse a continuación</item>
         <item quantity="other">%1$d episodios reproduciranse a continuación</item>
     </plurals>
     <plurals name="brink_msg_episodes_added_to_up_next_604ed3">
         <item quantity="one">%1$d episodio engadido a A continuación</item>
-        <item quantity="many">%1$d de episodios engadidos a A continuación</item>
         <item quantity="other">%1$d episodios engadidos a A continuación</item>
     </plurals>
     <plurals name="brink_msg_episodes_removed_from_up_next_056f4b">
         <item quantity="one">%1$d episodio retirado de A continuación</item>
-        <item quantity="many">%1$d de episodios retirados de A continuación</item>
         <item quantity="other">%1$d episodios retirados de A continuación</item>
     </plurals>
     <plurals name="brink_msg_episodes_marked_as_played_af217e">
         <item quantity="one">%1$d episodio marcado como reproducido</item>
-        <item quantity="many">%1$d de episodios marcados como reproducidos</item>
         <item quantity="other">%1$d episodios marcados como reproducidos</item>
     </plurals>
     <plurals name="brink_msg_episodes_marked_unplayed_36f2b0">
         <item quantity="one">%1$d episodio marcado como non reproducido</item>
-        <item quantity="many">%1$d de episodios marcados como non reproducidos</item>
         <item quantity="other">%1$d episodios marcados como non reproducidos</item>
     </plurals>
     <plurals name="brink_msg_episodes_liked_a2d6c5">
         <item quantity="one">%1$d episodio con Gústame</item>
-        <item quantity="many">%1$d de episodios con Gústame</item>
         <item quantity="other">%1$d episodios con Gústame</item>
     </plurals>
     <plurals name="brink_msg_episodes_unliked_612f55">
         <item quantity="one">%1$d episodio sen Gústame</item>
-        <item quantity="many">%1$d de episodios sen Gústame</item>
         <item quantity="other">%1$d episodios sen Gústame</item>
     </plurals>
     <plurals name="brink_msg_downloads_added_b4f733">
         <item quantity="one">%1$d descarga engadida</item>
-        <item quantity="many">%1$d de descargas engadidas</item>
         <item quantity="other">%1$d descargas engadidas</item>
     </plurals>
     <plurals name="brink_msg_downloads_removed_999218">
         <item quantity="one">%1$d descarga retirada</item>
-        <item quantity="many">%1$d de descargas retiradas</item>
         <item quantity="other">%1$d descargas retiradas</item>
     </plurals>
     <plurals name="brink_msg_kept_for_playback_59a34e">
         <item quantity="one">%1$d conservado para a reprodución</item>
-        <item quantity="many">%1$d conservados para a reprodución</item>
         <item quantity="other">%1$d conservados para a reprodución</item>
     </plurals>
     <plurals name="brink_msg_downloads_updated_7c31d8">
         <item quantity="one">%1$d descarga actualizada</item>
-        <item quantity="many">%1$d de descargas actualizadas</item>
         <item quantity="other">%1$d descargas actualizadas</item>
     </plurals>
     <plurals name="brink_msg_moved_downloads_0ca289">
         <item quantity="one">%1$d descarga movida</item>
-        <item quantity="many">%1$d de descargas movidas</item>
         <item quantity="other">%1$d descargas movidas</item>
     </plurals>
     <plurals name="brink_msg_stayed_in_their_original_location_273886">
         <item quantity="one">%1$d quedou na súa ubicación orixinal</item>
-        <item quantity="many">%1$d quedaron na súa ubicación orixinal</item>
         <item quantity="other">%1$d quedaron na súa ubicación orixinal</item>
     </plurals>
     <plurals name="brink_msg_added_to_up_next_508a7b">
         <item quantity="one">%1$d engadido a A continuación</item>
-        <item quantity="many">%1$d engadidos a A continuación</item>
         <item quantity="other">%1$d engadidos a A continuación</item>
     </plurals>
     <plurals name="brink_msg_unavailable_episodes_skipped_04177c">
         <item quantity="one">%1$d episodio non dispoñible omitido</item>
-        <item quantity="many">%1$d de episodios non dispoñibles omitidos</item>
         <item quantity="other">%1$d episodios non dispoñibles omitidos</item>
     </plurals>
     <plurals name="brink_msg_new_episodes_aec25b">
         <item quantity="one">%1$d episodio novo</item>
-        <item quantity="many">%1$d de episodios novos</item>
         <item quantity="other">%1$d episodios novos</item>
     </plurals>
     <plurals name="brink_msg_skipped_or_unavailable_6a59ba">
         <item quantity="one">%1$d omitido ou non dispoñible</item>
-        <item quantity="many">%1$d omitidos ou non dispoñibles</item>
         <item quantity="other">%1$d omitidos ou non dispoñibles</item>
     </plurals>
     <plurals name="brink_msg_added_episodes_to_e4e149">
         <item quantity="one">%1$d episodio engadido a %2$s</item>
-        <item quantity="many">%1$d de episodios engadidos a %2$s</item>
         <item quantity="other">%1$d episodios engadidos a %2$s</item>
     </plurals>
     <plurals name="brink_msg_saved_episodes_to_31dd81">
         <item quantity="one">%1$d episodio gardado en «%2$s»</item>
-        <item quantity="many">%1$d de episodios gardados en «%2$s»</item>
         <item quantity="other">%1$d episodios gardados en «%2$s»</item>
     </plurals>
     <plurals name="brink_msg_shows_6d8dbb">
         <item quantity="one">%1$d podcast</item>
-        <item quantity="many">%1$d de podcasts</item>
         <item quantity="other">%1$d podcasts</item>
     </plurals>
     <plurals name="brink_msg_playlists_35311e">
         <item quantity="one">%1$d lista</item>
-        <item quantity="many">%1$d de listas</item>
         <item quantity="other">%1$d listas</item>
     </plurals>
     <plurals name="brink_msg_bookmarks_03c6f2">
         <item quantity="one">%1$d marcador</item>
-        <item quantity="many">%1$d de marcadores</item>
         <item quantity="other">%1$d marcadores</item>
     </plurals>
     <plurals name="brink_msg_followed_podcasts_f6c5a5">
         <item quantity="one">%1$d podcast seguido</item>
-        <item quantity="many">%1$d de podcasts seguidos</item>
         <item quantity="other">%1$d podcasts seguidos</item>
     </plurals>
     <plurals name="brink_msg_already_followed_96bea3">
         <item quantity="one">%1$d xa seguido</item>
-        <item quantity="many">%1$d xa seguidos</item>
         <item quantity="other">%1$d xa seguidos</item>
     </plurals>
     <plurals name="brink_msg_unavailable_4680f3">
         <item quantity="one">%1$d non dispoñible</item>
-        <item quantity="many">%1$d non dispoñibles</item>
         <item quantity="other">%1$d non dispoñibles</item>
     </plurals>
     <plurals name="brink_msg_files_deleted_7011d7">
         <item quantity="one">%1$d ficheiro eliminado</item>
-        <item quantity="many">%1$d de ficheiros eliminados</item>
         <item quantity="other">%1$d ficheiros eliminados</item>
     </plurals>
     <plurals name="brink_msg_updated_of_shows_9571b8">
         <item quantity="one">%1$d de %2$d podcast actualizado</item>
-        <item quantity="many">%1$d de %2$d podcasts actualizados</item>
         <item quantity="other">%1$d de %2$d podcasts actualizados</item>
     </plurals>
     <plurals name="brink_msg_already_refreshing_38aeb4">
         <item quantity="one">%1$d xa se está actualizando</item>
-        <item quantity="many">%1$d xa se están actualizando</item>
         <item quantity="other">%1$d xa se están actualizando</item>
     </plurals>
     <plurals name="brink_msg_have_no_publisher_feed_8523c7">
         <item quantity="one">%1$d non ten feed do editor</item>
-        <item quantity="many">%1$d non teñen feed do editor</item>
         <item quantity="other">%1$d non teñen feed do editor</item>
     </plurals>
     <plurals name="brink_msg_exported_podcast_subscriptions_551e71">
         <item quantity="one">%1$d subscrición a podcast exportada.</item>
-        <item quantity="many">%1$d de subscricións a podcasts exportadas.</item>
         <item quantity="other">%1$d subscricións a podcasts exportadas.</item>
     </plurals>
     <plurals name="brink_msg_followed_podcasts_d85a72">
         <item quantity="one">%1$d podcast seguido</item>
-        <item quantity="many">%1$d de podcasts seguidos</item>
         <item quantity="other">%1$d podcasts seguidos</item>
     </plurals>
 </resources>

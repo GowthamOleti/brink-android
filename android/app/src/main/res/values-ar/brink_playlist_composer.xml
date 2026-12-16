@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">الأنواع</string>
+    <string name="brink_composer_any_genre">كل الأنواع</string>
+    <string name="brink_composer_search_genres">البحث في الأنواع</string>
+    <string name="brink_composer_edit">تحرير قائمة التشغيل</string>
+    <string name="brink_composer_on">مُفعّل</string>
+    <string name="brink_playlist_under_an_hour">أقل من ساعة</string>
+</resources>

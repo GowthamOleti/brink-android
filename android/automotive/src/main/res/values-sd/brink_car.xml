@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">گوگل لائبريري جي هم وقت سازي هن تعمير ۾ دستياب ناهي.</string>
+    <string name="brink_car_sync_description">ساڳيو گوگل کاتو استعمال ڪريو جيئن توهان جي فون تي توهانجي پوڊ ڪاسٽ، پبليڪيشن ۽ ٻڌڻ جي پيش رفت کي هم وقت سازي ڪرڻ لاءِ.</string>
+    <string name="brink_car_opml_link">HTTPS لنڪ هڪ OPML فائل سان</string>
+    <string name="brink_car_section_sync">لائبريري هم وقت سازي</string>
+    <string name="brink_car_library_load_failed">توھان جي لائبريري کولي نه سگھي. سيٽنگون بند ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
+    <string name="brink_car_search_no_results">ڪو به پوڊ ڪاسٽ \"%1$s\" سان نه ٿو ملي.</string>
+    <string name="brink_car_search_prompt">پيروي ڪرڻ لاءِ پوڊ ڪاسٽ جي ڳولا ڪريو.</string>
+    <string name="brink_car_refresh_episodes">قسطن کي تازو ڪريو</string>
+    <string name="brink_car_library_empty">توهان اڃان تائين ڪنهن به پوڊ ڪاسٽ جي پيروي نه ڪئي آهي. ڪجھ شامل ڪريو، پوء انھن کي ميڊيا اسڪرين مان براؤز ڪريو.</string>
+    <string name="brink_car_speed">رفتار</string>
+    <string name="brink_car_trim_silence_detail">مختصر تقرير ۾ وقفو</string>
+    <string name="brink_car_volume_boost">حجم وڌائڻ</string>
+    <string name="brink_car_volume_boost_detail">روڊ جي شور کان وڌيڪ بلند آواز</string>
+    <string name="brink_car_show_played">ادا ڪيل قسطون ڏيکاريو</string>
+    <string name="brink_car_show_played_detail">پوڊ ڪاسٽ کي براؤز ڪرڻ وقت ادا ڪيل قسطون شامل ڪريو</string>
+    <string name="brink_car_metered_downloads">موبائل ڊيٽا تي ڊائون لوڊ ڪريو</string>
+    <string name="brink_car_metered_downloads_detail">وائي فائي تي قسطن جي ڊائون لوڊ کي بند ڪري ٿو</string>
+    <string name="brink_car_downloads_note">ڊائون لوڊ ٿيل قسطون لئبرري → ميڊيا اسڪرين تي ڊائون لوڊ ۽ ڪنيڪشن کان سواءِ هلن ٿيون.</string>
+    <string name="brink_car_notices">نوٽيس</string>
+    <string name="brink_car_library_notices">%1$s نوٽيس</string>
+    <string name="brink_car_document_load_failed">هي دستاويز لوڊ نه ٿي سگهيو.</string>
+    <string name="brink_car_about_version">ڪارن لاءِ ڪناري %1$s</string>
+    <string name="brink_car_about_guest">مهمان طور ٻڌو يا لائبريري هم وقت سازي ۾ پنهنجو گوگل اڪائونٽ ڳنڍيو.</string>
+    <string name="brink_car_open_source_licences">اوپن سورس لائسنس</string>
+</resources>

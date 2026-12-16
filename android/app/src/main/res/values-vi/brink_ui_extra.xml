@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Lưu trữ mọi tập đã phát trong danh mục đã lưu của %1$s. Bản sao ngoại tuyến và các mục đang chờ trong hàng đợi sẽ bị xóa. Tập hiện tại, mục đã thích, dấu trang và lịch sử nghe được giữ lại.</string>
     <string name="brink_ui_archive_selected_d70bea">Lưu trữ mục đã chọn</string>
     <string name="brink_ui_archived_eddc81">Đã lưu trữ</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Khi đạt giới hạn, Tiếp theo có thể thay thế tập Phát sau trong cùng lần làm mới. Các tập đã có trong Tiếp theo vẫn nằm trong hàng đợi.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Khi đạt giới hạn, Phát tiếp theo có thể thay thế một tập Phát sau cùng từ cùng lần làm mới. Các tập đã có trong Tiếp theo vẫn ở trong hàng đợi.</string>
     <string name="brink_ui_audio_and_video_0b7345">Âm thanh và video</string>
     <string name="brink_ui_audio_only_bdba76">Chỉ âm thanh</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Tự động tải xuống đang tắt trong Cài đặt → Tải xuống; hãy bật để dùng tính năng này.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Không thể dùng cài đặt hàng đợi tự động khi thư viện đang tải hoặc khôi phục.</string>
     <string name="brink_ui_available_offline_3e5798">Có sẵn ngoại tuyến</string>
-    <string name="brink_ui_best_day_16161d">Ngày nghe nhiều nhất %1$s</string>
     <string name="brink_ui_black_b406fb">Đen</string>
     <string name="brink_ui_bookmark_441da1">Dấu trang</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Đặt dấu trang tại vị trí hiện tại</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Văn hóa &amp; Nghệ thuật</string>
     <string name="brink_ui_current_folder_5aeab2">Thư mục hiện tại</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Chuyển đổi tốc độ phát</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Thời gian nghe mỗi ngày trong 30 ngày qua</string>
     <string name="brink_ui_dark_ae1ef0">Tối</string>
     <string name="brink_ui_date_followed_462d1d">Ngày theo dõi</string>
     <string name="brink_ui_days_listened_817604">Số ngày đã nghe</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Chương trình đã ẩn</string>
     <string name="brink_ui_hide_transcript_53025e">Ẩn bản ghi lời</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ý tưởng &amp; Phỏng vấn</string>
-    <string name="brink_ui_in_total_9fdc22">Tổng cộng %1$s</string>
     <string name="brink_ui_in_up_next_102205">Trong Tiếp theo</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Trong Tiếp theo. Xóa khỏi Tiếp theo</string>
-    <string name="brink_ui_inactive_episodes_010081">Tập không hoạt động</string>
     <string name="brink_ui_inbox_options_2cfaa5">Tùy chọn Hộp thư</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Bao gồm tất cả chương trình đã theo dõi</string>
     <string name="brink_ui_intro_and_outro_32444e">Đoạn mở đầu và kết thúc</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Phát đã dừng · nhấn phát để thử lại</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Các tập đã phát nằm trong Đã hoàn tất.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Các tập đã phát nằm trong Đã hoàn tất, các tập đã lưu trữ nằm trong Đã lưu trữ.</string>
-    <string name="brink_ui_played_episodes_fcf595">Các tập đã phát</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Trình phát và trình phát mini</string>
     <string name="brink_ui_playing_298c39">Đang phát</string>
     <string name="brink_ui_playing_now_885700">Đang phát</string>
@@ -348,75 +343,51 @@
     <string name="brink_ui_your_library_fd740f">Thư viện của bạn</string>
     <string name="brink_ui_your_year_b1a186">Năm của bạn</string>
     <plurals name="brink_ui_add_episodes_to_playlist_28f29c">
-        <item quantity="one">Thêm %1$d tập vào danh sách phát</item>
         <item quantity="other">Thêm %1$d tập vào danh sách phát</item>
     </plurals>
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
-        <item quantity="one">Trước chương 1 · %1$d chương</item>
         <item quantity="other">Trước chương 1 · %1$d chương</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">Đã nghe %1$d ngày · ngày nghe nhiều nhất %2$s</item>
-        <item quantity="other">Đã nghe %1$d ngày · ngày nghe nhiều nhất %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
-        <item quantity="one">Xóa %1$d bản tải xuống · %2$s</item>
         <item quantity="other">Xóa %1$d bản tải xuống · %2$s</item>
     </plurals>
     <plurals name="brink_ui_download_episodes_627193">
-        <item quantity="one">Tải xuống %1$d tập?</item>
         <item quantity="other">Tải xuống %1$d tập?</item>
     </plurals>
     <plurals name="brink_ui_downloads_recorded_on_this_device_516752">
-        <item quantity="one">%1$d bản tải xuống · %2$s được ghi nhận trên thiết bị này.</item>
         <item quantity="other">%1$d bản tải xuống · %2$s được ghi nhận trên thiết bị này.</item>
     </plurals>
     <plurals name="brink_ui_first_episodes_7dc4c5">
-        <item quantity="one">%1$d tập đầu tiên</item>
         <item quantity="other">%1$d tập đầu tiên</item>
     </plurals>
     <plurals name="brink_ui_follow_podcasts_from_this_file_your_exis_13566b">
-        <item quantity="one">Theo dõi %1$d podcast từ tệp này? Thư viện và lịch sử nghe hiện có của bạn được giữ lại.</item>
         <item quantity="other">Theo dõi %1$d podcast từ tệp này? Thư viện và lịch sử nghe hiện có của bạn được giữ lại.</item>
     </plurals>
     <plurals name="brink_ui_last_days_ecb83f">
-        <item quantity="one">%1$d ngày qua</item>
         <item quantity="other">%1$d ngày qua</item>
     </plurals>
     <plurals name="brink_ui_of_podcasts_enabled_e055c9">
-        <item quantity="one">Đã bật %1$d trong %2$d podcast</item>
         <item quantity="other">Đã bật %1$d trong %2$d podcast</item>
     </plurals>
     <plurals name="brink_ui_pending_episodes_8716ee">
-        <item quantity="one">%1$d tập đang chờ</item>
         <item quantity="other">%1$d tập đang chờ</item>
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_14a6fc">
-        <item quantity="one">Lưu %1$d tập mới nhất chưa phát của %2$s để nghe ngoại tuyến, số lượt tải xuống đồng thời tối đa của Brink. Tải xuống tuân theo cài đặt dữ liệu di động của bạn.</item>
         <item quantity="other">Lưu %1$d tập mới nhất chưa phát của %2$s để nghe ngoại tuyến, số lượt tải xuống đồng thời tối đa của Brink. Tải xuống tuân theo cài đặt dữ liệu di động của bạn.</item>
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
-        <item quantity="one">Lưu %1$d tập mới nhất chưa phát của %2$s để nghe ngoại tuyến. Tải xuống tuân theo cài đặt dữ liệu di động của bạn.</item>
         <item quantity="other">Lưu %1$d tập mới nhất chưa phát của %2$s để nghe ngoại tuyến. Tải xuống tuân theo cài đặt dữ liệu di động của bạn.</item>
     </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Chọn %1$d tập đầu</item>
-        <item quantity="other">Chọn %1$d tập đầu</item>
-    </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
-        <item quantity="one">Đang hiện %1$d tập đầu trong số %2$d tập.</item>
         <item quantity="other">Đang hiện %1$d tập đầu trong số %2$d tập.</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_narrow_the_fbbf5f">
-        <item quantity="one">Đang hiện %1$d tập đầu trong số %2$d tập. Hãy thu hẹp quy tắc để tìm kết quả khớp khác.</item>
         <item quantity="other">Đang hiện %1$d tập đầu trong số %2$d tập. Hãy thu hẹp quy tắc để tìm kết quả khớp khác.</item>
     </plurals>
     <plurals name="brink_ui_start_with_from_its_matches_and_replace_c1adb3">
-        <item quantity="one">Bắt đầu %1$s bằng %2$s từ %3$d kết quả khớp của nó và thay thế hàng đợi hiện tại?</item>
         <item quantity="other">Bắt đầu %1$s bằng %2$s từ %3$d kết quả khớp của nó và thay thế hàng đợi hiện tại?</item>
     </plurals>
     <plurals name="brink_ui_waiting_episodes_58d030">
-        <item quantity="one">%1$d tập đang chờ</item>
         <item quantity="other">%1$d tập đang chờ</item>
     </plurals>
 </resources>

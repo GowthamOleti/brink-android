@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Zvrsti</string>
+    <string name="brink_composer_any_genre">Vse zvrsti</string>
+    <string name="brink_composer_search_genres">Išči zvrsti</string>
+    <string name="brink_composer_edit">Uredi seznam predvajanja</string>
+    <string name="brink_composer_on">Vklopljeno</string>
+    <string name="brink_playlist_under_an_hour">Krajše od 1 ure</string>
+</resources>

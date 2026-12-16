@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Dewiswch ddarn trawsgrifiad</string>
+    <string name="brink_use_passage">Defnyddiwch ddetholiad</string>
+    <string name="brink_passage_missing">Dim trawsgrifiad wedi\'i amseru ger y nod tudalen hwn. Agorwch y trawsgrifiad pennod neu rhowch y dyfyniad â llaw.</string>
+    <string name="brink_metered_paused">Gohiriwyd chwarae ar ddata mesuredig</string>
+    <string name="brink_play_linked_clip">Chwarae’r clip · %1$s–%2$s</string>
+</resources>

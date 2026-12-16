@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Jied ia ka bynta ba la thoh</string>
+    <string name="brink_use_passage">Pyndonkam ia ka jingjied</string>
+    <string name="brink_passage_missing">Ka jingthoh ba la buh por hajan kane ka kot. Plie ia ka jingthoh jong ka episode lane pynrung ia ka jingkynthoh da ka kti.</string>
+    <string name="brink_metered_paused">Ka jingpyni la pynsangeh ha ki data ba la thew</string>
+    <string name="brink_play_linked_clip">Sawa ia ka clip · %1$s–%2$s</string>
+</resources>

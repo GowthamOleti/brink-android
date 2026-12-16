@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ہمیشہ اگلا شفل کریں آن ہے۔ اگلی قسط بے ترتیب منتخب کی جاتی ہے۔</string>
+    <string name="brink_p12_after_up_next_list">اگلا ختم ہونے کے بعد: آپ کی شروع کردہ فہرست جاری رکھیں</string>
+    <string name="brink_p12_after_up_next_show">اگلا ختم ہونے کے بعد: دستیاب ہو تو اس شو سے خودکار چلائیں</string>
+    <string name="brink_p12_after_up_next_stops">اگلا ختم ہونے کے بعد: پلے بیک رک جاتا ہے</string>
+    <string name="brink_p12_up_next_settings">اگلا کی ترتیبات</string>
+    <string name="brink_p12_shuffle_order_once">ترتیب ایک بار شفل کریں</string>
+    <string name="brink_p12_auto_added">خودکار شامل</string>
+    <string name="brink_p12_manually_queued">دستی طور پر قطار میں</string>
+    <string name="brink_p12_not_downloaded">ڈاؤن لوڈ نہیں ہوا</string>
+    <string name="brink_p12_playlist_save_limit">ایک پلے لسٹ میں 1,000 تک اقساط محفوظ کریں۔</string>
+    <string name="brink_p12_unliked">پسند ہٹا دی گئی</string>
+    <string name="brink_p12_manage_playlists">پلے لسٹس کا نظم کریں</string>
+    <string name="brink_p12_manage_playlists_hint">یہ قسط شامل کرنے کے لیے پلے لسٹ پر تھپتھپائیں۔ ہٹانے کے لیے نشان زدہ پلے لسٹ پر تھپتھپائیں۔</string>
+    <string name="brink_p12_removed_from_playlist">%1$s سے ہٹا دیا گیا</string>
+    <string name="brink_p12_playlist_no_changes">کوئی تبدیلی محفوظ نہیں ہوئی۔ چیک کریں کہ قسط دستیاب ہے اور پلے لسٹ میں جگہ ہے۔</string>
+    <string name="brink_p12_playlist_play_title">یہ پلے لسٹ کیسے چلے؟</string>
+    <string name="brink_p12_playlist_play_body">اگلا چلائیں اور آخر میں چلائیں صرف غائب اقساط شامل کرتے ہیں اور آپ کی موجودہ قطار برقرار رکھتے ہیں۔ تبدیل کرنا ابھی پلے بیک شروع کرتا ہے اور %1$s ہٹا دیتا ہے۔ آپ کی پچھلی قطار اگلا کی سرگزشت میں محفوظ ہو جاتی ہے۔</string>
+    <string name="brink_p12_replace_and_play">اگلا تبدیل کر کے چلائیں</string>
+    <string name="brink_p12_playlist_type">پلے لسٹ کی قسم</string>
+    <string name="brink_p12_playlist_type_manual">دستی</string>
+    <string name="brink_p12_playlist_type_smart">اسمارٹ</string>
+    <string name="brink_p12_smart_rule_guide">مماثل اقساط خودکار شامل کرنے کے لیے ایک اصول منتخب کریں۔</string>
+    <string name="brink_p12_smart_footer">مماثل اقساط خودکار طور پر ظاہر ہوتی ہیں۔</string>
+    <string name="brink_p12_manual_footer">کسی بھی قسط کے مینو سے اقساط خود منتخب کریں۔</string>
+    <string name="brink_p12_create_smart_playlist">اسمارٹ پلے لسٹ بنائیں</string>
+    <string name="brink_p12_filters_daily_limit">فلٹرز اور یومیہ حد</string>
+    <string name="brink_p12_custom_filters_daily_limit">حسب ضرورت فلٹرز اور یومیہ حد</string>
+    <string name="brink_p12_auto_add_front">نئی اقساط اگلا کے شروع میں جاتی ہیں۔</string>
+    <string name="brink_p12_auto_add_end">نئی اقساط اگلا کے آخر میں جاتی ہیں۔</string>
+    <string name="brink_p12_auto_add_starts_newest">اسے آن کرنے سے سب سے نئی دستیاب قسط سے آغاز ہوتا ہے، پھر آئندہ ریلیزز شامل ہوتی ہیں۔</string>
+    <string name="brink_p12_episode_filters">قسط کے فلٹرز</string>
+    <string name="brink_p12_any_length">کوئی بھی دورانیہ</string>
+    <string name="brink_p12_unknown_length_passes">نامعلوم دورانیے والی اقساط دورانیے کے فلٹرز سے گزر جاتی ہیں۔</string>
+    <string name="brink_p12_minimum_length">کم از کم دورانیہ</string>
+    <string name="brink_p12_maximum_length">زیادہ سے زیادہ دورانیہ</string>
+    <string name="brink_p12_episode_title">قسط کا عنوان</string>
+    <string name="brink_p12_title_includes">عنوان میں شامل ہو</string>
+    <string name="brink_p12_title_excludes">عنوان میں شامل نہ ہو</string>
+    <string name="brink_p12_any_of_these_words">ان میں سے کوئی بھی لفظ</string>
+    <string name="brink_p12_none_of_these_words">ان میں سے کوئی لفظ نہیں</string>
+    <string name="brink_p12_daily_queue_limit">یومیہ قطار کی حد</string>
+    <string name="brink_p12_daily_limit_footer">اس ڈیوائس پر اس شو سے خودکار اضافے گنتا ہے۔ کسی قسط کو چلانے یا ہٹانے سے جگہ خالی نہیں ہوتی۔ آدھی رات کو ری سیٹ ہوتا ہے۔</string>
+    <string name="brink_p12_filters_future_only">تبدیلیاں آئندہ ریلیزز پر لاگو ہوتی ہیں۔ پہلے سے چھوڑی گئی اقساط دوبارہ شامل نہیں ہوں گی۔</string>
+    <string name="brink_p12_reset_filters">فلٹرز ری سیٹ کریں</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">روزانہ %d</item>
+        <item quantity="other">روزانہ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">خودکار طور پر ڈاؤن لوڈ ہوا</string>
+    <string name="brink_p12_download_settings">ڈاؤن لوڈ کی ترتیبات</string>
+    <string name="brink_p12_library_search_catalog">انہی الفاظ سے پوڈکاسٹ کیٹلاگ میں تلاش کریں۔</string>
+    <string name="brink_p12_search_all_podcasts">تمام پوڈکاسٹس تلاش کریں</string>
+    <string name="brink_p12_search_your_library">اپنی لائبریری تلاش کریں</string>
+    <string name="brink_p12_following_status">فالو کر رہے ہیں۔ %1$s</string>
+    <string name="brink_p12_alerts_on">نئی قسط کے الرٹس آن ہیں۔</string>
+    <string name="brink_p12_alerts_off">نئی قسط کے الرٹس آف ہیں۔</string>
+    <string name="brink_p12_alerts_allow">نئی قسط کے الرٹس پانے کے لیے اطلاعات کی اجازت دیں۔</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">سلیپ ٹائمر %d منٹ کے لیے سیٹ ہو گیا</item>
+        <item quantity="other">سلیپ ٹائمر %d منٹ کے لیے سیٹ ہو گیا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">سلیپ ٹائمر اس قسط کے اختتام کے لیے سیٹ ہو گیا</item>
+        <item quantity="other">سلیپ ٹائمر %d اقساط کے اختتام کے لیے سیٹ ہو گیا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">سلیپ ٹائمر اس باب کے اختتام کے لیے سیٹ ہو گیا</item>
+        <item quantity="other">سلیپ ٹائمر %d ابواب کے اختتام کے لیے سیٹ ہو گیا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">سلیپ ٹائمر میں %d منٹ کا اضافہ ہو گیا</item>
+        <item quantity="other">سلیپ ٹائمر میں %d منٹ کا اضافہ ہو گیا</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">سلیپ ٹائمر آف</string>
+    <string name="brink_p12_now_playing_label">ابھی چل رہا ہے: %1$s، %2$s سے</string>
+    <string name="brink_p12_open_full_player">مکمل پلیئر کھولیں</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d میں سے پوزیشن %1$d پر منتقل کیا گیا</item>
+        <item quantity="other">%2$d میں سے پوزیشن %1$d پر منتقل کیا گیا</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube سے</string>
+    <string name="brink_podcast_settings_queue_limit">اگلا میں زیادہ سے زیادہ اقساط</string>
+    <string name="brink_podcast_settings_archive_help">غیر فعال آرکائیو یہ گنتا ہے کہ کسی قسط کو آخری بار چلائے، ڈاؤن لوڈ کیے یا اسکین کیے کتنا وقت ہوا۔ تازہ ترین رکھیں اس تعداد سے پرانی اقساط کو آرکائیو کرتا ہے جبکہ موجودہ قسط، اگلا اور بُک مارکس برقرار رہتے ہیں۔</string>
+    <string name="brink_p12_sleep_set_this_episode">سلیپ ٹائمر اس قسط کے اختتام کے لیے سیٹ ہو گیا</string>
+    <string name="brink_p12_sleep_set_this_chapter">سلیپ ٹائمر اس باب کے اختتام کے لیے سیٹ ہو گیا</string>
+</resources>

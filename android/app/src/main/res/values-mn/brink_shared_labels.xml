@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Шинэ ангийн сэрэмжлүүлэг</string>
+    <string name="brink_p15_au_alerts">Шинэ ангийн сэрэмжлүүлэг</string>
+    <string name="brink_p15_au_links_title">Ангийн хязгаар ба холбоосууд</string>
+    <string name="brink_p15_au_bedtime_not_now">Одоо биш</string>
+    <string name="brink_p15_au_folder_restore">Сэргээх</string>
+    <string name="brink_p15_ex_walk_1_title">Brink-д тавтай морилно уу</string>
+    <string name="brink_p15_ex_walk_3_title">Бүлгүүд</string>
+    <string name="brink_p15_ex_walk_next">Дараах</string>
+    <string name="brink_p15_ex_walk_done">Сонсож эхлээрэй</string>
+    <string name="brink_p15_ex_walk_skip">Алгасах</string>
+    <string name="brink_p15_ex_walk_page">%2$d-ийн %1$d-р хуудас</string>
+    <string name="brink_p15_ex_tap_details">Ангийн дэлгэрэнгүй мэдээлэл</string>
+    <string name="brink_p15_ex_tap_play">Тоглуулах</string>
+    <string name="brink_p15_ex_tap_download">Татаж авах</string>
+    <string name="brink_p15_ex_compact">Ангийн авсаархан картууд</string>
+    <string name="brink_p15_ex_preview">Урьдчилан үзэх</string>
+    <string name="brink_p15_ex_whats_new_unread">Шинэ</string>
+    <string name="brink_p15_ex_topic_home">Нүүр</string>
+    <string name="brink_p15_ex_topic_up_next">Дараагийнх</string>
+    <string name="brink_p15_ex_topic_library">Номын сан</string>
+    <string name="brink_p15_ex_topic_search">Хайх</string>
+    <string name="brink_p15_ex_search_settings">Тохиргоо</string>
+    <string name="brink_p15_un_expanded">Дэлгэсэн</string>
+    <string name="brink_p15_un_collapsed">Хураасан</string>
+    <string name="brink_p15_un_like">Таалагдсан</string>
+    <string name="brink_settings_reminders">Сануулагч сонсох</string>
+</resources>

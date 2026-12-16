@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s programının kayıtlı kataloğundaki dinlenen tüm bölümleri arşivle. Çevrimdışı kopyalar ve bekleyen sıra girdileri kaldırılır. Geçerli bölüm, beğeniler, yer imleri ve dinleme geçmişi korunur.</string>
     <string name="brink_ui_archive_selected_d70bea">Seçilenleri arşivle</string>
     <string name="brink_ui_archived_eddc81">Arşivlendi</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sınırda, Sıradaki Olarak Oynat aynı yenilemedeki bir Sonra Oynat yayınının yerini alabilir. Zaten Sırada olan bölümler sırada kalır.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sınıra ulaşıldığında Sırada oynat, aynı yenilemedeki bir Sonda oynat yayınının yerini alabilir. Zaten Sırada\'da olan bölümler sırada kalır.</string>
     <string name="brink_ui_audio_and_video_0b7345">Ses ve video</string>
     <string name="brink_ui_audio_only_bdba76">Yalnızca ses</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Otomatik indirmeler Ayarlar → İndirilenler bölümünde kapalı; bunun çalışması için aç.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Kitaplık yüklenirken veya geri yüklenirken otomatik sıra ayarları kullanılamaz.</string>
     <string name="brink_ui_available_offline_3e5798">Çevrimdışı kullanılabilir</string>
-    <string name="brink_ui_best_day_16161d">En iyi gün: %1$s</string>
     <string name="brink_ui_black_b406fb">Siyah</string>
     <string name="brink_ui_bookmark_441da1">Yer imi</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Geçerli konuma yer imi ekle</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kültür ve sanat</string>
     <string name="brink_ui_current_folder_5aeab2">Geçerli klasör</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Oynatma hızını değiştir</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Son 30 günün günlük dinlemesi</string>
     <string name="brink_ui_dark_ae1ef0">Koyu</string>
     <string name="brink_ui_date_followed_462d1d">Takip tarihi</string>
     <string name="brink_ui_days_listened_817604">Dinlenen günler</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Gizli programlar</string>
     <string name="brink_ui_hide_transcript_53025e">Dökümü gizle</string>
     <string name="brink_ui_ideas_interviews_6a9add">Fikirler ve röportajlar</string>
-    <string name="brink_ui_in_total_9fdc22">Toplam %1$s</string>
     <string name="brink_ui_in_up_next_102205">Sırada</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Sırada. Sıradan kaldır</string>
-    <string name="brink_ui_inactive_episodes_010081">Etkin olmayan bölümler</string>
     <string name="brink_ui_inbox_options_2cfaa5">Gelen Kutusu seçenekleri</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Takip edilen tüm programları içerir</string>
     <string name="brink_ui_intro_and_outro_32444e">Giriş ve çıkış</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Oynatma durdu · yeniden denemek için oynata dokun</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Dinlenen bölümler Tamamlandı altında.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Dinlenen bölümler Tamamlandı, arşivlenenler Arşivlendi altında.</string>
-    <string name="brink_ui_played_episodes_fcf595">Dinlenen bölümler</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Oynatıcı ve mini oynatıcı</string>
     <string name="brink_ui_playing_298c39">Oynatılıyor</string>
     <string name="brink_ui_playing_now_885700">Şimdi oynatılıyor</string>
@@ -355,10 +350,6 @@
         <item quantity="one">1. bölümden önce · %1$d bölüm</item>
         <item quantity="other">1. bölümden önce · %1$d bölüm</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d gün dinlendi · en iyi gün %2$s</item>
-        <item quantity="other">%1$d gün dinlendi · en iyi gün %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d indirmeyi sil · %2$s</item>
         <item quantity="other">%1$d indirmeyi sil · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s programının dinlenmemiş en yeni %1$d bölümünü çevrimdışı dinlemek için kaydet. İndirmeler mobil veri ayarını izler.</item>
         <item quantity="other">%2$s programının dinlenmemiş en yeni %1$d bölümünü çevrimdışı dinlemek için kaydet. İndirmeler mobil veri ayarını izler.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">İlk %1$d öğeyi seç</item>
-        <item quantity="other">İlk %1$d öğeyi seç</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d bölümün ilk %1$d tanesi gösteriliyor.</item>

@@ -128,7 +128,7 @@ class BrinkShowEpisodeQueryTest {
             liked = setOf("row-5", "row-127"), inProgress = setOf("row-6"), downloaded = setOf("row-99"))
         val keys = rows.map { BrinkEpisodeBrowseKey(it.id, it.title, it.publishedAt, it.durationSeconds, it.seasonNumber, it.audio, it.guid) }
         for (sort in BrinkShowEpisodeSort.entries) for (grouping in BrinkShowEpisodeGrouping.entries) {
-            for (filter in listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) {
+            for (filter in listOf("Episodes", "All episodes", "In progress", "Liked", "Completed", "Archived")) {
                 val request = request(sort, grouping, filter)
                 val full = BrinkShowEpisodeQueries.index(request, rows, context, 1) {}
                 val compact = BrinkShowEpisodeQueries.browseIndex(request, keys.asSequence(), context, 1) {}

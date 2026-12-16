@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ការ​ធ្វើ​សមកាលកម្ម​បណ្ណាល័យ Google មិន​អាច​ប្រើ​បាន​ក្នុង​ការ​បង្កើត​នេះ​ទេ។</string>
+    <string name="brink_car_sync_description">ប្រើគណនី Google ដូចគ្នានៅលើទូរសព្ទរបស់អ្នក ដើម្បីធ្វើសមកាលកម្មផតខាស បញ្ជីចាក់ និងដំណើរការស្តាប់របស់អ្នក។</string>
+    <string name="brink_car_opml_link">HTTPS ភ្ជាប់ទៅឯកសារ OPML</string>
+    <string name="brink_car_section_sync">ធ្វើសមកាលកម្មបណ្ណាល័យ</string>
+    <string name="brink_car_library_load_failed">បណ្ណាល័យរបស់អ្នកមិនអាចបើកបានទេ។ បិទការកំណត់ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="brink_car_search_no_results">គ្មានផតខាសដែលត្រូវនឹង \"%1$s\" ទេ។</string>
+    <string name="brink_car_search_prompt">ស្វែងរកផតខាសដើម្បីតាមដាន។</string>
+    <string name="brink_car_refresh_episodes">ធ្វើឱ្យភាគឡើងវិញ</string>
+    <string name="brink_car_library_empty">អ្នកមិនទាន់បានតាមដានផតខាសណាមួយនៅឡើយទេ។ បន្ថែមមួយចំនួន បន្ទាប់មករុករកពួកវាពីអេក្រង់មេឌៀ។</string>
+    <string name="brink_car_speed">ល្បឿន</string>
+    <string name="brink_car_trim_silence_detail">កាត់បន្ថយការផ្អាកក្នុងពេលនិយាយ</string>
+    <string name="brink_car_volume_boost">ការបង្កើនកម្រិតសំឡេង</string>
+    <string name="brink_car_volume_boost_detail">សំឡេងខ្លាំងជាងសំឡេងរំខានផ្លូវ</string>
+    <string name="brink_car_show_played">បង្ហាញវគ្គដែលបានចាក់</string>
+    <string name="brink_car_show_played_detail">រួមបញ្ចូលវគ្គដែលបានចាក់នៅពេលរកមើលផតខាស</string>
+    <string name="brink_car_metered_downloads">ទាញយកនៅលើទិន្នន័យចល័ត</string>
+    <string name="brink_car_metered_downloads_detail">បិទរក្សាការទាញយកភាគទៅ Wi-Fi</string>
+    <string name="brink_car_downloads_note">ភាគដែលបានទាញយកបង្ហាញនៅក្រោមបណ្ណាល័យ → ទាញយកនៅលើអេក្រង់មេឌៀ ហើយលេងដោយគ្មានការតភ្ជាប់។</string>
+    <string name="brink_car_notices">សេចក្តីជូនដំណឹង</string>
+    <string name="brink_car_library_notices">%1$s សេចក្តីជូនដំណឹង</string>
+    <string name="brink_car_document_load_failed">ឯកសារនេះមិនអាចផ្ទុកបានទេ។</string>
+    <string name="brink_car_about_version">ស្ពានសម្រាប់រថយន្ត %1$s</string>
+    <string name="brink_car_about_guest">ស្តាប់ជាភ្ញៀវ ឬភ្ជាប់គណនី Google របស់អ្នកនៅក្នុងសមកាលកម្មបណ្ណាល័យ។</string>
+    <string name="brink_car_open_source_licences">អាជ្ញាប័ណ្ណប្រភពបើកចំហ</string>
+</resources>

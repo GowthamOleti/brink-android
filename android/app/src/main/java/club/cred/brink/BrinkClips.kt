@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.graphics.createBitmap
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaCodec
@@ -172,7 +174,7 @@ internal object BrinkClipVideo {
 
     /** One bounded mutable frame, reused for every encoded progress step. */
     fun base(card: Bitmap, geometry: Geometry = Geometry()): IntArray {
-        val frame = Bitmap.createBitmap(geometry.width, geometry.height, Bitmap.Config.ARGB_8888)
+        val frame = createBitmap(geometry.width, geometry.height)
         try {
             val canvas = android.graphics.Canvas(frame)
             canvas.drawBitmap(card, null, android.graphics.Rect(0, 0, geometry.width, geometry.height), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))

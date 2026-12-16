@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">การซิงค์ห้องสมุดของ Google ไม่พร้อมใช้งานในโครงสร้างนี้</string>
+    <string name="brink_car_sync_description">ใช้บัญชี Google เดียวกันกับในโทรศัพท์ของคุณเพื่อซิงค์พอดแคสต์ เพลย์ลิสต์ และความคืบหน้าในการฟัง</string>
+    <string name="brink_car_opml_link">ลิงก์ HTTPS ไปยังไฟล์ OPML</string>
+    <string name="brink_car_section_sync">การซิงค์ไลบรารี</string>
+    <string name="brink_car_library_load_failed">ไม่สามารถเปิดห้องสมุดของคุณได้ ปิดการตั้งค่าแล้วลองอีกครั้ง</string>
+    <string name="brink_car_search_no_results">ไม่มีพอดแคสต์ที่ตรงกับ \"%1$s\"</string>
+    <string name="brink_car_search_prompt">ค้นหาพอดแคสต์ที่จะติดตาม</string>
+    <string name="brink_car_refresh_episodes">รีเฟรชตอนต่างๆ</string>
+    <string name="brink_car_library_empty">คุณยังไม่ได้ติดตามพอดแคสต์ใดๆ เพิ่มบางส่วน จากนั้นเรียกดูจากหน้าจอสื่อ</string>
+    <string name="brink_car_speed">ความเร็ว</string>
+    <string name="brink_car_trim_silence_detail">ทำให้การหยุดพูดสั้นลง</string>
+    <string name="brink_car_volume_boost">เพิ่มระดับเสียง</string>
+    <string name="brink_car_volume_boost_detail">เสียงดังกว่าเสียงถนน</string>
+    <string name="brink_car_show_played">แสดงตอนที่เล่น</string>
+    <string name="brink_car_show_played_detail">รวมตอนที่เล่นเมื่อเรียกดูพ็อดคาสท์</string>
+    <string name="brink_car_metered_downloads">ดาวน์โหลดบนข้อมูลมือถือ</string>
+    <string name="brink_car_metered_downloads_detail">ปิด ช่วยให้ดาวน์โหลดตอนไปยัง Wi-Fi</string>
+    <string name="brink_car_downloads_note">ตอนที่ดาวน์โหลดจะปรากฏใต้ Library → Downloads บนหน้าจอสื่อและเล่นได้โดยไม่ต้องเชื่อมต่อ</string>
+    <string name="brink_car_notices">ประกาศ</string>
+    <string name="brink_car_library_notices">%1$sประกาศ</string>
+    <string name="brink_car_document_load_failed">ไม่สามารถโหลดเอกสารนี้ได้</string>
+    <string name="brink_car_about_version">บริงค์สำหรับรถยนต์%1$s</string>
+    <string name="brink_car_about_guest">ฟังในฐานะแขกหรือเชื่อมต่อบัญชี Google ของคุณในการซิงค์ห้องสมุด</string>
+    <string name="brink_car_open_source_licences">ใบอนุญาตโอเพ่นซอร์ส</string>
+</resources>

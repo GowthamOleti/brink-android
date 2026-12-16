@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Titun isele titaniji</string>
+    <string name="brink_p15_au_alerts">Titun isele titaniji</string>
+    <string name="brink_p15_au_links_title">Òdiwọ̀n iṣẹ́lẹ̀ àti ìjápọ̀</string>
+    <string name="brink_p15_au_bedtime_not_now">Ko bayi</string>
+    <string name="brink_p15_au_folder_restore">Mu pada</string>
+    <string name="brink_p15_ex_walk_1_title">Kaabo si Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Awọn ipin</string>
+    <string name="brink_p15_ex_walk_next">Èyí tó kàn</string>
+    <string name="brink_p15_ex_walk_done">Bẹrẹ gbigbọ</string>
+    <string name="brink_p15_ex_walk_skip">Fò ó</string>
+    <string name="brink_p15_ex_walk_page">Ojú-ìwé %1$d nínú %2$d</string>
+    <string name="brink_p15_ex_tap_details">Awọn alaye isele</string>
+    <string name="brink_p15_ex_tap_play">Mu ṣiṣẹ</string>
+    <string name="brink_p15_ex_tap_download">Gba lati ayelujara</string>
+    <string name="brink_p15_ex_compact">Káàdì iṣẹ́lẹ̀ kéékèèké</string>
+    <string name="brink_p15_ex_preview">Awotẹlẹ</string>
+    <string name="brink_p15_ex_whats_new_unread">Tuntun</string>
+    <string name="brink_p15_ex_topic_home">Ile</string>
+    <string name="brink_p15_ex_topic_up_next">Atẹle</string>
+    <string name="brink_p15_ex_topic_library">Ile-ikawe</string>
+    <string name="brink_p15_ex_search_settings">Eto</string>
+    <string name="brink_p15_un_expanded">A ti ṣí i</string>
+    <string name="brink_p15_un_collapsed">A ti ká a</string>
+    <string name="brink_p15_un_like">Fẹran</string>
+    <string name="brink_settings_reminders">Awọn olurannileti gbigbọ</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archivie ducj i episodis riprodusûts dal catalic salvât di %1$s. Lis copiis fûr rêt e lis vôs in spiete di In code a vegnin gjavadis. L’episodi atuâl, i Plasûts, i segnalibris e la cronologjie di scolte a restin.</string>
     <string name="brink_ui_archive_selected_d70bea">Archiviâ la selezion</string>
     <string name="brink_ui_archived_eddc81">Archiviât</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al limit, Riprodusi dopo al pues sostituî une gnovetât di Riprodusi plui tart de stesse inzornament. I episodis za In code a restin in code.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al limit, Riprodusi dopo al pues sostituî une jessude di Riprodusi par ultin dal stes inzornament. I episodis za in In code a restin in code.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio e video</string>
     <string name="brink_ui_audio_only_bdba76">Dome audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">I scarichi automatics a son disativâts in Impostazions → Scarichi; ative-i par che al funzioni.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Lis impostazions de code automatiche no son disponibilis intant che la biblioteche e ven cjamade o ripristinade.</string>
     <string name="brink_ui_available_offline_3e5798">Disponibil fûr rêt</string>
-    <string name="brink_ui_best_day_16161d">Miôr dì: %1$s</string>
     <string name="brink_ui_black_b406fb">Neri</string>
     <string name="brink_ui_bookmark_441da1">Segnalibri</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Zonte un segnalibri te posizion atuâl</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Culture e arts</string>
     <string name="brink_ui_current_folder_5aeab2">Cartele atuâl</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cambie la velocitât di riproduzion</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Scolte di ogni dì dai ultins 30 dîs</string>
     <string name="brink_ui_dark_ae1ef0">Scûr</string>
     <string name="brink_ui_date_followed_462d1d">Date di seguiment</string>
     <string name="brink_ui_days_listened_817604">Dîs di scolte</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podcast platâts</string>
     <string name="brink_ui_hide_transcript_53025e">Plate la trascrizion</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideis e interviste</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s in dut</string>
     <string name="brink_ui_in_up_next_102205">In code</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">In code. Gjave di In code</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodis inativs</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opzions de cassele di jentrade</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Al includ ducj i podcast seguîts</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro e outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Riproduzion fermade · toche Riprodusi par tornâ a provâ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">I episodis riprodusûts a son in Completâts.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">I episodis riprodusûts a son in Completâts, chei archiviâts in Archiviâts.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodis riprodusûts</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Letôr e minilectôr</string>
     <string name="brink_ui_playing_298c39">In riproduzion</string>
     <string name="brink_ui_playing_now_885700">In riproduzion cumò</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Prime dal capitul 1 · %1$d capitul</item>
         <item quantity="other">Prime dal capitul 1 · %1$d capituj</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d dì di scolte · miôr dì: %2$s</item>
-        <item quantity="other">%1$d dîs di scolte · miôr dì: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Elimine %1$d scaricament · %2$s</item>
         <item quantity="other">Elimine %1$d scarichi · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Salve l’ultin episodi no riprodusût di %2$s (%1$d) pe scolte fûr rêt. I scarichi a seguin la tô impostazion dai dâts mobii.</item>
         <item quantity="other">Salve i ultins %1$d episodis no riprodusûts di %2$s pe scolte fûr rêt. I scarichi a seguin la tô impostazion dai dâts mobii.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Selezione i prins %1$d</item>
-        <item quantity="other">Selezione i prins %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Mostrâts i prins %1$d episodis su %2$d.</item>

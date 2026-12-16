@@ -73,7 +73,7 @@ internal object BrinkDownloadRepair {
             val previous = runCatching { state(app) }.getOrNull()
             val next = if (previous?.status == BrinkDownloadRepairStatus.Running && previous.source == expected) previous
                 else BrinkDownloadRepairState(UUID.randomUUID().toString(), expected)
-            check(device(app).edit().putString(NONCE, next.id).commit())
+            check(device(app).commitChanges { putString(NONCE, next.id) })
             BrinkStorage.transaction(app) { check(!BrinkStorage.restoring && source(app) == expected); save(app, next) }
             WorkManager.getInstance(app).enqueueUniqueWork(WORK, if (previous?.id == next.id) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.REPLACE,
                 OneTimeWorkRequestBuilder<BrinkDownloadRepairWorker>().setInputData(workDataOf("session" to next.id))
@@ -87,7 +87,7 @@ internal object BrinkDownloadRepair {
         return BrinkPersistenceExecutor.submit {
             try {
                 if (nonce(app) == id) {
-                    check(device(app).edit().putString(NONCE, UUID.randomUUID().toString()).commit())
+                    check(device(app).commitChanges { putString(NONCE, UUID.randomUUID().toString()) })
                     BrinkStorage.transaction(app) { raw(app)?.takeIf { it.id == id }?.let { save(app, it.copy(status = BrinkDownloadRepairStatus.Cancelled)) } }
                     WorkManager.getInstance(app).cancelUniqueWork(WORK)
                 }
@@ -96,7 +96,7 @@ internal object BrinkDownloadRepair {
     }
     /** Native tombstone is outside SQL recovery, so a recovered session cannot resume old work. */
     fun invalidateForReplacement(context: Context) {
-        check(device(context).edit().putString(NONCE, UUID.randomUUID().toString()).commit())
+        check(device(context).commitChanges { putString(NONCE, UUID.randomUUID().toString()) })
         WorkManager.getInstance(context).cancelUniqueWork(WORK)
     }
     internal fun commitBatch(context: Context, captured: BrinkDownloadRepairState, epoch: Long,

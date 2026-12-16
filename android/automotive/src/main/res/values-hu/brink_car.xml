@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">A Google-könyvtár szinkronizálása nem érhető el ebben a buildben.</string>
+    <string name="brink_car_sync_description">Használja ugyanazt a Google-fiókot, mint a telefonján, hogy szinkronizálja podcastjait, lejátszási listáit és a zenehallgatás folyamatát.</string>
+    <string name="brink_car_opml_link">HTTPS hivatkozás egy OPML fájlra</string>
+    <string name="brink_car_section_sync">Könyvtári szinkronizálás</string>
+    <string name="brink_car_library_load_failed">Könyvtárát nem lehetett megnyitni. Zárja be a beállításokat, és próbálja újra.</string>
+    <string name="brink_car_search_no_results">Egyetlen podcast sem felel meg a „%1$s” karakternek.</string>
+    <string name="brink_car_search_prompt">Keressen követendő podcastot.</string>
+    <string name="brink_car_refresh_episodes">Epizódok frissítése</string>
+    <string name="brink_car_library_empty">Még nem követsz podcastokat. Adjon hozzá néhányat, majd böngésszen közöttük a médiaképernyőről.</string>
+    <string name="brink_car_speed">Sebesség</string>
+    <string name="brink_car_trim_silence_detail">Lerövidíti a beszéd szüneteit</string>
+    <string name="brink_car_volume_boost">Hangerő növelés</string>
+    <string name="brink_car_volume_boost_detail">Hangosabb hangok az útzaj felett</string>
+    <string name="brink_car_show_played">Lejátszott epizódok megjelenítése</string>
+    <string name="brink_car_show_played_detail">Podcastok böngészésekor vegye fel a lejátszott epizódokat</string>
+    <string name="brink_car_metered_downloads">Letöltés mobil adatkapcsolaton</string>
+    <string name="brink_car_metered_downloads_detail">Kikapcsolva megtartja az epizódok letöltését Wi-Fi-n</string>
+    <string name="brink_car_downloads_note">A letöltött epizódok a Library → Downloads alatt jelennek meg a médiaképernyőn, és csatlakozás nélkül játszhatók le.</string>
+    <string name="brink_car_notices">Megjegyzések</string>
+    <string name="brink_car_library_notices">%1$s észreveszi</string>
+    <string name="brink_car_document_load_failed">Ez a dokumentum nem tölthető be.</string>
+    <string name="brink_car_about_version">Brink az autóknak %1$s</string>
+    <string name="brink_car_about_guest">Hallgassa vendégként, vagy csatlakoztassa Google-fiókját a Könyvtár szinkronizálásában.</string>
+    <string name="brink_car_open_source_licences">Nyílt forráskódú licencek</string>
+</resources>

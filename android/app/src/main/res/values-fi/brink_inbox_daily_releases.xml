@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Postilaatikon päiväraja</string>
+    <string name="brink_inbox_releases_per_day">%1$d päivässä</string>
+    <string name="brink_inbox_more_daily_releases">%1$d lisää: %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Näytä vähemmän julkaisuja: %1$s</string>
+</resources>

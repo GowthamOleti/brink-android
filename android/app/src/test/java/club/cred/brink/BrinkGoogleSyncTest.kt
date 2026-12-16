@@ -154,7 +154,7 @@ class BrinkGoogleSyncTest {
         }
     }
 
-    @Test fun anAppleLinkedMergeStillTakesTheOtherPhonesCurrentEpisode() {
+    @Test fun accountQueueSurvivesOlderDriveDataWithAndWithoutAppleLink() {
         fun row(id: String) = JSONObject().put("id", id).put("showId", "s").put("title", id).put("audio", "https://example.invalid/$id.mp3")
         fun document(current: String, queue: List<String>) = metadata().put("queue", JSONArray(queue))
             .put("playback", PlaybackSnapshot(current, queue, 0).json())
@@ -163,7 +163,8 @@ class BrinkGoogleSyncTest {
             .byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }
         document("a", listOf("b", "x")).use { local ->
             document("x", listOf("y")).use { remote ->
-                BrinkCloudLibraryMerge.prepare(context, null, local, remote, includesAudio = false, preserveLinkedFamilies = true) {}.use { merged ->
+                for (linked in listOf(false, true)) BrinkCloudLibraryMerge.prepare(context, null, local, remote,
+                    includesAudio = false, preserveLinkedFamilies = linked, preserveQueue = true) {}.use { merged ->
                     val playback = merged.metadata.getJSONObject("playback")
                     assertEquals("x", playback.getString("current"))
                     // Up Next stays this phone's (the linked library carries it), without the episode now playing.

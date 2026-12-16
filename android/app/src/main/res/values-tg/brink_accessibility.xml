@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Дастрасӣ</string>
+    <string name="brink_a11y_high_contrast">Баланд бардоштани контраст</string>
+    <string name="brink_a11y_high_contrast_help">Матн ва сарҳадҳоро равшантар кунед. Барои транскриптҳо контрасти максималиро истифода баред.</string>
+    <string name="brink_a11y_bold_text">Матни ғафс</string>
+    <string name="brink_a11y_bold_text_help">Барои сарлавҳаҳо, нишонаҳо ва матн ҳарфҳои ғафсро истифода баред.</string>
+    <string name="brink_a11y_manual_transcript">Транскриптҳоро дастӣ паймоиш кунед</string>
+    <string name="brink_a11y_manual_transcript_help">Ҷойгоҳи худро ҳангоми шунидан нигоҳ доред. Барои скроли худбахуд боз \"Навозишро пайгирӣ кунед\"-ро интихоб кунед.</string>
+    <string name="brink_a11y_extended_undo">Вақти бештар барои бекор кардан</string>
+    <string name="brink_a11y_extended_undo_help">\"Бекор кардан\"-ро ҳадди ақал 30 сония боқӣ монед.</string>
+    <string name="brink_a11y_system">Танзимоти дастрасии Android</string>
+    <string name="brink_a11y_system_help">Андозаи матн, калонкунӣ, хонандагони экран ва танзимоти дигарро танзим кунед.</string>
+    <string name="brink_a11y_time">%1$s аз %2$s</string>
+</resources>

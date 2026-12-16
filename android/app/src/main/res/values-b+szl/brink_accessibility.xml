@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Dostupność</string>
+    <string name="brink_a11y_high_contrast">Zwiynksz kōntrast</string>
+    <string name="brink_a11y_high_contrast_help">Uczyń tekst i granice klarowniyjszymi. Użyj maksymalnego kōntrastu dlo transkryptōw.</string>
+    <string name="brink_a11y_bold_text">Pogrubiony tekst</string>
+    <string name="brink_a11y_bold_text_help">Użyj gynstych literōw do nagłōwek, etyketōw i tekstu.</string>
+    <string name="brink_a11y_manual_transcript">Przewijaj przepisy ryncznie</string>
+    <string name="brink_a11y_manual_transcript_help">Trzimaj swoje miyjsce w czasie słuchanio. Wybierz Postympuj ôdtworzynie, coby zaś autōmatycznie przewijać sie.</string>
+    <string name="brink_a11y_extended_undo">Wiyncyj czasu na cofniyńcie</string>
+    <string name="brink_a11y_extended_undo_help">Zachowaj opcję cofnięcia przez co najmniej 30 sekund.</string>
+    <string name="brink_a11y_system">Ustawienia dostępności Androida</string>
+    <string name="brink_a11y_system_help">Reguluj srogość tekstu, powiynkszynie, czytniki ekranu i inksze ustawiynia.</string>
+    <string name="brink_a11y_time">%1$s ze %2$s</string>
+</resources>

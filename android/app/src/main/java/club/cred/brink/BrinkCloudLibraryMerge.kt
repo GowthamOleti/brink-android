@@ -20,6 +20,7 @@ internal object BrinkCloudLibraryMerge {
         remote: BrinkPreparedBackup,
         includesAudio: Boolean,
         preserveLinkedFamilies: Boolean = false,
+        preserveQueue: Boolean = preserveLinkedFamilies,
         checkActive: () -> Unit,
     ): BrinkPreparedBackup {
         // Feed identity of a followed show, from either side's header, for the zero-followed guard in [metadata].
@@ -34,8 +35,10 @@ internal object BrinkCloudLibraryMerge {
                 val value = local.metadata.opt(key)
                 if (value == null) fields.remove(key) else fields.put(key, value)
             }
-            // The linked library carries Up Next but not the current episode: that still merges between phones here,
-            // around this phone's own queue.
+        }
+        if (preserveQueue) {
+            // Account queue edits have their own cursor. Drive may still reconcile the current selection.
+            fields.put("queue", local.metadata.optJSONArray("queue") ?: JSONArray())
             fields.optJSONObject("playback")?.let { playback ->
                 val current = playback.takeUnless { it.isNull("current") }?.optString("current")
                 val queue = JSONArray().apply {
@@ -47,6 +50,8 @@ internal object BrinkCloudLibraryMerge {
                     put("queue", queue)
                 })
             }
+        }
+        if (preserveLinkedFamilies) {
             normalizeBookmarkFolders(fields)
             val sourceProgress = local.metadata.getJSONObject("progress")
             val mergedProgress = fields.getJSONObject("progress")

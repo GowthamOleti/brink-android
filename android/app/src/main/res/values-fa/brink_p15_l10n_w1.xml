@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">شروع</string>
+    <string name="brink_p15_open_brink_to">باز کردن Brink در</string>
+    <string name="brink_p15_open_brink_to_help">اولین صفحه‌ای را که هنگام باز شدن Brink می‌بینید انتخاب کنید.</string>
+    <string name="brink_p15_page_inbox">صندوق ورودی</string>
+    <string name="brink_p15_page_library">کتابخانه</string>
+    <string name="brink_p15_page_search">جستجو</string>
+    <string name="brink_p15_inbox_search">جستجوی قسمت‌های جدید</string>
+    <string name="brink_p15_inbox_no_matches">موردی پیدا نشد</string>
+    <string name="brink_p15_inbox_no_matches_body">عنوان، پادکست یا عبارت دیگری از توضیحات یک قسمت را امتحان کنید.</string>
+    <string name="brink_p15_inbox_caught_up">همه را دیده‌اید</string>
+    <string name="brink_p15_inbox_caught_up_body">قسمت‌هایی که به صف اضافه می‌کنید، تمام می‌کنید یا بایگانی می‌کنید از صندوق ورودی خارج می‌شوند. آن‌ها را در صف پخش، تاریخچهٔ شنیدن یا بایگانی پیدا کنید.</string>
+    <string name="brink_p15_inbox_check_new">بررسی قسمت‌های جدید</string>
+    <string name="brink_p15_inbox_heading_tip">روی یک سرعنوان ضربه بزنید تا قسمت‌هایش جمع یا باز شوند.</string>
+    <string name="brink_p15_pill_show_first">انتقال به ابتدا</string>
+    <string name="brink_p15_pill_open_here">شروع صندوق ورودی با این فیلتر</string>
+    <string name="brink_p15_pill_hide">پنهان کردن فیلتر</string>
+    <string name="brink_p15_group_collapsed">جمع‌شده</string>
+    <string name="brink_p15_group_expanded">بازشده</string>
+    <string name="brink_p15_group_by_genre">بر اساس ژانر</string>
+    <string name="brink_p15_group_other">سایر</string>
+    <string name="brink_p15_episodes_per_show">قسمت‌ها برای هر پادکست</string>
+    <string name="brink_p15_home_layout">چیدمان صفحه اصلی</string>
+    <string name="brink_p15_home_standard">استاندارد</string>
+    <string name="brink_p15_home_simple">ساده</string>
+    <string name="brink_p15_home_standard_help">با کاروسل و بخش‌هایی از صفحه اصلی که انتخاب کرده‌اید شروع کنید.</string>
+    <string name="brink_p15_home_simple_help">با ادامهٔ شنیدن و صندوق ورودی شروع کنید.</string>
+    <string name="brink_p15_home_simple_inbox_help">مستقیم در صندوق ورودی باز شود.</string>
+    <string name="brink_p15_expected_card">انتشارهای مورد انتظار</string>
+    <string name="brink_p15_expected_card_help">کارتی که نشان می‌دهد کدام پادکست‌ها امروز منتشر می‌شوند. برنامهٔ کامل در منوی صندوق ورودی می‌ماند.</string>
+    <string name="brink_p15_carousel_source">نمایش در کاروسل</string>
+    <string name="brink_p15_carousel_cards">کارت‌ها</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d کارت</item>
+        <item quantity="other">%d کارت</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">قسمت‌های جدید</string>
+    <string name="brink_p15_carousel_starred">از پادکست‌های ستاره‌دار شما</string>
+    <string name="brink_p15_carousel_new_help">همهٔ موارد جدید از پادکست‌هایی که دنبال می‌کنید.</string>
+    <string name="brink_p15_carousel_up_next_help">قسمت‌هایی که به صف اضافه کرده‌اید، به ترتیب پخش.</string>
+    <string name="brink_p15_carousel_starred_help">قسمت‌های جدید از پادکست‌هایی که بیشتر از همه گوش می‌دهید.</string>
+    <string name="brink_p15_carousel_empty_new">فعلاً چیز جدیدی نیست</string>
+    <string name="brink_p15_carousel_empty_new_body">پادکستی را دنبال کنید تا قسمت‌های جدیدش اینجا آمادهٔ پخش ظاهر شوند.</string>
+    <string name="brink_p15_carousel_empty_up_next">هنوز چیزی در صف نیست</string>
+    <string name="brink_p15_carousel_empty_up_next_body">قسمتی را به صف اضافه کنید تا اینجا قرار بگیرد.</string>
+    <string name="brink_p15_carousel_empty_starred">هنوز مورد دلخواهی نیست</string>
+    <string name="brink_p15_carousel_empty_starred_body">مدتی به یک پادکست گوش دهید تا قسمت‌های جدیدش در ابتدای این کاروسل بیایند.</string>
+    <string name="brink_p15_carousel_show_new">نمایش قسمت‌های جدید</string>
+    <string name="brink_p15_auto_added_up_next">به‌طور خودکار به صف پخش اضافه شد</string>
+    <string name="brink_p15_releases_stale">ممکن است انتشارها به‌روز نباشند</string>
+    <string name="brink_p15_releases_stale_body">آخرین به‌روزرسانی: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">کشیدن کامل به چپ</string>
+    <string name="brink_p15_show_limits">محدودیت پادکست‌ها</string>
+    <string name="brink_p15_show_limits_help">برای یک پادکست تعداد قسمت روزانهٔ جداگانه تعیین کنید.</string>
+    <string name="brink_p15_search_followed_shows">جستجوی پادکست‌های دنبال‌شده</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d پادکست محدودیت جداگانه دارد</item>
+        <item quantity="other">%d پادکست محدودیت جداگانه دارد</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">کشیدن کامل، بیرونی‌ترین اقدام را اجرا می‌کند. کشیدن به راست قسمت را به صف اضافه می‌کند؛ کشیدن به چپ آن را بایگانی می‌کند یا پخش‌شده علامت می‌زند.</string>
+    <string name="brink_p15_your_schedule">برنامهٔ شما</string>
+    <string name="brink_p15_good_morning">صبح بخیر</string>
+    <string name="brink_p15_good_afternoon">ظهر بخیر</string>
+    <string name="brink_p15_good_evening">عصر بخیر</string>
+    <string name="brink_p15_tomorrow">فردا</string>
+    <string name="brink_p15_next_hour">یک ساعت آینده</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">%d ساعت آینده</item>
+        <item quantity="other">%d ساعت آینده</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">امروز %1$d قسمت برای شما منتشر می‌شود — %2$d قسمت منتشر شده و %3$d قسمت در %4$s انتظار می‌رود.</item>
+        <item quantity="other">امروز %1$d قسمت برای شما منتشر می‌شود — %2$d قسمت منتشر شده و %3$d قسمت در %4$s انتظار می‌رود.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">امروز %1$d قسمت برای شما منتشر می‌شود — %2$d قسمت منتشر شده و %3$d قسمت هنوز در انتظار است.</item>
+        <item quantity="other">امروز %1$d قسمت برای شما منتشر می‌شود — %2$d قسمت منتشر شده و %3$d قسمت هنوز در انتظار است.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">امروز %1$d قسمت برای شما انتظار می‌رود — هنوز منتشر نشده و در %2$s انتظار می‌رود.</item>
+        <item quantity="other">امروز %1$d قسمت برای شما انتظار می‌رود — هنوز هیچ‌کدام منتشر نشده و همه در %2$s انتظار می‌روند.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">امروز %1$d قسمت برای شما انتظار می‌رود — هنوز منتشر نشده.</item>
+        <item quantity="other">امروز %1$d قسمت برای شما انتظار می‌رود — هنوز هیچ‌کدام منتشر نشده.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">%1$d قسمتی که امروز انتظار می‌رفت منتشر شده است.</item>
+        <item quantity="other">همهٔ %1$d قسمتی که امروز انتظار می‌رفت منتشر شده‌اند.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">فردا %1$d قسمت برای شما انتظار می‌رود، حدود %2$s.</item>
+        <item quantity="other">فردا %1$d قسمت برای شما انتظار می‌رود، از حدود %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">فردا %1$d قسمت برای شما انتظار می‌رود.</item>
+        <item quantity="other">فردا %1$d قسمت برای شما انتظار می‌رود.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%1$d قسمت برای %2$s انتظار می‌رود، حدود %3$s.</item>
+        <item quantity="other">%1$d قسمت برای %2$s انتظار می‌رود، از حدود %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%1$d قسمت برای %2$s انتظار می‌رود.</item>
+        <item quantity="other">%1$d قسمت برای %2$s انتظار می‌رود.</item>
+    </plurals>
+    <string name="brink_p15_now">اکنون · %1$s</string>
+    <string name="brink_p15_delayed">با تأخیر</string>
+    <string name="brink_p15_new_daily">قسمت‌های جدید هر روز</string>
+    <string name="brink_p15_usually_drops">معمولاً روزهای %1$s منتشر می‌شود</string>
+    <string name="brink_p15_surprise_drop">انتشار غافلگیرکننده</string>
+    <string name="brink_p15_back_after">بازگشت پس از %1$s</string>
+    <string name="brink_p15_span_pair">%1$s و %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d روز</item>
+        <item quantity="other">%d روز</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ماه</item>
+        <item quantity="other">%d ماه</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d سال</item>
+        <item quantity="other">%d سال</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">چیزی انتظار نمی‌رود</string>
+    <string name="brink_p15_nothing_expected_on">هیچ‌یک از پادکست‌هایی که دنبال می‌کنید معمولاً روزهای %1$s منتشر نمی‌شود.</string>
+    <string name="brink_p15_cadence_daily">روزانه</string>
+    <string name="brink_p15_cadence_every">هر %1$s</string>
+    <string name="brink_p15_cadence_weekly">هفتگی</string>
+    <string name="brink_p15_cadence_biweekly">دوهفتگی</string>
+    <string name="brink_p15_cadence_monthly">ماهانه</string>
+    <string name="brink_p15_cadence_occasional">گاه‌به‌گاه</string>
+    <string name="brink_p15_mark_as_played">علامت‌گذاری به‌عنوان پخش‌شده</string>
+    <string name="brink_p15_mark_at_the_end">در پایان</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d دقیقه مانده</item>
+        <item quantity="other">%d دقیقه مانده</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">وقتی %d دقیقه مانده باشد کامل می‌شود تا تیتراژ پایانی آن را ناتمام نگذارد. مکث هرگز حساب نمی‌شود. برای قسمت‌های کوتاه‌تر از ۱۰ دقیقه، پخش ۹۰%% کافی است.</item>
+        <item quantity="other">وقتی %d دقیقه مانده باشد کامل می‌شود تا تیتراژ پایانی آن را ناتمام نگذارد. مکث هرگز حساب نمی‌شود. برای قسمت‌های کوتاه‌تر از ۱۰ دقیقه، پخش ۹۰%% کافی است.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">فقط در انتهای کامل قسمت کامل شود.</string>
+    <string name="brink_p15_rewind_on_resume">عقب‌بردن هنگام ادامه</string>
+    <string name="brink_p15_rewind_on_resume_help">پس از اینکه مدتی دور بودید، کمی از صدا را دوباره پخش می‌کند تا رشتهٔ مطلب را به یاد آورید.</string>
+    <string name="brink_p15_rewind_amounts_footer">مقدار پخش دوباره به مدت مکث بستگی دارد.</string>
+    <string name="brink_p15_rewind_right_away">بلافاصله</string>
+    <string name="brink_p15_rewind_after_30_minutes">پس از ۳۰ دقیقه</string>
+    <string name="brink_p15_rewind_more_than_a_day">بیش از ۲۴ ساعت</string>
+    <string name="brink_p15_rewind_none">هیچ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ثانیه</item>
+        <item quantity="other">%d ثانیه</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقه</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">هنگام شروع یک قسمت جدید در Brink، پخش‌کنندهٔ کامل نمایش داده شود.</string>
+    <string name="brink_p15_bookmarks">نشانک‌ها</string>
+    <string name="brink_p15_one_tap_bookmark">نشانک با یک ضربه</string>
+    <string name="brink_p15_one_tap_bookmark_help">با ضربه زدن روی «نشانک» در پخش‌کننده، نشانک فوراً ذخیره شود. برای افزودن یادداشت، دکمه را لمس کنید و نگه دارید.</string>
+    <string name="brink_p15_bookmark_chime">صدای نشانک</string>
+    <string name="brink_p15_bookmark_chime_help">هر بار که نشانکی ذخیره می‌شود، صدای کوتاهی پخش شود.</string>
+    <string name="brink_p15_bookmark_saved">نشانک ذخیره شد</string>
+    <string name="brink_p15_bookmark_with_note">افزودن نشانک با یادداشت</string>
+    <string name="brink_p15_download_upcoming">دانلود قسمت‌های بعدی</string>
+    <string name="brink_p15_no_upcoming_downloads">هیچ قسمت بعدی نیاز به دانلود ندارد.</string>
+    <string name="brink_p15_mark_up_next_played">علامت‌گذاری صف پخش به‌عنوان پخش‌شده</string>
+    <string name="brink_p15_mark_up_next_played_title">صف پخش به‌عنوان پخش‌شده علامت‌گذاری شود؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d قسمت در انتظار، پخش‌شده علامت می‌خورد و از صف پخش خارج می‌شود. می‌توانید ترتیب را از تاریخچهٔ صف پخش بازگردانید.</item>
+        <item quantity="other">%d قسمت در انتظار، پخش‌شده علامت می‌خورد و از صف پخش خارج می‌شود. می‌توانید ترتیب را از تاریخچهٔ صف پخش بازگردانید.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">علامت‌گذاری همه به‌عنوان پخش‌شده</string>
+    <string name="brink_p15_queue_at_speed">%1$s · با سرعت %2$s</string>
+    <string name="brink_p15_history_search">جستجوی قسمت‌ها و پادکست‌ها</string>
+    <string name="brink_p15_history_all">همه</string>
+    <string name="brink_p15_history_in_progress">در حال شنیدن</string>
+    <string name="brink_p15_history_played">پخش‌شده</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">مرتب‌سازی</string>
+    <string name="brink_p15_history_sort_recent">جدیدترین اول</string>
+    <string name="brink_p15_history_sort_oldest">قدیمی‌ترین اول</string>
+    <string name="brink_p15_history_sort_show">نام پادکست</string>
+    <string name="brink_p15_history_sort_length">مدت قسمت</string>
+    <string name="brink_p15_history_this_week">اوایل همین هفته</string>
+    <string name="brink_p15_history_this_month">این ماه</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% شنیده شده</string>
+    <string name="brink_p15_history_none_in_progress">هیچ قسمتی در حال شنیدن نیست</string>
+    <string name="brink_p15_history_none_played">هیچ قسمت پخش‌شده‌ای نیست</string>
+    <string name="brink_p15_history_show_all">نمایش همه</string>
+    <string name="brink_p15_history_remove_selected">حذف از تاریخچه</string>
+    <string name="brink_p15_history_remove_detail">جاهای ذخیره‌شده، علامت‌های پخش و آمار شنیدن باقی می‌مانند.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قسمت از تاریخچه حذف شود؟</item>
+        <item quantity="other">%d قسمت از تاریخچه حذف شود؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">حذف %d قسمت</item>
+        <item quantity="other">حذف %d قسمت</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">فعالیت اخیر</string>
+    <string name="brink_p15_stats_share">اشتراک‌گذاری آمار</string>
+    <string name="brink_p15_privacy_permissions">مجوزهای Brink در تنظیمات Android</string>
+    <string name="brink_p15_privacy_permissions_detail">اعلان‌ها، فضای ذخیره‌سازی و دسترسی‌های دیگر</string>
+    <string name="brink_p15_privacy_how_title">Brink با داده‌ها چه می‌کند</string>
+    <string name="brink_p15_privacy_no_tracking">بدون ردیابی بین برنامه‌ها</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink شما را در برنامه‌ها یا وب‌سایت‌های شرکت‌های دیگر ردیابی نمی‌کند.</string>
+</resources>

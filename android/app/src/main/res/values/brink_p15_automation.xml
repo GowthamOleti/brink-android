@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notifications: New Episode Alerts, badge and Daily Release Digest (iPhone parity) -->
+    <string name="brink_p15_au_alerts_title">New episode alerts</string>
+    <string name="brink_p15_au_alerts_footer">Each show\'s bell still decides whether it alerts.</string>
+    <string name="brink_p15_au_alerts">New episode alerts</string>
+    <string name="brink_p15_au_alerts_help">Turn off to pause release alerts on this phone. Each show keeps its choice.</string>
+    <string name="brink_p15_au_badge">New episode badge</string>
+    <string name="brink_p15_au_badge_help">Let launchers that show app badges mark new episodes.</string>
+    <string name="brink_p15_au_badge_style">Badge style</string>
+    <string name="brink_p15_au_badge_indicator">Indicator</string>
+    <string name="brink_p15_au_badge_count">New alert count</string>
+    <string name="brink_p15_au_digest">Daily release digest</string>
+    <string name="brink_p15_au_digest_help">At 9 AM, see how many followed shows are expected to release that day.</string>
+    <string name="brink_p15_au_system_notifications">Notification permissions</string>
+    <string name="brink_p15_au_system_notifications_help">Open Brink\'s notification settings in Android.</string>
+    <string name="brink_p15_au_notifications_off">Notifications are off</string>
+    <string name="brink_p15_au_notifications_off_body">Allow notifications for Brink in Android settings to get the daily release digest.</string>
+    <string name="brink_p15_au_open_settings">Open settings</string>
+    <string name="brink_p15_au_digest_channel">Daily release digest</string>
+    <string name="brink_p15_au_digest_title">Today\'s releases</string>
+    <plurals name="brink_p15_au_digest_body">
+        <item quantity="one">%d followed show is expected to release today.</item>
+        <item quantity="other">%d followed shows are expected to release today.</item>
+    </plurals>
+
+    <!-- Lock screen and car -->
+    <string name="brink_p15_au_lock_title">Lock screen and car</string>
+    <string name="brink_p15_au_lock_scrub">Scrub from lock screen</string>
+    <string name="brink_p15_au_lock_scrub_help">Show the seek bar on the lock screen and media notification. Turn off to avoid accidental jumps.</string>
+    <string name="brink_p15_au_legacy_bluetooth">Legacy Bluetooth</string>
+    <string name="brink_p15_au_legacy_bluetooth_help">For cars and stereos that show the wrong episode or freeze. Sends simpler episode details: title, show and artwork only.</string>
+
+    <!-- Episode limits and links -->
+    <string name="brink_p15_au_links_title">Episode limits and links</string>
+    <string name="brink_p15_au_hide_played">Hide played and archived</string>
+    <string name="brink_p15_au_hide_played_help">Hide finished and archived episodes in shows, playlists and Liked. Your likes and saved lists stay intact.</string>
+    <string name="brink_p15_au_open_browser">Open in browser</string>
+    <string name="brink_p15_au_open_browser_help">Open podcast websites and episode links in your default browser instead of inside Brink.</string>
+
+    <!-- Playback -->
+    <string name="brink_p15_au_ad_chime">Play a sound when skipping</string>
+    <string name="brink_p15_au_ad_chime_help">A short tone when an ad is skipped automatically.</string>
+    <string name="brink_p15_au_bedtime_reminder">Bedtime reminder</string>
+    <string name="brink_p15_au_bedtime_reminder_help">Late at night, Brink may offer a sleep timer. At most once a night, every few nights.</string>
+    <string name="brink_p15_au_bedtime_title">Listening late?</string>
+    <string name="brink_p15_au_bedtime_body">Set a sleep timer so the episode stops when you fall asleep.</string>
+    <string name="brink_p15_au_bedtime_set">Set sleep timer</string>
+    <string name="brink_p15_au_bedtime_not_now">Not now</string>
+
+    <!-- Auto Add per-show filters -->
+    <string name="brink_p15_au_episode_kinds">Episode types</string>
+    <string name="brink_p15_au_include_trailers">Include trailers and bonus episodes</string>
+    <string name="brink_p15_au_include_trailers_help">Off, episodes the publisher marks as trailers or bonus are skipped.</string>
+    <string name="brink_p15_au_current_season">Current season only</string>
+    <string name="brink_p15_au_current_season_help">Skip episodes from earlier seasons when the feed numbers its seasons.</string>
+
+    <!-- OPML export -->
+    <string name="brink_p15_au_opml_private_title">Include private feeds?</string>
+    <string name="brink_p15_au_opml_private_body">Private and password-protected feed links can carry your personal access key. Include them only if you trust the app you\'re moving to.</string>
+    <string name="brink_p15_au_opml_public_only">Public feeds only</string>
+    <string name="brink_p15_au_opml_include_private">Include private feeds</string>
+
+    <!-- Folder history -->
+    <string name="brink_p15_au_folder_history">Folder history</string>
+    <string name="brink_p15_au_folder_history_help">Restore an earlier folder layout</string>
+    <string name="brink_p15_au_folder_history_body">Brink keeps the folder layouts from before your last 10 folder changes, on this phone only.</string>
+    <string name="brink_p15_au_folder_history_empty">No earlier layouts yet. They appear after you change your folders.</string>
+    <string name="brink_p15_au_folder_history_earlier">Earlier layouts</string>
+    <plurals name="brink_p15_au_folder_history_row">
+        <item quantity="one">%1$d folder: %2$s</item>
+        <item quantity="other">%1$d folders: %2$s</item>
+    </plurals>
+    <string name="brink_p15_au_folder_restore_title">Restore this layout?</string>
+    <string name="brink_p15_au_folder_restore_body">Your folders go back to this layout. Your current layout is kept in Folder history.</string>
+    <string name="brink_p15_au_folder_restore">Restore</string>
+    <string name="brink_p15_au_folder_restored">Folder layout restored</string>
+</resources>

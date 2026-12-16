@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -17,6 +18,15 @@ internal fun BrinkNotice.downloadAdded(): Boolean = (parts.singleOrNull() as? Br
     R.string.brink_msg_download_added_cb2f53, R.string.brink_msg_download_added_using_mobile_data_if_need_2da577,
 )
 
+internal data class BrinkUndoVisuals(
+    override val message: String,
+    override val actionLabel: String,
+    val windowMs: Long,
+) : SnackbarVisuals {
+    override val withDismissAction = true
+    override val duration = SnackbarDuration.Indefinite
+}
+
 private data class BrinkDownloadSnackbarVisuals(override val message: String) : SnackbarVisuals {
     override val actionLabel: String? = null
     override val withDismissAction: Boolean = false
@@ -25,7 +35,12 @@ private data class BrinkDownloadSnackbarVisuals(override val message: String) : 
 
 internal suspend fun SnackbarHostState.showNotice(notice: BrinkNotice, context: Context) {
     val message = notice.resolve(context)
-    if (notice.downloadAdded()) showSnackbar(BrinkDownloadSnackbarVisuals(message))
+    val action = notice.action
+    if (action != null) {
+        val result = showSnackbar(message, actionLabel = context.getString(action.label), withDismissAction = true,
+            duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) action.run()
+    } else if (notice.downloadAdded()) showSnackbar(BrinkDownloadSnackbarVisuals(message))
     else showSnackbar(message)
 }
 
@@ -46,6 +61,12 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
     val largeText = LocalDensity.current.fontScale >= 1.4f
 
     SnackbarHost(state, modifier) { data ->
+        // A queued undo gets its full window from display, even behind another message.
+        val undo = data.visuals as? BrinkUndoVisuals
+        if (undo != null) LaunchedEffect(data) {
+            kotlinx.coroutines.delay(undo.windowMs)
+            data.dismiss()
+        }
         val label = data.visuals.actionLabel
         val shape = MaterialTheme.shapes.extraLarge
         val download = if (data.visuals is BrinkDownloadSnackbarVisuals) brinkDownloadSnackbarColors(colors.inverseSurface) else null

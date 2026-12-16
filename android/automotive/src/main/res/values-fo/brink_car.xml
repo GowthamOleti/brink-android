@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google bókasavnsynkronisering er ikki tøk í hesi byggingini.</string>
+    <string name="brink_car_sync_description">Brúka somu Google kontu sum á telefonini til at synkronisera tíni podcast, spælilistar og lurtingargongdina.</string>
+    <string name="brink_car_opml_link">HTTPS leinkja til eina OPML fílu</string>
+    <string name="brink_car_section_sync">Bókasavnssamskipan</string>
+    <string name="brink_car_library_load_failed">Títt bókasavn kundi ikki latast upp. Lat innstillingarnar aftur og royn aftur.</string>
+    <string name="brink_car_search_no_results">Ongin podcast passar til \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Leita eftir einum podcasti at fylgja við.</string>
+    <string name="brink_car_refresh_episodes">Fríska upp sendingar</string>
+    <string name="brink_car_library_empty">Tú fylgir ikki nøkrum podcasti enn. Legg nøkur til, og blaða síðani í teimum frá miðlaskerminum.</string>
+    <string name="brink_car_speed">Ferð</string>
+    <string name="brink_car_trim_silence_detail">Styttir steðgir í talu .</string>
+    <string name="brink_car_volume_boost">Rúmdarøking</string>
+    <string name="brink_car_volume_boost_detail">Harðari røddir yvir larm á vegnum</string>
+    <string name="brink_car_show_played">Vís spældar sendingar</string>
+    <string name="brink_car_show_played_detail">Hav spældar sendingar við, tá tú blaðar í einum podcasti</string>
+    <string name="brink_car_metered_downloads">Heinta á fartelefon data</string>
+    <string name="brink_car_metered_downloads_detail">Sløkt heldur sendingar niðurtøkur til Wi-Fi</string>
+    <string name="brink_car_downloads_note">Heintaðar sendingar síggjast undir Bókasavn → Heintað á miðlaskjálvtanum og spæla uttan samband.</string>
+    <string name="brink_car_notices">Kunningar</string>
+    <string name="brink_car_library_notices">%1$s fráboðanir</string>
+    <string name="brink_car_document_load_failed">Hetta skjalið kundi ikki heintast.</string>
+    <string name="brink_car_about_version">Brink fyri bilar %1$s</string>
+    <string name="brink_car_about_guest">Lurta sum gestur ella knýt tína Google kontu í Bókasavnsynkronisering.</string>
+    <string name="brink_car_open_source_licences">Opin kelduloyvi</string>
+</resources>

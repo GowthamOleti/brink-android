@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Bản phát hành tiếp theo</string>
+    <string name="brink_inbox_release_time_unconfirmed">Hôm nay · chưa xác nhận giờ</string>
+    <string name="brink_inbox_release_today_around">Dự kiến vào khoảng %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Thường trước %1$s</string>
+</resources>

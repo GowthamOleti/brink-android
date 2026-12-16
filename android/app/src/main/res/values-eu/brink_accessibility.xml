@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Irisgarritasuna</string>
+    <string name="brink_a11y_high_contrast">Kontrastea handitu</string>
+    <string name="brink_a11y_high_contrast_help">Argitu testua eta ertzak. Erabili kontraste maximoa transkripzioetarako.</string>
+    <string name="brink_a11y_bold_text">Testuak loditu</string>
+    <string name="brink_a11y_bold_text_help">Erabili letra lodiagoak goiburuetarako, etiketetarako eta testuetarako.</string>
+    <string name="brink_a11y_manual_transcript">Joan transkripzioak eskuz</string>
+    <string name="brink_a11y_manual_transcript_help">Lehenik eta behin mantendu. Gero, \"Jarraitu erreprodukzioa\" aukeratu automatikoki egin.</string>
+    <string name="brink_a11y_extended_undo">Denbora gehiago desegiteko</string>
+    <string name="brink_a11y_extended_undo_help">Desegitea 30 segundo gutxienez mantendu.</string>
+    <string name="brink_a11y_system">Android-en erabilitatearen ezarpenak</string>
+    <string name="brink_a11y_system_help">Doitu testuaren tamaina, handitzea, pantaila-irakurgailuak eta beste ezarpen batzuk.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

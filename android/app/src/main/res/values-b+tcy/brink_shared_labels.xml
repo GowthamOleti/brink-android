@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ಪೊಸ ಕಂತುದ ಎಚ್ಚರಿಕೆಲು</string>
+    <string name="brink_p15_au_alerts">ಪೊಸ ಕಂತುದ ಎಚ್ಚರಿಕೆಲು</string>
+    <string name="brink_p15_au_links_title">ಎಪಿಸೋಡ್ ಮಿತಿಲು ಬೊಕ್ಕ ಲಿಂಕ್‌ಲು</string>
+    <string name="brink_p15_au_bedtime_not_now">ಇತ್ತೆ ಅತ್ತ್</string>
+    <string name="brink_p15_au_folder_restore">ಮರು ಸ್ತಾಪನೆ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink ಗ್ ಸ್ವಾಗತ</string>
+    <string name="brink_p15_ex_walk_3_title">ಅಧ್ಯಾಯೊಲು</string>
+    <string name="brink_p15_ex_walk_next">ಬೊಕ್ಕದ</string>
+    <string name="brink_p15_ex_walk_done">ಕೇನ್ರೆ ಸುರು ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_ex_walk_skip">ಸ್ಕಿಪ್ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_p15_ex_walk_page">%2$d ಡ್ ಪುಟ %1$d</string>
+    <string name="brink_p15_ex_tap_details">ಕಂತುದ ವಿವರೊಲು</string>
+    <string name="brink_p15_ex_tap_play">ಪ್ಲೇ</string>
+    <string name="brink_p15_ex_tap_download">ಡೌನ್ ಲೋಡ್</string>
+    <string name="brink_p15_ex_compact">ಎಲ್ಯ ಎಪಿಸೋಡ್ ಕಾರ್ಡ್‌ಲು</string>
+    <string name="brink_p15_ex_preview">ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="brink_p15_ex_whats_new_unread">ಪೊಸತ್ತ್</string>
+    <string name="brink_p15_ex_topic_home">ಮುಖಪುಟ</string>
+    <string name="brink_p15_ex_topic_up_next">ಅಪ್ ನೆಕ್ಸ್ಟ್</string>
+    <string name="brink_p15_ex_topic_library">ಲೈಬ್ರೆರಿ</string>
+    <string name="brink_p15_ex_topic_search">ನಾಡುನು</string>
+    <string name="brink_p15_ex_search_settings">ಸೆಟ್ಟಿಂಗ್ ಲು</string>
+    <string name="brink_p15_un_expanded">ಬುಡಿತ್‌ಂಡ್</string>
+    <string name="brink_p15_un_collapsed">ಮಡಿತ್‌ಂಡ್</string>
+    <string name="brink_p15_un_like">ಇಷ್ಟ</string>
+    <string name="brink_settings_reminders">ಕೇನ್ಪಿನ ನೆನಪುಲು</string>
+</resources>

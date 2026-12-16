@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Достъпност</string>
+    <string name="brink_a11y_high_contrast">Увеличете контраста</string>
+    <string name="brink_a11y_high_contrast_help">Направете текста и границите по-ясни. Използвайте максимален контраст за преписи.</string>
+    <string name="brink_a11y_bold_text">Удебелен текст</string>
+    <string name="brink_a11y_bold_text_help">Използвайте по-дебели букви за заглавия, етикети и текст.</string>
+    <string name="brink_a11y_manual_transcript">Превъртете преписи ръчно</string>
+    <string name="brink_a11y_manual_transcript_help">Запазете мястото си, докато слушате. Изберете Следвайте възпроизвеждането, за да превъртите отново автоматично.</string>
+    <string name="brink_a11y_extended_undo">Повече време за отмяна</string>
+    <string name="brink_a11y_extended_undo_help">Запазете възможността за отмяна поне за 30 секунди.</string>
+    <string name="brink_a11y_system">Настройки за достъпност на Android</string>
+    <string name="brink_a11y_system_help">Регулирайте размера на текста, увеличението, екранните четци и други настройки.</string>
+    <string name="brink_a11y_time">%1$s от %2$s</string>
+</resources>

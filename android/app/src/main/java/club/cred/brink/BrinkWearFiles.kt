@@ -12,10 +12,11 @@ import java.security.MessageDigest
 /** Read-only, exact-ID private-copy source. No URI received from another device is ever opened. */
 internal data class BrinkWearFileStat(val device: Long, val inode: Long, val size: Long, val modified: Long, val changed: Long)
 
-internal class BrinkWearFileSource(private val context: Context,
+internal class BrinkWearFileSource(context: Context,
     private val fingerprint: (ParcelFileDescriptor) -> BrinkWearFileStat = { fd -> Os.fstat(fd.fileDescriptor).let {
         BrinkWearFileStat(it.st_dev, it.st_ino, it.st_size, it.st_mtime, it.st_ctime)
     } }) {
+    private val context = context.applicationContext as android.app.Application
     private data class Source(val uri: Uri, val epoch: Long, val owner: String?)
     private val digests = object : LinkedHashMap<String, String>(4, .75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?) = size > 4

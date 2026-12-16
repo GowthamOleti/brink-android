@@ -34,20 +34,13 @@ class BrinkWatchPresentationTest {
         assertEquals("10 min · Tap to save", BrinkWatchFormat.queued(remote.copy(audioUrl = "https://x.example/b.mp3"), null))
     }
 
-    @Test fun pollingSlowsDownWhenIdleOrDisconnected() {
-        assertEquals(BrinkPhonePollPolicy.PLAYING_MS, BrinkPhonePollPolicy.nextDelay(BrinkPhoneLink.Connected, BrinkRemotePhase.Playing))
-        assertEquals(BrinkPhonePollPolicy.IDLE_MS, BrinkPhonePollPolicy.nextDelay(BrinkPhoneLink.Connected, BrinkRemotePhase.Paused))
-        assertEquals(BrinkPhonePollPolicy.NO_PHONE_MS, BrinkPhonePollPolicy.nextDelay(BrinkPhoneLink.NoPhone, null))
-        assertEquals(BrinkPhonePollPolicy.NO_PHONE_MS, BrinkPhonePollPolicy.nextDelay(BrinkPhoneLink.Unreachable, BrinkRemotePhase.Playing))
-    }
-
-    @Test fun phoneUiProjectsAndGoesStale() {
+    @Test fun phoneProgressProjectsUntilReachabilityChanges() {
         val state = BrinkRemoteState(BrinkRemotePhase.Playing, BrinkRemoteEpisode("a", "t", "s", 0, ""), 1_000, 100_000)
         val ui = BrinkPhoneUi(BrinkPhoneLink.Connected, state, receivedAt = 10_000)
-        assertEquals(4_000L, ui.position(13_000))
-        assertFalse(ui.stale(10_000 + BrinkPhonePollPolicy.STALE_MS))
-        assertTrue(ui.stale(10_001 + BrinkPhonePollPolicy.STALE_MS))
-        assertFalse(BrinkPhoneUi().stale(Long.MAX_VALUE))
+        assertEquals(81_000L, ui.position(90_000))
+        assertFalse(ui.stale())
+        assertTrue(ui.copy(link = BrinkPhoneLink.NoPhone).stale())
+        assertTrue(ui.copy(link = BrinkPhoneLink.Unreachable).stale())
     }
 
     @Test fun playbackCheckpoints() {

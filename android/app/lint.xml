@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Chinese (Malaysia) is a selectable edition in brink_locales.xml. -->
+    <issue id="WrongRegion">
+        <ignore regexp="values-zh-rMY$" />
+    </issue>
+    <!-- Resource folders use Android's legacy names. The picker declares id, he and yi. -->
+    <issue id="UnusedTranslation">
+        <ignore regexp="The language .?(in|iw|ji) [(]" />
+    </issue>
+</lint>

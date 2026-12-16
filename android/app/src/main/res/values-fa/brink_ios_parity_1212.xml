@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«همیشه صف پخش را بُر بزن» روشن است. قسمت بعدی تصادفی انتخاب می‌شود.</string>
+    <string name="brink_p12_after_up_next_list">پس از صف پخش: ادامهٔ فهرستی که شروع کردید</string>
+    <string name="brink_p12_after_up_next_show">پس از صف پخش: پخش خودکار از همین پادکست در صورت وجود</string>
+    <string name="brink_p12_after_up_next_stops">پس از صف پخش: پخش متوقف می‌شود</string>
+    <string name="brink_p12_up_next_settings">تنظیمات صف پخش</string>
+    <string name="brink_p12_shuffle_order_once">یک بار ترتیب را بُر بزن</string>
+    <string name="brink_p12_auto_added">افزوده‌شده خودکار</string>
+    <string name="brink_p12_manually_queued">افزوده‌شده دستی</string>
+    <string name="brink_p12_not_downloaded">دانلود نشده</string>
+    <string name="brink_p12_playlist_save_limit">تا ۱٬۰۰۰ قسمت را در یک فهرست پخش ذخیره کنید.</string>
+    <string name="brink_p12_unliked">پسند برداشته شد</string>
+    <string name="brink_p12_manage_playlists">مدیریت فهرست‌های پخش</string>
+    <string name="brink_p12_manage_playlists_hint">روی یک فهرست پخش ضربه بزنید تا این قسمت اضافه شود. روی فهرست علامت‌خورده ضربه بزنید تا حذف شود.</string>
+    <string name="brink_p12_removed_from_playlist">از %1$s حذف شد</string>
+    <string name="brink_p12_playlist_no_changes">هیچ تغییری ذخیره نشد. بررسی کنید که قسمت در دسترس باشد و فهرست پخش جا داشته باشد.</string>
+    <string name="brink_p12_playlist_play_title">این فهرست پخش چگونه پخش شود؟</string>
+    <string name="brink_p12_playlist_play_body">«پخش در نوبت بعد» و «پخش در نوبت آخر» فقط قسمت‌های جاافتاده را اضافه می‌کنند و صف فعلی شما را نگه می‌دارند. جایگزینی همین حالا پخش را شروع می‌کند و %1$s را حذف می‌کند. صف قبلی شما در تاریخچهٔ صف پخش ذخیره می‌شود.</string>
+    <string name="brink_p12_replace_and_play">جایگزینی صف پخش و پخش</string>
+    <string name="brink_p12_playlist_type">نوع فهرست پخش</string>
+    <string name="brink_p12_playlist_type_manual">دستی</string>
+    <string name="brink_p12_playlist_type_smart">هوشمند</string>
+    <string name="brink_p12_smart_rule_guide">قاعده‌ای انتخاب کنید تا قسمت‌های منطبق خودکار اضافه شوند.</string>
+    <string name="brink_p12_smart_footer">قسمت‌های منطبق خودکار نمایش داده می‌شوند.</string>
+    <string name="brink_p12_manual_footer">قسمت‌ها را خودتان از منوی هر قسمت انتخاب کنید.</string>
+    <string name="brink_p12_create_smart_playlist">ساخت فهرست پخش هوشمند</string>
+    <string name="brink_p12_filters_daily_limit">فیلترها و سقف روزانه</string>
+    <string name="brink_p12_custom_filters_daily_limit">فیلترهای سفارشی و سقف روزانه</string>
+    <string name="brink_p12_auto_add_front">قسمت‌های جدید به ابتدای صف پخش می‌روند.</string>
+    <string name="brink_p12_auto_add_end">قسمت‌های جدید به انتهای صف پخش می‌روند.</string>
+    <string name="brink_p12_auto_add_starts_newest">با روشن کردن این گزینه، از جدیدترین قسمت موجود شروع می‌شود و سپس انتشارهای آینده اضافه می‌شوند.</string>
+    <string name="brink_p12_episode_filters">فیلترهای قسمت</string>
+    <string name="brink_p12_any_length">هر مدتی</string>
+    <string name="brink_p12_unknown_length_passes">قسمت‌هایی که مدتشان نامشخص است از فیلترهای مدت عبور می‌کنند.</string>
+    <string name="brink_p12_minimum_length">حداقل مدت</string>
+    <string name="brink_p12_maximum_length">حداکثر مدت</string>
+    <string name="brink_p12_episode_title">عنوان قسمت</string>
+    <string name="brink_p12_title_includes">عنوان شامل</string>
+    <string name="brink_p12_title_excludes">عنوان بدون</string>
+    <string name="brink_p12_any_of_these_words">هر یک از این کلمه‌ها</string>
+    <string name="brink_p12_none_of_these_words">هیچ‌یک از این کلمه‌ها</string>
+    <string name="brink_p12_daily_queue_limit">سقف روزانهٔ صف</string>
+    <string name="brink_p12_daily_limit_footer">افزوده‌های خودکار از این پادکست را در این دستگاه می‌شمارد. پخش یا حذف یک قسمت جایی آزاد نمی‌کند. نیمه‌شب بازنشانی می‌شود.</string>
+    <string name="brink_p12_filters_future_only">تغییرات روی انتشارهای آینده اعمال می‌شوند. قسمت‌هایی که قبلاً رد شده‌اند دوباره اضافه نمی‌شوند.</string>
+    <string name="brink_p12_reset_filters">بازنشانی فیلترها</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقه</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">روزی %d</item>
+        <item quantity="other">روزی %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">خودکار دانلود شد</string>
+    <string name="brink_p12_download_settings">تنظیمات دانلود</string>
+    <string name="brink_p12_library_search_catalog">با همین کلمه‌ها در فهرست پادکست‌ها جست‌وجو کنید.</string>
+    <string name="brink_p12_search_all_podcasts">جست‌وجو در همهٔ پادکست‌ها</string>
+    <string name="brink_p12_search_your_library">جست‌وجو در کتابخانهٔ شما</string>
+    <string name="brink_p12_following_status">دنبال می‌کنید. %1$s</string>
+    <string name="brink_p12_alerts_on">هشدار قسمت‌های جدید روشن است.</string>
+    <string name="brink_p12_alerts_off">هشدار قسمت‌های جدید خاموش است.</string>
+    <string name="brink_p12_alerts_allow">برای دریافت هشدار قسمت‌های جدید، اعلان‌ها را مجاز کنید.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">زمان‌سنج خواب برای %d دقیقه تنظیم شد</item>
+        <item quantity="other">زمان‌سنج خواب برای %d دقیقه تنظیم شد</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">زمان‌سنج خواب برای پایان %d قسمت تنظیم شد</item>
+        <item quantity="other">زمان‌سنج خواب برای پایان %d قسمت تنظیم شد</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">زمان‌سنج خواب برای پایان %d فصل تنظیم شد</item>
+        <item quantity="other">زمان‌سنج خواب برای پایان %d فصل تنظیم شد</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">زمان‌سنج خواب %d دقیقه تمدید شد</item>
+        <item quantity="other">زمان‌سنج خواب %d دقیقه تمدید شد</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">زمان‌سنج خواب خاموش</string>
+    <string name="brink_p12_now_playing_label">در حال پخش: %1$s، از %2$s</string>
+    <string name="brink_p12_open_full_player">باز کردن پخش‌کنندهٔ کامل</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">به جایگاه %1$d از %2$d منتقل شد</item>
+        <item quantity="other">به جایگاه %1$d از %2$d منتقل شد</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">از YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">حداکثر قسمت‌ها در صف پخش</string>
+    <string name="brink_podcast_settings_archive_help">«بایگانی غیرفعال‌ها» زمان سپری‌شده از آخرین پخش، دانلود یا بررسی یک قسمت را می‌شمارد. «نگه‌داشتن جدیدترین‌ها» قسمت‌های قدیمی‌تر فراتر از آن تعداد را بایگانی می‌کند و قسمت فعلی، صف پخش و نشانک‌ها را نگه می‌دارد.</string>
+    <string name="brink_p12_sleep_set_this_episode">زمان‌سنج خواب برای پایان این قسمت تنظیم شد</string>
+    <string name="brink_p12_sleep_set_this_chapter">زمان‌سنج خواب برای پایان این فصل تنظیم شد</string>
+</resources>

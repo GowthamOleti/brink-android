@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Sentiasa kocok Seterusnya dihidupkan. Episod seterusnya dipilih secara rawak.</string>
+    <string name="brink_p12_after_up_next_list">Selepas Seterusnya: teruskan senarai yang anda mulakan</string>
+    <string name="brink_p12_after_up_next_show">Selepas Seterusnya: main secara automatik daripada rancangan ini jika ada</string>
+    <string name="brink_p12_after_up_next_stops">Selepas Seterusnya: main balik berhenti</string>
+    <string name="brink_p12_up_next_settings">Tetapan Seterusnya</string>
+    <string name="brink_p12_shuffle_order_once">Kocok susunan sekali</string>
+    <string name="brink_p12_auto_added">Ditambah secara automatik</string>
+    <string name="brink_p12_manually_queued">Ditambah secara manual</string>
+    <string name="brink_p12_not_downloaded">Tidak dimuat turun</string>
+    <string name="brink_p12_playlist_save_limit">Simpan sehingga 1,000 episod dalam senarai main.</string>
+    <string name="brink_p12_unliked">Tidak disukai lagi</string>
+    <string name="brink_p12_manage_playlists">Urus senarai main</string>
+    <string name="brink_p12_manage_playlists_hint">Ketik senarai main untuk menambah episod ini. Ketik senarai main yang ditandai untuk mengalih keluarnya.</string>
+    <string name="brink_p12_removed_from_playlist">Dialih keluar daripada %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Tiada perubahan disimpan. Pastikan episod tersedia dan senarai main masih mempunyai ruang.</string>
+    <string name="brink_p12_playlist_play_title">Bagaimanakah senarai main ini patut dimainkan?</string>
+    <string name="brink_p12_playlist_play_body">Main seterusnya dan Main terakhir hanya menambah episod yang belum ada dan mengekalkan baris gilir semasa anda. Menggantikan akan memulakan main balik sekarang dan mengalih keluar %1$s. Baris gilir anda sebelum ini disimpan dalam Sejarah Seterusnya.</string>
+    <string name="brink_p12_replace_and_play">Gantikan Seterusnya dan main</string>
+    <string name="brink_p12_playlist_type">Jenis senarai main</string>
+    <string name="brink_p12_playlist_type_manual">Manual</string>
+    <string name="brink_p12_playlist_type_smart">Pintar</string>
+    <string name="brink_p12_smart_rule_guide">Pilih peraturan untuk menambah episod yang sepadan secara automatik.</string>
+    <string name="brink_p12_smart_footer">Episod yang sepadan muncul secara automatik.</string>
+    <string name="brink_p12_manual_footer">Pilih episod sendiri daripada menu mana-mana episod.</string>
+    <string name="brink_p12_create_smart_playlist">Cipta senarai main pintar</string>
+    <string name="brink_p12_filters_daily_limit">Penapis dan had harian</string>
+    <string name="brink_p12_custom_filters_daily_limit">Penapis tersuai dan had harian</string>
+    <string name="brink_p12_auto_add_front">Episod baharu masuk ke hadapan Seterusnya.</string>
+    <string name="brink_p12_auto_add_end">Episod baharu masuk ke penghujung Seterusnya.</string>
+    <string name="brink_p12_auto_add_starts_newest">Menghidupkan ini bermula dengan episod terbaharu yang tersedia, kemudian menambah keluaran akan datang.</string>
+    <string name="brink_p12_episode_filters">Penapis episod</string>
+    <string name="brink_p12_any_length">Sebarang panjang</string>
+    <string name="brink_p12_unknown_length_passes">Episod yang panjangnya tidak diketahui melepasi penapis panjang.</string>
+    <string name="brink_p12_minimum_length">Panjang minimum</string>
+    <string name="brink_p12_maximum_length">Panjang maksimum</string>
+    <string name="brink_p12_episode_title">Tajuk episod</string>
+    <string name="brink_p12_title_includes">Tajuk mengandungi</string>
+    <string name="brink_p12_title_excludes">Tajuk tidak mengandungi</string>
+    <string name="brink_p12_any_of_these_words">Mana-mana perkataan ini</string>
+    <string name="brink_p12_none_of_these_words">Tiada satu pun perkataan ini</string>
+    <string name="brink_p12_daily_queue_limit">Had baris gilir harian</string>
+    <string name="brink_p12_daily_limit_footer">Mengira penambahan automatik daripada rancangan ini pada peranti ini. Memainkan atau mengalih keluar episod tidak mengosongkan slot. Ditetapkan semula pada tengah malam.</string>
+    <string name="brink_p12_filters_future_only">Perubahan digunakan pada keluaran akan datang. Episod yang sudah dilangkau tidak akan ditambah lagi.</string>
+    <string name="brink_p12_reset_filters">Tetapkan semula penapis</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d sehari</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Dimuat turun secara automatik</string>
+    <string name="brink_p12_download_settings">Tetapan muat turun</string>
+    <string name="brink_p12_library_search_catalog">Cari katalog podcast dengan perkataan yang sama.</string>
+    <string name="brink_p12_search_all_podcasts">Cari semua podcast</string>
+    <string name="brink_p12_search_your_library">Cari pustaka anda</string>
+    <string name="brink_p12_following_status">Mengikuti. %1$s</string>
+    <string name="brink_p12_alerts_on">Makluman episod baharu dihidupkan.</string>
+    <string name="brink_p12_alerts_off">Makluman episod baharu dimatikan.</string>
+    <string name="brink_p12_alerts_allow">Benarkan pemberitahuan untuk mendapatkan makluman episod baharu.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">Pemasa tidur ditetapkan selama %d minit</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">Pemasa tidur ditetapkan sehingga tamat %d episod</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">Pemasa tidur ditetapkan sehingga tamat %d bab</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">Pemasa tidur dilanjutkan %d minit</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Pemasa tidur dimatikan</string>
+    <string name="brink_p12_now_playing_label">Sedang dimainkan: %1$s, daripada %2$s</string>
+    <string name="brink_p12_open_full_player">buka pemain penuh</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Dialihkan ke kedudukan %1$d daripada %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">daripada YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. episod dalam Seterusnya</string>
+    <string name="brink_podcast_settings_archive_help">Arkib tidak aktif mengira masa sejak episod terakhir dimainkan, dimuat turun atau diimbas. Simpan terkini mengarkibkan episod lama melebihi bilangan itu sambil mengekalkan episod semasa, Seterusnya dan penanda halaman.</string>
+    <string name="brink_p12_sleep_set_this_episode">Pemasa tidur ditetapkan sehingga tamat 1 episod</string>
+    <string name="brink_p12_sleep_set_this_chapter">Pemasa tidur ditetapkan sehingga tamat 1 bab</string>
+</resources>

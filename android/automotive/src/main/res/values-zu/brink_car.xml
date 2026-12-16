@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Ukuvumelanisa ilabhulali ye-Google akutholakali kulesi sakhiwo.</string>
+    <string name="brink_car_sync_description">Sebenzisa i-akhawunti ye-Google efanayo naleyo esefonini yakho ukuze uvumelanise ama-podcasts akho, izinhla zokudlalayo kanye nenqubekelaphambili yokulalela.</string>
+    <string name="brink_car_opml_link">Isixhumanisi se-HTTPS kufayela le-OPML</string>
+    <string name="brink_car_section_sync">Ukuvumelanisa ilabhulali</string>
+    <string name="brink_car_library_load_failed">Umtapo wakho wezincwadi awukwazanga ukuvulwa. Vala izilungiselelo bese uzama futhi.</string>
+    <string name="brink_car_search_no_results">Awekho ama-podcast afanayo \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Sesha i-podcast ozoyilandela.</string>
+    <string name="brink_car_refresh_episodes">Vuselela iziqephu</string>
+    <string name="brink_car_library_empty">Awulandeli noma yimaphi ama-podcast okwamanje. Engeza okunye, bese uziphequlula esikrinini semidiya.</string>
+    <string name="brink_car_speed">Isivinini</string>
+    <string name="brink_car_trim_silence_detail">Ifinyeza ukuma kwenkulumo</string>
+    <string name="brink_car_volume_boost">Ukukhuphula ivolumu</string>
+    <string name="brink_car_volume_boost_detail">Amazwi aphezulu phezu komsindo womgwaqo</string>
+    <string name="brink_car_show_played">Bonisa iziqephu ezidlalwayo</string>
+    <string name="brink_car_show_played_detail">Faka iziqephu ezidlalwayo uma uphequlula i-podcast</string>
+    <string name="brink_car_metered_downloads">Landa ngedatha yeselula</string>
+    <string name="brink_car_metered_downloads_detail">Kuvaliwe kugcina ukulandwa kwesiqephu ku-Wi-Fi</string>
+    <string name="brink_car_downloads_note">Iziqephu ezilandiwe zivela ngaphansi kokuthi Ilabhulali → Okulandiwe esikrinini semidiya futhi kudlale ngaphandle kokuxhumana.</string>
+    <string name="brink_car_notices">Izaziso</string>
+    <string name="brink_car_library_notices">%1$s izaziso</string>
+    <string name="brink_car_document_load_failed">Le dokhumenti ayikwazanga ukulayishwa.</string>
+    <string name="brink_car_about_version">Ibhuloho lezimoto %1$s</string>
+    <string name="brink_car_about_guest">Lalela njengesivakashi noma xhuma i-akhawunti yakho ye-Google ekuvunyelanisweni kweLabhulali.</string>
+    <string name="brink_car_open_source_licences">Amalayisense omthombo ovulekile</string>
+</resources>

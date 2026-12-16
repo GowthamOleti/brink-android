@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">\'다음 차례 항상 셔플\'이 켜져 있습니다. 다음 에피소드는 무작위로 선택됩니다.</string>
+    <string name="brink_p12_after_up_next_list">다음 차례 이후: 시작한 목록 계속 재생</string>
+    <string name="brink_p12_after_up_next_show">다음 차례 이후: 가능한 경우 이 프로그램 자동 재생</string>
+    <string name="brink_p12_after_up_next_stops">다음 차례 이후: 재생 중지</string>
+    <string name="brink_p12_up_next_settings">다음 차례 설정</string>
+    <string name="brink_p12_shuffle_order_once">순서 한 번 섞기</string>
+    <string name="brink_p12_auto_added">자동 추가됨</string>
+    <string name="brink_p12_manually_queued">직접 추가함</string>
+    <string name="brink_p12_not_downloaded">다운로드되지 않음</string>
+    <string name="brink_p12_playlist_save_limit">재생목록 하나에 에피소드를 최대 1,000개까지 저장할 수 있습니다.</string>
+    <string name="brink_p12_unliked">좋아요 취소됨</string>
+    <string name="brink_p12_manage_playlists">재생목록 관리</string>
+    <string name="brink_p12_manage_playlists_hint">재생목록을 탭하면 이 에피소드가 추가됩니다. 체크된 재생목록을 탭하면 삭제됩니다.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s에서 삭제됨</string>
+    <string name="brink_p12_playlist_no_changes">변경사항이 저장되지 않았습니다. 에피소드를 사용할 수 있는지, 재생목록에 공간이 있는지 확인하세요.</string>
+    <string name="brink_p12_playlist_play_title">이 재생목록을 어떻게 재생할까요?</string>
+    <string name="brink_p12_playlist_play_body">\'다음 재생\'과 \'마지막 재생\'은 없는 에피소드만 추가하고 현재 대기열은 유지합니다. 바꾸기를 선택하면 바로 재생이 시작되고 %1$s이(가) 삭제됩니다. 이전 대기열은 다음 차례 기록에 저장됩니다.</string>
+    <string name="brink_p12_replace_and_play">다음 차례를 바꾸고 재생</string>
+    <string name="brink_p12_playlist_type">재생목록 유형</string>
+    <string name="brink_p12_playlist_type_manual">수동</string>
+    <string name="brink_p12_playlist_type_smart">스마트</string>
+    <string name="brink_p12_smart_rule_guide">규칙을 선택하면 일치하는 에피소드가 자동으로 추가됩니다.</string>
+    <string name="brink_p12_smart_footer">일치하는 에피소드가 자동으로 표시됩니다.</string>
+    <string name="brink_p12_manual_footer">에피소드 메뉴에서 직접 에피소드를 선택하세요.</string>
+    <string name="brink_p12_create_smart_playlist">스마트 재생목록 만들기</string>
+    <string name="brink_p12_filters_daily_limit">필터 및 일일 한도</string>
+    <string name="brink_p12_custom_filters_daily_limit">맞춤 필터 및 일일 한도</string>
+    <string name="brink_p12_auto_add_front">새 에피소드는 다음 차례의 맨 앞에 추가됩니다.</string>
+    <string name="brink_p12_auto_add_end">새 에피소드는 다음 차례의 맨 뒤에 추가됩니다.</string>
+    <string name="brink_p12_auto_add_starts_newest">켜면 이용 가능한 최신 에피소드부터 시작하고, 이후 새로 공개되는 에피소드를 추가합니다.</string>
+    <string name="brink_p12_episode_filters">에피소드 필터</string>
+    <string name="brink_p12_any_length">모든 길이</string>
+    <string name="brink_p12_unknown_length_passes">길이를 알 수 없는 에피소드는 길이 필터를 통과합니다.</string>
+    <string name="brink_p12_minimum_length">최소 길이</string>
+    <string name="brink_p12_maximum_length">최대 길이</string>
+    <string name="brink_p12_episode_title">에피소드 제목</string>
+    <string name="brink_p12_title_includes">제목에 포함</string>
+    <string name="brink_p12_title_excludes">제목에서 제외</string>
+    <string name="brink_p12_any_of_these_words">다음 단어 중 하나라도</string>
+    <string name="brink_p12_none_of_these_words">다음 단어가 하나도 없음</string>
+    <string name="brink_p12_daily_queue_limit">일일 대기열 한도</string>
+    <string name="brink_p12_daily_limit_footer">이 기기에서 이 프로그램이 자동으로 추가한 수를 셉니다. 에피소드를 재생하거나 삭제해도 자리가 비지 않습니다. 매일 자정에 초기화됩니다.</string>
+    <string name="brink_p12_filters_future_only">변경사항은 앞으로 공개되는 에피소드에 적용됩니다. 이미 건너뛴 에피소드는 다시 추가되지 않습니다.</string>
+    <string name="brink_p12_reset_filters">필터 초기화</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d분</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">하루 %d개</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">자동으로 다운로드됨</string>
+    <string name="brink_p12_download_settings">다운로드 설정</string>
+    <string name="brink_p12_library_search_catalog">같은 단어로 팟캐스트 카탈로그를 검색합니다.</string>
+    <string name="brink_p12_search_all_podcasts">모든 팟캐스트 검색</string>
+    <string name="brink_p12_search_your_library">내 라이브러리 검색</string>
+    <string name="brink_p12_following_status">팔로우 중. %1$s</string>
+    <string name="brink_p12_alerts_on">새 에피소드 알림이 켜져 있습니다.</string>
+    <string name="brink_p12_alerts_off">새 에피소드 알림이 꺼져 있습니다.</string>
+    <string name="brink_p12_alerts_allow">새 에피소드 알림을 받으려면 알림을 허용하세요.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">수면 타이머가 %d분으로 설정됨</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">수면 타이머가 에피소드 %d개가 끝날 때로 설정됨</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">수면 타이머가 챕터 %d개가 끝날 때로 설정됨</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">수면 타이머가 %d분 연장됨</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">수면 타이머 꺼짐</string>
+    <string name="brink_p12_now_playing_label">재생 중: %2$s의 %1$s</string>
+    <string name="brink_p12_open_full_player">전체 플레이어 열기</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d개 중 %1$d번째로 이동됨</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube에서</string>
+    <string name="brink_podcast_settings_queue_limit">다음 차례 최대 에피소드 수</string>
+    <string name="brink_podcast_settings_archive_help">\'비활성 항목 보관\'은 에피소드가 마지막으로 재생, 다운로드 또는 스캔된 후 지난 시간을 기준으로 합니다. \'최신 항목 유지\'는 그 개수를 넘는 이전 에피소드를 보관하되 현재 에피소드, 다음 차례, 북마크는 유지합니다.</string>
+    <string name="brink_p12_sleep_set_this_episode">수면 타이머가 이 에피소드가 끝날 때로 설정됨</string>
+    <string name="brink_p12_sleep_set_this_chapter">수면 타이머가 이 챕터가 끝날 때로 설정됨</string>
+</resources>

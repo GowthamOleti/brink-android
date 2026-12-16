@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Uruchōmiynie</string>
+    <string name="brink_p15_open_brink_to">Ôtwiyrej Brink na</string>
+    <string name="brink_p15_open_brink_to_help">Wybier piyrszo strōna, kerõ ôboczysz, jak Brink sie ôtworzi.</string>
+    <string name="brink_p15_page_inbox">Skrzyńca ôdbiorczo</string>
+    <string name="brink_p15_page_library">Bibliotyka</string>
+    <string name="brink_p15_page_search">Szukej</string>
+    <string name="brink_p15_inbox_search">Szukej nowych ôdcinkōw</string>
+    <string name="brink_p15_inbox_no_matches">Żŏdnych wynikōw</string>
+    <string name="brink_p15_inbox_no_matches_body">Sprōbuj inkszy tytuł, program abo fraza z ôpisu ôdcinka.</string>
+    <string name="brink_p15_inbox_caught_up">Wszysko na bieżōnco</string>
+    <string name="brink_p15_inbox_caught_up_body">Ôdcinki, kere przidŏsz do kolejki, skōńczysz abo zarchiwizujesz, ôpuszczajōm Skrzynka ôdbiorczõ. Szukej ich w Dalij, Historyji słuchaniŏ abo Archiwum.</string>
+    <string name="brink_p15_inbox_check_new">Zmiarkuj nowe ôdcinki</string>
+    <string name="brink_p15_inbox_heading_tip">Tyknij nagłōwek, coby zwinōńć abo rozwinōńć jego ôdcinki.</string>
+    <string name="brink_p15_pill_show_first">Przeniyś na poczōntek</string>
+    <string name="brink_p15_pill_open_here">Zaczynej Skrzyńcã ôdbiorczõ ôd tego filtra</string>
+    <string name="brink_p15_pill_hide">Skryj filter</string>
+    <string name="brink_p15_group_collapsed">Zwiniynte</string>
+    <string name="brink_p15_group_expanded">Rozwiniynte</string>
+    <string name="brink_p15_group_by_genre">Wedle gatōnku</string>
+    <string name="brink_p15_group_other">Inksze</string>
+    <string name="brink_p15_episodes_per_show">Ôdcinki na program</string>
+    <string name="brink_p15_home_layout">Ukłŏd Głōwnyj strōny</string>
+    <string name="brink_p15_home_standard">Sztandardowy</string>
+    <string name="brink_p15_home_simple">Prosty</string>
+    <string name="brink_p15_home_standard_help">Zacznij ôd karuzeli i wybranych sekcyji Głōwnyj strōny.</string>
+    <string name="brink_p15_home_simple_help">Zacznij ôd „Prōwadź słuchaniy dalij” i twojij Skrzynki ôdbiorczyj.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ôtwiyrej ôd razu twojõ Skrzynka ôdbiorczõ.</string>
+    <string name="brink_p15_expected_card">Ôczekowane wydania</string>
+    <string name="brink_p15_expected_card_help">Karta, co pokazuje, kere programy majōm wyjś dzisiej. Cołki harmōnogram ôstŏwŏ w myni Skrzynki ôdbiorczyj.</string>
+    <string name="brink_p15_carousel_source">Pokŏż w karuzeli</string>
+    <string name="brink_p15_carousel_cards">Karty</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Karty: %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nowe ôdcinki</string>
+    <string name="brink_p15_carousel_starred">Z twojich ulubiōnych programōw</string>
+    <string name="brink_p15_carousel_new_help">Wszysko nowe z programōw, kere ôbserwujesz.</string>
+    <string name="brink_p15_carousel_up_next_help">Ôdcinki, kere przidołeś do kolejki, w porzōndku ôdtwarzaniŏ.</string>
+    <string name="brink_p15_carousel_starred_help">Nowe ôdcinki z programōw, kerych słuchŏsz nojczyńścij.</string>
+    <string name="brink_p15_carousel_empty_new">Terŏz nic nowego</string>
+    <string name="brink_p15_carousel_empty_new_body">Ôbserwuj program, a jego nowe ôdcinki pokŏżōm sie tukej, rychtowne do słuchaniŏ.</string>
+    <string name="brink_p15_carousel_empty_up_next">Jeszcze nic w kolejce</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Przidej ôdcinek do kolejki, a ustŏwi sie tukej.</string>
+    <string name="brink_p15_carousel_empty_starred">Jeszcze żŏdnych ulubiōnych</string>
+    <string name="brink_p15_carousel_empty_starred_body">Posłuchej jakigoś programu bez jakiś czas, a jego nowe ôdcinki bydōm prowadzić ta karuzela.</string>
+    <string name="brink_p15_carousel_show_new">Pokŏż nowe ôdcinki</string>
+    <string name="brink_p15_auto_added_up_next">Autōmatycznie przidane do Dalij</string>
+    <string name="brink_p15_releases_stale">Wydania mogōm być niyaktualne</string>
+    <string name="brink_p15_releases_stale_body">Ôstatnio zaktualizowane: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Cołkie przeciōngniyńcie w lewo</string>
+    <string name="brink_p15_show_limits">Limity programōw</string>
+    <string name="brink_p15_show_limits_help">Dej programowi włosnõ liczba ôdcinkōw na dziyń.</string>
+    <string name="brink_p15_search_followed_shows">Szukej ôbserwowanych programōw</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Programy z włosnym limitym: %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Cołkie przeciōngniyńcie robi akcyjõ nojbliżyj brzegu. Przeciōngniyńcie w prawo przidŏwŏ ôdcinek do kolejki; w lewo go archiwizuje abo ôznaczŏ jako wysłuchany.</string>
+    <string name="brink_p15_your_schedule">Twōj harmōnogram</string>
+    <string name="brink_p15_good_morning">Dobre rano</string>
+    <string name="brink_p15_good_afternoon">Dziyń dobry</string>
+    <string name="brink_p15_good_evening">Dobry wieczōr</string>
+    <string name="brink_p15_tomorrow">Jutro</string>
+    <string name="brink_p15_next_hour">w przeciōngu nojbliższyj godziny</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">w przeciōngu nojbliższych %d godzin</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Ôdcinki wychodzōnce dzisiej: %1$d — już wyszło: %2$d, ôczekowane %4$s: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Ôdcinki wychodzōnce dzisiej: %1$d — już wyszło: %2$d, jeszcze ôczekowane: %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Ôdcinki ôczekowane dzisiej: %1$d — jeszcze żŏdyn niy wyszoł, wszyske sōm ôczekowane %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Ôdcinki ôczekowane dzisiej: %1$d — jeszcze żŏdyn niy wyszoł.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Wszyske ôdcinki ôczekowane dzisiej już wyszły: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Ôdcinki ôczekowane jutro: %1$d, ôd kole %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Ôdcinki ôczekowane jutro: %1$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Ôdcinki ôczekowane (%2$s): %1$d, ôd kole %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Ôdcinki ôczekowane (%2$s): %1$d.</item>
+    </plurals>
+    <string name="brink_p15_now">Terŏz · %1$s</string>
+    <string name="brink_p15_delayed">Ôpōźniōne</string>
+    <string name="brink_p15_new_daily">Nowe ôdcinki kożdy dziyń</string>
+    <string name="brink_p15_usually_drops">Zwykle wychodzi: %1$s</string>
+    <string name="brink_p15_surprise_drop">Niyspodziywane wydanie</string>
+    <string name="brink_p15_back_after">Nazŏd po przerwie: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s i %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d dn.</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d mies.</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d r.</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nic niy je ôczekowane</string>
+    <string name="brink_p15_nothing_expected_on">Żŏdyn ôbserwowany program zwykle niy wychodzi: %1$s.</string>
+    <string name="brink_p15_cadence_daily">Kożdy dziyń</string>
+    <string name="brink_p15_cadence_every">Co tydziyń: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Co tydziyń</string>
+    <string name="brink_p15_cadence_biweekly">Co dwa tydnie</string>
+    <string name="brink_p15_cadence_monthly">Co miesiōnc</string>
+    <string name="brink_p15_cadence_occasional">Ôd czasu do czasu</string>
+    <string name="brink_p15_mark_as_played">Ôznacz jako wysłuchane</string>
+    <string name="brink_p15_mark_at_the_end">Na kōńcu</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Ôstało %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Kōńcz, jak ôstanie %d min, coby ôutra niy ôstawiały ôdcinka niyskōńczōnego. Pauza sie nigdy niy rachuje. Przi ôdcinkach krōtszych niż 10 minut rachuje sie 90%% wysłuchaniŏ.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Kōńcz ino na samym kōńcu.</string>
+    <string name="brink_p15_rewind_on_resume">Przewijaj przi wznowianiu</string>
+    <string name="brink_p15_rewind_on_resume_help">Ôdtwōrz kapka audio nazŏd, jak cie niy bōło, coby przipōmnieć se kōntekst.</string>
+    <string name="brink_p15_rewind_amounts_footer">Jak wiela sie ôdtworzi nazŏd, zależy ôd tego, jak dugo była pauza.</string>
+    <string name="brink_p15_rewind_right_away">Zarŏz</string>
+    <string name="brink_p15_rewind_after_30_minutes">Po 30 minutach</string>
+    <string name="brink_p15_rewind_more_than_a_day">Wiyncyj niż 24 godziny</string>
+    <string name="brink_p15_rewind_none">Żŏdne</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d s</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Pokŏż cołki ôdtworzocz, jak zaczynŏsz nowy ôdcinek w Brink.</string>
+    <string name="brink_p15_bookmarks">Zakładki</string>
+    <string name="brink_p15_one_tap_bookmark">Zakładka jednym tykniyńciym</string>
+    <string name="brink_p15_one_tap_bookmark_help">Spamiyntej zakładka zarŏz, jak tykniesz „Zakładka” w ôdtworzoczu. Tyknij i trzim knefel, coby przidać notka.</string>
+    <string name="brink_p15_bookmark_chime">Dźwiynk zakładki</string>
+    <string name="brink_p15_bookmark_chime_help">Puść krōtki dźwiynk, jak zakładka je spamiyntano.</string>
+    <string name="brink_p15_bookmark_saved">Zakładka spamiyntano</string>
+    <string name="brink_p15_bookmark_with_note">Przidej zakładka z notkōm</string>
+    <string name="brink_p15_download_upcoming">Ściōngnij nadchodzōnce ôdcinki</string>
+    <string name="brink_p15_no_upcoming_downloads">Żŏdnych nadchodzōncych ôdcinkōw niy trza ściōngać.</string>
+    <string name="brink_p15_mark_up_next_played">Ôznacz Dalij jako wysłuchane</string>
+    <string name="brink_p15_mark_up_next_played_title">Ôznaczyć Dalij jako wysłuchane?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Czekajōnce ôdcinki (%d) bydōm ôznaczōne jako wysłuchane i ôpuszczōm Dalij. Porzōndek idzie prziwrōcić z Historyji Dalij.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Ôznacz wszyske jako wysłuchane</string>
+    <string name="brink_p15_queue_at_speed">%1$s · przi %2$s</string>
+    <string name="brink_p15_history_search">Szukej ôdcinkōw i programōw</string>
+    <string name="brink_p15_history_all">Wszyske</string>
+    <string name="brink_p15_history_in_progress">Zaczynte</string>
+    <string name="brink_p15_history_played">Wysłuchane</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sortuj</string>
+    <string name="brink_p15_history_sort_recent">Nojnowsze piyrsze</string>
+    <string name="brink_p15_history_sort_oldest">Nojstarsze piyrsze</string>
+    <string name="brink_p15_history_sort_show">Miano programu</string>
+    <string name="brink_p15_history_sort_length">Dugość ôdcinka</string>
+    <string name="brink_p15_history_this_week">Piyrwyj w tym tydniu</string>
+    <string name="brink_p15_history_this_month">W tym miesiōncu</string>
+    <string name="brink_p15_history_percent_listened">Wysłuchane %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Żŏdnych zaczyntych ôdcinkōw</string>
+    <string name="brink_p15_history_none_played">Żŏdnych wysłuchanych ôdcinkōw</string>
+    <string name="brink_p15_history_show_all">Pokŏż wszysko</string>
+    <string name="brink_p15_history_remove_selected">Wyciep z historyji</string>
+    <string name="brink_p15_history_remove_detail">Spamiyntane miejsca, ôznaczynia wysłuchaniŏ i statystyki słuchaniŏ ôstowajōm.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Wyciepnōńć ôdcinki z historyji (%d)?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Wyciep ôdcinki: %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ôstatnia aktywność</string>
+    <string name="brink_p15_stats_share">Udostympnij statystyki</string>
+    <string name="brink_p15_privacy_permissions">Uprawniynia Brink w ustawiyniach Androida</string>
+    <string name="brink_p15_privacy_permissions_detail">Notyfikacyje, pamiyńć i inkszy dostymp</string>
+    <string name="brink_p15_privacy_how_title">Jak Brink ôbchodzi sie z danymi</string>
+    <string name="brink_p15_privacy_no_tracking">Bez śledzyniŏ miyndzy aplikacyjami</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink cie niy śledzi w aplikacyjach ani strōnach internetowych inkszych firm.</string>
+</resources>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Álggaheapmi</string>
+    <string name="brink_p15_open_brink_to">Raba Brink siidui</string>
+    <string name="brink_p15_open_brink_to_help">Vállje vuosttaš siiddu maid oainnát go Brink rahpasa.</string>
+    <string name="brink_p15_page_inbox">Sisaboksa</string>
+    <string name="brink_p15_page_library">Girjerádju</string>
+    <string name="brink_p15_page_search">Ohcat</string>
+    <string name="brink_p15_inbox_search">Oza ođđa osiin</string>
+    <string name="brink_p15_inbox_no_matches">Ii gávdnon mihkkege</string>
+    <string name="brink_p15_inbox_no_matches_body">Geahččal eará namahusa, podkástta dahje cealkaga oasi govvádusas.</string>
+    <string name="brink_p15_inbox_caught_up">Buot lea gárvvis</string>
+    <string name="brink_p15_inbox_caught_up_body">Oasit maid bijat jođusii, guldalat loahpa rádjái dahje bijat arkiivii, jávket Sisaboksas. Geahča Boahtte, Guldalanhistorjá dahje Arkiiva.</string>
+    <string name="brink_p15_inbox_check_new">Oza ođđa osiid</string>
+    <string name="brink_p15_inbox_heading_tip">Deaddil bajilčállaga čiehkat dahje čájehit dan osiid.</string>
+    <string name="brink_p15_pill_show_first">Sirdde ovddabeallái</string>
+    <string name="brink_p15_pill_open_here">Álgge Sisaboksa dáinna filtariin</string>
+    <string name="brink_p15_pill_hide">Čiega filtara</string>
+    <string name="brink_p15_group_collapsed">Čihkkojuvvon</string>
+    <string name="brink_p15_group_expanded">Rahpasan</string>
+    <string name="brink_p15_group_by_genre">Šáŋŋera mielde</string>
+    <string name="brink_p15_group_other">Eará</string>
+    <string name="brink_p15_episodes_per_show">Oasit juohke podkásttas</string>
+    <string name="brink_p15_home_layout">Ruovttu hápmi</string>
+    <string name="brink_p15_home_standard">Standárda</string>
+    <string name="brink_p15_home_simple">Álki</string>
+    <string name="brink_p15_home_standard_help">Álggat karusellain ja du válljejuvvon Ruovttuosiiguin.</string>
+    <string name="brink_p15_home_simple_help">Álggat Joatka guldalit -osiin ja du Sisaboksain.</string>
+    <string name="brink_p15_home_simple_inbox_help">Raba njuolga du Sisaboksii.</string>
+    <string name="brink_p15_expected_card">Vurdojuvvon almmuheamit</string>
+    <string name="brink_p15_expected_card_help">Koarta mii čájeha makkár podkásttat vurdojit odne. Ollislaš áigetabeallá báhcá Sisaboksa fállui.</string>
+    <string name="brink_p15_carousel_source">Čájet karusellas</string>
+    <string name="brink_p15_carousel_cards">Koarttat</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d koarta</item>
+        <item quantity="two">%d koartta</item>
+        <item quantity="other">%d koartta</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Ođđa oasit</string>
+    <string name="brink_p15_carousel_starred">Du násttiin merkejuvvon podkásttain</string>
+    <string name="brink_p15_carousel_new_help">Buot ođđa podkásttain maid čuovut.</string>
+    <string name="brink_p15_carousel_up_next_help">Oasit maid bidjet jođusii, čuojahanortnegis.</string>
+    <string name="brink_p15_carousel_starred_help">Ođđa oasit podkásttain maid eanemusat guldalat.</string>
+    <string name="brink_p15_carousel_empty_new">Ii mihkkege ođđa dál</string>
+    <string name="brink_p15_carousel_empty_new_body">Čuovo podkástta, de dan ođđa oasit ihtet dása, gearggusin čuojahit.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ii mihkkege jođus vel</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Lasit oasi du jođui, de dat boahtá dása.</string>
+    <string name="brink_p15_carousel_empty_starred">Ii vel favorihtat</string>
+    <string name="brink_p15_carousel_empty_starred_body">Guldal podkástta muhtun áigge, de dan ođđa oasit bohtet vuosttažin dán karusellas.</string>
+    <string name="brink_p15_carousel_show_new">Čájet ođđa osiid</string>
+    <string name="brink_p15_auto_added_up_next">Automáhtalaččat lasihuvvon Boahtte-listui</string>
+    <string name="brink_p15_releases_stale">Almmuheamit sáhttet leat boarásmuvvan</string>
+    <string name="brink_p15_releases_stale_body">Maŋimusat ođasmahttojuvvon %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Ollislaš sihkkun gurutbeallái</string>
+    <string name="brink_p15_show_limits">Podkásttaid rájit</string>
+    <string name="brink_p15_show_limits_help">Atte podkásttii iežas oasemeari beaivái.</string>
+    <string name="brink_p15_search_followed_shows">Oza čuovvon podkásttain</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d podkásttas lea iežas rádji</item>
+        <item quantity="two">%d podkásttas lea iežaset rádji</item>
+        <item quantity="other">%d podkásttas lea iežaset rádji</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ollislaš sihkkun dahká olggimus doaimma. Sihkkun olgešbeallái bidjá oasi jođusii; sihkkun gurutbeallái bidjá dan arkiivii dahje merke dan guldaluvvon.</string>
+    <string name="brink_p15_your_schedule">Du áigetabeallá</string>
+    <string name="brink_p15_good_morning">Buorre iđit</string>
+    <string name="brink_p15_good_afternoon">Buorre beaivi</string>
+    <string name="brink_p15_good_evening">Buorre eahket</string>
+    <string name="brink_p15_tomorrow">Ihttin</string>
+    <string name="brink_p15_next_hour">boahtte diimmu siste</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">boahtte %d diimmu siste</item>
+        <item quantity="two">boahtte %d diimmu siste</item>
+        <item quantity="other">boahtte %d diimmu siste</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Odne almmuhuvvo %1$d oassi – %2$d lea juo olgun ja %3$d vurdojuvvo %4$s.</item>
+        <item quantity="two">Odne almmuhuvvojit %1$d oasi – %2$d leat juo olgun ja %3$d vurdojit %4$s.</item>
+        <item quantity="other">Odne almmuhuvvojit %1$d oasi – %2$d leat juo olgun ja %3$d vurdojit %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Odne almmuhuvvo %1$d oassi – %2$d lea juo olgun ja %3$d vurdojuvvo ain.</item>
+        <item quantity="two">Odne almmuhuvvojit %1$d oasi – %2$d leat juo olgun ja %3$d vurdojit ain.</item>
+        <item quantity="other">Odne almmuhuvvojit %1$d oasi – %2$d leat juo olgun ja %3$d vurdojit ain.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Odne vurdojuvvo %1$d oassi – ii oktage leat vel olgun, dat vurdojuvvo %2$s.</item>
+        <item quantity="two">Odne vurdojit %1$d oasi – ii oktage leat vel olgun, buot vurdojit %2$s.</item>
+        <item quantity="other">Odne vurdojit %1$d oasi – ii oktage leat vel olgun, buot vurdojit %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Odne vurdojuvvo %1$d oassi – ii oktage leat vel olgun.</item>
+        <item quantity="two">Odne vurdojit %1$d oasi – ii oktage leat vel olgun.</item>
+        <item quantity="other">Odne vurdojit %1$d oasi – ii oktage leat vel olgun.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Du %1$d oassi mii vurdojuvvui odne lea juo olgun.</item>
+        <item quantity="two">Buot %1$d oasi mat vurdojuvvo odne leat juo olgun.</item>
+        <item quantity="other">Buot %1$d oasi mat vurdojuvvo odne leat juo olgun.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ihttin vurdojuvvo %1$d oassi, birrasiid %2$s.</item>
+        <item quantity="two">Ihttin vurdojit %1$d oasi, álgit birrasiid %2$s.</item>
+        <item quantity="other">Ihttin vurdojit %1$d oasi, álgit birrasiid %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ihttin vurdojuvvo %1$d oassi.</item>
+        <item quantity="two">Ihttin vurdojit %1$d oasi.</item>
+        <item quantity="other">Ihttin vurdojit %1$d oasi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: vurdojuvvo %1$d oassi, birrasiid %3$s.</item>
+        <item quantity="two">%2$s: vurdojit %1$d oasi, álgit birrasiid %3$s.</item>
+        <item quantity="other">%2$s: vurdojit %1$d oasi, álgit birrasiid %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: vurdojuvvo %1$d oassi.</item>
+        <item quantity="two">%2$s: vurdojit %1$d oasi.</item>
+        <item quantity="other">%2$s: vurdojit %1$d oasi.</item>
+    </plurals>
+    <string name="brink_p15_now">Dál · %1$s</string>
+    <string name="brink_p15_delayed">Maŋiduvvon</string>
+    <string name="brink_p15_new_daily">Ođđa oasit juohke beaivvi</string>
+    <string name="brink_p15_usually_drops">Almmuhuvvo dábálaččat: %1$s</string>
+    <string name="brink_p15_surprise_drop">Vuordemeahttun almmuheapmi</string>
+    <string name="brink_p15_back_after">Ruovttoluotta maŋŋel bottu: %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ja %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d beaivi</item>
+        <item quantity="two">%d beaivvi</item>
+        <item quantity="other">%d beaivvi</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mánnu</item>
+        <item quantity="two">%d mánu</item>
+        <item quantity="other">%d mánu</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d jahki</item>
+        <item quantity="two">%d jagi</item>
+        <item quantity="other">%d jagi</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ii mihkkege vurdojuvvo</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: ii oktage podkásta maid čuovut dábálaččat almmut dalle.</string>
+    <string name="brink_p15_cadence_daily">Beaivválaččat</string>
+    <string name="brink_p15_cadence_every">Vahkkosaččat: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Vahkkosaččat</string>
+    <string name="brink_p15_cadence_biweekly">Juohke nuppi vahku</string>
+    <string name="brink_p15_cadence_monthly">Mánnosaččat</string>
+    <string name="brink_p15_cadence_occasional">Muhtumin</string>
+    <string name="brink_p15_mark_as_played">Merke guldaluvvon</string>
+    <string name="brink_p15_mark_at_the_end">Loahpas</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min báhcán</item>
+        <item quantity="two">%d min báhcán</item>
+        <item quantity="other">%d min báhcán</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Gearggat go %d minuhtta lea báhcán, vai loahppaoasit eai guođe oasi gearggakeahttá. Bisáneapmi ii goassige rehkenasto. Vuollel 10 minuhta 90 %% guldaluvvon rehkenasto.</item>
+        <item quantity="two">Gearggat go %d minuhta leat báhcán, vai loahppaoasit eai guođe oasi gearggakeahttá. Bisáneapmi ii goassige rehkenasto. Vuollel 10 minuhta 90 %% guldaluvvon rehkenasto.</item>
+        <item quantity="other">Gearggat go %d minuhta leat báhcán, vai loahppaoasit eai guođe oasi gearggakeahttá. Bisáneapmi ii goassige rehkenasto. Vuollel 10 minuhta 90 %% guldaluvvon rehkenasto.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Gearggat dušše áibbas loahpas.</string>
+    <string name="brink_p15_rewind_on_resume">Máhcat go joatkit</string>
+    <string name="brink_p15_rewind_on_resume_help">Čuojat veaháš jiena ođđasit go leat leamaš eret, vai fas dovddat oktavuođa.</string>
+    <string name="brink_p15_rewind_amounts_footer">Man ollu čuojahuvvo ođđasit, lea das gitta man guhká bisánit.</string>
+    <string name="brink_p15_rewind_right_away">Dalán</string>
+    <string name="brink_p15_rewind_after_30_minutes">Maŋŋel 30 minuhta</string>
+    <string name="brink_p15_rewind_more_than_a_day">Eanet go 24 diimmu</string>
+    <string name="brink_p15_rewind_none">Ii makkárge</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="two">%d sekundda</item>
+        <item quantity="other">%d sekundda</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minuhtta</item>
+        <item quantity="two">%d minuhta</item>
+        <item quantity="other">%d minuhta</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Čájet ollislaš čuojaheaddji go álggahat ođđa oasi Brinkas.</string>
+    <string name="brink_p15_bookmarks">Girjemearkkat</string>
+    <string name="brink_p15_one_tap_bookmark">Girjemearka ovtta deaddilemiin</string>
+    <string name="brink_p15_one_tap_bookmark_help">Vurke girjemearkka dalán go deaddilat Girjemearka čuojaheaddjis. Doala boalu lasihit mearkkašumi.</string>
+    <string name="brink_p15_bookmark_chime">Girjemearkajietna</string>
+    <string name="brink_p15_bookmark_chime_help">Čuojat oanehis jiena juohke háve go girjemearka vurkejuvvo.</string>
+    <string name="brink_p15_bookmark_saved">Girjemearka vurkejuvvon</string>
+    <string name="brink_p15_bookmark_with_note">Lasit girjemearkka mearkkašumiin</string>
+    <string name="brink_p15_download_upcoming">Viiečča boahttevaš osiid</string>
+    <string name="brink_p15_no_upcoming_downloads">Ii oktage boahttevaš oassi dárbbaš viežžojuvvot.</string>
+    <string name="brink_p15_mark_up_next_played">Merke Boahtte guldaluvvon</string>
+    <string name="brink_p15_mark_up_next_played_title">Merket Boahtte guldaluvvon?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d vuordi oassi merkejuvvo guldaluvvon ja jávká Boahtte-listtus. Sáhtát máhcahit ortnega Boahtte-historjjás.</item>
+        <item quantity="two">%d vuordi oasi merkejuvvojit guldaluvvon ja jávket Boahtte-listtus. Sáhtát máhcahit ortnega Boahtte-historjjás.</item>
+        <item quantity="other">%d vuordi oasi merkejuvvojit guldaluvvon ja jávket Boahtte-listtus. Sáhtát máhcahit ortnega Boahtte-historjjás.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Merke buot guldaluvvon</string>
+    <string name="brink_p15_queue_at_speed">%1$s · leahtu %2$s</string>
+    <string name="brink_p15_history_search">Oza osiid ja podkásttaid</string>
+    <string name="brink_p15_history_all">Buot</string>
+    <string name="brink_p15_history_in_progress">Jođus</string>
+    <string name="brink_p15_history_played">Guldaluvvon</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Ordne</string>
+    <string name="brink_p15_history_sort_recent">Ođđaseamos vuosttažin</string>
+    <string name="brink_p15_history_sort_oldest">Boarráseamos vuosttažin</string>
+    <string name="brink_p15_history_sort_show">Podkástta namma</string>
+    <string name="brink_p15_history_sort_length">Oasi guhkkodat</string>
+    <string name="brink_p15_history_this_week">Árabut dán vahkus</string>
+    <string name="brink_p15_history_this_month">Dán mánus</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% guldaluvvon</string>
+    <string name="brink_p15_history_none_in_progress">Eai leat oasit jođus</string>
+    <string name="brink_p15_history_none_played">Eai leat guldaluvvon oasit</string>
+    <string name="brink_p15_history_show_all">Čájet buot</string>
+    <string name="brink_p15_history_remove_selected">Sihko historjjás</string>
+    <string name="brink_p15_history_remove_detail">Vurkejuvvon sajit, guldaluvvon-merkkat ja guldalanstatistihkka bisuhuvvojit.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Sihkkut %d oasi historjjás?</item>
+        <item quantity="two">Sihkkut %d oasi historjjás?</item>
+        <item quantity="other">Sihkkut %d oasi historjjás?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Sihko %d oasi</item>
+        <item quantity="two">Sihko %d oasi</item>
+        <item quantity="other">Sihko %d oasi</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Maŋimuš doaibma</string>
+    <string name="brink_p15_stats_share">Juogat statistihka</string>
+    <string name="brink_p15_privacy_permissions">Brink-lobit Android-heivehusain</string>
+    <string name="brink_p15_privacy_permissions_detail">Dieđiheamit, vurkenbáiki ja eará beassan</string>
+    <string name="brink_p15_privacy_how_title">Movt Brink giehtadallá dieđuid</string>
+    <string name="brink_p15_privacy_no_tracking">Ii čuovvun appaid rastá</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ii čuovo du eará fitnodagaid appain dahje neahttasiidduin.</string>
+</resources>

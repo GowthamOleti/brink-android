@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Tillgänglighet</string>
+    <string name="brink_a11y_high_contrast">Öka kontrasten</string>
+    <string name="brink_a11y_high_contrast_help">Gör text och ramar tydligare. Använd maximal kontrast för avskrifter.</string>
+    <string name="brink_a11y_bold_text">Fet text</string>
+    <string name="brink_a11y_bold_text_help">Använd tjockare bokstäver för rubriker, etiketter och text.</string>
+    <string name="brink_a11y_manual_transcript">Rulla avskrifter manuellt</string>
+    <string name="brink_a11y_manual_transcript_help">Behåll din plats när du lyssnar. Välj \"Följ uppspelningen\" för att rulla automatiskt igen.</string>
+    <string name="brink_a11y_extended_undo">Mer tid att ångra</string>
+    <string name="brink_a11y_extended_undo_help">Behåll \"Ångra\" tillgänglig i minst 30 sekunder.</string>
+    <string name="brink_a11y_system">Androids tillgänglighetsinställningar</string>
+    <string name="brink_a11y_system_help">Justera textstorlek, förstoring, skärmläsare och andra inställningar.</string>
+    <string name="brink_a11y_time">%1$s av %2$s</string>
+</resources>

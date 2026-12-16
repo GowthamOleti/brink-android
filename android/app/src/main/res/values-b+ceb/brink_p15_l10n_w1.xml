@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Pag-abli</string>
+    <string name="brink_p15_open_brink_to">Ablihi ang Brink sa</string>
+    <string name="brink_p15_open_brink_to_help">Pilia ang unang panid nga imong makita kung maablihan ang Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Library</string>
+    <string name="brink_p15_page_search">Pangitaa</string>
+    <string name="brink_p15_inbox_search">Pangitaa ang bag-ong mga yugto</string>
+    <string name="brink_p15_inbox_no_matches">Walay nahiangay</string>
+    <string name="brink_p15_inbox_no_matches_body">Sulayi ang laing titulo, pasundayag, o hugpong sa pulong gikan sa paghulagway sa yugto.</string>
+    <string name="brink_p15_inbox_caught_up">Naapsan na nimo tanan</string>
+    <string name="brink_p15_inbox_caught_up_body">Mobiya sa Inbox ang mga yugto nga imong gipila, nahuman, o gi-archive. Tan-awa sa Sunod, Kasaysayan sa pagpaminaw, o Archive.</string>
+    <string name="brink_p15_inbox_check_new">Susiha kung adunay bag-ong yugto</string>
+    <string name="brink_p15_inbox_heading_tip">I-tap ang ulohan aron i-collapse o i-expand ang mga yugto niini.</string>
+    <string name="brink_p15_pill_show_first">Ibutang sa unahan</string>
+    <string name="brink_p15_pill_open_here">Sugdi ang Inbox niini nga filter</string>
+    <string name="brink_p15_pill_hide">Itago ang filter</string>
+    <string name="brink_p15_group_collapsed">Na-collapse</string>
+    <string name="brink_p15_group_expanded">Na-expand</string>
+    <string name="brink_p15_group_by_genre">Sumala sa genre</string>
+    <string name="brink_p15_group_other">Uban pa</string>
+    <string name="brink_p15_episodes_per_show">Mga yugto matag pasundayag</string>
+    <string name="brink_p15_home_layout">Layout sa Home</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Yano</string>
+    <string name="brink_p15_home_standard_help">Sugdi sa carousel ug sa imong gipili nga mga seksyon sa Home.</string>
+    <string name="brink_p15_home_simple_help">Sugdi sa Ipadayon ang Pagpaminaw ug sa imong Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Diretsong ablihi ang imong Inbox.</string>
+    <string name="brink_p15_expected_card">Gipaabot nga mga release</string>
+    <string name="brink_p15_expected_card_help">Ang card nga nagpakita kung unsang mga pasundayag ang gipaabot karon. Anaa gihapon sa menu sa Inbox ang tibuok eskedyul.</string>
+    <string name="brink_p15_carousel_source">Ipakita sa carousel</string>
+    <string name="brink_p15_carousel_cards">Mga card</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ka card</item>
+        <item quantity="other">%d ka card</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Bag-ong mga yugto</string>
+    <string name="brink_p15_carousel_starred">Gikan sa imong mga pasundayag nga gibituonan</string>
+    <string name="brink_p15_carousel_new_help">Tanang bag-o gikan sa mga pasundayag nga imong gisundan.</string>
+    <string name="brink_p15_carousel_up_next_help">Ang mga yugto nga imong gipila, sumala sa han-ay sa pagpatugtog.</string>
+    <string name="brink_p15_carousel_starred_help">Bag-ong mga yugto gikan sa mga pasundayag nga kanunay nimong paminawon.</string>
+    <string name="brink_p15_carousel_empty_new">Wala pay bag-o karon</string>
+    <string name="brink_p15_carousel_empty_new_body">Sunda ang usa ka pasundayag ug motungha dinhi ang bag-ong mga yugto niini, andam nang patugtogon.</string>
+    <string name="brink_p15_carousel_empty_up_next">Wala pay napila</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Idugang ang usa ka yugto sa imong pila ug mopila kini dinhi.</string>
+    <string name="brink_p15_carousel_empty_starred">Wala pay paborito</string>
+    <string name="brink_p15_carousel_empty_starred_body">Paminawa ang usa ka pasundayag sulod sa pipila ka panahon ug mangulo sa kini nga carousel ang bag-ong mga yugto niini.</string>
+    <string name="brink_p15_carousel_show_new">Ipakita ang bag-ong mga yugto</string>
+    <string name="brink_p15_auto_added_up_next">Awtomatikong gidugang sa Sunod</string>
+    <string name="brink_p15_releases_stale">Mahimong daan na ang mga release</string>
+    <string name="brink_p15_releases_stale_body">Katapusang na-update %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Bug-os nga pag-swipe pawala</string>
+    <string name="brink_p15_show_limits">Mga limitasyon matag pasundayag</string>
+    <string name="brink_p15_show_limits_help">Hatagi ang usa ka pasundayag og kaugalingong gidaghanon sa yugto matag adlaw.</string>
+    <string name="brink_p15_search_followed_shows">Pangitaa ang gisundang mga pasundayag</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ka pasundayag ang adunay kaugalingong limitasyon</item>
+        <item quantity="other">%d ka pasundayag ang adunay kaugalingong limitasyon</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ang bug-os nga pag-swipe mopadagan sa labing gawas nga aksyon. Ang pag-swipe pakanan mopila sa yugto; ang pag-swipe pawala mo-archive niini o markahan kini nga napatugtog.</string>
+    <string name="brink_p15_your_schedule">Imong eskedyul</string>
+    <string name="brink_p15_good_morning">Maayong buntag</string>
+    <string name="brink_p15_good_afternoon">Maayong hapon</string>
+    <string name="brink_p15_good_evening">Maayong gabii</string>
+    <string name="brink_p15_tomorrow">Ugma</string>
+    <string name="brink_p15_next_hour">sunod nga oras</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">sunod nga %d ka oras</item>
+        <item quantity="other">sunod nga %d ka oras</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Aduna kay %1$d ka yugto nga mogawas karon — %2$d ang nakagawas na ug %3$d ang gipaabot sa %4$s.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga mogawas karon — %2$d ang nakagawas na ug %3$d ang gipaabot sa %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Aduna kay %1$d ka yugto nga mogawas karon — %2$d ang nakagawas na ug %3$d ang gipaabot pa.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga mogawas karon — %2$d ang nakagawas na ug %3$d ang gipaabot pa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot karon — wala pay nakagawas, gipaabot sa %2$s.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot karon — wala pay nakagawas, tanan gipaabot sa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot karon — wala pay nakagawas.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot karon — wala pay nakagawas.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Nakagawas na ang imong %1$d ka yugto nga gipaabot karon.</item>
+        <item quantity="other">Nakagawas na ang tanang %1$d ka yugto nga gipaabot karon.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot ugma, mga %2$s.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot ugma, sugod mga %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot ugma.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot ugma.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot sa %2$s, mga %3$s.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot sa %2$s, sugod mga %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Aduna kay %1$d ka yugto nga gipaabot sa %2$s.</item>
+        <item quantity="other">Aduna kay %1$d ka yugto nga gipaabot sa %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Karon · %1$s</string>
+    <string name="brink_p15_delayed">Nalangan</string>
+    <string name="brink_p15_new_daily">Bag-ong yugto matag adlaw</string>
+    <string name="brink_p15_usually_drops">Kasagarang mogawas matag %1$s</string>
+    <string name="brink_p15_surprise_drop">Kalit nga release</string>
+    <string name="brink_p15_back_after">Nibalik human sa %1$s</string>
+    <string name="brink_p15_span_pair">%1$s ug %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ka adlaw</item>
+        <item quantity="other">%d ka adlaw</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ka bulan</item>
+        <item quantity="other">%d ka bulan</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ka tuig</item>
+        <item quantity="other">%d ka tuig</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Walay gipaabot</string>
+    <string name="brink_p15_nothing_expected_on">Walay pasundayag nga imong gisundan nga kasagarang mogawas matag %1$s.</string>
+    <string name="brink_p15_cadence_daily">Matag adlaw</string>
+    <string name="brink_p15_cadence_every">Matag %1$s</string>
+    <string name="brink_p15_cadence_weekly">Matag semana</string>
+    <string name="brink_p15_cadence_biweekly">Matag duha ka semana</string>
+    <string name="brink_p15_cadence_monthly">Binulan</string>
+    <string name="brink_p15_cadence_occasional">Usahay</string>
+    <string name="brink_p15_mark_as_played">Markahi nga napatugtog</string>
+    <string name="brink_p15_mark_at_the_end">Sa katapusan</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min ang nahabilin</item>
+        <item quantity="other">%d min ang nahabilin</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Mahuman kung %d ka minuto na lang ang nahabilin, aron dili kini mabilin nga wala mahuman tungod sa outro. Ang pag-pause dili gyud maihap. Kung ubos sa 10 ka minuto, ang 90%% nga napatugtog maihap.</item>
+        <item quantity="other">Mahuman kung %d ka minuto na lang ang nahabilin, aron dili kini mabilin nga wala mahuman tungod sa outro. Ang pag-pause dili gyud maihap. Kung ubos sa 10 ka minuto, ang 90%% nga napatugtog maihap.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Mahuman lang sa pinakakatapusan.</string>
+    <string name="brink_p15_rewind_on_resume">I-rewind sa pagpadayon</string>
+    <string name="brink_p15_rewind_on_resume_help">Usba og patugtog ang gamay nga audio human ka nawala og kadiyot, aron mahinumdoman nimo ang konteksto.</string>
+    <string name="brink_p15_rewind_amounts_footer">Ang gitas-on sa gibalik nga patugtog nagdepende kung unsa ka dugay ka nag-pause.</string>
+    <string name="brink_p15_rewind_right_away">Dayon</string>
+    <string name="brink_p15_rewind_after_30_minutes">Human sa 30 ka minuto</string>
+    <string name="brink_p15_rewind_more_than_a_day">Labaw sa 24 ka oras</string>
+    <string name="brink_p15_rewind_none">Wala</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ka segundo</item>
+        <item quantity="other">%d ka segundo</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d ka minuto</item>
+        <item quantity="other">%d ka minuto</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Ipakita ang tibuok player kung magsugod ka og bag-ong yugto sa Brink.</string>
+    <string name="brink_p15_bookmarks">Mga bookmark</string>
+    <string name="brink_p15_one_tap_bookmark">Bookmark sa usa ka tap</string>
+    <string name="brink_p15_one_tap_bookmark_help">Diha-diha dayon i-save ang bookmark kung imong i-tap ang Bookmark sa player. Pindota og dugay ang button aron magdugang og nota.</string>
+    <string name="brink_p15_bookmark_chime">Tingog sa bookmark</string>
+    <string name="brink_p15_bookmark_chime_help">Patugtoga ang mubo nga tingog matag higayon nga ma-save ang bookmark.</string>
+    <string name="brink_p15_bookmark_saved">Na-save ang bookmark</string>
+    <string name="brink_p15_bookmark_with_note">Pagdugang og bookmark nga adunay nota</string>
+    <string name="brink_p15_download_upcoming">I-download ang umaabot nga mga yugto</string>
+    <string name="brink_p15_no_upcoming_downloads">Walay umaabot nga yugto nga kinahanglang i-download.</string>
+    <string name="brink_p15_mark_up_next_played">Markahi ang Sunod nga napatugtog</string>
+    <string name="brink_p15_mark_up_next_played_title">Markahi ang Sunod nga napatugtog?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Ang %d ka naghulat nga yugto markahan nga napatugtog ug mobiya sa Sunod. Mahimo nimong ibalik ang han-ay gikan sa kasaysayan sa Sunod.</item>
+        <item quantity="other">Ang %d ka naghulat nga mga yugto markahan nga napatugtog ug mobiya sa Sunod. Mahimo nimong ibalik ang han-ay gikan sa kasaysayan sa Sunod.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Markahi tanan nga napatugtog</string>
+    <string name="brink_p15_queue_at_speed">%1$s · sa %2$s</string>
+    <string name="brink_p15_history_search">Pangitaa ang mga yugto ug pasundayag</string>
+    <string name="brink_p15_history_all">Tanan</string>
+    <string name="brink_p15_history_in_progress">Gipaminaw pa</string>
+    <string name="brink_p15_history_played">Napatugtog</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Pagsunud-sunod</string>
+    <string name="brink_p15_history_sort_recent">Pinakabag-o una</string>
+    <string name="brink_p15_history_sort_oldest">Pinakadaan una</string>
+    <string name="brink_p15_history_sort_show">Ngalan sa pasundayag</string>
+    <string name="brink_p15_history_sort_length">Gitas-on sa yugto</string>
+    <string name="brink_p15_history_this_week">Sayo pa niining semanaha</string>
+    <string name="brink_p15_history_this_month">Niining bulana</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% napaminaw</string>
+    <string name="brink_p15_history_none_in_progress">Walay yugto nga gipaminaw pa</string>
+    <string name="brink_p15_history_none_played">Walay napatugtog nga yugto</string>
+    <string name="brink_p15_history_show_all">Ipakita tanan</string>
+    <string name="brink_p15_history_remove_selected">Tangtanga sa kasaysayan</string>
+    <string name="brink_p15_history_remove_detail">Magpabilin ang na-save nga mga posisyon, marka sa napatugtog, ug estadistika sa pagpaminaw.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Tangtangon ang %d ka yugto sa kasaysayan?</item>
+        <item quantity="other">Tangtangon ang %d ka yugto sa kasaysayan?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Tangtanga ang %d ka yugto</item>
+        <item quantity="other">Tangtanga ang %d ka yugto</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Bag-ohay nga kalihokan</string>
+    <string name="brink_p15_stats_share">Ipaambit ang estadistika</string>
+    <string name="brink_p15_privacy_permissions">Mga pagtugot sa Brink sa mga setting sa Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Mga pahibalo, storage ug uban pang access</string>
+    <string name="brink_p15_privacy_how_title">Giunsa pagdumala sa Brink ang datos</string>
+    <string name="brink_p15_privacy_no_tracking">Walay pagsubay tali sa mga app</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Dili ka subayon sa Brink sa mga app o website sa ubang kompanya.</string>
+</resources>

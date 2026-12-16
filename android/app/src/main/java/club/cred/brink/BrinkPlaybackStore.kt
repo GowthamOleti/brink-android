@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
@@ -61,7 +63,13 @@ internal class BrinkPlaybackStore(context: Context) {
         val old = runCatching { existingSnapshot() }.getOrNull()
         if (old == snapshot) return@transaction
         // Up Next and the playhead merge apart in Google sync, each by its own newest edit.
-        if (old?.queue != snapshot.queue) BrinkStorage.markEdited(BrinkSyncEditTimes.QUEUE)
+        if (old?.queue != snapshot.queue) {
+            BrinkStorage.markEdited(BrinkSyncEditTimes.QUEUE)
+            if (old != null || snapshot.queue.isNotEmpty()) BrinkStorage.onCommit {
+                BrinkGoogleSync.playbackChanged(app)
+                BrinkWearRemoteUpdates.changed()
+            }
+        }
         if (old?.currentId != snapshot.currentId || old?.positionMs != snapshot.positionMs) BrinkStorage.markEdited(BrinkSyncEditTimes.PLAYHEAD)
         val document = snapshot.json()
         snapshot.currentId?.let { id ->
@@ -79,10 +87,25 @@ internal class BrinkPlaybackStore(context: Context) {
         true
     }
 
+    fun acceptHandoff(id: String, position: Long): Boolean = BrinkStorage.transaction(app) {
+        val timeline = BrinkStorage.read(app, "playback")?.let(::JSONObject) ?: return@transaction false
+        if (timeline.optString("current") != id) return@transaction false
+        val generation = timeline.optString("positionGeneration")
+        if (generation.isEmpty()) save(PlaybackSnapshot.decode(timeline).copy(positionMs = position))
+        else writePosition(JSONObject().put("generation", generation).put("current", id).put("position", position))
+        true
+    }
+
+    /** Never read a stale position left over after detaching the queue. */
+    fun positionFor(id: String): Long? = existingSnapshot()?.takeIf { it.currentId == id }?.positionMs
+
     private fun readPosition(): JSONObject? = BrinkStorage.read(app, "playback-position")?.let(::JSONObject)
     private fun writePosition(document: JSONObject) = BrinkStorage.write(app, "playback-position", document.toString())
     fun advance(previousId: String, previousDuration: Long, elapsed: Long, next: PlaybackSnapshot) = BrinkStorage.transaction(app) {
-        if (previousId.isNotEmpty()) BrinkProgress(app).record(previousId, previousDuration, elapsed, completed = true)
+        if (previousId.isNotEmpty()) {
+            BrinkProgress(app).record(previousId, previousDuration, elapsed, completed = true)
+            BrinkKeptPlayed.record(app, listOf(previousId))
+        }
         next.currentId?.let { id ->
             val progress = BrinkProgress(app)
             if (id in progress.completedIds()) progress.replay(id)
@@ -127,7 +150,7 @@ internal fun episodeMediaItem(context: Context, episode: Episode, localUri: Stri
                 if (alternate != null) putBoolean(BrinkPublisherVideo.ITEM_ALTERNATE, true)
                 with(BrinkCast) { putArtwork(episode) }
             })
-            .setArtworkUri(Uri.parse(episode.artworkUrl.ifBlank { "android.resource://${context.packageName}/${episode.artwork}" }))
+            .setArtworkUri(episode.artworkUrl.ifBlank { "android.resource://${context.packageName}/${episode.artwork}" }.toUri())
             .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).build()).build()
 }
 

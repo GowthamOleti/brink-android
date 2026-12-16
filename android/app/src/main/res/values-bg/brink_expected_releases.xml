@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Следваща публикация</string>
+    <string name="brink_inbox_release_time_unconfirmed">Днес · часът не е потвърден</string>
+    <string name="brink_inbox_release_today_around">Очаква се около %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Обикновено до %1$s</string>
+</resources>

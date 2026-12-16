@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ਇਸ ਬਿਲਡ ਵਿੱਚ Google ਲਾਇਬ੍ਰੇਰੀ ਸਮਕਾਲੀਕਰਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="brink_car_sync_description">ਆਪਣੇ ਪੋਡਕਾਸਟਾਂ, ਪਲੇਲਿਸਟਾਂ ਅਤੇ ਸੁਣਨ ਦੀ ਪ੍ਰਗਤੀ ਨੂੰ ਸਮਕਾਲੀਕਰਨ ਕਰਨ ਲਈ ਆਪਣੇ ਫ਼ੋਨ ਦੇ ਸਮਾਨ Google ਖਾਤੇ ਦੀ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="brink_car_opml_link">ਇੱਕ OPML ਫਾਈਲ ਨਾਲ HTTPS ਲਿੰਕ</string>
+    <string name="brink_car_section_sync">ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ</string>
+    <string name="brink_car_library_load_failed">ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਸੈਟਿੰਗਾਂ ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="brink_car_search_no_results">ਕੋਈ ਪੋਡਕਾਸਟ \"%1$s\" ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ</string>
+    <string name="brink_car_search_prompt">ਪਾਲਣ ਕਰਨ ਲਈ ਇੱਕ ਪੌਡਕਾਸਟ ਦੀ ਖੋਜ ਕਰੋ।</string>
+    <string name="brink_car_refresh_episodes">ਐਪੀਸੋਡਾਂ ਨੂੰ ਤਾਜ਼ਾ ਕਰੋ</string>
+    <string name="brink_car_library_empty">ਤੁਸੀਂ ਅਜੇ ਤੱਕ ਕਿਸੇ ਵੀ ਪੌਡਕਾਸਟ ਦਾ ਅਨੁਸਰਣ ਨਹੀਂ ਕਰ ਰਹੇ ਹੋ। ਕੁਝ ਸ਼ਾਮਲ ਕਰੋ, ਫਿਰ ਉਹਨਾਂ ਨੂੰ ਮੀਡੀਆ ਸਕ੍ਰੀਨ ਤੋਂ ਬ੍ਰਾਊਜ਼ ਕਰੋ।</string>
+    <string name="brink_car_speed">ਗਤੀ</string>
+    <string name="brink_car_trim_silence_detail">ਬੋਲਣ ਵਿੱਚ ਵਿਰਾਮ ਨੂੰ ਛੋਟਾ ਕਰਦਾ ਹੈ</string>
+    <string name="brink_car_volume_boost">ਵਾਲੀਅਮ ਬੂਸਟ</string>
+    <string name="brink_car_volume_boost_detail">ਸੜਕ ਦੇ ਰੌਲੇ ਨਾਲੋਂ ਉੱਚੀ ਆਵਾਜ਼</string>
+    <string name="brink_car_show_played">ਚਲਾਏ ਗਏ ਐਪੀਸੋਡ ਦਿਖਾਓ</string>
+    <string name="brink_car_show_played_detail">ਪੌਡਕਾਸਟ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਵੇਲੇ ਚਲਾਏ ਗਏ ਐਪੀਸੋਡ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="brink_car_metered_downloads">ਮੋਬਾਈਲ ਡਾਟਾ \'ਤੇ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="brink_car_metered_downloads_detail">ਐਪੀਸੋਡ ਡਾਊਨਲੋਡਾਂ ਨੂੰ Wi-Fi \'ਤੇ ਬੰਦ ਰੱਖਦਾ ਹੈ</string>
+    <string name="brink_car_downloads_note">ਡਾਊਨਲੋਡ ਕੀਤੇ ਐਪੀਸੋਡ ਮੀਡੀਆ ਸਕ੍ਰੀਨ \'ਤੇ ਲਾਇਬ੍ਰੇਰੀ → ਡਾਉਨਲੋਡਸ ਦੇ ਅਧੀਨ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ ਅਤੇ ਬਿਨਾਂ ਕਨੈਕਸ਼ਨ ਦੇ ਚਲਦੇ ਹਨ।</string>
+    <string name="brink_car_notices">ਨੋਟਿਸ</string>
+    <string name="brink_car_library_notices">%1$s ਨੋਟਿਸ</string>
+    <string name="brink_car_document_load_failed">ਇਹ ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</string>
+    <string name="brink_car_about_version">ਕਾਰਾਂ ਲਈ ਕੰਢੇ %1$s</string>
+    <string name="brink_car_about_guest">ਇੱਕ ਮਹਿਮਾਨ ਵਜੋਂ ਸੁਣੋ ਜਾਂ ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ ਵਿੱਚ ਆਪਣੇ Google ਖਾਤੇ ਨੂੰ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="brink_car_open_source_licences">ਓਪਨ ਸੋਰਸ ਲਾਇਸੰਸ</string>
+</resources>

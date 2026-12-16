@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Hlala uxuba Okulandelayo kuvuliwe. Isiqephu esilandelayo sikhethwa ngokungahleliwe.</string>
+    <string name="brink_p12_after_up_next_list">Ngemva kwe-Okulandelayo: qhubeka nohlu oluqalile</string>
+    <string name="brink_p12_after_up_next_show">Ngemva kwe-Okulandelayo: dlala ngokuzenzakalela kulolu hlelo uma kutholakala</string>
+    <string name="brink_p12_after_up_next_stops">Ngemva kwe-Okulandelayo: ukudlala kuyama</string>
+    <string name="brink_p12_up_next_settings">Izilungiselelo ze-Okulandelayo</string>
+    <string name="brink_p12_shuffle_order_once">Xuba uhlelo kanye</string>
+    <string name="brink_p12_auto_added">Kungezwe ngokuzenzakalela</string>
+    <string name="brink_p12_manually_queued">Kufakwe emgqeni ngesandla</string>
+    <string name="brink_p12_not_downloaded">Akulandiwe</string>
+    <string name="brink_p12_playlist_save_limit">Londoloza iziqephu ezifika ku-1,000 ohlwini lokudlala.</string>
+    <string name="brink_p12_unliked">Ukuthanda kususiwe</string>
+    <string name="brink_p12_manage_playlists">Phatha izinhla zokudlalayo</string>
+    <string name="brink_p12_manage_playlists_hint">Thepha uhlu lokudlala ukuze wengeze lesi siqephu. Thepha uhlu lokudlala olumakiwe ukuze ulususe.</string>
+    <string name="brink_p12_removed_from_playlist">Kususwe ku-%1$s</string>
+    <string name="brink_p12_playlist_no_changes">Azikho izinguquko ezilondoloziwe. Hlola ukuthi isiqephu siyatholakala nokuthi uhlu lokudlala lunesikhala.</string>
+    <string name="brink_p12_playlist_play_title">Lolu hlu lokudlala kufanele ludlale kanjani?</string>
+    <string name="brink_p12_playlist_play_body">Dlala ngokulandelayo kanye no-Dlala ekugcineni bengeza kuphela iziqephu ezingekho futhi bagcine umugqa wakho wamanje. Ukushintsha kuqala ukudlala manje futhi kususe %1$s. Umugqa wakho wangaphambilini ulondolozwa kuMlando we-Okulandelayo.</string>
+    <string name="brink_p12_replace_and_play">Shintsha Okulandelayo bese udlala</string>
+    <string name="brink_p12_playlist_type">Uhlobo lohlu lokudlala</string>
+    <string name="brink_p12_playlist_type_manual">Ngesandla</string>
+    <string name="brink_p12_playlist_type_smart">Okuhlakaniphile</string>
+    <string name="brink_p12_smart_rule_guide">Khetha umthetho ukuze wengeze iziqephu ezifanayo ngokuzenzakalela.</string>
+    <string name="brink_p12_smart_footer">Iziqephu ezifanayo zivela ngokuzenzakalela.</string>
+    <string name="brink_p12_manual_footer">Zikhethele iziqephu kumenyu yanoma yisiphi isiqephu.</string>
+    <string name="brink_p12_create_smart_playlist">Dala uhlu lokudlala oluhlakaniphile</string>
+    <string name="brink_p12_filters_daily_limit">Izihlungi nomkhawulo wansuku zonke</string>
+    <string name="brink_p12_custom_filters_daily_limit">Izihlungi ezenziwe ngokwezifiso nomkhawulo wansuku zonke</string>
+    <string name="brink_p12_auto_add_front">Iziqephu ezintsha ziya ekuqaleni kwe-Okulandelayo.</string>
+    <string name="brink_p12_auto_add_end">Iziqephu ezintsha ziya ekugcineni kwe-Okulandelayo.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ukuvula lokhu kuqala ngesiqephu esisha kakhulu esitholakalayo, bese kwengeza okukhishwa esikhathini esizayo.</string>
+    <string name="brink_p12_episode_filters">Izihlungi zeziqephu</string>
+    <string name="brink_p12_any_length">Noma yibuphi ubude</string>
+    <string name="brink_p12_unknown_length_passes">Iziqephu ezinobude obungaziwa ziyadlula ezihlungini zobude.</string>
+    <string name="brink_p12_minimum_length">Ubude obuncane</string>
+    <string name="brink_p12_maximum_length">Ubude obukhulu</string>
+    <string name="brink_p12_episode_title">Isihloko sesiqephu</string>
+    <string name="brink_p12_title_includes">Isihloko siqukethe</string>
+    <string name="brink_p12_title_excludes">Isihloko asiqukethe</string>
+    <string name="brink_p12_any_of_these_words">Noma yiliphi lala magama</string>
+    <string name="brink_p12_none_of_these_words">Alikho kulala magama</string>
+    <string name="brink_p12_daily_queue_limit">Umkhawulo womugqa wansuku zonke</string>
+    <string name="brink_p12_daily_limit_footer">Kubala okwengezwe ngokuzenzakalela kulolu hlelo kule divayisi. Ukudlala noma ukususa isiqephu akukhululi indawo. Kusethwa kabusha phakathi kwamabili.</string>
+    <string name="brink_p12_filters_future_only">Izinguquko zisebenza kokukhishwa esikhathini esizayo. Iziqephu esezeqiwe ngeke zengezwe futhi.</string>
+    <string name="brink_p12_reset_filters">Setha kabusha izihlungi</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d umz</item>
+        <item quantity="other">%d imiz</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d ngosuku</item>
+        <item quantity="other">%d ngosuku</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Kulandwe ngokuzenzakalela</string>
+    <string name="brink_p12_download_settings">Izilungiselelo zokulanda</string>
+    <string name="brink_p12_library_search_catalog">Sesha ikhathalogi yama-podcast ngamagama afanayo.</string>
+    <string name="brink_p12_search_all_podcasts">Sesha wonke ama-podcast</string>
+    <string name="brink_p12_search_your_library">Sesha umtapowolwazi wakho</string>
+    <string name="brink_p12_following_status">Ukulandela. %1$s</string>
+    <string name="brink_p12_alerts_on">Izexwayiso zeziqephu ezintsha zivuliwe.</string>
+    <string name="brink_p12_alerts_off">Izexwayiso zeziqephu ezintsha zivaliwe.</string>
+    <string name="brink_p12_alerts_allow">Vumela izaziso ukuze uthole izexwayiso zeziqephu ezintsha.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Isibali sikhathi sokulala sisethelwe umzuzu o-%d</item>
+        <item quantity="other">Isibali sikhathi sokulala sisethelwe imizuzu engu-%d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Isibali sikhathi sokulala sisethelwe ukuphela kweziqephu ezingu-%d</item>
+        <item quantity="other">Isibali sikhathi sokulala sisethelwe ukuphela kweziqephu ezingu-%d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Isibali sikhathi sokulala sisethelwe ukuphela kwezahluko ezingu-%d</item>
+        <item quantity="other">Isibali sikhathi sokulala sisethelwe ukuphela kwezahluko ezingu-%d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Isibali sikhathi sokulala selulwe ngomzuzu o-%d</item>
+        <item quantity="other">Isibali sikhathi sokulala selulwe ngemizuzu engu-%d</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Isibali sikhathi sokulala sivaliwe</string>
+    <string name="brink_p12_now_playing_label">Okudlalayo manje: %1$s, kusuka ku-%2$s</string>
+    <string name="brink_p12_open_full_player">vula isidlali esigcwele</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Kuhanjiswe endaweni %1$d kwezingu-%2$d</item>
+        <item quantity="other">Kuhanjiswe endaweni %1$d kwezingu-%2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">kusuka ku-YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Iziqephu eziningi ku-Okulandelayo</string>
+    <string name="brink_podcast_settings_archive_help">Ukufaka okungasebenzi kungobo yomlando kubala isikhathi kusukela isiqephu sagcina ukudlalwa, ukulandwa noma ukuskenwa. Ukugcina okusha kakhulu kufaka iziqephu ezindala ezedlula lelo nani kungobo yomlando, kuyilapho kugcinwa isiqephu samanje, Okulandelayo namabhukhimakhi.</string>
+    <string name="brink_p12_sleep_set_this_episode">Isibali sikhathi sokulala sisethelwe ukuphela kwalesi siqephu</string>
+    <string name="brink_p12_sleep_set_this_chapter">Isibali sikhathi sokulala sisethelwe ukuphela kwalesi sahluko</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ಪ್ರವೇಶಿಸುವಿಕೆ</string>
+    <string name="brink_a11y_high_contrast">ಕಾಂಟ್ರಾಸ್ಟ್ ಅನ್ನು ಹೆಚ್ಚಿಸಿ</string>
+    <string name="brink_a11y_high_contrast_help">ಪಠ್ಯ ಮತ್ತು ಗಡಿಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಮಾಡಿ. ಪ್ರತಿಲಿಪಿಗಳಿಗೆ ಗರಿಷ್ಠ ಕಾಂಟ್ರಾಸ್ಟ್ ಬಳಸಿ.</string>
+    <string name="brink_a11y_bold_text">ದಪ್ಪ ಅಕ್ಷರಗಳು</string>
+    <string name="brink_a11y_bold_text_help">ಶೀರ್ಷಿಕೆಗಳು, ಲೇಬಲ್‌ಗಳು ಮತ್ತು ಪಠ್ಯಕ್ಕಾಗಿ ದಪ್ಪವಾದ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ.</string>
+    <string name="brink_a11y_manual_transcript">ಪ್ರತಿಗಳನ್ನು ಹಸ್ತಚಾಲಿತವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</string>
+    <string name="brink_a11y_manual_transcript_help">ಮತ್ತೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಲು “ಪ್ಲೇಬ್ಯಾಕ್ ಅನುಸರಿಸಿ” ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="brink_a11y_extended_undo">ರದ್ದುಗೊಳಿಸಲು ಹೆಚ್ಚು ಸಮಯ</string>
+    <string name="brink_a11y_extended_undo_help">“ರದ್ದುಮಾಡು” ಆಯ್ಕೆಯನ್ನು ಕನಿಷ್ಠ 30 ಸೆಕೆಂಡುಗಳ ಕಾಲ ತೋರಿಸಿ.</string>
+    <string name="brink_a11y_system">Android · ಪ್ರವೇಶಿಸುವಿಕೆ · ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="brink_a11y_system_help">ಪಠ್ಯ ಗಾತ್ರ, ವರ್ಧನೆ, ಸ್ಕ್ರೀನ್ ರೀಡರ್‌ಗಳು ಮತ್ತು ಇತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ.</string>
+    <string name="brink_a11y_time">%2$s ರಲ್ಲಿ %1$s</string>
+</resources>

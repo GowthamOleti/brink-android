@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Scegli un brano della trascrizione</string>
+    <string name="brink_use_passage">Usa selezione</string>
+    <string name="brink_passage_missing">Non c’è una trascrizione con riferimenti temporali vicino a questo segnalibro. Apri la trascrizione dell’episodio o inserisci la citazione a mano.</string>
+    <string name="brink_metered_paused">Riproduzione in pausa su rete a consumo</string>
+    <string name="brink_play_linked_clip">Riproduci la clip · %1$s–%2$s</string>
+</resources>

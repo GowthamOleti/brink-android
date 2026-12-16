@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Günlük Gelen Kutusu sınırı</string>
+    <string name="brink_inbox_releases_per_day">Günde %1$d</string>
+    <string name="brink_inbox_more_daily_releases">%2$s programından %1$d tane daha</string>
+    <string name="brink_inbox_fewer_daily_releases">%1$s programından daha az yayın göster</string>
+</resources>

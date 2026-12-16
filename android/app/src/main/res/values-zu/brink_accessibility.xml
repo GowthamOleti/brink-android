@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Ukufinyeleleka</string>
+    <string name="brink_a11y_high_contrast">Khulisa ukugqama</string>
+    <string name="brink_a11y_high_contrast_help">Yenza umbhalo nemingcele kucace kakhudlwana. Sebenzisa ukungafani okukhulu kokulotshiweyo.</string>
+    <string name="brink_a11y_bold_text">Umbhalo ogqamile</string>
+    <string name="brink_a11y_bold_text_help">Sebenzisa izinhlamvu ezinkulu zezihloko, amalebula nombhalo.</string>
+    <string name="brink_a11y_manual_transcript">Skrola imibhalo ngokwenza</string>
+    <string name="brink_a11y_manual_transcript_help">Khetha “Landela ukudlala” ukuze uskrole ngokuzenzakalela futhi.</string>
+    <string name="brink_a11y_extended_undo">Isikhathi esengeziwe sokuhlehlisa</string>
+    <string name="brink_a11y_extended_undo_help">Bonisa okuthi “Hlehlisa” okungenani amasekhondi angu-30.</string>
+    <string name="brink_a11y_system">Android · Ukufinyeleleka · Izilungiselelo</string>
+    <string name="brink_a11y_system_help">Lungisa usayizi wombhalo, ukukhuliswa, izifundi zesikrini nezinye izilungiselelo.</string>
+    <string name="brink_a11y_time">%1$s kwezingu-%2$s</string>
+</resources>

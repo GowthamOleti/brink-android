@@ -2,7 +2,7 @@
 <!-- Android XR manifest. Runs the phone UI (MainActivity) on a headset: Full Space hosts it in a spatial
      panel with Material XR orbiters, Home Space in a normal window. Declares the shared playback service,
      providers and receivers; no widgets, Tasker plugin, Wear bridge, App Functions or Cast options. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Ships only to devices with Jetpack XR's spatial API; phones keep the :app build. -->
     <uses-feature android:name="android.software.xr.api.spatial" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -40,7 +40,8 @@
         <property android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
             android:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
 
-        <service android:name="club.cred.brink.BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+        <!-- External media browsers connect through Media3. -->
+        <service android:name="club.cred.brink.BrinkPlaybackService" tools:ignore="ExportedService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="androidx.media3.session.MediaLibraryService" />
@@ -52,7 +53,8 @@
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/brink_share_paths" />
         </provider>
-        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+        <!-- Media hosts read cover images from this read-only provider. -->
+        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" tools:ignore="ExportedContentProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
 
         <receiver android:name="club.cred.brink.BrinkReminderClockReceiver" android:exported="false">

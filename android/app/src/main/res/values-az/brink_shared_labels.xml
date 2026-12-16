@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Yeni epizod xəbərdarlığı</string>
+    <string name="brink_p15_au_alerts">Yeni epizod xəbərdarlığı</string>
+    <string name="brink_p15_au_links_title">Epizod limitləri və keçidlər</string>
+    <string name="brink_p15_au_bedtime_not_now">İndi yox</string>
+    <string name="brink_p15_au_folder_restore">Bərpa et</string>
+    <string name="brink_p15_ex_walk_1_title">Xoş gəlmisiniz Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Fəsillər</string>
+    <string name="brink_p15_ex_walk_next">Növbəti</string>
+    <string name="brink_p15_ex_walk_done">Dinləməyə başlayın</string>
+    <string name="brink_p15_ex_walk_skip">Keç</string>
+    <string name="brink_p15_ex_walk_page">Səhifə %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">Epizod təfərrüatları</string>
+    <string name="brink_p15_ex_tap_play">Oxut</string>
+    <string name="brink_p15_ex_tap_download">Yüklə</string>
+    <string name="brink_p15_ex_compact">Kompakt epizod kartları</string>
+    <string name="brink_p15_ex_preview">Önizləmə</string>
+    <string name="brink_p15_ex_whats_new_unread">Yeni</string>
+    <string name="brink_p15_ex_topic_home">Əsas səhifə</string>
+    <string name="brink_p15_ex_topic_up_next">Sonrakı</string>
+    <string name="brink_p15_ex_topic_library">Kitabxana</string>
+    <string name="brink_p15_ex_topic_search">Axtar</string>
+    <string name="brink_p15_ex_search_settings">Parametrlər</string>
+    <string name="brink_p15_un_expanded">Açılıb</string>
+    <string name="brink_p15_un_collapsed">Yığılıb</string>
+    <string name="brink_p15_un_like">Bəyən</string>
+    <string name="brink_settings_reminders">Dinləmə xatırlatmaları</string>
+</resources>

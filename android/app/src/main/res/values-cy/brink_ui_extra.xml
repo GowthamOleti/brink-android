@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archifo pob pennod a chwaraewyd yng nghatalog cadw %1$s. Caiff copïau all-lein ac eitemau ciw sy\'n aros eu dileu. Cedwir y bennod gyfredol, hoffiadau, llyfrnodau a hanes gwrando.</string>
     <string name="brink_ui_archive_selected_d70bea">Archifo\'r rhai a ddewiswyd</string>
     <string name="brink_ui_archived_eddc81">Wedi\'i archifo</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Pan gyrhaeddir y terfyn, gall Chwarae nesaf ddisodli eitem Chwarae\'n hwyrach o\'r un adnewyddiad. Mae penodau sydd eisoes yn Nesaf yn aros yn y ciw.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ar y terfyn, gall Chwarae nesaf ddisodli rhyddhad Chwarae olaf o\'r un adnewyddiad. Mae penodau sydd eisoes yn Nesaf yn aros yn y ciw.</string>
     <string name="brink_ui_audio_and_video_0b7345">Sain a fideo</string>
     <string name="brink_ui_audio_only_bdba76">Sain yn unig</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Mae lawrlwythiadau awtomatig wedi\'u diffodd yn Gosodiadau → Lawrlwythiadau; trowch nhw ymlaen i hyn weithio.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Nid yw gosodiadau\'r ciw awtomatig ar gael tra bo\'r llyfrgell yn llwytho neu\'n adfer.</string>
     <string name="brink_ui_available_offline_3e5798">Ar gael all-lein</string>
-    <string name="brink_ui_best_day_16161d">Diwrnod gorau %1$s</string>
     <string name="brink_ui_black_b406fb">Du</string>
     <string name="brink_ui_bookmark_441da1">Llyfrnod</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Rhoi llyfrnod ar y safle cyfredol</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Diwylliant a\'r Celfyddydau</string>
     <string name="brink_ui_current_folder_5aeab2">Y ffolder gyfredol</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Newid cyflymder chwarae</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Gwrando dyddiol am y 30 diwrnod diwethaf</string>
     <string name="brink_ui_dark_ae1ef0">Tywyll</string>
     <string name="brink_ui_date_followed_462d1d">Dyddiad dilyn</string>
     <string name="brink_ui_days_listened_817604">Diwrnodau gwrando</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Sioeau cudd</string>
     <string name="brink_ui_hide_transcript_53025e">Cuddio\'r trawsgrifiad</string>
     <string name="brink_ui_ideas_interviews_6a9add">Syniadau a Chyfweliadau</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s i gyd</string>
     <string name="brink_ui_in_up_next_102205">Yn Nesaf</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Yn Nesaf. Tynnu o Nesaf</string>
-    <string name="brink_ui_inactive_episodes_010081">Penodau anweithredol</string>
     <string name="brink_ui_inbox_options_2cfaa5">Dewisiadau\'r Mewnflwch</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Yn cynnwys pob sioe a ddilynir</string>
     <string name="brink_ui_intro_and_outro_32444e">Cyflwyniad a chloi</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Mae\'r chwarae wedi stopio · tapiwch chwarae i ailgeisio</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Mae penodau a chwaraewyd o dan Wedi\'u cwblhau.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Mae penodau a chwaraewyd o dan Wedi\'u cwblhau, a\'r rhai wedi\'u harchifo o dan Wedi\'u harchifo.</string>
-    <string name="brink_ui_played_episodes_fcf595">Penodau a chwaraewyd</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Chwaraewr a mini-chwaraewr</string>
     <string name="brink_ui_playing_298c39">Yn chwarae</string>
     <string name="brink_ui_playing_now_885700">Yn chwarae nawr</string>
@@ -363,14 +358,6 @@
         <item quantity="many">Cyn pennod 1 · %1$d phennod</item>
         <item quantity="other">Cyn pennod 1 · %1$d pennod</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="zero">%1$d diwrnod gwrando · diwrnod gorau %2$s</item>
-        <item quantity="one">%1$d diwrnod gwrando · diwrnod gorau %2$s</item>
-        <item quantity="two">%1$d ddiwrnod gwrando · diwrnod gorau %2$s</item>
-        <item quantity="few">%1$d diwrnod gwrando · diwrnod gorau %2$s</item>
-        <item quantity="many">%1$d diwrnod gwrando · diwrnod gorau %2$s</item>
-        <item quantity="other">%1$d diwrnod gwrando · diwrnod gorau %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="zero">Dileu %1$d lawrlwythiad · %2$s</item>
         <item quantity="one">Dileu %1$d lawrlwythiad · %2$s</item>
@@ -450,14 +437,6 @@
         <item quantity="few">Cadw\'r %1$d phennod diweddaraf heb eu chwarae o %2$s i wrando all-lein. Mae lawrlwythiadau\'n dilyn eich gosodiad data symudol.</item>
         <item quantity="many">Cadw\'r %1$d phennod diweddaraf heb eu chwarae o %2$s i wrando all-lein. Mae lawrlwythiadau\'n dilyn eich gosodiad data symudol.</item>
         <item quantity="other">Cadw\'r %1$d pennod diweddaraf heb eu chwarae o %2$s i wrando all-lein. Mae lawrlwythiadau\'n dilyn eich gosodiad data symudol.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="zero">Dewis y %1$d cyntaf</item>
-        <item quantity="one">Dewis y %1$d cyntaf</item>
-        <item quantity="two">Dewis y %1$d cyntaf</item>
-        <item quantity="few">Dewis y %1$d cyntaf</item>
-        <item quantity="many">Dewis y %1$d cyntaf</item>
-        <item quantity="other">Dewis y %1$d cyntaf</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="zero">Yn dangos y %1$d cyntaf o %2$d pennod.</item>

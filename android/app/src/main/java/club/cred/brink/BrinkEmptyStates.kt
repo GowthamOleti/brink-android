@@ -68,15 +68,15 @@ internal enum class BrinkEmptyStyle(val pastel: Int) {
 internal fun EmptyCollection(
     title: String,
     message: String,
+    modifier: Modifier = Modifier,
     icon: ImageVector = BrinkSymbols.Headphones,
     style: BrinkEmptyStyle = BrinkEmptyStyle.Collection,
     compact: Boolean = false,
-    modifier: Modifier = Modifier,
     centerInList: Boolean = false,
     action: (@Composable () -> Unit)? = null,
 ) {
     if (centerInList) BrinkListRemainder {
-        EmptyCollection(title, message, icon, style, compact, modifier, centerInList = false, action = action)
+        EmptyCollection(title, message, icon = icon, style = style, compact = compact, modifier = modifier, centerInList = false, action = action)
     } else Box(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.space300,
         vertical = if (compact) BrinkSpacing.space100 else BrinkSpacing.space200), contentAlignment = Alignment.Center) {
         Column(Modifier.widthIn(max = 400.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
@@ -280,7 +280,7 @@ internal fun BrinkOfflineState(message: String, hasContent: Boolean = false, com
         BrinkCollectionStatus(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline,
             BrinkSymbols.SettingsIcon, label, openSettings)
     } else {
-        EmptyCollection(title, message, BrinkSymbols.WifiOff, BrinkEmptyStyle.Offline, compact, centerInList = centerInList) {
+        EmptyCollection(title, message, icon = BrinkSymbols.WifiOff, style = BrinkEmptyStyle.Offline, compact = compact, centerInList = centerInList) {
             BrinkEmptyAction(label, onClick = openSettings)
         }
     }

@@ -5,7 +5,6 @@
     <string name="brink_apple_access_detail">Χρησιμοποίησε τον ίδιο λογαριασμό Apple με τον οποίο συνδέεσαι στο Brink στο iPhone.</string>
     <string name="brink_apple_access_active">Το Brink+ αποκαταστάθηκε</string>
     <string name="brink_apple_access_no_purchase">Δεν βρέθηκε αγορά Brink+ για αυτόν τον λογαριασμό Apple. Στο iPhone, άνοιξε το Brink ενώ είσαι συνδεδεμένος με αυτόν και πάτησε «Επαναφορά αγορών» στις ρυθμίσεις του λογαριασμού. Μετά έλεγξε ξανά εδώ.</string>
-    <string name="brink_apple_access_check">Έλεγχος πρόσβασης στο Brink+</string>
     <string name="brink_apple_access_checking">Έλεγχος Brink+…</string>
     <string name="brink_apple_access_sign_out">Αποσύνδεση του λογαριασμού Apple από το Brink</string>
     <string name="brink_apple_sign_in_waiting">Ολοκλήρωσε τη σύνδεση μέσω Apple στο πρόγραμμα περιήγησης και επέστρεψε στο Brink.</string>
@@ -15,7 +14,6 @@
     <string name="brink_apple_access_unavailable">Το Brink δεν μπόρεσε να ελέγξει την αγορά. Δοκίμασε ξανά όταν συνδεθείς στο διαδίκτυο.</string>
     <string name="brink_iphone_backup_reading">Ανάγνωση αντιγράφου ασφαλείας iPhone…</string>
     <string name="brink_iphone_backup_import">Εισαγωγή αντιγράφου ασφαλείας iPhone</string>
-    <string name="brink_iphone_backup_detail">Επίλεξε το αρχείο .brinkbackup που εξήγαγες από το Brink στο iPhone.</string>
     <string name="brink_iphone_backup_confirm">Εισαγωγή αυτής της βιβλιοθήκης iPhone;</string>
     <string name="brink_iphone_backup_summary">Περιεχόμενα αντιγράφου — εκπομπές: %1$d, επεισόδια: %2$d, λίστες: %3$d, σελιδοδείκτες: %4$d. Τα εισαγόμενα στοιχεία θα προστεθούν στη βιβλιοθήκη σου. Μπορείς να κατεβάσεις ξανά τα αρχεία ήχου.</string>
     <string name="brink_apple_signed_in">Έγινε σύνδεση με Apple</string>

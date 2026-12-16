@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google bókasafnssamstilling er ekki tiltæk í þessari byggingu.</string>
+    <string name="brink_car_sync_description">Notaðu sama Google reikning og í símanum þínum til að samstilla hlaðvörp, lagalista og hlustunarframvindu.</string>
+    <string name="brink_car_opml_link">HTTPS tengill á OPML skrá</string>
+    <string name="brink_car_section_sync">Samstilling bókasafns</string>
+    <string name="brink_car_library_load_failed">Ekki var hægt að opna bókasafnið þitt. Lokaðu stillingum og reyndu aftur.</string>
+    <string name="brink_car_search_no_results">Engin hlaðvörp passa við „%1$s“.</string>
+    <string name="brink_car_search_prompt">Leitaðu að hlaðvarpi til að fylgjast með.</string>
+    <string name="brink_car_refresh_episodes">Endurnýjaðu þættina</string>
+    <string name="brink_car_library_empty">Þú fylgist ekki með neinum hlaðvörpum ennþá. Bættu við nokkrum og flettu síðan yfir þau af fjölmiðlaskjánum.</string>
+    <string name="brink_car_speed">Hraði</string>
+    <string name="brink_car_trim_silence_detail">Styttir pásur í ræðu</string>
+    <string name="brink_car_volume_boost">Hljóðstyrkur</string>
+    <string name="brink_car_volume_boost_detail">Háværari raddir yfir veghávaða</string>
+    <string name="brink_car_show_played">Sýna spilaða þætti</string>
+    <string name="brink_car_show_played_detail">Hafa spilaða þætti með þegar þú vafrar um podcast</string>
+    <string name="brink_car_metered_downloads">Sækja á farsímagögn</string>
+    <string name="brink_car_metered_downloads_detail">Slökkt heldur niðurhali þátta á Wi-Fi</string>
+    <string name="brink_car_downloads_note">Niðurhalaðir þættir birtast undir Bókasafni → Niðurhal á fjölmiðlaskjánum og spilast án tengingar.</string>
+    <string name="brink_car_notices">Tilkynningar</string>
+    <string name="brink_car_library_notices">%1$s tilkynningar</string>
+    <string name="brink_car_document_load_failed">Ekki var hægt að hlaða þessu skjali.</string>
+    <string name="brink_car_about_version">Brink fyrir bíla %1$s</string>
+    <string name="brink_car_about_guest">Hlustaðu sem gestur eða tengdu Google reikninginn þinn í Library sync.</string>
+    <string name="brink_car_open_source_licences">Opinn uppspretta leyfi</string>
+</resources>

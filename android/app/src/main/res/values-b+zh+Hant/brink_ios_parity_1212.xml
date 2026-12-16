@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">「一律隨機播放接下來播放」已開啟。下一集會隨機挑選。</string>
+    <string name="brink_p12_after_up_next_list">接下來播放結束後：繼續播放你開始的清單</string>
+    <string name="brink_p12_after_up_next_show">接下來播放結束後：如有可能，自動播放這個節目</string>
+    <string name="brink_p12_after_up_next_stops">接下來播放結束後：停止播放</string>
+    <string name="brink_p12_up_next_settings">接下來播放設定</string>
+    <string name="brink_p12_shuffle_order_once">隨機排序一次</string>
+    <string name="brink_p12_auto_added">自動加入</string>
+    <string name="brink_p12_manually_queued">手動加入</string>
+    <string name="brink_p12_not_downloaded">未下載</string>
+    <string name="brink_p12_playlist_save_limit">一個播放清單最多可儲存 1,000 集。</string>
+    <string name="brink_p12_unliked">已取消喜歡</string>
+    <string name="brink_p12_manage_playlists">管理播放清單</string>
+    <string name="brink_p12_manage_playlists_hint">輕觸播放清單即可加入這一集。輕觸已勾選的播放清單即可將其移除。</string>
+    <string name="brink_p12_removed_from_playlist">已從「%1$s」移除</string>
+    <string name="brink_p12_playlist_no_changes">未儲存任何變更。請確認這一集可以播放，且播放清單還有空間。</string>
+    <string name="brink_p12_playlist_play_title">這個播放清單要怎麼播放？</string>
+    <string name="brink_p12_playlist_play_body">「接著播放」和「最後播放」只會加入尚未在佇列中的單集，並保留目前的佇列。取代會立即開始播放並移除%1$s。先前的佇列會儲存在接下來播放記錄中。</string>
+    <string name="brink_p12_replace_and_play">取代接下來播放並開始播放</string>
+    <string name="brink_p12_playlist_type">播放清單類型</string>
+    <string name="brink_p12_playlist_type_manual">手動</string>
+    <string name="brink_p12_playlist_type_smart">智慧型</string>
+    <string name="brink_p12_smart_rule_guide">選擇規則，自動加入符合條件的單集。</string>
+    <string name="brink_p12_smart_footer">符合條件的單集會自動出現。</string>
+    <string name="brink_p12_manual_footer">從任一單集的選單中自行挑選單集。</string>
+    <string name="brink_p12_create_smart_playlist">建立智慧型播放清單</string>
+    <string name="brink_p12_filters_daily_limit">篩選條件與每日上限</string>
+    <string name="brink_p12_custom_filters_daily_limit">自訂篩選條件與每日上限</string>
+    <string name="brink_p12_auto_add_front">新單集會加到接下來播放的最前面。</string>
+    <string name="brink_p12_auto_add_end">新單集會加到接下來播放的最後面。</string>
+    <string name="brink_p12_auto_add_starts_newest">開啟後會先加入最新的可用單集，之後再加入日後推出的單集。</string>
+    <string name="brink_p12_episode_filters">單集篩選條件</string>
+    <string name="brink_p12_any_length">任何長度</string>
+    <string name="brink_p12_unknown_length_passes">長度不明的單集會通過長度篩選。</string>
+    <string name="brink_p12_minimum_length">最短長度</string>
+    <string name="brink_p12_maximum_length">最長長度</string>
+    <string name="brink_p12_episode_title">單集標題</string>
+    <string name="brink_p12_title_includes">標題包含</string>
+    <string name="brink_p12_title_excludes">標題不包含</string>
+    <string name="brink_p12_any_of_these_words">包含下列任一字詞</string>
+    <string name="brink_p12_none_of_these_words">不含下列任何字詞</string>
+    <string name="brink_p12_daily_queue_limit">每日佇列上限</string>
+    <string name="brink_p12_daily_limit_footer">計算這部裝置上從這個節目自動加入的單集數。播放或移除單集不會釋出名額。每天午夜重設。</string>
+    <string name="brink_p12_filters_future_only">變更只會套用到日後推出的單集。已略過的單集不會再次加入。</string>
+    <string name="brink_p12_reset_filters">重設篩選條件</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d 分鐘</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">每天 %d 集</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">已自動下載</string>
+    <string name="brink_p12_download_settings">下載設定</string>
+    <string name="brink_p12_library_search_catalog">用相同的字詞搜尋 Podcast 目錄。</string>
+    <string name="brink_p12_search_all_podcasts">搜尋所有 Podcast</string>
+    <string name="brink_p12_search_your_library">搜尋你的媒體庫</string>
+    <string name="brink_p12_following_status">正在追蹤。%1$s</string>
+    <string name="brink_p12_alerts_on">新單集通知已開啟。</string>
+    <string name="brink_p12_alerts_off">新單集通知已關閉。</string>
+    <string name="brink_p12_alerts_allow">允許通知即可收到新單集通知。</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">睡眠計時器已設為 %d 分鐘</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">睡眠計時器已設為 %d 集結束時</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">睡眠計時器已設為 %d 個章節結束時</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">睡眠計時器已延長 %d 分鐘</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">睡眠計時器已關閉</string>
+    <string name="brink_p12_now_playing_label">正在播放：%1$s，來自%2$s</string>
+    <string name="brink_p12_open_full_player">開啟完整播放器</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">已移到第 %1$d 位，共 %2$d 位</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">來自 YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">接下來播放的單集數上限</string>
+    <string name="brink_podcast_settings_archive_help">「閒置時封存」會計算單集上次播放、下載或掃描後經過的時間。「保留最新」會封存超出該數量的較舊單集，同時保留目前的單集、接下來播放和書籤。</string>
+    <string name="brink_p12_sleep_set_this_episode">睡眠計時器已設為 1 集結束時</string>
+    <string name="brink_p12_sleep_set_this_chapter">睡眠計時器已設為 1 個章節結束時</string>
+</resources>

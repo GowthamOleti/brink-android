@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s গী সেভ তৌরবা ক্যাটালগদগী প্লে তৌরবা এপিসোদ পুম্নমক আর্কাইভ তৌরো। অফলাইন কপিশিং অমসুং কিউদা লৈবা এন্ট্রিশিং তৌদোক্লগে। ঙসি প্লে তৌরিবা এপিসোদ, লাইক, বুকমার্ক অমসুং পুৱারী লৈরগে।</string>
     <string name="brink_ui_archive_selected_d70bea">ফংবা আর্কাইভ</string>
     <string name="brink_ui_archived_eddc81">আর্কাইভ তৌরবা</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">লিমিতদা লাকপদা, Play Next না সেম রিফ্রেশ অসিগী Play Later থোক্নবা ফংগনি। Up Next দা লৈবা এপিসোদশিং লৈরগে।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">লিমিত য়ৌরবদা, মসিগী মতুংদা প্লে তৌনা রিফ্রেস অদুমক্তগী অরোইবদা প্লে তৌ রিলীজ অমা হোংদোকপা ঙম্মি। অপ নেক্সততা হান্নদগী লৈরবা এপিসোদশিং কিউদা লৈরি।</string>
     <string name="brink_ui_audio_and_video_0b7345">অডিও অমসুং ভিডিও</string>
     <string name="brink_ui_audio_only_bdba76">অডিও ওইনা</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">সেতিং → ডাউনলোদা অটো ডাউনলোড অফ ওইরি; মসি তৌবদা অন তৌরো।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">লাইব্রেরী লোড নত্রগা রিস্তোর ওইরিবদা অটো কিউ সেতিং ফংদ্রে।</string>
     <string name="brink_ui_available_offline_3e5798">অফলাইনদা লৈ</string>
-    <string name="brink_ui_best_day_16161d">থাজবা নুমিৎ %1$s</string>
     <string name="brink_ui_black_b406fb">অঙাংবা মচু</string>
     <string name="brink_ui_bookmark_441da1">বুকমার্ক</string>
     <string name="brink_ui_bookmark_current_position_1a8553">ঙসিগী পোজিশন বুকমার্ক তৌবা</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">কল্চর অমসুং আর্ত</string>
     <string name="brink_ui_current_folder_5aeab2">ঙসিগী ফোল্ডর</string>
     <string name="brink_ui_cycle_playback_speed_0405db">প্লেব্যাক স্পীদ সেলংবা</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">থৌং ৩০ গী নুমিৎ নুমিৎ য়ুমবা</string>
     <string name="brink_ui_dark_ae1ef0">মচু</string>
     <string name="brink_ui_date_followed_462d1d">ফোলো তৌরবা নুমিৎ</string>
     <string name="brink_ui_days_listened_817604">য়ুমবা নুমিৎশিং</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">ফুনবা শোশিং</string>
     <string name="brink_ui_hide_transcript_53025e">ট্রান্সক্রিপ্ট ফুনবা</string>
     <string name="brink_ui_ideas_interviews_6a9add">ইদিয়া অমসুং ইন্তরভিউ</string>
-    <string name="brink_ui_in_total_9fdc22">পুম্নমক %1$s</string>
     <string name="brink_ui_in_up_next_102205">Up Next দা</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Up Next দা লৈ। Up Next তগী রিমুভ তৌবা</string>
-    <string name="brink_ui_inactive_episodes_010081">চৈদ্রবা এপিসোদশিং</string>
     <string name="brink_ui_inbox_options_2cfaa5">ইনবোক্স অপসন</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">ফোলো তৌরবা শো পুম্নমক ফংখ্রে</string>
     <string name="brink_ui_intro_and_outro_32444e">ইন্ত্রো অমসুং আউত্রো</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">প্লেব্যাক ঙাক্লে · লৌ তৌনা প্লে তৌরো</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">প্লে তৌরবা এপিসোদশিং Completed দা লৈ।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">প্লে তৌরবা এপিসোদশিং Completed দা, আর্কাইভ তৌরবা Archived দা লৈ।</string>
-    <string name="brink_ui_played_episodes_fcf595">প্লে তৌরবা এপিসোদশিং</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">প্লেয়র অমসুং মিনি-প্লেয়র</string>
     <string name="brink_ui_playing_298c39">প্লে ওইরি</string>
     <string name="brink_ui_playing_now_885700">ঙসি প্লে ওইরি</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">চাপ্তর ১ গী মখাদা · চাপ্তর %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">নুমিৎ %1$d য়ুমরবা · থাজবা নুমিৎ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">ডাউনলোড %1$d ডিলিট তৌবা · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">অফলাইনদা য়ুম্নবা %2$s গী অনৌবা প্লে তৌদ্রবা এপিসোদ %1$d সেভ তৌরো। ডাউনলোদশিং মোবাইল-ডাটা সেতিং তাকপগে।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">অহানবা %1$d থেংনু</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">এপিসোদ %2$d গী অহানবা %1$d ঙাক্তুনরি।</item>

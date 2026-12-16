@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ഈ ബിൽഡിൽ Google ലൈബ്രറി സമന്വയം ലഭ്യമല്ല.</string>
+    <string name="brink_car_sync_description">നിങ്ങളുടെ പോഡ്‌കാസ്റ്റുകളും പ്ലേലിസ്റ്റുകളും ശ്രവണ പുരോഗതിയും സമന്വയിപ്പിക്കാൻ നിങ്ങളുടെ ഫോണിലെ അതേ Google അക്കൗണ്ട് ഉപയോഗിക്കുക.</string>
+    <string name="brink_car_opml_link">ഒരു OPML ഫയലിലേക്കുള്ള HTTPS ലിങ്ക്</string>
+    <string name="brink_car_section_sync">ലൈബ്രറി സമന്വയം</string>
+    <string name="brink_car_library_load_failed">നിങ്ങളുടെ ലൈബ്രറി തുറക്കാൻ കഴിഞ്ഞില്ല. ക്രമീകരണങ്ങൾ അടച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="brink_car_search_no_results">പോഡ്‌കാസ്റ്റുകളൊന്നും \"%1$s\" എന്നതുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>
+    <string name="brink_car_search_prompt">പിന്തുടരാൻ പോഡ്‌കാസ്റ്റിനായി തിരയുക.</string>
+    <string name="brink_car_refresh_episodes">എപ്പിസോഡുകൾ പുതുക്കുക</string>
+    <string name="brink_car_library_empty">നിങ്ങൾ ഇതുവരെ പോഡ്‌കാസ്റ്റുകളൊന്നും പിന്തുടരുന്നില്ല. ചിലത് ചേർക്കുക, തുടർന്ന് മീഡിയ സ്ക്രീനിൽ നിന്ന് ബ്രൗസ് ചെയ്യുക.</string>
+    <string name="brink_car_speed">വേഗത</string>
+    <string name="brink_car_trim_silence_detail">സംസാരത്തിലെ ഇടവേളകൾ ചുരുക്കുന്നു</string>
+    <string name="brink_car_volume_boost">വോളിയം ബൂസ്റ്റ്</string>
+    <string name="brink_car_volume_boost_detail">റോഡിലെ ശബ്‌ദത്തിൽ ഉച്ചത്തിലുള്ള ശബ്ദം</string>
+    <string name="brink_car_show_played">പ്ലേ ചെയ്ത എപ്പിസോഡുകൾ കാണിക്കുക</string>
+    <string name="brink_car_show_played_detail">ഒരു പോഡ്‌കാസ്റ്റ് ബ്രൗസ് ചെയ്യുമ്പോൾ പ്ലേ ചെയ്‌ത എപ്പിസോഡുകൾ ഉൾപ്പെടുത്തുക</string>
+    <string name="brink_car_metered_downloads">മൊബൈൽ ഡാറ്റയിൽ ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="brink_car_metered_downloads_detail">Wi-Fi-ലേക്ക് എപ്പിസോഡ് ഡൗൺലോഡുകൾ ഓഫ് ചെയ്യുന്നു</string>
+    <string name="brink_car_downloads_note">ഡൗൺലോഡ് ചെയ്‌ത എപ്പിസോഡുകൾ മീഡിയ സ്‌ക്രീനിൽ ലൈബ്രറി → ഡൗൺലോഡുകൾക്ക് കീഴിൽ ദൃശ്യമാവുകയും കണക്ഷനില്ലാതെ പ്ലേ ചെയ്യുകയും ചെയ്യുന്നു.</string>
+    <string name="brink_car_notices">അറിയിപ്പുകൾ</string>
+    <string name="brink_car_library_notices">%1$s അറിയിപ്പുകൾ</string>
+    <string name="brink_car_document_load_failed">ഈ പ്രമാണം ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="brink_car_about_version">കാറുകൾക്കുള്ള ബ്രിങ്ക് %1$s</string>
+    <string name="brink_car_about_guest">അതിഥിയായി കേൾക്കുക അല്ലെങ്കിൽ ലൈബ്രറി സമന്വയത്തിൽ നിങ്ങളുടെ Google അക്കൗണ്ട് ബന്ധിപ്പിക്കുക.</string>
+    <string name="brink_car_open_source_licences">ഓപ്പൺ സോഴ്സ് ലൈസൻസുകൾ</string>
+</resources>

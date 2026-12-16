@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="brink_inbox_limit_per_day">Inbox limit per day</string>
+    <!-- English rate and comparative phrases do not change with quantity. -->
+    <string tools:ignore="PluralsCandidate" name="brink_inbox_releases_per_day">%1$d per day</string>
+    <!-- English rate and comparative phrases do not change with quantity. -->
+    <string tools:ignore="PluralsCandidate" name="brink_inbox_more_daily_releases">%1$d more from %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Show fewer releases from %1$s</string>
+</resources>

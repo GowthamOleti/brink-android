@@ -14,7 +14,21 @@ data class Show(
     val link: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
     val publisherFeeds: List<BrinkPodrollItem> = emptyList(),
     val genres: List<String> = emptyList(),
+    /** Podcasting 2.0 hosts and guests (podcast:person), bounded by [BrinkFeedMetadata]. */
+    val persons: List<BrinkPerson> = emptyList(),
+    /** Creator support links (podcast:funding). */
+    val funding: List<BrinkFunding> = emptyList(),
+    /** itunes:explicit; null when the feed does not say. */
+    val explicit: Boolean? = null,
+    /** The channel's language tag, e.g. "en-us". */
+    val language: String = "",
 )
+
+/** A host, guest or other credit from podcast:person. [href] and [image] are https or blank. */
+data class BrinkPerson(val name: String, val role: String = "", val image: String = "", val href: String = "")
+
+/** A creator support link from podcast:funding; [label] is the publisher's text, blank when absent. */
+data class BrinkFunding(val url: String, val label: String = "")
 
 internal object BrinkShowGenres {
     const val MAX_COUNT = 12
@@ -42,6 +56,13 @@ data class Episode(
     val seasonNumber: Int? = null,
     val mimeType: String = "",
     val publisherHlsUrl: String? = null,
+    /** itunes:episode. Kept in browse previews: the "Season and episode" sort and row labels need it. */
+    val episodeNumber: Int? = null,
+    /** itunes:episodeType: [BrinkFeedMetadata.TRAILER], [BrinkFeedMetadata.BONUS] or blank for a full episode. */
+    val episodeType: String = "",
+    /** Episode credits and recording place. Full episode records only, never browse previews. */
+    val persons: List<BrinkPerson> = emptyList(),
+    val location: String = "",
 )
 
 data class TranscriptCue(val startMs: Long, val endMs: Long, val text: String)
@@ -50,7 +71,22 @@ data class Chapter(val startMs: Long, val title: String, val url: String = "", v
 data class Playlist(val id: String, val name: String, val episodeIds: List<String> = emptyList())
 
 /** [excerpt] is an optional transcript passage saved with the moment (Pocket Casts transcript bookmarks). */
-data class Bookmark(val episodeId: String, val positionMs: Long, val note: String = "", val excerpt: String = "")
+/** [title] is the row headline once set (iPhone bookmark titles); [createdAt] is 0 for bookmarks saved before it was kept. */
+data class Bookmark(val episodeId: String, val positionMs: Long, val note: String = "", val excerpt: String = "",
+    val title: String = "", val createdAt: Long = 0) {
+    internal fun toJson(): org.json.JSONObject = org.json.JSONObject().put("episode", episodeId).put("position", positionMs).put("note", note)
+        .apply {
+            if (excerpt.isNotEmpty()) put("excerpt", excerpt)
+            if (title.isNotEmpty()) put("title", title)
+            if (createdAt > 0) put("createdAt", createdAt)
+        }
+    internal companion object {
+        const val TITLE_MAX = 200
+        fun fromJson(row: org.json.JSONObject): Bookmark = Bookmark(row.getString("episode"), row.getLong("position"),
+            row.optString("note"), row.optString("excerpt"), row.optString("title").take(TITLE_MAX),
+            row.optLong("createdAt").coerceAtLeast(0))
+    }
+}
 
 object BrinkCatalog {
     fun load(context: Context): List<Show> {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">अस्मिन् बिल्ड् मध्ये Google library sync अनुपलब्धम् अस्ति ।</string>
+    <string name="brink_car_sync_description">भवतः पोड्कास्ट्, प्लेलिस्ट्, श्रवणप्रगतिः च समन्वययितुं भवतः दूरभाषे यथा भवति तथा एव गूगल-खातेः उपयोगं कुर्वन्तु ।</string>
+    <string name="brink_car_opml_link">HTTPS OPML सञ्चिकायाः लिङ्क् भवति</string>
+    <string name="brink_car_section_sync">पुस्तकालय समन्वयन</string>
+    <string name="brink_car_library_load_failed">भवतः पुस्तकालयः उद्घाटयितुं न शक्तवान्। सेटिङ्ग्स् पिधाय पुनः प्रयासं कुर्वन्तु ।</string>
+    <string name="brink_car_search_no_results">\"%1$s\" इत्यनेन सह कोऽपि पॉडकास्ट् मेलनं न करोति ।</string>
+    <string name="brink_car_search_prompt">अनुसरणार्थं पोड्कास्ट् अन्वेष्टुम्।</string>
+    <string name="brink_car_refresh_episodes">प्रकरणं ताजगीं कुर्वन्तु</string>
+    <string name="brink_car_library_empty">भवन्तः अद्यापि किमपि पोड्कास्ट् अनुसरणं न कुर्वन्ति। केचन योजयन्तु, ततः मीडिया-पर्दे तान् ब्राउज् कुर्वन्तु ।</string>
+    <string name="brink_car_speed">वेगः</string>
+    <string name="brink_car_trim_silence_detail">वाक्यां विरामं ह्रस्वं करोति</string>
+    <string name="brink_car_volume_boost">मात्रावर्धनम्</string>
+    <string name="brink_car_volume_boost_detail">मार्गस्य कोलाहलस्य उपरि उच्चैः स्वराः</string>
+    <string name="brink_car_show_played">शो प्लेड एपिसोड्स</string>
+    <string name="brink_car_show_played_detail">पोड्कास्ट् ब्राउज् करणसमये वादितप्रकरणं समावेशयन्तु</string>
+    <string name="brink_car_metered_downloads">मोबाईल डाटा इत्यत्र डाउनलोड् कुर्वन्तु</string>
+    <string name="brink_car_metered_downloads_detail">Off इत्यनेन एपिसोड् डाउनलोड् वाई-फाई इत्यत्र भवति</string>
+    <string name="brink_car_downloads_note">डाउनलोड् कृताः प्रकरणाः मीडिया स्क्रीन् मध्ये Library → Downloads इत्यस्य अधः दृश्यन्ते, संयोजनं विना च क्रीडन्ति ।</string>
+    <string name="brink_car_notices">सूचनाः</string>
+    <string name="brink_car_library_notices">%1$s सूचनाः</string>
+    <string name="brink_car_document_load_failed">एतत् दस्तावेजं लोड् कर्तुं न शक्यते स्म ।</string>
+    <string name="brink_car_about_version">कारानाम् कृते कगारः %1$s .</string>
+    <string name="brink_car_about_guest">अतिथिरूपेण शृणुत अथवा Library sync इत्यत्र स्वस्य Google खातं संयोजयन्तु।</string>
+    <string name="brink_car_open_source_licences">मुक्तस्रोतस्य अनुज्ञापत्राणि</string>
+</resources>

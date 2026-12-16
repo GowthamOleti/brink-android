@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archiválja a(z) %1$s mentett katalógusának minden meghallgatott epizódját. Az offline másolatok és a függő sorbejegyzések törlődnek. Az aktuális epizód, a kedvelések, a könyvjelzők és a hallgatási előzmények megmaradnak.</string>
     <string name="brink_ui_archive_selected_d70bea">Kijelöltek archiválása</string>
     <string name="brink_ui_archived_eddc81">Archivált</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">A korlátnál a Lejátszás következőként felválthat egy Lejátszás később kiadást ugyanabból a frissítésből. A már a Következők között lévő epizódok sorban maradnak.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">A korlát elérésekor a Lejátszás következőként felválthat egy ugyanabból a frissítésből származó Lejátszás utolsóként megjelenést. A már a Következőkben lévő epizódok a sorban maradnak.</string>
     <string name="brink_ui_audio_and_video_0b7345">Hang és videó</string>
     <string name="brink_ui_audio_only_bdba76">Csak hang</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Az automatikus letöltések ki vannak kapcsolva a Beállítások → Letöltések menüben; kapcsold be őket, hogy ez működjön.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Az automatikus sor beállításai nem érhetők el, amíg a könyvtár betöltés vagy visszaállítás alatt áll.</string>
     <string name="brink_ui_available_offline_3e5798">Offline elérhető</string>
-    <string name="brink_ui_best_day_16161d">Legjobb nap: %1$s</string>
     <string name="brink_ui_black_b406fb">Fekete</string>
     <string name="brink_ui_bookmark_441da1">Könyvjelző</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Könyvjelző az aktuális pozícióhoz</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultúra és művészet</string>
     <string name="brink_ui_current_folder_5aeab2">Aktuális mappa</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Lejátszási sebesség váltása</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Napi hallgatás az elmúlt 30 napban</string>
     <string name="brink_ui_dark_ae1ef0">Sötét</string>
     <string name="brink_ui_date_followed_462d1d">Követés dátuma</string>
     <string name="brink_ui_days_listened_817604">Hallgatott napok</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Rejtett műsorok</string>
     <string name="brink_ui_hide_transcript_53025e">Átirat elrejtése</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ötletek és interjúk</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s összesen</string>
     <string name="brink_ui_in_up_next_102205">A Következők között</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">A Következők között. Eltávolítás a Következők közül</string>
-    <string name="brink_ui_inactive_episodes_010081">Inaktív epizódok</string>
     <string name="brink_ui_inbox_options_2cfaa5">Bejövők beállításai</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Az összes követett műsort tartalmazza</string>
     <string name="brink_ui_intro_and_outro_32444e">Intró és outró</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">A lejátszás leállt · koppints a lejátszásra az újrapróbáláshoz</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">A meghallgatott epizódok a Befejezettek között vannak.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">A meghallgatott epizódok a Befejezettek, az archiváltak az Archivált között vannak.</string>
-    <string name="brink_ui_played_episodes_fcf595">Meghallgatott epizódok</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Lejátszó és minilejátszó</string>
     <string name="brink_ui_playing_298c39">Lejátszás alatt</string>
     <string name="brink_ui_playing_now_885700">Most játszott</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Az 1. fejezet előtt · %1$d fejezet</item>
         <item quantity="other">Az 1. fejezet előtt · %1$d fejezet</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d napon hallgattál · legjobb nap: %2$s</item>
-        <item quantity="other">%1$d napon hallgattál · legjobb nap: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d letöltés törlése · %2$s</item>
         <item quantity="other">%1$d letöltés törlése · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">A(z) %2$s legújabb %1$d meg nem hallgatott epizódjának mentése offline hallgatáshoz. A letöltések a mobiladat-beállításodat követik.</item>
         <item quantity="other">A(z) %2$s legújabb %1$d meg nem hallgatott epizódjának mentése offline hallgatáshoz. A letöltések a mobiladat-beállításodat követik.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Első %1$d kijelölése</item>
-        <item quantity="other">Első %1$d kijelölése</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Az első %1$d megjelenítése a(z) %2$d epizódból.</item>

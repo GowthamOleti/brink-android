@@ -35,16 +35,16 @@
     <string name="brink_plus_active">您的 Brink+ 权限已生效。</string>
     <string name="brink_plus_thanks">感谢您支持 Brink。</string>
     <string name="brink_plus_profile_member">感谢您成为会员</string>
-    <string name="brink_plus_feature_stats">收听统计是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_smart_downloads">自动下载是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_smart_playlists">智能播放列表是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_transcripts">设备端转写是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_effects">缩短静音和人声增强是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_ads">跳过广告是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_chapters">跳过章节是 Brink+ 的一部分。</string>
-    <string name="brink_plus_feature_icons">备用应用图标是 Brink+ 的一部分。</string>
+    <string name="brink_plus_feature_stats">收听统计属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_smart_downloads">自动下载属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_smart_playlists">智能播放列表属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_transcripts">在设备上生成文字稿属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_effects">缩短静音和人声增强属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_ads">跳过广告属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_chapters">跳过章节属于 Brink+ 功能。</string>
+    <string name="brink_plus_feature_icons">备用应用图标属于 Brink+ 功能。</string>
     <string name="brink_plus_benefit_stats">收听统计与洞察</string>
     <string name="brink_plus_benefit_library">智能播放列表和自动下载</string>
     <string name="brink_plus_benefit_listening">缩短静音、人声增强，以及跳过广告和章节</string>
-    <string name="brink_plus_benefit_icons">设备端文字记录和备用应用图标</string>
+    <string name="brink_plus_benefit_icons">设备端生成文字稿和备用应用图标</string>
 </resources>

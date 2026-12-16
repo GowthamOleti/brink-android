@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ট্রান্সক্রিপ্টকী শরুক খল্লু</string>
+    <string name="brink_use_passage">খল্লবা অদু শিজিন্নৌ</string>
+    <string name="brink_passage_missing">মফম অসিদা মতম উৎলবা ট্রান্সক্রিপ্ট লৈতে। ট্রান্সক্রিপ্ট হাংদোকউ নত্ত্রগা ৱাহৈ ইরো।</string>
+    <string name="brink_metered_paused">লিমিট লৈবা ডাটাদা প্লেবেক লেপখ্রে</string>
+    <string name="brink_play_linked_clip">ক্লিপ প্লে তৌ · %1$s–%2$s</string>
+</resources>

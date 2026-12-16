@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">အပိုင်းအသစ်သတိပေးချက်များ</string>
+    <string name="brink_p15_au_alerts">အပိုင်းအသစ်သတိပေးချက်များ</string>
+    <string name="brink_p15_au_links_title">အပိုင်း ကန့်သတ်ချက်များနှင့် လင့်ခ်များ</string>
+    <string name="brink_p15_au_bedtime_not_now">ယခုမဟုတ်ပါ</string>
+    <string name="brink_p15_au_folder_restore">ပြန်ယူပါ။</string>
+    <string name="brink_p15_ex_walk_1_title">Brink မှကြိုဆိုပါတယ်</string>
+    <string name="brink_p15_ex_walk_3_title">အခန်းများ</string>
+    <string name="brink_p15_ex_walk_next">နောက်တစ်ခု</string>
+    <string name="brink_p15_ex_walk_done">စတင်နားထောင်ပါ။</string>
+    <string name="brink_p15_ex_walk_skip">ကျော်ရန်</string>
+    <string name="brink_p15_ex_walk_page">စာမျက်နှာ %2$d ခုအနက် %1$d</string>
+    <string name="brink_p15_ex_tap_details">အပိုင်းအသေးစိတ်</string>
+    <string name="brink_p15_ex_tap_play">ဖွင့်ရန်</string>
+    <string name="brink_p15_ex_tap_download">ဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="brink_p15_ex_compact">ကျစ်လျစ်သော အပိုင်းကတ်များ</string>
+    <string name="brink_p15_ex_preview">စမ်းကြည့်ပါ။</string>
+    <string name="brink_p15_ex_whats_new_unread">အသစ်</string>
+    <string name="brink_p15_ex_topic_home">ပင်မ</string>
+    <string name="brink_p15_ex_topic_up_next">နောက်ဖွင့်ရန်</string>
+    <string name="brink_p15_ex_topic_library">ဒစ်ဂျစ်တိုက်</string>
+    <string name="brink_p15_ex_topic_search">ရှာရန်</string>
+    <string name="brink_p15_ex_search_settings">ဆက်တင်များ</string>
+    <string name="brink_p15_un_expanded">ဖြန့်ထားသည်</string>
+    <string name="brink_p15_un_collapsed">ခေါက်ထားသည်</string>
+    <string name="brink_p15_un_like">သဘောကျပါ</string>
+    <string name="brink_settings_reminders">သတိပေးချက်များကို နားထောင်ခြင်း။</string>
+</resources>

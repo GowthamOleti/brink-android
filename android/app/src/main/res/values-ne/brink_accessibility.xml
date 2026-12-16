@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">उपलब्धता</string>
+    <string name="brink_a11y_high_contrast">कन्ट्रास्ट बढाउनुहोस्</string>
+    <string name="brink_a11y_high_contrast_help">पाठ र किनाराहरू स्पष्ट बनाउनुहोस्। ट्रान्सक्रिप्टहरूको लागि अधिकतम कन्ट्रास्ट प्रयोग गर्नुहोस्।</string>
+    <string name="brink_a11y_bold_text">बाक्लो अक्षर</string>
+    <string name="brink_a11y_bold_text_help">हेडिङ, लेबल र पाठका लागि बाक्लो अक्षरहरू प्रयोग गर्नुहोस्।</string>
+    <string name="brink_a11y_manual_transcript">ट्रान्सक्रिप्टहरू म्यानुअल रूपमा स्क्रोल गर्नुहोस्</string>
+    <string name="brink_a11y_manual_transcript_help">सुन्दै आफ्नो ठाउँ राख्नुहोस्। स्वचालित रूपमा फेरि स्क्रोल गर्न प्लेब्याक पालना चयन गर्नुहोस्।</string>
+    <string name="brink_a11y_extended_undo">अन्डू गर्न थप समय</string>
+    <string name="brink_a11y_extended_undo_help">उल्टा गर्ने विकल्प कम से कम ३० सेकेन्डका लागि उपलब्ध राख्नुहोस्।</string>
+    <string name="brink_a11y_system">Android उपलब्धता सेटिङहरू</string>
+    <string name="brink_a11y_system_help">टेक्स्ट साइज, म्याग्निफिकेसन, स्क्रिन रिडर र अन्य सेटिङहरू समायोजन गर्नुहोस्।</string>
+    <string name="brink_a11y_time">%2$s मध्ये %1$s</string>
+</resources>

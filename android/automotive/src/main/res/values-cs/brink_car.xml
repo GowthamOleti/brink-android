@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Synchronizace knihovny Google není v tomto sestavení k dispozici.</string>
+    <string name="brink_car_sync_description">K synchronizaci podcastů, seznamů skladeb a průběhu poslechu použijte stejný účet Google jako v telefonu.</string>
+    <string name="brink_car_opml_link">HTTPS odkaz na soubor OPML</string>
+    <string name="brink_car_section_sync">Synchronizace knihovny</string>
+    <string name="brink_car_library_load_failed">Vaši knihovnu nelze otevřít. Zavřete nastavení a zkuste to znovu.</string>
+    <string name="brink_car_search_no_results">Žádné podcasty neodpovídají znaku „%1$s“.</string>
+    <string name="brink_car_search_prompt">Vyhledejte podcast, který chcete sledovat.</string>
+    <string name="brink_car_refresh_episodes">Obnovit epizody</string>
+    <string name="brink_car_library_empty">Zatím nesledujete žádné podcasty. Přidejte nějaké a poté je procházejte z obrazovky médií.</string>
+    <string name="brink_car_speed">Rychlost</string>
+    <string name="brink_car_trim_silence_detail">Zkracuje pauzy v řeči</string>
+    <string name="brink_car_volume_boost">Zvýšení hlasitosti</string>
+    <string name="brink_car_volume_boost_detail">Hlasitější hlasy přes hluk ze silnice</string>
+    <string name="brink_car_show_played">Zobrazit přehrávané epizody</string>
+    <string name="brink_car_show_played_detail">Zahrnout přehrávané epizody při procházení podcastu</string>
+    <string name="brink_car_metered_downloads">Stahování přes mobilní data</string>
+    <string name="brink_car_metered_downloads_detail">Vypnuto zachová stahování epizod na Wi-Fi</string>
+    <string name="brink_car_downloads_note">Stažené epizody se zobrazí v části Knihovna → Stažené na obrazovce médií a přehrají se bez připojení.</string>
+    <string name="brink_car_notices">Oznámení</string>
+    <string name="brink_car_library_notices">%1$s upozornění</string>
+    <string name="brink_car_document_load_failed">Tento dokument nelze načíst.</string>
+    <string name="brink_car_about_version">Brink pro auta %1$s</string>
+    <string name="brink_car_about_guest">Poslouchejte jako host nebo připojte svůj účet Google v synchronizaci knihovny.</string>
+    <string name="brink_car_open_source_licences">Open source licence</string>
+</resources>

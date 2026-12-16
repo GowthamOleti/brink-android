@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Opsjtarte</string>
+    <string name="brink_p15_open_brink_to">Brink äöpene in</string>
+    <string name="brink_p15_open_brink_to_help">Kees de ierste pagina die se zuuts es Brink äöpent.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Biebliotéék</string>
+    <string name="brink_p15_page_search">Zeuke</string>
+    <string name="brink_p15_inbox_search">Nuuj aafleveringe doorzeuke</string>
+    <string name="brink_p15_inbox_no_matches">Gein resultate</string>
+    <string name="brink_p15_inbox_no_matches_body">Perbeer ein anger titel, podcast of zin oet ein aafleveringsbesjrieving.</string>
+    <string name="brink_p15_inbox_caught_up">Alles bijgewerk</string>
+    <string name="brink_p15_inbox_caught_up_body">Aafleveringe dies te in de wachrij zets, oetluisters of archiveers, verdwijne oet de Inbox. Kiek in Volgende, Luisterhistoorie of Archief.</string>
+    <string name="brink_p15_inbox_check_new">Controleer op nuuj aafleveringe</string>
+    <string name="brink_p15_inbox_heading_tip">Tik op ein kop om de aafleveringe drónger in of oet te klappe.</string>
+    <string name="brink_p15_pill_show_first">Veuraan zètte</string>
+    <string name="brink_p15_pill_open_here">Inbox mèt dit filter beginne</string>
+    <string name="brink_p15_pill_hide">Filter verberge</string>
+    <string name="brink_p15_group_collapsed">Ingeklap</string>
+    <string name="brink_p15_group_expanded">Oetgeklap</string>
+    <string name="brink_p15_group_by_genre">Op genre</string>
+    <string name="brink_p15_group_other">Anger</string>
+    <string name="brink_p15_episodes_per_show">Aafleveringe per podcast</string>
+    <string name="brink_p15_home_layout">Indeiling van Home</string>
+    <string name="brink_p15_home_standard">Sjtandaard</string>
+    <string name="brink_p15_home_simple">Einvoudig</string>
+    <string name="brink_p15_home_standard_help">Begin mit de carrousel en dien gekaoze Home-secties.</string>
+    <string name="brink_p15_home_simple_help">Begin mit Wiejer luistere en dien Inbox.</string>
+    <string name="brink_p15_home_simple_inbox_help">Äöpen direk in dien Inbox.</string>
+    <string name="brink_p15_expected_card">Verwachde releases</string>
+    <string name="brink_p15_expected_card_help">De kaart die tuunt welke podcasts vandaag verwach weure. \'t Volledige sjema blief in \'t menu van de Inbox.</string>
+    <string name="brink_p15_carousel_source">Toene in de carrousel</string>
+    <string name="brink_p15_carousel_cards">Kaarte</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d kaarte</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nuuj aafleveringe</string>
+    <string name="brink_p15_carousel_starred">Van dien favoriete podcasts</string>
+    <string name="brink_p15_carousel_new_help">Alles wat nuuj is van podcasts dies te volgs.</string>
+    <string name="brink_p15_carousel_up_next_help">De aafleveringe in dien wachrij, in aafsjpeelvolgorde.</string>
+    <string name="brink_p15_carousel_starred_help">Nuuj aafleveringe van de podcasts woeës te \'t mieste nao luisters.</string>
+    <string name="brink_p15_carousel_empty_new">Noe niks nuujs</string>
+    <string name="brink_p15_carousel_empty_new_body">Vollig ein podcast en de nuuj aafleveringe versjiene hie, klaor om aaf te sjpele.</string>
+    <string name="brink_p15_carousel_empty_up_next">Nog niks in de wachrij</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Zèt ein aflevering in dien wachrij en die versjient hie.</string>
+    <string name="brink_p15_carousel_empty_starred">Nog gein favorieten</string>
+    <string name="brink_p15_carousel_empty_starred_body">Luister ein tiedje nao ein podcast en de nuuj aafleveringe sjtaon veuraan in dees carrousel.</string>
+    <string name="brink_p15_carousel_show_new">Nuuj aafleveringe toene</string>
+    <string name="brink_p15_auto_added_up_next">Automatisch toegevoeg aan Volgende</string>
+    <string name="brink_p15_releases_stale">Releases zien mesjiens neet actueel</string>
+    <string name="brink_p15_releases_stale_body">Lèts bijgewerk: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Hielemaol nao links veege</string>
+    <string name="brink_p15_show_limits">Limiete per podcast</string>
+    <string name="brink_p15_show_limits_help">Gaef ein podcast ein eige aantal aafleveringe per daag.</string>
+    <string name="brink_p15_search_followed_shows">Gevolgde podcasts doorzeuke</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Podcasts mit ein eige limiet: %d</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Hielemaol veege veurt de boetenste actie oet. Nao rechs veege zèt de aflevering in de wachrij; nao links veege archiveert ze of markeert ze es gesjpeeld.</string>
+    <string name="brink_p15_your_schedule">Dien sjema</string>
+    <string name="brink_p15_good_morning">Goojemörge</string>
+    <string name="brink_p15_good_afternoon">Goojemiddag</string>
+    <string name="brink_p15_good_evening">Goojenaovend</string>
+    <string name="brink_p15_tomorrow">Mörge</string>
+    <string name="brink_p15_next_hour">\'t kommend oer</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">de kommende %d oer</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Vandaag versjiene %1$d aafleveringe: %2$d al oet en %3$d verwach in %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Vandaag versjiene %1$d aafleveringe: %2$d al oet en %3$d nog verwach.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Vandaag weure %1$d aafleveringe verwach: nog gein inkel oet, allemaol verwach in %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Vandaag weure %1$d aafleveringe verwach: nog gein inkel oet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Alle %1$d verwachde aafleveringe van vandaag zien al oet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Mörge weure %1$d aafleveringe verwach, vanaaf óngeveer %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Mörge weure %1$d aafleveringe verwach.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Op %2$s weure %1$d aafleveringe verwach, vanaaf óngeveer %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Op %2$s weure %1$d aafleveringe verwach.</item>
+    </plurals>
+    <string name="brink_p15_now">Noe · %1$s</string>
+    <string name="brink_p15_delayed">Vertraog</string>
+    <string name="brink_p15_new_daily">Eder daag nuuj aafleveringe</string>
+    <string name="brink_p15_usually_drops">Versjient meistal op %1$s</string>
+    <string name="brink_p15_surprise_drop">Verrassingsrelease</string>
+    <string name="brink_p15_back_after">Trök nao %1$s</string>
+    <string name="brink_p15_span_pair">%1$s en %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d daag</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d maond</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d jaor</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Niks verwach</string>
+    <string name="brink_p15_nothing_expected_on">Gein inkele podcast dies te volgs versjient meistal op %1$s.</string>
+    <string name="brink_p15_cadence_daily">Daags</string>
+    <string name="brink_p15_cadence_every">Wekelik: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Wekelik</string>
+    <string name="brink_p15_cadence_biweekly">Tweewekelik</string>
+    <string name="brink_p15_cadence_monthly">Maondelik</string>
+    <string name="brink_p15_cadence_occasional">Noe en dan</string>
+    <string name="brink_p15_mark_as_played">Markeer es gesjpeeld</string>
+    <string name="brink_p15_mark_at_the_end">Aan \'t ind</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Nog %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Veurbij es d\'r nog %d minute euver zien, zoedat outro\'s \'m neet onaafgemaak laote. Pauzere tèlt noets. Ónger 10 minute tèlt 90%% gesjpeeld.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Pas veurbij hielemaol aan \'t ind.</string>
+    <string name="brink_p15_rewind_on_resume">Trökspoele biej hervatte</string>
+    <string name="brink_p15_rewind_on_resume_help">Sjpeel ein sjtökske audio opnuuj aaf es se ef weg bös gewaes, zoedat se de draod weer oppaks.</string>
+    <string name="brink_p15_rewind_amounts_footer">Wieväöl d\'r opnuuj aafgesjpeeld weurt, hingk aaf van wie lang se gepauzeerd höbs.</string>
+    <string name="brink_p15_rewind_right_away">Direk</string>
+    <string name="brink_p15_rewind_after_30_minutes">Nao 30 minute</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mie es 24 oer</string>
+    <string name="brink_p15_rewind_none">Gein</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d seconde</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d minute</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Toen de volledige speuler es se in Brink ein nuuj aflevering sjtarts.</string>
+    <string name="brink_p15_bookmarks">Boekmerke</string>
+    <string name="brink_p15_one_tap_bookmark">Boekmerk mit ein tik</string>
+    <string name="brink_p15_one_tap_bookmark_help">Bewaar direk ein boekmerk es se in de speuler op Boekmerk tiks. Hauw de knoop ingedrök om ein notitie toe te voege.</string>
+    <string name="brink_p15_bookmark_chime">Boekmerkgelui</string>
+    <string name="brink_p15_bookmark_chime_help">Sjpeel ein kort gelui aaf es d\'r ein boekmerk bewaard is.</string>
+    <string name="brink_p15_bookmark_saved">Boekmerk bewaard</string>
+    <string name="brink_p15_bookmark_with_note">Boekmerk mit notitie toevoege</string>
+    <string name="brink_p15_download_upcoming">Kommende aafleveringe downloade</string>
+    <string name="brink_p15_no_upcoming_downloads">D\'r hoofe gein kommende aafleveringe gedownload te weure.</string>
+    <string name="brink_p15_mark_up_next_played">Volgende markere es gesjpeeld</string>
+    <string name="brink_p15_mark_up_next_played_title">Volgende markere es gesjpeeld?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">Wachtende aafleveringe: %d. Ze weure gemarkeerd es gesjpeeld en verdwijne oet Volgende. Se kins de volgorde hersjtèlle via de Gesjiedenis van Volgende.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Alles markere es gesjpeeld</string>
+    <string name="brink_p15_queue_at_speed">%1$s · op %2$s</string>
+    <string name="brink_p15_history_search">Aafleveringe en podcasts zeuke</string>
+    <string name="brink_p15_history_all">Àlle</string>
+    <string name="brink_p15_history_in_progress">In gaank</string>
+    <string name="brink_p15_history_played">Gesjpeeld</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sorteere</string>
+    <string name="brink_p15_history_sort_recent">Nuujste ierst</string>
+    <string name="brink_p15_history_sort_oldest">Aodste ierst</string>
+    <string name="brink_p15_history_sort_show">Podcastnaam</string>
+    <string name="brink_p15_history_sort_length">Aafleveringsduur</string>
+    <string name="brink_p15_history_this_week">Eerder dees waek</string>
+    <string name="brink_p15_history_this_month">Deze maond</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% beluisterd</string>
+    <string name="brink_p15_history_none_in_progress">Gein aafleveringe in gaank</string>
+    <string name="brink_p15_history_none_played">Gein gesjpeelde aafleveringe</string>
+    <string name="brink_p15_history_show_all">Alles toene</string>
+    <string name="brink_p15_history_remove_selected">Oet de historie haole</string>
+    <string name="brink_p15_history_remove_detail">Bewaarde posities, gesjpeeld-markeringe en luisterstatistieke blieve bewaard.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">%d aafleveringe oet de historie haole?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">%d aafleveringe eweghaole</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Recente activiteit</string>
+    <string name="brink_p15_stats_share">Statistieke deile</string>
+    <string name="brink_p15_privacy_permissions">Brink-rechte in de Android-instellinge</string>
+    <string name="brink_p15_privacy_permissions_detail">Kennisgevinge, opslaag en anger toegang</string>
+    <string name="brink_p15_privacy_how_title">Wie Brink mit gegaeves umgeit</string>
+    <string name="brink_p15_privacy_no_tracking">Gein tracking tösse apps</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink volg dich neet in apps of op websites van anger bedrieve.</string>
+</resources>

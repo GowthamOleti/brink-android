@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google لائبریری کی مطابقت پذیری اس تعمیر میں دستیاب نہیں ہے۔</string>
+    <string name="brink_car_sync_description">اپنے پوڈکاسٹس، پلے لسٹس اور سننے کی پیش رفت کو مطابقت پذیر بنانے کے لیے وہی گوگل اکاؤنٹ استعمال کریں جو آپ کے فون پر ہے۔</string>
+    <string name="brink_car_opml_link">HTTPS لنک ایک OPML فائل سے</string>
+    <string name="brink_car_section_sync">لائبریری کی مطابقت پذیری۔</string>
+    <string name="brink_car_library_load_failed">آپ کی لائبریری نہیں کھولی جا سکی۔ ترتیبات بند کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="brink_car_search_no_results">کوئی پوڈ کاسٹ \"%1$s\" سے مماثل نہیں ہے۔</string>
+    <string name="brink_car_search_prompt">پیروی کرنے کے لیے پوڈ کاسٹ تلاش کریں۔</string>
+    <string name="brink_car_refresh_episodes">اقساط کو تازہ کریں۔</string>
+    <string name="brink_car_library_empty">آپ ابھی تک کسی پوڈ کاسٹ کی پیروی نہیں کر رہے ہیں۔ کچھ شامل کریں، پھر انہیں میڈیا اسکرین سے براؤز کریں۔</string>
+    <string name="brink_car_speed">رفتار</string>
+    <string name="brink_car_trim_silence_detail">تقریر میں وقفہ مختصر کرتا ہے۔</string>
+    <string name="brink_car_volume_boost">حجم کو بڑھانا</string>
+    <string name="brink_car_volume_boost_detail">سڑک کے شور پر اونچی آوازیں۔</string>
+    <string name="brink_car_show_played">چلائے گئے ایپی سوڈز دکھائیں۔</string>
+    <string name="brink_car_show_played_detail">پوڈ کاسٹ براؤز کرتے وقت چلائے گئے ایپی سوڈز شامل کریں۔</string>
+    <string name="brink_car_metered_downloads">موبائل ڈیٹا پر ڈاؤن لوڈ کریں۔</string>
+    <string name="brink_car_metered_downloads_detail">ایپی سوڈ کے ڈاؤن لوڈز کو Wi-Fi پر بند رکھتا ہے۔</string>
+    <string name="brink_car_downloads_note">ڈاؤن لوڈ کردہ اقساط لائبریری → ڈاؤن لوڈز میڈیا اسکرین پر ظاہر ہوتے ہیں اور بغیر کنکشن کے چلتے ہیں۔</string>
+    <string name="brink_car_notices">نوٹس</string>
+    <string name="brink_car_library_notices">%1$s نوٹسز</string>
+    <string name="brink_car_document_load_failed">اس دستاویز کو لوڈ نہیں کیا جا سکا۔</string>
+    <string name="brink_car_about_version">کاروں کے لیے کنارے %1$s</string>
+    <string name="brink_car_about_guest">ایک مہمان کے طور پر سنیں یا لائبریری کی مطابقت پذیری میں اپنے Google اکاؤنٹ کو مربوط کریں۔</string>
+    <string name="brink_car_open_source_licences">اوپن سورس لائسنس</string>
+</resources>

@@ -16,6 +16,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -29,7 +33,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -88,12 +91,36 @@ internal fun BrinkBookmarkNoteSheet(
     onMove: (Bookmark) -> Unit,
     onDelete: (Bookmark) -> Unit,
     onDismiss: () -> Unit,
+    extras: BrinkBookmarkNoteExtras? = null,
 ) {
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
         BrinkBookmarkNoteSheetContent(bookmark, bookmarks, episode, writable, playbackAvailable, onSave, onPlayClip,
-            onPlayInEpisode, onShare, onMove, onDelete, onDismiss)
+            onPlayInEpisode, onShare, onMove, onDelete, onDismiss, extras)
     }
 }
+
+/**
+ * The iPhone bookmark detail's additions: an editable title, Play next / Play last, sharing the moment as an audio
+ * clip or artwork video, and the clip as a mini-player. Pages that pass none keep the plain note sheet.
+ */
+internal class BrinkBookmarkNoteExtras(
+    val saveWithTitle: (original: Bookmark, note: String, excerpt: String, title: String) -> Unit,
+    val queue: ((next: Boolean) -> Unit)?,
+    val shareClip: (() -> Unit)?,
+    val shareVideo: (() -> Unit)?,
+    val clip: BrinkBookmarkClipControls?,
+)
+
+/** Drives the clip mini-player; every call goes to the view model's separate preview player. */
+internal class BrinkBookmarkClipControls(
+    val lengthMs: Long,
+    val start: ((BrinkClipPreviewState) -> Unit) -> Unit,
+    val stop: () -> Unit,
+    val toggle: () -> Unit,
+    val seek: (Long) -> Unit,
+    val position: () -> Long?,
+    val playing: () -> Boolean,
+)
 
 @Composable
 private fun BrinkBookmarkNoteSheetContent(
@@ -109,6 +136,7 @@ private fun BrinkBookmarkNoteSheetContent(
     onMove: (Bookmark) -> Unit,
     onDelete: (Bookmark) -> Unit,
     onDismiss: () -> Unit,
+    extras: BrinkBookmarkNoteExtras?,
 ) {
     val episodeId = bookmark.episodeId
     val positionMs = bookmark.positionMs
@@ -123,6 +151,9 @@ private fun BrinkBookmarkNoteSheetContent(
     var excerpt by rememberSaveable(episodeId, positionMs, stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(opened.excerpt, TextRange(opened.excerpt.length)))
     }
+    var title by rememberSaveable(episodeId, positionMs, stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(TextFieldValue(opened.title, TextRange(opened.title.length)))
+    }
     var edited by rememberSaveable(episodeId, positionMs) { mutableStateOf(false) }
     var sourceOpen by rememberSaveable(episodeId, positionMs) { mutableStateOf(false) }
     val autoFocus = remember(episodeId, positionMs) { canWrite && opened.note.isBlank() }
@@ -131,7 +162,7 @@ private fun BrinkBookmarkNoteSheetContent(
     // Only the step up to full height animates. Animating every size change lagged behind the keyboard's own insets.
     var growing by remember { mutableStateOf(false) }
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
-    val fillsHeight = LocalBrinkFoldingFeature.current != null || LocalConfiguration.current.screenHeightDp < 480
+    val fillsHeight = LocalBrinkFoldingFeature.current != null || brinkWindowSizeDp().height < 480
     var typed by remember { mutableIntStateOf(0) }
     var wrote by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
@@ -142,13 +173,16 @@ private fun BrinkBookmarkNoteSheetContent(
     val noteFocus = remember { FocusRequester() }
 
     // Every value read here is state, so a copy of this from any composition writes the latest text.
-    fun draft(base: Bookmark) = base.copy(note = note.text.trim(), excerpt = excerpt.text.trim())
+    val latestExtras by rememberUpdatedState(extras)
+    fun draft(base: Bookmark) = base.copy(note = note.text.trim(), excerpt = excerpt.text.trim(),
+        title = if (extras != null) title.text.trim() else base.title)
     fun save() {
         if (!latestWritable || !edited) return
         val next = draft(stored)
         if (next == stored) return
         // The store trims and replaces the row equal to [stored]; the next write starts from the row this one makes.
-        latestSave(stored, note.text, excerpt.text)
+        val withTitle = latestExtras?.saveWithTitle
+        if (withTitle != null) withTitle(stored, note.text, excerpt.text, title.text) else latestSave(stored, note.text, excerpt.text)
         stored = next
         wrote = true
     }
@@ -179,6 +213,7 @@ private fun BrinkBookmarkNoteSheetContent(
         stored = latest
         note = TextFieldValue(latest.note, TextRange(latest.note.length))
         excerpt = TextFieldValue(latest.excerpt, TextRange(latest.excerpt.length))
+        title = TextFieldValue(latest.title, TextRange(latest.title.length))
     }
     // Sharing reads the saved row, so an excerpt typed just before Share goes with it once its write lands.
     LaunchedEffect(sharing) {
@@ -215,6 +250,8 @@ private fun BrinkBookmarkNoteSheetContent(
             BrinkBookmarkNoteTopBar(saved, canWrite, shareable = onShare != null, sharing = sharing,
                 onClose = { save(); dismiss() },
                 onShare = { save(); sharing = true },
+                onShareClip = extras?.shareClip?.let { share -> { save(); share() } },
+                onShareVideo = extras?.shareVideo?.let { share -> { save(); share() } },
                 onMove = { save(); onMove(stored) },
                 onDelete = { save(); onDelete(stored) })
             val scroll = rememberScrollState()
@@ -231,7 +268,18 @@ private fun BrinkBookmarkNoteSheetContent(
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
             ) {
                 BrinkBookmarkNoteEpisode(episode)
-                Text(stringResource(R.string.brink_label_saved_at, time), Modifier.semantics { heading() },
+                if (extras != null) {
+                    // iPhone: the bookmark's title is the headline, with "Bookmark at m:ss" until one is written.
+                    BrinkNoteField(title, stringResource(R.string.brink_p15_bm_title_placeholder, time), canWrite,
+                        MaterialTheme.typography.headlineSmallEmphasized,
+                        Modifier.semantics { heading() }.onFocusChanged { if (it.isFocused && canWrite) expand() }) { value ->
+                        val bounded = if (value.text.length <= Bookmark.TITLE_MAX) value else value.copy(text = value.text.take(Bookmark.TITLE_MAX))
+                        if (bounded.text != title.text) { edited = true; typed++ }
+                        title = bounded
+                    }
+                    Text(stringResource(R.string.brink_label_saved_at, time), style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else Text(stringResource(R.string.brink_label_saved_at, time), Modifier.semantics { heading() },
                     style = MaterialTheme.typography.headlineSmallEmphasized)
                 BrinkNoteField(note, stringResource(R.string.brink_ui_what_stood_out_5803f2), canWrite,
                     MaterialTheme.typography.bodyLarge,
@@ -242,6 +290,11 @@ private fun BrinkBookmarkNoteSheetContent(
                     note = bounded
                 }
                 if (canWrite || excerpt.text.isNotBlank()) {
+                    if (canWrite) BrinkPassagePicker(opened, excerpt.text) { quote ->
+                        if (quote != excerpt.text) { edited = true; typed++ }
+                        excerpt = TextFieldValue(quote, TextRange(quote.length))
+                        sourceOpen = true
+                    }
                     BrinkBookmarkSource(excerpt, sourceOpen, canWrite, onToggle = { sourceOpen = !sourceOpen },
                         onFocused = { expand() }) { value ->
                         val bounded = if (value.text.length <= NOTE_MAX_CHARS) value else value.copy(text = value.text.take(NOTE_MAX_CHARS))
@@ -252,9 +305,12 @@ private fun BrinkBookmarkNoteSheetContent(
             }
             // Hidden while typing, as on iPhone, so the keyboard leaves the note the room.
             if (episode != null && !WindowInsets.isImeVisible) {
+                val clip = extras?.clip
+                if (clip != null) BrinkBookmarkClipPlayer(clip, playbackAvailable)
                 BrinkBookmarkNotePlayback(episode, playbackAvailable,
-                    onPlayClip = { feedback(BrinkHaptic.Press); onPlayClip() },
-                    onPlayInEpisode = { feedback(BrinkHaptic.Press); save(); onPlayInEpisode(stored); dismiss() })
+                    onPlayClip = { feedback(BrinkHaptic.Press); onPlayClip() }.takeIf { clip == null },
+                    onPlayInEpisode = { feedback(BrinkHaptic.Press); save(); clip?.stop?.invoke(); onPlayInEpisode(stored); dismiss() },
+                    onQueue = extras?.queue?.let { queue -> { next: Boolean -> feedback(BrinkHaptic.Confirm); queue(next) } })
             }
         }
     }
@@ -269,11 +325,15 @@ private fun BrinkBookmarkNoteTopBar(
     sharing: Boolean,
     onClose: () -> Unit,
     onShare: () -> Unit,
+    onShareClip: (() -> Unit)? = null,
+    onShareVideo: (() -> Unit)? = null,
     onMove: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val feedback = LocalBrinkFeedback.current
     val colors = MaterialTheme.colorScheme
+    var shareMenu by remember { mutableStateOf(false) }
+    val shareChoices = onShareClip != null || onShareVideo != null
     val savedAlpha by animateFloatAsState(if (saved) 1f else 0f, MaterialTheme.motionScheme.fastEffectsSpec(), label = "Note saved")
     val shareLabel = stringResource(R.string.brink_ui_share_29887a)
     val moveLabel = stringResource(R.string.brink_bookmark_move_to_folder)
@@ -291,12 +351,21 @@ private fun BrinkBookmarkNoteTopBar(
                 color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         BrinkIconActionGroup(listOfNotNull(
-            if (shareable) BrinkIconAction(BrinkSymbols.Share, shareLabel, writable && !sharing) {
-                feedback(BrinkHaptic.Press); onShare()
+            if (shareable || shareChoices) BrinkIconAction(BrinkSymbols.Share, shareLabel, writable && !sharing) {
+                feedback(BrinkHaptic.Press); if (shareChoices) shareMenu = true else onShare()
             } else null,
             BrinkIconAction(BrinkSymbols.Folder, moveLabel, writable) { feedback(BrinkHaptic.Press); onMove() },
             BrinkIconAction(BrinkSymbols.DeleteOutline, deleteLabel, writable) { feedback(BrinkHaptic.Press); onDelete() },
-        ))
+        ), menuAnchor = 0) {
+            DropdownMenu(shareMenu, { shareMenu = false }) {
+                if (shareable) DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_text)) },
+                    leadingIcon = { Icon(BrinkSymbols.Notes, null) }, onClick = { shareMenu = false; onShare() })
+                onShareClip?.let { share -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_clip)) },
+                    leadingIcon = { Icon(BrinkSymbols.GraphicEq, null) }, onClick = { shareMenu = false; share() }) }
+                onShareVideo?.let { share -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_video)) },
+                    leadingIcon = { Icon(Icons.Default.Movie, null) }, onClick = { shareMenu = false; share() }) }
+            }
+        }
     }
 }
 
@@ -366,14 +435,14 @@ private fun BrinkBookmarkSource(excerpt: TextFieldValue, open: Boolean, writable
 }
 
 @Composable
-private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPlayClip: () -> Unit,
-    onPlayInEpisode: () -> Unit) {
+private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPlayClip: (() -> Unit)?,
+    onPlayInEpisode: () -> Unit, onQueue: ((Boolean) -> Unit)? = null) {
     val surface = MaterialTheme.colorScheme.surfaceContainerLow
     val artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists)
     val fill = rememberEpisodePlayTint(episode.artwork, artworkUrl, surface) ?: MaterialTheme.colorScheme.primary
     Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space150).height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-        FilledTonalButton(onClick = onPlayClip, enabled = available,
+        if (onPlayClip != null) FilledTonalButton(onClick = onPlayClip, enabled = available,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).fillMaxHeight(),
             shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape,
                 ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
@@ -381,10 +450,30 @@ private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPl
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.brink_bookmark_note_play_clip), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+        if (onQueue != null) {
+            var queueMenu by remember { mutableStateOf(false) }
+            Box(Modifier.fillMaxHeight()) {
+                FilledTonalButton(onClick = { queueMenu = true },
+                    modifier = Modifier.heightIn(min = 48.dp).fillMaxHeight(),
+                    shapes = ButtonDefaults.shapes(if (onPlayClip == null) ButtonGroupDefaults.connectedLeadingButtonShape else ShapeDefaults.Small,
+                        if (onPlayClip == null) ButtonGroupDefaults.connectedLeadingButtonPressShape else ShapeDefaults.ExtraSmall)) {
+                    Icon(BrinkSymbols.UpNext, stringResource(R.string.brink_p15_bm_up_next_options), Modifier.size(ButtonDefaults.IconSize))
+                }
+                DropdownMenu(queueMenu, { queueMenu = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
+                        leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, enabled = available,
+                        onClick = { queueMenu = false; onQueue(true) })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
+                        leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, enabled = available,
+                        onClick = { queueMenu = false; onQueue(false) })
+                }
+            }
+        }
+        val alone = onPlayClip == null && onQueue == null
         Button(onClick = onPlayInEpisode, enabled = available,
             modifier = Modifier.weight(1.2f).heightIn(min = 48.dp).fillMaxHeight(),
             colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = BrinkArtworkTones.ink(fill)),
-            shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
+            shapes = if (alone) ButtonDefaults.shapes() else ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
                 ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
             Icon(BrinkSymbols.OpenInNew, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
@@ -392,4 +481,105 @@ private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPl
                 textAlign = TextAlign.Center)
         }
     }
+}
+
+/** iPhone's clip mini-player: play/pause, back and forward 10 seconds, and progress through the bookmark's clip. */
+@Composable
+private fun BrinkBookmarkClipPlayer(clip: BrinkBookmarkClipControls, available: Boolean) {
+    val feedback = LocalBrinkFeedback.current
+    var state by remember { mutableStateOf(BrinkClipPreviewState.Idle) }
+    var position by remember { mutableLongStateOf(0L) }
+    var playing by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { clip.stop() } }
+    LaunchedEffect(state) {
+        // A light poll while the clip is live; nothing runs once it ends.
+        while (state.active) {
+            position = clip.position() ?: 0L
+            playing = clip.playing()
+            delay(250)
+        }
+        if (!state.active) { position = 0L; playing = false }
+    }
+    val active = state.active
+    Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300), shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                Text(stringResource(R.string.brink_bookmark_note_play_clip), Modifier.weight(1f), style = MaterialTheme.typography.titleSmallEmphasized)
+                IconButton(onClick = { feedback(BrinkHaptic.Press); clip.seek(-10_000) }, enabled = active, shapes = IconButtonDefaults.shapes()) {
+                    Icon(Icons.Default.Replay10, stringResource(R.string.brink_p15_bm_clip_back))
+                }
+                FilledIconButton(onClick = {
+                    feedback(BrinkHaptic.Press)
+                    if (active) { clip.toggle(); playing = !playing } else clip.start { state = it }
+                }, enabled = available, shapes = IconButtonDefaults.shapes()) {
+                    Icon(if (active && playing) BrinkSymbols.Pause else BrinkSymbols.PlayArrow,
+                        stringResource(if (active && playing) R.string.brink_p15_bm_clip_pause else R.string.brink_bookmark_note_play_clip))
+                }
+                IconButton(onClick = { feedback(BrinkHaptic.Press); clip.seek(10_000) }, enabled = active, shapes = IconButtonDefaults.shapes()) {
+                    Icon(Icons.Default.Forward10, stringResource(R.string.brink_p15_bm_clip_forward))
+                }
+            }
+            if (state == BrinkClipPreviewState.Preparing) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+            else LinearWavyProgressIndicator(progress = { if (clip.lengthMs > 0) (position.toFloat() / clip.lengthMs).coerceIn(0f, 1f) else 0f },
+                modifier = Modifier.fillMaxWidth())
+            if (state == BrinkClipPreviewState.Failed) Text(stringResource(R.string.brink_p15_bm_clip_failed),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** The note sheet's iPhone additions for a saved moment, all routed to the view model. */
+internal fun BrinkViewModel.bookmarkNoteExtras(episode: Episode?, positionMs: Long): BrinkBookmarkNoteExtras {
+    val end = positionMs + BRINK_BOOKMARK_CLIP_MS
+    return BrinkBookmarkNoteExtras(
+        saveWithTitle = { original, note, excerpt, title -> editBookmark(original, note, excerpt, title) },
+        queue = episode?.let { target -> { next: Boolean -> enqueue(target, next) } },
+        shareClip = episode?.let { target -> { exportClip(target, positionMs, end) } },
+        shareVideo = episode?.let { target -> { exportVideoClip(target, positionMs, end) } },
+        clip = episode?.let { target ->
+            BrinkBookmarkClipControls(BRINK_BOOKMARK_CLIP_MS,
+                start = { onState -> previewBookmarkClip(target, positionMs, end, onState) },
+                stop = { stopClipPreview() }, toggle = { toggleClipPreview() }, seek = { seekClipPreview(it) },
+                position = { clipPreviewPositionMs }, playing = { clipPreviewPlaying })
+        },
+    )
+}
+
+@Composable
+private fun BrinkPassagePicker(bookmark: Bookmark, existing: String, applyQuote: (String) -> Unit) {
+    val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    var open by remember(bookmark) { mutableStateOf(false) }
+    TextButton(onClick = { open = true }, modifier = Modifier.padding(horizontal = BrinkSpacing.space200)) {
+        Text(stringResource(R.string.brink_choose_passage))
+    }
+    if (!open) return
+    var field by remember(bookmark) { mutableStateOf<TextFieldValue?>(null) }
+    LaunchedEffect(bookmark) {
+        val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            BrinkTranscriptCache.passage(app, bookmark)
+        }
+        val index = if (existing.isBlank()) -1 else text.indexOf(existing)
+        field = TextFieldValue(text, if (index >= 0) TextRange(index, index + existing.length) else TextRange(0, text.length))
+    }
+    val value = field
+    val selected = value?.let { it.text.substring(it.selection.min, it.selection.max).trim() }.orEmpty()
+    BrinkAlertDialog(onDismissRequest = { open = false },
+        title = { Text(stringResource(R.string.brink_choose_passage)) },
+        text = {
+            when {
+                value == null -> CircularProgressIndicator()
+                value.text.isBlank() -> Text(stringResource(R.string.brink_passage_missing))
+                else -> OutlinedTextField(value = value, onValueChange = { field = it }, readOnly = true,
+                    modifier = Modifier.fillMaxWidth(), maxLines = 10, shape = MaterialTheme.shapes.large)
+            }
+        },
+        confirmButton = {
+            if (value != null && value.text.isNotBlank()) Button(enabled = selected.isNotBlank(), onClick = {
+                applyQuote(selected)
+                open = false
+            }) { Text(stringResource(R.string.brink_use_passage)) }
+        },
+        dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

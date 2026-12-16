@@ -6,6 +6,7 @@ import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
 import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,6 +22,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -34,13 +36,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlin.math.roundToInt
 
+// Check all navigation edges, including side buttons in landscape and temporarily hidden bars.
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun brinkHasGestureNavigation(): Boolean {
+    if (Build.VERSION.SDK_INT < 29) return false
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val buttons = WindowInsets.tappableElementIgnoringVisibility
+    if (buttons.getBottom(density) > 0 || buttons.getLeft(density, direction) > 0 ||
+        buttons.getRight(density, direction) > 0) return false
+    // Back gestures still expose side insets when the gesture handle is hidden.
+    val gestures = WindowInsets.systemGestures
+    return gestures.getBottom(density) > 0 || gestures.getLeft(density, direction) > 0 ||
+        gestures.getRight(density, direction) > 0
+}
+
 internal fun brinkUsesPlayerStrip(style: BrinkBottomPlayerStyle, navigation: BrinkNavigation, widthDp: Int, heightDp: Int,
-    folded: Boolean): Boolean =
-    style == BrinkBottomPlayerStyle.Strip && navigation == BrinkNavigation.Bottom && !folded &&
+    folded: Boolean, gestureNavigation: Boolean): Boolean =
+    gestureNavigation && style == BrinkBottomPlayerStyle.Strip && navigation == BrinkNavigation.Bottom && !folded &&
         widthDp in 1 until 600 && heightDp >= 480 && heightDp >= widthDp
 
-private fun View.brinkBottomCornerRadius(position: Int, fallback: Float): Float =
-    if (Build.VERSION.SDK_INT >= 31) rootWindowInsets?.getRoundedCorner(position)?.radius?.toFloat() ?: fallback
+private fun View.brinkBottomCornerRadius(left: Boolean, fallback: Float): Float =
+    if (Build.VERSION.SDK_INT >= 31) rootWindowInsets?.getRoundedCorner(if (left) RoundedCorner.POSITION_BOTTOM_LEFT else RoundedCorner.POSITION_BOTTOM_RIGHT)?.radius?.toFloat() ?: fallback
     else fallback
 
 private val StripFallbackCornerRadius = 39.dp
@@ -53,8 +71,8 @@ private fun Modifier.brinkStripPlateCorners(color: Color): Modifier {
     val view = LocalView.current
     return drawWithCache {
         val fallbackRadius = StripFallbackCornerRadius.toPx()
-        val left = view.brinkBottomCornerRadius(RoundedCorner.POSITION_BOTTOM_LEFT, fallbackRadius).coerceAtMost(size.width / 2f)
-        val right = view.brinkBottomCornerRadius(RoundedCorner.POSITION_BOTTOM_RIGHT, fallbackRadius).coerceAtMost(size.width / 2f)
+        val left = view.brinkBottomCornerRadius(left = true, fallback = fallbackRadius).coerceAtMost(size.width / 2f)
+        val right = view.brinkBottomCornerRadius(left = false, fallback = fallbackRadius).coerceAtMost(size.width / 2f)
         val corners = Path().apply {
             moveTo(0f, -left)
             arcTo(Rect(0f, -2f * left, 2f * left, 0f), 180f, -90f, forceMoveTo = false)
@@ -84,16 +102,23 @@ internal fun brinkStripPlacement(stripHeight: Int, navigationInset: Int, cornerO
 internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigationCovered: (Boolean) -> Unit,
     chrome: @Composable () -> Unit) {
     val hasStrip = strip != null
-    val reveal = remember(hasStrip) { Animatable(0f) }
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val reveal = remember { Animatable(0f) }
+    // Keep the outgoing surface measured until it slides below the system inset.
+    var outgoing by remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
+    if (strip != null) SideEffect { outgoing = strip }
     val view = LocalView.current
-    LaunchedEffect(reveal) { if (hasStrip) reveal.animateTo(1f, spatial) }
+    val motion = brinkChromeMotion()
+    LaunchedEffect(hasStrip, motion) {
+        reveal.animateTo(if (hasStrip) 1f else 0f, motion)
+        if (!hasStrip) outgoing = null
+    }
 
     Layout(modifier = Modifier.fillMaxWidth(), content = {
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
         Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
             contentAlignment = Alignment.Center) { chrome() }
         if (strip != null) Box { strip() }
+        else outgoing?.let { previous -> Box(Modifier.clearAndSetSemantics { }.blockChromeInput()) { previous() } }
     }) { measurables, constraints ->
         val childConstraints = constraints.copy(minHeight = 0)
         val inset = measurables[0].measure(childConstraints).height
@@ -102,8 +127,8 @@ internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigat
         val height = constraints.constrainHeight(navigation.height + (plate?.height ?: inset))
         val cornerOverdraw = if (plate != null) {
             val fallback = StripFallbackCornerRadius.toPx()
-            maxOf(view.brinkBottomCornerRadius(RoundedCorner.POSITION_BOTTOM_LEFT, fallback),
-                view.brinkBottomCornerRadius(RoundedCorner.POSITION_BOTTOM_RIGHT, fallback)).roundToInt()
+            maxOf(view.brinkBottomCornerRadius(left = true, fallback = fallback),
+                view.brinkBottomCornerRadius(left = false, fallback = fallback)).roundToInt()
         } else 0
         layout(navigation.width, height) {
             val placement = brinkStripPlacement(plate?.height ?: 0, inset, cornerOverdraw, reveal.value)
@@ -116,7 +141,8 @@ internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigat
 
 @Composable
 internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkViewModel,
-    playColor: Color, artworkUrl: String, fallbackArtworkUrl: String, zoomAnchor: Modifier,
+    glowColor: Color?,
+    playColor: Color, artworkUrl: String, fallbackArtworkUrl: String, modifier: Modifier,
     revealedEpisodeId: String?, onRevealed: (String) -> Unit, onOpen: () -> Unit, onMore: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     var bedtime by rememberSaveable { mutableStateOf(false) }
@@ -129,48 +155,53 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
         state.playbackRequested || state.playing, revealedEpisodeId, onRevealed)
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val plateColor = Color.Black
-    Surface(Modifier.fillMaxWidth().then(zoomAnchor).brinkStripPlateCorners(plateColor),
+    Surface(modifier.fillMaxWidth().brinkStripPlateCorners(plateColor),
         color = plateColor, contentColor = Color.White) {
-        BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
-            val padding = if (maxWidth < 304.dp) BrinkSpacing.space100 else BrinkSpacing.space200
-            val centerTravel = (maxWidth / 2 - padding - 24.dp).coerceAtLeast(0.dp)
-            Row(Modifier.fillMaxWidth()
-                .brinkContextClick(enabled, onMore)
-                .combinedClickable(enabled = enabled, role = Role.Button, onClickLabel = openLabel,
-                    onClick = onOpen, onLongClickLabel = moreLabel, onLongClick = onMore)
-                .semantics { contentDescription = episode.title }
-                .padding(horizontal = padding, vertical = BrinkSpacing.space100),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-                Box(Modifier.size(48.dp).zIndex(1f).then(motion.artworkLayer(centerTravel, direction)),
-                    contentAlignment = Alignment.Center) {
-                    val cover = motion.artwork
-                    val cornerRadius = 12.dp
-                    val sheen = if (motion.showingSheen) motion.sheenLayer(cornerRadius) else Modifier
-                    // Within one episode a chapter image change keeps the last cover up until it loads.
-                    key(cover.episodeId) { Cover(cover.resource, modifier = sheen, size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
-                        fallbackArtworkUrl = cover.fallbackUrl, holdPreviousArtwork = true) }
-                }
-                // Rewind, play and forward follow the timeline, so they keep left-to-right order in Arabic and Hebrew.
-                Box(Modifier.weight(1f).then(motion.controlsLayer()), contentAlignment = Alignment.Center) {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                    BrinkStripTransport(playing = state.playing, buffering = state.buffering,
-                        durationMs = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(episode.durationSeconds),
-                        skipBack = state.skipBackSeconds, skipForward = state.skipForwardSeconds,
-                        secondary = secondary, playColor = playColor,
-                        enabled = enabled && state.connected,
-                        onBack = { feedback(BrinkHaptic.Press); model.skip(-state.skipBackSeconds) },
-                        onPlay = { feedback(BrinkHaptic.Press); model.togglePlayback() },
-                        onForward = { feedback(BrinkHaptic.Press); model.skip(state.skipForwardSeconds) })
+        Box {
+            if (glowColor != null && !bedtime) {
+                BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, glowColor, state.playing && !state.buffering)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+                val padding = if (maxWidth < 304.dp) BrinkSpacing.space100 else BrinkSpacing.space200
+                val centerTravel = (maxWidth / 2 - padding - 24.dp).coerceAtLeast(0.dp)
+                Row(Modifier.fillMaxWidth().queueDropTarget()
+                    .brinkContextClick(enabled, onMore)
+                    .combinedClickable(enabled = enabled, role = Role.Button, onClickLabel = openLabel,
+                        onClick = onOpen, onLongClickLabel = moreLabel, onLongClick = onMore)
+                    .semantics { contentDescription = episode.title }
+                    .padding(horizontal = padding, vertical = BrinkSpacing.space100),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+                    Box(with(motion) { Modifier.size(48.dp).zIndex(1f).artworkLayer(centerTravel, direction) },
+                        contentAlignment = Alignment.Center) {
+                        val cover = motion.artwork
+                        val cornerRadius = 12.dp
+                        val sheen = if (motion.showingSheen) with(motion) { Modifier.sheenLayer(cornerRadius) } else Modifier
+                        // Within one episode a chapter image change keeps the last cover up until it loads.
+                        key(cover.episodeId) { Cover(cover.resource, modifier = sheen, size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
+                            fallbackArtworkUrl = cover.fallbackUrl, holdPreviousArtwork = true) }
                     }
-                }
-                FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); bedtime = true }, enabled = enabled,
-                    modifier = Modifier.size(48.dp).then(motion.controlsLayer()).semantics { stateDescription = timerLabel },
-                    shapes = IconButtonDefaults.shapes(),
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill,
-                        contentColor = secondary.ink)) {
-                    Icon(if (state.sleepTimer.active) Icons.Default.Bedtime else Icons.Default.BedtimeOff,
-                        stringResource(R.string.brink_ui_bedtime_57f8d3), Modifier.size(20.dp))
+                    // Rewind, play and forward follow the timeline, so they keep left-to-right order in Arabic and Hebrew.
+                    Box(with(motion) { Modifier.weight(1f).controlsLayer() }, contentAlignment = Alignment.Center) {
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        BrinkStripTransport(playing = state.playing, buffering = state.buffering,
+                            durationMs = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(episode.durationSeconds),
+                            skipBack = state.skipBackSeconds, skipForward = state.skipForwardSeconds,
+                            secondary = secondary, playColor = playColor,
+                            enabled = enabled && state.connected,
+                            onBack = { feedback(BrinkHaptic.Press); model.skip(-state.skipBackSeconds) },
+                            onPlay = { feedback(BrinkHaptic.Press); model.togglePlayback() },
+                            onForward = { feedback(BrinkHaptic.Press); model.skip(state.skipForwardSeconds) })
+                        }
+                    }
+                    FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); bedtime = true }, enabled = enabled,
+                        modifier = with(motion) { Modifier.size(48.dp).controlsLayer() }.semantics { stateDescription = timerLabel },
+                        shapes = IconButtonDefaults.shapes(),
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill,
+                            contentColor = secondary.ink)) {
+                        Icon(if (state.sleepTimer.active) Icons.Default.Bedtime else Icons.Default.BedtimeOff,
+                            stringResource(R.string.brink_ui_bedtime_57f8d3), Modifier.size(20.dp))
+                    }
                 }
             }
         }
@@ -188,11 +219,8 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
     val skipColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill, contentColor = secondary.ink)
     val playFill = BrinkArtworkTones.actionFill(Color.Black, brinkPlayerTransportFill(playColor))
     val playColors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = brinkPlayerPlayInk(playFill))
-    val playLabel = stringResource(when {
-        buffering -> R.string.brink_strip_loading
-        playing -> R.string.brink_ui_pause_858e4b
-        else -> R.string.brink_ui_play_episode_b717b4
-    })
+    val playLabel = stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_episode_b717b4)
+    val loadingLabel = stringResource(R.string.brink_strip_loading)
     val backLabel = stringResource(R.string.brink_strip_skip_back, skipBack)
     val forwardLabel = stringResource(R.string.brink_strip_skip_forward, skipForward)
     ButtonGroup(modifier = Modifier.widthIn(max = 176.dp).fillMaxWidth(),
@@ -220,7 +248,10 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                 val shapes = IconButtonDefaults.shapes(shape = resting, pressedShape = pressedShape)
                 val widthMotion = if (animateWidths) Modifier.animateWidth(source, compressionLimit = 8.dp) else Modifier
                 val modifier = Modifier.weight(1f).then(widthMotion)
-                    .height(48.dp).semantics { contentDescription = label }
+                    .height(48.dp).semantics {
+                        contentDescription = label
+                        if (playButton && buffering) stateDescription = loadingLabel
+                    }
                 if (playButton) {
                     // The tick is read by the progress indicator's draw/semantics lambdas only, in steps of under a
                     // pixel of the ring (see brinkProgressStep), so its semantics do not change on every tick.
@@ -240,9 +271,10 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                         }
                     }
                 } else {
-                    FilledTonalIconButton(onClick = action, enabled = enabled, modifier = modifier,
+                    var spins by remember { mutableIntStateOf(0) }
+                    FilledTonalIconButton(onClick = { spins++; action() }, enabled = enabled, modifier = modifier,
                         colors = skipColors, shapes = shapes, interactionSource = source) {
-                        BrinkSkipGlyph(seconds, forward, 28.dp)
+                        BrinkSkipGlyph(seconds, forward, 28.dp, spins)
                     }
                 }
             }, menuContent = { menu ->

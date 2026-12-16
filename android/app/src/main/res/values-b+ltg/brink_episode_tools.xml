@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Izvēlētīs transkripcejis fragmentu .</string>
+    <string name="brink_use_passage">Izmontuot atlasi .</string>
+    <string name="brink_passage_missing">Nikaida laika puorroksta pi ituos gruomotzeimis. Atver epizodis transkripceju voi īroksti citatu manuali.</string>
+    <string name="brink_metered_paused">100 doc#1281 Atskaņuošona apturāta iz izmiereitajim datim .</string>
+    <string name="brink_play_linked_clip">Atskaņuot fragmentu · %1$s–%2$s</string>
+</resources>

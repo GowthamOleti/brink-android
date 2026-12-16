@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Inrochtaineacht</string>
+    <string name="brink_a11y_high_contrast">Méadaigh an chodarsnacht</string>
+    <string name="brink_a11y_high_contrast_help">Déan an téacs agus na himill níos soiléire. Úsáid an chodarsnacht is airde le haghaidh tras-scríbhinní.</string>
+    <string name="brink_a11y_bold_text">Téacs trom</string>
+    <string name="brink_a11y_bold_text_help">Úsáid litreacha níos tibhe le haghaidh ceannteideal, lipéad agus téacs.</string>
+    <string name="brink_a11y_manual_transcript">Scrollaigh tras-scríbhinní de láimh</string>
+    <string name="brink_a11y_manual_transcript_help">Coinnigh d’áit agus tú ag éisteacht. Roghnaigh “Lean athsheinm” chun scrollú uathoibríoch a atosú.</string>
+    <string name="brink_a11y_extended_undo">Tuilleadh ama chun cealú</string>
+    <string name="brink_a11y_extended_undo_help">Bíodh “Cealaigh” ar fáil ar feadh 30 soicind ar a laghad.</string>
+    <string name="brink_a11y_system">Socruithe inrochtaineachta Android</string>
+    <string name="brink_a11y_system_help">Athraigh méid an téacs, an formhéadú, léitheoirí scáileáin agus socruithe eile.</string>
+    <string name="brink_a11y_time">%1$s as %2$s</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">শুরুতে</string>
+    <string name="brink_p15_open_brink_to">Brink খুললে দেখান</string>
+    <string name="brink_p15_open_brink_to_help">Brink খোলার সময় প্রথমে কোন পেজ দেখবেন, তা বেছে নিন।</string>
+    <string name="brink_p15_page_inbox">ইনবক্স</string>
+    <string name="brink_p15_page_library">লাইব্রেরি</string>
+    <string name="brink_p15_page_search">অনুসন্ধান</string>
+    <string name="brink_p15_inbox_search">নতুন পর্ব খুঁজুন</string>
+    <string name="brink_p15_inbox_no_matches">কোনো মিল পাওয়া যায়নি</string>
+    <string name="brink_p15_inbox_no_matches_body">অন্য কোনো শিরোনাম, শো বা পর্বের বিবরণের কোনো বাক্যাংশ দিয়ে চেষ্টা করুন।</string>
+    <string name="brink_p15_inbox_caught_up">সব দেখা হয়ে গেছে</string>
+    <string name="brink_p15_inbox_caught_up_body">যে পর্বগুলি আপনি সারিতে যোগ করেন, শেষ করেন বা আর্কাইভ করেন, সেগুলি ইনবক্স থেকে সরে যায়। আপ নেক্সট, শোনার ইতিহাস বা আর্কাইভে দেখুন।</string>
+    <string name="brink_p15_inbox_check_new">নতুন পর্ব আছে কিনা দেখুন</string>
+    <string name="brink_p15_inbox_heading_tip">কোনো শিরোনামে ট্যাপ করে তার পর্বগুলি লুকান বা দেখান।</string>
+    <string name="brink_p15_pill_show_first">সামনে সরান</string>
+    <string name="brink_p15_pill_open_here">ইনবক্স এই ফিল্টারে শুরু করুন</string>
+    <string name="brink_p15_pill_hide">ফিল্টার লুকান</string>
+    <string name="brink_p15_group_collapsed">সংকুচিত</string>
+    <string name="brink_p15_group_expanded">প্রসারিত</string>
+    <string name="brink_p15_group_by_genre">ধরন অনুযায়ী</string>
+    <string name="brink_p15_group_other">অন্যান্য</string>
+    <string name="brink_p15_episodes_per_show">প্রতি শোয়ের পর্ব</string>
+    <string name="brink_p15_home_layout">হোম লেআউট</string>
+    <string name="brink_p15_home_standard">স্ট্যান্ডার্ড</string>
+    <string name="brink_p15_home_simple">সরল</string>
+    <string name="brink_p15_home_standard_help">ক্যারোসেল এবং আপনার বেছে নেওয়া হোম বিভাগ দিয়ে শুরু করুন।</string>
+    <string name="brink_p15_home_simple_help">শোনা চালিয়ে যান এবং আপনার ইনবক্স দিয়ে শুরু করুন।</string>
+    <string name="brink_p15_home_simple_inbox_help">সরাসরি আপনার ইনবক্সে খুলুন।</string>
+    <string name="brink_p15_expected_card">প্রত্যাশিত রিলিজ</string>
+    <string name="brink_p15_expected_card_help">এই কার্ডে দেখা যায় আজ কোন শোগুলির পর্ব আসার কথা। পুরো সময়সূচি ইনবক্স মেনুতে থাকে।</string>
+    <string name="brink_p15_carousel_source">ক্যারোসেলে দেখান</string>
+    <string name="brink_p15_carousel_cards">কার্ড</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%dটি কার্ড</item>
+        <item quantity="other">%dটি কার্ড</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">নতুন পর্ব</string>
+    <string name="brink_p15_carousel_starred">আপনার প্রিয় শো থেকে</string>
+    <string name="brink_p15_carousel_new_help">আপনার অনুসরণ করা শোগুলির সব নতুন পর্ব।</string>
+    <string name="brink_p15_carousel_up_next_help">আপনার সারিতে রাখা পর্বগুলি, চলার ক্রমে।</string>
+    <string name="brink_p15_carousel_starred_help">যে শোগুলি আপনি সবচেয়ে বেশি শোনেন, সেগুলির নতুন পর্ব।</string>
+    <string name="brink_p15_carousel_empty_new">এখন নতুন কিছু নেই</string>
+    <string name="brink_p15_carousel_empty_new_body">কোনো শো অনুসরণ করুন, তার নতুন পর্বগুলি এখানে চালানোর জন্য তৈরি থাকবে।</string>
+    <string name="brink_p15_carousel_empty_up_next">সারিতে এখনও কিছু নেই</string>
+    <string name="brink_p15_carousel_empty_up_next_body">আপনার সারিতে কোনো পর্ব যোগ করুন, সেটি এখানে দেখা যাবে।</string>
+    <string name="brink_p15_carousel_empty_starred">এখনও কোনো প্রিয় নেই</string>
+    <string name="brink_p15_carousel_empty_starred_body">কিছুদিন কোনো শো শুনুন, তারপর তার নতুন পর্বগুলি এই ক্যারোসেলের শুরুতে থাকবে।</string>
+    <string name="brink_p15_carousel_show_new">নতুন পর্ব দেখান</string>
+    <string name="brink_p15_auto_added_up_next">আপ নেক্সটে স্বয়ংক্রিয়ভাবে যোগ হয়েছে</string>
+    <string name="brink_p15_releases_stale">রিলিজের তথ্য পুরনো হতে পারে</string>
+    <string name="brink_p15_releases_stale_body">শেষ আপডেট %1$s।</string>
+    <string name="brink_p15_swipe_left_edge">বাঁদিকে পুরো সোয়াইপ</string>
+    <string name="brink_p15_show_limits">শোয়ের সীমা</string>
+    <string name="brink_p15_show_limits_help">কোনো শোয়ের জন্য দিনে আলাদা পর্বসংখ্যা ঠিক করুন।</string>
+    <string name="brink_p15_search_followed_shows">অনুসরণ করা শো খুঁজুন</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%dটি শোয়ের নিজস্ব সীমা আছে</item>
+        <item quantity="other">%dটি শোয়ের নিজস্ব সীমা আছে</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">পুরো সোয়াইপ করলে সবচেয়ে বাইরের কাজটি হয়। ডানদিকে সোয়াইপ করলে পর্বটি সারিতে যোগ হয়; বাঁদিকে সোয়াইপ করলে সেটি আর্কাইভ হয় বা শোনা হয়েছে হিসেবে চিহ্নিত হয়।</string>
+    <string name="brink_p15_your_schedule">আপনার সময়সূচি</string>
+    <string name="brink_p15_good_morning">সুপ্রভাত</string>
+    <string name="brink_p15_good_afternoon">শুভ অপরাহ্ন</string>
+    <string name="brink_p15_good_evening">শুভ সন্ধ্যা</string>
+    <string name="brink_p15_tomorrow">আগামীকাল</string>
+    <string name="brink_p15_next_hour">পরের এক ঘণ্টা</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">পরের %d ঘণ্টা</item>
+        <item quantity="other">পরের %d ঘণ্টা</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">আজ আপনার %1$dটি পর্ব রিলিজ হচ্ছে — %2$dটি এসে গেছে এবং %3$dটি %4$s-এর মধ্যে আসার কথা।</item>
+        <item quantity="other">আজ আপনার %1$dটি পর্ব রিলিজ হচ্ছে — %2$dটি এসে গেছে এবং %3$dটি %4$s-এর মধ্যে আসার কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">আজ আপনার %1$dটি পর্ব রিলিজ হচ্ছে — %2$dটি এসে গেছে এবং %3$dটি এখনও আসার কথা।</item>
+        <item quantity="other">আজ আপনার %1$dটি পর্ব রিলিজ হচ্ছে — %2$dটি এসে গেছে এবং %3$dটি এখনও আসার কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">আজ আপনার %1$dটি পর্ব আসার কথা — এখনও আসেনি, %2$s-এর মধ্যে আসার কথা।</item>
+        <item quantity="other">আজ আপনার %1$dটি পর্ব আসার কথা — এখনও কোনোটি আসেনি, সবগুলি %2$s-এর মধ্যে আসার কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">আজ আপনার %1$dটি পর্ব আসার কথা — এখনও আসেনি।</item>
+        <item quantity="other">আজ আপনার %1$dটি পর্ব আসার কথা — এখনও কোনোটি আসেনি।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">আজ প্রত্যাশিত আপনার %1$dটি পর্ব এসে গেছে।</item>
+        <item quantity="other">আজ প্রত্যাশিত সব %1$dটি পর্ব এসে গেছে।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">আগামীকাল আপনার %1$dটি পর্ব আসার কথা, %2$s নাগাদ।</item>
+        <item quantity="other">আগামীকাল আপনার %1$dটি পর্ব আসার কথা, %2$s নাগাদ থেকে।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">আগামীকাল আপনার %1$dটি পর্ব আসার কথা।</item>
+        <item quantity="other">আগামীকাল আপনার %1$dটি পর্ব আসার কথা।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s আপনার %1$dটি পর্ব আসার কথা, %3$s নাগাদ।</item>
+        <item quantity="other">%2$s আপনার %1$dটি পর্ব আসার কথা, %3$s নাগাদ থেকে।</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s আপনার %1$dটি পর্ব আসার কথা।</item>
+        <item quantity="other">%2$s আপনার %1$dটি পর্ব আসার কথা।</item>
+    </plurals>
+    <string name="brink_p15_now">এখন · %1$s</string>
+    <string name="brink_p15_delayed">দেরি হচ্ছে</string>
+    <string name="brink_p15_new_daily">প্রতিদিন নতুন পর্ব</string>
+    <string name="brink_p15_usually_drops">সাধারণত %1$s আসে</string>
+    <string name="brink_p15_surprise_drop">হঠাৎ রিলিজ</string>
+    <string name="brink_p15_back_after">%1$s পর ফিরেছে</string>
+    <string name="brink_p15_span_pair">%1$s এবং %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d দিন</item>
+        <item quantity="other">%d দিন</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d মাস</item>
+        <item quantity="other">%d মাস</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d বছর</item>
+        <item quantity="other">%d বছর</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">কিছু আসার কথা নেই</string>
+    <string name="brink_p15_nothing_expected_on">আপনার অনুসরণ করা কোনো শো সাধারণত %1$s আসে না।</string>
+    <string name="brink_p15_cadence_daily">প্রতিদিন</string>
+    <string name="brink_p15_cadence_every">প্রতি %1$s</string>
+    <string name="brink_p15_cadence_weekly">সাপ্তাহিক</string>
+    <string name="brink_p15_cadence_biweekly">প্রতি দুই সপ্তাহে</string>
+    <string name="brink_p15_cadence_monthly">মাসিক</string>
+    <string name="brink_p15_cadence_occasional">মাঝে মাঝে</string>
+    <string name="brink_p15_mark_as_played">শোনা হয়েছে হিসেবে চিহ্নিত করুন</string>
+    <string name="brink_p15_mark_at_the_end">একেবারে শেষে</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d মিনিট বাকি</item>
+        <item quantity="other">%d মিনিট বাকি</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d মিনিট বাকি থাকলে সম্পূর্ণ ধরা হবে, যাতে আউটরোর জন্য পর্ব অসমাপ্ত না থাকে। থামানো কখনও গোনা হয় না। ১০ মিনিটের কম হলে ৯০%% শুনলেই যথেষ্ট।</item>
+        <item quantity="other">%d মিনিট বাকি থাকলে সম্পূর্ণ ধরা হবে, যাতে আউটরোর জন্য পর্ব অসমাপ্ত না থাকে। থামানো কখনও গোনা হয় না। ১০ মিনিটের কম হলে ৯০%% শুনলেই যথেষ্ট।</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">শুধু একেবারে শেষে সম্পূর্ণ ধরা হবে।</string>
+    <string name="brink_p15_rewind_on_resume">আবার চালু করলে পিছিয়ে যান</string>
+    <string name="brink_p15_rewind_on_resume_help">কিছুক্ষণ দূরে থাকার পর একটু অডিও আবার চালান, যাতে প্রসঙ্গ মনে পড়ে।</string>
+    <string name="brink_p15_rewind_amounts_footer">কতটা আবার চলবে, তা নির্ভর করে আপনি কতক্ষণ থামিয়ে রেখেছিলেন তার উপর।</string>
+    <string name="brink_p15_rewind_right_away">সঙ্গে সঙ্গে</string>
+    <string name="brink_p15_rewind_after_30_minutes">৩০ মিনিট পরে</string>
+    <string name="brink_p15_rewind_more_than_a_day">২৪ ঘণ্টার বেশি</string>
+    <string name="brink_p15_rewind_none">কিছু না</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d সেকেন্ড</item>
+        <item quantity="other">%d সেকেন্ড</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-এ নতুন পর্ব শুরু করলে পুরো প্লেয়ার দেখান।</string>
+    <string name="brink_p15_bookmarks">বুকমার্ক</string>
+    <string name="brink_p15_one_tap_bookmark">এক ট্যাপে বুকমার্ক</string>
+    <string name="brink_p15_one_tap_bookmark_help">প্লেয়ারে বুকমার্কে ট্যাপ করলেই সঙ্গে সঙ্গে বুকমার্ক সেভ হবে। নোট যোগ করতে বোতামটি টিপে ধরে রাখুন।</string>
+    <string name="brink_p15_bookmark_chime">বুকমার্কের শব্দ</string>
+    <string name="brink_p15_bookmark_chime_help">বুকমার্ক সেভ হলেই একটি ছোট শব্দ বাজান।</string>
+    <string name="brink_p15_bookmark_saved">বুকমার্ক সেভ হয়েছে</string>
+    <string name="brink_p15_bookmark_with_note">নোটসহ বুকমার্ক যোগ করুন</string>
+    <string name="brink_p15_download_upcoming">আসন্ন পর্ব ডাউনলোড করুন</string>
+    <string name="brink_p15_no_upcoming_downloads">কোনো আসন্ন পর্ব ডাউনলোড করার দরকার নেই।</string>
+    <string name="brink_p15_mark_up_next_played">আপ নেক্সট শোনা হয়েছে হিসেবে চিহ্নিত করুন</string>
+    <string name="brink_p15_mark_up_next_played_title">আপ নেক্সট শোনা হয়েছে হিসেবে চিহ্নিত করবেন?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">অপেক্ষমাণ %dটি পর্ব শোনা হয়েছে হিসেবে চিহ্নিত হবে এবং আপ নেক্সট থেকে সরে যাবে। আপ নেক্সট ইতিহাস থেকে ক্রম ফিরিয়ে আনতে পারবেন।</item>
+        <item quantity="other">অপেক্ষমাণ %dটি পর্ব শোনা হয়েছে হিসেবে চিহ্নিত হবে এবং আপ নেক্সট থেকে সরে যাবে। আপ নেক্সট ইতিহাস থেকে ক্রম ফিরিয়ে আনতে পারবেন।</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">সবগুলি শোনা হয়েছে হিসেবে চিহ্নিত করুন</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s গতিতে</string>
+    <string name="brink_p15_history_search">পর্ব ও শো খুঁজুন</string>
+    <string name="brink_p15_history_all">সব</string>
+    <string name="brink_p15_history_in_progress">চলছে</string>
+    <string name="brink_p15_history_played">শোনা হয়েছে</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">সাজান</string>
+    <string name="brink_p15_history_sort_recent">নতুনগুলি আগে</string>
+    <string name="brink_p15_history_sort_oldest">পুরনোগুলি আগে</string>
+    <string name="brink_p15_history_sort_show">শোয়ের নাম</string>
+    <string name="brink_p15_history_sort_length">পর্বের দৈর্ঘ্য</string>
+    <string name="brink_p15_history_this_week">এই সপ্তাহের আগের দিনগুলি</string>
+    <string name="brink_p15_history_this_month">এই মাস</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% শোনা হয়েছে</string>
+    <string name="brink_p15_history_none_in_progress">কোনো পর্ব চলছে না</string>
+    <string name="brink_p15_history_none_played">কোনো শোনা পর্ব নেই</string>
+    <string name="brink_p15_history_show_all">সব দেখান</string>
+    <string name="brink_p15_history_remove_selected">ইতিহাস থেকে সরান</string>
+    <string name="brink_p15_history_remove_detail">সেভ করা জায়গা, শোনার চিহ্ন এবং শোনার পরিসংখ্যান থেকে যাবে।</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%dটি পর্ব ইতিহাস থেকে সরাবেন?</item>
+        <item quantity="other">%dটি পর্ব ইতিহাস থেকে সরাবেন?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%dটি পর্ব সরান</item>
+        <item quantity="other">%dটি পর্ব সরান</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">সাম্প্রতিক কার্যকলাপ</string>
+    <string name="brink_p15_stats_share">পরিসংখ্যান শেয়ার করুন</string>
+    <string name="brink_p15_privacy_permissions">Android সেটিংসে Brink-এর অনুমতি</string>
+    <string name="brink_p15_privacy_permissions_detail">বিজ্ঞপ্তি, স্টোরেজ এবং অন্যান্য অ্যাক্সেস</string>
+    <string name="brink_p15_privacy_how_title">Brink কীভাবে ডেটা পরিচালনা করে</string>
+    <string name="brink_p15_privacy_no_tracking">অন্য অ্যাপ জুড়ে কোনো ট্র্যাকিং নেই</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink অন্য কোম্পানির অ্যাপ বা ওয়েবসাইটে আপনাকে ট্র্যাক করে না।</string>
+</resources>

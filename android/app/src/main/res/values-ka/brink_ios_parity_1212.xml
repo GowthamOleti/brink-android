@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">„შემდეგის ყოველთვის არევა“ ჩართულია. შემდეგი ეპიზოდი შემთხვევით შეირჩევა.</string>
+    <string name="brink_p12_after_up_next_list">„შემდეგის“ შემდეგ: გაგრძელდება თქვენ მიერ დაწყებული სია</string>
+    <string name="brink_p12_after_up_next_show">„შემდეგის“ შემდეგ: ამ გადაცემიდან ავტომატური დაკვრა, თუ ხელმისაწვდომია</string>
+    <string name="brink_p12_after_up_next_stops">„შემდეგის“ შემდეგ: დაკვრა ჩერდება</string>
+    <string name="brink_p12_up_next_settings">„შემდეგის“ პარამეტრები</string>
+    <string name="brink_p12_shuffle_order_once">რიგის ერთხელ არევა</string>
+    <string name="brink_p12_auto_added">ავტომატურად დამატებული</string>
+    <string name="brink_p12_manually_queued">ხელით დამატებული რიგში</string>
+    <string name="brink_p12_not_downloaded">ჩამოტვირთული არ არის</string>
+    <string name="brink_p12_playlist_save_limit">შეინახეთ პლეილისტში 1000-მდე ეპიზოდი.</string>
+    <string name="brink_p12_unliked">მოწონება გაუქმდა</string>
+    <string name="brink_p12_manage_playlists">პლეილისტების მართვა</string>
+    <string name="brink_p12_manage_playlists_hint">შეეხეთ პლეილისტს ამ ეპიზოდის დასამატებლად. შეეხეთ მონიშნულ პლეილისტს მის წასაშლელად.</string>
+    <string name="brink_p12_removed_from_playlist">წაიშალა: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">ცვლილებები არ შეინახა. შეამოწმეთ, რომ ეპიზოდი ხელმისაწვდომია და პლეილისტში ადგილია.</string>
+    <string name="brink_p12_playlist_play_title">როგორ დაიკრას ეს პლეილისტი?</string>
+    <string name="brink_p12_playlist_play_body">„შემდეგად დაკვრა“ და „ბოლოს დაკვრა“ ამატებს მხოლოდ გამოტოვებულ ეპიზოდებს და ინარჩუნებს მიმდინარე რიგს. ჩანაცვლება დაკვრას ახლავე იწყებს და შლის: %1$s. თქვენი წინა რიგი ინახება „შემდეგის“ ისტორიაში.</string>
+    <string name="brink_p12_replace_and_play">„შემდეგის“ ჩანაცვლება და დაკვრა</string>
+    <string name="brink_p12_playlist_type">პლეილისტის ტიპი</string>
+    <string name="brink_p12_playlist_type_manual">ხელით</string>
+    <string name="brink_p12_playlist_type_smart">ჭკვიანი</string>
+    <string name="brink_p12_smart_rule_guide">აირჩიეთ წესი შესაბამისი ეპიზოდების ავტომატურად დასამატებლად.</string>
+    <string name="brink_p12_smart_footer">შესაბამისი ეპიზოდები ავტომატურად გამოჩნდება.</string>
+    <string name="brink_p12_manual_footer">აირჩიეთ ეპიზოდები თავად ნებისმიერი ეპიზოდის მენიუდან.</string>
+    <string name="brink_p12_create_smart_playlist">ჭკვიანი პლეილისტის შექმნა</string>
+    <string name="brink_p12_filters_daily_limit">ფილტრები და დღიური ლიმიტი</string>
+    <string name="brink_p12_custom_filters_daily_limit">მორგებული ფილტრები და დღიური ლიმიტი</string>
+    <string name="brink_p12_auto_add_front">ახალი ეპიზოდები „შემდეგის“ დასაწყისში ემატება.</string>
+    <string name="brink_p12_auto_add_end">ახალი ეპიზოდები „შემდეგის“ ბოლოს ემატება.</string>
+    <string name="brink_p12_auto_add_starts_newest">ჩართვისას იწყება უახლესი ხელმისაწვდომი ეპიზოდით, შემდეგ კი ემატება მომავალი გამოშვებები.</string>
+    <string name="brink_p12_episode_filters">ეპიზოდის ფილტრები</string>
+    <string name="brink_p12_any_length">ნებისმიერი ხანგრძლივობა</string>
+    <string name="brink_p12_unknown_length_passes">უცნობი ხანგრძლივობის ეპიზოდები გადის ხანგრძლივობის ფილტრებს.</string>
+    <string name="brink_p12_minimum_length">მინიმალური ხანგრძლივობა</string>
+    <string name="brink_p12_maximum_length">მაქსიმალური ხანგრძლივობა</string>
+    <string name="brink_p12_episode_title">ეპიზოდის სათაური</string>
+    <string name="brink_p12_title_includes">სათაური შეიცავს</string>
+    <string name="brink_p12_title_excludes">სათაური არ შეიცავს</string>
+    <string name="brink_p12_any_of_these_words">ამ სიტყვებიდან ნებისმიერი</string>
+    <string name="brink_p12_none_of_these_words">ამ სიტყვებიდან არცერთი</string>
+    <string name="brink_p12_daily_queue_limit">რიგის დღიური ლიმიტი</string>
+    <string name="brink_p12_daily_limit_footer">ითვლის ამ გადაცემიდან ამ მოწყობილობაზე ავტომატურ დამატებებს. ეპიზოდის დაკვრა ან წაშლა ადგილს არ ათავისუფლებს. ნულდება შუაღამისას.</string>
+    <string name="brink_p12_filters_future_only">ცვლილებები ვრცელდება მომავალ გამოშვებებზე. უკვე გამოტოვებული ეპიზოდები ხელახლა არ დაემატება.</string>
+    <string name="brink_p12_reset_filters">ფილტრების ჩამოყრა</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d წთ</item>
+        <item quantity="other">%d წთ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">დღეში %d</item>
+        <item quantity="other">დღეში %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ავტომატურად ჩამოტვირთული</string>
+    <string name="brink_p12_download_settings">ჩამოტვირთვის პარამეტრები</string>
+    <string name="brink_p12_library_search_catalog">მოძებნეთ პოდკასტების კატალოგში იგივე სიტყვებით.</string>
+    <string name="brink_p12_search_all_podcasts">ყველა პოდკასტში ძებნა</string>
+    <string name="brink_p12_search_your_library">თქვენს ბიბლიოთეკაში ძებნა</string>
+    <string name="brink_p12_following_status">მიჰყვებით. %1$s</string>
+    <string name="brink_p12_alerts_on">ახალი ეპიზოდების შეტყობინებები ჩართულია.</string>
+    <string name="brink_p12_alerts_off">ახალი ეპიზოდების შეტყობინებები გამორთულია.</string>
+    <string name="brink_p12_alerts_allow">დაუშვით შეტყობინებები, რომ მიიღოთ ცნობები ახალი ეპიზოდების შესახებ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">ძილის ტაიმერი დაყენდა %d წუთზე</item>
+        <item quantity="other">ძილის ტაიმერი დაყენდა %d წუთზე</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">ძილის ტაიმერი დაყენდა ამ ეპიზოდის ბოლოსთვის</item>
+        <item quantity="other">ძილის ტაიმერი დაყენდა %d ეპიზოდის ბოლოსთვის</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">ძილის ტაიმერი დაყენდა ამ თავის ბოლოსთვის</item>
+        <item quantity="other">ძილის ტაიმერი დაყენდა %d თავის ბოლოსთვის</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">ძილის ტაიმერი გახანგრძლივდა %d წუთით</item>
+        <item quantity="other">ძილის ტაიმერი გახანგრძლივდა %d წუთით</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ძილის ტაიმერი გამორთულია</string>
+    <string name="brink_p12_now_playing_label">ახლა უკრავს: %1$s, გადაცემიდან %2$s</string>
+    <string name="brink_p12_open_full_player">სრული დამკვრელის გახსნა</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">გადატანილია პოზიციაზე %1$d / %2$d</item>
+        <item quantity="other">გადატანილია პოზიციაზე %1$d / %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube-იდან</string>
+    <string name="brink_podcast_settings_queue_limit">მაქსიმალური ეპიზოდები „შემდეგში“</string>
+    <string name="brink_podcast_settings_archive_help">„არააქტიურების დაარქივება“ ითვლის დროს ეპიზოდის ბოლო დაკვრის, ჩამოტვირთვის ან სკანირების შემდეგ. „უახლესების შენახვა“ აარქივებს ამ რაოდენობაზე ძველ ეპიზოდებს და ინარჩუნებს მიმდინარე ეპიზოდს, „შემდეგს“ და სანიშნეებს.</string>
+    <string name="brink_p12_sleep_set_this_episode">ძილის ტაიმერი დაყენდა ამ ეპიზოდის ბოლოსთვის</string>
+    <string name="brink_p12_sleep_set_this_chapter">ძილის ტაიმერი დაყენდა ამ თავის ბოლოსთვის</string>
+</resources>

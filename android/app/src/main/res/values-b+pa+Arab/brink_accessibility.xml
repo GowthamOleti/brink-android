@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">رسائی</string>
+    <string name="brink_a11y_high_contrast">برعکس ودھاؤ</string>
+    <string name="brink_a11y_high_contrast_help">متن تے سرحداں نو واضح کرو۔ نقلاں لئی زیادہ توں زیادہ برعکس استعمال کرو۔</string>
+    <string name="brink_a11y_bold_text">موٹے اکھر</string>
+    <string name="brink_a11y_bold_text_help">سرخیاں، لیبلاں تے متن لئی موٹے اکھراں دا استعمال کرو۔</string>
+    <string name="brink_a11y_manual_transcript">نقلاں نو دستی طور تے طومار کرو</string>
+    <string name="brink_a11y_manual_transcript_help">آپے سکرول کرن لئی «پلے بیک دی پیروی کرو» چنو۔</string>
+    <string name="brink_a11y_extended_undo">کالعدم کرن لئی ہور ویلا</string>
+    <string name="brink_a11y_extended_undo_help">«کالعدم کرو» گھٹ توں گھٹ 30 سیکنڈ لئی وکھاؤ۔</string>
+    <string name="brink_a11y_system">Android · رسائی · ترتیبات</string>
+    <string name="brink_a11y_system_help">متن دا سائز، میگنیفیکیشن، سکرین ریڈرز تے دوجیاں ترتیبات نو ایڈجسٹ کرو۔</string>
+    <string name="brink_a11y_time">%2$s وچوں %1$s</string>
+</resources>

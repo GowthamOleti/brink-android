@@ -11,9 +11,7 @@ internal class BrinkBookmarksStore(context: Context) {
     fun revision(): Long = prefs.getLong("bookmarksRevision", 0)
     fun snapshot(): List<Bookmark> {
         val rows = JSONArray(prefs.getString("bookmarks", "[]"))
-        return List(rows.length()) { index -> rows.getJSONObject(index).let {
-            Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"), it.optString("excerpt"))
-        } }
+        return List(rows.length()) { index -> Bookmark.fromJson(rows.getJSONObject(index)) }
     }
     fun containsMoment(bookmark: Bookmark): Boolean =
         android.util.JsonReader(prefs.getString("bookmarks", "[]").orEmpty().reader()).use { reader ->
@@ -34,17 +32,35 @@ internal class BrinkBookmarksStore(context: Context) {
         }
 
     fun add(bookmark: Bookmark): Boolean = BrinkStorage.transaction(app) {
-        require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
+        require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000 &&
+            bookmark.title.length <= Bookmark.TITLE_MAX)
         val rows = snapshot()
         if (rows.any { it.matchesCapture(bookmark) }) return@transaction false
-        save(rows + bookmark)
+        save(rows + bookmark.copy(createdAt = bookmark.createdAt.takeIf { it > 0 } ?: System.currentTimeMillis()))
         true
     }
-    fun edit(original: Bookmark, note: String, excerpt: String = original.excerpt) = BrinkStorage.transaction(app) {
-        require(note.length <= 20_000 && excerpt.length <= 20_000)
+    fun edit(original: Bookmark, note: String, excerpt: String = original.excerpt, title: String = original.title) = BrinkStorage.transaction(app) {
+        require(note.length <= 20_000 && excerpt.length <= 20_000 && title.length <= Bookmark.TITLE_MAX)
         val rows = snapshot()
-        val at = rows.indexOf(original)
-        if (at >= 0) save(rows.toMutableList().apply { set(at, original.copy(note = note.trim(), excerpt = excerpt.trim())) })
+        val at = rows.indexOfFirst { it.sameRow(original) }
+        if (at >= 0) save(rows.toMutableList().apply { set(at, rows[at].copy(note = note.trim(), excerpt = excerpt.trim(), title = title.trim())) })
+    }
+    /** Applies a Smart Bookmark title only while the row still has no title, so a rename made meanwhile wins. */
+    fun suggestTitle(episodeId: String, positionMs: Long, title: String): Boolean = BrinkStorage.transaction(app) {
+        val clean = title.trim().take(Bookmark.TITLE_MAX)
+        val rows = snapshot()
+        val at = rows.indexOfFirst { it.episodeId == episodeId && it.positionMs == positionMs }
+        if (clean.isEmpty() || at < 0 || rows[at].title.isNotEmpty()) false
+        else { save(rows.toMutableList().apply { set(at, rows[at].copy(title = clean)) }); true }
+    }
+    fun removeAll(originals: Collection<Bookmark>) = BrinkStorage.transaction(app) {
+        val doomed = originals.mapTo(HashSet()) { it.episodeId to it.positionMs }
+        val rows = snapshot()
+        val kept = rows.filterNot { (it.episodeId to it.positionMs) in doomed }
+        if (kept.size != rows.size) {
+            rows.forEach { if ((it.episodeId to it.positionMs) in doomed) clearFolderIfRemoved(it, kept) }
+            save(kept)
+        }
     }
     /** Bookmarks on episodes that no longer exist (deleted imported files). */
     fun removeEpisodes(ids: Set<String>) = BrinkStorage.transaction(app) {
@@ -58,10 +74,10 @@ internal class BrinkBookmarksStore(context: Context) {
     }
     fun remove(original: Bookmark) = BrinkStorage.transaction(app) {
         val rows = snapshot()
-        val at = rows.indexOf(original)
+        val at = rows.indexOfFirst { it.sameRow(original) }
         if (at >= 0) {
             val kept = rows.toMutableList().apply { removeAt(at) }
-            clearFolderIfRemoved(original, kept)
+            clearFolderIfRemoved(rows[at], kept)
             save(kept)
         }
     }
@@ -69,6 +85,8 @@ internal class BrinkBookmarksStore(context: Context) {
         require(bookmark.positionMs in 0..31_536_000_000L && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
         val old = snapshot()
         val index = old.indexOfFirst { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs }
+        // A linked copy from an older build carries no creation time; keep this phone's.
+        val bookmark = if (index >= 0 && bookmark.createdAt <= 0) bookmark.copy(createdAt = old[index].createdAt) else bookmark
         if (present && index < 0) save(old + bookmark)
         else if (index >= 0 && (!present || old[index] != bookmark)) {
             val updated = old.toMutableList().apply { if (present) set(index, bookmark) else removeAt(index) }
@@ -95,11 +113,17 @@ internal class BrinkBookmarksStore(context: Context) {
     }
 
     private fun save(rows: List<Bookmark>) {
-        val json = JSONArray().apply { rows.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)
-            .apply { if (it.excerpt.isNotEmpty()) put("excerpt", it.excerpt) }) } }
-        check(prefs.edit().putString("bookmarks", json.toString()).putLong("bookmarksRevision", revision() + 1).commit())
+        val json = JSONArray().apply { rows.forEach { put(it.toJson()) } }
+        check(prefs.commitChanges { putString("bookmarks", json.toString()).putLong("bookmarksRevision", revision() + 1) })
     }
 }
+
+/**
+ * The row a UI or headphone target names. A target without a creation time (captured before the store stamped it, or
+ * from an older build) still matches its stamped row; every other field must agree, so a stale note never overwrites.
+ */
+internal fun Bookmark.sameRow(target: Bookmark): Boolean =
+    this == target || (target.createdAt <= 0 && copy(createdAt = 0) == target)
 
 internal fun Bookmark.matchesCapture(capture: Bookmark): Boolean =
     episodeId == capture.episodeId && kotlin.math.abs(positionMs - capture.positionMs) < 1000

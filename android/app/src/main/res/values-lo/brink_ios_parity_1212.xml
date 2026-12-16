@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ສຸ່ມຕໍ່ໄປສະເໝີເປີດຢູ່. ຕອນຕໍ່ໄປຈະຖືກເລືອກແບບສຸ່ມ.</string>
+    <string name="brink_p12_after_up_next_list">ຫຼັງຈາກຕໍ່ໄປ: ສືບຕໍ່ລາຍການທີ່ທ່ານເລີ່ມໄວ້</string>
+    <string name="brink_p12_after_up_next_show">ຫຼັງຈາກຕໍ່ໄປ: ຫຼິ້ນອັດຕະໂນມັດຈາກລາຍການນີ້ຖ້າມີ</string>
+    <string name="brink_p12_after_up_next_stops">ຫຼັງຈາກຕໍ່ໄປ: ຢຸດການຫຼິ້ນ</string>
+    <string name="brink_p12_up_next_settings">ການຕັ້ງຄ່າຕໍ່ໄປ</string>
+    <string name="brink_p12_shuffle_order_once">ສັບລຳດັບໜຶ່ງຄັ້ງ</string>
+    <string name="brink_p12_auto_added">ເພີ່ມອັດຕະໂນມັດ</string>
+    <string name="brink_p12_manually_queued">ເພີ່ມດ້ວຍຕົນເອງ</string>
+    <string name="brink_p12_not_downloaded">ຍັງບໍ່ໄດ້ດາວໂຫຼດ</string>
+    <string name="brink_p12_playlist_save_limit">ບັນທຶກໄດ້ສູງສຸດ 1,000 ຕອນໃນລາຍການຫຼິ້ນໜຶ່ງ.</string>
+    <string name="brink_p12_unliked">ເລີກມັກແລ້ວ</string>
+    <string name="brink_p12_manage_playlists">ຈັດການລາຍການຫຼິ້ນ</string>
+    <string name="brink_p12_manage_playlists_hint">ແຕະລາຍການຫຼິ້ນເພື່ອເພີ່ມຕອນນີ້. ແຕະລາຍການຫຼິ້ນທີ່ໝາຍໄວ້ເພື່ອລຶບອອກ.</string>
+    <string name="brink_p12_removed_from_playlist">ລຶບອອກຈາກ %1$s ແລ້ວ</string>
+    <string name="brink_p12_playlist_no_changes">ບໍ່ໄດ້ບັນທຶກການປ່ຽນແປງ. ກວດເບິ່ງວ່າຕອນນີ້ມີຢູ່ ແລະ ລາຍການຫຼິ້ນຍັງມີບ່ອນຫວ່າງ.</string>
+    <string name="brink_p12_playlist_play_title">ຈະໃຫ້ລາຍການຫຼິ້ນນີ້ຫຼິ້ນແນວໃດ?</string>
+    <string name="brink_p12_playlist_play_body">ຫຼິ້ນຕໍ່ໄປ ແລະ ຫຼິ້ນສຸດທ້າຍ ຈະເພີ່ມສະເພາະຕອນທີ່ຍັງບໍ່ມີ ແລະ ຮັກສາຄິວປັດຈຸບັນໄວ້. ການແທນທີ່ຈະເລີ່ມຫຼິ້ນທັນທີ ແລະ ລຶບ %1$s ອອກ. ຄິວກ່ອນໜ້າຈະຖືກບັນທຶກໄວ້ໃນປະຫວັດຕໍ່ໄປ.</string>
+    <string name="brink_p12_replace_and_play">ແທນທີ່ຕໍ່ໄປ ແລະ ຫຼິ້ນ</string>
+    <string name="brink_p12_playlist_type">ປະເພດລາຍການຫຼິ້ນ</string>
+    <string name="brink_p12_playlist_type_manual">ດ້ວຍຕົນເອງ</string>
+    <string name="brink_p12_playlist_type_smart">ອັດສະລິຍະ</string>
+    <string name="brink_p12_smart_rule_guide">ເລືອກກົດເພື່ອເພີ່ມຕອນທີ່ກົງກັນໂດຍອັດຕະໂນມັດ.</string>
+    <string name="brink_p12_smart_footer">ຕອນທີ່ກົງກັນຈະປາກົດໂດຍອັດຕະໂນມັດ.</string>
+    <string name="brink_p12_manual_footer">ເລືອກຕອນດ້ວຍຕົນເອງຈາກເມນູຂອງຕອນໃດກໍໄດ້.</string>
+    <string name="brink_p12_create_smart_playlist">ສ້າງລາຍການຫຼິ້ນອັດສະລິຍະ</string>
+    <string name="brink_p12_filters_daily_limit">ຕົວກອງ ແລະ ຂີດຈຳກັດລາຍວັນ</string>
+    <string name="brink_p12_custom_filters_daily_limit">ຕົວກອງກຳນົດເອງ ແລະ ຂີດຈຳກັດລາຍວັນ</string>
+    <string name="brink_p12_auto_add_front">ຕອນໃໝ່ຈະໄປຢູ່ຕົ້ນຕໍ່ໄປ.</string>
+    <string name="brink_p12_auto_add_end">ຕອນໃໝ່ຈະໄປຢູ່ທ້າຍຕໍ່ໄປ.</string>
+    <string name="brink_p12_auto_add_starts_newest">ເມື່ອເປີດ, ຈະເລີ່ມຈາກຕອນລ່າສຸດທີ່ມີ, ແລ້ວເພີ່ມຕອນທີ່ອອກໃນອະນາຄົດ.</string>
+    <string name="brink_p12_episode_filters">ຕົວກອງຕອນ</string>
+    <string name="brink_p12_any_length">ຄວາມຍາວໃດກໍໄດ້</string>
+    <string name="brink_p12_unknown_length_passes">ຕອນທີ່ບໍ່ຮູ້ຄວາມຍາວຈະຜ່ານຕົວກອງຄວາມຍາວ.</string>
+    <string name="brink_p12_minimum_length">ຄວາມຍາວຕ່ຳສຸດ</string>
+    <string name="brink_p12_maximum_length">ຄວາມຍາວສູງສຸດ</string>
+    <string name="brink_p12_episode_title">ຊື່ຕອນ</string>
+    <string name="brink_p12_title_includes">ຊື່ມີຄຳວ່າ</string>
+    <string name="brink_p12_title_excludes">ຊື່ບໍ່ມີຄຳວ່າ</string>
+    <string name="brink_p12_any_of_these_words">ຄຳໃດໜຶ່ງໃນນີ້</string>
+    <string name="brink_p12_none_of_these_words">ບໍ່ມີຄຳໃດໃນນີ້</string>
+    <string name="brink_p12_daily_queue_limit">ຂີດຈຳກັດຄິວລາຍວັນ</string>
+    <string name="brink_p12_daily_limit_footer">ນັບການເພີ່ມອັດຕະໂນມັດຈາກລາຍການນີ້ໃນອຸປະກອນນີ້. ການຫຼິ້ນ ຫຼື ລຶບຕອນອອກບໍ່ໄດ້ຄືນໂຄຕາ. ຣີເຊັດຕອນທ່ຽງຄືນ.</string>
+    <string name="brink_p12_filters_future_only">ການປ່ຽນແປງມີຜົນກັບຕອນທີ່ອອກໃນອະນາຄົດ. ຕອນທີ່ຂ້າມໄປແລ້ວຈະບໍ່ຖືກເພີ່ມອີກ.</string>
+    <string name="brink_p12_reset_filters">ຣີເຊັດຕົວກອງ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d ນາທີ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">ມື້ລະ %d ຕອນ</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ດາວໂຫຼດອັດຕະໂນມັດແລ້ວ</string>
+    <string name="brink_p12_download_settings">ການຕັ້ງຄ່າການດາວໂຫຼດ</string>
+    <string name="brink_p12_library_search_catalog">ຊອກຫາໃນແຄັດຕາລັອກພອດແຄສດ້ວຍຄຳດຽວກັນ.</string>
+    <string name="brink_p12_search_all_podcasts">ຊອກຫາພອດແຄສທັງໝົດ</string>
+    <string name="brink_p12_search_your_library">ຊອກຫາໃນຄັງຂອງທ່ານ</string>
+    <string name="brink_p12_following_status">ກຳລັງຕິດຕາມ. %1$s</string>
+    <string name="brink_p12_alerts_on">ການແຈ້ງເຕືອນຕອນໃໝ່ເປີດຢູ່.</string>
+    <string name="brink_p12_alerts_off">ການແຈ້ງເຕືອນຕອນໃໝ່ປິດຢູ່.</string>
+    <string name="brink_p12_alerts_allow">ອະນຸຍາດການແຈ້ງເຕືອນເພື່ອຮັບການແຈ້ງເຕືອນຕອນໃໝ່.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">ຕັ້ງໂມງປິດໄວ້ %d ນາທີແລ້ວ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">ຕັ້ງໂມງປິດໄວ້ເມື່ອຈົບ %d ຕອນແລ້ວ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">ຕັ້ງໂມງປິດໄວ້ເມື່ອຈົບ %d ບົດແລ້ວ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">ຂະຫຍາຍໂມງປິດອີກ %d ນາທີແລ້ວ</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ປິດໂມງປິດແລ້ວ</string>
+    <string name="brink_p12_now_playing_label">ກຳລັງຫຼິ້ນ: %1$s, ຈາກ %2$s</string>
+    <string name="brink_p12_open_full_player">ເປີດເຄື່ອງຫຼິ້ນແບບເຕັມ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">ຍ້າຍໄປຕຳແໜ່ງທີ %1$d ຈາກ %2$d ແລ້ວ</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">ຈາກ YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">ຈຳນວນຕອນສູງສຸດໃນຕໍ່ໄປ</string>
+    <string name="brink_podcast_settings_archive_help">ຈັດເກັບເມື່ອບໍ່ເຄື່ອນໄຫວ ນັບເວລານັບຕັ້ງແຕ່ຕອນຖືກຫຼິ້ນ, ດາວໂຫຼດ ຫຼື ສະແກນຄັ້ງລ່າສຸດ. ເກັບລ່າສຸດ ຈະຈັດເກັບຕອນເກົ່າທີ່ເກີນຈຳນວນນັ້ນ ໂດຍຍັງເກັບຕອນປັດຈຸບັນ, ຕໍ່ໄປ ແລະ ບຸກມາກໄວ້.</string>
+    <string name="brink_p12_sleep_set_this_episode">ຕັ້ງໂມງປິດໄວ້ເມື່ອຈົບ 1 ຕອນແລ້ວ</string>
+    <string name="brink_p12_sleep_set_this_chapter">ຕັ້ງໂມງປິດໄວ້ເມື່ອຈົບ 1 ບົດແລ້ວ</string>
+</resources>

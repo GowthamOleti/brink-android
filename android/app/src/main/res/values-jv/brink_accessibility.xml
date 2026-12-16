@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Aksesibilitas</string>
+    <string name="brink_a11y_high_contrast">Tambah kontras</string>
+    <string name="brink_a11y_high_contrast_help">Nggawe teks lan wates luwih cetha. Gunakake kontras maksimal kanggo transkrip.</string>
+    <string name="brink_a11y_bold_text">Teks gedhe</string>
+    <string name="brink_a11y_bold_text_help">Gunakake huruf sing luwih kenthel kanggo judhul, label lan teks.</string>
+    <string name="brink_a11y_manual_transcript">Gulung transkrip kanthi manual</string>
+    <string name="brink_a11y_manual_transcript_help">Tetep ing panggonan nalika ngrungokake. Pilih Tindakake puter maneh kanggo nggulung maneh kanthi otomatis.</string>
+    <string name="brink_a11y_extended_undo">Luwih akeh wektu kanggo mbatalake</string>
+    <string name="brink_a11y_extended_undo_help">Tahan opsi nganti minimal 30 detik.</string>
+    <string name="brink_a11y_system">Pengaturan aksesibilitas Android</string>
+    <string name="brink_a11y_system_help">Setel ukuran teks, perbesaran, layar maca lan setelan liyane.</string>
+    <string name="brink_a11y_time">%1$s saka %2$s</string>
+</resources>

@@ -18,6 +18,7 @@ class BrinkDesktopShortcutsTest {
         assertEquals(BrinkDesktopCommand.UpNext, command(KEYCODE_2))
         assertEquals(BrinkDesktopCommand.Library, command(KEYCODE_3))
         assertEquals(BrinkDesktopCommand.Search, command(KEYCODE_4))
+        assertEquals(BrinkDesktopCommand.Playlists, command(KEYCODE_5))
         assertEquals(BrinkDesktopCommand.FocusSearch, command(KEYCODE_K))
         assertNull(command(KEYCODE_K, 0))
         assertNull(command(KEYCODE_K, META_CTRL_ON or META_SHIFT_ON))

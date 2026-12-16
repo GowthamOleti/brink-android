@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Seaguhit álo Boahtte lea doaimmas. Boahtte oassi válljejuvvo sávkkuid mielde.</string>
+    <string name="brink_p12_after_up_next_list">Boahtte maŋŋá: joatkke listtu maid álggahit</string>
+    <string name="brink_p12_after_up_next_show">Boahtte maŋŋá: čuojat automáhtalaččat dán podkásttas jus vejolaš</string>
+    <string name="brink_p12_after_up_next_stops">Boahtte maŋŋá: čuojaheapmi bissána</string>
+    <string name="brink_p12_up_next_settings">Boahtte-ásahusat</string>
+    <string name="brink_p12_shuffle_order_once">Seaguhit ortnega oktii</string>
+    <string name="brink_p12_auto_added">Lasihuvvon automáhtalaččat</string>
+    <string name="brink_p12_manually_queued">Lasihuvvon jorrui ieš</string>
+    <string name="brink_p12_not_downloaded">Ii laddejuvvon</string>
+    <string name="brink_p12_playlist_save_limit">Vurke gitta 1 000 oasi čuojahuslistui.</string>
+    <string name="brink_p12_unliked">Liikon sihkkojuvvon</string>
+    <string name="brink_p12_manage_playlists">Hálddaš čuojahanlisttuid</string>
+    <string name="brink_p12_manage_playlists_hint">Deaddil čuojahuslistu lasihit dán oasi. Deaddil merkejuvvon čuojahuslistu váldit dan eret.</string>
+    <string name="brink_p12_removed_from_playlist">Váldon eret listtus %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Rievdadusat eai vurkejuvvon. Dárkkis ahte oassi lea olámuttus ja ahte čuojahuslisttus lea sadji.</string>
+    <string name="brink_p12_playlist_play_title">Mo dát čuojahuslistu galgá čuojahuvvot?</string>
+    <string name="brink_p12_playlist_play_body">Čuojat čuovvovažžan ja Čuojat maŋimužžan lasihit dušše váilevaš osiid ja doalahit du dálá jorgu. Buhttemiin čuojaheapmi álgá dál ja %1$s váldojuvvo eret. Du ovddit jorgu vurkejuvvo Boahtte-historjái.</string>
+    <string name="brink_p12_replace_and_play">Buhte Boahtte ja čuojat</string>
+    <string name="brink_p12_playlist_type">Čuojahuslisttu šládja</string>
+    <string name="brink_p12_playlist_type_manual">Manuálalaš</string>
+    <string name="brink_p12_playlist_type_smart">Čeahppi</string>
+    <string name="brink_p12_smart_rule_guide">Vállje njuolggadusa lasihit heivvolaš osiid automáhtalaččat.</string>
+    <string name="brink_p12_smart_footer">Heivvolaš oasit ihtet automáhtalaččat.</string>
+    <string name="brink_p12_manual_footer">Vállje osiid ieš man beare oasi fállus.</string>
+    <string name="brink_p12_create_smart_playlist">Ráhkat čeahpes čuojahuslisttu</string>
+    <string name="brink_p12_filters_daily_limit">Filtarat ja beaivváš ráddji</string>
+    <string name="brink_p12_custom_filters_daily_limit">Iežat filtarat ja beaivváš ráddji</string>
+    <string name="brink_p12_auto_add_front">Ođđa oasit bidjojuvvojit Boahtte álgui.</string>
+    <string name="brink_p12_auto_add_end">Ođđa oasit bidjojuvvojit Boahtte loahppii.</string>
+    <string name="brink_p12_auto_add_starts_newest">Go dán álggahat, álggahuvvo ođđaseamos olámuttos oassi, ja dasto lasihuvvojit boahtte almmustahttimat.</string>
+    <string name="brink_p12_episode_filters">Oassefiltarat</string>
+    <string name="brink_p12_any_length">Makkár beare guhkkodat</string>
+    <string name="brink_p12_unknown_length_passes">Oasit main lea amas guhkkodat mannet guhkkodatfiltariid čađa.</string>
+    <string name="brink_p12_minimum_length">Unnimus guhkkodat</string>
+    <string name="brink_p12_maximum_length">Eanemus guhkkodat</string>
+    <string name="brink_p12_episode_title">Oasi namma</string>
+    <string name="brink_p12_title_includes">Namma sisttisdoallá</string>
+    <string name="brink_p12_title_excludes">Namma ii sisttisdoala</string>
+    <string name="brink_p12_any_of_these_words">Okta dáin sániin</string>
+    <string name="brink_p12_none_of_these_words">Ii oktage dáin sániin</string>
+    <string name="brink_p12_daily_queue_limit">Jorgu beaivváš ráddji</string>
+    <string name="brink_p12_daily_limit_footer">Lohká dán podkástta automáhtalaš lasiheamit dán ovttadagas. Oasi čuojaheapmi dahje eret váldin ii luoitte saji. Nullejuvvo gaskaija.</string>
+    <string name="brink_p12_filters_future_only">Rievdadusat gusket boahtte almmustahttimiidda. Oasit mat leat juo njuikejuvvon eai lasihuvvo fas.</string>
+    <string name="brink_p12_reset_filters">Nulle filtariid</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="two">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d beaivái</item>
+        <item quantity="two">%d beaivái</item>
+        <item quantity="other">%d beaivái</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Laddejuvvon automáhtalaččat</string>
+    <string name="brink_p12_download_settings">Laddenásahusat</string>
+    <string name="brink_p12_library_search_catalog">Oza podkástakatalogas seamma sániiguin.</string>
+    <string name="brink_p12_search_all_podcasts">Oza buot podkásttain</string>
+    <string name="brink_p12_search_your_library">Oza iežat girjerádjosis</string>
+    <string name="brink_p12_following_status">Čuvvon. %1$s</string>
+    <string name="brink_p12_alerts_on">Ođđa oasiid dieđáhusat leat doaimmas.</string>
+    <string name="brink_p12_alerts_off">Ođđa oasiid dieđáhusat eai leat doaimmas.</string>
+    <string name="brink_p12_alerts_allow">Suova dieđáhusaid oažžut dieđuid ođđa osiin.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Nahkáráigemihttár bidjon %d minuhttii</item>
+        <item quantity="two">Nahkáráigemihttár bidjon %d minuhttii</item>
+        <item quantity="other">Nahkáráigemihttár bidjon %d minuhttii</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Nahkáráigemihttár bidjon dán oasi loahppii</item>
+        <item quantity="two">Nahkáráigemihttár bidjon %d oasi loahppii</item>
+        <item quantity="other">Nahkáráigemihttár bidjon %d oasi loahppii</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Nahkáráigemihttár bidjon dán kapihttala loahppii</item>
+        <item quantity="two">Nahkáráigemihttár bidjon %d kapihttala loahppii</item>
+        <item quantity="other">Nahkáráigemihttár bidjon %d kapihttala loahppii</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Nahkáráigemihttár guhkiduvvon %d minuhtain</item>
+        <item quantity="two">Nahkáráigemihttár guhkiduvvon %d minuhtain</item>
+        <item quantity="other">Nahkáráigemihttár guhkiduvvon %d minuhtain</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Nahkáráigemihttár ii doaimmas</string>
+    <string name="brink_p12_now_playing_label">Dál čuojaha: %1$s, %2$s</string>
+    <string name="brink_p12_open_full_player">raba ollislaš čuojaheaddji</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Sirdojuvvon sajádahkii %1$d / %2$d</item>
+        <item quantity="two">Sirdojuvvon sajádahkii %1$d / %2$d</item>
+        <item quantity="other">Sirdojuvvon sajádahkii %1$d / %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTubes</string>
+    <string name="brink_podcast_settings_queue_limit">Eanemus oasit Boahtte:s</string>
+    <string name="brink_podcast_settings_archive_help">Arkiivve passiivvaid lohká áiggi dan rájes go oassi maŋimuštá čuojahuvvui, laddejuvvui dahje skánnejuvvui. Doala ođđasepmosiid bidjá boarráset osiid dan logu badjel arkiivii, muhto doalaha dálá oasi, Boahtte ja girjemearkkaid.</string>
+    <string name="brink_p12_sleep_set_this_episode">Nahkáráigemihttár bidjon dán oasi loahppii</string>
+    <string name="brink_p12_sleep_set_this_chapter">Nahkáráigemihttár bidjon dán kapihttala loahppii</string>
+</resources>

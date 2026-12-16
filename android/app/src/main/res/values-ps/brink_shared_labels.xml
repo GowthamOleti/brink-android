@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">د نوي قسط خبرتیاوې</string>
+    <string name="brink_p15_au_alerts">د نوي قسط خبرتیاوې</string>
+    <string name="brink_p15_au_links_title">د قسطونو حدونه او لینکونه</string>
+    <string name="brink_p15_au_bedtime_not_now">اوس نه</string>
+    <string name="brink_p15_au_folder_restore">بیا رغول</string>
+    <string name="brink_p15_ex_walk_1_title">ښه راغلاست Brink</string>
+    <string name="brink_p15_ex_walk_3_title">فصلونه</string>
+    <string name="brink_p15_ex_walk_next">بل</string>
+    <string name="brink_p15_ex_walk_done">اوریدل پیل کړئ</string>
+    <string name="brink_p15_ex_walk_skip">پرېږدئ</string>
+    <string name="brink_p15_ex_walk_page">پاڼه %1$d له %2$d</string>
+    <string name="brink_p15_ex_tap_details">د قسط جزیات</string>
+    <string name="brink_p15_ex_tap_play">غږول</string>
+    <string name="brink_p15_ex_tap_download">ډاونلوډ کړئ</string>
+    <string name="brink_p15_ex_compact">د قسطونو کوچني کارتونه</string>
+    <string name="brink_p15_ex_preview">مخکتنه</string>
+    <string name="brink_p15_ex_whats_new_unread">نوی</string>
+    <string name="brink_p15_ex_topic_home">کور</string>
+    <string name="brink_p15_ex_topic_up_next">راتلونکي</string>
+    <string name="brink_p15_ex_topic_library">کتابتون</string>
+    <string name="brink_p15_ex_topic_search">لټون</string>
+    <string name="brink_p15_ex_search_settings">ترتیبات</string>
+    <string name="brink_p15_un_expanded">پراخ شوی</string>
+    <string name="brink_p15_un_collapsed">ټول شوی</string>
+    <string name="brink_p15_un_like">خوښول</string>
+    <string name="brink_settings_reminders">د اوریدلو یادونه</string>
+</resources>

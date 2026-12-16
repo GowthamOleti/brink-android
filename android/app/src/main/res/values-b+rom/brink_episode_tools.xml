@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Alosar o transkripto pasažo</string>
+    <string name="brink_use_passage">Utilizisar selekcia</string>
+    <string name="brink_passage_missing">Naj transkripto pe vrama paše akava bookmark. Puter o transkripto e epizodako vaj thov o citato manualno.</string>
+    <string name="brink_metered_paused">O khelipe si pauza pe metirime date</string>
+    <string name="brink_play_linked_clip">Bašav o klipo · %1$s–%2$s</string>
+</resources>

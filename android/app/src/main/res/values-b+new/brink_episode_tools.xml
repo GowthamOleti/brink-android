@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ट्रान्सक्रिप्टया अंश ल्यया</string>
+    <string name="brink_use_passage">ल्ययातःगु अंश छेला</string>
+    <string name="brink_passage_missing">थ्व बुकमार्कया लिक्क समय चिन्ह दुगु ट्रान्सक्रिप्ट मदु। एपिसोडया ट्रान्सक्रिप्ट चाया वा उद्धरण ल्हातं च्वया।</string>
+    <string name="brink_metered_paused">सीमित डाटाय् प्लेब्याक रोकयात</string>
+    <string name="brink_play_linked_clip">क्लिप प्ले या · %1$s–%2$s</string>
+</resources>

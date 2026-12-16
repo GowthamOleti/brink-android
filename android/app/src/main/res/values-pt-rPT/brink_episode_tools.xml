@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Escolher um excerto da transcrição</string>
+    <string name="brink_use_passage">Utilizar seleção</string>
+    <string name="brink_passage_missing">Não existe uma transcrição com marcas de tempo junto a este marcador. Abra a transcrição do episódio ou introduza a citação.</string>
+    <string name="brink_metered_paused">Reprodução em pausa numa ligação com tráfego limitado</string>
+    <string name="brink_play_linked_clip">Reproduzir excerto · %1$s–%2$s</string>
+</resources>

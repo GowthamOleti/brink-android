@@ -5,7 +5,6 @@
     <string name="brink_apple_access_detail">Usa la misma cuenta de Apple que usas para iniciar sesión en Brink en el iPhone.</string>
     <string name="brink_apple_access_active">Brink+ restaurado</string>
     <string name="brink_apple_access_no_purchase">No se encontró ninguna compra de Brink+ para esta cuenta de Apple. En tu iPhone, abre Brink con la sesión iniciada con esa cuenta y toca «Restaurar compras» en los ajustes de la cuenta. Luego vuelve a comprobarlo aquí.</string>
-    <string name="brink_apple_access_check">Comprobar acceso a Brink+</string>
     <string name="brink_apple_access_checking">Comprobando Brink+…</string>
     <string name="brink_apple_access_sign_out">Cerrar sesión de Apple en Brink</string>
     <string name="brink_apple_sign_in_waiting">Termina de iniciar sesión con Apple en el navegador y vuelve a Brink.</string>
@@ -15,9 +14,8 @@
     <string name="brink_apple_access_unavailable">Brink no pudo comprobar tu compra. Inténtalo de nuevo cuando tengas conexión.</string>
     <string name="brink_iphone_backup_reading">Leyendo la copia de seguridad del iPhone…</string>
     <string name="brink_iphone_backup_import">Importar copia de seguridad del iPhone</string>
-    <string name="brink_iphone_backup_detail">Elige el archivo .brinkbackup que exportaste desde Brink en el iPhone.</string>
     <string name="brink_iphone_backup_confirm">¿Importar esta biblioteca del iPhone?</string>
-    <string name="brink_iphone_backup_summary">Contenido de la copia — programas: %1$d, episodios: %2$d, listas: %3$d, marcadores: %4$d. Los elementos importados se añadirán a tu biblioteca. Puedes volver a descargar los archivos de audio.</string>
+    <string name="brink_iphone_backup_summary">"Programas  %1$d   ·   Episodios  %2$d\nListas  %3$d   ·   Marcadores  %4$d\n\nLos elementos importados se añadirán a tu biblioteca actual. Puedes volver a descargar los archivos de audio."</string>
     <string name="brink_apple_signed_in">Sesión iniciada con Apple</string>
     <string name="brink_apple_checking_sign_in">Comprobando el inicio de sesión con Apple…</string>
     <string name="brink_apple_check_sign_in">Comprobar el inicio de sesión con Apple</string>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Хүртээмж</string>
+    <string name="brink_a11y_high_contrast">Ялгарлыг нэмэгдүүлэх</string>
+    <string name="brink_a11y_high_contrast_help">Текст болон хүрээг тодруулж, бичвэрийн ялгарлыг дээд хэмжээнд тохируулна.</string>
+    <string name="brink_a11y_bold_text">Тод текст</string>
+    <string name="brink_a11y_bold_text_help">Гарчиг, шошго, үндсэн текстийг бүдүүн үсгээр харуулна.</string>
+    <string name="brink_a11y_manual_transcript">Бичвэрийг гараар гүйлгэх</string>
+    <string name="brink_a11y_manual_transcript_help">Сонсож байхдаа уншиж буй хэсгээ хадгална. Автоматаар гүйлгэхийн тулд “Дахин тоглуулах” сонголтыг сонгоно уу.</string>
+    <string name="brink_a11y_extended_undo">Үйлдлийг буцаах хугацааг сунгах</string>
+    <string name="brink_a11y_extended_undo_help">“Буцаах” товчийг дор хаяж 30 секунд харуулна.</string>
+    <string name="brink_a11y_system">Android-ын хүртээмжийн тохиргоо</string>
+    <string name="brink_a11y_system_help">Текстийн хэмжээ, томруулалт, дэлгэц уншигч болон бусад тохиргоог өөрчилнө.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

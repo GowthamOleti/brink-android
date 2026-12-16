@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ການຊ່ວຍການເຂົ້າເຖິງ</string>
+    <string name="brink_a11y_high_contrast">ເພີ່ມຄວາມຄົມຊັດ</string>
+    <string name="brink_a11y_high_contrast_help">ເຮັດໃຫ້ຂໍ້ຄວາມ ແລະຂອບທີ່ຊັດເຈນຂຶ້ນ. ໃຊ້ຄວາມຄົມຊັດສູງສຸດສໍາລັບການຖອດຂໍ້ຄວາມ.</string>
+    <string name="brink_a11y_bold_text">ຕົວໜາ</string>
+    <string name="brink_a11y_bold_text_help">ໃຊ້ຕົວອັກສອນທີ່ໜາກວ່າສຳລັບຫົວຂໍ້, ປ້າຍກຳກັບ ແລະ ຂໍ້ຄວາມ.</string>
+    <string name="brink_a11y_manual_transcript">ເລື່ອນການຖອດຂໍ້ຄວາມດ້ວຍຕົນເອງ</string>
+    <string name="brink_a11y_manual_transcript_help">ເລືອກ “ຕິດຕາມການຫຼິ້ນ” ເພື່ອເລື່ອນອັດຕະໂນມັດອີກຄັ້ງ.</string>
+    <string name="brink_a11y_extended_undo">ມີເວລາຫຼາຍກວ່າທີ່ຈະຍົກເລີກ</string>
+    <string name="brink_a11y_extended_undo_help">ສະແດງ “ຍົກເລີກການກະທຳ” ຢ່າງໜ້ອຍ 30 ວິນາທີ.</string>
+    <string name="brink_a11y_system">Android · ການຊ່ວຍການເຂົ້າເຖິງ · ການຕັ້ງຄ່າ</string>
+    <string name="brink_a11y_system_help">ປັບຂະໜາດຂໍ້ຄວາມ, ການຂະຫຍາຍ, ຕົວອ່ານໜ້າຈໍ ແລະການຕັ້ງຄ່າອື່ນໆ.</string>
+    <string name="brink_a11y_time">%1$s ຈາກ %2$s</string>
+</resources>

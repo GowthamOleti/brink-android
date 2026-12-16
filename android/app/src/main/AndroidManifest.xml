@@ -27,7 +27,7 @@
         <package android:name="com.google.android.carassistant" />
     </queries>
 
-    <application
+    <application tools:targetApi="33"
         android:name=".BrinkApplication"
         android:allowBackup="true"
         android:backupAgent=".BrinkBackupAgent"
@@ -55,7 +55,8 @@
             <intent-filter><action android:name="android.app.appfunctions.AppFunctionService" /></intent-filter>
         </service>
 
-        <service android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+        <!-- External media browsers connect through the Media3 session. -->
+        <service tools:ignore="ExportedService" android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="androidx.media3.session.MediaLibraryService" />
@@ -68,7 +69,8 @@
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/brink_share_paths" />
         </provider>
-        <provider android:name=".BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+        <!-- Android Auto reads cover images through this read-only provider. -->
+        <provider tools:ignore="ExportedContentProvider" android:name=".BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
         <receiver android:name=".BrinkCompactPlayerWidgetProvider" android:exported="false" android:label="@string/brink_widget_compact_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
@@ -96,7 +98,8 @@
         <receiver android:name=".BrinkEpisodeNotificationActionReceiver" android:exported="false" />
         <receiver android:name=".BrinkBookmarkActionReceiver" android:exported="false" />
         <!-- Engage republish requests come from Google Play services; the receiver only republishes. -->
-        <receiver android:name=".BrinkEngageReceiver" android:exported="true">
+        <!-- The external Engage host requests a refresh without supplying content. -->
+        <receiver tools:ignore="ExportedReceiver" android:name=".BrinkEngageReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.engage.action.PUBLISH_RECOMMENDATION" />
                 <action android:name="com.google.android.engage.action.PUBLISH_FEATURED" />
@@ -108,7 +111,8 @@
             android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Brink">
             <intent-filter><action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" /></intent-filter>
         </activity>
-        <receiver android:name=".BrinkTaskerFireReceiver" android:exported="true">
+        <!-- Locale-compatible hosts use different signatures and send a validated command bundle. -->
+        <receiver tools:ignore="ExportedReceiver" android:name=".BrinkTaskerFireReceiver" android:exported="true">
             <intent-filter><action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" /></intent-filter>
         </receiver>
         <!-- Brink watch remote. Play services delivers only same-package, same-signature node messages. -->
@@ -182,6 +186,24 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="brink" android:host="podcast" />
             </intent-filter>
+            <!-- "Share shows" lists, shared with Brink for iPhone: trybrink.app/list#<payload> and brink://list#<payload>. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="trybrink.app" />
+                <data android:host="www.trybrink.app" />
+                <data android:path="/list" />
+                <data android:path="/list/" />
+                <data android:path="/brink/list" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="list" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -225,6 +247,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+        <service android:name="club.cred.brink.BrinkWakeService" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
     </application>
 
 </manifest>

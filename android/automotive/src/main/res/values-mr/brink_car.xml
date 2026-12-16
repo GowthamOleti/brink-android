@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">या बिल्डमध्ये Google लायब्ररी सिंक अनुपलब्ध आहे.</string>
+    <string name="brink_car_sync_description">तुमचे पॉडकास्ट, प्लेलिस्ट आणि ऐकण्याची प्रगती समक्रमित करण्यासाठी तुमच्या फोनवर असलेले तेच Google खाते वापरा.</string>
+    <string name="brink_car_opml_link">OPML फाइलला HTTPS लिंक</string>
+    <string name="brink_car_section_sync">लायब्ररी सिंक</string>
+    <string name="brink_car_library_load_failed">तुमची लायब्ररी उघडता आली नाही. सेटिंग्ज बंद करा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="brink_car_search_no_results">कोणतेही पॉडकास्ट \"%1$s\" शी जुळत नाहीत.</string>
+    <string name="brink_car_search_prompt">फॉलो करण्यासाठी पॉडकास्ट शोधा.</string>
+    <string name="brink_car_refresh_episodes">भाग रिफ्रेश करा</string>
+    <string name="brink_car_library_empty">तुम्ही अद्याप कोणत्याही पॉडकास्टचे अनुसरण करत नाही. काही जोडा, नंतर त्यांना मीडिया स्क्रीनवरून ब्राउझ करा.</string>
+    <string name="brink_car_speed">गती</string>
+    <string name="brink_car_trim_silence_detail">भाषणात विराम लहान करतो</string>
+    <string name="brink_car_volume_boost">आवाज वाढवा</string>
+    <string name="brink_car_volume_boost_detail">रस्त्यावरील आवाजावर मोठा आवाज</string>
+    <string name="brink_car_show_played">प्ले केलेले भाग दाखवा</string>
+    <string name="brink_car_show_played_detail">पॉडकास्ट ब्राउझ करताना प्ले केलेले भाग समाविष्ट करा</string>
+    <string name="brink_car_metered_downloads">मोबाइल डेटावर डाउनलोड करा</string>
+    <string name="brink_car_metered_downloads_detail">वाय-फाय वर भाग डाउनलोड करणे बंद ठेवते</string>
+    <string name="brink_car_downloads_note">डाउनलोड केलेले भाग लायब्ररी → डाउनलोड्स अंतर्गत मीडिया स्क्रीनवर दिसतात आणि कनेक्शनशिवाय प्ले होतात.</string>
+    <string name="brink_car_notices">नोटीस</string>
+    <string name="brink_car_library_notices">%1$s सूचना</string>
+    <string name="brink_car_document_load_failed">हा दस्तऐवज लोड करता आला नाही.</string>
+    <string name="brink_car_about_version">कारसाठी ब्रिंक %1$s</string>
+    <string name="brink_car_about_guest">अतिथी म्हणून ऐका किंवा तुमचे Google खाते लायब्ररी सिंकमध्ये कनेक्ट करा.</string>
+    <string name="brink_car_open_source_licences">मुक्त स्रोत परवाने</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Acessibilitat</string>
+    <string name="brink_a11y_high_contrast">Aumentar lo contraste</string>
+    <string name="brink_a11y_high_contrast_help">Rendre lo tèxte e las frontièras mai clars. Utilizar lo contraste maximal per las transcripcions.</string>
+    <string name="brink_a11y_bold_text">Tèxte en negre</string>
+    <string name="brink_a11y_bold_text_help">Utilizatz de letras mai espessas pels entèstas, las etiquetas e lo tèxte.</string>
+    <string name="brink_a11y_manual_transcript">Desfilar las transcripcions manualament</string>
+    <string name="brink_a11y_manual_transcript_help">Mantenir la plaça durant l\'escucha. Seleccionar \"Seguir la lectura\" per desplaçar automaticament de nou.</string>
+    <string name="brink_a11y_extended_undo">Mai de temps per desfar</string>
+    <string name="brink_a11y_extended_undo_help">Mantenir l\'opció Desfèr disponible per almens 30 segondas.</string>
+    <string name="brink_a11y_system">Configuracions d\'accessibilitat d\'Android</string>
+    <string name="brink_a11y_system_help">Ajustar la talha del tèxte, l\'agrandiment, los lectors d\'ecran e d\'autres paramètres.</string>
+    <string name="brink_a11y_time">%1$s de %2$s</string>
+</resources>

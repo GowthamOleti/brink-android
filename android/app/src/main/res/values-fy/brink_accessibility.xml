@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Tagonklikens</string>
+    <string name="brink_a11y_high_contrast">Fergrutsje kontrast</string>
+    <string name="brink_a11y_high_contrast_help">Meitsje tekst en rânen dúdliker. Brûk maksimale kontrast foar transkripsjes.</string>
+    <string name="brink_a11y_bold_text">Fette tekst</string>
+    <string name="brink_a11y_bold_text_help">Brûk dikkere letters foar kopteksten, labels en tekst.</string>
+    <string name="brink_a11y_manual_transcript">Rôlje transkripsjes mei de hân</string>
+    <string name="brink_a11y_manual_transcript_help">Hâld je plak wylst lytst. Kieze \'Folgje ôfspieljen\' om automatysk werop te skroalle.</string>
+    <string name="brink_a11y_extended_undo">Mear tiid om ûngedien te meitsjen</string>
+    <string name="brink_a11y_extended_undo_help">Hâld \'Undoen\' beskikber foar minstens 30 sekonden.</string>
+    <string name="brink_a11y_system">Android begjinlik-instellingen</string>
+    <string name="brink_a11y_system_help">Oanpasse tekstgrutte, fergrutting, skermlêzers en oare ynstellingen.</string>
+    <string name="brink_a11y_time">%1$s fan %2$s</string>
+</resources>

@@ -3,10 +3,8 @@ package club.cred.brink
 
 import android.icu.text.BreakIterator
 import android.os.Build
-import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -87,6 +85,20 @@ internal fun BrinkPersonalizationDialog(model: BrinkViewModel, state: BrinkState
     }
 }
 
+internal data class BrinkOnboardingLanguage(val code: String, val searchName: String, val storefront: String) {
+    companion object {
+        fun from(locale: java.util.Locale): BrinkOnboardingLanguage {
+            // The directory requires a storefront. Infer it solely from language and script,
+            // ignoring the device country, network, SIM and Discover preference.
+            val language = java.util.Locale.Builder().setLanguage(locale.language).setScript(locale.script).build()
+            val likely = android.icu.util.ULocale.addLikelySubtags(android.icu.util.ULocale.forLocale(language))
+            val code = language.language.ifEmpty { "en" }
+            val name = if (code == "en") "" else language.getDisplayLanguage(java.util.Locale.ENGLISH)
+            return BrinkOnboardingLanguage(code, name, BrinkStorefrontCountry.storefront(likely.country) ?: "us")
+        }
+    }
+}
+
 @Composable
 internal fun OnboardingScreen(
     model: BrinkViewModel,
@@ -103,15 +115,23 @@ internal fun OnboardingScreen(
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val replay = onDismiss != null
     val flow = BrinkOnboardingPolicy
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val language = remember(locale) { BrinkOnboardingLanguage.from(locale) }
     val firstRunGoogleAccount = account.account.takeUnless { replay }
     var page by rememberSaveable { mutableStateOf(flow.firstPage(replay, firstRunGoogleAccount != null)) }
     var name by rememberSaveable {
         mutableStateOf(profile.displayName.ifBlank { firstRunGoogleAccount?.firstName.orEmpty().take(60) })
     }
     var topics by rememberSaveable {
-        mutableStateOf(ArrayList(flow.topics.map(BrinkOnboardingTopic::name).filter { replay && it in profile.topics }))
+        mutableStateOf<List<String>>(ArrayList(flow.allTopics.map(BrinkOnboardingTopic::name).filter { replay && it in profile.topics }))
     }
-    var picks by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    val context = LocalContext.current
+    val choices = remember(language, context, profile.topics, topics) {
+        flow.topicsFor(language.code, profile.topics + topics).map { topic ->
+            topic.copy(query = flow.directoryQuery(topic, language.searchName, brinkTopicLabel(context, topic.name)))
+        }
+    }
+    var picks by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var importFromSuggestions by rememberSaveable { mutableStateOf(false) }
     var showingScreenshots by rememberSaveable { mutableStateOf(false) }
     /** The topic whose full chart Suggestions shows as its own page, over the shelves. */
@@ -151,7 +171,7 @@ internal fun OnboardingScreen(
         if (finishing || !ready || !flow.canFinish(replay, followed.size, skippedFollows)) return
         finishing = true
         haptic(true)
-        val savedTopics = flow.mergeTopics(profile.topics, topics, replay)
+        val savedTopics = flow.mergeTopics(profile.topics, topics, replay, choices)
         extras.completeOnboarding(name, savedTopics, onComplete)
     }
 
@@ -168,9 +188,18 @@ internal fun OnboardingScreen(
 
     val recovery by BrinkGoogleSync.signInRecovery.collectAsStateWithLifecycle()
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
-    // The Welcome collage draws the top chart. It is the chart Search opens with, so Search finds it cached.
-    LaunchedEffect(page == BrinkOnboardingPage.Welcome, offline, library.restoring, library.loadFailed) {
-        if (page == BrinkOnboardingPage.Welcome && !offline) model.loadDiscover()
+    val topShows by key(language) {
+        produceState(emptyList<Show>(), page, offline, library.loaded) {
+            if (page == BrinkOnboardingPage.Welcome && library.loaded && !offline) {
+                value = try {
+                    model.onboardingWelcomeShows(language)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    emptyList()
+                }
+            }
+        }
     }
     var advanceAfterSignIn by rememberSaveable { mutableStateOf(false) }
     val signIn = rememberBrinkGoogleSignIn("onboarding") { google ->
@@ -188,12 +217,7 @@ internal fun OnboardingScreen(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(model::readOnboardingOpml)
     }
-    val screenshotPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(BrinkOnboardingScreenshots.ImageLimit),
-    ) { images ->
-        val selection = images.distinct().take(BrinkOnboardingScreenshots.ImageLimit)
-        if (selection.isNotEmpty()) model.readOnboardingScreenshots(selection)
-    }
+    val chooseScreenshots = rememberBrinkScreenshotPicker(model, language)
     val chooseOpml = {
         picker.launch(arrayOf("text/xml", "application/xml", "text/x-opml", "application/octet-stream", "text/plain"))
     }
@@ -216,7 +240,7 @@ internal fun OnboardingScreen(
             BrinkOnboardingImportKind.Picks -> {
                 val persisted = model.onboardingFollowedFeeds()
                 picks = ArrayList(picks.filterNot { it in persisted })
-                if (persisted.size >= flow.followTarget(replay) || skippedFollows && persisted.isNotEmpty()) go(BrinkOnboardingPage.Setup)
+                if (persisted.isNotEmpty()) go(BrinkOnboardingPage.Setup)
                 else followFailure = true
             }
         }
@@ -238,7 +262,7 @@ internal fun OnboardingScreen(
                 contentColor = colors.onBackground) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                     val stageError = stage as? BrinkOnboardingImport.Failed
-                    val errorText = profile.error?.let { stringResource(it) } ?: stageError?.let { it.notice?.resolve(LocalContext.current) ?: it.detail ?: stringResource(R.string.brink_onboarding_error) }
+                    val errorText = profile.error?.let { stringResource(it) } ?: stageError?.let { it.notice?.resolve(LocalContext.current) ?: stringResource(R.string.brink_onboarding_error) }
                         ?: if (followFailure) stringResource(R.string.brink_onboarding_no_feeds_saved) else null
                     // The window is the column's parent so the two pickers can scroll edge to edge; the other pages
                     // and the error row keep to the centred onboarding column.
@@ -273,7 +297,7 @@ internal fun OnboardingScreen(
                                             onSignIn = signIn,
                                             onStartAppleSignIn = accounts::dismissMessage,
                                             recovery = recovery.takeUnless { it == BrinkSignInRecovery.Off || account.account == null },
-                                            topShows = library.discoveryShows,
+                                            topShows = topShows,
                                             onRetryBackup = { accounts.retryBackupCheck("onboarding") },
                                         ) {
                                             if (name.isBlank()) name = account.account?.firstName.orEmpty().take(60)
@@ -283,7 +307,13 @@ internal fun OnboardingScreen(
                                 }
                                 BrinkOnboardingPage.Intro -> MaterialTheme(colorScheme = lightColors) {
                                     CompositionLocalProvider(LocalContentColor provides lightColors.onBackground) {
-                                        OnboardingIntro(animate = decorative, active = displayPage == shown) { go(BrinkOnboardingPage.Import) }
+                                        // iPhone: the intro offers the feature walkthrough, except on foldables and wide windows.
+                                        val narrow = LocalBrinkFoldingFeature.current == null &&
+                                            brinkWindowSizeDp().width < 600
+                                        var walkthrough by rememberSaveable { mutableStateOf(false) }
+                                        OnboardingIntro(animate = decorative, active = displayPage == shown,
+                                            onWalkthrough = if (narrow && !replay) ({ walkthrough = true }) else null) { go(BrinkOnboardingPage.Import) }
+                                        if (walkthrough) BrinkOnboardingWalkthrough { walkthrough = false }
                                     }
                                 }
                                 BrinkOnboardingPage.Import -> MaterialTheme(colorScheme = lightColors) {
@@ -304,7 +334,7 @@ internal fun OnboardingScreen(
                                             },
                                             chooseScreenshots = {
                                                 followFailure = false
-                                                screenshotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                                chooseScreenshots()
                                             },
                                             cancel = model::cancelOnboardingImport,
                                             apply = model::saveOnboardingFollows,
@@ -324,6 +354,8 @@ internal fun OnboardingScreen(
                                         LocalContentColor provides lightColors.onBackground,
                                     ) {
                                         OnboardingTopics(
+                                            language = language,
+                                            choices = choices,
                                             model = model,
                                             topics = topics,
                                             decorative = decorative,
@@ -335,48 +367,51 @@ internal fun OnboardingScreen(
                                         )
                                     }
                                 }
-                                BrinkOnboardingPage.Suggestions -> OnboardingSuggestions(
-                                    model = model,
-                                    topics = topics,
-                                    replay = replay,
-                                    followed = followed,
-                                    picks = picks,
-                                    enabled = ready && !busy,
-                                    seeAll = seeAll,
-                                    onSeeAll = { seeAll = it },
-                                    onToggle = { url ->
-                                        haptic(false)
-                                        picks = ArrayList(if (url in picks) picks - url else picks + url)
-                                        followFailure = false
-                                    },
-                                    onImport = {
-                                        focus.clearFocus()
-                                        followFailure = false
-                                        importFromSuggestions = true
-                                    },
-                                    onSave = {
-                                        if (flow.remaining(followed, picks, flow.followTarget(replay)) != 0) return@OnboardingSuggestions
-                                        val urls = picks.filterNot { it in followed }
-                                        focus.clearFocus()
-                                        followFailure = false
-                                        if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
-                                        else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
-                                    },
-                                    onLeave = if (replay) ({
-                                        val urls = picks.filterNot { it in followed }
-                                        if (urls.isEmpty()) finish()
-                                        else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.CurrentLibrary)
-                                    }) else null,
-                                    onSkipFollows = {
-                                        followFailure = false
-                                        skippedFollows = true
-                                        val urls = picks.filterNot { it in followed }
-                                        if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
-                                        else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
-                                    },
-                                )
+                                BrinkOnboardingPage.Suggestions -> key(language) {
+                                    OnboardingSuggestions(
+                                        language = language,
+                                        choices = choices,
+                                        model = model,
+                                        topics = topics,
+                                        replay = replay,
+                                        followed = followed,
+                                        picks = picks,
+                                        enabled = ready && !busy,
+                                        seeAll = seeAll,
+                                        onSeeAll = { seeAll = it },
+                                        onToggle = { url ->
+                                            haptic(false)
+                                            picks = ArrayList(if (url in picks) picks - url else picks + url)
+                                            followFailure = false
+                                        },
+                                        onImport = {
+                                            focus.clearFocus()
+                                            followFailure = false
+                                            importFromSuggestions = true
+                                        },
+                                        onSave = {
+                                            val urls = picks.filterNot { it in followed }
+                                            focus.clearFocus()
+                                            followFailure = false
+                                            if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
+                                            else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
+                                        },
+                                        onLeave = if (replay) ({
+                                            val urls = picks.filterNot { it in followed }
+                                            if (urls.isEmpty()) finish()
+                                            else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.CurrentLibrary)
+                                        }) else null,
+                                        onSkipFollows = {
+                                            followFailure = false
+                                            skippedFollows = true
+                                            val urls = picks.filterNot { it in followed }
+                                            if (urls.isEmpty()) go(BrinkOnboardingPage.Setup)
+                                            else model.saveOnboardingFollows(urls, BrinkOnboardingImportKind.Picks)
+                                        },
+                                    )
+                                }
                                 BrinkOnboardingPage.Setup -> OnboardingSetup(
-                                    library, decorative, committed = page == BrinkOnboardingPage.Setup && ready &&
+                                    library, language.code, decorative, committed = page == BrinkOnboardingPage.Setup && ready &&
                                         flow.canFinish(replay, followed.size, skippedFollows),
                                 ) { finish() }
                             }
@@ -475,6 +510,7 @@ private fun OnboardingWelcome(
                     Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
+                BrinkLanguageSettings(enabled = canSwitch)
                 account.account?.let { google ->
                     Text(google.name.ifBlank { google.email }, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     if (google.name.isNotBlank()) {
@@ -495,8 +531,8 @@ private fun OnboardingWelcome(
                             label = stringResource(if (account.busy) R.string.brink_onboarding_signing_in else R.string.brink_onboarding_google),
                             enabled = canSwitch, minHeight = 52.dp, shapes = googleShapes,
                             textStyle = MaterialTheme.typography.labelLargeEmphasized,
-                            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White,
-                                contentColor = MaterialTheme.colorScheme.onSurface),
+                            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.Black,
+                                contentColor = Color.White),
                             onClick = onSignIn)
                     }
                     if (BuildConfig.APPLE_SIGN_IN_ENABLED && account.account == null) {
@@ -530,7 +566,7 @@ private fun OnboardingWelcome(
 }
 
 @Composable
-private fun OnboardingIntro(animate: Boolean, active: Boolean, onContinue: () -> Unit) {
+private fun OnboardingIntro(animate: Boolean, active: Boolean, onWalkthrough: (() -> Unit)? = null, onContinue: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.space300),
@@ -543,6 +579,9 @@ private fun OnboardingIntro(animate: Boolean, active: Boolean, onContinue: () ->
             val intro = stringResource(R.string.brink_onboarding_intro_title) + "\n\n" +
                 stringResource(R.string.brink_onboarding_intro_detail)
             OnboardingTypedIntro(intro, animate, active)
+            if (onWalkthrough != null) TextButton(onClick = onWalkthrough, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.brink_p15_ex_walk_open))
+            }
         }
         OnboardingActions { OnboardingContinue(onClick = onContinue) }
     }
@@ -553,7 +592,7 @@ private val IntroEmphasis = Regex("\\b(podcasts|listen|better|save important mom
 @Composable
 private fun OnboardingTypedIntro(copy: String, animate: Boolean, active: Boolean) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val touchExploration = LocalContext.current.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+    val touchExploration = LocalBrinkAssistiveNavigation.current
     val feedback = LocalBrinkFeedback.current
     val characterEnds = remember(copy) {
         val characters = BreakIterator.getCharacterInstance().apply { setText(copy) }

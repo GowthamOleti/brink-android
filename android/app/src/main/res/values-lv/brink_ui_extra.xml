@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arhivē katru atskaņoto epizodi raidījuma %1$s saglabātajā katalogā. Bezsaistes kopijas un gaidošie rindas ieraksti tiks noņemti. Pašreizējā epizode, atzīmētās epizodes (Patika), grāmatzīmes un klausīšanās vēsture tiek saglabātas.</string>
     <string name="brink_ui_archive_selected_d70bea">Arhivēt atlasīto</string>
     <string name="brink_ui_archived_eddc81">Arhivēts</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sasniedzot ierobežojumu, “Atskaņot kā nākamo” var aizstāt “Atskaņot vēlāk” ierakstu no tā paša atsvaidzināšanas reizes. Epizodes, kas jau ir sadaļā Nākamie, paliek rindā.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sasniedzot limitu, “Atskaņot nākamo” var aizstāt “Atskaņot pēdējo” izlaidumu no tās pašas atsvaidzināšanas. Epizodes, kas jau ir Nākamajos, paliek rindā.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio un video</string>
     <string name="brink_ui_audio_only_bdba76">Tikai audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automātiskās lejupielādes ir izslēgtas sadaļā Iestatījumi → Lejupielādes; ieslēdz tās, lai tas darbotos.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automātiskās rindas iestatījumi nav pieejami, kamēr bibliotēka tiek ielādēta vai atjaunota.</string>
     <string name="brink_ui_available_offline_3e5798">Pieejams bezsaistē</string>
-    <string name="brink_ui_best_day_16161d">Labākā diena: %1$s</string>
     <string name="brink_ui_black_b406fb">Melna</string>
     <string name="brink_ui_bookmark_441da1">Grāmatzīme</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Pievienot grāmatzīmi pašreizējai pozīcijai</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultūra un māksla</string>
     <string name="brink_ui_current_folder_5aeab2">Pašreizējā mape</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Pārslēgt atskaņošanas ātrumu</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ikdienas klausīšanās pēdējās 30 dienās</string>
     <string name="brink_ui_dark_ae1ef0">Tumša</string>
     <string name="brink_ui_date_followed_462d1d">Sekošanas datums</string>
     <string name="brink_ui_days_listened_817604">Klausīšanās dienas</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Paslēptie raidījumi</string>
     <string name="brink_ui_hide_transcript_53025e">Paslēpt atšifrējumu</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idejas un intervijas</string>
-    <string name="brink_ui_in_total_9fdc22">Kopā: %1$s</string>
     <string name="brink_ui_in_up_next_102205">Sadaļā Nākamie</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Sadaļā Nākamie. Noņemt no sadaļas Nākamie</string>
-    <string name="brink_ui_inactive_episodes_010081">Neaktīvās epizodes</string>
     <string name="brink_ui_inbox_options_2cfaa5">Iesūtnes opcijas</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ietver visus raidījumus, kuriem seko</string>
     <string name="brink_ui_intro_and_outro_32444e">Ievads un nobeigums</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Atskaņošana apstājās · pieskaries atskaņošanai, lai mēģinātu vēlreiz</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Atskaņotās epizodes ir sadaļā Pabeigts.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Atskaņotās epizodes ir sadaļā Pabeigts, arhivētās – sadaļā Arhivēts.</string>
-    <string name="brink_ui_played_episodes_fcf595">Atskaņotās epizodes</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Atskaņotājs un mini atskaņotājs</string>
     <string name="brink_ui_playing_298c39">Atskaņo</string>
     <string name="brink_ui_playing_now_885700">Tagad atskaņo</string>
@@ -357,11 +352,6 @@
         <item quantity="one">Pirms 1. nodaļas · %1$d nodaļa</item>
         <item quantity="other">Pirms 1. nodaļas · %1$d nodaļas</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="zero">%1$d klausīšanās dienu · labākā diena: %2$s</item>
-        <item quantity="one">%1$d klausīšanās diena · labākā diena: %2$s</item>
-        <item quantity="other">%1$d klausīšanās dienas · labākā diena: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="zero">Dzēst %1$d lejupielāžu · %2$s</item>
         <item quantity="one">Dzēst %1$d lejupielādi · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="zero">Saglabāt %1$d jaunāko neatskaņoto epizožu no raidījuma %2$s klausīšanai bezsaistē. Lejupielādes ievēro tavu mobilo datu iestatījumu.</item>
         <item quantity="one">Saglabāt %1$d jaunāko neatskaņoto epizodi no raidījuma %2$s klausīšanai bezsaistē. Lejupielādes ievēro tavu mobilo datu iestatījumu.</item>
         <item quantity="other">Saglabāt %1$d jaunākās neatskaņotās epizodes no raidījuma %2$s klausīšanai bezsaistē. Lejupielādes ievēro tavu mobilo datu iestatījumu.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="zero">Atlasīt pirmās %1$d</item>
-        <item quantity="one">Atlasīt pirmo %1$d</item>
-        <item quantity="other">Atlasīt pirmās %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="zero">Rāda pirmās %1$d no %2$d epizodēm.</item>

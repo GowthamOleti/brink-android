@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Die Google-Bibliothekssynchronisierung ist in diesem Build nicht verfügbar.</string>
+    <string name="brink_car_sync_description">Verwenden Sie dasselbe Google-Konto wie auf Ihrem Telefon, um Ihre Podcasts, Wiedergabelisten und den Hörfortschritt zu synchronisieren.</string>
+    <string name="brink_car_opml_link">HTTPS-Link zu einer OPML-Datei</string>
+    <string name="brink_car_section_sync">Bibliothekssynchronisierung</string>
+    <string name="brink_car_library_load_failed">Ihre Bibliothek konnte nicht geöffnet werden. Schließen Sie die Einstellungen und versuchen Sie es erneut.</string>
+    <string name="brink_car_search_no_results">Keine Podcasts stimmen mit „%1$s“ überein.</string>
+    <string name="brink_car_search_prompt">Suchen Sie nach einem Podcast, dem Sie folgen können.</string>
+    <string name="brink_car_refresh_episodes">Episoden aktualisieren</string>
+    <string name="brink_car_library_empty">Sie folgen noch keinem Podcast. Fügen Sie einige hinzu und durchsuchen Sie sie dann auf dem Medienbildschirm.</string>
+    <string name="brink_car_speed">Geschwindigkeit</string>
+    <string name="brink_car_trim_silence_detail">Verkürzt Sprechpausen</string>
+    <string name="brink_car_volume_boost">Lautstärke-Boost</string>
+    <string name="brink_car_volume_boost_detail">Lautere Stimmen über Straßenlärm</string>
+    <string name="brink_car_show_played">Gespielte Episoden anzeigen</string>
+    <string name="brink_car_show_played_detail">Beziehen Sie beim Durchsuchen eines Podcasts abgespielte Episoden mit ein</string>
+    <string name="brink_car_metered_downloads">Auf mobile Daten herunterladen</string>
+    <string name="brink_car_metered_downloads_detail">Bei „Aus“ werden Episoden weiterhin über WLAN heruntergeladen</string>
+    <string name="brink_car_downloads_note">Heruntergeladene Episoden werden unter Bibliothek → Downloads auf dem Medienbildschirm angezeigt und können ohne Verbindung abgespielt werden.</string>
+    <string name="brink_car_notices">Hinweise</string>
+    <string name="brink_car_library_notices">%1$s Hinweise</string>
+    <string name="brink_car_document_load_failed">Dieses Dokument konnte nicht geladen werden.</string>
+    <string name="brink_car_about_version">Brink für Autos %1$s</string>
+    <string name="brink_car_about_guest">Hören Sie als Gast zu oder verbinden Sie Ihr Google-Konto mit der Bibliothekssynchronisierung.</string>
+    <string name="brink_car_open_source_licences">Open-Source-Lizenzen</string>
+</resources>

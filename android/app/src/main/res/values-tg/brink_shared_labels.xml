@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Огоҳиҳои эпизоди нав</string>
+    <string name="brink_p15_au_alerts">Огоҳиҳои эпизоди нав</string>
+    <string name="brink_p15_au_links_title">Ҳадди қисмҳо ва пайвандҳо</string>
+    <string name="brink_p15_au_bedtime_not_now">Ҳозир не</string>
+    <string name="brink_p15_au_folder_restore">Барқарор кардан</string>
+    <string name="brink_p15_ex_walk_1_title">Хуш омадед ба Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Бобҳо</string>
+    <string name="brink_p15_ex_walk_next">Баъдӣ</string>
+    <string name="brink_p15_ex_walk_done">Гӯш карданро оғоз кунед</string>
+    <string name="brink_p15_ex_walk_skip">Гузаштан</string>
+    <string name="brink_p15_ex_walk_page">Саҳифаи %1$d аз %2$d</string>
+    <string name="brink_p15_ex_tap_details">Тафсилоти эпизод</string>
+    <string name="brink_p15_ex_tap_play">Пахш</string>
+    <string name="brink_p15_ex_tap_download">Зеркашӣ кунед</string>
+    <string name="brink_p15_ex_compact">Кортҳои фишурдаи қисм</string>
+    <string name="brink_p15_ex_preview">Пешнамоиш</string>
+    <string name="brink_p15_ex_whats_new_unread">Нав</string>
+    <string name="brink_p15_ex_topic_home">Асосӣ</string>
+    <string name="brink_p15_ex_topic_up_next">Навбатӣ</string>
+    <string name="brink_p15_ex_topic_library">Китобхона</string>
+    <string name="brink_p15_ex_topic_search">Ҷустуҷӯ</string>
+    <string name="brink_p15_ex_search_settings">Танзимотҳо</string>
+    <string name="brink_p15_un_expanded">Кушода</string>
+    <string name="brink_p15_un_collapsed">Пӯшида</string>
+    <string name="brink_p15_un_like">Писандидан</string>
+    <string name="brink_settings_reminders">Ёдраскуниҳои гӯш кардан</string>
+</resources>

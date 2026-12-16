@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Deryaya transkriptê hilbijêrin</string>
+    <string name="brink_use_passage">Hilbijartinê bikar bînin</string>
+    <string name="brink_passage_missing">Nêzîkî vê nîşankerê transkripta demkî tune. Danûstendina beşê vekin an bi destan vebêjê têkevin.</string>
+    <string name="brink_metered_paused">Playback li ser daneyên pîvandî rawestiya</string>
+    <string name="brink_play_linked_clip">Klîbê lê bide · %1$s–%2$s</string>
+</resources>

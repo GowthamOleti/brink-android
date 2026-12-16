@@ -4,6 +4,8 @@ import android.content.Context
 import org.json.JSONObject
 
 enum class BrinkShowSortOrder { Newest, Oldest }
+/** A show's choice for an app-wide behaviour: follow it, or force it on or off for this show. */
+enum class BrinkShowOverride { Default, On, Off }
 
 data class BrinkShowPreferences(
     val priority: Boolean = false,
@@ -24,7 +26,25 @@ data class BrinkShowPreferences(
     val trimMode: BrinkTrimMode = BrinkTrimMode.Off,
     val customSkipIntervals: Boolean = false,
     val autoDownloadLimit: Int? = null,
+    val inboxDailyReleaseLimit: BrinkInboxDailyLimit? = null,
+    /** Auto Add episode filters and daily limit for this show; null when none are set. */
+    val autoQueueFilter: BrinkAutoQueueFilter? = null,
+    /** iPhone show Headphone Controls (Brink+): null follows the app-wide choice. */
+    val headphonePrevious: BrinkHeadphoneAction? = null,
+    val headphoneNext: BrinkHeadphoneAction? = null,
+    /** Rewind on Resume "Off" for this show. [resumeRewind] is "On"; neither is "Default". */
+    val resumeRewindOff: Boolean = false,
+    /** iPhone "Remove after I finish": this show's downloads are deleted once the episode is played. */
+    val removeDownloadAfterFinish: Boolean = false,
 ) {
+    val resumeRewindMode: BrinkShowOverride get() = when {
+        resumeRewind -> BrinkShowOverride.On
+        resumeRewindOff -> BrinkShowOverride.Off
+        else -> BrinkShowOverride.Default
+    }
+    fun withResumeRewind(mode: BrinkShowOverride): BrinkShowPreferences =
+        copy(resumeRewind = mode == BrinkShowOverride.On, resumeRewindOff = mode == BrinkShowOverride.Off)
+
     /** Boolean compatibility keeps older show overrides/backups at the existing Mild strength. */
     val effectiveTrimMode: BrinkTrimMode get() = if (!skipSilence) BrinkTrimMode.Off
         else trimMode.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild
@@ -39,10 +59,20 @@ data class BrinkShowPreferences(
         .put("customPlayback", customPlayback).put("speed", speed).put("skipSilence", skipSilence).put("volumeBoost", volumeBoost)
         .put("skipBackSeconds", skipBackSeconds).put("skipForwardSeconds", skipForwardSeconds)
         .put("skipIntroSeconds", skipIntroSeconds).put("skipOutroSeconds", skipOutroSeconds).put("resumeRewind", resumeRewind)
-        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals).apply { autoDownloadLimit?.let { put("autoDownloadLimit", it) } }
+        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals)
+        .apply {
+            autoDownloadLimit?.let { put("autoDownloadLimit", it) }
+            inboxDailyReleaseLimit?.let { put("inboxDailyReleaseLimit", it.count) }
+            autoQueueFilter?.takeUnless { it.isEmpty }?.let { put("autoQueueFilter", it.json()) }
+            headphonePrevious?.let { put("headphonePrevious", it.name) }
+            headphoneNext?.let { put("headphoneNext", it.name) }
+            if (resumeRewindOff) put("resumeRewindOff", true)
+            if (removeDownloadAfterFinish) put("removeDownloadAfterFinish", true)
+        }
     companion object {
         internal fun decode(json: JSONObject): BrinkShowPreferences {
-            val booleans = listOf("priority", "notifications", "episodeAlerts", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals")
+            val booleans = listOf("priority", "notifications", "episodeAlerts", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals",
+                "resumeRewindOff", "removeDownloadAfterFinish")
             booleans.forEach { require(!json.has(it) || json.get(it) is Boolean) { "Invalid show preference $it" } }
             listOf("autoDownloadLimit", "skipBackSeconds", "skipForwardSeconds", "skipIntroSeconds", "skipOutroSeconds").forEach {
                 if (json.has(it)) { val n = json.get(it); require(n is Number && n.toDouble() == n.toInt().toDouble()) { "Invalid show preference $it" } }
@@ -58,7 +88,17 @@ data class BrinkShowPreferences(
                 json.optBoolean("includeCompleted", true), json.optBoolean("autoDownload", false),
                 if (json.has("trimMode")) BrinkTrimMode.valueOf(json.getString("trimMode"))
                     else if (json.optBoolean("skipSilence", false)) BrinkTrimMode.Mild else BrinkTrimMode.Off,
-                json.optBoolean("customSkipIntervals", false), if (json.has("autoDownloadLimit")) json.getInt("autoDownloadLimit") else null).validated()
+                json.optBoolean("customSkipIntervals", false), if (json.has("autoDownloadLimit")) json.getInt("autoDownloadLimit") else null,
+                json.opt("inboxDailyReleaseLimit")?.let(BrinkInboxDailyLimit::decode),
+                BrinkAutoQueueFilter.decode(json.opt("autoQueueFilter")),
+                headphone(json, "headphonePrevious"), headphone(json, "headphoneNext"),
+                // On wins over Off if a hand-edited backup carries both.
+                json.optBoolean("resumeRewindOff", false) && !json.optBoolean("resumeRewind", false),
+                json.optBoolean("removeDownloadAfterFinish", false)).validated()
+        }
+        /** A choice this build doesn't offer falls back to the app-wide one instead of failing the restore. */
+        private fun headphone(json: JSONObject, key: String): BrinkHeadphoneAction? = (json.opt(key) as? String)?.let { name ->
+            BrinkHeadphoneAction.entries.firstOrNull { it.name == name }
         }
     }
 }
@@ -76,15 +116,16 @@ internal class BrinkShowPreferencesStore(context: Context) {
     } ?: BrinkShowPreferences()
     fun save(id: String, value: BrinkShowPreferences) {
         require(id.isNotBlank() && id.length <= 4096)
-        val editor = preferences.edit()
-        if (value.validated() == BrinkShowPreferences()) editor.remove(id) else editor.putString(id, value.json().toString())
-        check(editor.commit())
+        check(preferences.commitChanges {
+            if (value.validated() == BrinkShowPreferences()) remove(id) else putString(id, value.json().toString())
+        })
     }
     fun restore(json: JSONObject) {
         val decoded = decodeMap(json)
-        val editor = preferences.edit().clear()
-        decoded.forEach { (id, value) -> if (value != BrinkShowPreferences()) editor.putString(id, value.json().toString()) }
-        check(editor.commit())
+        check(preferences.commitChanges {
+            clear()
+            decoded.forEach { (id, value) -> if (value != BrinkShowPreferences()) putString(id, value.json().toString()) }
+        })
     }
     companion object {
         const val FAMILY = "brink-show-preferences"

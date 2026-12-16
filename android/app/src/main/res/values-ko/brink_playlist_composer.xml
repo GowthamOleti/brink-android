@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">장르</string>
+    <string name="brink_composer_search_genres">장르 검색</string>
+    <string name="brink_composer_edit">재생목록 편집</string>
+    <string name="brink_composer_on">켬</string>
+    <string name="brink_playlist_under_an_hour">1시간 미만</string>
+</resources>

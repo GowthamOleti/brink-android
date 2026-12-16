@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Start</string>
+    <string name="brink_p15_open_brink_to">Öppna Brink på</string>
+    <string name="brink_p15_open_brink_to_help">Välj den första sidan du ser när Brink öppnas.</string>
+    <string name="brink_p15_page_inbox">Inkorg</string>
+    <string name="brink_p15_page_library">Bibliotek</string>
+    <string name="brink_p15_page_search">Sök</string>
+    <string name="brink_p15_inbox_search">Sök i nya avsnitt</string>
+    <string name="brink_p15_inbox_no_matches">Inga träffar</string>
+    <string name="brink_p15_inbox_no_matches_body">Prova en annan titel, podcast eller fras från en avsnittsbeskrivning.</string>
+    <string name="brink_p15_inbox_caught_up">Du är ikapp</string>
+    <string name="brink_p15_inbox_caught_up_body">Avsnitt som du köar, lyssnar klart på eller arkiverar försvinner från Inkorg. Titta i Nästa, Lyssningshistorik eller Arkiv.</string>
+    <string name="brink_p15_inbox_check_new">Sök efter nya avsnitt</string>
+    <string name="brink_p15_inbox_heading_tip">Tryck på en rubrik för att fälla ihop eller expandera dess avsnitt.</string>
+    <string name="brink_p15_pill_show_first">Flytta först</string>
+    <string name="brink_p15_pill_open_here">Gör till standard i Inkorg</string>
+    <string name="brink_p15_pill_hide">Dölj filter</string>
+    <string name="brink_p15_group_collapsed">Hopfälld</string>
+    <string name="brink_p15_group_expanded">Expanderad</string>
+    <string name="brink_p15_group_by_genre">Efter genre</string>
+    <string name="brink_p15_group_other">Övrigt</string>
+    <string name="brink_p15_episodes_per_show">Avsnitt per podcast</string>
+    <string name="brink_p15_home_layout">Layout för Hem</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Enkel</string>
+    <string name="brink_p15_home_standard_help">Börja med karusellen och dina valda Hem-sektioner.</string>
+    <string name="brink_p15_home_simple_help">Börja med Fortsätt lyssna och din Inkorg.</string>
+    <string name="brink_p15_home_simple_inbox_help">Öppna direkt till din Inkorg.</string>
+    <string name="brink_p15_expected_card">Förväntade släpp</string>
+    <string name="brink_p15_expected_card_help">Kortet som visar vilka podcaster som väntas i dag. Hela schemat finns kvar i Inkorg-menyn.</string>
+    <string name="brink_p15_carousel_source">Visa i karusellen</string>
+    <string name="brink_p15_carousel_cards">Kort</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kort</item>
+        <item quantity="other">%d kort</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nya avsnitt</string>
+    <string name="brink_p15_carousel_starred">Från dina stjärnmärkta podcaster</string>
+    <string name="brink_p15_carousel_new_help">Allt nytt från podcaster du följer.</string>
+    <string name="brink_p15_carousel_up_next_help">Avsnitten du har köat, i uppspelningsordning.</string>
+    <string name="brink_p15_carousel_starred_help">Nya avsnitt från podcasterna du lyssnar mest på.</string>
+    <string name="brink_p15_carousel_empty_new">Inget nytt just nu</string>
+    <string name="brink_p15_carousel_empty_new_body">Följ en podcast så visas dess nya avsnitt här, redo att spelas upp.</string>
+    <string name="brink_p15_carousel_empty_up_next">Inget köat än</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Lägg till ett avsnitt i din kö så ställer det sig här.</string>
+    <string name="brink_p15_carousel_empty_starred">Inga favoriter än</string>
+    <string name="brink_p15_carousel_empty_starred_body">Lyssna på en podcast ett tag så hamnar dess nya avsnitt först i den här karusellen.</string>
+    <string name="brink_p15_carousel_show_new">Visa nya avsnitt</string>
+    <string name="brink_p15_auto_added_up_next">Automatiskt tillagt i Nästa</string>
+    <string name="brink_p15_releases_stale">Släppen kan vara inaktuella</string>
+    <string name="brink_p15_releases_stale_body">Senast uppdaterad %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Helt svep åt vänster</string>
+    <string name="brink_p15_show_limits">Gränser per podcast</string>
+    <string name="brink_p15_show_limits_help">Ge en podcast ett eget antal avsnitt per dag.</string>
+    <string name="brink_p15_search_followed_shows">Sök bland följda podcaster</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d podcast har en egen gräns</item>
+        <item quantity="other">%d podcaster har en egen gräns</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ett helt svep kör den yttersta åtgärden. Svep åt höger köar avsnittet; svep åt vänster arkiverar det eller markerar det som uppspelat.</string>
+    <string name="brink_p15_your_schedule">Ditt schema</string>
+    <string name="brink_p15_good_morning">God morgon</string>
+    <string name="brink_p15_good_afternoon">God eftermiddag</string>
+    <string name="brink_p15_good_evening">God kväll</string>
+    <string name="brink_p15_tomorrow">I morgon</string>
+    <string name="brink_p15_next_hour">den närmaste timmen</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">den närmaste %d timmen</item>
+        <item quantity="other">de närmaste %d timmarna</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Du har %1$d avsnitt som släpps i dag – %2$d är redan ute och %3$d väntas inom %4$s.</item>
+        <item quantity="other">Du har %1$d avsnitt som släpps i dag – %2$d är redan ute och %3$d väntas inom %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Du har %1$d avsnitt som släpps i dag – %2$d är redan ute och %3$d väntas fortfarande.</item>
+        <item quantity="other">Du har %1$d avsnitt som släpps i dag – %2$d är redan ute och %3$d väntas fortfarande.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Du har %1$d avsnitt som väntas i dag – inget är ute än, det väntas inom %2$s.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas i dag – inget är ute än, alla väntas inom %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Du har %1$d avsnitt som väntas i dag – inget är ute än.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas i dag – inget är ute än.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Ditt %1$d avsnitt som väntades i dag är redan ute.</item>
+        <item quantity="other">Alla %1$d avsnitt som väntades i dag är redan ute.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Du har %1$d avsnitt som väntas i morgon, runt %2$s.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas i morgon, med start runt %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Du har %1$d avsnitt som väntas i morgon.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas i morgon.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Du har %1$d avsnitt som väntas på %2$s, runt %3$s.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas på %2$s, med start runt %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Du har %1$d avsnitt som väntas på %2$s.</item>
+        <item quantity="other">Du har %1$d avsnitt som väntas på %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Nu · %1$s</string>
+    <string name="brink_p15_delayed">Försenat</string>
+    <string name="brink_p15_new_daily">Nya avsnitt varje dag</string>
+    <string name="brink_p15_usually_drops">Släpps oftast på %1$s</string>
+    <string name="brink_p15_surprise_drop">Överraskningssläpp</string>
+    <string name="brink_p15_back_after">Tillbaka efter %1$s</string>
+    <string name="brink_p15_span_pair">%1$s och %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d månad</item>
+        <item quantity="other">%d månader</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d år</item>
+        <item quantity="other">%d år</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Inget väntas</string>
+    <string name="brink_p15_nothing_expected_on">Ingen podcast du följer brukar släppa på %1$s.</string>
+    <string name="brink_p15_cadence_daily">Dagligen</string>
+    <string name="brink_p15_cadence_every">Varje %1$s</string>
+    <string name="brink_p15_cadence_weekly">Varje vecka</string>
+    <string name="brink_p15_cadence_biweekly">Varannan vecka</string>
+    <string name="brink_p15_cadence_monthly">Varje månad</string>
+    <string name="brink_p15_cadence_occasional">Ibland</string>
+    <string name="brink_p15_mark_as_played">Markera som uppspelat</string>
+    <string name="brink_p15_mark_at_the_end">I slutet</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min kvar</item>
+        <item quantity="other">%d min kvar</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Slutför när %d minut återstår, så att outron inte lämnar det oavslutat. Paus räknas aldrig. Under 10 minuter räknas 90 %% uppspelat.</item>
+        <item quantity="other">Slutför när %d minuter återstår, så att outron inte lämnar det oavslutat. Paus räknas aldrig. Under 10 minuter räknas 90 %% uppspelat.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Slutför bara allra sist.</string>
+    <string name="brink_p15_rewind_on_resume">Spola tillbaka vid återupptagning</string>
+    <string name="brink_p15_rewind_on_resume_help">Spela upp lite ljud igen när du har varit borta, så att du hittar sammanhanget.</string>
+    <string name="brink_p15_rewind_amounts_footer">Hur mycket som spelas upp igen beror på hur länge du pausade.</string>
+    <string name="brink_p15_rewind_right_away">Direkt</string>
+    <string name="brink_p15_rewind_after_30_minutes">Efter 30 minuter</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mer än 24 timmar</string>
+    <string name="brink_p15_rewind_none">Ingen</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minuter</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Visa hela spelaren när du startar ett nytt avsnitt i Brink.</string>
+    <string name="brink_p15_bookmarks">Bokmärken</string>
+    <string name="brink_p15_one_tap_bookmark">Bokmärke med ett tryck</string>
+    <string name="brink_p15_one_tap_bookmark_help">Spara ett bokmärke direkt när du trycker på Bokmärke i spelaren. Tryck länge på knappen för att lägga till en anteckning.</string>
+    <string name="brink_p15_bookmark_chime">Bokmärkesljud</string>
+    <string name="brink_p15_bookmark_chime_help">Spela ett kort ljud varje gång ett bokmärke sparas.</string>
+    <string name="brink_p15_bookmark_saved">Bokmärke sparat</string>
+    <string name="brink_p15_bookmark_with_note">Lägg till ett bokmärke med anteckning</string>
+    <string name="brink_p15_download_upcoming">Ladda ned kommande avsnitt</string>
+    <string name="brink_p15_no_upcoming_downloads">Inga kommande avsnitt behöver laddas ned.</string>
+    <string name="brink_p15_mark_up_next_played">Markera Nästa som uppspelat</string>
+    <string name="brink_p15_mark_up_next_played_title">Markera Nästa som uppspelat?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d väntande avsnitt markeras som uppspelat och lämnar Nästa. Du kan återställa ordningen från Historik för Nästa.</item>
+        <item quantity="other">%d väntande avsnitt markeras som uppspelade och lämnar Nästa. Du kan återställa ordningen från Historik för Nästa.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Markera alla som uppspelade</string>
+    <string name="brink_p15_queue_at_speed">%1$s · i %2$s</string>
+    <string name="brink_p15_history_search">Sök avsnitt och podcaster</string>
+    <string name="brink_p15_history_all">Alla</string>
+    <string name="brink_p15_history_in_progress">Pågår</string>
+    <string name="brink_p15_history_played">Uppspelat</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sortera</string>
+    <string name="brink_p15_history_sort_recent">Senaste först</string>
+    <string name="brink_p15_history_sort_oldest">Äldsta först</string>
+    <string name="brink_p15_history_sort_show">Podcastnamn</string>
+    <string name="brink_p15_history_sort_length">Avsnittslängd</string>
+    <string name="brink_p15_history_this_week">Tidigare i veckan</string>
+    <string name="brink_p15_history_this_month">Den här månaden</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% lyssnat</string>
+    <string name="brink_p15_history_none_in_progress">Inga pågående avsnitt</string>
+    <string name="brink_p15_history_none_played">Inga uppspelade avsnitt</string>
+    <string name="brink_p15_history_show_all">Visa alla</string>
+    <string name="brink_p15_history_remove_selected">Ta bort från historiken</string>
+    <string name="brink_p15_history_remove_detail">Sparade positioner, uppspelat-markeringar och lyssningsstatistik finns kvar.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Ta bort %d avsnitt från historiken?</item>
+        <item quantity="other">Ta bort %d avsnitt från historiken?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Ta bort %d avsnitt</item>
+        <item quantity="other">Ta bort %d avsnitt</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Senaste aktivitet</string>
+    <string name="brink_p15_stats_share">Dela statistik</string>
+    <string name="brink_p15_privacy_permissions">Brink-behörigheter i Android-inställningar</string>
+    <string name="brink_p15_privacy_permissions_detail">Aviseringar, lagring och annan åtkomst</string>
+    <string name="brink_p15_privacy_how_title">Så hanterar Brink data</string>
+    <string name="brink_p15_privacy_no_tracking">Ingen spårning mellan appar</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink spårar dig inte i andra företags appar eller på deras webbplatser.</string>
+</resources>

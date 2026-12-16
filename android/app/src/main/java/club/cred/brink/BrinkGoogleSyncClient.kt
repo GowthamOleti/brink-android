@@ -150,7 +150,7 @@ internal object BrinkGoogleSyncSessionStore {
     fun deviceId(context: Context): String = synchronized(lock) {
         val prefs = BrinkGoogleAccounts.prefs(context)
         prefs.getString("syncDevice", null) ?: UUID.randomUUID().toString().also {
-            check(prefs.edit().putString("syncDevice", it).commit())
+            check(prefs.commitChanges { putString("syncDevice", it) })
         }
     }
 
@@ -187,13 +187,14 @@ internal object BrinkGoogleSyncSessionStore {
             output.write(cipher.iv)
             output.write(cipher.doFinal(bytes))
             file.finishWrite(output)
+            BrinkLiveChannel.credentialsChanged()
         } catch (failure: Throwable) {
             file.failWrite(output)
             throw failure
         }
     }
 
-    fun clear(context: Context) = synchronized(lock) { file(context).delete() }
+    fun clear(context: Context) = synchronized(lock) { file(context).delete(); BrinkLiveChannel.credentialsChanged() }
 }
 
 /**

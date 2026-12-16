@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google-kirjaston synkronointi ei ole käytettävissä tässä koontiversiossa.</string>
+    <string name="brink_car_sync_description">Käytä samaa Google-tiliä kuin puhelimessasi synkronoidaksesi podcastit, soittolistat ja kuuntelun edistyminen.</string>
+    <string name="brink_car_opml_link">HTTPS-linkki OPML-tiedostoon</string>
+    <string name="brink_car_section_sync">Kirjaston synkronointi</string>
+    <string name="brink_car_library_load_failed">Kirjastoasi ei voitu avata. Sulje asetukset ja yritä uudelleen.</string>
+    <string name="brink_car_search_no_results">Yksikään podcast ei vastaa merkkiä %1$s.</string>
+    <string name="brink_car_search_prompt">Etsi podcast, jota haluat seurata.</string>
+    <string name="brink_car_refresh_episodes">Päivitä jaksot</string>
+    <string name="brink_car_library_empty">Et seuraa vielä yhtään podcastia. Lisää niitä ja selaa niitä sitten medianäytöstä.</string>
+    <string name="brink_car_speed">Nopeus</string>
+    <string name="brink_car_trim_silence_detail">Lyhentää puheen taukoja</string>
+    <string name="brink_car_volume_boost">Äänenvoimakkuuden lisäys</string>
+    <string name="brink_car_volume_boost_detail">Kovemmat äänet tiemelun yli</string>
+    <string name="brink_car_show_played">Näytä toistetut jaksot</string>
+    <string name="brink_car_show_played_detail">Sisällytä toistetut jaksot, kun selaat podcastia</string>
+    <string name="brink_car_metered_downloads">Lataa mobiilidatalla</string>
+    <string name="brink_car_metered_downloads_detail">Pois päältä säilyttää jaksojen lataukset Wi-Fi-verkkoon</string>
+    <string name="brink_car_downloads_note">Ladatut jaksot näkyvät medianäytön kohdassa Kirjasto → Lataukset ja toistetaan ilman yhteyttä.</string>
+    <string name="brink_car_notices">Ilmoitukset</string>
+    <string name="brink_car_library_notices">%1$s ilmoitukset</string>
+    <string name="brink_car_document_load_failed">Tätä asiakirjaa ei voitu ladata.</string>
+    <string name="brink_car_about_version">Parta autoille %1$s</string>
+    <string name="brink_car_about_guest">Kuuntele vieraana tai yhdistä Google-tilisi kirjaston synkronoinnissa.</string>
+    <string name="brink_car_open_source_licences">Avoimen lähdekoodin lisenssit</string>
+</resources>

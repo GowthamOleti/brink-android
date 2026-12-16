@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Vælg transskriptionspassage</string>
+    <string name="brink_use_passage">Brug markering</string>
+    <string name="brink_passage_missing">Ingen tidsbestemt transskription i nærheden af dette bogmærke. Åbn episodeudskriften, eller indtast citatet manuelt.</string>
+    <string name="brink_metered_paused">Afspilning sat på pause på målte data</string>
+    <string name="brink_play_linked_clip">Afspil klip · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Abiaraztea</string>
+    <string name="brink_p15_open_brink_to">Brink irekitzean</string>
+    <string name="brink_p15_open_brink_to_help">Aukeratu Brink irekitzean ikusten duzun lehen orria.</string>
+    <string name="brink_p15_page_inbox">Sarrera-ontzia</string>
+    <string name="brink_p15_page_library">Liburutegia</string>
+    <string name="brink_p15_page_search">Bilatu</string>
+    <string name="brink_p15_inbox_search">Bilatu atal berrietan</string>
+    <string name="brink_p15_inbox_no_matches">Ez dago emaitzarik</string>
+    <string name="brink_p15_inbox_no_matches_body">Saiatu beste izenburu, saio edo atal baten deskribapeneko esaldi batekin.</string>
+    <string name="brink_p15_inbox_caught_up">Egunean zaude</string>
+    <string name="brink_p15_inbox_caught_up_body">Ilaran jarri, amaitu edo artxibatzen dituzun atalak Sarrera-ontzitik ateratzen dira. Begiratu Hurrengoa, Entzute-historia edo Artxiboa atalean.</string>
+    <string name="brink_p15_inbox_check_new">Bilatu atal berriak</string>
+    <string name="brink_p15_inbox_heading_tip">Sakatu goiburu bat bere atalak tolesteko edo zabaltzeko.</string>
+    <string name="brink_p15_pill_show_first">Eraman hasierara</string>
+    <string name="brink_p15_pill_open_here">Hasi Sarrera-ontzia iragazki honekin</string>
+    <string name="brink_p15_pill_hide">Ezkutatu iragazkia</string>
+    <string name="brink_p15_group_collapsed">Tolestuta</string>
+    <string name="brink_p15_group_expanded">Zabalduta</string>
+    <string name="brink_p15_group_by_genre">Generoaren arabera</string>
+    <string name="brink_p15_group_other">Beste batzuk</string>
+    <string name="brink_p15_episodes_per_show">Atalak saioko</string>
+    <string name="brink_p15_home_layout">Hasierako diseinua</string>
+    <string name="brink_p15_home_standard">Estandarra</string>
+    <string name="brink_p15_home_simple">Sinplea</string>
+    <string name="brink_p15_home_standard_help">Hasi karruselarekin eta aukeratu dituzun Hasierako atalekin.</string>
+    <string name="brink_p15_home_simple_help">Hasi Jarraitu entzuten eta zure Sarrera-ontziarekin.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ireki zuzenean zure Sarrera-ontzia.</string>
+    <string name="brink_p15_expected_card">Espero diren kaleratzeak</string>
+    <string name="brink_p15_expected_card_help">Gaur zein saio espero diren erakusten duen txartela. Egutegi osoa Sarrera-ontziaren menuan dago.</string>
+    <string name="brink_p15_carousel_source">Erakutsi karruselean</string>
+    <string name="brink_p15_carousel_cards">Txartelak</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d txartel</item>
+        <item quantity="other">%d txartel</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Atal berriak</string>
+    <string name="brink_p15_carousel_starred">Zure saio gogokoenetatik</string>
+    <string name="brink_p15_carousel_new_help">Jarraitzen dituzun saioen berritasun guztiak.</string>
+    <string name="brink_p15_carousel_up_next_help">Ilaran jarri dituzun atalak, erreprodukzio-ordenan.</string>
+    <string name="brink_p15_carousel_starred_help">Gehien entzuten dituzun saioen atal berriak.</string>
+    <string name="brink_p15_carousel_empty_new">Ez dago ezer berririk orain</string>
+    <string name="brink_p15_carousel_empty_new_body">Jarraitu saio bati, eta haren atal berriak hemen agertuko dira, erreproduzitzeko prest.</string>
+    <string name="brink_p15_carousel_empty_up_next">Oraindik ez dago ezer ilaran</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Gehitu atal bat zure ilarara, eta hemen agertuko da.</string>
+    <string name="brink_p15_carousel_empty_starred">Oraindik ez dago gogokorik</string>
+    <string name="brink_p15_carousel_empty_starred_body">Entzun saio bat denbora batez, eta haren atal berriak karrusel honen buruan egongo dira.</string>
+    <string name="brink_p15_carousel_show_new">Erakutsi atal berriak</string>
+    <string name="brink_p15_auto_added_up_next">Automatikoki gehitu da Hurrengoa zerrendara</string>
+    <string name="brink_p15_releases_stale">Baliteke kaleratzeak eguneratuta ez egotea</string>
+    <string name="brink_p15_releases_stale_body">Azken eguneratzea: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Pasatu hatza erabat ezkerrera</string>
+    <string name="brink_p15_show_limits">Saioen mugak</string>
+    <string name="brink_p15_show_limits_help">Eman saio bati eguneko atal kopuru propioa.</string>
+    <string name="brink_p15_search_followed_shows">Bilatu jarraitzen dituzun saioetan</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d saiok muga propioa du</item>
+        <item quantity="other">%d saiok muga propioa dute</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Hatza erabat pasatzean, kanpoko ekintza exekutatzen da. Eskuinera pasatuta, atala ilaran jartzen da; ezkerrera pasatuta, artxibatu edo entzundako gisa markatzen da.</string>
+    <string name="brink_p15_your_schedule">Zure egutegia</string>
+    <string name="brink_p15_good_morning">Egun on</string>
+    <string name="brink_p15_good_afternoon">Arratsalde on</string>
+    <string name="brink_p15_good_evening">Gabon</string>
+    <string name="brink_p15_tomorrow">Bihar</string>
+    <string name="brink_p15_next_hour">hurrengo orduan</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">hurrengo %d orduetan</item>
+        <item quantity="other">hurrengo %d orduetan</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Gaur %1$d atal kaleratuko da: %2$d dagoeneko kaleratuta eta %3$d %4$s espero da.</item>
+        <item quantity="other">Gaur %1$d atal kaleratuko dira: %2$d dagoeneko kaleratuta eta %3$d %4$s espero dira.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Gaur %1$d atal kaleratuko da: %2$d dagoeneko kaleratuta eta %3$d oraindik espero da.</item>
+        <item quantity="other">Gaur %1$d atal kaleratuko dira: %2$d dagoeneko kaleratuta eta %3$d oraindik espero dira.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Gaur %1$d atal espero da: oraindik ez da kaleratu, %2$s espero da.</item>
+        <item quantity="other">Gaur %1$d atal espero dira: oraindik bat ere ez da kaleratu, guztiak %2$s espero dira.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Gaur %1$d atal espero da: oraindik ez da kaleratu.</item>
+        <item quantity="other">Gaur %1$d atal espero dira: oraindik bat ere ez da kaleratu.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Gaurko espero zenuen %1$d atala kaleratuta dago.</item>
+        <item quantity="other">Gaurko espero ziren %1$d atalak kaleratuta daude.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Bihar %1$d atal espero da, %2$s aldera.</item>
+        <item quantity="other">Bihar %1$d atal espero dira, %2$s aldetik aurrera.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Bihar %1$d atal espero da.</item>
+        <item quantity="other">Bihar %1$d atal espero dira.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%1$d atal espero da (%2$s), %3$s aldera.</item>
+        <item quantity="other">%1$d atal espero dira (%2$s), %3$s aldetik aurrera.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%1$d atal espero da (%2$s).</item>
+        <item quantity="other">%1$d atal espero dira (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Orain · %1$s</string>
+    <string name="brink_p15_delayed">Atzeratuta</string>
+    <string name="brink_p15_new_daily">Atal berriak egunero</string>
+    <string name="brink_p15_usually_drops">Normalean kaleratzen da: %1$s</string>
+    <string name="brink_p15_surprise_drop">Ezusteko kaleratzea</string>
+    <string name="brink_p15_back_after">Itzuli da, %1$s geroago</string>
+    <string name="brink_p15_span_pair">%1$s eta %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d egun</item>
+        <item quantity="other">%d egun</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d hilabete</item>
+        <item quantity="other">%d hilabete</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d urte</item>
+        <item quantity="other">%d urte</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ez da ezer espero</string>
+    <string name="brink_p15_nothing_expected_on">Jarraitzen dituzun saioetatik bat ere ez da normalean egun honetan kaleratzen (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Egunero</string>
+    <string name="brink_p15_cadence_every">Astero: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Astero</string>
+    <string name="brink_p15_cadence_biweekly">Bi astean behin</string>
+    <string name="brink_p15_cadence_monthly">Hilero</string>
+    <string name="brink_p15_cadence_occasional">Noizean behin</string>
+    <string name="brink_p15_mark_as_played">Markatu entzundako gisa</string>
+    <string name="brink_p15_mark_at_the_end">Amaieran</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min falta da</item>
+        <item quantity="other">%d min falta dira</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Minutu %d falta denean osatzen da, amaierako musikak atala amaitu gabe utz ez dezan. Pausatzeak ez du inoiz balio. 10 minututik behera, %%90 entzutea nahikoa da.</item>
+        <item quantity="other">%d minutu falta direnean osatzen da, amaierako musikak atala amaitu gabe utz ez dezan. Pausatzeak ez du inoiz balio. 10 minututik behera, %%90 entzutea nahikoa da.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Amaiera-amaieran bakarrik osatzen da.</string>
+    <string name="brink_p15_rewind_on_resume">Atzeratu berrekitean</string>
+    <string name="brink_p15_rewind_on_resume_help">Erreproduzitu berriro audio pixka bat kanpoan egon ondoren, testuingurua berreskuratzeko.</string>
+    <string name="brink_p15_rewind_amounts_footer">Berriro erreproduzitzen den zatia pausa zenbat iraun duen araberakoa da.</string>
+    <string name="brink_p15_rewind_right_away">Berehala</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 minuturen ondoren</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 ordu baino gehiago</string>
+    <string name="brink_p15_rewind_none">Bat ere ez</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundo</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minutu</item>
+        <item quantity="other">%d minutu</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Erakutsi erreproduzigailu osoa Brink-en atal berri bat hastean.</string>
+    <string name="brink_p15_bookmarks">Laster-markak</string>
+    <string name="brink_p15_one_tap_bookmark">Laster-marka sakatze bakarrean</string>
+    <string name="brink_p15_one_tap_bookmark_help">Gorde laster-marka bat berehala erreproduzigailuan Laster-marka sakatzean. Eduki sakatuta botoia ohar bat gehitzeko.</string>
+    <string name="brink_p15_bookmark_chime">Laster-markaren soinua</string>
+    <string name="brink_p15_bookmark_chime_help">Erreproduzitu soinu labur bat laster-marka bat gordetzen den bakoitzean.</string>
+    <string name="brink_p15_bookmark_saved">Laster-marka gorde da</string>
+    <string name="brink_p15_bookmark_with_note">Gehitu laster-marka bat oharrarekin</string>
+    <string name="brink_p15_download_upcoming">Deskargatu hurrengo atalak</string>
+    <string name="brink_p15_no_upcoming_downloads">Ez dago deskargatu beharreko hurrengo atalik.</string>
+    <string name="brink_p15_mark_up_next_played">Markatu Hurrengoa entzundako gisa</string>
+    <string name="brink_p15_mark_up_next_played_title">Hurrengoa entzundako gisa markatu?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Zain dagoen %d atal entzundako gisa markatuko da eta Hurrengoa zerrendatik aterako da. Ordena Hurrengoa zerrendaren historiatik leheneratu dezakezu.</item>
+        <item quantity="other">Zain dauden %d atal entzundako gisa markatuko dira eta Hurrengoa zerrendatik aterako dira. Ordena Hurrengoa zerrendaren historiatik leheneratu dezakezu.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Markatu guztiak entzundako gisa</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s abiaduran</string>
+    <string name="brink_p15_history_search">Bilatu atalak eta saioak</string>
+    <string name="brink_p15_history_all">Denak</string>
+    <string name="brink_p15_history_in_progress">Abian</string>
+    <string name="brink_p15_history_played">Entzunda</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Ordenatu</string>
+    <string name="brink_p15_history_sort_recent">Berrienak lehenengo</string>
+    <string name="brink_p15_history_sort_oldest">Zaharrenak lehenengo</string>
+    <string name="brink_p15_history_sort_show">Saioaren izena</string>
+    <string name="brink_p15_history_sort_length">Atalaren iraupena</string>
+    <string name="brink_p15_history_this_week">Aste honetan, lehenago</string>
+    <string name="brink_p15_history_this_month">Hilabete honetan</string>
+    <string name="brink_p15_history_percent_listened">%%%1$d entzunda</string>
+    <string name="brink_p15_history_none_in_progress">Ez dago atalik abian</string>
+    <string name="brink_p15_history_none_played">Ez dago entzundako atalik</string>
+    <string name="brink_p15_history_show_all">Erakutsi guztiak</string>
+    <string name="brink_p15_history_remove_selected">Kendu historiatik</string>
+    <string name="brink_p15_history_remove_detail">Gordetako posizioak, entzundako markak eta entzute-estatistikak mantendu egiten dira.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d atal historiatik kendu?</item>
+        <item quantity="other">%d atal historiatik kendu?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Kendu %d atal</item>
+        <item quantity="other">Kendu %d atal</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Azken jarduera</string>
+    <string name="brink_p15_stats_share">Partekatu estatistikak</string>
+    <string name="brink_p15_privacy_permissions">Brink-en baimenak Android-en ezarpenetan</string>
+    <string name="brink_p15_privacy_permissions_detail">Jakinarazpenak, biltegiratzea eta beste sarbide batzuk</string>
+    <string name="brink_p15_privacy_how_title">Nola kudeatzen dituen Brink-ek datuak</string>
+    <string name="brink_p15_privacy_no_tracking">Aplikazioen arteko jarraipenik ez</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink-ek ez zaitu jarraitzen beste enpresa batzuen aplikazio edo webguneetan.</string>
+</resources>

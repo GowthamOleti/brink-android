@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ट्रान्सक्रिप्टनि बाहागो सायख</string>
+    <string name="brink_use_passage">सायखनायखौ बाहाय</string>
+    <string name="brink_passage_missing">बेयाव समनि सिन गोनां ट्रान्सक्रिप्ट गैया। ट्रान्सक्रिप्टखौ खे एबा बाथ्राखौ लिर।</string>
+    <string name="brink_metered_paused">सिमायारि डाटायाव प्लेब्याकखौ थादों</string>
+    <string name="brink_play_linked_clip">क्लिप दाम · %1$s–%2$s</string>
+</resources>

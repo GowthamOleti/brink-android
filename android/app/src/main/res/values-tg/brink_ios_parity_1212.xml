@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«Ҳамеша омехта кардани Навбатӣ» фаъол аст. Қисми баъдӣ тасодуфан интихоб мешавад.</string>
+    <string name="brink_p12_after_up_next_list">Пас аз Навбатӣ: рӯйхати оғозкардаатонро идома диҳед</string>
+    <string name="brink_p12_after_up_next_show">Пас аз Навбатӣ: агар дастрас бошад, аз ҳамин подкаст худкор пахш кардан</string>
+    <string name="brink_p12_after_up_next_stops">Пас аз Навбатӣ: пахш қатъ мешавад</string>
+    <string name="brink_p12_up_next_settings">Танзимоти Навбатӣ</string>
+    <string name="brink_p12_shuffle_order_once">Тартибро як бор омехта кардан</string>
+    <string name="brink_p12_auto_added">Худкор илова шуд</string>
+    <string name="brink_p12_manually_queued">Дастӣ ба навбат гузошта шуд</string>
+    <string name="brink_p12_not_downloaded">Боргирӣ нашудааст</string>
+    <string name="brink_p12_playlist_save_limit">Дар рӯйхати пахш то 1 000 қисм нигоҳ доред.</string>
+    <string name="brink_p12_unliked">Писанд бекор шуд</string>
+    <string name="brink_p12_manage_playlists">Идоракунии рӯйхатҳои пахш</string>
+    <string name="brink_p12_manage_playlists_hint">Барои илова кардани ин қисм рӯйхати пахшро зер кунед. Барои хориҷ кардан рӯйхати қайдшударо зер кунед.</string>
+    <string name="brink_p12_removed_from_playlist">Аз %1$s хориҷ шуд</string>
+    <string name="brink_p12_playlist_no_changes">Ягон тағйирот нигоҳ дошта нашуд. Санҷед, ки қисм дастрас аст ва дар рӯйхати пахш ҷой ҳаст.</string>
+    <string name="brink_p12_playlist_play_title">Ин рӯйхати пахш чӣ тавр пахш шавад?</string>
+    <string name="brink_p12_playlist_play_body">«Навбатӣ пахш кардан» ва «Охирин пахш кардан» танҳо қисмҳои намерасидагиро илова мекунанд ва навбати ҷориатонро нигоҳ медоранд. Иваз кардан пахшро ҳозир оғоз мекунад ва %1$s-ро хориҷ мекунад. Навбати қаблиатон дар таърихи Навбатӣ нигоҳ дошта мешавад.</string>
+    <string name="brink_p12_replace_and_play">Навбатиро иваз карда пахш кунед</string>
+    <string name="brink_p12_playlist_type">Навъи рӯйхати пахш</string>
+    <string name="brink_p12_playlist_type_manual">Дастӣ</string>
+    <string name="brink_p12_playlist_type_smart">Ҳушманд</string>
+    <string name="brink_p12_smart_rule_guide">Барои худкор илова кардани қисмҳои мувофиқ қоидае интихоб кунед.</string>
+    <string name="brink_p12_smart_footer">Қисмҳои мувофиқ худкор пайдо мешаванд.</string>
+    <string name="brink_p12_manual_footer">Қисмҳоро худатон аз менюи ҳар қисм интихоб кунед.</string>
+    <string name="brink_p12_create_smart_playlist">Сохтани рӯйхати пахши ҳушманд</string>
+    <string name="brink_p12_filters_daily_limit">Филтрҳо ва ҳадди рӯзона</string>
+    <string name="brink_p12_custom_filters_daily_limit">Филтрҳои фардӣ ва ҳадди рӯзона</string>
+    <string name="brink_p12_auto_add_front">Қисмҳои нав ба аввали Навбатӣ мераванд.</string>
+    <string name="brink_p12_auto_add_end">Қисмҳои нав ба охири Навбатӣ мераванд.</string>
+    <string name="brink_p12_auto_add_starts_newest">Фаъол кардани ин аз навтарин қисми дастрас оғоз мекунад, сипас нашрҳои ояндаро илова мекунад.</string>
+    <string name="brink_p12_episode_filters">Филтрҳои қисм</string>
+    <string name="brink_p12_any_length">Ҳар гуна дарозӣ</string>
+    <string name="brink_p12_unknown_length_passes">Қисмҳое, ки дарозиашон номаълум аст, аз филтрҳои дарозӣ мегузаранд.</string>
+    <string name="brink_p12_minimum_length">Дарозии ҳадди ақал</string>
+    <string name="brink_p12_maximum_length">Дарозии ҳадди аксар</string>
+    <string name="brink_p12_episode_title">Унвони қисм</string>
+    <string name="brink_p12_title_includes">Унвон дар бар мегирад</string>
+    <string name="brink_p12_title_excludes">Унвон дар бар намегирад</string>
+    <string name="brink_p12_any_of_these_words">Ҳар яке аз ин калимаҳо</string>
+    <string name="brink_p12_none_of_these_words">Ҳеҷ яке аз ин калимаҳо</string>
+    <string name="brink_p12_daily_queue_limit">Ҳадди рӯзонаи навбат</string>
+    <string name="brink_p12_daily_limit_footer">Иловаҳои худкорро аз ин подкаст дар ин дастгоҳ ҳисоб мекунад. Пахш ё хориҷ кардани қисм ҷойро озод намекунад. Нисфи шаб аз нав оғоз мешавад.</string>
+    <string name="brink_p12_filters_future_only">Тағйирот ба нашрҳои оянда татбиқ мешавад. Қисмҳое, ки аллакай гузаронида шудаанд, дубора илова намешаванд.</string>
+    <string name="brink_p12_reset_filters">Аз нав танзим кардани филтрҳо</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d дақ</item>
+        <item quantity="other">%d дақ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d дар як рӯз</item>
+        <item quantity="other">%d дар як рӯз</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Худкор боргирӣ шуд</string>
+    <string name="brink_p12_download_settings">Танзимоти боргирӣ</string>
+    <string name="brink_p12_library_search_catalog">Дар феҳристи подкастҳо бо ҳамин калимаҳо ҷустуҷӯ кунед.</string>
+    <string name="brink_p12_search_all_podcasts">Ҷустуҷӯи ҳамаи подкастҳо</string>
+    <string name="brink_p12_search_your_library">Ҷустуҷӯ дар китобхонаи шумо</string>
+    <string name="brink_p12_following_status">Пайравӣ мекунед. %1$s</string>
+    <string name="brink_p12_alerts_on">Огоҳиҳои қисмҳои нав фаъоланд.</string>
+    <string name="brink_p12_alerts_off">Огоҳиҳои қисмҳои нав хомӯшанд.</string>
+    <string name="brink_p12_alerts_allow">Барои гирифтани огоҳиҳои қисмҳои нав ба огоҳиномаҳо иҷозат диҳед.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Таймери хоб ба %d дақиқа танзим шуд</item>
+        <item quantity="other">Таймери хоб ба %d дақиқа танзим шуд</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Таймери хоб то охири ин қисм танзим шуд</item>
+        <item quantity="other">Таймери хоб то охири %d қисм танзим шуд</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Таймери хоб то охири ин боб танзим шуд</item>
+        <item quantity="other">Таймери хоб то охири %d боб танзим шуд</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Таймери хоб %d дақиқа дароз карда шуд</item>
+        <item quantity="other">Таймери хоб %d дақиқа дароз карда шуд</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Таймери хоб хомӯш</string>
+    <string name="brink_p12_now_playing_label">Ҳозир пахш мешавад: %1$s, аз %2$s</string>
+    <string name="brink_p12_open_full_player">кушодани плеери пурра</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Ба ҷойи %1$d аз %2$d гузошта шуд</item>
+        <item quantity="other">Ба ҷойи %1$d аз %2$d гузошта шуд</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">аз YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Ҳадди аксари қисмҳо дар Навбатӣ</string>
+    <string name="brink_podcast_settings_archive_help">«Бойгонии ғайрифаъолҳо» вақтеро ҳисоб мекунад, ки аз охирин пахш, боргирӣ ё скан кардани қисм гузаштааст. «Нигоҳ доштани навтаринҳо» қисмҳои кӯҳнаи аз ин шумора зиёдро ба бойгонӣ мегузорад ва қисми ҷорӣ, Навбатӣ ва хатчӯбҳоро нигоҳ медорад.</string>
+    <string name="brink_p12_sleep_set_this_episode">Таймери хоб то охири ин қисм танзим шуд</string>
+    <string name="brink_p12_sleep_set_this_chapter">Таймери хоб то охири ин боб танзим шуд</string>
+</resources>

@@ -79,6 +79,8 @@ private const val ResultsPastel = 4
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OnboardingSuggestions(
+    language: BrinkOnboardingLanguage,
+    choices: List<BrinkOnboardingTopic>,
     model: BrinkViewModel,
     topics: List<String>,
     replay: Boolean,
@@ -95,7 +97,7 @@ internal fun OnboardingSuggestions(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var reload by remember { mutableIntStateOf(0) }
-    val selectedTopics = remember(topics) { BrinkOnboardingPolicy.suggestionTopics(topics) }
+    val selectedTopics = remember(topics, choices) { BrinkOnboardingPolicy.suggestionTopics(topics, choices) }
     val shelves = remember { mutableStateMapOf<String, List<Show>>() }
     var loading by remember { mutableStateOf(true) }
     var searching by remember { mutableStateOf(false) }
@@ -111,7 +113,7 @@ internal fun OnboardingSuggestions(
             // A fixed two-request window keeps network and decode work bounded across 19 topics.
             selectedTopics.chunked(2).forEach { window ->
                 window.map { topic ->
-                    async { shelves[topic.name] = model.onboardingTopicShows(topic) }
+                    async { shelves[topic.name] = model.onboardingTopicShows(topic, language) }
                 }.forEach { it.await() }
             }
         }
@@ -123,7 +125,7 @@ internal fun OnboardingSuggestions(
         searching = term.length >= 2 && !offline
         if (!searching) return@LaunchedEffect
         delay(300)
-        results = try { model.searchOnboardingShows(term) }
+        results = try { model.searchOnboardingShows(term, language) }
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { emptyList() }
         searching = false
@@ -133,9 +135,8 @@ internal fun OnboardingSuggestions(
     val remaining = BrinkOnboardingPolicy.remaining(followed, picks, target)
     val chartCandidates by remember { derivedStateOf { shelves.values.flatten() } }
     val leave = onLeave?.takeIf { BrinkOnboardingPolicy.canContinueWithCurrentLibrary(loading || searching, followed, chartCandidates + results, picks) }
-        ?: onSkipFollows.takeIf { remaining > 0 &&
-            BrinkOnboardingPolicy.offersFollowSkip(replay, offline, loading || searching, chartCandidates.isNotEmpty() || results.isNotEmpty()) }
-    val selected = remember(followed, picks) { followed + picks }
+            val selected = remember(followed, picks) { followed + picks }
+            val nothingChosen = selected.isEmpty()
 
     // The search keyboard closes from its Search key, from Back, and as soon as the page is dragged.
     val focus = LocalFocusManager.current
@@ -171,7 +172,7 @@ internal fun OnboardingSuggestions(
             brinkPageSlide(if (targetState != null) slide else -slide)
         }) { topic ->
             if (topic != null) {
-                OnboardingTopicChart(model, topic, shelves[topic.name].orEmpty(), followed, selected, enabled,
+                OnboardingTopicChart(model, language, choices.indexOf(topic), topic, shelves[topic.name].orEmpty(), followed, selected, enabled,
                     PaddingValues(start = start, top = top, end = end, bottom = bottom), onToggle)
                 return@AnimatedContent
             }
@@ -179,8 +180,7 @@ internal fun OnboardingSuggestions(
                 contentPadding = PaddingValues(top = top, bottom = bottom),
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
                 item("heading") {
-                    val detail = if (replay) stringResource(R.string.brink_onboarding_suggestions_detail)
-                        else stringResource(R.string.brink_onboarding_follow_requirement, target)
+                    val detail = stringResource(R.string.brink_onboarding_suggestions_detail)
                     OnboardingHeading(stringResource(R.string.brink_onboarding_suggestions), detail, edges)
                 }
                 item("import") { OnboardingImportCard(enabled, onImport, edges) }
@@ -211,7 +211,7 @@ internal fun OnboardingSuggestions(
                     else if (results.isEmpty()) item("search-empty") {
                         Box(edges) {
                             EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4),
-                                BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
+                                icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, compact = true) {
                                 BrinkEmptyAction(stringResource(R.string.brink_onboarding_clear_search)) { query = "" }
                             }
                         }
@@ -225,7 +225,7 @@ internal fun OnboardingSuggestions(
                     val shows = shelves[topic.name]
                     if (!shows.isNullOrEmpty()) {
                         OnboardingShelf(stringResource(R.string.brink_onboarding_top_chart, brinkTopicLabel(topic.name)), shows, followed,
-                            selected, enabled, BrinkOnboardingPolicy.topics.indexOf(topic), start, end, onToggle,
+                            selected, enabled, choices.indexOf(topic), start, end, onToggle,
                             onMore = { dismissKeyboard(); onSeeAll(topic.name) })
                     }
                 }
@@ -234,7 +234,7 @@ internal fun OnboardingSuggestions(
                     Box(edges) {
                         if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_onboarding), compact = true)
                         else EmptyCollection(stringResource(R.string.brink_empty_onboarding_unavailable),
-                            stringResource(R.string.brink_empty_onboarding_support), BrinkSymbols.Podcasts, compact = true) {
+                            stringResource(R.string.brink_empty_onboarding_support), icon = BrinkSymbols.Podcasts, compact = true) {
                             BrinkEmptyAction(stringResource(R.string.brink_onboarding_retry), BrinkSymbols.Refresh) { reload++ }
                         }
                     }
@@ -259,13 +259,12 @@ internal fun OnboardingSuggestions(
                     if (!replay) OnboardingPickSlots(chosen, target - remaining, target)
                     val colors = MaterialTheme.colorScheme
                     OnboardingContinue(
-                        label = if (replay && remaining > 0) pluralStringResource(R.plurals.brink_onboarding_follow_more, remaining, remaining)
-                            else stringResource(R.string.brink_ui_continue_31fbef),
-                        enabled = enabled && remaining == 0,
+                        label = stringResource(if (nothingChosen) R.string.brink_onboarding_import_skip else R.string.brink_ui_continue_31fbef),
+                        enabled = enabled,
                         colors = ButtonDefaults.buttonColors(
                             disabledContainerColor = colors.onSurface.copy(alpha = .12f).compositeOver(colors.surfaceContainerLowest),
                             disabledContentColor = colors.onSurface.copy(alpha = .38f).compositeOver(colors.surfaceContainerLowest)),
-                        onClick = onSave)
+                        onClick = if (nothingChosen) onSkipFollows else onSave)
                     if (leave != null) TextButton(onClick = leave, enabled = enabled, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(if (followed.isEmpty()) R.string.brink_onboarding_continue_empty else R.string.brink_onboarding_continue_library),
                             textAlign = TextAlign.Center)
@@ -279,11 +278,10 @@ internal fun OnboardingSuggestions(
 /** "See all": a topic's full chart as its own edge-to-edge page, in the same rounded-square cards as its shelf. */
 @Composable
 private fun OnboardingTopicChart(
-    model: BrinkViewModel, topic: BrinkOnboardingTopic, preview: List<Show>, followed: Set<String>, selected: Set<String>,
+    model: BrinkViewModel, language: BrinkOnboardingLanguage, pastel: Int, topic: BrinkOnboardingTopic, preview: List<Show>, followed: Set<String>, selected: Set<String>,
     enabled: Boolean, padding: PaddingValues, onToggle: (String) -> Unit,
 ) {
-    val shows by produceState(preview, topic) { value = model.onboardingTopicShows(topic, expanded = true).ifEmpty { preview } }
-    val pastel = BrinkOnboardingPolicy.topics.indexOf(topic)
+    val shows by produceState(preview, topic) { value = model.onboardingTopicShows(topic, language, expanded = true).ifEmpty { preview } }
     LazyVerticalGrid(GridCells.Adaptive(104.dp), Modifier.fillMaxSize(), contentPadding = padding,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">སྤྱོད་བདེའི་མཐུན་རྐྱེན།</string>
+    <string name="brink_a11y_high_contrast">ཁྱད་པར་ཆེ་རུ་གཏོང་བ།</string>
+    <string name="brink_a11y_high_contrast_help">ཡི་གེ་དང་མཐའ་མཚམས་གསལ་པོ་བཟོས། ཡིག་བསྒྱུར་གྱི་ཆེད་དུ་ཆེས་མཐོའི་ཁྱད་པར་བེད་སྤྱོད་བྱེད་དགོས།</string>
+    <string name="brink_a11y_bold_text">ཡིག་གཟུགས་སྦོམ་པོ།</string>
+    <string name="brink_a11y_bold_text_help">མགོ་བརྗོད་དང་མིང་བྱང་དང་ཚིག་ཡིག་ལ་ཡི་གེ་མཐུག་པོ་བེད་སྤྱོད་བྱེད་དགོས།</string>
+    <string name="brink_a11y_manual_transcript">ལག་ཐོག་ནས་བཤུད་བཤུད་བྱེད་པ།</string>
+    <string name="brink_a11y_manual_transcript_help">རང་འགུལ་གྱིས་སྒྲིལ་བར་ «གླུ་གཞས་རྗེས་འདེད།» འདེམས།</string>
+    <string name="brink_a11y_extended_undo">ཕྱིར་འཐེན་བྱེད་པའི་དུས་ཚོད་མང་བ།</string>
+    <string name="brink_a11y_extended_undo_help">ཕྱིར་འཐེན་གདམ་ག་ཉུང་མཐར་སྐར་ཆ་ 30 རིང་སྟོན།</string>
+    <string name="brink_a11y_system">Android · སྤྱོད་བདེའི་མཐུན་རྐྱེན། · སྒྲིག་སྟངས།</string>
+    <string name="brink_a11y_system_help">ཡི་གེའི་ཆེ་ཆུང་དང་ཆེ་རུ་གཏོང་ཆས་དང་གློག་བརྙན་ཀློག་ཆས་སོགས་ཀྱི་སྒྲིག་སྟངས་སྙོམ་སྒྲིག་བྱེད།</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

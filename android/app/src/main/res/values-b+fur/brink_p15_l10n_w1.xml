@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Inviament</string>
+    <string name="brink_p15_open_brink_to">Vierç Brink su</string>
+    <string name="brink_p15_open_brink_to_help">Sielç la prime pagjine che tu viodis cuant che Brink si vierç.</string>
+    <string name="brink_p15_page_inbox">Cassele di jentrade</string>
+    <string name="brink_p15_page_library">Biblioteche</string>
+    <string name="brink_p15_page_search">Ricercje</string>
+    <string name="brink_p15_inbox_search">Cîr tai gnûfs episodis</string>
+    <string name="brink_p15_inbox_no_matches">Nissun risultât</string>
+    <string name="brink_p15_inbox_no_matches_body">Prove un altri titul, une altre trasmission o une frase de descrizion di un episodi.</string>
+    <string name="brink_p15_inbox_caught_up">Tu sês in pari</string>
+    <string name="brink_p15_inbox_caught_up_body">I episodis che tu metis in code, che tu finissis o che tu archiviis a jessin de cassele di jentrade. Cjale in In code, te Cronologjie di scolte o tal Archivi.</string>
+    <string name="brink_p15_inbox_check_new">Controle i gnûfs episodis</string>
+    <string name="brink_p15_inbox_heading_tip">Tocje un titul di sezion par sierâ o vierzi i siei episodis.</string>
+    <string name="brink_p15_pill_show_first">Met tal inizi</string>
+    <string name="brink_p15_pill_open_here">Tache la cassele di jentrade cun chest filtri</string>
+    <string name="brink_p15_pill_hide">Plate il filtri</string>
+    <string name="brink_p15_group_collapsed">Sierât</string>
+    <string name="brink_p15_group_expanded">Viert</string>
+    <string name="brink_p15_group_by_genre">Par gjenar</string>
+    <string name="brink_p15_group_other">Altri</string>
+    <string name="brink_p15_episodes_per_show">Episodis par trasmission</string>
+    <string name="brink_p15_home_layout">Disposizion de Inizi</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Sempliç</string>
+    <string name="brink_p15_home_standard_help">Tache cul carosel e cu lis sezions de Inizi che tu âs sielzût.</string>
+    <string name="brink_p15_home_simple_help">Tache cun Continue a scoltâ e la tô cassele di jentrade.</string>
+    <string name="brink_p15_home_simple_inbox_help">Vierç dret la tô cassele di jentrade.</string>
+    <string name="brink_p15_expected_card">Jessudis previodudis</string>
+    <string name="brink_p15_expected_card_help">La schede che e mostre cualis trasmissions a son previodudis vuê. Il calendari complet al reste tal menù de cassele di jentrade.</string>
+    <string name="brink_p15_carousel_source">Mostre tal carosel</string>
+    <string name="brink_p15_carousel_cards">Schedis</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d schede</item>
+        <item quantity="other">%d schedis</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Gnûfs episodis</string>
+    <string name="brink_p15_carousel_starred">Des tôs trasmissions preferidis</string>
+    <string name="brink_p15_carousel_new_help">Dutis lis novitâts des trasmissions che tu ur stâs daûr.</string>
+    <string name="brink_p15_carousel_up_next_help">I episodis che tu âs metût in code, tal ordin di riproduzion.</string>
+    <string name="brink_p15_carousel_starred_help">I gnûfs episodis des trasmissions che tu scoltis di plui.</string>
+    <string name="brink_p15_carousel_empty_new">Nuie di gnûf par cumò</string>
+    <string name="brink_p15_carousel_empty_new_body">Sta daûr a une trasmission e i siei gnûfs episodis a comparissaran achì, pronts di scoltâ.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ancjemò nuie in code</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Zonte un episodi ae tô code e al comparirà achì.</string>
+    <string name="brink_p15_carousel_empty_starred">Ancjemò nissune preferide</string>
+    <string name="brink_p15_carousel_empty_starred_body">Scolte une trasmission par un pôc e i siei gnûfs episodis a vierzaran chest carosel.</string>
+    <string name="brink_p15_carousel_show_new">Mostre i gnûfs episodis</string>
+    <string name="brink_p15_auto_added_up_next">Zontât in automatic a In code</string>
+    <string name="brink_p15_releases_stale">Lis jessudis a podaressin no jessi inzornadis</string>
+    <string name="brink_p15_releases_stale_body">Ultin inzornament: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Scoriment complet a çampe</string>
+    <string name="brink_p15_show_limits">Limits par trasmission</string>
+    <string name="brink_p15_show_limits_help">Da a une trasmission il so numar di episodis par dì.</string>
+    <string name="brink_p15_search_followed_shows">Cîr tes trasmissions che tu ur stâs daûr</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d trasmission e à il so limit</item>
+        <item quantity="other">%d trasmissions a àn il lôr limit</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Un scoriment complet al fâs la azion plui esterne. Scor a diestre par meti l’episodi in code; scor a çampe par archiviâlu o segnâlu come scoltât.</string>
+    <string name="brink_p15_your_schedule">Il to calendari</string>
+    <string name="brink_p15_good_morning">Bundì</string>
+    <string name="brink_p15_good_afternoon">Bundì</string>
+    <string name="brink_p15_good_evening">Buine sere</string>
+    <string name="brink_p15_tomorrow">Doman</string>
+    <string name="brink_p15_next_hour">te prossime ore</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">tes prossimis %d oris</item>
+        <item quantity="other">tes prossimis %d oris</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Vuê al jes %1$d episodi: %2$d za disponibil e %3$d previodût %4$s.</item>
+        <item quantity="other">Vuê a jessin %1$d episodis: %2$d za disponibii e %3$d previodûts %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Vuê al jes %1$d episodi: %2$d za disponibil e %3$d ancjemò previodût.</item>
+        <item quantity="other">Vuê a jessin %1$d episodis: %2$d za disponibii e %3$d ancjemò previodûts.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Vuê al è previodût %1$d episodi: nol è ancjemò jessût, previodût %2$s.</item>
+        <item quantity="other">Vuê a son previodûts %1$d episodis: nissun nol è ancjemò jessût, ducj previodûts %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Vuê al è previodût %1$d episodi: nol è ancjemò jessût.</item>
+        <item quantity="other">Vuê a son previodûts %1$d episodis: nissun nol è ancjemò jessût.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Il to %1$d episodi previodût par vuê al è za jessût.</item>
+        <item quantity="other">Ducj i %1$d episodis previodûts par vuê a son za jessûts.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Doman al è previodût %1$d episodi, ator des %2$s.</item>
+        <item quantity="other">Doman a son previodûts %1$d episodis, a partî des %2$s plui o mancul.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Doman al è previodût %1$d episodi.</item>
+        <item quantity="other">Doman a son previodûts %1$d episodis.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Al è previodût %1$d episodi di %2$s, ator des %3$s.</item>
+        <item quantity="other">A son previodûts %1$d episodis di %2$s, a partî des %3$s plui o mancul.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Al è previodût %1$d episodi di %2$s.</item>
+        <item quantity="other">A son previodûts %1$d episodis di %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Cumò · %1$s</string>
+    <string name="brink_p15_delayed">In ritart</string>
+    <string name="brink_p15_new_daily">Gnûfs episodis ogni dì</string>
+    <string name="brink_p15_usually_drops">Di solit al jes di %1$s</string>
+    <string name="brink_p15_surprise_drop">Jessude a sorprese</string>
+    <string name="brink_p15_back_after">Tornade dopo %1$s</string>
+    <string name="brink_p15_span_pair">%1$s e %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d dì</item>
+        <item quantity="other">%d dîs</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mês</item>
+        <item quantity="other">%d mês</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d an</item>
+        <item quantity="other">%d agns</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nuie di previodût</string>
+    <string name="brink_p15_nothing_expected_on">Nissune trasmission che tu i stâs daûr e jes di solit di %1$s.</string>
+    <string name="brink_p15_cadence_daily">Ogni dì</string>
+    <string name="brink_p15_cadence_every">Ogni %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ogni setemane</string>
+    <string name="brink_p15_cadence_biweekly">Ogni dôs setemanis</string>
+    <string name="brink_p15_cadence_monthly">Ogni mês</string>
+    <string name="brink_p15_cadence_occasional">Ogni tant</string>
+    <string name="brink_p15_mark_as_played">Segne come scoltât</string>
+    <string name="brink_p15_mark_at_the_end">Ae fin</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Al mancje %d min</item>
+        <item quantity="other">A mancjin %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Completât cuant che al mancje %d minût, cussì lis musichis di fin no lu lassin a metât. La pause no conte mai. Sot dai 10 minûts, al conte il 90%% scoltât.</item>
+        <item quantity="other">Completât cuant che a mancjin %d minûts, cussì lis musichis di fin no lu lassin a metât. La pause no conte mai. Sot dai 10 minûts, al conte il 90%% scoltât.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Completât dome propit ae fin.</string>
+    <string name="brink_p15_rewind_on_resume">Torne indaûr ae ripierture</string>
+    <string name="brink_p15_rewind_on_resume_help">Torne a scoltâ un pôc di audio dopo che tu sês stât vie, par cjapâ di gnûf il fîl.</string>
+    <string name="brink_p15_rewind_amounts_footer">Trop che si torne a scoltâ al dipent di trop timp che tu âs metût in pause.</string>
+    <string name="brink_p15_rewind_right_away">Subit</string>
+    <string name="brink_p15_rewind_after_30_minutes">Dopo 30 minûts</string>
+    <string name="brink_p15_rewind_more_than_a_day">Plui di 24 oris</string>
+    <string name="brink_p15_rewind_none">Nissun</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d secont</item>
+        <item quantity="other">%d seconts</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minût</item>
+        <item quantity="other">%d minûts</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Mostre il letôr intîr cuant che tu tachis un gnûf episodi in Brink.</string>
+    <string name="brink_p15_bookmarks">Segnalibris</string>
+    <string name="brink_p15_one_tap_bookmark">Segnalibri cuntun tocj</string>
+    <string name="brink_p15_one_tap_bookmark_help">Salve subit un segnalibri cuant che tu tocjis Segnalibri tal letôr. Ten fracât il boton par zontâ une note.</string>
+    <string name="brink_p15_bookmark_chime">Sun dal segnalibri</string>
+    <string name="brink_p15_bookmark_chime_help">Fâs sunâ un sun curt ogni volte che si salve un segnalibri.</string>
+    <string name="brink_p15_bookmark_saved">Segnalibri salvât</string>
+    <string name="brink_p15_bookmark_with_note">Zonte un segnalibri cuntune note</string>
+    <string name="brink_p15_download_upcoming">Discjame i prossims episodis</string>
+    <string name="brink_p15_no_upcoming_downloads">Nissun prossim episodi di discjamâ.</string>
+    <string name="brink_p15_mark_up_next_played">Segne In code come scoltât</string>
+    <string name="brink_p15_mark_up_next_played_title">Segnâ In code come scoltât?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d episodi in spiete al vignarà segnât come scoltât e al jessarà di In code. Tu puedis ripristinâ l’ordin de cronologjie di In code.</item>
+        <item quantity="other">%d episodis in spiete a vignaran segnâts come scoltâts e a jessaran di In code. Tu puedis ripristinâ l’ordin de cronologjie di In code.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Segne ducj come scoltâts</string>
+    <string name="brink_p15_queue_at_speed">%1$s · a %2$s</string>
+    <string name="brink_p15_history_search">Cîr episodis e trasmissions</string>
+    <string name="brink_p15_history_all">Dut</string>
+    <string name="brink_p15_history_in_progress">In cors</string>
+    <string name="brink_p15_history_played">Scoltâts</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Ordene</string>
+    <string name="brink_p15_history_sort_recent">Prime i plui resints</string>
+    <string name="brink_p15_history_sort_oldest">Prime i plui vecjos</string>
+    <string name="brink_p15_history_sort_show">Non de trasmission</string>
+    <string name="brink_p15_history_sort_length">Durade dal episodi</string>
+    <string name="brink_p15_history_this_week">Prime in cheste setemane</string>
+    <string name="brink_p15_history_this_month">Chest mês</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% scoltât</string>
+    <string name="brink_p15_history_none_in_progress">Nissun episodi in cors</string>
+    <string name="brink_p15_history_none_played">Nissun episodi scoltât</string>
+    <string name="brink_p15_history_show_all">Mostre dut</string>
+    <string name="brink_p15_history_remove_selected">Gjave de cronologjie</string>
+    <string name="brink_p15_history_remove_detail">Lis posizions salvadis, i segns di scolte e lis statistichis di scolte a restin.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Gjavâ %d episodi de cronologjie?</item>
+        <item quantity="other">Gjavâ %d episodis de cronologjie?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Gjave %d episodi</item>
+        <item quantity="other">Gjave %d episodis</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ativitât resinte</string>
+    <string name="brink_p15_stats_share">Sparte lis statistichis</string>
+    <string name="brink_p15_privacy_permissions">Permès di Brink tes impostazions di Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notificazions, memorie e altris acès</string>
+    <string name="brink_p15_privacy_how_title">Cemût che Brink al trate i dâts</string>
+    <string name="brink_p15_privacy_no_tracking">Nissun tracament tra aplicazions</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink no ti tracie tes aplicazions o tai sîts web di altris impresis.</string>
+</resources>

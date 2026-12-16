@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Je zapnuté Vždy náhodně řadit Nadcházející. Další epizoda se vybere náhodně.</string>
+    <string name="brink_p12_after_up_next_list">Po Nadcházejících: pokračovat v rozehraném seznamu</string>
+    <string name="brink_p12_after_up_next_show">Po Nadcházejících: automaticky přehrávat z tohoto pořadu, pokud to jde</string>
+    <string name="brink_p12_after_up_next_stops">Po Nadcházejících: přehrávání se zastaví</string>
+    <string name="brink_p12_up_next_settings">Nastavení Nadcházejících</string>
+    <string name="brink_p12_shuffle_order_once">Jednou zamíchat pořadí</string>
+    <string name="brink_p12_auto_added">Přidáno automaticky</string>
+    <string name="brink_p12_manually_queued">Zařazeno ručně</string>
+    <string name="brink_p12_not_downloaded">Nestaženo</string>
+    <string name="brink_p12_playlist_save_limit">Do playlistu můžeš uložit až 1 000 epizod.</string>
+    <string name="brink_p12_unliked">Srdíčko odebráno</string>
+    <string name="brink_p12_manage_playlists">Spravovat playlisty</string>
+    <string name="brink_p12_manage_playlists_hint">Klepnutím na playlist do něj přidáš tuto epizodu. Klepnutím na zaškrtnutý playlist ji z něj odebereš.</string>
+    <string name="brink_p12_removed_from_playlist">Odebráno z %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Změny se neuložily. Zkontroluj, že je epizoda dostupná a playlist má volné místo.</string>
+    <string name="brink_p12_playlist_play_title">Jak se má tento playlist přehrát?</string>
+    <string name="brink_p12_playlist_play_body">Přehraj jako další a Přehraj jako poslední přidají jen chybějící epizody a zachovají aktuální frontu. Nahrazení hned spustí přehrávání a odebere %1$s. Předchozí fronta se uloží do historie Nadcházejících.</string>
+    <string name="brink_p12_replace_and_play">Nahradit Nadcházející a přehrát</string>
+    <string name="brink_p12_playlist_type">Typ playlistu</string>
+    <string name="brink_p12_playlist_type_manual">Ruční</string>
+    <string name="brink_p12_playlist_type_smart">Chytrý</string>
+    <string name="brink_p12_smart_rule_guide">Vyber pravidlo, podle kterého se odpovídající epizody přidají automaticky.</string>
+    <string name="brink_p12_smart_footer">Odpovídající epizody se objeví automaticky.</string>
+    <string name="brink_p12_manual_footer">Epizody vybírej sám z nabídky kterékoli epizody.</string>
+    <string name="brink_p12_create_smart_playlist">Vytvořit chytrý playlist</string>
+    <string name="brink_p12_filters_daily_limit">Filtry a denní limit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Vlastní filtry a denní limit</string>
+    <string name="brink_p12_auto_add_front">Nové epizody jdou na začátek Nadcházejících.</string>
+    <string name="brink_p12_auto_add_end">Nové epizody jdou na konec Nadcházejících.</string>
+    <string name="brink_p12_auto_add_starts_newest">Po zapnutí se začne nejnovější dostupnou epizodou a pak se budou přidávat budoucí díly.</string>
+    <string name="brink_p12_episode_filters">Filtry epizod</string>
+    <string name="brink_p12_any_length">Libovolná délka</string>
+    <string name="brink_p12_unknown_length_passes">Epizody s neznámou délkou projdou filtry délky.</string>
+    <string name="brink_p12_minimum_length">Minimální délka</string>
+    <string name="brink_p12_maximum_length">Maximální délka</string>
+    <string name="brink_p12_episode_title">Název epizody</string>
+    <string name="brink_p12_title_includes">Název obsahuje</string>
+    <string name="brink_p12_title_excludes">Název neobsahuje</string>
+    <string name="brink_p12_any_of_these_words">Kterékoli z těchto slov</string>
+    <string name="brink_p12_none_of_these_words">Žádné z těchto slov</string>
+    <string name="brink_p12_daily_queue_limit">Denní limit fronty</string>
+    <string name="brink_p12_daily_limit_footer">Počítá automatická přidání z tohoto pořadu na tomto zařízení. Přehrání ani odebrání epizody místo neuvolní. Nuluje se o půlnoci.</string>
+    <string name="brink_p12_filters_future_only">Změny platí pro budoucí díly. Už přeskočené epizody se znovu nepřidají.</string>
+    <string name="brink_p12_reset_filters">Resetovat filtry</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="few">%d min</item>
+        <item quantity="many">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d denně</item>
+        <item quantity="few">%d denně</item>
+        <item quantity="many">%d denně</item>
+        <item quantity="other">%d denně</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Staženo automaticky</string>
+    <string name="brink_p12_download_settings">Nastavení stahování</string>
+    <string name="brink_p12_library_search_catalog">Hledat stejná slova v katalogu podcastů.</string>
+    <string name="brink_p12_search_all_podcasts">Hledat ve všech podcastech</string>
+    <string name="brink_p12_search_your_library">Hledat v knihovně</string>
+    <string name="brink_p12_following_status">Sleduješ. %1$s</string>
+    <string name="brink_p12_alerts_on">Upozornění na nové epizody jsou zapnutá.</string>
+    <string name="brink_p12_alerts_off">Upozornění na nové epizody jsou vypnutá.</string>
+    <string name="brink_p12_alerts_allow">Povol oznámení, abys dostával upozornění na nové epizody.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Časovač spánku nastaven na %d minutu</item>
+        <item quantity="few">Časovač spánku nastaven na %d minuty</item>
+        <item quantity="many">Časovač spánku nastaven na %d minuty</item>
+        <item quantity="other">Časovač spánku nastaven na %d minut</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Časovač spánku nastaven na konec této epizody</item>
+        <item quantity="few">Časovač spánku nastaven na konec %d epizod</item>
+        <item quantity="many">Časovač spánku nastaven na konec %d epizody</item>
+        <item quantity="other">Časovač spánku nastaven na konec %d epizod</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Časovač spánku nastaven na konec této kapitoly</item>
+        <item quantity="few">Časovač spánku nastaven na konec %d kapitol</item>
+        <item quantity="many">Časovač spánku nastaven na konec %d kapitoly</item>
+        <item quantity="other">Časovač spánku nastaven na konec %d kapitol</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Časovač spánku prodloužen o %d minutu</item>
+        <item quantity="few">Časovač spánku prodloužen o %d minuty</item>
+        <item quantity="many">Časovač spánku prodloužen o %d minuty</item>
+        <item quantity="other">Časovač spánku prodloužen o %d minut</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Časovač spánku vypnut</string>
+    <string name="brink_p12_now_playing_label">Právě hraje: %1$s, z pořadu %2$s</string>
+    <string name="brink_p12_open_full_player">otevřít celý přehrávač</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Přesunuto na pozici %1$d z %2$d</item>
+        <item quantity="few">Přesunuto na pozici %1$d z %2$d</item>
+        <item quantity="many">Přesunuto na pozici %1$d z %2$d</item>
+        <item quantity="other">Přesunuto na pozici %1$d z %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">z YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Max. epizod v Nadcházejících</string>
+    <string name="brink_podcast_settings_archive_help">Archivace neaktivních počítá čas od posledního přehrání, stažení nebo prohledání epizody. Ponechat nejnovější archivuje starší epizody nad tento počet a zachová aktuální epizodu, Nadcházející a záložky.</string>
+    <string name="brink_p12_sleep_set_this_episode">Časovač spánku nastaven na konec této epizody</string>
+    <string name="brink_p12_sleep_set_this_chapter">Časovač spánku nastaven na konec této kapitoly</string>
+</resources>

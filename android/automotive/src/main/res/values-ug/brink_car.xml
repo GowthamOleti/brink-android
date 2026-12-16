@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">بۇ قۇرۇلۇشتا Google كۈتۈپخانىسىنى ماسقەدەملىگىلى بولمايدۇ.</string>
+    <string name="brink_car_sync_description">ئۈندىدارىڭىز ، قويۇش تىزىملىكىڭىز ۋە ئاڭلاش جەريانىڭىزنى ماسقەدەملەش ئۈچۈن تېلېفونىڭىزدىكى Google ھېساباتىنى ئىشلىتىڭ.</string>
+    <string name="brink_car_opml_link">HTTPS OPML ھۆججىتىگە ئۇلىنىدۇ</string>
+    <string name="brink_car_section_sync">كۈتۈپخانىنى ماسقەدەملەش</string>
+    <string name="brink_car_library_load_failed">كۈتۈپخانىڭىزنى ئاچقىلى بولمىدى. تەڭشەكلەرنى تاقاپ قايتا سىناڭ.</string>
+    <string name="brink_car_search_no_results">Podcasts ماس كەلمەيدۇ \"%1$s\".</string>
+    <string name="brink_car_search_prompt">ئەگىشىدىغان podcast نى ئىزدەڭ.</string>
+    <string name="brink_car_refresh_episodes">بۆلەكلەرنى يېڭىلاڭ</string>
+    <string name="brink_car_library_empty">سىز تېخى ھېچقانداق پودكاستقا ئەگەشمەيسىز. بەزىلىرىنى قوشۇڭ ، ئاندىن ئۇلارنى مېدىيا ئېكرانىدىن كۆرۈڭ.</string>
+    <string name="brink_car_speed">سۈرئەت</string>
+    <string name="brink_car_trim_silence_detail">سۆزلەشتە توختاپ قېلىشنى قىسقارتىدۇ</string>
+    <string name="brink_car_volume_boost">ئاۋازىنى ئاشۇرۇش</string>
+    <string name="brink_car_volume_boost_detail">يول شاۋقۇنىدىن يۇقىرى ئاۋاز</string>
+    <string name="brink_car_show_played">كۆرسىتىلگەن قىسىملارنى كۆرسىتىش</string>
+    <string name="brink_car_show_played_detail">Podcast نى كۆرگەندە ئوينىغان بۆلەكلەرنى ئۆز ئىچىگە ئالىدۇ</string>
+    <string name="brink_car_metered_downloads">كۆچمە سانلىق مەلۇماتتىن چۈشۈرۈڭ</string>
+    <string name="brink_car_metered_downloads_detail">بۆلەكلەرنى چۈشۈرۈش Wi-Fi غا ساقلىنىدۇ</string>
+    <string name="brink_car_downloads_note">چۈشۈرۈلگەن بۆلەكلەر كۇتۇپخانا under مېدىيا ئېكرانىدا چۈشۈرۈش ۋە ئۇلىنىشسىز ئوينايدۇ.</string>
+    <string name="brink_car_notices">ئۇقتۇرۇش</string>
+    <string name="brink_car_library_notices">%1$s notices</string>
+    <string name="brink_car_document_load_failed">بۇ ھۆججەتنى يۈكلەشكە بولمىدى.</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">مېھمان سۈپىتىدە ئاڭلاڭ ياكى Google ھېساباتىڭىزنى كۈتۈپخانىدا ماسقەدەملەڭ.</string>
+    <string name="brink_car_open_source_licences">ئوچۇق كود ئىجازەتنامىسى</string>
+</resources>

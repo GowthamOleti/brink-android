@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Maxsus imkoniyatlar</string>
+    <string name="brink_a11y_high_contrast">Kontrastni oshiring</string>
+    <string name="brink_a11y_high_contrast_help">Matn va chegaralarni aniqroq qiling. Transkriptlar uchun maksimal kontrastdan foydalaning.</string>
+    <string name="brink_a11y_bold_text">Matnni qalinlashtirish</string>
+    <string name="brink_a11y_bold_text_help">Sarlavhalar, teglar va matn uchun qalinroq harflardan foydalaning.</string>
+    <string name="brink_a11y_manual_transcript">Transkriptlarni qo\'lda aylantiring</string>
+    <string name="brink_a11y_manual_transcript_help">O\'qingan joyingizni saqlang. Qayta avtomatik qayta ko\'rish uchun \"Ijroni kuzatib boring\"ni tanlang.</string>
+    <string name="brink_a11y_extended_undo">Bekor qilish uchun ko\'proq vaqt</string>
+    <string name="brink_a11y_extended_undo_help">Qaytarish kamida 30 soniyaga saqlanishi kerak.</string>
+    <string name="brink_a11y_system">Android ergashlik sozlamalari</string>
+    <string name="brink_a11y_system_help">Matn hajmini, kattalashtirishni, ekranni o\'qishni va boshqa sozlamalarni sozlang.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

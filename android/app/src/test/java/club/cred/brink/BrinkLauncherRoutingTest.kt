@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,13 +27,16 @@ class BrinkLauncherRoutingTest {
         }
     }
 
-    @Test fun forwardingActivityStartsTheStableMainTaskAndFinishes() {
-        val activity = Robolectric.buildActivity(BrinkLauncherActivity::class.java).create().get()
+    @Test fun forwardingActivityStartsMainInTheSameTaskAndFinishes() {
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        val launcherIntent = Intent.makeMainActivity(ComponentName(context.packageName, BrinkAppIcon.Default.alias))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        val activity = Robolectric.buildActivity(BrinkLauncherActivity::class.java, launcherIntent).create().get()
         val launch = shadowOf(activity).nextStartedActivity
-        assertEquals(MainActivity::class.java.name, launch.component?.className)
-        assertEquals(Intent.ACTION_MAIN, launch.action)
-        assertTrue(Intent.CATEGORY_LAUNCHER in launch.categories.orEmpty())
-        assertTrue(launch.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+        assertEquals(ComponentName(context, MainActivity::class.java), launch.component)
+        assertNull(launch.action)
+        assertTrue(launch.categories.isNullOrEmpty())
+        assertEquals(Intent.FLAG_ACTIVITY_CLEAR_TOP, launch.flags)
         assertTrue(activity.isFinishing)
     }
 }

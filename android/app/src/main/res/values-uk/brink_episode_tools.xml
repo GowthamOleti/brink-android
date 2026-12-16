@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Виберіть уривок з транскрипту</string>
+    <string name="brink_use_passage">Використовуйте виділення</string>
+    <string name="brink_passage_missing">Поруч із цією закладкою немає стенограми, визначеної за часом. Відкрийте стенограму епізоду або введіть цитату вручну.</string>
+    <string name="brink_metered_paused">Відтворення призупинено на виміряних даних</string>
+    <string name="brink_play_linked_clip">Відтворити кліп · %1$s–%2$s</string>
+</resources>

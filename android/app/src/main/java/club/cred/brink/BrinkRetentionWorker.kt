@@ -34,7 +34,8 @@ internal object BrinkRetentionMaintenance {
                     // Inactivity rules are time-based and covered by the hourly periodic run.
                     if ((family == "brink-progress" && (key == "completed" || key == null)) ||
                         (family == BrinkArchiveStore.FAMILY && key in setOf("settings", "shows")) ||
-                        (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision", "librarySettings"))) requestRun(app)
+                        (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision", "librarySettings")))
+                        requestRun(app, immediate = family == BrinkArchiveStore.FAMILY)
                 }
                 listeners.add(listener)
                 BrinkStorage.preferences(app, family).registerOnSharedPreferenceChangeListener(listener)
@@ -55,14 +56,14 @@ internal object BrinkRetentionMaintenance {
         val manager = WorkManager.getInstance(context)
         if (!enabled(context) && !BrinkArchiveStore(context).hasPending()) {
             manager.cancelUniqueWork(PERIODIC)
-            check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).edit().putBoolean("scheduled", false).commit()); return
+            check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).commitChanges { putBoolean("scheduled", false) }); return
         }
-        check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).edit().putBoolean("scheduled", true).commit())
+        check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).commitChanges { putBoolean("scheduled", true) })
         manager.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<BrinkRetentionWorker>(1, TimeUnit.HOURS)
                 .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build()).build())
     }
-    fun requestRun(context: Context) {
+    fun requestRun(context: Context, immediate: Boolean = false) {
         if (BrinkStorage.restoring || !requestQueued.compareAndSet(false, true)) return
         val app = context.applicationContext
         BrinkPersistenceExecutor.submit {
@@ -76,11 +77,12 @@ internal object BrinkRetentionMaintenance {
                 }
                 dirty.set(true)
                 val now = SystemClock.elapsedRealtime()
-                val delay = if (lastRequest == Long.MIN_VALUE) 0 else (60_000 - (now - lastRequest)).coerceAtLeast(0)
-                if (delay > 0 && now < nextWakeAt) return@submit
+                val delay = if (immediate || lastRequest == Long.MIN_VALUE) 0L else (60_000 - (now - lastRequest)).coerceAtLeast(0)
+                if (!immediate && delay > 0 && now < nextWakeAt) return@submit
                 if (delay == 0L) lastRequest = now
                 nextWakeAt = now + delay
-                WorkManager.getInstance(app).enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.KEEP,
+                val policy = if (immediate) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP
+                WorkManager.getInstance(app).enqueueUniqueWork(IMMEDIATE, policy,
                     OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE).setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
                 reconcile(app)
             } finally { requestQueued.set(false) }
@@ -105,7 +107,7 @@ internal object BrinkRetentionMaintenance {
                 val manager = WorkManager.getInstance(context)
                 if (dirty.getAndSet(false)) {
                     manager.enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.APPEND_OR_REPLACE,
-                        OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE).setInitialDelay(1, TimeUnit.MINUTES).build())
+                        OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE).setInitialDelay(5, TimeUnit.SECONDS).build())
                 } else if (sweeping) {
                     // Only the fair catalogue scan is unfinished. Inactivity rules are a day or longer, so
                     // spread the sweep out instead of holding the shared writer once a minute for hours.
@@ -165,7 +167,7 @@ internal object BrinkRetentionMaintenance {
         val page = if (rulesEnabled) BrinkCatalogStore.previewPage(context, prefs.getInt("scanCursor", 0), 48)
             else BrinkEpisodePreviewPage(emptyList(), 0, 0, 0)
         page.episodes.forEach { process(it, false) }
-        check(prefs.edit().putInt("scanCursor", if (page.nextOffset >= page.total) 0 else page.nextOffset).commit())
+        check(prefs.commitChanges { putInt("scanCursor", if (page.nextOffset >= page.total) 0 else page.nextOffset) })
 
         // Limits require an exact newest-N set. Build it incrementally, then enforce it in a
         // separate bounded pass. A feed version change invalidates both phases safely.
@@ -200,7 +202,7 @@ internal object BrinkRetentionMaintenance {
                 // Rebuild next cycle so user unarchive exclusions and settings changes are respected.
                 state.remove("top"); state.put("enforce", false)
             }
-            check(prefs.edit().putInt("limitShow", (showCursor + 1) % limited.size).commit())
+            check(prefs.commitChanges { putInt("limitShow", (showCursor + 1) % limited.size) })
             BrinkStorage.write(context, key, state.toString())
         }
         // Archive membership is durable before external DownloadManager removal. Failed or
@@ -216,7 +218,7 @@ internal object BrinkRetentionMaintenance {
                 } catch (_: Exception) { /* Keep the durable retry marker. */ }
             }
         }
-        check(prefs.edit().putInt("deleteCursor", pending.second).commit())
+        check(prefs.commitChanges { putInt("deleteCursor", pending.second) })
         val filesMore = BrinkLocalFileCleanup.runOnce(context, progress.completed, protected)
         return Pass(urgent = limitMore || archivedCount > 0 || filesMore, sweeping = page.nextOffset < page.total)
     }

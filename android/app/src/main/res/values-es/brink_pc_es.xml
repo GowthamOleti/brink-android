@@ -3,7 +3,7 @@
 <resources>
     <string name="brink_ui_about_4efca0" formatted="false">Acerca de</string>
     <string name="brink_ui_actions_ff8059" formatted="false">Acciones</string>
-    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Añadir a playlist</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Añadir a lista</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ajustar tiempo restante</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Avanzado</string>
     <string name="brink_ui_all_a52ace" formatted="false">Todo</string>
@@ -13,8 +13,8 @@
     <string name="brink_ui_archive_episode_c9b729" formatted="false">¿Archivar episodio?</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archivar episodios inactivos</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archivar episodios reproducidos</string>
-    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Archivar automáticamente</string>
-    <string name="brink_ui_auto_download_7bfee2" formatted="false">Descargar automáticamente</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Archivado automático</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Descarga automática</string>
     <string name="brink_ui_autoplay_892aea" formatted="false">Reproducción automática</string>
     <string name="brink_ui_back_76900f" formatted="false">Volver</string>
     <string name="brink_ui_badges_185d8e" formatted="false">Insignias</string>

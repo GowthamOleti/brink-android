@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Pilih bagian transkrip</string>
+    <string name="brink_use_passage">Gunakan seleksi</string>
+    <string name="brink_passage_missing">Tidak ada transkrip berwaktu di dekat bookmark ini. Buka transkrip episode atau masukkan kutipan secara manual.</string>
+    <string name="brink_metered_paused">Pemutaran dijeda pada data terukur</string>
+    <string name="brink_play_linked_clip">Putar klip · %1$s–%2$s</string>
+</resources>

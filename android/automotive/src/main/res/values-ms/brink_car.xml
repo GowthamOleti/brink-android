@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Penyegerakan pustaka Google tidak tersedia dalam binaan ini.</string>
+    <string name="brink_car_sync_description">Gunakan akaun Google yang sama seperti pada telefon anda untuk menyegerakkan podcast, senarai main dan kemajuan mendengar anda.</string>
+    <string name="brink_car_opml_link">Pautan HTTPS ke fail OPML</string>
+    <string name="brink_car_section_sync">Penyegerakan perpustakaan</string>
+    <string name="brink_car_library_load_failed">Pustaka anda tidak dapat dibuka. Tutup tetapan dan cuba lagi.</string>
+    <string name="brink_car_search_no_results">Tiada podcast sepadan dengan \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cari podcast untuk diikuti.</string>
+    <string name="brink_car_refresh_episodes">Muat semula episod</string>
+    <string name="brink_car_library_empty">Anda belum mengikuti sebarang podcast lagi. Tambahkan beberapa, kemudian semak imbasnya dari skrin media.</string>
+    <string name="brink_car_speed">Kelajuan</string>
+    <string name="brink_car_trim_silence_detail">Memendekkan jeda dalam pertuturan</string>
+    <string name="brink_car_volume_boost">Peningkatan volum</string>
+    <string name="brink_car_volume_boost_detail">Suara yang lebih kuat atas bunyi jalan raya</string>
+    <string name="brink_car_show_played">Tunjukkan episod yang dimainkan</string>
+    <string name="brink_car_show_played_detail">Sertakan episod yang dimainkan semasa menyemak imbas podcast</string>
+    <string name="brink_car_metered_downloads">Muat turun pada data mudah alih</string>
+    <string name="brink_car_metered_downloads_detail">Off menyimpan muat turun episod ke Wi-Fi</string>
+    <string name="brink_car_downloads_note">Episod yang dimuat turun muncul di bawah Perpustakaan → Muat turun pada skrin media dan mainkan tanpa sambungan.</string>
+    <string name="brink_car_notices">Notis</string>
+    <string name="brink_car_library_notices">%1$s notis</string>
+    <string name="brink_car_document_load_failed">Dokumen ini tidak dapat dimuatkan.</string>
+    <string name="brink_car_about_version">Brink untuk kereta %1$s</string>
+    <string name="brink_car_about_guest">Dengar sebagai tetamu atau sambungkan akaun Google anda dalam penyegerakan Pustaka.</string>
+    <string name="brink_car_open_source_licences">Lesen sumber terbuka</string>
+</resources>

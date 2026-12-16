@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_limit_per_day">Daglig gräns för Inkorg</string>
+    <string name="brink_inbox_releases_per_day">%1$d per dag</string>
+    <string name="brink_inbox_more_daily_releases">%1$d till från %2$s</string>
+    <string name="brink_inbox_fewer_daily_releases">Visa färre utgåvor från %1$s</string>
+</resources>

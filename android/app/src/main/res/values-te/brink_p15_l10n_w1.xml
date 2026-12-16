@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ప్రారంభం</string>
+    <string name="brink_p15_open_brink_to">Brink తెరవగానే చూపే పేజీ</string>
+    <string name="brink_p15_open_brink_to_help">Brink తెరిచినప్పుడు మీరు ముందుగా చూసే పేజీని ఎంచుకోండి.</string>
+    <string name="brink_p15_page_inbox">ఇన్‌బాక్స్</string>
+    <string name="brink_p15_page_library">లైబ్రరీ</string>
+    <string name="brink_p15_page_search">వెతకండి</string>
+    <string name="brink_p15_inbox_search">కొత్త ఎపిసోడ్‌లను వెతకండి</string>
+    <string name="brink_p15_inbox_no_matches">సరిపోలేవి ఏవీ లేవు</string>
+    <string name="brink_p15_inbox_no_matches_body">వేరే శీర్షిక, షో లేదా ఎపిసోడ్ వివరణలోని పదబంధాన్ని ప్రయత్నించండి.</string>
+    <string name="brink_p15_inbox_caught_up">అన్నీ చూసేశారు</string>
+    <string name="brink_p15_inbox_caught_up_body">మీరు క్యూలో జోడించిన, పూర్తి చేసిన లేదా ఆర్కైవ్ చేసిన ఎపిసోడ్‌లు ఇన్‌బాక్స్ నుండి వెళ్లిపోతాయి. తదుపరి, వినే చరిత్ర లేదా ఆర్కైవ్‌లో చూడండి.</string>
+    <string name="brink_p15_inbox_check_new">కొత్త ఎపిసోడ్‌ల కోసం తనిఖీ చేయండి</string>
+    <string name="brink_p15_inbox_heading_tip">శీర్షిక కింది ఎపిసోడ్‌లను కుదించడానికి లేదా విస్తరించడానికి ఆ శీర్షికను ట్యాప్ చేయండి.</string>
+    <string name="brink_p15_pill_show_first">ముందుకు జరపండి</string>
+    <string name="brink_p15_pill_open_here">ఇన్‌బాక్స్‌ను ఈ ఫిల్టర్‌తో ప్రారంభించండి</string>
+    <string name="brink_p15_pill_hide">ఫిల్టర్‌ను దాచండి</string>
+    <string name="brink_p15_group_collapsed">కుదించబడింది</string>
+    <string name="brink_p15_group_expanded">విస్తరించబడింది</string>
+    <string name="brink_p15_group_by_genre">జానర్ ప్రకారం</string>
+    <string name="brink_p15_group_other">ఇతరాలు</string>
+    <string name="brink_p15_episodes_per_show">ఒక్కో షోకు ఎపిసోడ్‌లు</string>
+    <string name="brink_p15_home_layout">హోమ్ లేఅవుట్</string>
+    <string name="brink_p15_home_standard">ప్రామాణికం</string>
+    <string name="brink_p15_home_simple">సరళం</string>
+    <string name="brink_p15_home_standard_help">కరౌసెల్, మీరు ఎంచుకున్న హోమ్ విభాగాలతో ప్రారంభించండి.</string>
+    <string name="brink_p15_home_simple_help">వినడం కొనసాగించండి, మీ ఇన్‌బాక్స్‌తో ప్రారంభించండి.</string>
+    <string name="brink_p15_home_simple_inbox_help">నేరుగా మీ ఇన్‌బాక్స్‌కు తెరవండి.</string>
+    <string name="brink_p15_expected_card">రాబోయే విడుదలలు</string>
+    <string name="brink_p15_expected_card_help">ఈ రోజు ఏ షోలు రావాల్సి ఉన్నాయో చూపే కార్డ్. పూర్తి షెడ్యూల్ ఇన్‌బాక్స్ మెనూలోనే ఉంటుంది.</string>
+    <string name="brink_p15_carousel_source">కరౌసెల్‌లో చూపించేవి</string>
+    <string name="brink_p15_carousel_cards">కార్డ్‌లు</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d కార్డ్</item>
+        <item quantity="other">%d కార్డ్‌లు</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">కొత్త ఎపిసోడ్‌లు</string>
+    <string name="brink_p15_carousel_starred">మీరు స్టార్ చేసిన షోల నుండి</string>
+    <string name="brink_p15_carousel_new_help">మీరు ఫాలో చేసే షోల నుండి వచ్చిన కొత్తవన్నీ.</string>
+    <string name="brink_p15_carousel_up_next_help">మీరు క్యూలో జోడించిన ఎపిసోడ్‌లు, ప్లే క్రమంలో.</string>
+    <string name="brink_p15_carousel_starred_help">మీరు ఎక్కువగా వినే షోల నుండి కొత్త ఎపిసోడ్‌లు.</string>
+    <string name="brink_p15_carousel_empty_new">ప్రస్తుతం కొత్తవి ఏవీ లేవు</string>
+    <string name="brink_p15_carousel_empty_new_body">ఏదైనా షోను ఫాలో చేయండి, దాని కొత్త ఎపిసోడ్‌లు ప్లే చేయడానికి సిద్ధంగా ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="brink_p15_carousel_empty_up_next">ఇంకా ఏదీ క్యూలో లేదు</string>
+    <string name="brink_p15_carousel_empty_up_next_body">మీ క్యూకి ఒక ఎపిసోడ్‌ను జోడించండి, అది ఇక్కడ వరుసలో నిలుస్తుంది.</string>
+    <string name="brink_p15_carousel_empty_starred">ఇంకా ఇష్టమైనవి లేవు</string>
+    <string name="brink_p15_carousel_empty_starred_body">ఏదైనా షోను కొంతకాలం వినండి, దాని కొత్త ఎపిసోడ్‌లు ఈ కరౌసెల్‌లో ముందుంటాయి.</string>
+    <string name="brink_p15_carousel_show_new">కొత్త ఎపిసోడ్‌లను చూపించు</string>
+    <string name="brink_p15_auto_added_up_next">తదుపరి జాబితాకు ఆటోమేటిక్‌గా జోడించబడింది</string>
+    <string name="brink_p15_releases_stale">విడుదలల సమాచారం పాతది కావచ్చు</string>
+    <string name="brink_p15_releases_stale_body">చివరిగా అప్‌డేట్ చేసింది: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">ఎడమవైపు పూర్తి స్వైప్</string>
+    <string name="brink_p15_show_limits">షో పరిమితులు</string>
+    <string name="brink_p15_show_limits_help">ఒక షోకు రోజుకు దాని స్వంత ఎపిసోడ్‌ల సంఖ్యను ఇవ్వండి.</string>
+    <string name="brink_p15_search_followed_shows">ఫాలో చేస్తున్న షోలను వెతకండి</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d షోకు దాని స్వంత పరిమితి ఉంది</item>
+        <item quantity="other">%d షోలకు వాటి స్వంత పరిమితి ఉంది</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">పూర్తి స్వైప్ చివరన ఉన్న చర్యను అమలు చేస్తుంది. కుడివైపు స్వైప్ చేస్తే ఎపిసోడ్ క్యూలో చేరుతుంది; ఎడమవైపు స్వైప్ చేస్తే అది ఆర్కైవ్ అవుతుంది లేదా ప్లే చేసినట్లు గుర్తించబడుతుంది.</string>
+    <string name="brink_p15_your_schedule">మీ షెడ్యూల్</string>
+    <string name="brink_p15_good_morning">శుభోదయం</string>
+    <string name="brink_p15_good_afternoon">శుభ మధ్యాహ్నం</string>
+    <string name="brink_p15_good_evening">శుభ సాయంత్రం</string>
+    <string name="brink_p15_tomorrow">రేపు</string>
+    <string name="brink_p15_next_hour">వచ్చే గంటలో</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">వచ్చే %d గంటలో</item>
+        <item quantity="other">వచ్చే %d గంటల్లో</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">ఈ రోజు మీకు %1$d ఎపిసోడ్ విడుదలవుతోంది — %2$d ఇప్పటికే వచ్చింది, %3$d %4$s రావచ్చు.</item>
+        <item quantity="other">ఈ రోజు మీకు %1$d ఎపిసోడ్‌లు విడుదలవుతున్నాయి — %2$d ఇప్పటికే వచ్చాయి, %3$d %4$s రావచ్చు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">ఈ రోజు మీకు %1$d ఎపిసోడ్ విడుదలవుతోంది — %2$d ఇప్పటికే వచ్చింది, %3$d ఇంకా రావాల్సి ఉంది.</item>
+        <item quantity="other">ఈ రోజు మీకు %1$d ఎపిసోడ్‌లు విడుదలవుతున్నాయి — %2$d ఇప్పటికే వచ్చాయి, %3$d ఇంకా రావాల్సి ఉన్నాయి.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">ఈ రోజు మీకు %1$d ఎపిసోడ్ రావాల్సి ఉంది — ఇంకా రాలేదు, %2$s రావచ్చు.</item>
+        <item quantity="other">ఈ రోజు మీకు %1$d ఎపిసోడ్‌లు రావాల్సి ఉన్నాయి — ఇంకా ఏదీ రాలేదు, అన్నీ %2$s రావచ్చు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">ఈ రోజు మీకు %1$d ఎపిసోడ్ రావాల్సి ఉంది — ఇంకా రాలేదు.</item>
+        <item quantity="other">ఈ రోజు మీకు %1$d ఎపిసోడ్‌లు రావాల్సి ఉన్నాయి — ఇంకా ఏదీ రాలేదు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ఈ రోజు రావాల్సిన మీ %1$d ఎపిసోడ్ ఇప్పటికే వచ్చేసింది.</item>
+        <item quantity="other">ఈ రోజు రావాల్సిన మొత్తం %1$d ఎపిసోడ్‌లు ఇప్పటికే వచ్చేశాయి.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">రేపు సుమారు %2$s కి మీకు %1$d ఎపిసోడ్ రావచ్చు.</item>
+        <item quantity="other">రేపు సుమారు %2$s నుండి మీకు %1$d ఎపిసోడ్‌లు రావచ్చు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">రేపు మీకు %1$d ఎపిసోడ్ రావచ్చు.</item>
+        <item quantity="other">రేపు మీకు %1$d ఎపిసోడ్‌లు రావచ్చు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s నాడు సుమారు %3$s కి మీకు %1$d ఎపిసోడ్ రావచ్చు.</item>
+        <item quantity="other">%2$s నాడు సుమారు %3$s నుండి మీకు %1$d ఎపిసోడ్‌లు రావచ్చు.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s నాడు మీకు %1$d ఎపిసోడ్ రావచ్చు.</item>
+        <item quantity="other">%2$s నాడు మీకు %1$d ఎపిసోడ్‌లు రావచ్చు.</item>
+    </plurals>
+    <string name="brink_p15_now">ఇప్పుడు · %1$s</string>
+    <string name="brink_p15_delayed">ఆలస్యం</string>
+    <string name="brink_p15_new_daily">ప్రతిరోజూ కొత్త ఎపిసోడ్‌లు</string>
+    <string name="brink_p15_usually_drops">సాధారణంగా %1$s నాడు విడుదలవుతుంది</string>
+    <string name="brink_p15_surprise_drop">అనుకోని విడుదల</string>
+    <string name="brink_p15_back_after">%1$s విరామం తర్వాత తిరిగి వచ్చింది</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d రోజు</item>
+        <item quantity="other">%d రోజులు</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d నెల</item>
+        <item quantity="other">%d నెలలు</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d సంవత్సరం</item>
+        <item quantity="other">%d సంవత్సరాలు</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ఏవీ రావాల్సి లేవు</string>
+    <string name="brink_p15_nothing_expected_on">మీరు ఫాలో చేసే ఏ షో కూడా సాధారణంగా %1$s నాడు విడుదల కాదు.</string>
+    <string name="brink_p15_cadence_daily">ప్రతిరోజూ</string>
+    <string name="brink_p15_cadence_every">ప్రతి %1$s</string>
+    <string name="brink_p15_cadence_weekly">వారానికోసారి</string>
+    <string name="brink_p15_cadence_biweekly">రెండు వారాలకోసారి</string>
+    <string name="brink_p15_cadence_monthly">నెలకోసారి</string>
+    <string name="brink_p15_cadence_occasional">అప్పుడప్పుడు</string>
+    <string name="brink_p15_mark_as_played">ప్లే చేసినట్లు గుర్తించు</string>
+    <string name="brink_p15_mark_at_the_end">చివరలో</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d నిమి. మిగిలి ఉంది</item>
+        <item quantity="other">%d నిమి. మిగిలి ఉంది</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d నిమిషం మిగిలి ఉన్నప్పుడే పూర్తయినట్లు గుర్తించండి, కాబట్టి ముగింపు భాగాల వల్ల ఎపిసోడ్ అసంపూర్తిగా మిగలదు. పాజ్ చేయడం ఎప్పుడూ లెక్కలోకి రాదు. 10 నిమిషాల కంటే తక్కువ ఉంటే, 90%% ప్లే చేస్తే సరిపోతుంది.</item>
+        <item quantity="other">%d నిమిషాలు మిగిలి ఉన్నప్పుడే పూర్తయినట్లు గుర్తించండి, కాబట్టి ముగింపు భాగాల వల్ల ఎపిసోడ్ అసంపూర్తిగా మిగలదు. పాజ్ చేయడం ఎప్పుడూ లెక్కలోకి రాదు. 10 నిమిషాల కంటే తక్కువ ఉంటే, 90%% ప్లే చేస్తే సరిపోతుంది.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">చివరి క్షణంలో మాత్రమే పూర్తయినట్లు గుర్తించండి.</string>
+    <string name="brink_p15_rewind_on_resume">కొనసాగించేటప్పుడు వెనక్కి</string>
+    <string name="brink_p15_rewind_on_resume_help">మీరు కొంతసేపు దూరంగా ఉన్న తర్వాత, సందర్భం గుర్తుకు రావడానికి కొంచెం ఆడియోను మళ్లీ ప్లే చేయండి.</string>
+    <string name="brink_p15_rewind_amounts_footer">ఎంత మళ్లీ ప్లే అవుతుందనేది మీరు ఎంతసేపు పాజ్ చేశారనే దానిపై ఆధారపడి ఉంటుంది.</string>
+    <string name="brink_p15_rewind_right_away">వెంటనే</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 నిమిషాల తర్వాత</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 గంటల కంటే ఎక్కువ</string>
+    <string name="brink_p15_rewind_none">ఏదీ లేదు</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d సెకను</item>
+        <item quantity="other">%d సెకన్లు</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d నిమిషం</item>
+        <item quantity="other">%d నిమిషాలు</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brinkలో కొత్త ఎపిసోడ్‌ను ప్రారంభించినప్పుడు పూర్తి ప్లేయర్‌ను చూపించు.</string>
+    <string name="brink_p15_bookmarks">బుక్‌మార్క్‌లు</string>
+    <string name="brink_p15_one_tap_bookmark">ఒక్క ట్యాప్‌తో బుక్‌మార్క్</string>
+    <string name="brink_p15_one_tap_bookmark_help">ప్లేయర్‌లో బుక్‌మార్క్‌ను ట్యాప్ చేసిన వెంటనే బుక్‌మార్క్‌ను సేవ్ చేయండి. గమనికను జోడించడానికి బటన్‌ను తాకి పట్టుకోండి.</string>
+    <string name="brink_p15_bookmark_chime">బుక్‌మార్క్ శబ్దం</string>
+    <string name="brink_p15_bookmark_chime_help">బుక్‌మార్క్ సేవ్ అయిన ప్రతిసారీ చిన్న శబ్దాన్ని ప్లే చేయండి.</string>
+    <string name="brink_p15_bookmark_saved">బుక్‌మార్క్ సేవ్ చేయబడింది</string>
+    <string name="brink_p15_bookmark_with_note">గమనికతో బుక్‌మార్క్‌ను జోడించండి</string>
+    <string name="brink_p15_download_upcoming">రాబోయే ఎపిసోడ్‌లను డౌన్‌లోడ్ చేయండి</string>
+    <string name="brink_p15_no_upcoming_downloads">డౌన్‌లోడ్ చేయాల్సిన రాబోయే ఎపిసోడ్‌లు ఏవీ లేవు.</string>
+    <string name="brink_p15_mark_up_next_played">తదుపరి జాబితాను ప్లే చేసినట్లు గుర్తించు</string>
+    <string name="brink_p15_mark_up_next_played_title">తదుపరి జాబితాను ప్లే చేసినట్లు గుర్తించాలా?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">వేచి ఉన్న %d ఎపిసోడ్ ప్లే చేసినట్లు గుర్తించబడి తదుపరి జాబితా నుండి వెళ్లిపోతుంది. తదుపరి చరిత్ర నుండి క్రమాన్ని పునరుద్ధరించవచ్చు.</item>
+        <item quantity="other">వేచి ఉన్న %d ఎపిసోడ్‌లు ప్లే చేసినట్లు గుర్తించబడి తదుపరి జాబితా నుండి వెళ్లిపోతాయి. తదుపరి చరిత్ర నుండి క్రమాన్ని పునరుద్ధరించవచ్చు.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">అన్నింటినీ ప్లే చేసినట్లు గుర్తించు</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s వేగంతో</string>
+    <string name="brink_p15_history_search">ఎపిసోడ్‌లు, షోలను వెతకండి</string>
+    <string name="brink_p15_history_all">అన్నీ</string>
+    <string name="brink_p15_history_in_progress">వింటున్నవి</string>
+    <string name="brink_p15_history_played">ప్లే చేసినవి</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">క్రమబద్ధీకరించు</string>
+    <string name="brink_p15_history_sort_recent">ఇటీవలివి ముందు</string>
+    <string name="brink_p15_history_sort_oldest">పాతవి ముందు</string>
+    <string name="brink_p15_history_sort_show">షో పేరు</string>
+    <string name="brink_p15_history_sort_length">ఎపిసోడ్ నిడివి</string>
+    <string name="brink_p15_history_this_week">ఈ వారం ఇంతకుముందు</string>
+    <string name="brink_p15_history_this_month">ఈ నెల</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% విన్నారు</string>
+    <string name="brink_p15_history_none_in_progress">వింటున్న ఎపిసోడ్‌లు లేవు</string>
+    <string name="brink_p15_history_none_played">ప్లే చేసిన ఎపిసోడ్‌లు లేవు</string>
+    <string name="brink_p15_history_show_all">అన్నీ చూపించు</string>
+    <string name="brink_p15_history_remove_selected">చరిత్ర నుండి తీసివేయండి</string>
+    <string name="brink_p15_history_remove_detail">సేవ్ చేసిన స్థానాలు, ప్లే చేసిన గుర్తులు, వినే గణాంకాలు అలాగే ఉంటాయి.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ఎపిసోడ్‌ను చరిత్ర నుండి తీసివేయాలా?</item>
+        <item quantity="other">%d ఎపిసోడ్‌లను చరిత్ర నుండి తీసివేయాలా?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ఎపిసోడ్‌ను తీసివేయండి</item>
+        <item quantity="other">%d ఎపిసోడ్‌లను తీసివేయండి</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ఇటీవలి కార్యకలాపం</string>
+    <string name="brink_p15_stats_share">గణాంకాలను షేర్ చేయండి</string>
+    <string name="brink_p15_privacy_permissions">Android సెట్టింగ్‌లలో Brink అనుమతులు</string>
+    <string name="brink_p15_privacy_permissions_detail">నోటిఫికేషన్‌లు, స్టోరేజ్, ఇతర యాక్సెస్</string>
+    <string name="brink_p15_privacy_how_title">Brink డేటాను ఎలా నిర్వహిస్తుంది</string>
+    <string name="brink_p15_privacy_no_tracking">యాప్‌ల మధ్య ట్రాకింగ్ లేదు</string>
+    <string name="brink_p15_privacy_no_tracking_detail">ఇతర కంపెనీల యాప్‌లు లేదా వెబ్‌సైట్‌లలో Brink మిమ్మల్ని ట్రాక్ చేయదు.</string>
+</resources>

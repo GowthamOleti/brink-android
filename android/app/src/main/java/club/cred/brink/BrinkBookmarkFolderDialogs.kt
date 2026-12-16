@@ -5,7 +5,7 @@ package club.cred.brink
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,7 +28,7 @@ internal fun BrinkBookmarkFolderNameDialog(
         title = { Text(stringResource(if (folder == null) R.string.brink_ui_new_folder_cf28f4 else R.string.brink_library_edit_folder)) },
         text = {
             OutlinedTextField(name, { failed = false; name = it.take(BrinkBookmarkFolderStore.MAX_NAME) },
-                Modifier.fillMaxWidth(), enabled = !saving, singleLine = true, shape = MaterialTheme.shapes.large,
+                Modifier.fillMaxWidth(), enabled = !saving, singleLine = true, shape = brinkInputShape(),
                 label = { Text(stringResource(R.string.brink_ui_folder_name_14d34e)) },
                 isError = failed,
                 supportingText = if (failed) ({ Text(stringResource(R.string.brink_bookmark_folder_save_failed)) }) else null)
@@ -70,7 +70,8 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
         }
     }
     val feedback = LocalBrinkFeedback.current
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_bookmark_move_to_folder), onDismiss, centeredTitle = true) { dismiss ->
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_bookmark_move_to_folder), onDismiss, headerIcon = BrinkSymbols.DriveFileMove,
+        itemSpacing = ListItemDefaults.SegmentedGap) { dismiss ->
         if (readingFailed || failed) item(key = "folder-move-error") {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                 Text(stringResource(R.string.brink_bookmark_folder_move_failed))
@@ -78,7 +79,7 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
             }
         }
         item(key = "no-folder") {
-            BookmarkFolderDestination(null, loaded && current == null, writable && loaded && !saving) {
+            BookmarkFolderDestination(null, 0, folders.size + 1, loaded && current == null, writable && loaded && !saving) {
                 saving = true
                 model.moveBookmarkToFolder(bookmark, null) { success ->
                     saving = false
@@ -87,8 +88,8 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
                 }
             }
         }
-        items(folders, key = { "bookmark-folder:${it.id}" }) { folder ->
-            BookmarkFolderDestination(folder, loaded && current == folder.id, writable && loaded && !saving) {
+        itemsIndexed(folders, key = { _, folder -> "bookmark-folder:${folder.id}" }) { index, folder ->
+            BookmarkFolderDestination(folder, index + 1, folders.size + 1, loaded && current == folder.id, writable && loaded && !saving) {
                 saving = true
                 model.moveBookmarkToFolder(bookmark, folder.id) { success ->
                     saving = false
@@ -101,8 +102,10 @@ internal fun BrinkBookmarkFolderPicker(bookmark: Bookmark, folders: List<BrinkBo
 }
 
 @Composable
-private fun BookmarkFolderDestination(folder: BrinkBookmarkFolder?, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    ListItem(
+private fun BookmarkFolderDestination(folder: BrinkBookmarkFolder?, index: Int, count: Int, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(index, count),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         onClick = onClick,
         selected = selected,
         enabled = enabled,

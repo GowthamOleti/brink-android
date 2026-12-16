@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">සැමවිට ඊළඟට ලැයිස්තුව කලවම් කරන්න සක්‍රියයි. ඊළඟ කථාංගය අහඹු ලෙස තෝරා ගැනේ.</string>
+    <string name="brink_p12_after_up_next_list">ඊළඟට ලැයිස්තුවට පසු: ඔබ ආරම්භ කළ ලැයිස්තුව දිගටම වාදනය වේ</string>
+    <string name="brink_p12_after_up_next_show">ඊළඟට ලැයිස්තුවට පසු: තිබේ නම් මෙම සංදර්ශනයෙන් ස්වයංක්‍රීයව වාදනය වේ</string>
+    <string name="brink_p12_after_up_next_stops">ඊළඟට ලැයිස්තුවට පසු: වාදනය නතර වේ</string>
+    <string name="brink_p12_up_next_settings">ඊළඟට සැකසීම්</string>
+    <string name="brink_p12_shuffle_order_once">අනුපිළිවෙළ එක් වරක් කලවම් කරන්න</string>
+    <string name="brink_p12_auto_added">ස්වයංක්‍රීයව එක් කළා</string>
+    <string name="brink_p12_manually_queued">ඔබ විසින් පෙළට එක් කළා</string>
+    <string name="brink_p12_not_downloaded">බාගත කර නැත</string>
+    <string name="brink_p12_playlist_save_limit">ධාවන ලැයිස්තුවක කථාංග 1,000ක් දක්වා සුරකින්න.</string>
+    <string name="brink_p12_unliked">කැමැත්ත ඉවත් කළා</string>
+    <string name="brink_p12_manage_playlists">ධාවන ලැයිස්තු කළමනාකරණය කරන්න</string>
+    <string name="brink_p12_manage_playlists_hint">මෙම කථාංගය එක් කිරීමට ධාවන ලැයිස්තුවක් තට්ටු කරන්න. ඉවත් කිරීමට සලකුණු කළ ධාවන ලැයිස්තුවක් තට්ටු කරන්න.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s වෙතින් ඉවත් කළා</string>
+    <string name="brink_p12_playlist_no_changes">වෙනස්කම් කිසිවක් සුරැකුණේ නැත. කථාංගය තිබේදැයි සහ ධාවන ලැයිස්තුවේ ඉඩ තිබේදැයි පරීක්ෂා කරන්න.</string>
+    <string name="brink_p12_playlist_play_title">මෙම ධාවන ලැයිස්තුව වාදනය විය යුත්තේ කෙසේද?</string>
+    <string name="brink_p12_playlist_play_body">ඊළඟට වාදනය කරන්න සහ අවසානයට වාදනය කරන්න අතුරුදන් කථාංග පමණක් එක් කර ඔබේ වත්මන් පෙළ තබා ගනී. ප්‍රතිස්ථාපනය කිරීමෙන් දැන්ම වාදනය ආරම්භ වී %1$s ඉවත් කරයි. ඔබේ පෙර පෙළ ඊළඟට ඉතිහාසය තුළ සුරැකේ.</string>
+    <string name="brink_p12_replace_and_play">ඊළඟට ලැයිස්තුව ප්‍රතිස්ථාපනය කර වාදනය කරන්න</string>
+    <string name="brink_p12_playlist_type">ධාවන ලැයිස්තු වර්ගය</string>
+    <string name="brink_p12_playlist_type_manual">අතින්</string>
+    <string name="brink_p12_playlist_type_smart">ස්මාර්ට්</string>
+    <string name="brink_p12_smart_rule_guide">ගැළපෙන කථාංග ස්වයංක්‍රීයව එක් කිරීමට නීතියක් තෝරන්න.</string>
+    <string name="brink_p12_smart_footer">ගැළපෙන කථාංග ස්වයංක්‍රීයව දිස් වේ.</string>
+    <string name="brink_p12_manual_footer">ඕනෑම කථාංගයක මෙනුවෙන් ඔබම කථාංග තෝරන්න.</string>
+    <string name="brink_p12_create_smart_playlist">ස්මාර්ට් ධාවන ලැයිස්තුවක් සාදන්න</string>
+    <string name="brink_p12_filters_daily_limit">පෙරහන් සහ දෛනික සීමාව</string>
+    <string name="brink_p12_custom_filters_daily_limit">අභිරුචි පෙරහන් සහ දෛනික සීමාව</string>
+    <string name="brink_p12_auto_add_front">නව කථාංග ඊළඟට ලැයිස්තුවහි ආරම්භයට යයි.</string>
+    <string name="brink_p12_auto_add_end">නව කථාංග ඊළඟට ලැයිස්තුවහි අවසානයට යයි.</string>
+    <string name="brink_p12_auto_add_starts_newest">මෙය සක්‍රිය කිරීමෙන් ලබා ගත හැකි නවතම කථාංගයෙන් ආරම්භ වී, පසුව මතු නිකුතු එක් කරයි.</string>
+    <string name="brink_p12_episode_filters">කථාංග පෙරහන්</string>
+    <string name="brink_p12_any_length">ඕනෑම දිගක්</string>
+    <string name="brink_p12_unknown_length_passes">දිග නොදන්නා කථාංග දිග පෙරහන් පසු කරයි.</string>
+    <string name="brink_p12_minimum_length">අවම දිග</string>
+    <string name="brink_p12_maximum_length">උපරිම දිග</string>
+    <string name="brink_p12_episode_title">කථාංග මාතෘකාව</string>
+    <string name="brink_p12_title_includes">මාතෘකාවේ ඇතුළත්</string>
+    <string name="brink_p12_title_excludes">මාතෘකාවේ ඇතුළත් නොවේ</string>
+    <string name="brink_p12_any_of_these_words">මෙම වචනවලින් ඕනෑම එකක්</string>
+    <string name="brink_p12_none_of_these_words">මෙම වචනවලින් කිසිවක් නොවේ</string>
+    <string name="brink_p12_daily_queue_limit">දෛනික පෙළ සීමාව</string>
+    <string name="brink_p12_daily_limit_footer">මෙම උපාංගයේ මෙම සංදර්ශනයෙන් ස්වයංක්‍රීයව එක් කළ ඒවා ගණන් කරයි. කථාංගයක් වාදනය කිරීම හෝ ඉවත් කිරීම ඉඩක් නිදහස් නොකරයි. මධ්‍යම රාත්‍රියේ යළි සැකසේ.</string>
+    <string name="brink_p12_filters_future_only">වෙනස්කම් මතු නිකුතුවලට අදාළ වේ. දැනටමත් මඟ හැරි කථාංග නැවත එක් නොකෙරේ.</string>
+    <string name="brink_p12_reset_filters">පෙරහන් යළි සකසන්න</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">මිනි. %d</item>
+        <item quantity="other">මිනි. %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">දිනකට %d</item>
+        <item quantity="other">දිනකට %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ස්වයංක්‍රීයව බාගත කළා</string>
+    <string name="brink_p12_download_settings">බාගැනීම් සැකසීම්</string>
+    <string name="brink_p12_library_search_catalog">එම වචනම භාවිතයෙන් පොඩ්කාස්ට් නාමාවලියේ සොයන්න.</string>
+    <string name="brink_p12_search_all_podcasts">සියලු පොඩ්කාස්ට් සොයන්න</string>
+    <string name="brink_p12_search_your_library">ඔබේ පුස්තකාලයේ සොයන්න</string>
+    <string name="brink_p12_following_status">අනුගමනය කරයි. %1$s</string>
+    <string name="brink_p12_alerts_on">නව කථාංග ඇඟවීම් සක්‍රියයි.</string>
+    <string name="brink_p12_alerts_off">නව කථාංග ඇඟවීම් අක්‍රියයි.</string>
+    <string name="brink_p12_alerts_allow">නව කථාංග ඇඟවීම් ලබා ගැනීමට දැනුම්දීම්වලට ඉඩ දෙන්න.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">නින්ද ටයිමරය මිනිත්තු %dකට සකසා ඇත</item>
+        <item quantity="other">නින්ද ටයිමරය මිනිත්තු %dකට සකසා ඇත</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">නින්ද ටයිමරය කථාංග %dක අවසානයට සකසා ඇත</item>
+        <item quantity="other">නින්ද ටයිමරය කථාංග %dක අවසානයට සකසා ඇත</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">නින්ද ටයිමරය පරිච්ඡේද %dක අවසානයට සකසා ඇත</item>
+        <item quantity="other">නින්ද ටයිමරය පරිච්ඡේද %dක අවසානයට සකසා ඇත</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">නින්ද ටයිමරය මිනිත්තු %dකින් දීර්ඝ කළා</item>
+        <item quantity="other">නින්ද ටයිමරය මිනිත්තු %dකින් දීර්ඝ කළා</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">නින්ද ටයිමරය අක්‍රියයි</string>
+    <string name="brink_p12_now_playing_label">දැන් වාදනය වේ: %1$s, %2$s වෙතින්</string>
+    <string name="brink_p12_open_full_player">සම්පූර්ණ වාදකය විවෘත කරන්න</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$dන් %1$d වන ස්ථානයට ගෙන ගියා</item>
+        <item quantity="other">%2$dන් %1$d වන ස්ථානයට ගෙන ගියා</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube වෙතින්</string>
+    <string name="brink_podcast_settings_queue_limit">ඊළඟට ලැයිස්තුවහි උපරිම කථාංග</string>
+    <string name="brink_podcast_settings_archive_help">අක්‍රිය ඒවා සංරක්ෂණය කරන්න මඟින් කථාංගයක් අවසන් වරට වාදනය, බාගත හෝ ස්කෑන් කළ දා සිට ගත වූ කාලය ගණන් කරයි. නවතම ඒවා තබා ගන්න මඟින් එම ගණනට වඩා පැරණි කථාංග සංරක්ෂණය කරන අතර වත්මන් කථාංගය, ඊළඟට ලැයිස්තුව සහ පිටු සලකුණු තබා ගනී.</string>
+    <string name="brink_p12_sleep_set_this_episode">නින්ද ටයිමරය මෙම කථාංගයේ අවසානයට සකසා ඇත</string>
+    <string name="brink_p12_sleep_set_this_chapter">නින්ද ටයිමරය මෙම පරිච්ඡේදයේ අවසානයට සකසා ඇත</string>
+</resources>

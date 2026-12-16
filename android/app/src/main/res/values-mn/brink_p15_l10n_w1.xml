@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Эхлэл</string>
+    <string name="brink_p15_open_brink_to">Brink-ийг нээх хуудас</string>
+    <string name="brink_p15_open_brink_to_help">Brink нээгдэхэд харах эхний хуудсаа сонгоно уу.</string>
+    <string name="brink_p15_page_inbox">Ирсэн</string>
+    <string name="brink_p15_page_library">Номын сан</string>
+    <string name="brink_p15_page_search">Хайх</string>
+    <string name="brink_p15_inbox_search">Шинэ анги хайх</string>
+    <string name="brink_p15_inbox_no_matches">Тохирох зүйл алга</string>
+    <string name="brink_p15_inbox_no_matches_body">Өөр гарчиг, подкаст эсвэл ангийн тайлбараас хэллэг оруулж үзнэ үү.</string>
+    <string name="brink_p15_inbox_caught_up">Бүгдийг сонссон</string>
+    <string name="brink_p15_inbox_caught_up_body">Дараалалд нэмсэн, дуусгасан эсвэл архивласан анги «Ирсэн»-ээс гарна. «Дараагийнх», Сонсголтын түүх эсвэл Архиваас харна уу.</string>
+    <string name="brink_p15_inbox_check_new">Шинэ анги шалгах</string>
+    <string name="brink_p15_inbox_heading_tip">Гарчиг дээр товшиж ангиудыг нь хураах эсвэл дэлгэнэ үү.</string>
+    <string name="brink_p15_pill_show_first">Эхэнд шилжүүлэх</string>
+    <string name="brink_p15_pill_open_here">«Ирсэн»-ийн үндсэн шүүлтүүр болгох</string>
+    <string name="brink_p15_pill_hide">Шүүлтүүрийг нуух</string>
+    <string name="brink_p15_group_collapsed">Хураасан</string>
+    <string name="brink_p15_group_expanded">Дэлгэсэн</string>
+    <string name="brink_p15_group_by_genre">Төрлөөр</string>
+    <string name="brink_p15_group_other">Бусад</string>
+    <string name="brink_p15_episodes_per_show">Подкаст тус бүрийн анги</string>
+    <string name="brink_p15_home_layout">Нүүрийн бүтэц</string>
+    <string name="brink_p15_home_standard">Стандарт</string>
+    <string name="brink_p15_home_simple">Энгийн</string>
+    <string name="brink_p15_home_standard_help">Карусель болон сонгосон Нүүрийн хэсгүүдээр эхэлнэ.</string>
+    <string name="brink_p15_home_simple_help">«Сонсохыг үргэлжлүүлэх» болон «Ирсэн»-ээр эхэлнэ.</string>
+    <string name="brink_p15_home_simple_inbox_help">Шууд «Ирсэн»-ийг нээнэ.</string>
+    <string name="brink_p15_expected_card">Хүлээгдэж буй гаралтууд</string>
+    <string name="brink_p15_expected_card_help">Өнөөдөр ямар подкаст гарахыг харуулах карт. Бүтэн хуваарь «Ирсэн» цэсэнд хэвээр байна.</string>
+    <string name="brink_p15_carousel_source">Карусельд харуулах</string>
+    <string name="brink_p15_carousel_cards">Картууд</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d карт</item>
+        <item quantity="other">%d карт</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Шинэ ангиуд</string>
+    <string name="brink_p15_carousel_starred">Одоор тэмдэглэсэн подкастуудаас</string>
+    <string name="brink_p15_carousel_new_help">Дагаж буй подкастуудын бүх шинэ зүйл.</string>
+    <string name="brink_p15_carousel_up_next_help">Дараалалд нэмсэн ангиуд, тоглуулах дарааллаар.</string>
+    <string name="brink_p15_carousel_starred_help">Хамгийн их сонсдог подкастуудын шинэ ангиуд.</string>
+    <string name="brink_p15_carousel_empty_new">Одоогоор шинэ зүйл алга</string>
+    <string name="brink_p15_carousel_empty_new_body">Подкаст дагаарай, түүний шинэ ангиуд тоглуулахад бэлэн байдлаар энд гарч ирнэ.</string>
+    <string name="brink_p15_carousel_empty_up_next">Дараалалд одоогоор юу ч алга</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Дараалалдаа анги нэмбэл энд жагсана.</string>
+    <string name="brink_p15_carousel_empty_starred">Дуртай подкаст одоогоор алга</string>
+    <string name="brink_p15_carousel_empty_starred_body">Подкастыг хэсэг хугацаанд сонсоорой, түүний шинэ ангиуд энэ каруселийг тэргүүлнэ.</string>
+    <string name="brink_p15_carousel_show_new">Шинэ ангиудыг харуулах</string>
+    <string name="brink_p15_auto_added_up_next">«Дараагийнх»-д автоматаар нэмсэн</string>
+    <string name="brink_p15_releases_stale">Гаралтын мэдээлэл хуучирсан байж магадгүй</string>
+    <string name="brink_p15_releases_stale_body">Сүүлд шинэчилсэн: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Зүүн тийш бүрэн шудрах</string>
+    <string name="brink_p15_show_limits">Подкастын хязгаар</string>
+    <string name="brink_p15_show_limits_help">Подкастад өдөрт оногдох ангийн тоог тусад нь өгнө үү.</string>
+    <string name="brink_p15_search_followed_shows">Дагаж буй подкаст хайх</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d подкаст өөрийн хязгаартай</item>
+        <item quantity="other">%d подкаст өөрийн хязгаартай</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Бүрэн шудрахад хамгийн захын үйлдэл хийгдэнэ. Баруун тийш шудрахад анги дараалалд орно; зүүн тийш шудрахад архивлагдах эсвэл тоглуулсан гэж тэмдэглэгдэнэ.</string>
+    <string name="brink_p15_your_schedule">Таны хуваарь</string>
+    <string name="brink_p15_good_morning">Өглөөний мэнд</string>
+    <string name="brink_p15_good_afternoon">Өдрийн мэнд</string>
+    <string name="brink_p15_good_evening">Оройн мэнд</string>
+    <string name="brink_p15_tomorrow">Маргааш</string>
+    <string name="brink_p15_next_hour">дараагийн нэг цагт</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">дараагийн %d цагт</item>
+        <item quantity="other">дараагийн %d цагт</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Өнөөдөр %1$d анги гарна — %2$d нь аль хэдийн гарсан, %3$d нь %4$s гарах төлөвтэй.</item>
+        <item quantity="other">Өнөөдөр %1$d анги гарна — %2$d нь аль хэдийн гарсан, %3$d нь %4$s гарах төлөвтэй.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Өнөөдөр %1$d анги гарна — %2$d нь аль хэдийн гарсан, %3$d нь хүлээгдэж байна.</item>
+        <item quantity="other">Өнөөдөр %1$d анги гарна — %2$d нь аль хэдийн гарсан, %3$d нь хүлээгдэж байна.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Өнөөдөр %1$d анги хүлээгдэж байна — одоогоор гараагүй, %2$s гарах төлөвтэй.</item>
+        <item quantity="other">Өнөөдөр %1$d анги хүлээгдэж байна — одоогоор нэг нь ч гараагүй, бүгд %2$s гарах төлөвтэй.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Өнөөдөр %1$d анги хүлээгдэж байна — одоогоор гараагүй.</item>
+        <item quantity="other">Өнөөдөр %1$d анги хүлээгдэж байна — одоогоор нэг нь ч гараагүй.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Өнөөдөр хүлээгдэж байсан %1$d анги тань аль хэдийн гарсан.</item>
+        <item quantity="other">Өнөөдөр хүлээгдэж байсан бүх %1$d анги аль хэдийн гарсан.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Маргааш %1$d анги хүлээгдэж байна, ойролцоогоор %2$s-д.</item>
+        <item quantity="other">Маргааш %1$d анги хүлээгдэж байна, ойролцоогоор %2$s-аас эхлэн.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Маргааш %1$d анги хүлээгдэж байна.</item>
+        <item quantity="other">Маргааш %1$d анги хүлээгдэж байна.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: %1$d анги хүлээгдэж байна, ойролцоогоор %3$s-д.</item>
+        <item quantity="other">%2$s: %1$d анги хүлээгдэж байна, ойролцоогоор %3$s-аас эхлэн.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: %1$d анги хүлээгдэж байна.</item>
+        <item quantity="other">%2$s: %1$d анги хүлээгдэж байна.</item>
+    </plurals>
+    <string name="brink_p15_now">Одоо · %1$s</string>
+    <string name="brink_p15_delayed">Хоцорсон</string>
+    <string name="brink_p15_new_daily">Өдөр бүр шинэ анги</string>
+    <string name="brink_p15_usually_drops">Ихэвчлэн гардаг өдөр: %1$s</string>
+    <string name="brink_p15_surprise_drop">Гэнэтийн гаралт</string>
+    <string name="brink_p15_back_after">%1$s өнгөрсний дараа эргэн ирсэн</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d өдөр</item>
+        <item quantity="other">%d өдөр</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d сар</item>
+        <item quantity="other">%d сар</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d жил</item>
+        <item quantity="other">%d жил</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Юу ч хүлээгдээгүй</string>
+    <string name="brink_p15_nothing_expected_on">Дагаж буй подкастуудаас аль нь ч ихэвчлэн энэ өдөр гардаггүй: %1$s.</string>
+    <string name="brink_p15_cadence_daily">Өдөр бүр</string>
+    <string name="brink_p15_cadence_every">Долоо хоног бүр: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Долоо хоног бүр</string>
+    <string name="brink_p15_cadence_biweekly">Хоёр долоо хоног тутам</string>
+    <string name="brink_p15_cadence_monthly">Сар бүр</string>
+    <string name="brink_p15_cadence_occasional">Хааяа</string>
+    <string name="brink_p15_mark_as_played">Тоглуулсан гэж тэмдэглэх</string>
+    <string name="brink_p15_mark_at_the_end">Төгсгөлд</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d мин үлдсэн</item>
+        <item quantity="other">%d мин үлдсэн</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d минут үлдэхэд дууссанд тооцно, ингэснээр төгсгөлийн хэсэг ангийг дуусаагүй үлдээхгүй. Түр зогсоолт хэзээ ч тооцогдохгүй. 10 минутаас богино бол 90%% тоглуулсныг тооцно.</item>
+        <item quantity="other">%d минут үлдэхэд дууссанд тооцно, ингэснээр төгсгөлийн хэсэг ангийг дуусаагүй үлдээхгүй. Түр зогсоолт хэзээ ч тооцогдохгүй. 10 минутаас богино бол 90%% тоглуулсныг тооцно.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Зөвхөн хамгийн төгсгөлд дууссанд тооцно.</string>
+    <string name="brink_p15_rewind_on_resume">Үргэлжлүүлэхэд ухраах</string>
+    <string name="brink_p15_rewind_on_resume_help">Хэсэг хугацаанд холдсоны дараа агуулгаа санахын тулд бага зэрэг аудиог дахин тоглуулна.</string>
+    <string name="brink_p15_rewind_amounts_footer">Дахин тоглуулах хэмжээ нь хэр удаан түр зогсоосноос хамаарна.</string>
+    <string name="brink_p15_rewind_right_away">Шууд</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 минутын дараа</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 цагаас дээш</string>
+    <string name="brink_p15_rewind_none">Байхгүй</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink-д шинэ анги эхлүүлэхэд бүтэн тоглуулагчийг харуулна.</string>
+    <string name="brink_p15_bookmarks">Хавчуурга</string>
+    <string name="brink_p15_one_tap_bookmark">Нэг товшилтын хавчуурга</string>
+    <string name="brink_p15_one_tap_bookmark_help">Тоглуулагч дээрх Хавчуурга товчийг товшмогц хавчуургыг шууд хадгална. Тэмдэглэл нэмэхийн тулд товчийг удаан дарна уу.</string>
+    <string name="brink_p15_bookmark_chime">Хавчуургын дохио</string>
+    <string name="brink_p15_bookmark_chime_help">Хавчуурга хадгалах бүрд богино дуу тоглуулна.</string>
+    <string name="brink_p15_bookmark_saved">Хавчуургыг хадгалсан</string>
+    <string name="brink_p15_bookmark_with_note">Тэмдэглэлтэй хавчуурга нэмэх</string>
+    <string name="brink_p15_download_upcoming">Удахгүй гарах ангиудыг татах</string>
+    <string name="brink_p15_no_upcoming_downloads">Татах шаардлагатай удахгүй гарах анги алга.</string>
+    <string name="brink_p15_mark_up_next_played">«Дараагийнх»-ийг тоглуулсан гэж тэмдэглэх</string>
+    <string name="brink_p15_mark_up_next_played_title">«Дараагийнх»-ийг тоглуулсан гэж тэмдэглэх үү?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Хүлээгдэж буй %d анги тоглуулсан гэж тэмдэглэгдэн «Дараагийнх»-ээс гарна. Дарааллыг «Дараагийнх»-ын түүхээс сэргээж болно.</item>
+        <item quantity="other">Хүлээгдэж буй %d анги тоглуулсан гэж тэмдэглэгдэн «Дараагийнх»-ээс гарна. Дарааллыг «Дараагийнх»-ын түүхээс сэргээж болно.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Бүгдийг тоглуулсан гэж тэмдэглэх</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s хурдаар</string>
+    <string name="brink_p15_history_search">Анги болон подкаст хайх</string>
+    <string name="brink_p15_history_all">Бүгд</string>
+    <string name="brink_p15_history_in_progress">Сонсож буй</string>
+    <string name="brink_p15_history_played">Тоглуулсан</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Эрэмбэлэх</string>
+    <string name="brink_p15_history_sort_recent">Хамгийн сүүлийнх эхэнд</string>
+    <string name="brink_p15_history_sort_oldest">Хамгийн хуучин нь эхэнд</string>
+    <string name="brink_p15_history_sort_show">Подкастын нэр</string>
+    <string name="brink_p15_history_sort_length">Ангийн урт</string>
+    <string name="brink_p15_history_this_week">Энэ долоо хоногийн эхээр</string>
+    <string name="brink_p15_history_this_month">Энэ сар</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% сонссон</string>
+    <string name="brink_p15_history_none_in_progress">Сонсож буй анги алга</string>
+    <string name="brink_p15_history_none_played">Тоглуулсан анги алга</string>
+    <string name="brink_p15_history_show_all">Бүгдийг харуулах</string>
+    <string name="brink_p15_history_remove_selected">Түүхээс хасах</string>
+    <string name="brink_p15_history_remove_detail">Хадгалсан байрлал, тоглуулсан тэмдэглэгээ болон сонсолтын статистик хэвээр үлдэнэ.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ангийг түүхээс хасах уу?</item>
+        <item quantity="other">%d ангийг түүхээс хасах уу?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ангийг хасах</item>
+        <item quantity="other">%d ангийг хасах</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Сүүлийн үйл ажиллагаа</string>
+    <string name="brink_p15_stats_share">Статистик хуваалцах</string>
+    <string name="brink_p15_privacy_permissions">Android-ын тохиргоон дахь Brink-ийн зөвшөөрлүүд</string>
+    <string name="brink_p15_privacy_permissions_detail">Мэдэгдэл, хадгалах сан болон бусад хандалт</string>
+    <string name="brink_p15_privacy_how_title">Brink өгөгдлийг хэрхэн ашигладаг вэ</string>
+    <string name="brink_p15_privacy_no_tracking">Апп хоорондын хяналт байхгүй</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink таныг бусад компанийн апп эсвэл вэбсайт дээр хянадаггүй.</string>
+</resources>

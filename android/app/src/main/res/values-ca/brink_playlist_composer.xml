@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Gèneres</string>
+    <string name="brink_composer_search_genres">Cerca gèneres</string>
+    <string name="brink_composer_edit">Edita la llista</string>
+    <string name="brink_composer_on">Activat</string>
+    <string name="brink_playlist_under_an_hour">Menys d\'1 hora</string>
+</resources>

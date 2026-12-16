@@ -13,10 +13,7 @@
     <string name="brink_home_filter_priority">الأولوية</string>
     <string name="brink_home_filter_yesterday">أمس</string>
     <string name="brink_inbox_expected_releases">الإصدارات المتوقعة</string>
-    <string name="brink_inbox_expected_today">متوقع اليوم</string>
-    <string name="brink_inbox_expected_tomorrow">متوقع غدًا</string>
     <string name="brink_inbox_released_today">صدرت اليوم</string>
-    <string name="brink_library_add_suggested">إضافة المجلدات المقترحة</string>
     <string name="brink_library_caught_up">لقد استمعت إلى كل شيء</string>
     <string name="brink_library_compact_grid">شبكة مضغوطة</string>
     <string name="brink_library_create_folder">إنشاء مجلد</string>
@@ -42,10 +39,8 @@
     <string name="brink_onboarding_choose">رفع ملف OPML</string>
     <string name="brink_onboarding_clear_search">مسح البحث</string>
     <string name="brink_onboarding_dismiss">تجاهل</string>
-    <string name="brink_onboarding_done">تم</string>
     <string name="brink_onboarding_following">المتابَعة</string>
     <string name="brink_onboarding_guest">المتابعة كزائر</string>
-    <string name="brink_onboarding_import_action">استيراد</string>
     <string name="brink_onboarding_import_title">أحضر برامجك إلى Brink</string>
     <string name="brink_onboarding_opml_help">كيف أحصل على ملف OPML؟</string>
     <string name="brink_onboarding_results">نتائج البحث</string>
@@ -56,7 +51,6 @@
     <string name="brink_onboarding_screenshot_title">رفع لقطات الشاشة</string>
     <string name="brink_onboarding_search">البحث في البودكاست</string>
     <string name="brink_onboarding_suggestions">اختر بودكاست لمتابعته</string>
-    <string name="brink_onboarding_tap_to_continue">اضغط في أي مكان للمتابعة</string>
     <string name="brink_onboarding_topics">اختر ما تحبه</string>
     <string name="brink_onboarding_topics_detail">اضغط على الموضوعات التي تشبهك. يواصل Brink التعلّم أثناء استماعك.</string>
     <string name="brink_open_show">فتح البرنامج</string>
@@ -76,10 +70,7 @@
     <string name="brink_strip_loading">جارٍ تحميل التشغيل</string>
     <string name="brink_sync_now">المزامنة الآن</string>
     <string name="brink_ui_add_to_queue_34b25c">إضافة إلى القائمة</string>
-    <string name="brink_ui_app_0d04bf">التطبيق</string>
-    <string name="brink_ui_audio_effects_6f8bfb">مؤثرات الصوت</string>
     <string name="brink_ui_automatic_downloads_349326">التنزيلات التلقائية</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">الإصدارات المتاحة من البرامج التي تتابعها.</string>
     <string name="brink_ui_bedtime_57f8d3">وقت النوم</string>
     <string name="brink_ui_bookmark_note_cefaf2">ملاحظة العلامة</string>
     <string name="brink_ui_clear_queue_history_dc8880">مسح سجل القائمة؟</string>
@@ -91,9 +82,6 @@
     <string name="brink_ui_dark_up_next_f0c399">\"التالي\" الداكن</string>
     <string name="brink_ui_delete_this_file_ee4e10">حذف هذا الملف؟</string>
     <string name="brink_ui_disconnect_acfc5b">فصل</string>
-    <string name="brink_ui_episode_notes_8ef7ac">ملاحظات الحلقة</string>
-    <string name="brink_ui_last_30_days_f8f03f">آخر 30 يومًا</string>
-    <string name="brink_ui_listened_320591">استمعت</string>
     <string name="brink_ui_max_minutes_b561b3">أقصى عدد دقائق</string>
     <string name="brink_ui_min_minutes_e7bfeb">أدنى عدد دقائق</string>
     <string name="brink_ui_move_earlier_736612">تقديم</string>
@@ -102,22 +90,17 @@
     <string name="brink_ui_open_library_11e903">فتح المكتبة</string>
     <string name="brink_ui_open_up_next_560237">فتح \"التالي\"</string>
     <string name="brink_ui_order_6be090">الترتيب</string>
-    <string name="brink_ui_priority_show_cf2e34">برنامج ذو أولوية</string>
     <string name="brink_ui_rate_brink_caf818">قيّم Brink</string>
     <string name="brink_ui_refresh_0e9161">تحديث</string>
     <string name="brink_ui_remove_selected_downloads_b2c997">إزالة التنزيلات المحددة؟</string>
-    <string name="brink_ui_replace_up_next_59007e">هل تريد استبدال \"التالي\"؟</string>
     <string name="brink_ui_reset_daee76">إعادة تعيين</string>
     <string name="brink_ui_search_shows_b67257">ابحث في البرامج</string>
     <string name="brink_ui_select_episode_1060cc">تحديد الحلقة</string>
-    <string name="brink_ui_show_host_guest_or_topic_a58df1">برنامج أو مقدّم أو ضيف أو موضوع</string>
     <string name="brink_ui_show_settings_1be61d">إعدادات البرنامج</string>
     <string name="brink_ui_skip_buttons_28df8f">أزرار التخطي</string>
     <string name="brink_ui_skip_intro_5ee6bb">تخطي المقدمة</string>
     <string name="brink_ui_wi_fi_only_ca99bb">Wi-Fi فقط</string>
-    <string name="brink_ui_your_inbox_a114f6">صندوق الوارد</string>
     <string name="brink_ui_your_name_2c6b2e">اسمك</string>
-    <string name="brink_ui_your_queue_is_clear_d574a1">قائمتك فارغة</string>
     <string name="brink_ui_your_top_shows_f81924">أبرز برامجك</string>
     <string name="brink_youtube_open">الفتح في YouTube</string>
 </resources>

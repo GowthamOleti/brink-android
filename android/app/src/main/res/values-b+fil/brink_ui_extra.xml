@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">I-archive ang bawat napakinggang episode sa naka-save na catalogue ng %1$s. Aalisin ang mga offline na kopya at nakabinbing entry sa queue. Mananatili ang kasalukuyang episode, mga gusto, mga bookmark, at kasaysayan ng pakikinig.</string>
     <string name="brink_ui_archive_selected_d70bea">I-archive ang mga napili</string>
     <string name="brink_ui_archived_eddc81">Naka-archive</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sa limitasyon, maaaring palitan ng Play Next ang isang release ng Play Later mula sa parehong refresh. Mananatili sa queue ang mga episode na nasa Susunod na.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Kapag naabot ang limitasyon, maaaring palitan ng I-play nang susunod ang isang I-play nang huli na release mula sa parehong refresh. Mananatili sa queue ang mga episode na nasa Susunod na.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio at video</string>
     <string name="brink_ui_audio_only_bdba76">Audio lang</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Naka-off ang mga awtomatikong download sa Mga setting → Mga download; i-on ang mga ito para gumana ito.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Hindi available ang mga setting ng awtomatikong queue habang nilo-load o ibinabalik ang iyong library.</string>
     <string name="brink_ui_available_offline_3e5798">Available offline</string>
-    <string name="brink_ui_best_day_16161d">Pinakamagandang araw %1$s</string>
     <string name="brink_ui_black_b406fb">Itim</string>
     <string name="brink_ui_bookmark_441da1">Bookmark</string>
     <string name="brink_ui_bookmark_current_position_1a8553">I-bookmark ang kasalukuyang posisyon</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura at Sining</string>
     <string name="brink_ui_current_folder_5aeab2">Kasalukuyang folder</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Palitan ang bilis ng pag-play</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Pang-araw-araw na pakikinig sa nakaraang 30 araw</string>
     <string name="brink_ui_dark_ae1ef0">Madilim</string>
     <string name="brink_ui_date_followed_462d1d">Petsa ng pagsubaybay</string>
     <string name="brink_ui_days_listened_817604">Mga araw ng pakikinig</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Mga nakatagong show</string>
     <string name="brink_ui_hide_transcript_53025e">Itago ang transcript</string>
     <string name="brink_ui_ideas_interviews_6a9add">Mga Ideya at Panayam</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s sa kabuuan</string>
     <string name="brink_ui_in_up_next_102205">Nasa Susunod</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Nasa Susunod. Alisin sa Susunod</string>
-    <string name="brink_ui_inactive_episodes_010081">Mga hindi aktibong episode</string>
     <string name="brink_ui_inbox_options_2cfaa5">Mga opsyon sa Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Kasama ang lahat ng sinusundang show</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro at outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Huminto ang playback · i-tap ang play para subukan ulit</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Ang mga napakinggang episode ay nasa Nakumpleto.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Ang mga napakinggang episode ay nasa Nakumpleto, ang mga naka-archive ay nasa Naka-archive.</string>
-    <string name="brink_ui_played_episodes_fcf595">Mga napakinggang episode</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Player at mini-player</string>
     <string name="brink_ui_playing_298c39">Pinapatugtog</string>
     <string name="brink_ui_playing_now_885700">Pinapatugtog ngayon</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Bago ang kabanata 1 · %1$d kabanata</item>
         <item quantity="other">Bago ang kabanata 1 · %1$d kabanata</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d araw ng pakikinig · pinakamagandang araw %2$s</item>
-        <item quantity="other">%1$d araw ng pakikinig · pinakamagandang araw %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Burahin ang %1$d download · %2$s</item>
         <item quantity="other">Burahin ang %1$d download · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">I-save ang pinakabagong %1$d hindi pa napakinggang episode ng %2$s para sa offline na pakikinig. Sumusunod ang mga download sa iyong setting ng mobile data.</item>
         <item quantity="other">I-save ang pinakabagong %1$d hindi pa napakinggang episode ng %2$s para sa offline na pakikinig. Sumusunod ang mga download sa iyong setting ng mobile data.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Piliin ang unang %1$d</item>
-        <item quantity="other">Piliin ang unang %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Ipinapakita ang unang %1$d sa %2$d episode.</item>

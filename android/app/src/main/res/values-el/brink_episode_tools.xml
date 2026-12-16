@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Επιλέξτε απόσπασμα μεταγραφής</string>
+    <string name="brink_use_passage">Χρησιμοποιήστε την επιλογή</string>
+    <string name="brink_passage_missing">Δεν υπάρχει χρονική μεταγραφή κοντά σε αυτόν τον σελιδοδείκτη. Ανοίξτε τη μεταγραφή του επεισοδίου ή εισαγάγετε το απόσπασμα με μη αυτόματο τρόπο.</string>
+    <string name="brink_metered_paused">Η αναπαραγωγή διακόπηκε σε δεδομένα μέτρησης</string>
+    <string name="brink_play_linked_clip">Αναπαραγωγή κλιπ · %1$s–%2$s</string>
+</resources>

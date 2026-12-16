@@ -14,14 +14,12 @@
     <string name="brink_ui2_topic_lame_jokes">Prasti juokeliai</string>
     <string name="brink_ui2_topic_history">Istorija</string>
     <string name="brink_download_filter_title">Atsisiuntimo būsena</string>
-    <string name="brink_playlist_new_smart">Naujas išmanusis grojaraštis</string>
     <string name="brink_shortcut_no_downloads">Dar nieko neatsisiųsta</string>
     <string name="brink_shortcut_no_likes">Kol kas nieko nepasilikai po ranka</string>
     <string name="brink_shortcut_no_bookmarks">Pažymėtų akimirkų dar nėra</string>
     <string name="brink_search_liked">Ieškok patikusių epizodų</string>
     <string name="brink_collection_liked_episodes">Patikę epizodai</string>
     <string name="brink_collection_favourites">TAVO MĖGSTAMIAUSI</string>
-    <string name="brink_bookmark_note_unsaved">Išsaugoti pakeitimus?</string>
     <string name="brink_bookmark_note_play_clip">Leisk iškarpą</string>
     <string name="brink_collection_offline">IŠSAUGOTA ĮRENGINYJE</string>
     <string name="brink_collection_cleanup">Išvalyk</string>

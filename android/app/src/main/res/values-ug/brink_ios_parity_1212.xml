@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«كېيىنكىنى ھەمىشە ئارىلاشتۇرۇش» ئوچۇق. كېيىنكى قىسىم ئىختىيارىي تاللىنىدۇ.</string>
+    <string name="brink_p12_after_up_next_list">كېيىنكى تۈگىگەندىن كېيىن: باشلىغان تىزىملىكنى داۋاملاشتۇرۇش</string>
+    <string name="brink_p12_after_up_next_show">كېيىنكى تۈگىگەندىن كېيىن: بار بولسا بۇ پروگراممىدىن ئاپتوماتىك قويۇش</string>
+    <string name="brink_p12_after_up_next_stops">كېيىنكى تۈگىگەندىن كېيىن: قويۇش توختايدۇ</string>
+    <string name="brink_p12_up_next_settings">كېيىنكى تەڭشەكلىرى</string>
+    <string name="brink_p12_shuffle_order_once">تەرتىپنى بىر قېتىم ئارىلاشتۇرۇش</string>
+    <string name="brink_p12_auto_added">ئاپتوماتىك قوشۇلغان</string>
+    <string name="brink_p12_manually_queued">قولدا ئۆچىرەتكە قوشۇلغان</string>
+    <string name="brink_p12_not_downloaded">چۈشۈرۈلمىگەن</string>
+    <string name="brink_p12_playlist_save_limit">بىر قويۇش تىزىملىكىگە 1,000 قىسىمغىچە ساقلاڭ.</string>
+    <string name="brink_p12_unliked">ياقتۇرۇش بىكار قىلىندى</string>
+    <string name="brink_p12_manage_playlists">قويۇش تىزىملىكلىرىنى باشقۇرۇش</string>
+    <string name="brink_p12_manage_playlists_hint">بۇ قىسىمنى قوشۇش ئۈچۈن بىر تىزىملىكنى چېكىڭ. چىقىرىۋېتىش ئۈچۈن بەلگە قويۇلغان تىزىملىكنى چېكىڭ.</string>
+    <string name="brink_p12_removed_from_playlist">%1$s دىن چىقىرىۋېتىلدى</string>
+    <string name="brink_p12_playlist_no_changes">ھېچقانداق ئۆزگىرىش ساقلانمىدى. قىسىمنىڭ بارلىقىنى ۋە تىزىملىكتە ئورۇن بارلىقىنى تەكشۈرۈڭ.</string>
+    <string name="brink_p12_playlist_play_title">بۇ قويۇش تىزىملىكى قانداق قويۇلسۇن؟</string>
+    <string name="brink_p12_playlist_play_body">«كېيىنكى قىلىپ قويۇش» ۋە «ئاخىرىدا قويۇش» پەقەت كەم قىسىملارنىلا قوشىدۇ ۋە نۆۋەتتىكى ئۆچىرىتىڭىزنى ساقلايدۇ. ئالماشتۇرۇش ھازىرلا قويۇشنى باشلايدۇ ۋە %1$s نى چىقىرىۋېتىدۇ. ئىلگىرىكى ئۆچىرىتىڭىز كېيىنكى تارىخىدا ساقلىنىدۇ.</string>
+    <string name="brink_p12_replace_and_play">كېيىنكىنى ئالماشتۇرۇپ قويۇش</string>
+    <string name="brink_p12_playlist_type">قويۇش تىزىملىكى تۈرى</string>
+    <string name="brink_p12_playlist_type_manual">قولدا</string>
+    <string name="brink_p12_playlist_type_smart">ئەقىللىق</string>
+    <string name="brink_p12_smart_rule_guide">ماس قىسىملارنى ئاپتوماتىك قوشۇش ئۈچۈن بىر قائىدە تاللاڭ.</string>
+    <string name="brink_p12_smart_footer">ماس قىسىملار ئاپتوماتىك كۆرۈنىدۇ.</string>
+    <string name="brink_p12_manual_footer">قىسىملارنى خالىغان قىسىمنىڭ مېنيۇسىدىن ئۆزىڭىز تاللاڭ.</string>
+    <string name="brink_p12_create_smart_playlist">ئەقىللىق قويۇش تىزىملىكى قۇرۇش</string>
+    <string name="brink_p12_filters_daily_limit">سۈزگۈچلەر ۋە كۈندىلىك چەك</string>
+    <string name="brink_p12_custom_filters_daily_limit">ئىختىيارىي سۈزگۈچلەر ۋە كۈندىلىك چەك</string>
+    <string name="brink_p12_auto_add_front">يېڭى قىسىملار كېيىنكىنىڭ بېشىغا قوشۇلىدۇ.</string>
+    <string name="brink_p12_auto_add_end">يېڭى قىسىملار كېيىنكىنىڭ ئاخىرىغا قوشۇلىدۇ.</string>
+    <string name="brink_p12_auto_add_starts_newest">بۇنى ئاچسىڭىز ئەڭ يېڭى بار قىسىمدىن باشلايدۇ، ئاندىن كەلگۈسى تارقىتىشلارنى قوشىدۇ.</string>
+    <string name="brink_p12_episode_filters">قىسىم سۈزگۈچلىرى</string>
+    <string name="brink_p12_any_length">خالىغان ئۇزۇنلۇق</string>
+    <string name="brink_p12_unknown_length_passes">ئۇزۇنلۇقى نامەلۇم قىسىملار ئۇزۇنلۇق سۈزگۈچلىرىدىن ئۆتىدۇ.</string>
+    <string name="brink_p12_minimum_length">ئەڭ قىسقا ئۇزۇنلۇق</string>
+    <string name="brink_p12_maximum_length">ئەڭ ئۇزۇن ئۇزۇنلۇق</string>
+    <string name="brink_p12_episode_title">قىسىم ماۋزۇسى</string>
+    <string name="brink_p12_title_includes">ماۋزۇدا بار</string>
+    <string name="brink_p12_title_excludes">ماۋزۇدا يوق</string>
+    <string name="brink_p12_any_of_these_words">بۇ سۆزلەرنىڭ خالىغان بىرى</string>
+    <string name="brink_p12_none_of_these_words">بۇ سۆزلەرنىڭ ھېچبىرى</string>
+    <string name="brink_p12_daily_queue_limit">كۈندىلىك ئۆچىرەت چېكى</string>
+    <string name="brink_p12_daily_limit_footer">بۇ ئۈسكۈنىدە بۇ پروگراممىدىن ئاپتوماتىك قوشۇلغانلارنى سانايدۇ. قىسىمنى قويۇش ياكى چىقىرىۋېتىش ئورۇن بوشاتمايدۇ. يېرىم كېچىدە قايتا باشلىنىدۇ.</string>
+    <string name="brink_p12_filters_future_only">ئۆزگىرىشلەر كەلگۈسى تارقىتىشلارغا كۈچكە ئىگە. ئاللىقاچان ئاتلاپ ئۆتۈلگەن قىسىملار قايتا قوشۇلمايدۇ.</string>
+    <string name="brink_p12_reset_filters">سۈزگۈچلەرنى ئەسلىگە قايتۇرۇش</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d مىنۇت</item>
+        <item quantity="other">%d مىنۇت</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">كۈنىگە %d</item>
+        <item quantity="other">كۈنىگە %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ئاپتوماتىك چۈشۈرۈلدى</string>
+    <string name="brink_p12_download_settings">چۈشۈرۈش تەڭشەكلىرى</string>
+    <string name="brink_p12_library_search_catalog">ئوخشاش سۆزلەر بىلەن پودكاست مۇندەرىجىسىدىن ئىزدەڭ.</string>
+    <string name="brink_p12_search_all_podcasts">بارلىق پودكاستلاردىن ئىزدەش</string>
+    <string name="brink_p12_search_your_library">كۈتۈپخانىڭىزدىن ئىزدەش</string>
+    <string name="brink_p12_following_status">ئەگىشىۋاتىسىز. %1$s</string>
+    <string name="brink_p12_alerts_on">يېڭى قىسىم ئەسكەرتىشلىرى ئوچۇق.</string>
+    <string name="brink_p12_alerts_off">يېڭى قىسىم ئەسكەرتىشلىرى تاقاق.</string>
+    <string name="brink_p12_alerts_allow">يېڭى قىسىم ئەسكەرتىشلىرىنى تاپشۇرۇۋېلىش ئۈچۈن ئۇقتۇرۇشلارغا ئىجازەت بېرىڭ.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d مىنۇتقا تەڭشەلدى</item>
+        <item quantity="other">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d مىنۇتقا تەڭشەلدى</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">ئۇيقۇ ۋاقىت ئۆلچىگۈچى بۇ قىسىمنىڭ ئاخىرىغا تەڭشەلدى</item>
+        <item quantity="other">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d قىسىمنىڭ ئاخىرىغا تەڭشەلدى</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">ئۇيقۇ ۋاقىت ئۆلچىگۈچى بۇ بابنىڭ ئاخىرىغا تەڭشەلدى</item>
+        <item quantity="other">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d بابنىڭ ئاخىرىغا تەڭشەلدى</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d مىنۇت ئۇزارتىلدى</item>
+        <item quantity="other">ئۇيقۇ ۋاقىت ئۆلچىگۈچى %d مىنۇت ئۇزارتىلدى</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ئۇيقۇ ۋاقىت ئۆلچىگۈچى تاقاق</string>
+    <string name="brink_p12_now_playing_label">ھازىر قويۇلۇۋاتىدۇ: %1$s، %2$s دىن</string>
+    <string name="brink_p12_open_full_player">تولۇق قويغۇچنى ئېچىش</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d نىڭ %1$d-ئورنىغا يۆتكەلدى</item>
+        <item quantity="other">%2$d نىڭ %1$d-ئورنىغا يۆتكەلدى</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube دىن</string>
+    <string name="brink_podcast_settings_queue_limit">كېيىنكىدىكى ئەڭ كۆپ قىسىم سانى</string>
+    <string name="brink_podcast_settings_archive_help">«ئاكتىپ بولمىغانلارنى ئارخىپلاش» قىسىم ئەڭ ئاخىرقى قېتىم قويۇلغان، چۈشۈرۈلگەن ياكى تەكشۈرۈلگەندىن بۇيانقى ۋاقىتنى سانايدۇ. «ئەڭ يېڭىلىرىنى ساقلاش» نۆۋەتتىكى قىسىم، كېيىنكى ۋە خەتكۈچلەرنى ساقلاپ، بۇ ساندىن ئارتۇق كونا قىسىملارنى ئارخىپلايدۇ.</string>
+    <string name="brink_p12_sleep_set_this_episode">ئۇيقۇ ۋاقىت ئۆلچىگۈچى بۇ قىسىمنىڭ ئاخىرىغا تەڭشەلدى</string>
+    <string name="brink_p12_sleep_set_this_chapter">ئۇيقۇ ۋاقىت ئۆلچىگۈچى بۇ بابنىڭ ئاخىرىغا تەڭشەلدى</string>
+</resources>

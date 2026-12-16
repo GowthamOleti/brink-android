@@ -20,7 +20,14 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         val profile = BrinkDeviceProfile.from(context)
         // One client (and connection pool) for both fetchers, created on the first network fetch. Sized
         // remote covers go through BrinkArtworkFetcher; unsized requests keep Coil's network fetcher.
-        val client = lazy { OkHttpClient() }
+        // Like iOS ImagePipeline source limits: a constrained phone fetches at most 3 covers at once (2 per host),
+        // so a fast scroll doesn't queue dozens of decodes and sockets. Other phones keep 6 (OkHttp's 5 per host).
+        val client = lazy {
+            OkHttpClient.Builder().dispatcher(okhttp3.Dispatcher().apply {
+                maxRequests = if (profile.constrained) 3 else 6
+                maxRequestsPerHost = if (profile.constrained) 2 else 5
+            }).build()
+        }
         val network = OkHttpNetworkFetcherFactory(callFactory = { client.value })
         return ImageLoader.Builder(context)
             .components {
@@ -38,6 +45,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        BrinkWake.install(this, BrinkPlaybackService::class.java, BrinkGoogleSync::listen, ::brinkWakeToken)
         // Before storage opens, so the first committed change can schedule a Drive backup.
         BrinkDriveBackupTrigger.install(this)
         BrinkConnectivity.observe(this)
@@ -52,6 +60,9 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
             // Before any worker can start a long feed write: the playback service reads these on the
             // main thread, and opening one waits on the app lock (ANR risk on slow eMMC).
             BrinkStorage.warmPreferences(this, PLAYBACK_PREFERENCE_FAMILIES)
+            // Once: iPhone defaults for a fresh install only (existing phones keep today's behaviour). It also
+            // opens the device-local experience family before the first screen reads it.
+            BrinkExperience.applyInstallDefaults(this)
         }
         // The persistence queue is strictly FIFO. Reconciles (WorkManager, shortcuts, widgets) can wait a
         // moment so a cold Bluetooth "play" or widget tap restores playback first, well inside the
@@ -62,12 +73,14 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
             BrinkDriveBackup.schedule(this)
             BrinkGoogleSync.schedule(this)
             BrinkWearSyncStore.install(this)
+            if (brinkPushTransport != null) BrinkWearRemoteUpdates.install(this)
             BrinkAutoQueueAutomation.install(this)
             BrinkShowUpdates.install(this)
             BrinkPushAlerts.install(this)
             BrinkDownloadAutomation.install(this)
             BrinkRetentionMaintenance.install(this)
             BrinkReminders.install(this)
+            BrinkReleaseDigest.install(this)
             BrinkLauncherShortcuts.install(this)
             BrinkPlayerWidgets.refresh(this)
         } }, STARTUP_RECONCILE_DELAY_MS)
@@ -76,7 +89,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
     internal companion object {
         /** Storage families the playback service and its session callbacks read on the main thread. */
         val PLAYBACK_PREFERENCE_FAMILIES = listOf("brink-native", "brink-progress", BrinkChapterSkipStore.FAMILY,
-            BrinkArchiveStore.FAMILY, "brink-downloads")
+            BrinkArchiveStore.FAMILY, "brink-downloads", BrinkPauseRecordStore.FAMILY)
         const val STARTUP_RECONCILE_DELAY_MS = 1_500L
     }
 
@@ -86,6 +99,8 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         @Suppress("DEPRECATION")
         if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
             BrinkSearchPolicy.clearIndex()
+            BrinkSurfaceArtwork.clear()
+            BrinkAutoArtworkProvider.clearCache()
             artworkLoader?.get()?.takeIf { BrinkDeviceProfile.from(this).constrained }?.memoryCache?.clear()
         }
     }

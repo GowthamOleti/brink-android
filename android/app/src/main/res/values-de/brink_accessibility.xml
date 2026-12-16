@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_accessibility">Bedienungshilfen</string>
+    <string name="brink_a11y_high_contrast">Kontrast erhöhen</string>
+    <string name="brink_a11y_high_contrast_help">Text und Rahmen auf neutralen Flächen deutlicher anzeigen und für Transkripte den maximalen Kontrast verwenden.</string>
+    <string name="brink_a11y_bold_text">Fettdruck</string>
+    <string name="brink_a11y_bold_text_help">Überschriften, Beschriftungen und Fließtext kräftiger darstellen.</string>
+    <string name="brink_a11y_manual_transcript">Transkripte manuell scrollen</string>
+    <string name="brink_a11y_manual_transcript_help">Die Leseposition bleibt beim Hören erhalten. Wähle im Transkript „Wiedergabe folgen“, um wieder automatisch zu scrollen.</string>
+    <string name="brink_a11y_extended_undo">Mehr Zeit zum Rückgängigmachen</string>
+    <string name="brink_a11y_extended_undo_help">Die Option „Rückgängig“ mindestens 30 Sekunden lang anzeigen.</string>
+    <string name="brink_a11y_system">Android-Bedienungshilfen</string>
+    <string name="brink_a11y_system_help">Textgröße, Vergrößerung, Screenreader und weitere Geräteeinstellungen anpassen.</string>
+    <string name="brink_a11y_time">%1$s von %2$s</string>
+</resources>

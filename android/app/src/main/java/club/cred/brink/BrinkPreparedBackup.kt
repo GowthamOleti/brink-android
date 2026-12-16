@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.core.database.sqlite.transaction
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -211,8 +212,7 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
                 val metadata = JSONObject()
                 val audioDirectory = File(context.filesDir, "audio")
                 var shows = 0; var episodeCount = 0
-                staged.beginTransaction()
-                try {
+                staged.transaction {
                     file.inputStream().use { input -> BrinkBackupJson.reader(input).use { reader ->
                         reader.beginObject()
                         val seen = HashSet<String>()
@@ -287,8 +287,7 @@ internal class BrinkPreparedBackup private constructor(val file: File, private v
                     BrinkBackup.validateDocument(metadata, File(context.filesDir, "audio"), { exists("shows", it) }, { exists("episodes", it) })
                     BrinkExtrasBackup.validate(metadata.optJSONObject("extras") ?: JSONObject())
                     metadata.remove("catalog")
-                    staged.setTransactionSuccessful()
-                } finally { staged.endTransaction() }
+                }
                 return BrinkPreparedBackup(file, directory, staged, metadata,
                     // Smart playlists are kept apart from saved ones; the summary counted only the saved ones.
                     RestorePreview(shows, episodeCount, metadata.getJSONArray("bookmarks").length(),

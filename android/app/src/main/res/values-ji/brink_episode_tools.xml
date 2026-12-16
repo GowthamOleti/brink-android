@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">קלייַבן טראַנסקריפּט דורכפאָר</string>
+    <string name="brink_use_passage">ניצן סעלעקציע</string>
+    <string name="brink_passage_missing">קיין טיימד טראַנסקריפּט לעבן דעם לייענ - צייכן. עפֿענען דעם עפּיזאָד טראַנסקריפּט אָדער אַרייַן די ציטירן מאַניואַלי.</string>
+    <string name="brink_metered_paused">פּלייבאַק פּאָזד אויף מיטערד דאַטן</string>
+    <string name="brink_play_linked_clip">שפּיל קליפּ · %1$s–%2$s</string>
+</resources>

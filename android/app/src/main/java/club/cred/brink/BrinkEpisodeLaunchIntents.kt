@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -25,7 +27,7 @@ internal object BrinkEpisodeLaunchIntents {
     }
     private fun digest(id: String) = MessageDigest.getInstance("SHA-256").digest(id.toByteArray(Charsets.UTF_8))
         .joinToString("") { "%02x".format(it.toInt() and 255) }
-    private fun identity(id: String) = Uri.parse("brink-internal://episode/${digest(id)}")
+    private fun identity(id: String) = "brink-internal://episode/${digest(id)}".toUri()
 
     fun intent(context: Context, id: String): Intent {
         require(validId(id))

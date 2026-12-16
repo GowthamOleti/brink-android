@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_composer_genres">Žanrai</string>
+    <string name="brink_composer_any_genre">Visi žanrai</string>
+    <string name="brink_composer_search_genres">Ieškok žanrų</string>
+    <string name="brink_composer_edit">Redaguok grojaraštį</string>
+    <string name="brink_composer_on">Įjungta</string>
+    <string name="brink_playlist_under_an_hour">Trumpesni nei 1 valanda</string>
+</resources>

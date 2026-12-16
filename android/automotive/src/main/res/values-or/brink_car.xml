@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ଏହି ବିଲ୍ଡରେ ଗୁଗୁଲ୍ ଲାଇବ୍ରେରୀ ସିଙ୍କ ଉପଲବ୍ଧ ନାହିଁ |</string>
+    <string name="brink_car_sync_description">ତୁମର ପୋଡକଷ୍ଟ, ପ୍ଲେଲିଷ୍ଟ ଏବଂ ଶୁଣିବା ପ୍ରଗତି ସିଙ୍କ କରିବାକୁ ତୁମ ଫୋନରେ ସମାନ ଗୁଗୁଲ ଆକାଉଣ୍ଟ ବ୍ୟବହାର କର |</string>
+    <string name="brink_car_opml_link">ଏକ OPML ଫାଇଲ୍ ସହିତ HTTPS ଲିଙ୍କ୍ |</string>
+    <string name="brink_car_section_sync">ଲାଇବ୍ରେରୀ ସିଙ୍କ୍ |</string>
+    <string name="brink_car_library_load_failed">ତୁମର ଲାଇବ୍ରେରୀ ଖୋଲାଯାଇ ପାରିଲା ନାହିଁ | ସେଟିଂସମୂହ ବନ୍ଦ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</string>
+    <string name="brink_car_search_no_results">କ pod ଣସି ପୋଡକଷ୍ଟ \"%1$s\" ସହିତ ମେଳ ଖାଉ ନାହିଁ |</string>
+    <string name="brink_car_search_prompt">ଅନୁସରଣ କରିବାକୁ ଏକ ପୋଡକାଷ୍ଟ ଖୋଜ |</string>
+    <string name="brink_car_refresh_episodes">ଏପିସୋଡ୍ ସତେଜ କରନ୍ତୁ |</string>
+    <string name="brink_car_library_empty">ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ କ pod ଣସି ପୋଡକାଷ୍ଟ ଅନୁସରଣ କରୁନାହାଁନ୍ତି | କିଛି ଯୋଡନ୍ତୁ, ତାପରେ ମିଡିଆ ସ୍କ୍ରିନରୁ ସେଗୁଡ଼ିକୁ ବ୍ରାଉଜ୍ କରନ୍ତୁ |</string>
+    <string name="brink_car_speed">ଗତି</string>
+    <string name="brink_car_trim_silence_detail">ବକ୍ତବ୍ୟରେ ବିରାମକୁ ଛୋଟ କରିଥାଏ |</string>
+    <string name="brink_car_volume_boost">ଭଲ୍ୟୁମ୍ ବୃଦ୍ଧି</string>
+    <string name="brink_car_volume_boost_detail">ସଡ଼କ ଶବ୍ଦ ଉପରେ ଅଧିକ ସ୍ୱର |</string>
+    <string name="brink_car_show_played">ଖେଳାଯାଇଥିବା ଏପିସୋଡ୍ ଦେଖାନ୍ତୁ |</string>
+    <string name="brink_car_show_played_detail">ଏକ ପୋଡକାଷ୍ଟ ବ୍ରାଉଜ୍ କରିବା ସମୟରେ ଖେଳାଯାଇଥିବା ଏପିସୋଡ୍ ଅନ୍ତର୍ଭୂକ୍ତ କରନ୍ତୁ |</string>
+    <string name="brink_car_metered_downloads">ମୋବାଇଲ୍ ଡାଟା ଉପରେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ |</string>
+    <string name="brink_car_metered_downloads_detail">ଅଫ୍ ୱାଇ-ଫାଇରେ ଏପିସୋଡ୍ ଡାଉନଲୋଡ୍ ରଖେ |</string>
+    <string name="brink_car_downloads_note">ଡାଉନଲୋଡ୍ ହୋଇଥିବା ଏପିସୋଡ୍ ଲାଇବ୍ରେରୀ under ମିଡିଆ ସ୍କ୍ରିନରେ ଡାଉନଲୋଡ୍ ଏବଂ କ connection ଣସି ସଂଯୋଗ ବିନା ଖେଳ |</string>
+    <string name="brink_car_notices">ବିଜ୍ଞପ୍ତିଗୁଡିକ |</string>
+    <string name="brink_car_library_notices">%1$s ନୋଟିସ୍</string>
+    <string name="brink_car_document_load_failed">ଏହି ଡକ୍ୟୁମେଣ୍ଟ୍ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</string>
+    <string name="brink_car_about_version">କାରଗୁଡିକ ପାଇଁ ବ୍ରଙ୍କ୍ %1$s</string>
+    <string name="brink_car_about_guest">ଅତିଥି ଭାବରେ ଶୁଣନ୍ତୁ କିମ୍ବା ଲାଇବ୍ରେରୀ ସିଙ୍କରେ ଆପଣଙ୍କର ଗୁଗୁଲ୍ ଆକାଉଣ୍ଟ୍ ସଂଯୋଗ କରନ୍ତୁ |</string>
+    <string name="brink_car_open_source_licences">ମୁକ୍ତ ଉତ୍ସ ଲାଇସେନ୍ସ |</string>
+</resources>

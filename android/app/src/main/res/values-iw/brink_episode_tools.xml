@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">בחר קטע תמלול</string>
+    <string name="brink_use_passage">השתמש בבחירה</string>
+    <string name="brink_passage_missing">אין תמליל מתוזמן ליד סימניה זו. פתח את תמליל הפרק או הזן את הציטוט באופן ידני.</string>
+    <string name="brink_metered_paused">ההשמעה מושהית בנתונים נמדדים</string>
+    <string name="brink_play_linked_clip">הפעל קטע · %1$s–%2$s</string>
+</resources>

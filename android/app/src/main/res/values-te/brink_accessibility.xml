@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_accessibility">యాక్సెసిబిలిటీ</string>
+    <string name="brink_a11y_high_contrast">కాంట్రాస్ట్ పెంచండి</string>
+    <string name="brink_a11y_high_contrast_help">సాధారణ నేపథ్యాలపై అక్షరాలు, అంచులు మరింత స్పష్టంగా చూపండి. ట్రాన్స్‌క్రిప్ట్‌లో పూర్తి కాంట్రాస్ట్ వాడండి.</string>
+    <string name="brink_a11y_bold_text">మందపాటి అక్షరాలు</string>
+    <string name="brink_a11y_bold_text_help">శీర్షికలు, లేబుళ్లు, ఇతర వచనాన్ని మందపాటి అక్షరాల్లో చూపండి.</string>
+    <string name="brink_a11y_manual_transcript">ట్రాన్స్‌క్రిప్ట్‌ను మీరే స్క్రోల్ చేయండి</string>
+    <string name="brink_a11y_manual_transcript_help">వింటున్నప్పుడు మీరు చదివే చోటే పేజీ ఉంటుంది. మళ్లీ ఆటోమేటిక్‌గా స్క్రోల్ కావాలంటే ట్రాన్స్‌క్రిప్ట్‌లో ప్లేబ్యాక్‌ను అనుసరించే ఎంపికను ఎంచుకోండి.</string>
+    <string name="brink_a11y_extended_undo">రద్దు చేయడానికి మరింత సమయం</string>
+    <string name="brink_a11y_extended_undo_help">రద్దు చేసే ఎంపికను కనీసం 30 సెకన్ల పాటు చూపండి.</string>
+    <string name="brink_a11y_system">Android యాక్సెసిబిలిటీ సెట్టింగ్‌లు</string>
+    <string name="brink_a11y_system_help">అక్షరాల పరిమాణం, మాగ్నిఫికేషన్, స్క్రీన్ రీడర్లు, ఇతర పరికర సెట్టింగ్‌లను మార్చండి.</string>
+    <string name="brink_a11y_time">%2$s లో %1$s</string>
+</resources>

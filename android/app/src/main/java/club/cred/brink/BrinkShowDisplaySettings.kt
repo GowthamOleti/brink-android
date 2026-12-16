@@ -2,7 +2,8 @@ package club.cred.brink
 
 import org.json.JSONObject
 
-internal enum class BrinkShowEpisodeSort { Newest, Oldest, TitleAscending, TitleDescending, Shortest, Longest }
+/** [Serial] is iPhone's "Season and Episode": season, then episode number, then date; unnumbered last. */
+internal enum class BrinkShowEpisodeSort { Newest, Oldest, TitleAscending, TitleDescending, Shortest, Longest, Serial }
 internal enum class BrinkShowEpisodeGrouping { None, Downloaded, Unplayed, Season, Liked }
 internal data class BrinkShowDisplaySettings(
     val sort: BrinkShowEpisodeSort = BrinkShowEpisodeSort.Newest,

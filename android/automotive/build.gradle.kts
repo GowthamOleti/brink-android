@@ -12,7 +12,17 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// The same application IDs use the phone's Firebase registration.
+val wakeConfig = rootProject.file("app/google-services.json")
+if (wakeConfig.exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    tasks.withType<com.google.gms.googleservices.GoogleServicesTask>().configureEach {
+        googleServicesJsonFiles.set(listOf(wakeConfig))
+    }
+}
+
 android {
+    sourceSets.getByName("main").java.srcDir("../app/src/wake/java")
     // Same namespace as :app so shared code resolves club.cred.brink.R unchanged.
     namespace = "club.cred.brink"
     compileSdk {
@@ -20,6 +30,8 @@ android {
     }
     buildToolsVersion = "36.0.0"
 
+    // Keep every language available to the shared offline locale picker.
+    bundle { language { enableSplit = false } }
     defaultConfig {
         // Automotive OS builds ship in the phone app's Play listing on the Automotive OS track.
         // Play Console already owns com.brinkpod.app. Keep the existing dev install separate.
@@ -83,19 +95,21 @@ android {
 }
 
 dependencies {
-    implementation("com.google.android.gms:play-services-auth:22.0.0")
-    implementation("androidx.credentials:credentials:1.5.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
+    implementation(libs.firebase.messaging)
+    implementation(libs.google.auth)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.google.identity)
+    implementation(libs.mlkit.text)
+    implementation(libs.mlkit.speech)
+    implementation(libs.coroutines.play)
     // Keep in step with :app's dependencies: the shared sources compile against all of them.
-    implementation("androidx.work:work-runtime-ktx:2.11.1")
-    implementation("com.google.zxing:core:3.5.3")
-    implementation("com.google.android.play:review-ktx:2.0.2")
-    implementation("com.google.android.engage:engage-core:1.5.9")
+    implementation(libs.work.runtime)
+    implementation(libs.zxing.core)
+    implementation(libs.play.review)
+    implementation(libs.engage.core)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -103,7 +117,7 @@ dependencies {
     implementation(libs.androidx.compose.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.window)
-    implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
+    implementation(libs.haze.blur)
     implementation(libs.androidx.compose.icons)
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
@@ -113,7 +127,7 @@ dependencies {
     implementation(libs.androidx.media3.session)
     // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.
     implementation(libs.androidx.media3.cast)
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation(libs.appcompat)
     // Shared phone sources include the Wear OS bridge (BrinkWearRemote.kt); not registered in this manifest.
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)

@@ -53,7 +53,7 @@ internal fun BrinkChangingText(
     maxLines: Int = 1,
     order: Long? = null,
 ) {
-    if (rememberBrinkDeviceProfile().constrained) {
+    if (rememberBrinkDeviceProfile().calmMotion) {
         Text(text, modifier, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
         return
     }
@@ -116,7 +116,7 @@ internal fun BrinkTransportGlyph(playing: Boolean, buffering: Boolean, size: Dp,
             else BrinkPlaybackGlyph(playing, size)
         }
     }
-    if (rememberBrinkDeviceProfile().constrained) glyph(buffering)
+    if (rememberBrinkDeviceProfile().calmMotion) glyph(buffering)
     else Crossfade(buffering, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "Playback loading", content = glyph)
 }

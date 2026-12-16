@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_settings_episode_order">Inbox order</string>
+    <string name="brink_settings_episode_order_help">Choose how to group new episodes and which ones come first.</string>
+    <string name="brink_settings_episode_cards">Episode cards</string>
+    <string name="brink_settings_release_window">Which releases appear</string>
+    <string name="brink_settings_release_help">Choose how far back to look. A daily limit groups extra episodes from the same show so you can expand them later.</string>
+    <string name="brink_settings_inbox_filters">Visible filters</string>
+    <string name="brink_settings_filters_help">Choose the filters above your Inbox. Hiding a filter keeps its episodes in All.</string>
+    <string name="brink_settings_always_visible">Always visible</string>
+    <string name="brink_settings_filter_start">Opening filter</string>
+    <string name="brink_settings_filter_start_help">If this filter is empty, Inbox opens on All.</string>
+    <string name="brink_settings_filter_first">First filter in the row</string>
+    <string name="brink_settings_filter_order">Filter order</string>
+    <string name="brink_settings_continue_help">Pick up unfinished episodes above your Inbox.</string>
+    <string name="brink_settings_carousel">Featured episodes</string>
+    <string name="brink_settings_hidden_help">Bring new releases from these shows back into your Inbox.</string>
+    <string name="brink_settings_queue_behavior">Queue behavior</string>
+    <string name="brink_settings_swipe">Episode swipes</string>
+    <string name="brink_settings_right_swipe">Full swipe right</string>
+    <string name="brink_settings_playback_end">Finishing an episode</string>
+    <string name="brink_settings_ads">Ad skipping</string>
+    <string name="brink_settings_download_shows">Shows to download</string>
+    <string name="brink_settings_download_queue">Queue and playlists</string>
+    <string name="brink_settings_download_conditions">When to download</string>
+    <string name="brink_settings_reminders">Listening reminders</string>
+    <string name="brink_settings_alert_options">Alert buttons and sounds</string>
+    <string name="brink_settings_transcript_display">Reading transcripts</string>
+    <string name="brink_settings_manage_transcripts">Manage transcripts</string>
+    <string name="brink_settings_imported_audio">Imported audio files</string>
+    <string name="brink_settings_feed_updates">Podcast updates</string>
+</resources>

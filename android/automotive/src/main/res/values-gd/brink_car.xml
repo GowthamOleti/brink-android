@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Chan eil sioncronadh leabharlainn Google ri fhaighinn san dreach seo.</string>
+    <string name="brink_car_sync_description">Cleachd an aon chunntas Google agus a tha air an fhòn agad gus na podcastan agad, na liostaichean-cluiche agus adhartas èisteachd a shioncronachadh.</string>
+    <string name="brink_car_opml_link">Ceangal HTTPS gu faidhle OPML</string>
+    <string name="brink_car_section_sync">Sioncronadh leabharlann</string>
+    <string name="brink_car_library_load_failed">Cha b\' urrainn dhuinn an leabharlann agad fhosgladh. Dùin na roghainnean is feuch ris a-rithist.</string>
+    <string name="brink_car_search_no_results">Chan eil podcasts a\' freagairt ri \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Lorg podcast ri leantainn.</string>
+    <string name="brink_car_refresh_episodes">Ùraich na h-earrannan</string>
+    <string name="brink_car_library_empty">Chan eil thu a’ leantainn podcasts sam bith fhathast. Cuir cuid ris, an uairsin thoir sùil orra bho scrion nam meadhanan.</string>
+    <string name="brink_car_speed">Luas</string>
+    <string name="brink_car_trim_silence_detail">A’ giorrachadh stadan ann an cainnt</string>
+    <string name="brink_car_volume_boost">Meudachadh meud</string>
+    <string name="brink_car_volume_boost_detail">Guthan àrda os cionn fuaim rathaid</string>
+    <string name="brink_car_show_played">Seall prògraman air an cluich</string>
+    <string name="brink_car_show_played_detail">Cuir a-steach tachartasan a chaidh a chluich nuair a bhios tu a’ brobhsadh podcast</string>
+    <string name="brink_car_metered_downloads">Luchdadh a-nuas gu mobile stòr-dàta</string>
+    <string name="brink_car_metered_downloads_detail">Bidh e a’ cumail luchdachadh sìos episodes gu Wi-Fi</string>
+    <string name="brink_car_downloads_note">Bidh prògraman a chaidh a luchdachadh sìos a’ nochdadh fo Leabharlann → Luchdaich a-nuas air scrion nam meadhanan agus cluich gun cheangal.</string>
+    <string name="brink_car_notices">Brathan</string>
+    <string name="brink_car_library_notices">%1$s brathan</string>
+    <string name="brink_car_document_load_failed">Cha b\' urrainn dhuinn an sgrìobhainn seo a luchdadh.</string>
+    <string name="brink_car_about_version">Brink airson càraichean %1$s</string>
+    <string name="brink_car_about_guest">Èist mar aoigh no ceangail do chunntas Google ann an sioncranachadh Leabharlann.</string>
+    <string name="brink_car_open_source_licences">Ceadan còd fosgailte</string>
+</resources>

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$sৰ সংৰক্ষিত তালিকাৰ প্ৰতিটো শুনা পৰ্ব আৰ্কাইভ কৰক। অফলাইন প্ৰতিলিপি আৰু আগন্তুক তালিকাৰ বাকী থকা প্ৰৱিষ্টি আঁতৰোৱা হয়। বৰ্তমানৰ পৰ্ব, পছন্দ, বুকমাৰ্ক আৰু শুনাৰ ইতিহাস থাকে।</string>
     <string name="brink_ui_archive_selected_d70bea">বাছনি কৰাবোৰ আৰ্কাইভ কৰক</string>
     <string name="brink_ui_archived_eddc81">আৰ্কাইভ কৰা</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">সীমাত পাওঁতেই, “পৰৱৰ্তী বজাওক”-এ একে ৰিফ্ৰেছৰ “পাছত বজাওক” ৰিলিজ সলনি কৰিব পাৰে। আগন্তুক তালিকাত আগৰে পৰা থকা পৰ্ব শাৰীতে থাকে।</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">সীমাত উপনীত হ\'লে, ইয়াৰ পিছত বজাওকে একেটা ৰিফ্ৰেছৰ এটা শেষত বজাওক ৰিলিজ সলনি কৰিব পাৰে। ইতিমধ্যে আগন্তুক তালিকাত থকা পৰ্বসমূহ শাৰীতে থাকে।</string>
     <string name="brink_ui_audio_and_video_0b7345">অডিঅ’ আৰু ভিডিঅ’</string>
     <string name="brink_ui_audio_only_bdba76">কেৱল অডিঅ’</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">ছেটিংছ → ডাউনলোডত স্বয়ংক্ৰিয় ডাউনলোড বন্ধ আছে; ইয়াক কাম কৰিবলৈ চালু কৰক।</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">আপোনাৰ পুথিভঁৰাল লোড বা পুনৰুদ্ধাৰ হৈ থকাৰ সময়ত স্বয়ংক্ৰিয় শাৰীৰ ছেটিংছ উপলব্ধ নহয়।</string>
     <string name="brink_ui_available_offline_3e5798">অফলাইনত উপলব্ধ</string>
-    <string name="brink_ui_best_day_16161d">শ্ৰেষ্ঠ দিন %1$s</string>
     <string name="brink_ui_black_b406fb">ক’লা</string>
     <string name="brink_ui_bookmark_441da1">বুকমাৰ্ক</string>
     <string name="brink_ui_bookmark_current_position_1a8553">বৰ্তমানৰ স্থান বুকমাৰ্ক কৰক</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">সংস্কৃতি আৰু কলা</string>
     <string name="brink_ui_current_folder_5aeab2">বৰ্তমানৰ ফোল্ডাৰ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">প্লেবেকৰ গতি সলনি কৰক</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">যোৱা ৩০ দিনৰ দৈনিক শুনা</string>
     <string name="brink_ui_dark_ae1ef0">গাঢ়</string>
     <string name="brink_ui_date_followed_462d1d">অনুসৰণ কৰাৰ তাৰিখ</string>
     <string name="brink_ui_days_listened_817604">শুনা দিন</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">লুকুৱাই ৰখা শ্ব’</string>
     <string name="brink_ui_hide_transcript_53025e">ট্ৰান্সক্ৰিপ্ট লুকুৱাওক</string>
     <string name="brink_ui_ideas_interviews_6a9add">ধাৰণা আৰু সাক্ষাৎকাৰ</string>
-    <string name="brink_ui_in_total_9fdc22">মুঠ %1$s</string>
     <string name="brink_ui_in_up_next_102205">আগন্তুক তালিকাত</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">আগন্তুক তালিকাত আছে। আগন্তুক তালিকাৰ পৰা আঁতৰাওক</string>
-    <string name="brink_ui_inactive_episodes_010081">নিষ্ক্ৰিয় পৰ্ব</string>
     <string name="brink_ui_inbox_options_2cfaa5">ইনবক্সৰ বিকল্প</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">অনুসৰণ কৰা সকলো শ্ব’ অন্তৰ্ভুক্ত</string>
     <string name="brink_ui_intro_and_outro_32444e">পৰিচয় আৰু সমাপ্তি</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">প্লেবেক বন্ধ হ’ল · পুনৰ চেষ্টা কৰিবলৈ প্লে টিপক</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">শুনা পৰ্ব “সম্পূৰ্ণ”ত আছে।</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">শুনা পৰ্ব “সম্পূৰ্ণ”ত আৰু আৰ্কাইভ কৰা পৰ্ব “আৰ্কাইভ কৰা”ত আছে।</string>
-    <string name="brink_ui_played_episodes_fcf595">শুনা পৰ্ব</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">প্লেয়াৰ আৰু মিনি-প্লেয়াৰ</string>
     <string name="brink_ui_playing_298c39">বাজি আছে</string>
     <string name="brink_ui_playing_now_885700">এতিয়া বাজি আছে</string>
@@ -355,10 +350,6 @@
         <item quantity="one">অধ্যায় ১ৰ আগতে · %1$d টা অধ্যায়</item>
         <item quantity="other">অধ্যায় ১ৰ আগতে · %1$d টা অধ্যায়</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d দিন শুনা হ’ল · শ্ৰেষ্ঠ দিন %2$s</item>
-        <item quantity="other">%1$d দিন শুনা হ’ল · শ্ৰেষ্ঠ দিন %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d টা ডাউনলোড মচক · %2$s</item>
         <item quantity="other">%1$d টা ডাউনলোড মচক · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$sৰ আটাইতকৈ নতুন %1$d টা নুশুনা পৰ্ব অফলাইনত শুনিবলৈ সংৰক্ষণ কৰক। ডাউনলোড আপোনাৰ মোবাইল-ডেটা ছেটিং অনুসৰণ কৰে।</item>
         <item quantity="other">%2$sৰ আটাইতকৈ নতুন %1$d টা নুশুনা পৰ্ব অফলাইনত শুনিবলৈ সংৰক্ষণ কৰক। ডাউনলোড আপোনাৰ মোবাইল-ডেটা ছেটিং অনুসৰণ কৰে।</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">প্ৰথম %1$d টা বাছনি কৰক</item>
-        <item quantity="other">প্ৰথম %1$d টা বাছনি কৰক</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$dৰ ভিতৰত প্ৰথম %1$d টা পৰ্ব দেখুৱাই আছে।</item>

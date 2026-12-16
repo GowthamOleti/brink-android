@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">មធ្យោបាយងាយស្រួល</string>
+    <string name="brink_a11y_high_contrast">បង្កើនកម្រិតពណ៌</string>
+    <string name="brink_a11y_high_contrast_help">ធ្វើឱ្យអត្ថបទ និងព្រំដែនកាន់តែច្បាស់។ ប្រើកម្រិតពណ៌អតិបរមាសម្រាប់ប្រតិចារិក។</string>
+    <string name="brink_a11y_bold_text">អក្សរដិត</string>
+    <string name="brink_a11y_bold_text_help">ប្រើអក្សរក្រាស់សម្រាប់ចំណងជើង ស្លាក និងអត្ថបទ។</string>
+    <string name="brink_a11y_manual_transcript">រមូរប្រតិចារឹកដោយដៃ</string>
+    <string name="brink_a11y_manual_transcript_help">ជ្រើស «តាមដានការចាក់សារថ្មី។» ដើម្បីរំកិលដោយស្វ័យប្រវត្តិម្ដងទៀត។</string>
+    <string name="brink_a11y_extended_undo">ពេលវេលាបន្ថែមទៀតដើម្បីមិនធ្វើវិញ</string>
+    <string name="brink_a11y_extended_undo_help">បង្ហាញ «មិនធ្វើវិញ» យ៉ាងហោចណាស់ 30 វិនាទី។</string>
+    <string name="brink_a11y_system">Android · មធ្យោបាយងាយស្រួល · ការកំណត់</string>
+    <string name="brink_a11y_system_help">កែតម្រូវទំហំអត្ថបទ ការពង្រីក ឧបករណ៍អានអេក្រង់ និងការកំណត់ផ្សេងទៀត។</string>
+    <string name="brink_a11y_time">%1$s នៃ %2$s</string>
+</resources>

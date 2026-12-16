@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Доступність</string>
+    <string name="brink_a11y_high_contrast">Збільшити контраст</string>
+    <string name="brink_a11y_high_contrast_help">Зробіть текст і рамки чіткішими. Використовуйте максимальний контраст для стенограм.</string>
+    <string name="brink_a11y_bold_text">Жирний текст</string>
+    <string name="brink_a11y_bold_text_help">Використовуйте більш товсті літери для заголовків, написів і тексту.</string>
+    <string name="brink_a11y_manual_transcript">Прокрутіть стенограми вручну</string>
+    <string name="brink_a11y_manual_transcript_help">Зберігайте місце під час прослуховування. Виберіть «Слідкуйте за відтворенням», щоб автоматично прокручувати знову.</string>
+    <string name="brink_a11y_extended_undo">Більше часу для скасування</string>
+    <string name="brink_a11y_extended_undo_help">Зберігайте доступність функції «Відмінити» протяжні не менше 30 секунд.</string>
+    <string name="brink_a11y_system">Налаштування доступності Android</string>
+    <string name="brink_a11y_system_help">Налаштуйте розмір тексту, збільшення, програми зчитування з екрана та інші параметри.</string>
+    <string name="brink_a11y_time">%1$s з %2$s</string>
+</resources>

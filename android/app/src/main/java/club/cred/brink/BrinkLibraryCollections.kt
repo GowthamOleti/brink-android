@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -57,8 +59,8 @@ internal fun BrinkCollectionMenu(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box {
-        ActionIcon(BrinkSymbols.MoreVert, label, enabled = enabled) { onExpandedChange(true) }
-        DropdownMenu(expanded, onDismissRequest = { onExpandedChange(false) }, content = content)
+        BrinkMoreButton(label, enabled = enabled) { onExpandedChange(true) }
+        BrinkMoreMenu(expanded, onDismissRequest = { onExpandedChange(false) }, content = content)
     }
 }
 
@@ -86,7 +88,7 @@ internal enum class BrinkLibraryCollection(
     Downloads("Downloads", BrinkSymbols.Download, MaterialShapes.Cookie4Sided, 2),
     Liked("Liked", BrinkSymbols.Favorite, MaterialShapes.SoftBurst, 3, textInset = .2f),
     Bookmarks("Bookmarks", BrinkSymbols.BookmarkBorder, MaterialShapes.Cookie9Sided, 0),
-    Playlists("Playlists", BrinkSymbols.QueueMusic, MaterialShapes.Clover4Leaf, 4),
+    History("History", BrinkSymbols.History, MaterialShapes.Clover4Leaf, 4),
 }
 
 /** Insets the content horizontally by [fraction] of the available width on each side, never below [minimum]. */
@@ -130,15 +132,44 @@ internal fun BrinkCollectionHero(
     backdropColor: Color? = null,
     accent: Pair<Color, Color>? = null,
     coverSide: Dp = 160.dp,
+    /** iPhone's Up Next menu on the second button: Play next and Play last, plus Remove when any are queued. */
+    upNext: BrinkCollectionUpNext? = null,
+    /** Shown under the summary (iPhone "Up to 1h total" on a smart playlist with a time budget). */
+    overline: String? = null,
 ) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
-    ) {
-        BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop,
-            backdropColor = backdropColor ?: accent?.first)
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+    // iPhone BrinkContentLayoutPolicy: at 560dp and wider the cover sits beside the title and controls.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= 560.dp) Row(
+            Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space200),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space300),
+        ) {
+            BrinkCollectionArtworkFan(artwork, icon, Modifier.weight(.42f).height(240.dp), side = coverSide, backdrop = backdrop,
+                backdropColor = backdropColor ?: accent?.first)
+            Column(Modifier.weight(.58f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                BrinkCollectionHeroText(title, category, summary, overline, icon, accent, Alignment.Start, TextAlign.Start)
+                if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent, upNext)
+            }
+        } else Column(
+            Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+        ) {
+            BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop,
+                backdropColor = backdropColor ?: accent?.first)
+            BrinkCollectionHeroText(title, category, summary, overline, icon, accent, Alignment.CenterHorizontally, TextAlign.Center)
+            if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent, upNext)
+        }
+    }
+}
+
+/** The actions behind the hero's Up Next button. [remove] is null when none of the collection is queued. */
+internal class BrinkCollectionUpNext(val playNext: () -> Unit, val playLast: () -> Unit, val remove: (() -> Unit)?)
+
+@Composable
+private fun BrinkCollectionHeroText(title: String, category: String, summary: String, overline: String?, icon: ImageVector,
+    accent: Pair<Color, Color>?, alignment: Alignment.Horizontal, textAlign: TextAlign) {
+        Column(horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             if (accent != null) Surface(shape = CircleShape, color = accent.first, contentColor = accent.second) {
                 Row(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space75), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
@@ -146,21 +177,34 @@ internal fun BrinkCollectionHero(
                     Text(category, style = MaterialTheme.typography.labelMediumEmphasized, textAlign = TextAlign.Center)
                 }
             } else Text(category, style = MaterialTheme.typography.labelMediumEmphasized,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = textAlign)
             Text(title, Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = TextAlign.Center)
+                style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = textAlign)
             Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center)
+                textAlign = textAlign)
+            if (overline != null) Text(overline, style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = textAlign)
         }
-        if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent)
-    }
 }
 
 /** Play and Add to Up Next as one connected M3 Expressive group; the pressed button widens and its neighbour gives way. */
 @Composable
 private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enabled: Boolean, onPlay: () -> Unit,
-    onPlayLater: (() -> Unit)?, accent: Pair<Color, Color>?) {
+    onPlayLater: (() -> Unit)?, accent: Pair<Color, Color>?, upNext: BrinkCollectionUpNext? = null) {
     val feedback = LocalBrinkFeedback.current
+    var upNextMenu by remember { mutableStateOf(false) }
+    val upNextItems: @Composable () -> Unit = {
+        if (upNext != null) DropdownMenu(upNextMenu, { upNextMenu = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
+                leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, onClick = { upNextMenu = false; upNext.playNext() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
+                leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, onClick = { upNextMenu = false; upNext.playLast() })
+            upNext.remove?.let { remove ->
+                DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) },
+                    leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, null) }, onClick = { upNextMenu = false; remove() })
+            }
+        }
+    }
     val surface = MaterialTheme.colorScheme.background
     val playFill = lead?.let {
         rememberEpisodePlayTint(it.artwork, brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists), surface)
@@ -172,7 +216,7 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
     val pressed by sources[0].collectIsPressedAsState()
     val laterLabel = stringResource(R.string.brink_ui_add_to_queue_34b25c)
     val play = { feedback(BrinkHaptic.Press); onPlay() }
-    val later = { feedback(BrinkHaptic.Press); onPlayLater?.invoke(); Unit }
+    val later = { feedback(BrinkHaptic.Press); if (upNext != null) upNextMenu = true else onPlayLater?.invoke(); Unit }
     val height = ButtonDefaults.MediumContainerHeight
     if (onPlayLater == null || LocalDensity.current.fontScale >= 1.4f) {
         // Large text stacks the two buttons at full width, so neither label is cut short.
@@ -185,12 +229,15 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(playLabel, style = MaterialTheme.typography.labelLargeEmphasized)
         }
-        if (onPlayLater != null) FilledTonalButton(onClick = later, enabled = enabled,
-            modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth().heightIn(min = height),
-            colors = laterColors, shapes = ButtonDefaults.shapesFor(height), interactionSource = sources[1]) {
-            Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
-            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-            Text(laterLabel, style = MaterialTheme.typography.labelLargeEmphasized)
+        if (onPlayLater != null) Box {
+            FilledTonalButton(onClick = later, enabled = enabled,
+                modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth().heightIn(min = height),
+                colors = laterColors, shapes = ButtonDefaults.shapesFor(height), interactionSource = sources[1]) {
+                Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(laterLabel, style = MaterialTheme.typography.labelLargeEmphasized)
+            }
+            upNextItems()
         }
         return
     }
@@ -217,13 +264,16 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
             DropdownMenuItem(text = { Text(playLabel) }, enabled = enabled, onClick = { menu.dismiss(); play() })
         })
         customItem(buttonGroupContent = {
-            FilledTonalButton(onClick = later, enabled = enabled, colors = laterColors, contentPadding = padding,
-                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[1],
-                modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(sources[1], 4.dp)) {
-                Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(laterLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
+            Box(Modifier.weight(1f)) {
+                FilledTonalButton(onClick = later, enabled = enabled, colors = laterColors, contentPadding = padding,
+                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[1],
+                    modifier = Modifier.fillMaxWidth().heightIn(min = height).animateWidth(sources[1], 4.dp)) {
+                    Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(laterLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
+                }
+                upNextItems()
             }
         }, menuContent = { menu ->
             DropdownMenuItem(text = { Text(laterLabel) }, enabled = enabled, onClick = { menu.dismiss(); later() })

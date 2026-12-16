@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Tagh earrann den tar-sgrìobhadh</string>
+    <string name="brink_use_passage">Cleachd an taghadh</string>
+    <string name="brink_passage_missing">Chan eil tar-sgrìobhadh le stampaichean-ama faisg air a’ chomharra-lìn seo. Fosgail tar-sgrìobhadh a’ phrògraim no sgrìobh an earrann a làimh.</string>
+    <string name="brink_metered_paused">Chaidh ath-chluich a chur na stad air ceangal le tomhas dàta</string>
+    <string name="brink_play_linked_clip">Cluich a’ chriomag · %1$s–%2$s</string>
+</resources>

@@ -155,8 +155,10 @@ class BrinkGoogleAccountTest {
         assertTrue(BrinkGoogleAccounts.describeDrive(app, UnknownHostException("www.googleapis.com")).endsWith("try Google Drive again."))
         assertTrue(BrinkGoogleAccounts.describeDrive(app, api(CommonStatusCodes.DEVELOPER_ERROR), "AA:BB").contains("SHA-1 AA:BB"))
         assertTrue(BrinkGoogleAccounts.describeDrive(app, api(CommonStatusCodes.INTERNAL_ERROR)).contains("test user"))
-        assertEquals("Reconnect the selected Google account",
-            BrinkGoogleAccounts.describeDrive(app, IllegalStateException("Reconnect the selected Google account")))
+        assertEquals(app.getString(R.string.brink_ui2_drive_reconnect_account),
+            BrinkGoogleAccounts.describeDrive(app, BrinkUserFailure(R.string.brink_ui2_drive_reconnect_account)))
+        assertEquals(app.getString(R.string.brink_ui2_drive_connect_failed),
+            BrinkGoogleAccounts.describeDrive(app, IllegalStateException("Internal diagnostic")))
     }
 
     @Test fun signingFingerprintMatchesGoogleCloudFormat() {

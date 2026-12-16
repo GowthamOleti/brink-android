@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">এই বিল্ডত Google লাইব্ৰেৰী ছিংক উপলব্ধ নহয়।</string>
+    <string name="brink_car_sync_description">আপোনাৰ পডকাষ্ট, প্লেলিষ্ট আৰু শুনা অগ্ৰগতি ছিংক কৰিবলৈ আপোনাৰ ফোনত থকা একেটা গুগল একাউণ্ট ব্যৱহাৰ কৰক।</string>
+    <string name="brink_car_opml_link">এটা OPML ফাইলৰ সৈতে HTTPS সংযোগ</string>
+    <string name="brink_car_section_sync">লাইব্ৰেৰী ছিঙ্ক</string>
+    <string name="brink_car_library_load_failed">আপোনাৰ লাইব্ৰেৰী খুলিব পৰা নগ\'ল। ছেটিংছ বন্ধ কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
+    <string name="brink_car_search_no_results">কোনো প\'ডকাষ্ট \"%1$s\"ৰ সৈতে মিল নাই।</string>
+    <string name="brink_car_search_prompt">অনুসৰণ কৰিবলৈ এটা পডকাষ্ট সন্ধান কৰক।</string>
+    <string name="brink_car_refresh_episodes">খণ্ডবোৰ সতেজ কৰক</string>
+    <string name="brink_car_library_empty">আপুনি এতিয়াও কোনো প\'ডকাষ্ট অনুসৰণ কৰা নাই। কিছুমান যোগ কৰক, তাৰ পিছত মিডিয়া পৰ্দাৰ পৰা ব্ৰাউজ কৰক।</string>
+    <string name="brink_car_speed">গতি</string>
+    <string name="brink_car_trim_silence_detail">বাক্যত বিৰতি চুটি কৰে</string>
+    <string name="brink_car_volume_boost">ভলিউম বুষ্ট</string>
+    <string name="brink_car_volume_boost_detail">পথৰ শব্দৰ ওপৰত অধিক জোৰেৰে মাত</string>
+    <string name="brink_car_show_played">শ্ব\' খেলা খণ্ড</string>
+    <string name="brink_car_show_played_detail">প\'ডকাষ্ট ব্ৰাউজ কৰাৰ সময়ত খেলা খণ্ডসমূহ অন্তৰ্ভুক্ত কৰক</string>
+    <string name="brink_car_metered_downloads">মোবাইল ডাটাত ডাউনলোড কৰক</string>
+    <string name="brink_car_metered_downloads_detail">অফে এপিচ’ড ডাউনলোড ৱাই-ফাইলৈ ৰাখে</string>
+    <string name="brink_car_downloads_note">ডাউনলোড কৰা খণ্ডসমূহ মিডিয়া পৰ্দাত লাইব্ৰেৰী → ডাউনলোডসমূহৰ অন্তৰ্গত দেখা দিয়ে আৰু সংযোগ অবিহনে খেলে।</string>
+    <string name="brink_car_notices">জাননী</string>
+    <string name="brink_car_library_notices">%1$s জাননী</string>
+    <string name="brink_car_document_load_failed">এই দস্তাবেজ লোড কৰিব পৰা নগ\'ল।</string>
+    <string name="brink_car_about_version">গাড়ীৰ বাবে Brink %1$s</string>
+    <string name="brink_car_about_guest">অতিথি হিচাপে শুনক বা লাইব্ৰেৰী ছিঙ্কত আপোনাৰ Google একাউণ্ট সংযোগ কৰক।</string>
+    <string name="brink_car_open_source_licences">মুক্ত উৎস অনুজ্ঞাপত্ৰসমূহ</string>
+</resources>

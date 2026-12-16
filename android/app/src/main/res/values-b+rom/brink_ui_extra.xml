@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arhivin sako ašundo epizodo ando garado katalogo e emisiaki %1$s. E offline kopie thaj e ažutarde kuejoske ćhuvipe lena pes. O akanutno epizodo, e kamade, e semnura thaj e istorija e ašunipnasqi ažutarde.</string>
     <string name="brink_ui_archive_selected_d70bea">Arhivin e alosarde</string>
     <string name="brink_ui_archived_eddc81">Arhivirime</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ando limiti, o Bašav avutnes šaj parkerel ekh Bašav pale vyda andar o kodo nevaripen. E epizodi save si dej ando Avutne ačhon ando kuejo.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ki limìta, “Bašav sar avutno” šaj paruvel jekh epizòda “Bašav sar palutno” katar o isto nevăripe. E epizòde save već si ande Avutne ačhen ande lista.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio thaj video</string>
     <string name="brink_ui_audio_only_bdba76">Samo audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">E auto teleśarimata si avri ando Paramètrură → Teleśarimata; ćhuv len te kerel kava.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">E auto kuejoske paramètrură naj dostupno dok i bibliotèka ladol vaj anelpes pale.</string>
     <string name="brink_ui_available_offline_3e5798">Dostupno offline</string>
-    <string name="brink_ui_best_day_16161d">Maj lačho dives: %1$s</string>
     <string name="brink_ui_black_b406fb">Kalo</string>
     <string name="brink_ui_bookmark_441da1">Semnura</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Semnura ando akanutno than</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura thaj Arta</string>
     <string name="brink_ui_current_folder_5aeab2">Akanutno folderi</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Parker e playback sigipen</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Sako dives ašunipen e palutne 30 divesenqo</string>
     <string name="brink_ui_dark_ae1ef0">Kalo</string>
     <string name="brink_ui_date_followed_462d1d">Data e palal-ʒaipnasqi</string>
     <string name="brink_ui_days_listened_817604">Dive ašunde</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Garade emisie</string>
     <string name="brink_ui_hide_transcript_53025e">Garav o transkripto</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idei thaj intervjuja</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s sa</string>
     <string name="brink_ui_in_up_next_102205">Ando Avutne</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Ando Avutne. Lel andar o Avutne</string>
-    <string name="brink_ui_inactive_episodes_010081">Bi-aktivne epizodi</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opcie e Inbox-oske</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ćhivel sa e emisie save ʒas palal</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro thaj outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">O playback ačhilo · pipe Bašav te rodes pale</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">E ašunde epizodi si ando Agorisarde.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">E ašunde epizodi si ando Agorisarde, e arhivirime ando Arhivirime.</string>
-    <string name="brink_ui_played_episodes_fcf595">Ašunde epizodi</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Bašavno thaj mini bašavno</string>
     <string name="brink_ui_playing_298c39">Bašavel</string>
     <string name="brink_ui_playing_now_885700">Bašavel akana</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Angle o kapitolo 1 · %1$d kapitolo</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d dives ašundo · maj lačho dives %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Našav %1$d teleśaripen · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Garav o maj neve %1$d na-ašundo epizodo andar %2$s te ašunes offline. E teleśarimata ʒan pale ćiro mobilno dată paramètro.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Alosar e angle %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">Sikavel o angluno %1$d andar %2$d epizodo.</item>

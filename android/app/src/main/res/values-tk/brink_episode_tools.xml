@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transkripsiýa bölümini saýlaň</string>
+    <string name="brink_use_passage">Saýlawy ulanyň</string>
+    <string name="brink_passage_missing">Bu bellikleriň ýanynda wagtlaýyn ýazgy ýok. Bölümiň ýazgysyny açyň ýa-da sitatany el bilen giriziň.</string>
+    <string name="brink_metered_paused">Aýdym ölçegli maglumatlarda saklandy</string>
+    <string name="brink_play_linked_clip">Klipi oýnat · %1$s–%2$s</string>
+</resources>

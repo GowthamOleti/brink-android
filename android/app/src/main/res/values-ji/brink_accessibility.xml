@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">צוטריטלעכקייט</string>
+    <string name="brink_a11y_high_contrast">פאַרגרעסערן קאַנטראַסט</string>
+    <string name="brink_a11y_high_contrast_help">מאַכן טעקסט און גרענעץ קלירער. ניצן מאַקסימום קאַנטראַסט פֿאַר טראַנסקריפּץ.</string>
+    <string name="brink_a11y_bold_text">פֿעטער טעקסט</string>
+    <string name="brink_a11y_bold_text_help">ניצן טיקער אותיות פֿאַר כעדינגז, לאַבעלס און טעקסט.</string>
+    <string name="brink_a11y_manual_transcript">מעגילע טראַנסקריפּץ מאַניואַלי</string>
+    <string name="brink_a11y_manual_transcript_help">האַלטן דיין פּלאַץ בשעת צוגעהערט. אויסקלייַבן גיי פּלייבאַק צו מעגילע אויטאָמאַטיש ווידער.</string>
+    <string name="brink_a11y_extended_undo">מער צייט צו ופמאַכן</string>
+    <string name="brink_a11y_extended_undo_help">בלייבן צוריקזען זיכער פאר נאך 30 סעקונדן.</string>
+    <string name="brink_a11y_system">Android נגישקייט ענטינגן</string>
+    <string name="brink_a11y_system_help">סטרויערן טעקסט גרייס, מאַגנאַפאַקיישאַן, פאַרשטעלן לייענער און אנדערע סעטטינגס.</string>
+    <string name="brink_a11y_time">%1$s פֿון %2$s</string>
+</resources>

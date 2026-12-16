@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Kies transcriptiepassage</string>
+    <string name="brink_use_passage">Gebruuk selèctie</string>
+    <string name="brink_passage_missing">Gein getimed transcript in de buurt vaan dit bookmerk. Open de transcriptie vaan de aaflevering of voer de citaat handmatig in.</string>
+    <string name="brink_metered_paused">Afspeel gepauzeerd op gemeterde data</string>
+    <string name="brink_play_linked_clip">Fragment aafsjpele · %1$s–%2$s</string>
+</resources>

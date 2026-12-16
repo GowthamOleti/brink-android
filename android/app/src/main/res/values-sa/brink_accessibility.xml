@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">सुगम्यता</string>
+    <string name="brink_a11y_high_contrast">वर्णवैषम्यं वर्धयन्तु</string>
+    <string name="brink_a11y_high_contrast_help">अक्षराणि सीमाश्च स्पष्टानि कुर्वन्तु। प्रतिलेखे अधिकतमं वर्णवैषम्यम् उपयुञ्जन्ताम्।</string>
+    <string name="brink_a11y_bold_text">स्थूलाक्षराणि</string>
+    <string name="brink_a11y_bold_text_help">शीर्षकेषु नामसु पाठे च स्थूलाक्षराणि प्रयुञ्जन्ताम्।</string>
+    <string name="brink_a11y_manual_transcript">प्रतिलेखं हस्तेन चालयन्तु</string>
+    <string name="brink_a11y_manual_transcript_help">श्रवणकाले स्वस्थानं रक्षन्तु। स्वचालितचालनाय पुनः “प्लेबैकस्य अनुसरणं कुर्वन्तु” इति चिन्वन्तु।</string>
+    <string name="brink_a11y_extended_undo">पूर्ववत् कर्तुम् अधिकः समयः</string>
+    <string name="brink_a11y_extended_undo_help">न्यूनातिन्यूनं 30 क्षणान् यावत् “पूर्ववत् कुर्वन्तु” इति विकल्पं दर्शयन्तु।</string>
+    <string name="brink_a11y_system">Android सुगम्यताविन्यासाः</string>
+    <string name="brink_a11y_system_help">अक्षरपरिमाणं वर्धनं पटलवाचकान् अन्यविन्यासांश्च परिवर्तयन्तु।</string>
+    <string name="brink_a11y_time">%2$s मध्ये %1$s</string>
+</resources>

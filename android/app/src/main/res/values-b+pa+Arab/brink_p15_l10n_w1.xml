@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">شروعات</string>
+    <string name="brink_p15_open_brink_to">Brink ایتھے کھولو</string>
+    <string name="brink_p15_open_brink_to_help">اوہ پہلا صفحہ چُنو جیہڑا Brink کھلن تے تسیں ویکھدے او۔</string>
+    <string name="brink_p15_page_inbox">ان باکس</string>
+    <string name="brink_p15_page_library">لائبریری</string>
+    <string name="brink_p15_page_search">لبھو</string>
+    <string name="brink_p15_inbox_search">نویاں قسطاں لبھو</string>
+    <string name="brink_p15_inbox_no_matches">کوئی میل نہیں لبھیا</string>
+    <string name="brink_p15_inbox_no_matches_body">کوئی ہور سرناواں، شو یا کسے قسط دے ویروے وچوں کوئی جملہ ازماؤ۔</string>
+    <string name="brink_p15_inbox_caught_up">سب ویکھ لیا</string>
+    <string name="brink_p15_inbox_caught_up_body">جیہڑیاں قسطاں تسیں قطار وچ پاندے، پوریاں کردے یا آرکائیو کردے او، اوہ ان باکس توں نکل جاندیاں نیں۔ اوہناں نوں اگلا، سنݨ دی سرگزشت یا آرکائیو وچ ویکھو۔</string>
+    <string name="brink_p15_inbox_check_new">نویاں قسطاں چیک کرو</string>
+    <string name="brink_p15_inbox_heading_tip">کسے سرخی تے ٹیپ کرو تاں جو اوہدیاں قسطاں سمٹ جاں کھل جان۔</string>
+    <string name="brink_p15_pill_show_first">سبھ توں اگے رکھو</string>
+    <string name="brink_p15_pill_open_here">ان باکس ایس فلٹر نال شروع کرو</string>
+    <string name="brink_p15_pill_hide">فلٹر لکاؤ</string>
+    <string name="brink_p15_group_collapsed">سمٹیا ہویا</string>
+    <string name="brink_p15_group_expanded">کھلیا ہویا</string>
+    <string name="brink_p15_group_by_genre">صنف دے حساب نال</string>
+    <string name="brink_p15_group_other">ہور</string>
+    <string name="brink_p15_episodes_per_show">ہر شو دیاں قسطاں</string>
+    <string name="brink_p15_home_layout">ہوم دی ترتیب</string>
+    <string name="brink_p15_home_standard">معیاری</string>
+    <string name="brink_p15_home_simple">سادہ</string>
+    <string name="brink_p15_home_standard_help">کیروسل تے اپنے چُنے ہوئے ہوم حصیاں نال شروع کرو۔</string>
+    <string name="brink_p15_home_simple_help">سننا جاری رکھو تے اپنے ان باکس نال شروع کرو۔</string>
+    <string name="brink_p15_home_simple_inbox_help">سدھا اپنے ان باکس تے کھولو۔</string>
+    <string name="brink_p15_expected_card">متوقع ریلیزاں</string>
+    <string name="brink_p15_expected_card_help">اوہ کارڈ جیہڑا وکھاندا اے پئی اج کیہڑے شو متوقع نیں۔ پورا شیڈول ان باکس مینیو وچ رہندا اے۔</string>
+    <string name="brink_p15_carousel_source">کیروسل وچ وکھاؤ</string>
+    <string name="brink_p15_carousel_cards">کارڈ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d کارڈ</item>
+        <item quantity="other">%d کارڈ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">نویاں قسطاں</string>
+    <string name="brink_p15_carousel_starred">تہاڈے تارے والے شوز توں</string>
+    <string name="brink_p15_carousel_new_help">تہاڈے فالو کیتے شوز دی ہر نویں چیز۔</string>
+    <string name="brink_p15_carousel_up_next_help">تہاڈیاں قطار وچ پائیاں قسطاں، چلن دی ترتیب وچ۔</string>
+    <string name="brink_p15_carousel_starred_help">اوہناں شوز دیاں نویاں قسطاں جنہاں نوں تسیں سبھ توں ودھ سندے او۔</string>
+    <string name="brink_p15_carousel_empty_new">ہلے کجھ نواں نہیں</string>
+    <string name="brink_p15_carousel_empty_new_body">کوئی شو فالو کرو تے اوہدیاں نویاں قسطاں ایتھے چلن لئی تیار وکھالی دین گیاں۔</string>
+    <string name="brink_p15_carousel_empty_up_next">ہلے قطار وچ کجھ نہیں</string>
+    <string name="brink_p15_carousel_empty_up_next_body">اپنی قطار وچ کوئی قسط پاؤ تے اوہ ایتھے ترتیب نال لگ جاوے گی۔</string>
+    <string name="brink_p15_carousel_empty_starred">ہلے کوئی پسندیدہ نہیں</string>
+    <string name="brink_p15_carousel_empty_starred_body">کجھ چر کوئی شو سنو تے اوہدیاں نویاں قسطاں ایس کیروسل وچ سبھ توں اگے ہون گیاں۔</string>
+    <string name="brink_p15_carousel_show_new">نویاں قسطاں وکھاؤ</string>
+    <string name="brink_p15_auto_added_up_next">اگلا وچ آپے شامل کیتا</string>
+    <string name="brink_p15_releases_stale">ریلیزاں شاید پرانیاں ہون</string>
+    <string name="brink_p15_releases_stale_body">آخری اپ ڈیٹ %1$s۔</string>
+    <string name="brink_p15_swipe_left_edge">کھبے پاسے پوری سوائپ</string>
+    <string name="brink_p15_show_limits">شو دیاں حداں</string>
+    <string name="brink_p15_show_limits_help">کسے شو نوں روزانہ قسطاں دی اپنی گنتی دیو۔</string>
+    <string name="brink_p15_search_followed_shows">فالو کیتے شوز لبھو</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d شو دی اپنی حد اے</item>
+        <item quantity="other">%d شوز دی اپنی حد اے</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">پوری سوائپ سبھ توں باہر والا کم چلاندی اے۔ سجے سوائپ قسط نوں قطار وچ پاندی اے؛ کھبے سوائپ اوہنوں آرکائیو کردی اے یا چلائی گئی دا نشان لاندی اے۔</string>
+    <string name="brink_p15_your_schedule">تہاڈا شیڈول</string>
+    <string name="brink_p15_good_morning">صبح بخیر</string>
+    <string name="brink_p15_good_afternoon">دوپہر بخیر</string>
+    <string name="brink_p15_good_evening">شام بخیر</string>
+    <string name="brink_p15_tomorrow">کل</string>
+    <string name="brink_p15_next_hour">اگلے گھنٹے</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">اگلے %d گھنٹیاں</item>
+        <item quantity="other">اگلے %d گھنٹیاں</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">اج تہاڈی %1$d قسط ریلیز ہو رہی اے — %2$d آ چکی اے تے %3$d %4$s وچ متوقع اے۔</item>
+        <item quantity="other">اج تہاڈیاں %1$d قسطاں ریلیز ہو رہیاں نیں — %2$d آ چکیاں نیں تے %3$d %4$s وچ متوقع نیں۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">اج تہاڈی %1$d قسط ریلیز ہو رہی اے — %2$d آ چکی اے تے %3$d ہلے متوقع اے۔</item>
+        <item quantity="other">اج تہاڈیاں %1$d قسطاں ریلیز ہو رہیاں نیں — %2$d آ چکیاں نیں تے %3$d ہلے متوقع نیں۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">اج تہاڈی %1$d قسط متوقع اے — ہلے نہیں آئی، %2$s وچ متوقع اے۔</item>
+        <item quantity="other">اج تہاڈیاں %1$d قسطاں متوقع نیں — ہلے کوئی نہیں آئی، ساریاں %2$s وچ متوقع نیں۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">اج تہاڈی %1$d قسط متوقع اے — ہلے نہیں آئی۔</item>
+        <item quantity="other">اج تہاڈیاں %1$d قسطاں متوقع نیں — ہلے کوئی نہیں آئی۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">اج متوقع تہاڈی %1$d قسط آ چکی اے۔</item>
+        <item quantity="other">اج متوقع ساریاں %1$d قسطاں آ چکیاں نیں۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">کل تہاڈی %1$d قسط متوقع اے، لگ بھگ %2$s۔</item>
+        <item quantity="other">کل تہاڈیاں %1$d قسطاں متوقع نیں، لگ بھگ %2$s توں شروع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">کل تہاڈی %1$d قسط متوقع اے۔</item>
+        <item quantity="other">کل تہاڈیاں %1$d قسطاں متوقع نیں۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s نوں تہاڈی %1$d قسط متوقع اے، لگ بھگ %3$s۔</item>
+        <item quantity="other">%2$s نوں تہاڈیاں %1$d قسطاں متوقع نیں، لگ بھگ %3$s توں شروع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s نوں تہاڈی %1$d قسط متوقع اے۔</item>
+        <item quantity="other">%2$s نوں تہاڈیاں %1$d قسطاں متوقع نیں۔</item>
+    </plurals>
+    <string name="brink_p15_now">ہݨ · %1$s</string>
+    <string name="brink_p15_delayed">دیر نال</string>
+    <string name="brink_p15_new_daily">روزانہ نویاں قسطاں</string>
+    <string name="brink_p15_usually_drops">عام طور تے %1$s نوں آندی اے</string>
+    <string name="brink_p15_surprise_drop">اچانک ریلیز</string>
+    <string name="brink_p15_back_after">%1$s بعد واپسی</string>
+    <string name="brink_p15_span_pair">%1$s تے %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d دن</item>
+        <item quantity="other">%d دن</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d مہینہ</item>
+        <item quantity="other">%d مہینے</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d سال</item>
+        <item quantity="other">%d سال</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">کجھ متوقع نہیں</string>
+    <string name="brink_p15_nothing_expected_on">تہاڈا فالو کیتا کوئی شو عام طور تے %1$s نوں نہیں آندا۔</string>
+    <string name="brink_p15_cadence_daily">روزانہ</string>
+    <string name="brink_p15_cadence_every">ہر %1$s</string>
+    <string name="brink_p15_cadence_weekly">ہفتہ وار</string>
+    <string name="brink_p15_cadence_biweekly">ہر دو ہفتے</string>
+    <string name="brink_p15_cadence_monthly">مہینہ وار</string>
+    <string name="brink_p15_cadence_occasional">کدی کدائیں</string>
+    <string name="brink_p15_mark_as_played">چلائی گئی دا نشان لاؤ</string>
+    <string name="brink_p15_mark_at_the_end">اخیر وچ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d منٹ باقی</item>
+        <item quantity="other">%d منٹ باقی</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d منٹ باقی رہن تے پوری ہو جاندی اے، تاں جو اخیرلے حصے اوہنوں ادھوری نہ چھڈن۔ روکنا کدی نہیں گنیا جاندا۔ 10 منٹ توں چھوٹیاں قسطاں وچ 90%% چلنا کافی اے۔</item>
+        <item quantity="other">%d منٹ باقی رہن تے پوری ہو جاندی اے، تاں جو اخیرلے حصے اوہنوں ادھوری نہ چھڈن۔ روکنا کدی نہیں گنیا جاندا۔ 10 منٹ توں چھوٹیاں قسطاں وچ 90%% چلنا کافی اے۔</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">صرف بالکل اخیر تے پوری ہووے۔</string>
+    <string name="brink_p15_rewind_on_resume">مڑ شروع کرن تے پچھے کرو</string>
+    <string name="brink_p15_rewind_on_resume_help">کجھ چر دور رہن مگروں تھوڑی آڈیو مڑ چلاؤ، تاں جو تہانوں گل یاد آ جاوے۔</string>
+    <string name="brink_p15_rewind_amounts_footer">مڑ چلن والا حصہ ایس گل تے منحصر اے پئی تسیں کنا چر روکیا۔</string>
+    <string name="brink_p15_rewind_right_away">فوراً</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 منٹ بعد</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 گھنٹیاں توں ودھ</string>
+    <string name="brink_p15_rewind_none">کوئی نہیں</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d سیکنڈ</item>
+        <item quantity="other">%d سیکنڈ</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink وچ نویں قسط شروع کرن تے پورا پلیئر وکھاؤ۔</string>
+    <string name="brink_p15_bookmarks">بک مارکس</string>
+    <string name="brink_p15_one_tap_bookmark">اک ٹیپ نال بُک مارک</string>
+    <string name="brink_p15_one_tap_bookmark_help">پلیئر وچ بُک مارک تے ٹیپ کردیاں ای بُک مارک فوراً محفوظ کرو۔ نوٹ پاون لئی بٹن دبائی رکھو۔</string>
+    <string name="brink_p15_bookmark_chime">بُک مارک دی ٹلی</string>
+    <string name="brink_p15_bookmark_chime_help">جدوں وی بُک مارک محفوظ ہووے، اک چھوٹی آواز چلاؤ۔</string>
+    <string name="brink_p15_bookmark_saved">بُک مارک محفوظ ہو گیا</string>
+    <string name="brink_p15_bookmark_with_note">نوٹ نال بُک مارک پاؤ</string>
+    <string name="brink_p15_download_upcoming">آؤن والیاں قسطاں ڈاؤن لوڈ کرو</string>
+    <string name="brink_p15_no_upcoming_downloads">کسے آؤن والی قسط نوں ڈاؤن لوڈ دی لوڑ نہیں۔</string>
+    <string name="brink_p15_mark_up_next_played">اگلا نوں چلائی گئی دا نشان لاؤ</string>
+    <string name="brink_p15_mark_up_next_played_title">اگلا نوں چلائی گئی دا نشان لانا اے؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">انتظار وچ %d قسط نوں چلائی گئی دا نشان لگے گا تے اوہ اگلا توں نکل جاوے گی۔ تسیں ترتیب اگلا دی تاریخ توں بحال کر سکدے او۔</item>
+        <item quantity="other">انتظار وچ %d قسطاں نوں چلائی گئی دا نشان لگے گا تے اوہ اگلا توں نکل جان گیاں۔ تسیں ترتیب اگلا دی تاریخ توں بحال کر سکدے او۔</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ساریاں نوں چلائی گئی دا نشان لاؤ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s رفتار تے</string>
+    <string name="brink_p15_history_search">قسطاں تے شوز لبھو</string>
+    <string name="brink_p15_history_all">سارے</string>
+    <string name="brink_p15_history_in_progress">جاری</string>
+    <string name="brink_p15_history_played">چلائیاں گئیاں</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ترتیب</string>
+    <string name="brink_p15_history_sort_recent">نویاں پہلاں</string>
+    <string name="brink_p15_history_sort_oldest">پرانیاں پہلاں</string>
+    <string name="brink_p15_history_sort_show">شو دا ناں</string>
+    <string name="brink_p15_history_sort_length">قسط دی لمبائی</string>
+    <string name="brink_p15_history_this_week">ایس ہفتے پہلاں</string>
+    <string name="brink_p15_history_this_month">ایس مہینے</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% سنی گئی</string>
+    <string name="brink_p15_history_none_in_progress">کوئی جاری قسط نہیں</string>
+    <string name="brink_p15_history_none_played">کوئی چلائی گئی قسط نہیں</string>
+    <string name="brink_p15_history_show_all">سارے وکھاؤ</string>
+    <string name="brink_p15_history_remove_selected">سرگزشت توں ہٹاؤ</string>
+    <string name="brink_p15_history_remove_detail">محفوظ تھاواں، چلائی گئی دے نشان تے سنݨ دے اعدادوشمار رہندے نیں۔</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قسط سرگزشت توں ہٹانی اے؟</item>
+        <item quantity="other">%d قسطاں سرگزشت توں ہٹانیاں نیں؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d قسط ہٹاؤ</item>
+        <item quantity="other">%d قسطاں ہٹاؤ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">حالیہ سرگرمی</string>
+    <string name="brink_p15_stats_share">اعدادوشمار شیئر کرو</string>
+    <string name="brink_p15_privacy_permissions">Android سیٹنگز وچ Brink دیاں اجازتاں</string>
+    <string name="brink_p15_privacy_permissions_detail">نوٹیفکیشن، سٹوریج تے ہور رسائی</string>
+    <string name="brink_p15_privacy_how_title">Brink ڈیٹا نوں کیویں سنبھالدا اے</string>
+    <string name="brink_p15_privacy_no_tracking">ایپس وچکار کوئی ٹریکنگ نہیں</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ہور کمپنیاں دیاں ایپس یا ویب سائٹاں تے تہانوں ٹریک نہیں کردا۔</string>
+</resources>

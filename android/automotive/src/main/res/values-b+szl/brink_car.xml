@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Synchronizacyjo bibliotyki Google niy ma dostympno w tym wersyji.</string>
+    <string name="brink_car_sync_description">Użyj tego samego kōnta Google jak na telefōnie, coby synchronizować podcasty, listy ôdtworzynio i postymp ôsłuchowanio.</string>
+    <string name="brink_car_opml_link">Ôdłōnczynie HTTPS do pliku OPML</string>
+    <string name="brink_car_section_sync">Synchronizacyjo bibliotyki</string>
+    <string name="brink_car_library_load_failed">Twoja bibliotyka niy mogła być ôdewrzōno. Zamyń ustawiynia i sprōbuj powtōrnie.</string>
+    <string name="brink_car_search_no_results">Żodne podcasty niy ôdpadajōm \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Szukaj podcastu, coby go śledzić.</string>
+    <string name="brink_car_refresh_episodes">Ôdśwież tajliki</string>
+    <string name="brink_car_library_empty">Niy ôglōndasz jeszcze żodnych podcastōw. Przidej niykere, a potym przeglōnuj je z ekranu multimedialnego.</string>
+    <string name="brink_car_speed">Wartkość</string>
+    <string name="brink_car_trim_silence_detail">Skrōco pauzy w mowie</string>
+    <string name="brink_car_volume_boost">Zwiynkszynie głośności</string>
+    <string name="brink_car_volume_boost_detail">Głośniyjsze głosy nad szumym na drōdze</string>
+    <string name="brink_car_show_played">Pokaż ôdtworzōne tajliki</string>
+    <string name="brink_car_show_played_detail">Zawiyraj ôdtworzōne tajliki przi przeglōndaniu podcastu</string>
+    <string name="brink_car_metered_downloads">Pobierz na danych mobilnych</string>
+    <string name="brink_car_metered_downloads_detail">Wyłōnczōne utrzimuje pobiyranie tajlikōw na Wi-Fi</string>
+    <string name="brink_car_downloads_note">Pobrane tajliki ukazujōm sie w ôbszarze Bibliōtyka → Pobrania na ekranie multimedialnym i ôdtworzajōm sie bez połōnczynio.</string>
+    <string name="brink_car_notices">Zawiadomiynia</string>
+    <string name="brink_car_library_notices">%1$s zawiadomiynia</string>
+    <string name="brink_car_document_load_failed">Tyn dokumynt niy mōg być załadowany.</string>
+    <string name="brink_car_about_version">Brink do aut %1$s</string>
+    <string name="brink_car_about_guest">Posłuchaj za gościa abo połōncz swoje kōnto Google w synchronizacyji Bibliotyki.</string>
+    <string name="brink_car_open_source_licences">Licyncyje z ôdewrzōnym zdrzōdłym</string>
+</resources>

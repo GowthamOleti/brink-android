@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arkivér alle afspillede episoder i %1$s’s gemte katalog. Offlinekopier og afventende kø-poster fjernes. Den aktuelle episode, likes, bogmærker og lyttehistorik bevares.</string>
     <string name="brink_ui_archive_selected_d70bea">Arkivér valgte</string>
     <string name="brink_ui_archived_eddc81">Arkiveret</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ved grænsen kan Afspil næste erstatte en Afspil senere-udgivelse fra samme opdatering. Episoder, der allerede er i Kø, forbliver i køen.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Ved grænsen kan Afspil som næste erstatte en Afspil som sidste-udgivelse fra samme opdatering. Afsnit, der allerede er i køen, bliver i køen.</string>
     <string name="brink_ui_audio_and_video_0b7345">Lyd og video</string>
     <string name="brink_ui_audio_only_bdba76">Kun lyd</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatiske downloads er slået fra i Indstillinger → Downloads; slå dem til, for at det virker.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Indstillinger for automatisk kø er ikke tilgængelige, mens dit bibliotek indlæses eller gendannes.</string>
     <string name="brink_ui_available_offline_3e5798">Tilgængelig offline</string>
-    <string name="brink_ui_best_day_16161d">Bedste dag: %1$s</string>
     <string name="brink_ui_black_b406fb">Sort</string>
     <string name="brink_ui_bookmark_441da1">Bogmærke</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Sæt bogmærke ved nuværende position</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultur og kunst</string>
     <string name="brink_ui_current_folder_5aeab2">Nuværende mappe</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Skift afspilningshastighed</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Daglig lytning de seneste 30 dage</string>
     <string name="brink_ui_dark_ae1ef0">Mørk</string>
     <string name="brink_ui_date_followed_462d1d">Dato for følgning</string>
     <string name="brink_ui_days_listened_817604">Dage lyttet</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Skjulte programmer</string>
     <string name="brink_ui_hide_transcript_53025e">Skjul afskrift</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idéer og interviews</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s i alt</string>
     <string name="brink_ui_in_up_next_102205">I Kø</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">I Kø. Fjern fra Kø</string>
-    <string name="brink_ui_inactive_episodes_010081">Inaktive episoder</string>
     <string name="brink_ui_inbox_options_2cfaa5">Indstillinger for Indbakke</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Inkluderer alle fulgte programmer</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro og outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Afspilning stoppet · tryk på afspil for at prøve igen</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Afspillede episoder findes under Afsluttet.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Afspillede episoder findes under Afsluttet, arkiverede under Arkiveret.</string>
-    <string name="brink_ui_played_episodes_fcf595">Afspillede episoder</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Afspiller og miniafspiller</string>
     <string name="brink_ui_playing_298c39">Afspiller</string>
     <string name="brink_ui_playing_now_885700">Afspilles nu</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Før kapitel 1 · %1$d kapitel</item>
         <item quantity="other">Før kapitel 1 · %1$d kapitler</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d dag lyttet · bedste dag %2$s</item>
-        <item quantity="other">%1$d dage lyttet · bedste dag %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Slet %1$d download · %2$s</item>
         <item quantity="other">Slet %1$d downloads · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Gem den nyeste %1$d uafspillede episode af %2$s til offlinelytning. Downloads følger din indstilling for mobildata.</item>
         <item quantity="other">Gem de nyeste %1$d uafspillede episoder af %2$s til offlinelytning. Downloads følger din indstilling for mobildata.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Vælg første %1$d</item>
-        <item quantity="other">Vælg første %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Viser de første %1$d af %2$d episode.</item>

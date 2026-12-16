@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">འགོ་འཛུགས།</string>
+    <string name="brink_p15_open_brink_to">Brink ཁ་ཕྱེ་དུས་མངོན་པའི་ཤོག་ངོས།</string>
+    <string name="brink_p15_open_brink_to_help">Brink ཁ་ཕྱེ་དུས་ཐོག་མར་མཐོང་བའི་ཤོག་ངོས་འདེམས།</string>
+    <string name="brink_p15_page_inbox">ཡིག་སྒམ།</string>
+    <string name="brink_p15_page_library">དཔེ་མཛོད་ཁང་།</string>
+    <string name="brink_p15_page_search">བཤེར་འཚོལ།</string>
+    <string name="brink_p15_inbox_search">ལེ་ཚན་གསར་པ་འཚོལ།</string>
+    <string name="brink_p15_inbox_no_matches">མཐུན་པ་མི་འདུག</string>
+    <string name="brink_p15_inbox_no_matches_body">མིང་གཞན་དང་། ལས་རིམ། ཡང་ན་ལེ་ཚན་གྱི་འགྲེལ་བཤད་ནང་གི་ཚིག་གྲུབ་ཅིག་ཚོད་ལྟ་བྱེད།</string>
+    <string name="brink_p15_inbox_caught_up">ཚང་མ་བལྟས་ཟིན།</string>
+    <string name="brink_p15_inbox_caught_up_body">ཁྱེད་ཀྱིས་གྲལ་སྒྲིག་ནང་བསྣན་པ་དང་། ཉན་ཚར་བ། ཡང་ན་ཡིག་མཛོད་དུ་བཅུག་པའི་ལེ་ཚན་རྣམས་ཡིག་སྒམ་ནས་ཕྱིར་འགྲོ་ངེས། རྗེས་མ། ཉན་ལོ་རྒྱུས། ཡང་ན་ཡིག་མཛོད་ནང་ལྟོས།</string>
+    <string name="brink_p15_inbox_check_new">ལེ་ཚན་གསར་པ་ཡོད་མེད་ལྟོས།</string>
+    <string name="brink_p15_inbox_heading_tip">འགོ་བརྗོད་ཀྱི་ལེ་ཚན་རྣམས་བསྡུ་བའམ་བཀྲམ་པར་འགོ་བརྗོད་དེ་ལ་མནན།</string>
+    <string name="brink_p15_pill_show_first">ཐོག་མར་བཞག</string>
+    <string name="brink_p15_pill_open_here">ཡིག་སྒམ་འཚག་མ་འདི་ནས་འགོ་འཛུགས།</string>
+    <string name="brink_p15_pill_hide">འཚག་མ་སྦས།</string>
+    <string name="brink_p15_group_collapsed">བསྡུས་ཟིན།</string>
+    <string name="brink_p15_group_expanded">བཀྲམ་ཟིན།</string>
+    <string name="brink_p15_group_by_genre">རིགས་ལྟར།</string>
+    <string name="brink_p15_group_other">གཞན།</string>
+    <string name="brink_p15_episodes_per_show">ལས་རིམ་རེ་རེའི་ལེ་ཚན།</string>
+    <string name="brink_p15_home_layout">གཙོ་ངོས་ཀྱི་བཀོད་པ།</string>
+    <string name="brink_p15_home_standard">ཚད་ལྡན།</string>
+    <string name="brink_p15_home_simple">སྟབས་བདེ།</string>
+    <string name="brink_p15_home_standard_help">འཁོར་སྐོར་དང་ཁྱེད་ཀྱིས་འདེམས་པའི་གཙོ་ངོས་ཀྱི་སྡེ་ཚན་རྣམས་ཀྱིས་འགོ་འཛུགས།</string>
+    <string name="brink_p15_home_simple_help">ཉན་མུ་མཐུད་དང་ཁྱེད་ཀྱི་ཡིག་སྒམ་གྱིས་འགོ་འཛུགས།</string>
+    <string name="brink_p15_home_simple_inbox_help">ཐད་ཀར་ཁྱེད་ཀྱི་ཡིག་སྒམ་ཁ་ཕྱེ།</string>
+    <string name="brink_p15_expected_card">རེ་སྒུག་བྱེད་པའི་འགྲེམས་སྤེལ།</string>
+    <string name="brink_p15_expected_card_help">དེ་རིང་ལས་རིམ་གང་དག་ཡོང་རྒྱུ་ཡོད་པ་སྟོན་པའི་བྱང་བུ། དུས་ཚོད་རེའུ་མིག་ཆ་ཚང་ཡིག་སྒམ་གྱི་ཐོ་གཞུང་ནང་ཡོད།</string>
+    <string name="brink_p15_carousel_source">འཁོར་སྐོར་ནང་སྟོན་རྒྱུ།</string>
+    <string name="brink_p15_carousel_cards">བྱང་བུ།</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">བྱང་བུ་ %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ལེ་ཚན་གསར་པ།</string>
+    <string name="brink_p15_carousel_starred">ཁྱེད་ཀྱིས་སྐར་རྟགས་བཀོད་པའི་ལས་རིམ་ནས།</string>
+    <string name="brink_p15_carousel_new_help">ཁྱེད་ཀྱིས་རྗེས་སུ་འབྲང་བའི་ལས་རིམ་ནས་གསར་པ་ཚང་མ།</string>
+    <string name="brink_p15_carousel_up_next_help">ཁྱེད་ཀྱིས་གྲལ་སྒྲིག་ནང་བསྣན་པའི་ལེ་ཚན་རྣམས། གཏོང་རིམ་ལྟར།</string>
+    <string name="brink_p15_carousel_starred_help">ཁྱེད་ཀྱིས་ཆེས་མང་ཉན་པའི་ལས་རིམ་ནས་ལེ་ཚན་གསར་པ།</string>
+    <string name="brink_p15_carousel_empty_new">ད་ལྟ་གསར་པ་གང་ཡང་མེད།</string>
+    <string name="brink_p15_carousel_empty_new_body">ལས་རིམ་ཞིག་གི་རྗེས་སུ་འབྲང་། དེའི་ལེ་ཚན་གསར་པ་རྣམས་གཏོང་རྒྱུ་གྲ་སྒྲིག་གིས་འདིར་མངོན་ངེས།</string>
+    <string name="brink_p15_carousel_empty_up_next">ད་དུང་གྲལ་སྒྲིག་ནང་གང་ཡང་མེད།</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ཁྱེད་ཀྱི་གྲལ་སྒྲིག་ནང་ལེ་ཚན་ཞིག་སྣོན། དེ་འདིར་གྲལ་དུ་སྡོད་ངེས།</string>
+    <string name="brink_p15_carousel_empty_starred">ད་དུང་དགའ་བ་གང་ཡང་མེད།</string>
+    <string name="brink_p15_carousel_empty_starred_body">ལས་རིམ་ཞིག་དུས་ཡུན་རིང་ཙམ་ཉོན། དེའི་ལེ་ཚན་གསར་པ་རྣམས་འཁོར་སྐོར་འདིའི་མགོར་ཡོང་ངེས།</string>
+    <string name="brink_p15_carousel_show_new">ལེ་ཚན་གསར་པ་སྟོན།</string>
+    <string name="brink_p15_auto_added_up_next">རྗེས་མའི་ནང་རང་འགུལ་གྱིས་བསྣན་ཟིན།</string>
+    <string name="brink_p15_releases_stale">འགྲེམས་སྤེལ་གྱི་གནས་ཚུལ་རྙིང་པ་ཡིན་སྲིད།</string>
+    <string name="brink_p15_releases_stale_body">མཐའ་མའི་གསར་བསྒྱུར། %1$s</string>
+    <string name="brink_p15_swipe_left_edge">གཡོན་ཕྱོགས་སུ་ཆ་ཚང་འདྲུད།</string>
+    <string name="brink_p15_show_limits">ལས་རིམ་གྱི་ཚད་བཀག</string>
+    <string name="brink_p15_show_limits_help">ལས་རིམ་ཞིག་ལ་ཉིན་རེར་དེ་རང་གི་ལེ་ཚན་གྲངས་ཀ་སྤྲོད།</string>
+    <string name="brink_p15_search_followed_shows">རྗེས་སུ་འབྲང་བའི་ལས་རིམ་འཚོལ།</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">ལས་རིམ་ %d ལ་རང་གི་ཚད་བཀག་ཡོད།</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ཆ་ཚང་འདྲུད་ན་མཐའ་མའི་བྱ་བ་བྱེད། གཡས་ཕྱོགས་སུ་འདྲུད་ན་ལེ་ཚན་གྲལ་སྒྲིག་ནང་འཇུག གཡོན་ཕྱོགས་སུ་འདྲུད་ན་ཡིག་མཛོད་དུ་འཇུག་པའམ་ཉན་ཟིན་པར་རྟགས་རྒྱག</string>
+    <string name="brink_p15_your_schedule">ཁྱེད་ཀྱི་དུས་ཚོད་རེའུ་མིག</string>
+    <string name="brink_p15_good_morning">ཞོགས་པ་བདེ་ལེགས།</string>
+    <string name="brink_p15_good_afternoon">ཉིན་གུང་བདེ་ལེགས།</string>
+    <string name="brink_p15_good_evening">དགོང་མོ་བདེ་ལེགས།</string>
+    <string name="brink_p15_tomorrow">སང་ཉིན།</string>
+    <string name="brink_p15_next_hour">ཆུ་ཚོད་གཅིག་གི་ནང་</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">ཆུ་ཚོད་ %d ཡི་ནང་</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">དེ་རིང་ཁྱེད་ལ་ལེ་ཚན་ %1$d འགྲེམས་སྤེལ་བྱེད་རྒྱུ་ཡོད། — %2$d ཐོན་ཟིན་ལ། %3$d %4$s ཡོང་རྒྱུའི་རེ་བ་ཡོད།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">དེ་རིང་ཁྱེད་ལ་ལེ་ཚན་ %1$d འགྲེམས་སྤེལ་བྱེད་རྒྱུ་ཡོད། — %2$d ཐོན་ཟིན་ལ། %3$d ད་དུང་སྒུག་བཞིན་ཡོད།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">དེ་རིང་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད། — ད་དུང་གཅིག་ཀྱང་མ་ཐོན། ཚང་མ་ %2$s ཡོང་རྒྱུའི་རེ་བ་ཡོད།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">དེ་རིང་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད། — ད་དུང་གཅིག་ཀྱང་མ་ཐོན།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">དེ་རིང་རེ་སྒུག་བྱས་པའི་ལེ་ཚན་ %1$d ཚང་མ་ཐོན་ཟིན།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">སང་ཉིན་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད། %2$s ཙམ་ནས་འགོ་འཛུགས་ངེས།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">སང་ཉིན་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s ཉིན་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད། %3$s ཙམ་ནས་འགོ་འཛུགས་ངེས།</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s ཉིན་ཁྱེད་ལ་ལེ་ཚན་ %1$d ཡོང་རྒྱུའི་རེ་བ་ཡོད།</item>
+    </plurals>
+    <string name="brink_p15_now">ད་ལྟ། · %1$s</string>
+    <string name="brink_p15_delayed">ཕྱི་འགྱངས།</string>
+    <string name="brink_p15_new_daily">ཉིན་རེར་ལེ་ཚན་གསར་པ།</string>
+    <string name="brink_p15_usually_drops">རྒྱུན་དུ་ %1$s ཉིན་འགྲེམས་སྤེལ་བྱེད།</string>
+    <string name="brink_p15_surprise_drop">རེ་བ་མེད་པའི་འགྲེམས་སྤེལ།</string>
+    <string name="brink_p15_back_after">%1$s རྗེས་སུ་ཕྱིར་ལོག་ཡོང་།</string>
+    <string name="brink_p15_span_pair">%1$s དང་ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">ཉིན་ %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">ཟླ་བ་ %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">ལོ་ %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">རེ་སྒུག་གང་ཡང་མེད།</string>
+    <string name="brink_p15_nothing_expected_on">ཁྱེད་ཀྱིས་རྗེས་སུ་འབྲང་བའི་ལས་རིམ་གང་ཡང་རྒྱུན་དུ་ %1$s ཉིན་འགྲེམས་སྤེལ་མི་བྱེད།</string>
+    <string name="brink_p15_cadence_daily">ཉིན་རེ།</string>
+    <string name="brink_p15_cadence_every">གཟའ་འཁོར་རེ་བཞིན། %1$s</string>
+    <string name="brink_p15_cadence_weekly">གཟའ་འཁོར་རེ་བཞིན།</string>
+    <string name="brink_p15_cadence_biweekly">གཟའ་འཁོར་གཉིས་རེར།</string>
+    <string name="brink_p15_cadence_monthly">ཟླ་རེ།</string>
+    <string name="brink_p15_cadence_occasional">སྐབས་རེ།</string>
+    <string name="brink_p15_mark_as_played">ཉན་ཟིན་པར་རྟགས་རྒྱག</string>
+    <string name="brink_p15_mark_at_the_end">མཇུག་ཏུ།</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">སྐར་མ་ %d ལྷག</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">སྐར་མ་ %d ལྷག་དུས་ཉན་ཚར་བར་རྩིས། དེས་མཇུག་གི་ཆ་ཤས་ཀྱི་རྐྱེན་གྱིས་ལེ་ཚན་མ་ཚར་བར་མི་སྡོད། མཚམས་འཇོག་ནམ་ཡང་རྩིས་སུ་མི་འཇུག སྐར་མ་ 10 ལས་ཉུང་བའི་ལེ་ཚན་ལ་ 90%% ཉན་ན་འདང་།</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">མཐའ་མཇུག་བར་དུ་ཉན་ན་མ་གཏོགས་ཉན་ཚར་བར་མི་རྩིས།</string>
+    <string name="brink_p15_rewind_on_resume">མུ་མཐུད་དུས་རྒྱབ་ཏུ་ལོག</string>
+    <string name="brink_p15_rewind_on_resume_help">དུས་ཡུན་ཅུང་ཟད་ཕྱིར་སོང་རྗེས། སྐབས་དོན་དྲན་པར་སྒྲ་ཅུང་ཟད་ཡང་བསྐྱར་གཏོང་།</string>
+    <string name="brink_p15_rewind_amounts_footer">ཡང་བསྐྱར་གཏོང་ཚད་ནི་ཁྱེད་ཀྱིས་མཚམས་བཞག་པའི་དུས་ཡུན་ལ་རག་ལས།</string>
+    <string name="brink_p15_rewind_right_away">འཕྲལ་དུ།</string>
+    <string name="brink_p15_rewind_after_30_minutes">སྐར་མ་ 30 རྗེས།</string>
+    <string name="brink_p15_rewind_more_than_a_day">ཆུ་ཚོད་ 24 ལས་མང་བ།</string>
+    <string name="brink_p15_rewind_none">མེད།</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">སྐར་ཆ་ %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">སྐར་མ་ %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink ནང་ལེ་ཚན་གསར་པ་འགོ་འཛུགས་དུས་གཏོང་ཆས་ཆ་ཚང་སྟོན།</string>
+    <string name="brink_p15_bookmarks">དེབ་རྟགས།</string>
+    <string name="brink_p15_one_tap_bookmark">ཐེངས་གཅིག་མནན་ནས་དེབ་རྟགས།</string>
+    <string name="brink_p15_one_tap_bookmark_help">གཏོང་ཆས་ནང་དེབ་རྟགས་མནན་མ་ཐག་དེབ་རྟགས་ཉར་ཚགས་བྱེད། ཟིན་བྲིས་སྣོན་པར་མཐེབ་གནོན་མནན་ནས་འཛིན།</string>
+    <string name="brink_p15_bookmark_chime">དེབ་རྟགས་ཀྱི་སྒྲ།</string>
+    <string name="brink_p15_bookmark_chime_help">དེབ་རྟགས་ཉར་ཚགས་བྱས་རེས་སྒྲ་ཐུང་ངུ་ཞིག་གཏོང་།</string>
+    <string name="brink_p15_bookmark_saved">དེབ་རྟགས་ཉར་ཚགས་བྱས་ཟིན།</string>
+    <string name="brink_p15_bookmark_with_note">ཟིན་བྲིས་དང་མཉམ་དུ་དེབ་རྟགས་སྣོན།</string>
+    <string name="brink_p15_download_upcoming">ཡོང་རྒྱུའི་ལེ་ཚན་རྣམས་ཕབ་ལེན།</string>
+    <string name="brink_p15_no_upcoming_downloads">ཕབ་ལེན་དགོས་པའི་ཡོང་རྒྱུའི་ལེ་ཚན་མེད།</string>
+    <string name="brink_p15_mark_up_next_played">རྗེས་མ་ཉན་ཟིན་པར་རྟགས་རྒྱག</string>
+    <string name="brink_p15_mark_up_next_played_title">རྗེས་མ་ཉན་ཟིན་པར་རྟགས་རྒྱག་གམ།</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">སྒུག་བཞིན་པའི་ལེ་ཚན་ %d ཉན་ཟིན་པར་རྟགས་བརྒྱབ་ནས་རྗེས་མ་ནས་ཕྱིར་འགྲོ་ངེས། རྗེས་མའི་ལོ་རྒྱུས་ནས་གོ་རིམ་སླར་གསོ་ཐུབ།</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ཚང་མ་ཉན་ཟིན་པར་རྟགས་རྒྱག</string>
+    <string name="brink_p15_queue_at_speed">%1$s · མྱུར་ཚད་ %2$s</string>
+    <string name="brink_p15_history_search">ལེ་ཚན་དང་ལས་རིམ་འཚོལ།</string>
+    <string name="brink_p15_history_all">ཚང་མ།</string>
+    <string name="brink_p15_history_in_progress">ཉན་བཞིན་པ།</string>
+    <string name="brink_p15_history_played">ཉན་ཟིན།</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">གོ་རིམ་སྒྲིག</string>
+    <string name="brink_p15_history_sort_recent">གསར་ཤོས་སྔོན་ལ།</string>
+    <string name="brink_p15_history_sort_oldest">རྙིང་ཤོས་སྔོན་ལ།</string>
+    <string name="brink_p15_history_sort_show">ལས་རིམ་གྱི་མིང་།</string>
+    <string name="brink_p15_history_sort_length">ལེ་ཚན་གྱི་རིང་ཚད།</string>
+    <string name="brink_p15_history_this_week">གཟའ་འཁོར་འདིའི་སྔོན།</string>
+    <string name="brink_p15_history_this_month">ཟླ་བ་འདི།</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ཉན་ཟིན།</string>
+    <string name="brink_p15_history_none_in_progress">ཉན་བཞིན་པའི་ལེ་ཚན་མེད།</string>
+    <string name="brink_p15_history_none_played">ཉན་ཟིན་པའི་ལེ་ཚན་མེད།</string>
+    <string name="brink_p15_history_show_all">ཚང་མ་སྟོན།</string>
+    <string name="brink_p15_history_remove_selected">ལོ་རྒྱུས་ནས་སྤོ་འདོར།</string>
+    <string name="brink_p15_history_remove_detail">ཉར་ཚགས་བྱས་པའི་ས་ཚིགས་དང་། ཉན་ཟིན་རྟགས། ཉན་པའི་སྡོམ་རྩིས་རྣམས་ཡོད་བཞིན་སྡོད།</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">ལེ་ཚན་ %d ལོ་རྒྱུས་ནས་སྤོ་འདོར་བྱེད་དམ།</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">ལེ་ཚན་ %d སྤོ་འདོར།</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ཉེ་ཆར་གྱི་བྱ་འགུལ།</string>
+    <string name="brink_p15_stats_share">སྡོམ་རྩིས་མཉམ་སྤྱོད།</string>
+    <string name="brink_p15_privacy_permissions">Android སྒྲིག་སྟངས་ནང་གི་ Brink ཡི་ཆོག་མཆན།</string>
+    <string name="brink_p15_privacy_permissions_detail">བརྡ་ཐོ། ཉར་ཚགས། དེ་མིན་འཛུལ་ཆོག</string>
+    <string name="brink_p15_privacy_how_title">Brink གྱིས་གཞི་གྲངས་ཇི་ལྟར་སྤྱོད་པ།</string>
+    <string name="brink_p15_privacy_no_tracking">མཉེན་ཆས་བར་རྗེས་འདེད་མེད།</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink གྱིས་ཀུང་སི་གཞན་གྱི་མཉེན་ཆས་སམ་དྲ་ཚིགས་ནང་ཁྱེད་ཀྱི་རྗེས་འདེད་མི་བྱེད།</string>
+</resources>

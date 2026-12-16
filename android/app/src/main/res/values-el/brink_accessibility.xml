@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Προσβασιμότητα</string>
+    <string name="brink_a11y_high_contrast">Αυξήστε την αντίθεση</string>
+    <string name="brink_a11y_high_contrast_help">Κάντε το κείμενο και τα περιγράμματα πιο καθαρά. Χρησιμοποιήστε τη μέγιστη αντίθεση για τις μεταγραφές.</string>
+    <string name="brink_a11y_bold_text">Πιο έντονο κείμενο</string>
+    <string name="brink_a11y_bold_text_help">Χρησιμοποιήστε πιο χοντρά γράμματα για επικεφαλίδες, ετικέτες και κείμενο.</string>
+    <string name="brink_a11y_manual_transcript">Κύλιση μεταγραφών με μη αυτόματο τρόπο</string>
+    <string name="brink_a11y_manual_transcript_help">Κρατήστε τη θέση σας ενώ ακούτε. Επιλέξτε «Ακολουθήστε την αναπαραγωγή» για να κυλήσετε ξανά αυτόματα.</string>
+    <string name="brink_a11y_extended_undo">Περισσότερος χρόνος για αναίρεση</string>
+    <string name="brink_a11y_extended_undo_help">Κρατήστε την αναστροφή διαθέσιμη για τουλάχιστον 30 δευτερόλεπτα.</string>
+    <string name="brink_a11y_system">Ρυθμίσεις προσβασιμότητας Android</string>
+    <string name="brink_a11y_system_help">Προσαρμόστε το μέγεθος του κειμένου, τη μεγέθυνση, τα προγράμματα ανάγνωσης οθόνης και άλλες ρυθμίσεις.</string>
+    <string name="brink_a11y_time">%1$s από %2$s</string>
+</resources>

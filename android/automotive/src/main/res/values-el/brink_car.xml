@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Ο συγχρονισμός της βιβλιοθήκης Google δεν είναι διαθέσιμος σε αυτήν την έκδοση.</string>
+    <string name="brink_car_sync_description">Χρησιμοποιήστε τον ίδιο λογαριασμό Google με το τηλέφωνό σας για να συγχρονίσετε τα podcast, τις λίστες αναπαραγωγής και την πρόοδο ακρόασης.</string>
+    <string name="brink_car_opml_link">Σύνδεση HTTPS σε αρχείο OPML</string>
+    <string name="brink_car_section_sync">Συγχρονισμός βιβλιοθήκης</string>
+    <string name="brink_car_library_load_failed">Δεν ήταν δυνατό το άνοιγμα της βιβλιοθήκης σας. Κλείστε τις ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="brink_car_search_no_results">Δεν υπάρχουν podcast που να ταιριάζουν με το \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Αναζητήστε ένα podcast που θα ακολουθήσετε.</string>
+    <string name="brink_car_refresh_episodes">Ανανέωση επεισοδίων</string>
+    <string name="brink_car_library_empty">Δεν παρακολουθείτε ακόμα κανένα podcast. Προσθέστε μερικά και, στη συνέχεια, περιηγηθείτε σε αυτά από την οθόνη πολυμέσων.</string>
+    <string name="brink_car_speed">Ταχύτητα</string>
+    <string name="brink_car_trim_silence_detail">Συντομεύει τις παύσεις στην ομιλία</string>
+    <string name="brink_car_volume_boost">Αύξηση όγκου</string>
+    <string name="brink_car_volume_boost_detail">Πιο δυνατές φωνές πάνω από τον θόρυβο του δρόμου</string>
+    <string name="brink_car_show_played">Εμφάνιση επεισοδίων που παίζονται</string>
+    <string name="brink_car_show_played_detail">Συμπεριλάβετε επεισόδια που παίζονται κατά την περιήγηση σε ένα podcast</string>
+    <string name="brink_car_metered_downloads">Λήψη σε δεδομένα κινητής τηλεφωνίας</string>
+    <string name="brink_car_metered_downloads_detail">Το Off διατηρεί τις λήψεις επεισοδίων σε Wi-Fi</string>
+    <string name="brink_car_downloads_note">Τα ληφθέντα επεισόδια εμφανίζονται στην περιοχή Βιβλιοθήκη → Λήψεις στην οθόνη πολυμέσων και αναπαράγονται χωρίς σύνδεση.</string>
+    <string name="brink_car_notices">Ειδοποιήσεις</string>
+    <string name="brink_car_library_notices">%1$s ειδοποιήσεις</string>
+    <string name="brink_car_document_load_failed">Δεν ήταν δυνατή η φόρτωση αυτού του εγγράφου.</string>
+    <string name="brink_car_about_version">Πρόβλημα για αυτοκίνητα %1$s</string>
+    <string name="brink_car_about_guest">Ακούστε ως επισκέπτης ή συνδέστε τον λογαριασμό σας Google σε συγχρονισμό βιβλιοθήκης.</string>
+    <string name="brink_car_open_source_licences">Άδειες ανοιχτού κώδικα</string>
+</resources>

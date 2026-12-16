@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /** The default network can exist before Android has verified that it can reach the internet. */
 internal object BrinkConnectivity {
+    private val cost = MutableStateFlow<Boolean?>(null)
+    val metered = cost.asStateFlow()
     private val connected = MutableStateFlow<Boolean?>(null)
     private val connections = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val online = connected.asStateFlow()
@@ -28,6 +30,7 @@ internal object BrinkConnectivity {
                 currentNetwork = network
                 val validated = capabilities.hasInternet()
                 connected.value = validated
+                if (validated) cost.value = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
                 if (validated && validatedNetwork != network) connections.tryEmit(Unit)
                 validatedNetwork = network.takeIf { validated }
             }
@@ -43,7 +46,9 @@ internal object BrinkConnectivity {
         // read are queued behind it, including loss of the sampled network.
         val initialNetwork = manager.activeNetwork
         currentNetwork = initialNetwork
-        connected.value = initialNetwork?.let { manager.getNetworkCapabilities(it)?.hasInternet() } ?: false
+        val initial = initialNetwork?.let(manager::getNetworkCapabilities)
+        connected.value = initial?.hasInternet() == true
+        if (initial?.hasInternet() == true) cost.value = !initial.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     }
 
     private fun NetworkCapabilities.hasInternet(): Boolean = hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)

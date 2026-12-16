@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">„Warteschlange immer zufällig wiedergeben“ ist aktiviert. Die nächste Folge wird zufällig ausgewählt.</string>
+    <string name="brink_p12_after_up_next_list">Nach der Warteschlange: die begonnene Liste fortsetzen</string>
+    <string name="brink_p12_after_up_next_show">Nach der Warteschlange: automatisch aus diesem Podcast weiterspielen, falls verfügbar</string>
+    <string name="brink_p12_after_up_next_stops">Nach der Warteschlange: Wiedergabe endet</string>
+    <string name="brink_p12_up_next_settings">Warteschlangeneinstellungen</string>
+    <string name="brink_p12_shuffle_order_once">Reihenfolge einmal mischen</string>
+    <string name="brink_p12_auto_added">Automatisch hinzugefügt</string>
+    <string name="brink_p12_manually_queued">Manuell eingereiht</string>
+    <string name="brink_p12_not_downloaded">Nicht heruntergeladen</string>
+    <string name="brink_p12_playlist_save_limit">Speichere bis zu 1.000 Folgen in einer Playlist.</string>
+    <string name="brink_p12_unliked">„Gefällt mir“ entfernt</string>
+    <string name="brink_p12_manage_playlists">Playlists verwalten</string>
+    <string name="brink_p12_manage_playlists_hint">Tippe auf eine Playlist, um diese Folge hinzuzufügen. Tippe auf eine markierte Playlist, um die Folge daraus zu entfernen.</string>
+    <string name="brink_p12_removed_from_playlist">Aus %1$s entfernt</string>
+    <string name="brink_p12_playlist_no_changes">Keine Änderungen gespeichert. Prüfe, ob die Folge verfügbar ist und die Playlist noch Platz hat.</string>
+    <string name="brink_p12_playlist_play_title">Wie soll diese Playlist abgespielt werden?</string>
+    <string name="brink_p12_playlist_play_body">„Als Nächstes abspielen“ und „Zuletzt abspielen“ fügen nur fehlende Folgen hinzu und behalten deine aktuelle Warteschlange bei. „Ersetzen“ startet die Wiedergabe sofort und entfernt %1$s. Deine vorherige Warteschlange wird im Warteschlangenverlauf gespeichert.</string>
+    <string name="brink_p12_replace_and_play">Warteschlange ersetzen und abspielen</string>
+    <string name="brink_p12_playlist_type">Playlist-Typ</string>
+    <string name="brink_p12_playlist_type_manual">Manuell</string>
+    <string name="brink_p12_playlist_type_smart">Intelligent</string>
+    <string name="brink_p12_smart_rule_guide">Wähle eine Regel, um passende Folgen automatisch hinzuzufügen.</string>
+    <string name="brink_p12_smart_footer">Passende Folgen erscheinen automatisch.</string>
+    <string name="brink_p12_manual_footer">Wähle Folgen selbst über das Menü einer beliebigen Folge aus.</string>
+    <string name="brink_p12_create_smart_playlist">Intelligente Playlist erstellen</string>
+    <string name="brink_p12_filters_daily_limit">Filter und Tageslimit</string>
+    <string name="brink_p12_custom_filters_daily_limit">Eigene Filter und Tageslimit</string>
+    <string name="brink_p12_auto_add_front">Neue Folgen kommen an den Anfang der Warteschlange.</string>
+    <string name="brink_p12_auto_add_end">Neue Folgen kommen ans Ende der Warteschlange.</string>
+    <string name="brink_p12_auto_add_starts_newest">Beim Aktivieren wird mit der neuesten verfügbaren Folge begonnen, danach werden künftige Folgen hinzugefügt.</string>
+    <string name="brink_p12_episode_filters">Folgenfilter</string>
+    <string name="brink_p12_any_length">Beliebige Länge</string>
+    <string name="brink_p12_unknown_length_passes">Folgen mit unbekannter Länge werden von den Längenfiltern nicht ausgeschlossen.</string>
+    <string name="brink_p12_minimum_length">Mindestlänge</string>
+    <string name="brink_p12_maximum_length">Maximale Länge</string>
+    <string name="brink_p12_episode_title">Folgentitel</string>
+    <string name="brink_p12_title_includes">Titel enthält</string>
+    <string name="brink_p12_title_excludes">Titel enthält nicht</string>
+    <string name="brink_p12_any_of_these_words">Eines dieser Wörter</string>
+    <string name="brink_p12_none_of_these_words">Keines dieser Wörter</string>
+    <string name="brink_p12_daily_queue_limit">Tägliches Warteschlangenlimit</string>
+    <string name="brink_p12_daily_limit_footer">Zählt automatische Hinzufügungen aus diesem Podcast auf diesem Gerät. Das Abspielen oder Entfernen einer Folge gibt keinen Platz frei. Wird um Mitternacht zurückgesetzt.</string>
+    <string name="brink_p12_filters_future_only">Änderungen gelten für künftige Folgen. Bereits übersprungene Folgen werden nicht erneut hinzugefügt.</string>
+    <string name="brink_p12_reset_filters">Filter zurücksetzen</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d Min.</item>
+        <item quantity="other">%d Min.</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d pro Tag</item>
+        <item quantity="other">%d pro Tag</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automatisch heruntergeladen</string>
+    <string name="brink_p12_download_settings">Download-Einstellungen</string>
+    <string name="brink_p12_library_search_catalog">Durchsuche den Podcast-Katalog mit denselben Wörtern.</string>
+    <string name="brink_p12_search_all_podcasts">Alle Podcasts durchsuchen</string>
+    <string name="brink_p12_search_your_library">Deine Bibliothek durchsuchen</string>
+    <string name="brink_p12_following_status">Du folgst diesem Podcast. %1$s</string>
+    <string name="brink_p12_alerts_on">Benachrichtigungen für neue Folgen sind an.</string>
+    <string name="brink_p12_alerts_off">Benachrichtigungen für neue Folgen sind aus.</string>
+    <string name="brink_p12_alerts_allow">Erlaube Benachrichtigungen, um über neue Folgen informiert zu werden.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Sleep-Timer auf %d Minute gestellt</item>
+        <item quantity="other">Sleep-Timer auf %d Minuten gestellt</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Sleep-Timer bis zum Ende dieser Folge gestellt</item>
+        <item quantity="other">Sleep-Timer bis zum Ende von %d Folgen gestellt</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Sleep-Timer bis zum Ende dieses Kapitels gestellt</item>
+        <item quantity="other">Sleep-Timer bis zum Ende von %d Kapiteln gestellt</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Sleep-Timer um %d Minute verlängert</item>
+        <item quantity="other">Sleep-Timer um %d Minuten verlängert</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Sleep-Timer aus</string>
+    <string name="brink_p12_now_playing_label">Läuft gerade: %1$s von %2$s</string>
+    <string name="brink_p12_open_full_player">den vollständigen Player öffnen</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Auf Position %1$d von %2$d verschoben</item>
+        <item quantity="other">Auf Position %1$d von %2$d verschoben</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">von YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Max. Folgen in der Warteschlange</string>
+    <string name="brink_podcast_settings_archive_help">„Inaktive archivieren“ misst, wie lange das letzte Abspielen, Herunterladen oder Scannen einer Folge zurückliegt. „Neueste behalten“ archiviert ältere Folgen über diese Anzahl hinaus und behält dabei die aktuelle Folge, die Warteschlange und Lesezeichen.</string>
+    <string name="brink_p12_sleep_set_this_episode">Sleep-Timer bis zum Ende dieser Folge gestellt</string>
+    <string name="brink_p12_sleep_set_this_chapter">Sleep-Timer bis zum Ende dieses Kapitels gestellt</string>
+</resources>

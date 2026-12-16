@@ -17,7 +17,8 @@ class BrinkBookmarkQueryTest {
             val expected = when (sort) {
                 BrinkBookmarkSort.Newest -> bookmarks.indices.reversed().toList()
                 BrinkBookmarkSort.Oldest -> bookmarks.indices.toList()
-                BrinkBookmarkSort.Timestamp -> bookmarks.indices.sortedWith(compareBy<Int> { "Episode ${it % 7}" }
+                BrinkBookmarkSort.Timestamp -> bookmarks.indices.sortedWith(compareBy<Int> { bookmarks[it].positionMs }.thenBy { it })
+                BrinkBookmarkSort.Episode -> bookmarks.indices.sortedWith(compareBy<Int> { bookmarks[it].episodeId }
                     .thenBy { bookmarks[it].positionMs }.thenBy { it })
             }
             assertEquals(sort.name, expected, found)
@@ -35,22 +36,36 @@ class BrinkBookmarkQueryTest {
 
     }
 
-    @Test fun searchFindsExcerptsAndTitlesAndNotesOnlyRemainsIndependent() {
-        val bookmarks = listOf(Bookmark("a", 1, note = "Personal note"), Bookmark("b", 2, excerpt = "A memorable passage"), Bookmark("c", 3))
-        fun find(text: String, notes: Boolean = false) = BrinkBookmarkQueries.index(bookmarks,
-            BrinkBookmarkQuery(text = text, notesOnly = notes), readPreview = { episode(it, title = if (it == "c") "Astronomy" else "Episode") })
+    @Test fun searchFindsExcerptsAndTitlesAndSavedTextFilterIsIndependent() {
+        val bookmarks = listOf(Bookmark("a", 1, note = "Personal note"), Bookmark("b", 2, excerpt = "A memorable passage"), Bookmark("c", 3),
+            Bookmark("d", 4, title = "Café économique"))
+        fun find(text: String, filter: BrinkSavedTextFilter = BrinkSavedTextFilter.All) = BrinkBookmarkQueries.index(bookmarks,
+            BrinkBookmarkQuery(text = text, savedText = filter, sort = BrinkBookmarkSort.Oldest),
+            readPreview = { episode(it, title = if (it == "c") "Astronomy" else "Episode") })
             .map { bookmarks[it].episodeId }
         assertEquals(listOf("b"), find("  MEMORABLE "))
         assertEquals(listOf("c"), find("astronomy"))
-        assertEquals(listOf("a"), find("note", true))
-        assertTrue(find("memorable", true).isEmpty())
+        assertEquals(listOf("a"), find("note", BrinkSavedTextFilter.WithText))
+        assertEquals(listOf("b"), find("memorable", BrinkSavedTextFilter.WithText))
+        assertEquals(listOf("c", "d"), find("", BrinkSavedTextFilter.WithoutText))
+        // Every word, anywhere, accents ignored: "cafe" in the title and "episode" in the episode title.
+        assertEquals(listOf("d"), find("cafe episode"))
+        assertTrue(find("cafe astronomy").isEmpty())
+    }
+
+    @Test fun episodeSortGroupsShowsThenNewestEpisodeFirst() {
+        val bookmarks = listOf(Bookmark("old", 5_000), Bookmark("new", 9_000), Bookmark("other", 1), Bookmark("new", 1_000))
+        val rows = mapOf("old" to episode("old", "b").copy(publishedAt = 10), "new" to episode("new", "b").copy(publishedAt = 20),
+            "other" to episode("other", "a"))
+        val order = BrinkBookmarkQueries.index(bookmarks, BrinkBookmarkQuery(sort = BrinkBookmarkSort.Episode), readPreview = rows::get)
+        assertEquals(listOf(2, 3, 1, 0), order.toList())
     }
 
     @Test fun folderFilteringCombinesWithNotesAndSearchBeforeLoadingPreviews() {
         val bookmarks = listOf(Bookmark("a", 1, "Personal note"), Bookmark("b", 2, "Note"), Bookmark("c", 3))
         var reads = 0
         val index = BrinkBookmarkQueries.index(bookmarks,
-            BrinkBookmarkQuery(text = "note", notesOnly = true, folderId = "ideas"),
+            BrinkBookmarkQuery(text = "note", savedText = BrinkSavedTextFilter.WithText, folderId = "ideas"),
             readPreview = { reads++; episode(it) },
             folderFor = { if (it.episodeId != "b") "ideas" else "other" })
         assertArrayEquals(intArrayOf(0), index)
@@ -63,7 +78,7 @@ class BrinkBookmarkQueryTest {
         val chronological = BrinkBookmarkQueries.index(bookmarks, BrinkBookmarkQuery(), readPreview = { reads++; episode(it) })
         assertEquals(0, reads)
         assertEquals(2001, chronological.size)
-        val query = BrinkBookmarkQuery(sort = BrinkBookmarkSort.Timestamp)
+        val query = BrinkBookmarkQuery(sort = BrinkBookmarkSort.Episode)
         val timestamp = BrinkBookmarkQueries.index(bookmarks, query, readPreview = { reads++; episode(it) })
         assertEquals(1, reads)
         assertEquals(2001, timestamp.size)

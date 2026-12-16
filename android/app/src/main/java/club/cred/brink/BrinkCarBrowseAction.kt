@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
@@ -14,6 +16,9 @@ internal enum class BrinkCarBrowseAction(
 ) {
     Next("club.cred.brink.car.queue_next", BrinkEpisodeCommand.PlayNext, CommandButton.ICON_QUEUE_NEXT, R.string.brink_car_queue_next),
     Last("club.cred.brink.car.queue_last", BrinkEpisodeCommand.PlayLast, CommandButton.ICON_QUEUE_ADD, R.string.brink_car_queue_last),
+    Remove("club.cred.brink.car.queue_remove", BrinkEpisodeCommand.RemoveQueued, CommandButton.ICON_QUEUE_REMOVE,
+        R.string.brink_ui_remove_from_up_next_357fcf),
+    Control("club.cred.brink.car.device", null, CommandButton.ICON_PLAY, R.string.brink_devices_control),
     Download(MediaConstants.CUSTOM_COMMAND_DOWNLOAD, null, CommandButton.ICON_UNDEFINED, R.string.brink_car_download_episode);
 
     fun command(): SessionCommand = SessionCommand(commandId, Bundle.EMPTY)
@@ -25,7 +30,7 @@ internal enum class BrinkCarBrowseAction(
         return CommandButton.Builder(icon)
             .apply { if (this@BrinkCarBrowseAction == Download) setCustomIconResId(resource) }
             // Legacy car browsers load these by drawable name when opening an item's action menu.
-            .setIconUri(Uri.parse("android.resource://${context.packageName}/drawable/$iconName"))
+            .setIconUri("android.resource://${context.packageName}/drawable/$iconName".toUri())
             .setDisplayName(context.getString(label))
             .setSessionCommand(command())
             .build()
@@ -33,12 +38,19 @@ internal enum class BrinkCarBrowseAction(
 
     companion object {
         private val queueIds = listOf(Next.commandId, Last.commandId)
-        private val allIds = entries.map { it.commandId }
+        private val allIds = queueIds + Download.commandId
 
         fun supportsDownload(episode: Episode): Boolean = BrinkPublisherVideo.canDownload(episode) &&
-            android.net.Uri.parse(episode.audio).let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }
+            episode.audio.toUri().let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }
 
-        fun commands(episode: Episode): List<String> = if (supportsDownload(episode)) allIds else queueIds
+        fun commands(episode: Episode, queued: Boolean = false): List<String> {
+            if (!queued) return if (supportsDownload(episode)) allIds else queueIds
+            return buildList {
+                add(Remove.commandId)
+                add(Next.commandId)
+                if (supportsDownload(episode)) add(Download.commandId)
+            }
+        }
 
         fun episodeId(args: Bundle): String? {
             val mediaId = args.getString(MediaConstants.EXTRA_KEY_MEDIA_ID) ?: return null

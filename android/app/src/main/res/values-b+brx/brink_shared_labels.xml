@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">गोदान एपिसोडनि एलार्टफोर</string>
+    <string name="brink_p15_au_alerts">गोदान एपिसोडनि एलार्टफोर</string>
+    <string name="brink_p15_au_links_title">एपिसडनि सीमा आरो लिंकफोर</string>
+    <string name="brink_p15_au_bedtime_not_now">दा नङा</string>
+    <string name="brink_p15_au_folder_restore">फिन गायस \' न</string>
+    <string name="brink_p15_ex_walk_1_title">आव हामलायहै Brink</string>
+    <string name="brink_p15_ex_walk_3_title">खोन्दोफोर</string>
+    <string name="brink_p15_ex_walk_next">उननि</string>
+    <string name="brink_p15_ex_walk_done">खोनानो जागायो</string>
+    <string name="brink_p15_ex_walk_skip">बाद हो</string>
+    <string name="brink_p15_ex_walk_page">बिखं %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">एपिसोडनि गुवारै फोरमायथि</string>
+    <string name="brink_p15_ex_tap_play">दाम</string>
+    <string name="brink_p15_ex_tap_download">डाउनल \' ड खालाम</string>
+    <string name="brink_p15_ex_compact">फिसा एपिसड कार्डफोर</string>
+    <string name="brink_p15_ex_preview">आगु नायसंनाय</string>
+    <string name="brink_p15_ex_whats_new_unread">गोदान</string>
+    <string name="brink_p15_ex_topic_home">गाहाय बिखं</string>
+    <string name="brink_p15_ex_topic_up_next">उननि</string>
+    <string name="brink_p15_ex_topic_library">बिजाब बुथुमसालि</string>
+    <string name="brink_p15_ex_topic_search">नागिर</string>
+    <string name="brink_p15_ex_search_settings">सेटिंस</string>
+    <string name="brink_p15_un_expanded">गुवारनाय</string>
+    <string name="brink_p15_un_collapsed">फोखोमनाय</string>
+    <string name="brink_p15_un_like">मोजां मोन</string>
+    <string name="brink_settings_reminders">गोसोखांहोग्रा खोनानाय</string>
+</resources>

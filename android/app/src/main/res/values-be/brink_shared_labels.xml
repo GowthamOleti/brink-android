@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Абвесткі аб новых серыях</string>
+    <string name="brink_p15_au_alerts">Абвесткі аб новых серыях</string>
+    <string name="brink_p15_au_links_title">Ліміты эпізодаў і спасылкі</string>
+    <string name="brink_p15_au_bedtime_not_now">Не цяпер</string>
+    <string name="brink_p15_au_folder_restore">Аднавіць</string>
+    <string name="brink_p15_ex_walk_1_title">Сардэчна запрашаем у Brink</string>
+    <string name="brink_p15_ex_walk_3_title">раздзелы</string>
+    <string name="brink_p15_ex_walk_next">Далей</string>
+    <string name="brink_p15_ex_walk_done">Пачні слухаць</string>
+    <string name="brink_p15_ex_walk_skip">Прапусціць</string>
+    <string name="brink_p15_ex_walk_page">Старонка %1$d з %2$d</string>
+    <string name="brink_p15_ex_tap_details">Дэталі эпізоду</string>
+    <string name="brink_p15_ex_tap_play">Прайграць</string>
+    <string name="brink_p15_ex_tap_download">Спампаваць</string>
+    <string name="brink_p15_ex_compact">Кампактныя карткі эпізодаў</string>
+    <string name="brink_p15_ex_preview">Папярэдні прагляд</string>
+    <string name="brink_p15_ex_whats_new_unread">Новы</string>
+    <string name="brink_p15_ex_topic_home">Галоўная</string>
+    <string name="brink_p15_ex_topic_up_next">Далей</string>
+    <string name="brink_p15_ex_topic_library">Бібліятэка</string>
+    <string name="brink_p15_ex_topic_search">Пошук</string>
+    <string name="brink_p15_ex_search_settings">Налады</string>
+    <string name="brink_p15_un_expanded">Разгорнута</string>
+    <string name="brink_p15_un_collapsed">Згорнута</string>
+    <string name="brink_p15_un_like">Падабаецца</string>
+    <string name="brink_settings_reminders">Напаміны праслухоўвання</string>
+</resources>

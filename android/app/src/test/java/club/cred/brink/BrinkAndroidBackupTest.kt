@@ -53,7 +53,8 @@ class BrinkAndroidBackupTest {
     @Test fun bookmarkFoldersRoundTripAndLegacyBackupsLeaveBookmarksUnfiled() = runBlocking(Dispatchers.IO) {
         BrinkCatalogStore.save(context, listOf(Show("show", "Show", "Publisher", "", "", 0,
             listOf(episode("episode")), "https://example.org/feed")))
-        val bookmark = Bookmark("episode", 5000, "Saved")
+        // Adding stamps a creation time when none is set, so the fixture carries one to compare whole rows.
+        val bookmark = Bookmark("episode", 5000, "Saved", createdAt = 1_700_000_000_000)
         BrinkBookmarksStore(context).add(bookmark)
         val folders = BrinkBookmarkFolderStore(context)
         val folder = folders.create("Ideas")

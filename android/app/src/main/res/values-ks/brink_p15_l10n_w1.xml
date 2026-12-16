@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">شروعات</string>
+    <string name="brink_p15_open_brink_to">Brink کھولنہٕ وِزِ ہٲوِو</string>
+    <string name="brink_p15_open_brink_to_help">ژٲرِو گۄڈنیُک صفحہ یُس Brink کھولنہٕ وِزِ ہاونہٕ یِیہِ۔</string>
+    <string name="brink_p15_page_inbox">ان باکس</string>
+    <string name="brink_p15_page_library">لائبریری</string>
+    <string name="brink_p15_page_search">تلاش</string>
+    <string name="brink_p15_inbox_search">نٔوۍ قسطہٕ تلاش کٔرِو</string>
+    <string name="brink_p15_inbox_no_matches">کانہہ میل نہٕ</string>
+    <string name="brink_p15_inbox_no_matches_body">بیٛاکھ عنوان، شو یا قسطہِ ہنٛدِ تفصیلہِ منٛزٕ کانہہ جملہ آزماوِو۔</string>
+    <string name="brink_p15_inbox_caught_up">سورُے وُچھمُت</string>
+    <string name="brink_p15_inbox_caught_up_body">یِمہٕ قسطہٕ توٚہۍ قطارس منٛز تھاوِو، ختم کٔرِو یا آرکائیو کٔرِو، تِم چھےٚ ان باکسہٕ منٛزٕ نیران۔ تِم وُچھِو اپ نیکسٹ، سننہ ہند ریکارڈ یا آرکائیو منٛز۔</string>
+    <string name="brink_p15_inbox_check_new">نٔوۍ قسطہٕ وُچھِو</string>
+    <string name="brink_p15_inbox_heading_tip">کُنہِ عنوانس پؠٹھ دبٲوِو تہٕ تٔمۍ سٕندۍ قسطہٕ بنٛد یا کھولِو۔</string>
+    <string name="brink_p15_pill_show_first">گۄڈٕ تھٲوِو</string>
+    <string name="brink_p15_pill_open_here">ان باکس یَتھ فلٹرس سٟتؠ شروٗع کٔرِو</string>
+    <string name="brink_p15_pill_hide">فلٹر ژھپٲوِو</string>
+    <string name="brink_p15_group_collapsed">بنٛد</string>
+    <string name="brink_p15_group_expanded">کھولمُت</string>
+    <string name="brink_p15_group_by_genre">صنفہِ مُطابق</string>
+    <string name="brink_p15_group_other">بیٛاکھ</string>
+    <string name="brink_p15_episodes_per_show">پرٛتھ شوہ کۍ قسطہٕ</string>
+    <string name="brink_p15_home_layout">ہوم لےآؤٹ</string>
+    <string name="brink_p15_home_standard">معیاری</string>
+    <string name="brink_p15_home_simple">سادہ</string>
+    <string name="brink_p15_home_standard_help">کیروسل تہٕ پننیٚن ژارمتیٚن ہوم حصن سۭتۍ کٔرِو شروع۔</string>
+    <string name="brink_p15_home_simple_help">سننہ جاری رکھو تہٕ پننِس ان باکسس سۭتۍ کٔرِو شروع۔</string>
+    <string name="brink_p15_home_simple_inbox_help">سیٚدٕے پننِس ان باکسس پؠٹھ کھولِو۔</string>
+    <string name="brink_p15_expected_card">متوقع ریلیز</string>
+    <string name="brink_p15_expected_card_help">یہ کارڈ چھُ ہاوان کَمَن شوَن ہنٛدۍ قسطہٕ اَز یِنۍ چھےٚ۔ پوٗرٕ شیڈول چھُ ان باکسٕچ مینیو منٛز روزان۔</string>
+    <string name="brink_p15_carousel_source">کیروسلس منٛز ہٲوِو</string>
+    <string name="brink_p15_carousel_cards">کارڈ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d کارڈ</item>
+        <item quantity="other">%d کارڈ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">نٔوۍ قسطہٕ</string>
+    <string name="brink_p15_carousel_starred">تُہنٛدیٚن پسندیدہ شوَن منٛزٕ</string>
+    <string name="brink_p15_carousel_new_help">تِمن شوَن ہُنٛد سورُے نوٚو یِمن توٚہۍ پیروی چھِو کران۔</string>
+    <string name="brink_p15_carousel_up_next_help">توٚہۍ قطارس منٛز تھٲوِمٕتۍ قسطہٕ، پلے کرنہٕ کِس ترتیبس منٛز۔</string>
+    <string name="brink_p15_carousel_starred_help">تِمن شوَن ہٕنٛدۍ نٔوۍ قسطہٕ یِم توٚہۍ سارِوٕے کھوتہٕ زیادٕ بوزان چھِو۔</string>
+    <string name="brink_p15_carousel_empty_new">وۄنۍ کینہہ نوٚو نہٕ</string>
+    <string name="brink_p15_carousel_empty_new_body">کُنہِ شوہ سٕنز پیروی کٔرِو، تٔمۍ سٕندۍ نٔوۍ قسطہٕ یِن یتہِ پلے کرنہٕ خٲطرٕ تیار۔</string>
+    <string name="brink_p15_carousel_empty_up_next">قطارس منٛز وۄنۍ کینہہ نہٕ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">کانہہ قسط پننِس قطارس منٛز شامل کٔرِو، سۄ یِیہِ یتہِ ہاونہٕ۔</string>
+    <string name="brink_p15_carousel_empty_starred">وۄنۍ کانہہ پسندیدہ نہٕ</string>
+    <string name="brink_p15_carousel_empty_starred_body">کُنہِ شوس کینژھاہ کالس بوزِو، پتہٕ یِن تٔمۍ سٕندۍ نٔوۍ قسطہٕ یتھ کیروسلس منٛز گۄڈٕ۔</string>
+    <string name="brink_p15_carousel_show_new">نٔوۍ قسطہٕ ہٲوِو</string>
+    <string name="brink_p15_auto_added_up_next">اپ نیکسٹس منٛز پانہٕ شامل کۆرمُت</string>
+    <string name="brink_p15_releases_stale">ریلیزن ہٕنٛز معلومات ہیٚکہِ پرٲنۍ آسِتھ</string>
+    <string name="brink_p15_releases_stale_body">آخری اپڈیٹ %1$s۔</string>
+    <string name="brink_p15_swipe_left_edge">کھوٚوُر کُن پوٗرٕ سوائپ</string>
+    <string name="brink_p15_show_limits">شو حد</string>
+    <string name="brink_p15_show_limits_help">کُنہِ شوس دِیِو روزانہ قسطن ہٕنٛز پنٕنۍ تعداد۔</string>
+    <string name="brink_p15_search_followed_shows">پیروی کرنہٕ آمتۍ شو تلاش کٔرِو</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d شوس چھےٚ پنٕنۍ حد</item>
+        <item quantity="other">%d شوَن چھےٚ پنٕنۍ حد</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">پوٗرٕ سوائپ چھُ سارِوٕے کھوتہٕ نیٚبرِم کٲم کران۔ دٔچھِن کُن سوائپ کرنہٕ سۭتۍ چھےٚ قسط قطارس منٛز گژھان؛ کھوٚوُر کُن سوائپ کرنہٕ سۭتۍ چھےٚ سۄ آرکائیو گژھان یا سُنمُت نشان گژھان۔</string>
+    <string name="brink_p15_your_schedule">تُہنٛد شیڈول</string>
+    <string name="brink_p15_good_morning">صُبحٕ بخیر</string>
+    <string name="brink_p15_good_afternoon">دۄپہر بخیر</string>
+    <string name="brink_p15_good_evening">شام بخیر</string>
+    <string name="brink_p15_tomorrow">پگاہ</string>
+    <string name="brink_p15_next_hour">یِنہٕ وٲلِس گٲنٹس</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">یِنہٕ وٲلِس %d گٲنٹس</item>
+        <item quantity="other">یِنہٕ وٲلیٚن %d گٲنٹن</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">اَز چھےٚ تُہنٛز %1$d قسط ریلیز گژھان — %2$d چھےٚ آمٕژ تہٕ %3$d چھےٚ %4$s منٛز متوقع۔</item>
+        <item quantity="other">اَز چھےٚ تُہنٛدۍ %1$d قسطہٕ ریلیز گژھان — %2$d چھےٚ آمٕژٕ تہٕ %3$d چھےٚ %4$s منٛز متوقع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">اَز چھےٚ تُہنٛز %1$d قسط ریلیز گژھان — %2$d چھےٚ آمٕژ تہٕ %3$d چھےٚ وۄنۍ متوقع۔</item>
+        <item quantity="other">اَز چھےٚ تُہنٛدۍ %1$d قسطہٕ ریلیز گژھان — %2$d چھےٚ آمٕژٕ تہٕ %3$d چھےٚ وۄنۍ متوقع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">اَز چھےٚ تُہنٛز %1$d قسط متوقع — وۄنۍ چھےٚ نہٕ آمٕژ، %2$s منٛز متوقع۔</item>
+        <item quantity="other">اَز چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع — وۄنۍ چھےٚ نہٕ کانہہ آمٕژ، سارے %2$s منٛز متوقع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">اَز چھےٚ تُہنٛز %1$d قسط متوقع — وۄنۍ چھےٚ نہٕ آمٕژ۔</item>
+        <item quantity="other">اَز چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع — وۄنۍ چھےٚ نہٕ کانہہ آمٕژ۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">اَزٕچ تُہنٛز متوقع %1$d قسط چھےٚ آمٕژ۔</item>
+        <item quantity="other">اَزٕچ سارے %1$d متوقع قسطہٕ چھےٚ آمٕژٕ۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">پگاہ چھےٚ تُہنٛز %1$d قسط تقریباً %2$s متوقع۔</item>
+        <item quantity="other">پگاہ چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع، تقریباً %2$s پؠٹھٕ۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">پگاہ چھےٚ تُہنٛز %1$d قسط متوقع۔</item>
+        <item quantity="other">پگاہ چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s چھےٚ تُہنٛز %1$d قسط تقریباً %3$s متوقع۔</item>
+        <item quantity="other">%2$s چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع، تقریباً %3$s پؠٹھٕ۔</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s چھےٚ تُہنٛز %1$d قسط متوقع۔</item>
+        <item quantity="other">%2$s چھےٚ تُہنٛدۍ %1$d قسطہٕ متوقع۔</item>
+    </plurals>
+    <string name="brink_p15_now">وۄنۍ · %1$s</string>
+    <string name="brink_p15_delayed">دیر</string>
+    <string name="brink_p15_new_daily">پرٛتھ دۄہ نٔوۍ قسطہٕ</string>
+    <string name="brink_p15_usually_drops">عام طور %1$s یِوان</string>
+    <string name="brink_p15_surprise_drop">اچانک ریلیز</string>
+    <string name="brink_p15_back_after">%1$s پتہٕ واپس</string>
+    <string name="brink_p15_span_pair">%1$s تہٕ %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d دۄہ</item>
+        <item quantity="other">%d دۄہ</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d رٮ۪تھ</item>
+        <item quantity="other">%d رٮ۪تھ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ؤری</item>
+        <item quantity="other">%d ؤری</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">کینہہ متوقع نہٕ</string>
+    <string name="brink_p15_nothing_expected_on">تُہنٛد کانہہ تہِ پیروی کرنہٕ آمُت شو چھُ نہٕ عام طور %1$s یِوان۔</string>
+    <string name="brink_p15_cadence_daily">روزانہ</string>
+    <string name="brink_p15_cadence_every">پرٛتھ %1$s</string>
+    <string name="brink_p15_cadence_weekly">ہفتہ وار</string>
+    <string name="brink_p15_cadence_biweekly">پرٛتھ زٕ ہفتہٕ</string>
+    <string name="brink_p15_cadence_monthly">ماہانہ</string>
+    <string name="brink_p15_cadence_occasional">کُنہِ کُنہِ وِزِ</string>
+    <string name="brink_p15_mark_as_played">سُنمُت نشان کٔرِو</string>
+    <string name="brink_p15_mark_at_the_end">آخرس پؠٹھ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d مِنٹ باقی</item>
+        <item quantity="other">%d مِنٹ باقی</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d مِنٹ باقی روزنس پؠٹھ مٲنِو مکمل، تاکہ آؤٹرو سۭتۍ قسط نامکمل نہٕ روزِ۔ روکُن چھُ نہٕ زانٛہہ گنزرنہٕ یِوان۔ 10 مِنٹو کھوتہٕ لۄکٹین قسطن منٛز چھُ 90%% بوزُن کٲفی۔</item>
+        <item quantity="other">%d مِنٹ باقی روزنس پؠٹھ مٲنِو مکمل، تاکہ آؤٹرو سۭتۍ قسط نامکمل نہٕ روزِ۔ روکُن چھُ نہٕ زانٛہہ گنزرنہٕ یِوان۔ 10 مِنٹو کھوتہٕ لۄکٹین قسطن منٛز چھُ 90%% بوزُن کٲفی۔</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">صرف بِلکُل آخرس پؠٹھ مٲنِو مکمل۔</string>
+    <string name="brink_p15_rewind_on_resume">دوبارٕ شروع کرنس پؠٹھ پتھ کُن</string>
+    <string name="brink_p15_rewind_on_resume_help">دور روزنہٕ پتہٕ بوزِو تھوڑ آڈیو دوبارٕ، تاکہ توٚہۍ پؠٹھ سیاق یِیہِ یاد۔</string>
+    <string name="brink_p15_rewind_amounts_footer">کوٗتاہ دوبارٕ چلہِ، یہ چھُ تتھ پؠٹھ منحصر زِ توٚہۍ کوٗتاہ کالس روٗکُو۔</string>
+    <string name="brink_p15_rewind_right_away">فوراً</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 مِنٹ پتہٕ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 گٲنٹو کھوتہٕ زیادٕ</string>
+    <string name="brink_p15_rewind_none">کانہہ نہٕ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d سیکنڈ</item>
+        <item quantity="other">%d سیکنڈ</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d مِنٹ</item>
+        <item quantity="other">%d مِنٹ</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink منٛز نٔو قسط شروع کرنس پؠٹھ ہٲوِو پوٗرٕ پلیئر۔</string>
+    <string name="brink_p15_bookmarks">بک مارک</string>
+    <string name="brink_p15_one_tap_bookmark">اکہِ ٹیپہٕ سۭتۍ بک مارک</string>
+    <string name="brink_p15_one_tap_bookmark_help">پلیئرس منٛز بک مارکس پؠٹھ دباونہٕ سۭتۍ کٔرِو بک مارک فوراً محفوظ۔ نوٹ شامل کرنہٕ خٲطرٕ بٹنس دبٲوِتھ تھٲوِو۔</string>
+    <string name="brink_p15_bookmark_chime">بک مارکٕچ آواز</string>
+    <string name="brink_p15_bookmark_chime_help">ییلہِ تہِ بک مارک محفوظ گژھِ، بوزٲوِو اکھ لۄکٹ آواز۔</string>
+    <string name="brink_p15_bookmark_saved">بک مارک محفوظ</string>
+    <string name="brink_p15_bookmark_with_note">نوٹس سۭتۍ بک مارک شامل کٔرِو</string>
+    <string name="brink_p15_download_upcoming">یِنہٕ وٲلۍ قسطہٕ ڈاؤن لوڈ کٔرِو</string>
+    <string name="brink_p15_no_upcoming_downloads">کانہہ یِنہٕ وٲلۍ قسط ڈاؤن لوڈ کرنٕچ ضرورت چھےٚ نہٕ۔</string>
+    <string name="brink_p15_mark_up_next_played">اپ نیکسٹ سُنمُت نشان کٔرِو</string>
+    <string name="brink_p15_mark_up_next_played_title">اپ نیکسٹ سُنمُت نشان کٔرِو؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d انتظار کران قسط گژھِ سُنمُت نشان تہٕ نیرِ اپ نیکسٹ منٛزٕ۔ توٚہۍ ہیٚکِو اپ نیکسٹ تٲریخ منٛزٕ ترتیب واپس اَنِتھ۔</item>
+        <item quantity="other">%d انتظار کران قسطہٕ گژھن سُنمُت نشان تہٕ نیرن اپ نیکسٹ منٛزٕ۔ توٚہۍ ہیٚکِو اپ نیکسٹ تٲریخ منٛزٕ ترتیب واپس اَنِتھ۔</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">سارے سُنمُت نشان کٔرِو</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s رفتارس پؠٹھ</string>
+    <string name="brink_p15_history_search">قسطہٕ تہٕ شو تلاش کٔرِو</string>
+    <string name="brink_p15_history_all">سارے</string>
+    <string name="brink_p15_history_in_progress">جاری</string>
+    <string name="brink_p15_history_played">سُنمُت</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ترتیب</string>
+    <string name="brink_p15_history_sort_recent">نٔوۍ گۄڈٕ</string>
+    <string name="brink_p15_history_sort_oldest">پرٲنۍ گۄڈٕ</string>
+    <string name="brink_p15_history_sort_show">شوہ ناو</string>
+    <string name="brink_p15_history_sort_length">قسطہِ ہُنٛد طول</string>
+    <string name="brink_p15_history_this_week">یتھ ہفتس منٛز برونٛہہ</string>
+    <string name="brink_p15_history_this_month">یتھ رٮ۪تس</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% بوزمُت</string>
+    <string name="brink_p15_history_none_in_progress">کانہہ قسط جاری نہٕ</string>
+    <string name="brink_p15_history_none_played">کانہہ سُنمٕژ قسط نہٕ</string>
+    <string name="brink_p15_history_show_all">سارے ہٲوِو</string>
+    <string name="brink_p15_history_remove_selected">تٲریخ منٛزٕ ہٹٲوِو</string>
+    <string name="brink_p15_history_remove_detail">محفوظ جاے، سُنمتیٚن ہٕنٛدۍ نشان تہٕ سننہ کۍ اعداد و شمار روزن۔</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قسط تٲریخ منٛزٕ ہٹٲوِو؟</item>
+        <item quantity="other">%d قسطہٕ تٲریخ منٛزٕ ہٹٲوِو؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d قسط ہٹٲوِو</item>
+        <item quantity="other">%d قسطہٕ ہٹٲوِو</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">حالیہ سرگرمی</string>
+    <string name="brink_p15_stats_share">اعداد و شمار شیئر کٔرِو</string>
+    <string name="brink_p15_privacy_permissions">Android ترتیبات منٛز Brink اجازتہٕ</string>
+    <string name="brink_p15_privacy_permissions_detail">اطلاعات، سٹوریج تہٕ بیٛاکھ رسائی</string>
+    <string name="brink_p15_privacy_how_title">Brink کِتھہٕ پٲٹھۍ چھُ ڈیٹا سنبھالان</string>
+    <string name="brink_p15_privacy_no_tracking">بیٚین ایپن منٛز کانہہ ٹریکنگ نہٕ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink چھُ نہٕ توٚہۍ بیٚین کمپنین ہٕنٛدیٚن ایپن یا ویب سائٹن پؠٹھ ٹریک کران۔</string>
+</resources>

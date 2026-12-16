@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s の保存済みカタログにある再生済みエピソードをすべてアーカイブします。オフラインコピーと保留中のキュー項目は削除されます。現在のエピソード、お気に入り、ブックマーク、再生履歴は残ります。</string>
     <string name="brink_ui_archive_selected_d70bea">選択項目をアーカイブ</string>
     <string name="brink_ui_archived_eddc81">アーカイブ済み</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">上限に達した場合、「次に再生」は同じ更新分の「あとで再生」のエピソードを置き換えることがあります。すでに「次に再生」にあるエピソードはそのまま残ります。</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">上限に達すると、同じ更新で「最後に再生」として追加されたエピソードを「次に再生」で置き換えることがあります。すでに次に再生にあるエピソードはキューに残ります。</string>
     <string name="brink_ui_audio_and_video_0b7345">音声と動画</string>
     <string name="brink_ui_audio_only_bdba76">音声のみ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">自動ダウンロードは「設定 → ダウンロード」でオフになっています。使うにはオンにしてください。</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">ライブラリの読み込み中または復元中は、自動キューの設定を利用できません。</string>
     <string name="brink_ui_available_offline_3e5798">オフラインで利用可能</string>
-    <string name="brink_ui_best_day_16161d">ベストデー %1$s</string>
     <string name="brink_ui_black_b406fb">ブラック</string>
     <string name="brink_ui_bookmark_441da1">ブックマーク</string>
     <string name="brink_ui_bookmark_current_position_1a8553">現在位置をブックマーク</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">カルチャー＆アート</string>
     <string name="brink_ui_current_folder_5aeab2">現在のフォルダ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">再生速度を切り替え</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">過去30日間の日別視聴時間</string>
     <string name="brink_ui_dark_ae1ef0">ダーク</string>
     <string name="brink_ui_date_followed_462d1d">フォロー日</string>
     <string name="brink_ui_days_listened_817604">聴いた日数</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">非表示の番組</string>
     <string name="brink_ui_hide_transcript_53025e">文字起こしを隠す</string>
     <string name="brink_ui_ideas_interviews_6a9add">アイデア＆インタビュー</string>
-    <string name="brink_ui_in_total_9fdc22">合計 %1$s</string>
     <string name="brink_ui_in_up_next_102205">次に再生に追加済み</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">次に再生に追加済み。次に再生から削除</string>
-    <string name="brink_ui_inactive_episodes_010081">非アクティブなエピソード</string>
     <string name="brink_ui_inbox_options_2cfaa5">受信ボックスのオプション</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">フォロー中のすべての番組を含む</string>
     <string name="brink_ui_intro_and_outro_32444e">イントロとアウトロ</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">再生が停止しました · 再生をタップして再試行</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">再生済みのエピソードは「完了」にあります。</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">再生済みのエピソードは「完了」、アーカイブ済みのものは「アーカイブ済み」にあります。</string>
-    <string name="brink_ui_played_episodes_fcf595">再生済みのエピソード</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">プレーヤーとミニプレーヤー</string>
     <string name="brink_ui_playing_298c39">再生中</string>
     <string name="brink_ui_playing_now_885700">再生中</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">チャプター1より前 · %1$d チャプター</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d 日聴取 · ベストデー %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">%1$d 件のダウンロードを削除 · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">%2$s の未再生の最新エピソード %1$d 件をオフライン用に保存します。ダウンロードはモバイルデータの設定に従います。</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">最初の %1$d 件を選択</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">%2$d 件中、最初の %1$d 件のエピソードを表示しています。</item>

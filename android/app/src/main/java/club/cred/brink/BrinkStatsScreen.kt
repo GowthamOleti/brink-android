@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.core.graphics.createBitmap
+
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
@@ -88,6 +90,8 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
     var recap by rememberSaveable { mutableStateOf(false) }
     var thisYear by rememberSaveable { mutableStateOf(true) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
+    var yearInReview by rememberSaveable { mutableStateOf<Int?>(null) }
+    yearInReview?.let { year -> BrinkYearInReviewStory(year, state, model) { yearInReview = null } }
     // The last stats seed the next visit and stay up while they are recalculated (a reset clears them first).
     val statsMemory = BrinkPageMemory.key("stats")
     val result by produceState(BrinkPageMemory.get<Result<BrinkListeningStats>>(statsMemory), refresh, state.restoring) {
@@ -150,6 +154,10 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
                 val view = insights ?: return@LazyColumn
                 // Order: the total, when you listened, what, which shows, then the rhythm of it.
                 item(key = "stats-hero") { BrinkStatsHeroCard(view, stats.since.takeUnless { thisYear }) }
+                if (view.hasListening) item(key = "stats-recent") {
+                    val week = remember(stats, thisYear, year) { BrinkListeningInsights.recentActivity(stats, LocalDate.now(), year.takeIf { thisYear }) }
+                    BrinkStatsRecentActivityCard(week)
+                }
                 if (view.hasListening) item(key = "stats-heatmap") { BrinkStatsHeatmapCard(stats, view) }
                 if (view.genres.isNotEmpty()) item(key = "stats-genres") { BrinkStatsGenresCard(view.genres) }
                 val topShows = if (thisYear) yearly.topShows else view.shows.take(5)
@@ -161,15 +169,20 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
                 if (!thisYear) item(key = "stats-saved") { BrinkStatsTimeSavedCard(stats) }
                 view.persona?.let { persona -> item(key = "stats-pattern") { BrinkStatsPatternCard(persona, titles) } }
                 item(key = "stats-actions") {
-                    val (container, ink) = brinkPastelPair(3)
-                    val feedback = LocalBrinkFeedback.current
-                    FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); recap = true }, shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = container, contentColor = ink)) {
-                        Icon(BrinkSymbols.AutoAwesome, null)
-                        Spacer(Modifier.width(BrinkSpacing.space100))
-                        Text(brinkUiLabel("Your year"), style = MaterialTheme.typography.titleSmallEmphasized)
+                    // iPhone "Share stats": the share card is this year's recap (time listened and top shows).
+                    val unknownTitle = stringResource(R.string.brink_ui2_stats_a_podcast)
+                    // iPhone: "Your year" opens the Year in Review story once a year has one (January still
+                    // offers last year's); before that it keeps the plain recap page.
+                    val storyYear = remember(stats) {
+                        BrinkYearInReviewBuilder.featuredYear(LocalDate.now()) { BrinkYearInReviewBuilder.countedMs(stats, it) }
                     }
+                    BrinkStatsActions(
+                        BrinkStatsAction(stringResource(R.string.brink_ui_your_year_b1a186), BrinkSymbols.AutoAwesome) {
+                            if (storyYear != null) yearInReview = storyYear else recap = true
+                        },
+                        BrinkStatsAction(stringResource(R.string.brink_p15_stats_share), BrinkSymbols.Share, enabled = yearly.listenedMs > 0) {
+                            model.shareRecap(yearly, yearly.topShows.map { titles[it.first] ?: unknownTitle })
+                        })
                 }
                 item(key = "stats-recording") {
                     BrinkSettingsSection(stringResource(R.string.brink_ui_recording_80e8dd), bottomSpacing = 0.dp) {
@@ -325,7 +338,7 @@ private fun BrinkRecap(recap: BrinkListeningStatsPolicy.Recap, titles: Map<Strin
 internal object BrinkRecapCard {
     fun render(context: android.content.Context, recap: BrinkListeningStatsPolicy.Recap, topTitles: List<String>): Bitmap {
         val resources = context.resources
-        val bitmap = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(1080, 1920)
         val canvas = android.graphics.Canvas(bitmap); canvas.drawColor(android.graphics.Color.BLACK)
         val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
         val grey = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB8B8B8.toInt() }

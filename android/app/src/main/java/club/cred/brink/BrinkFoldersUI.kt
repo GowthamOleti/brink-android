@@ -19,13 +19,9 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,8 +35,6 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.text.Normalizer
@@ -124,11 +118,11 @@ private fun BrinkFolderTile(
         onOpen = open,
         modifier = modifier,
         actions = if (!canShare && !folder.canEdit) null else ({ dismiss ->
-            if (folder.canEdit) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
+            if (folder.canEdit) BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
                 leadingIcon = { Icon(BrinkSymbols.Edit, null) }, onClick = { dismiss(); edit() })
-            if (canShare) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
+            if (canShare) BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
                 enabled = !sharing, leadingIcon = { Icon(BrinkSymbols.Share, null) }, onClick = { dismiss(); share() })
-            if (folder.canDelete && requestDelete != null) DropdownMenuItem(
+            if (folder.canDelete && requestDelete != null) BrinkMoreItem(
                 text = { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) },
                 leadingIcon = { Icon(BrinkSymbols.Delete, null) },
                 onClick = { dismiss(); requestDelete() },
@@ -227,7 +221,7 @@ internal fun BrinkFolderTile(
             Text(subtitle, color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (actions != null) DropdownMenu(menu, onDismissRequest = { menu = false }) {
+        if (actions != null) BrinkMoreMenu(menu, onDismissRequest = { menu = false }) {
             actions { menu = false }
         }
     }
@@ -245,39 +239,6 @@ private fun Modifier.frostedFolderSleeve(stack: HazeState, shape: Shape, tint: C
 
 /** The shared folder palette. A cleared selection restores the artwork-derived tint. */
 @Composable
-internal fun BrinkFolderColorPicker(selected: Int?, onSelect: (Int?) -> Unit) {
-    val feedback = LocalBrinkFeedback.current
-    FlowRow(
-        modifier = Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
-        verticalArrangement = Arrangement.Center,
-    ) {
-        FilterChip(
-            selected = selected == null,
-            onClick = { feedback(BrinkHaptic.Selection); onSelect(null) },
-            label = { Text(stringResource(R.string.brink_ui_none_dc937b)) },
-            shapes = FilterChipDefaults.shapes(),
-        )
-        BrinkFolderColors.palette.forEachIndexed { index, value ->
-            val swatch = Color(value)
-            Box(
-                Modifier.size(48.dp).clip(MaterialTheme.shapes.medium)
-                    .selectable(selected == index, onClick = {
-                        feedback(BrinkHaptic.Selection)
-                        onSelect(index)
-                    }, role = Role.RadioButton)
-                    .semantics { contentDescription = BrinkFolderColors.names[index] },
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.size(30.dp).background(swatch, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
-                    if (selected == index) Icon(BrinkSymbols.Check, null, Modifier.size(18.dp), tint = BrinkArtworkTones.ink(swatch))
-                }
-            }
-        }
-    }
-}
-
-@Composable
 internal fun BrinkFolderEditor(
     folder: BrinkLibraryFolder?,
     shows: List<Show>,
@@ -290,7 +251,7 @@ internal fun BrinkFolderEditor(
     // to see or uncheck, and rejoined the folder if followed again.
     var selected by rememberSaveable(folder?.key) {
         val listed = shows.mapTo(HashSet()) { it.id }
-        mutableStateOf(ArrayList((folder?.saved?.showIds ?: folder?.shows?.map { it.id }.orEmpty()).filter { it in listed }))
+        mutableStateOf<List<String>>(ArrayList((folder?.saved?.showIds ?: folder?.shows?.map { it.id }.orEmpty()).filter { it in listed }))
     }
     var color by rememberSaveable(folder?.key) { mutableStateOf(folder?.color) }
     var query by rememberSaveable(folder?.key) { mutableStateOf("") }
@@ -303,70 +264,56 @@ internal fun BrinkFolderEditor(
     val feedback = LocalBrinkFeedback.current
     val isNew = folder?.saved == null
     val sheetTitle = stringResource(if (isNew) R.string.brink_ui_new_folder_cf28f4 else R.string.brink_library_edit_folder)
-    val cancelText = stringResource(R.string.brink_ui_cancel_19766e)
     val saveText = stringResource(if (isNew) R.string.brink_library_create_folder else R.string.brink_ui_save_1509f5)
-    BrinkSheet(onDismiss) { dismiss ->
-        BrinkSheetHeader(sheetTitle, dismiss)
-        Column(Modifier.fillMaxWidth().fillMaxHeight(.88f).imePadding().padding(horizontal = BrinkSpacing.space300).padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space200)) {
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-                contentPadding = PaddingValues(bottom = BrinkSpacing.space150)) {
-                item {
-                    TextField(name, { name = it.take(80) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
-                        shape = RoundedCornerShape(18.dp), label = { Text(stringResource(R.string.brink_ui_folder_name_14d34e)) })
-                }
-                item {
-                    Column(Modifier.padding(vertical = BrinkSpacing.space150), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-                        Text(stringResource(R.string.brink_ui_colour_3a9dfa), style = MaterialTheme.typography.titleMediumEmphasized)
-                        BrinkFolderColorPicker(color) { color = it }
-                    }
-                }
-                item {
-                    Column(Modifier.padding(bottom = BrinkSpacing.space125), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                        Text(stringResource(R.string.brink_library_folder_selected_count, selected.size), style = MaterialTheme.typography.titleMediumEmphasized)
-                        if (candidates.isNotEmpty()) {
-                            Text(stringResource(R.string.brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            BrinkPageSearchField(query, stringResource(R.string.brink_ui_search_shows_b67257)) { query = it }
-                        }
-                    }
-                }
-                if (candidates.isEmpty()) item {
-                    EmptyCollection(stringResource(R.string.brink_library_no_follows),
-                        stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), BrinkSymbols.Folder, compact = true)
-                } else if (matches.isEmpty()) item {
-                    EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
-                        BrinkSymbols.Search, BrinkEmptyStyle.Search, compact = true) {
-                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
-                    }
-                }
-                items(matches, key = { it.id }) { show ->
-                    val checked = show.id in selectedSet
-                    val position = when (show.id) {
-                        matches.first().id -> if (matches.size == 1) RoundedCornerShape(22.dp) else RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 4.dp, bottomEnd = 4.dp)
-                        matches.last().id -> RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 22.dp, bottomEnd = 22.dp)
-                        else -> RoundedCornerShape(4.dp)
-                    }
-                    ListItem(supportingContent = { Text(show.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        modifier = Modifier.clip(position).toggleable(checked, role = Role.Checkbox, onValueChange = {
-                            feedback(BrinkHaptic.Selection)
-                            selected = ArrayList(selected).apply { if (checked) remove(show.id) else add(show.id) }
-                        }),
-                        leadingContent = { Cover(show.artwork, size = 40.dp, artworkUrl = show.artworkUrl) },
-                        trailingContent = { Checkbox(checked, onCheckedChange = null) },
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-                        Text(show.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                if (onDelete != null) item {
-                    TextButton(onClick = onDelete, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
-                }
+    BrinkPlaybackModalSheet(sheetTitle, onDismiss, fullHeight = candidates.isNotEmpty(),
+        itemSpacing = ListItemDefaults.SegmentedGap,
+        floatingActions = {
+            BrinkSheetPrimaryButton(saveText, name.isNotBlank() && (!isNew || selected.isNotEmpty())) {
+                feedback(BrinkHaptic.Confirm)
+                onSave(name.trim(), selected, color)
             }
-            ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-                clickableItem(onClick = dismiss, label = cancelText, weight = 1f)
-                clickableItem(onClick = { feedback(BrinkHaptic.Confirm); onSave(name.trim(), selected, color) },
-                    label = saveText, weight = 1f, enabled = name.isNotBlank() && (!isNew || selected.isNotEmpty()))
+        },
+    ) {
+        item {
+            BrinkCollectionFields(BrinkSymbols.Folder, stringResource(R.string.brink_ui_folder_name_14d34e),
+                name, { name = it }, color, { color = it })
+        }
+        if (candidates.isNotEmpty()) item {
+            Column(Modifier.padding(top = BrinkSpacing.space200, bottom = BrinkSpacing.space100),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                BrinkSettingsHeading(stringResource(R.string.brink_library_folder_selected_count, selected.size),
+                    stringResource(R.string.brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7))
+                BrinkPageSearchField(query, stringResource(R.string.brink_ui_search_shows_b67257)) { query = it }
             }
+        }
+        if (candidates.isEmpty()) item {
+            EmptyCollection(stringResource(R.string.brink_library_no_follows),
+                stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), icon = BrinkSymbols.Folder, compact = true)
+        } else if (matches.isEmpty()) item {
+            EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
+                icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, compact = true) {
+                BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
+            }
+        }
+        itemsIndexed(matches, key = { _, show -> show.id }) { index, show ->
+            val checked = show.id in selectedSet
+            SegmentedListItem(
+                shapes = ListItemDefaults.segmentedShapes(index, matches.size),
+                checked = checked,
+                onCheckedChange = { include ->
+                    feedback(BrinkHaptic.Selection)
+                    selected = ArrayList(selected).apply { if (include) add(show.id) else remove(show.id) }
+                },
+                content = { Text(show.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                supportingContent = { Text(show.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingContent = { Cover(show.artwork, size = 40.dp, artworkUrl = show.artworkUrl) },
+                trailingContent = { Checkbox(checked, onCheckedChange = null) },
+                colors = ListItemDefaults.colors(containerColor = if (checked) MaterialTheme.colorScheme.surfaceContainerHighest
+                    else MaterialTheme.colorScheme.surfaceContainerHigh),
+            )
+        }
+        if (onDelete != null) item {
+            TextButton(onClick = onDelete, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
         }
     }
 }

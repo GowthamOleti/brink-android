@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«ہمیشہ اپ نیکسٹ شفل کٔرِو» چھُ آن۔ پتہٕ کِنۍ قسط چھےٚ بےٚ ترتیب ژارنہٕ یِوان۔</string>
+    <string name="brink_p12_after_up_next_list">اپ نیکسٹ پتہٕ: یۄسہٕ لسٹ توٚہۍ شروع کٔر سۄ جٲری تھٲوِو</string>
+    <string name="brink_p12_after_up_next_show">اپ نیکسٹ پتہٕ: اگر دستیاب آسہِ تہٕ یتھ شوہ پؠٹھ پانہٕ پلے کٔرِو</string>
+    <string name="brink_p12_after_up_next_stops">اپ نیکسٹ پتہٕ: پلے بیک گژھِ بنٛد</string>
+    <string name="brink_p12_up_next_settings">اپ نیکسٹ سیٹنگز</string>
+    <string name="brink_p12_shuffle_order_once">ترتیب اکہِ لٹہِ شفل کٔرِو</string>
+    <string name="brink_p12_auto_added">پانہٕ شامل کۆرمُت</string>
+    <string name="brink_p12_manually_queued">اتھہٕ سۭتۍ قطارس منٛز تھوومُت</string>
+    <string name="brink_p12_not_downloaded">ڈاؤن لوڈ نہٕ کۆرمُت</string>
+    <string name="brink_p12_playlist_save_limit">اکِس پلے لسٹس منٛز کٔرِو 1,000 قسطن تام محفوظ۔</string>
+    <string name="brink_p12_unliked">پسند ہٹاونہٕ آیہِ</string>
+    <string name="brink_p12_manage_playlists">پلے لسٹ سنبھٲلِو</string>
+    <string name="brink_p12_manage_playlists_hint">یہ قسط شامل کرنہٕ خٲطرٕ دبٲوِو پلے لسٹس پؠٹھ۔ ہٹاونہٕ خٲطرٕ دبٲوِو نشان لگومتِس پلے لسٹس پؠٹھ۔</string>
+    <string name="brink_p12_removed_from_playlist">%1$s منٛزٕ ہٹاونہٕ آو</string>
+    <string name="brink_p12_playlist_no_changes">کانہہ تبدیلی گیہ نہٕ محفوظ۔ وُچھِو زِ قسط چھےٚ دستیاب تہٕ پلے لسٹس منٛز چھےٚ جاے۔</string>
+    <string name="brink_p12_playlist_play_title">یہ پلے لسٹ کِتھہٕ پٲٹھۍ گژھِ پلے؟</string>
+    <string name="brink_p12_playlist_play_body">«اَمہِ پتہٕ پلے کٔرِو» تہٕ «آخرس پیٹھ پلے کٔرِو» چھِ صرف غٲر موجود قسطہٕ شامل کران تہٕ تُہنٛز موجودہ قطار تھاوان۔ بدلاونہٕ سۭتۍ چھُ پلے بیک وۄنۍ شروع گژھان تہٕ %1$s چھِ ہٹاونہٕ یِوان۔ تُہنٛز پرٲنۍ قطار چھےٚ اپ نیکسٹ تٲریخ منٛز محفوظ گژھان۔</string>
+    <string name="brink_p12_replace_and_play">اپ نیکسٹ بدلٲوِو تہٕ پلے کٔرِو</string>
+    <string name="brink_p12_playlist_type">پلے لسٹ قسم</string>
+    <string name="brink_p12_playlist_type_manual">دستی</string>
+    <string name="brink_p12_playlist_type_smart">سمارٹ</string>
+    <string name="brink_p12_smart_rule_guide">اکھ اصول ژٲرِو تاکہ میل کھیوان قسطہٕ پانہٕ شامل گژھن۔</string>
+    <string name="brink_p12_smart_footer">میل کھیوان قسطہٕ چھےٚ پانہٕ ہاونہٕ یِوان۔</string>
+    <string name="brink_p12_manual_footer">کُنہِ تہِ قسطہِ ہنٛدِ مینیو منٛزٕ ژٲرِو قسطہٕ پانہٕ۔</string>
+    <string name="brink_p12_create_smart_playlist">سمارٹ پلے لسٹ بنٲوِو</string>
+    <string name="brink_p12_filters_daily_limit">فلٹر تہٕ روزانہ حد</string>
+    <string name="brink_p12_custom_filters_daily_limit">کسٹم فلٹر تہٕ روزانہ حد</string>
+    <string name="brink_p12_auto_add_front">نوۍ قسطہٕ چھےٚ اپ نیکسٹ کِس شروعس پؠٹھ گژھان۔</string>
+    <string name="brink_p12_auto_add_end">نوۍ قسطہٕ چھےٚ اپ نیکسٹ کِس آخرس پؠٹھ گژھان۔</string>
+    <string name="brink_p12_auto_add_starts_newest">یہ آن کرنہٕ سۭتۍ چھُ سارِوٕے کھوتہٕ نٔوِس دستیاب قسطہِ سۭتۍ شروعات گژھان، پتہٕ چھِ آنہٕ وٲلۍ ریلیز شامل گژھان۔</string>
+    <string name="brink_p12_episode_filters">قسطہٕ فلٹر</string>
+    <string name="brink_p12_any_length">کانہہ تہِ طول</string>
+    <string name="brink_p12_unknown_length_passes">نامعلوم طول وٲلۍ قسطہٕ چھےٚ طول فلٹرن منٛزٕ گزران۔</string>
+    <string name="brink_p12_minimum_length">کم از کم طول</string>
+    <string name="brink_p12_maximum_length">زیادٕ کھوتہٕ زیادٕ طول</string>
+    <string name="brink_p12_episode_title">قسطہِ ہُنٛد عنوان</string>
+    <string name="brink_p12_title_includes">عنوانس منٛز آسہِ</string>
+    <string name="brink_p12_title_excludes">عنوانس منٛز آسہِ نہٕ</string>
+    <string name="brink_p12_any_of_these_words">یِمو لفظو منٛزٕ کانہہ تہِ</string>
+    <string name="brink_p12_none_of_these_words">یِمو لفظو منٛزٕ کانہہ نہٕ</string>
+    <string name="brink_p12_daily_queue_limit">روزانہ قطار حد</string>
+    <string name="brink_p12_daily_limit_footer">یتھ ڈیوائسس پؠٹھ چھُ یتھ شوہ پؠٹھ پانہٕ اضافہٕ گنزران۔ قسط پلے کرنہٕ یا ہٹاونہٕ سۭتۍ گژھِ نہٕ جاے خٲلی۔ ادہٕ راتس چھُ ری سیٹ گژھان۔</string>
+    <string name="brink_p12_filters_future_only">تبدیلی چھےٚ آنہٕ وٲلیٚن ریلیزن پؠٹھ لاگو۔ گۄڈہٕ ترٛاومتہٕ قسطہٕ گژھن نہٕ دوبارٕ شامل۔</string>
+    <string name="brink_p12_reset_filters">فلٹر ری سیٹ کٔرِو</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">دۄہس %d</item>
+        <item quantity="other">دۄہس %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">پانہٕ ڈاؤن لوڈ کۆرمُت</string>
+    <string name="brink_p12_download_settings">ڈاؤن لوڈ سیٹنگز</string>
+    <string name="brink_p12_library_search_catalog">تِمنٕے لفظن سۭتۍ ژھانڈِو پوڈکاسٹ کیٹلاگس منٛز۔</string>
+    <string name="brink_p12_search_all_podcasts">سٲری پوڈکاسٹ ژھانڈِو</string>
+    <string name="brink_p12_search_your_library">پنٕنۍ لائبریری ژھانڈِو</string>
+    <string name="brink_p12_following_status">فالو کران۔ %1$s</string>
+    <string name="brink_p12_alerts_on">نٔوِس قسطہِ ہنٛد الرٹ چھِ آن۔</string>
+    <string name="brink_p12_alerts_off">نٔوِس قسطہِ ہنٛد الرٹ چھِ آف۔</string>
+    <string name="brink_p12_alerts_allow">نٔوِس قسطہِ ہنٛد الرٹ حٲصل کرنہٕ خٲطرٕ دِیِو نوٹیفکیشنن اجازت۔</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">سلیپ ٹائمر آو %d منٹہٕ خٲطرٕ سیٹ کرنہٕ</item>
+        <item quantity="other">سلیپ ٹائمر آو %d منٹن خٲطرٕ سیٹ کرنہٕ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">سلیپ ٹائمر آو یتھ قسطہِ ہنٛدِس آخرس تام سیٹ کرنہٕ</item>
+        <item quantity="other">سلیپ ٹائمر آو %d قسطن ہنٛدِس آخرس تام سیٹ کرنہٕ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">سلیپ ٹائمر آو یتھ بابہِ ہنٛدِس آخرس تام سیٹ کرنہٕ</item>
+        <item quantity="other">سلیپ ٹائمر آو %d بابن ہنٛدِس آخرس تام سیٹ کرنہٕ</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">سلیپ ٹائمر آو %d منٹ ودٲونہٕ</item>
+        <item quantity="other">سلیپ ٹائمر آو %d منٹ ودٲونہٕ</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">سلیپ ٹائمر بنٛد</string>
+    <string name="brink_p12_now_playing_label">وۄنۍ چھُ پلے گژھان: %1$s، %2$s پؠٹھ</string>
+    <string name="brink_p12_open_full_player">پوٗرٕ پلیئر کھولِو</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d منٛزٕ پوزیشن %1$d پؠٹھ منتقل کورٕ</item>
+        <item quantity="other">%2$d منٛزٕ پوزیشن %1$d پؠٹھ منتقل کورٕ</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube پؠٹھ</string>
+    <string name="brink_podcast_settings_queue_limit">اپ نیکسٹس منٛز زیادٕ کھوتہٕ زیادٕ قسطہٕ</string>
+    <string name="brink_podcast_settings_archive_help">«غٲر فعال آرکائیو» چھُ سُہ وقت گنزران ییٚلہِ پیٹھہٕ قسط آخری لٹہِ پلے، ڈاؤن لوڈ یا سکین آیہِ کرنہٕ۔ «تازٕ تھٲوِو» چھُ تمہِ تعدادہِ ورٲے پرٲنۍ قسطہٕ آرکائیو کران، تہٕ موجودہ قسط، اپ نیکسٹ تہٕ بُک مارک چھِ روزان۔</string>
+    <string name="brink_p12_sleep_set_this_episode">سلیپ ٹائمر آو یتھ قسطہِ ہنٛدِس آخرس تام سیٹ کرنہٕ</string>
+    <string name="brink_p12_sleep_set_this_chapter">سلیپ ٹائمر آو یتھ بابہِ ہنٛدِس آخرس تام سیٹ کرنہٕ</string>
+</resources>

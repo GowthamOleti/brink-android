@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.graphics.createBitmap
+
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -90,6 +92,13 @@ internal object BrinkLauncherShortcuts {
     } catch (_: RuntimeException) { null }
 
     internal fun canResume(context: Context, id: String?): Boolean = id != null && BrinkCatalogStore.containsEpisode(context, id, excludeLocalFiles = false)
+    fun reportResume(context: Context) {
+        val app = context.applicationContext
+        BrinkPersistenceExecutor.submit {
+            runCatching { app.getSystemService(ShortcutManager::class.java)?.reportShortcutUsed(RESUME_ID) }
+        }
+    }
+
     fun install(context: Context) = refresh(context)
     fun refresh(context: Context) {
         dirty.set(true)
@@ -161,7 +170,7 @@ internal object BrinkLauncherShortcuts {
             .memoryCachePolicy(coil3.request.CachePolicy.DISABLED).build()) as? coil3.request.SuccessResult)
             ?.image?.toBitmap() ?: return@runCatching null
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-            val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+            val bitmap = createBitmap(size, size)
             val canvas = android.graphics.Canvas(bitmap)
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
             canvas.drawBitmap(art, null, android.graphics.Rect(0, 0, size, size), paint)

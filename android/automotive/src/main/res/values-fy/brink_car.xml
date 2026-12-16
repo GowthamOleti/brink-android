@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google biblioteek syngronisaasje is net beskikber yn dizze build.</string>
+    <string name="brink_car_sync_description">Brûk itselde Google-akkount as op jo tillefoan om jo podcasts, playlists en foarútgong te syngronisearjen.</string>
+    <string name="brink_car_opml_link">HTTPS-keppeling nei in OPML-bestân</string>
+    <string name="brink_car_section_sync">Bibleteek syngronisaasje</string>
+    <string name="brink_car_library_load_failed">Jo bibleteek koe net iepene wurde. Slút ynstellings en besykje it nochris.</string>
+    <string name="brink_car_search_no_results">Gjin podcasts oerienkomme mei \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Sykje nei in podcast om te folgjen.</string>
+    <string name="brink_car_refresh_episodes">Ferfarskje ôfleverings</string>
+    <string name="brink_car_library_empty">Jo folgje noch gjin podcasts. Foegje wat ta, blêdzje se dan fanút it mediaskerm.</string>
+    <string name="brink_car_speed">Faasje</string>
+    <string name="brink_car_trim_silence_detail">Ferkoart pauzes yn spraak</string>
+    <string name="brink_car_volume_boost">Volume boost</string>
+    <string name="brink_car_volume_boost_detail">Loudere stimmen oer dykgelûd</string>
+    <string name="brink_car_show_played">Show spile ôfleverings</string>
+    <string name="brink_car_show_played_detail">Omfetsje spile ôfleverings by it blêdzjen fan in podcast</string>
+    <string name="brink_car_metered_downloads">Download op mobile gegevens</string>
+    <string name="brink_car_metered_downloads_detail">Off hâldt ôflevering downloads nei Wi-Fi</string>
+    <string name="brink_car_downloads_note">Ynladen ôfleverings ferskine ûnder Biblioteek → Downloads op it mediaskerm en spielje sûnder ferbining.</string>
+    <string name="brink_car_notices">Meidielings</string>
+    <string name="brink_car_library_notices">%1$s notices</string>
+    <string name="brink_car_document_load_failed">Dit dokumint koe net laden wurde.</string>
+    <string name="brink_car_about_version">Brink foar auto\'s %1$s</string>
+    <string name="brink_car_about_guest">Harkje as gast of ferbine jo Google-akkount yn Biblioteeksyngronisaasje.</string>
+    <string name="brink_car_open_source_licences">Iepen boarne lisinsjes</string>
+</resources>

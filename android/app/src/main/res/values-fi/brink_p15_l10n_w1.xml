@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Käynnistys</string>
+    <string name="brink_p15_open_brink_to">Avaa Brink näkymään</string>
+    <string name="brink_p15_open_brink_to_help">Valitse sivu, jonka näet ensimmäisenä, kun Brink avautuu.</string>
+    <string name="brink_p15_page_inbox">Postilaatikko</string>
+    <string name="brink_p15_page_library">Kirjasto</string>
+    <string name="brink_p15_page_search">Haku</string>
+    <string name="brink_p15_inbox_search">Hae uusista jaksoista</string>
+    <string name="brink_p15_inbox_no_matches">Ei osumia</string>
+    <string name="brink_p15_inbox_no_matches_body">Kokeile toista nimeä, ohjelmaa tai jakson kuvauksen sanoja.</string>
+    <string name="brink_p15_inbox_caught_up">Olet ajan tasalla</string>
+    <string name="brink_p15_inbox_caught_up_body">Jonoon lisäämäsi, loppuun kuuntelemasi tai arkistoimasi jaksot poistuvat Postilaatikosta. Katso Seuraavaksi, Kuunteluhistoria tai Arkisto.</string>
+    <string name="brink_p15_inbox_check_new">Tarkista uudet jaksot</string>
+    <string name="brink_p15_inbox_heading_tip">Napauta otsikkoa, niin sen jaksot tiivistyvät tai laajenevat.</string>
+    <string name="brink_p15_pill_show_first">Siirrä alkuun</string>
+    <string name="brink_p15_pill_open_here">Aseta Postilaatikon oletukseksi</string>
+    <string name="brink_p15_pill_hide">Piilota suodatin</string>
+    <string name="brink_p15_group_collapsed">Tiivistetty</string>
+    <string name="brink_p15_group_expanded">Laajennettu</string>
+    <string name="brink_p15_group_by_genre">Lajityypin mukaan</string>
+    <string name="brink_p15_group_other">Muut</string>
+    <string name="brink_p15_episodes_per_show">Jaksoja ohjelmaa kohden</string>
+    <string name="brink_p15_home_layout">Kodin asettelu</string>
+    <string name="brink_p15_home_standard">Vakio</string>
+    <string name="brink_p15_home_simple">Yksinkertainen</string>
+    <string name="brink_p15_home_standard_help">Aloita karusellilla ja valitsemillasi Koti-osioilla.</string>
+    <string name="brink_p15_home_simple_help">Aloita Jatka kuuntelua -osiolla ja Postilaatikolla.</string>
+    <string name="brink_p15_home_simple_inbox_help">Avaa suoraan Postilaatikkoon.</string>
+    <string name="brink_p15_expected_card">Odotetut julkaisut</string>
+    <string name="brink_p15_expected_card_help">Kortti, joka näyttää, mitkä ohjelmat julkaisevat tänään. Koko aikataulu löytyy edelleen Postilaatikon valikosta.</string>
+    <string name="brink_p15_carousel_source">Näytä karusellissa</string>
+    <string name="brink_p15_carousel_cards">Kortit</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kortti</item>
+        <item quantity="other">%d korttia</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Uudet jaksot</string>
+    <string name="brink_p15_carousel_starred">Tähdellä merkityistä ohjelmistasi</string>
+    <string name="brink_p15_carousel_new_help">Kaikki uusi seuraamistasi ohjelmista.</string>
+    <string name="brink_p15_carousel_up_next_help">Jonoon lisäämäsi jaksot toistojärjestyksessä.</string>
+    <string name="brink_p15_carousel_starred_help">Uudet jaksot ohjelmista, joita kuuntelet eniten.</string>
+    <string name="brink_p15_carousel_empty_new">Ei mitään uutta juuri nyt</string>
+    <string name="brink_p15_carousel_empty_new_body">Seuraa ohjelmaa, niin sen uudet jaksot näkyvät tässä valmiina toistettaviksi.</string>
+    <string name="brink_p15_carousel_empty_up_next">Jonossa ei vielä ole mitään</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Lisää jakso jonoon, niin se asettuu tähän.</string>
+    <string name="brink_p15_carousel_empty_starred">Ei vielä suosikkeja</string>
+    <string name="brink_p15_carousel_empty_starred_body">Kuuntele ohjelmaa jonkin aikaa, niin sen uudet jaksot nousevat tämän karusellin kärkeen.</string>
+    <string name="brink_p15_carousel_show_new">Näytä uudet jaksot</string>
+    <string name="brink_p15_auto_added_up_next">Lisätty automaattisesti Seuraavaksi-jonoon</string>
+    <string name="brink_p15_releases_stale">Julkaisutiedot voivat olla vanhentuneita</string>
+    <string name="brink_p15_releases_stale_body">Päivitetty viimeksi %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Täysi pyyhkäisy vasemmalle</string>
+    <string name="brink_p15_show_limits">Ohjelmakohtaiset rajat</string>
+    <string name="brink_p15_show_limits_help">Anna ohjelmalle oma päivittäinen jaksomäärä.</string>
+    <string name="brink_p15_search_followed_shows">Hae seuratuista ohjelmista</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ohjelmalla on oma raja</item>
+        <item quantity="other">%d ohjelmalla on oma raja</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Täysi pyyhkäisy suorittaa uloimman toiminnon. Pyyhkäisy oikealle lisää jakson jonoon; pyyhkäisy vasemmalle arkistoi sen tai merkitsee sen kuunnelluksi.</string>
+    <string name="brink_p15_your_schedule">Aikataulusi</string>
+    <string name="brink_p15_good_morning">Hyvää huomenta</string>
+    <string name="brink_p15_good_afternoon">Hyvää iltapäivää</string>
+    <string name="brink_p15_good_evening">Hyvää iltaa</string>
+    <string name="brink_p15_tomorrow">Huomenna</string>
+    <string name="brink_p15_next_hour">seuraavan tunnin aikana</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">seuraavan %d tunnin aikana</item>
+        <item quantity="other">seuraavien %d tunnin aikana</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Tänään julkaistaan %1$d jakso – %2$d on jo ilmestynyt ja %3$d on odotettavissa %4$s.</item>
+        <item quantity="other">Tänään julkaistaan %1$d jaksoa – %2$d on jo ilmestynyt ja %3$d on odotettavissa %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Tänään julkaistaan %1$d jakso – %2$d on jo ilmestynyt ja %3$d on vielä odotettavissa.</item>
+        <item quantity="other">Tänään julkaistaan %1$d jaksoa – %2$d on jo ilmestynyt ja %3$d on vielä odotettavissa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Tänään odotetaan %1$d jakso – mitään ei ole vielä ilmestynyt, se on odotettavissa %2$s.</item>
+        <item quantity="other">Tänään odotetaan %1$d jaksoa – mitään ei ole vielä ilmestynyt, kaikki ovat odotettavissa %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Tänään odotetaan %1$d jakso – mitään ei ole vielä ilmestynyt.</item>
+        <item quantity="other">Tänään odotetaan %1$d jaksoa – mitään ei ole vielä ilmestynyt.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Tänään odotettu %1$d jakso on jo ilmestynyt.</item>
+        <item quantity="other">Kaikki %1$d tänään odotettua jaksoa ovat jo ilmestyneet.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Huomenna odotetaan %1$d jakso, noin %2$s.</item>
+        <item quantity="other">Huomenna odotetaan %1$d jaksoa, alkaen noin %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Huomenna odotetaan %1$d jakso.</item>
+        <item quantity="other">Huomenna odotetaan %1$d jaksoa.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: odotetaan %1$d jakso, noin %3$s.</item>
+        <item quantity="other">%2$s: odotetaan %1$d jaksoa, alkaen noin %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: odotetaan %1$d jakso.</item>
+        <item quantity="other">%2$s: odotetaan %1$d jaksoa.</item>
+    </plurals>
+    <string name="brink_p15_now">Nyt · %1$s</string>
+    <string name="brink_p15_delayed">Myöhässä</string>
+    <string name="brink_p15_new_daily">Uusia jaksoja päivittäin</string>
+    <string name="brink_p15_usually_drops">Ilmestyy yleensä: %1$s</string>
+    <string name="brink_p15_surprise_drop">Yllätysjulkaisu</string>
+    <string name="brink_p15_back_after">Palasi %1$s kestäneeltä tauolta</string>
+    <string name="brink_p15_span_pair">%1$s ja %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d päivä</item>
+        <item quantity="other">%d päivää</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d kuukausi</item>
+        <item quantity="other">%d kuukautta</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d vuosi</item>
+        <item quantity="other">%d vuotta</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ei odotettavia</string>
+    <string name="brink_p15_nothing_expected_on">%1$s: mikään seuraamasi ohjelma ei yleensä julkaise silloin.</string>
+    <string name="brink_p15_cadence_daily">Päivittäin</string>
+    <string name="brink_p15_cadence_every">Viikoittain: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Viikoittain</string>
+    <string name="brink_p15_cadence_biweekly">Joka toinen viikko</string>
+    <string name="brink_p15_cadence_monthly">Kuukausittain</string>
+    <string name="brink_p15_cadence_occasional">Satunnaisesti</string>
+    <string name="brink_p15_mark_as_played">Merkitse kuunnelluksi</string>
+    <string name="brink_p15_mark_at_the_end">Lopussa</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min jäljellä</item>
+        <item quantity="other">%d min jäljellä</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Merkitse valmiiksi, kun jäljellä on %d minuutti, jotta loppuosiot eivät jätä jaksoa kesken. Taukoa ei koskaan lasketa. Alle 10 minuutin jaksoissa 90 %% riittää.</item>
+        <item quantity="other">Merkitse valmiiksi, kun jäljellä on %d minuuttia, jotta loppuosiot eivät jätä jaksoa kesken. Taukoa ei koskaan lasketa. Alle 10 minuutin jaksoissa 90 %% riittää.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Merkitse valmiiksi vasta aivan lopussa.</string>
+    <string name="brink_p15_rewind_on_resume">Kelaa taaksepäin jatkettaessa</string>
+    <string name="brink_p15_rewind_on_resume_help">Toista vähän ääntä uudelleen, kun olet ollut poissa, jotta pääset taas kärryille.</string>
+    <string name="brink_p15_rewind_amounts_footer">Uudelleen toistettava määrä riippuu tauon pituudesta.</string>
+    <string name="brink_p15_rewind_right_away">Heti</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 minuutin jälkeen</string>
+    <string name="brink_p15_rewind_more_than_a_day">Yli 24 tuntia</string>
+    <string name="brink_p15_rewind_none">Ei mitään</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekunti</item>
+        <item quantity="other">%d sekuntia</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minuutti</item>
+        <item quantity="other">%d minuuttia</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Näytä koko soitin, kun aloitat uuden jakson Brinkissä.</string>
+    <string name="brink_p15_bookmarks">Kirjanmerkit</string>
+    <string name="brink_p15_one_tap_bookmark">Kirjanmerkki yhdellä napautuksella</string>
+    <string name="brink_p15_one_tap_bookmark_help">Tallenna kirjanmerkki heti, kun napautat soittimen Kirjanmerkki-painiketta. Lisää muistiinpano pitämällä painiketta painettuna.</string>
+    <string name="brink_p15_bookmark_chime">Kirjanmerkin ääni</string>
+    <string name="brink_p15_bookmark_chime_help">Toista lyhyt ääni aina, kun kirjanmerkki tallennetaan.</string>
+    <string name="brink_p15_bookmark_saved">Kirjanmerkki tallennettu</string>
+    <string name="brink_p15_bookmark_with_note">Lisää kirjanmerkki muistiinpanon kanssa</string>
+    <string name="brink_p15_download_upcoming">Lataa tulevat jaksot</string>
+    <string name="brink_p15_no_upcoming_downloads">Tulevia jaksoja ei tarvitse ladata.</string>
+    <string name="brink_p15_mark_up_next_played">Merkitse Seuraavaksi-jono kuunnelluksi</string>
+    <string name="brink_p15_mark_up_next_played_title">Merkitäänkö Seuraavaksi-jono kuunnelluksi?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d odottava jakso merkitään kuunnelluksi ja poistuu Seuraavaksi-jonosta. Voit palauttaa järjestyksen Seuraavaksi-jonon historiasta.</item>
+        <item quantity="other">%d odottavaa jaksoa merkitään kuunnelluiksi ja poistuvat Seuraavaksi-jonosta. Voit palauttaa järjestyksen Seuraavaksi-jonon historiasta.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Merkitse kaikki kuunnelluiksi</string>
+    <string name="brink_p15_queue_at_speed">%1$s · nopeudella %2$s</string>
+    <string name="brink_p15_history_search">Hae jaksoja ja ohjelmia</string>
+    <string name="brink_p15_history_all">Kaikki</string>
+    <string name="brink_p15_history_in_progress">Kesken</string>
+    <string name="brink_p15_history_played">Kuunneltu</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Järjestä</string>
+    <string name="brink_p15_history_sort_recent">Uusimmat ensin</string>
+    <string name="brink_p15_history_sort_oldest">Vanhimmat ensin</string>
+    <string name="brink_p15_history_sort_show">Ohjelman nimi</string>
+    <string name="brink_p15_history_sort_length">Jakson pituus</string>
+    <string name="brink_p15_history_this_week">Aiemmin tällä viikolla</string>
+    <string name="brink_p15_history_this_month">Tässä kuussa</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% kuunneltu</string>
+    <string name="brink_p15_history_none_in_progress">Ei keskeneräisiä jaksoja</string>
+    <string name="brink_p15_history_none_played">Ei kuunneltuja jaksoja</string>
+    <string name="brink_p15_history_show_all">Näytä kaikki</string>
+    <string name="brink_p15_history_remove_selected">Poista historiasta</string>
+    <string name="brink_p15_history_remove_detail">Tallennetut kohdat, kuunneltu-merkinnät ja kuuntelutilastot säilyvät.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Poistetaanko %d jakso historiasta?</item>
+        <item quantity="other">Poistetaanko %d jaksoa historiasta?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Poista %d jakso</item>
+        <item quantity="other">Poista %d jaksoa</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Viimeaikainen toiminta</string>
+    <string name="brink_p15_stats_share">Jaa tilastot</string>
+    <string name="brink_p15_privacy_permissions">Brinkin luvat Androidin asetuksissa</string>
+    <string name="brink_p15_privacy_permissions_detail">Ilmoitukset, tallennustila ja muut käyttöoikeudet</string>
+    <string name="brink_p15_privacy_how_title">Miten Brink käsittelee tietoja</string>
+    <string name="brink_p15_privacy_no_tracking">Ei sovellusten välistä seurantaa</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ei seuraa sinua muiden yritysten sovelluksissa tai verkkosivustoilla.</string>
+</resources>

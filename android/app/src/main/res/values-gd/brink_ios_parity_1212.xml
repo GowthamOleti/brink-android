@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Tha Measgaich Ri thighinn an-còmhnaidh air. Thèid an ath earrann a thaghadh air thuaiream.</string>
+    <string name="brink_p12_after_up_next_list">Às dèidh Ri thighinn: lean air adhart leis an liosta a thòisich thu</string>
+    <string name="brink_p12_after_up_next_show">Às dèidh Ri thighinn: cluich gu fèin-obrachail on phrògram seo ma bhios e ri fhaighinn</string>
+    <string name="brink_p12_after_up_next_stops">Às dèidh Ri thighinn: stadaidh a\' chluich</string>
+    <string name="brink_p12_up_next_settings">Roghainnean Ri thighinn</string>
+    <string name="brink_p12_shuffle_order_once">Measgaich an t-òrdugh aon turas</string>
+    <string name="brink_p12_auto_added">Air a chur ris gu fèin-obrachail</string>
+    <string name="brink_p12_manually_queued">Air a chur san t-sreath le làimh</string>
+    <string name="brink_p12_not_downloaded">Gun luchdadh a-nuas</string>
+    <string name="brink_p12_playlist_save_limit">Sàbhail suas ri 1,000 earrann ann an liosta-cluiche.</string>
+    <string name="brink_p12_unliked">Chaidh an \"as toil leam\" a thoirt air falbh</string>
+    <string name="brink_p12_manage_playlists">Stiùirich na clàran-ciùil</string>
+    <string name="brink_p12_manage_playlists_hint">Thoir gnogag air liosta-cluiche gus an earrann seo a chur ris. Thoir gnogag air liosta-cluiche le comharra gus a toirt air falbh.</string>
+    <string name="brink_p12_removed_from_playlist">Air a thoirt à %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Cha deach atharrachadh sam bith a shàbhaladh. Dèan cinnteach gu bheil an earrann ri fhaighinn agus gu bheil àite san liosta-cluiche.</string>
+    <string name="brink_p12_playlist_play_title">Ciamar a chluicheas an liosta-cluiche seo?</string>
+    <string name="brink_p12_playlist_play_body">Cha chuir Cluich an ath rud no Cluich mu dheireadh ris ach na h-earrannan a tha a dhìth, agus cumaidh iad an t-sreath làithreach agad. Tòisichidh cur na àite a\' chluich an-dràsta agus bheir e air falbh %1$s. Thèid an t-sreath a bh\' agad roimhe a shàbhaladh ann an eachdraidh Ri thighinn.</string>
+    <string name="brink_p12_replace_and_play">Cuir rud eile an àite Ri thighinn is cluich</string>
+    <string name="brink_p12_playlist_type">Seòrsa an liosta-cluiche</string>
+    <string name="brink_p12_playlist_type_manual">Le làimh</string>
+    <string name="brink_p12_playlist_type_smart">Glic</string>
+    <string name="brink_p12_smart_rule_guide">Tagh riaghailt gus earrannan a fhreagras a chur ris gu fèin-obrachail.</string>
+    <string name="brink_p12_smart_footer">Nochdaidh earrannan a fhreagras gu fèin-obrachail.</string>
+    <string name="brink_p12_manual_footer">Tagh earrannan thu fhèin o chlàr-taice earrainn sam bith.</string>
+    <string name="brink_p12_create_smart_playlist">Cruthaich liosta-cluiche glic</string>
+    <string name="brink_p12_filters_daily_limit">Criathragan is crìoch làitheil</string>
+    <string name="brink_p12_custom_filters_daily_limit">Criathragan gnàthaichte is crìoch làitheil</string>
+    <string name="brink_p12_auto_add_front">Thèid earrannan ùra gu toiseach Ri thighinn.</string>
+    <string name="brink_p12_auto_add_end">Thèid earrannan ùra gu deireadh Ri thighinn.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ma chuireas tu seo air, tòisichidh e leis an earrann as ùire a tha ri fhaighinn agus an uairsin cuiridh e ris na foillseachaidhean ri teachd.</string>
+    <string name="brink_p12_episode_filters">Criathragan earrainn</string>
+    <string name="brink_p12_any_length">Faid sam bith</string>
+    <string name="brink_p12_unknown_length_passes">Thèid earrannan le faid neo-aithnichte tro na criathragan faid.</string>
+    <string name="brink_p12_minimum_length">An fhaid as lugha</string>
+    <string name="brink_p12_maximum_length">An fhaid as motha</string>
+    <string name="brink_p12_episode_title">Tiotal na h-earrainn</string>
+    <string name="brink_p12_title_includes">Tha san tiotal</string>
+    <string name="brink_p12_title_excludes">Chan eil san tiotal</string>
+    <string name="brink_p12_any_of_these_words">Gin dhe na faclan seo</string>
+    <string name="brink_p12_none_of_these_words">Chan e gin dhe na faclan seo</string>
+    <string name="brink_p12_daily_queue_limit">Crìoch làitheil na sreatha</string>
+    <string name="brink_p12_daily_limit_footer">Cunntaidh seo na chaidh a chur ris gu fèin-obrachail on phrògram seo air an uidheam seo. Cha saor cluich no toirt air falbh earrainn slot. Thèid ath-shuidheachadh aig meadhan-oidhche.</string>
+    <string name="brink_p12_filters_future_only">Bidh na h-atharrachaidhean an sàs air foillseachaidhean ri teachd. Cha tèid earrannan a chaidh a leum mu thràth a chur ris a-rithist.</string>
+    <string name="brink_p12_reset_filters">Ath-shuidhich na criathragan</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="few">%d mion</item>
+        <item quantity="one">%d mhion</item>
+        <item quantity="other">%d mion</item>
+        <item quantity="two">%d mion</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="few">%d gach latha</item>
+        <item quantity="one">%d gach latha</item>
+        <item quantity="other">%d gach latha</item>
+        <item quantity="two">%d gach latha</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Air a luchdadh a-nuas gu fèin-obrachail</string>
+    <string name="brink_p12_download_settings">Roghainnean luchdaidh a-nuas</string>
+    <string name="brink_p12_library_search_catalog">Lorg ann an catalog nam pod-chraolaidhean leis na h-aon fhaclan.</string>
+    <string name="brink_p12_search_all_podcasts">Lorg anns gach pod-chraoladh</string>
+    <string name="brink_p12_search_your_library">Lorg san leabharlann agad</string>
+    <string name="brink_p12_following_status">A\' leantainn. %1$s</string>
+    <string name="brink_p12_alerts_on">Tha caismeachdan earrannan ùra air.</string>
+    <string name="brink_p12_alerts_off">Tha caismeachdan earrannan ùra dheth.</string>
+    <string name="brink_p12_alerts_allow">Ceadaich brathan gus caismeachdan earrannan ùra fhaighinn.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="few">Tìmear cadail air a shuidheachadh airson %d mionaidean</item>
+        <item quantity="one">Tìmear cadail air a shuidheachadh airson %d mhionaid</item>
+        <item quantity="other">Tìmear cadail air a shuidheachadh airson %d mionaid</item>
+        <item quantity="two">Tìmear cadail air a shuidheachadh airson %d mhionaid</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="few">Tìmear cadail air a shuidheachadh gu deireadh %d earrannan</item>
+        <item quantity="one">Tìmear cadail air a shuidheachadh gu deireadh %d earrann</item>
+        <item quantity="other">Tìmear cadail air a shuidheachadh gu deireadh %d earrann</item>
+        <item quantity="two">Tìmear cadail air a shuidheachadh gu deireadh %d earrann</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="few">Tìmear cadail air a shuidheachadh gu deireadh %d caibideilean</item>
+        <item quantity="one">Tìmear cadail air a shuidheachadh gu deireadh %d caibideil</item>
+        <item quantity="other">Tìmear cadail air a shuidheachadh gu deireadh %d caibideil</item>
+        <item quantity="two">Tìmear cadail air a shuidheachadh gu deireadh %d caibideil</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="few">Tìmear cadail air a shìneadh le %d mionaidean</item>
+        <item quantity="one">Tìmear cadail air a shìneadh le %d mhionaid</item>
+        <item quantity="other">Tìmear cadail air a shìneadh le %d mionaid</item>
+        <item quantity="two">Tìmear cadail air a shìneadh le %d mhionaid</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Tìmear cadail dheth</string>
+    <string name="brink_p12_now_playing_label">A\' cluich an-dràsta: %1$s, o %2$s</string>
+    <string name="brink_p12_open_full_player">fosgail an cluicheadair slàn</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="few">Air a ghluasad gu ionad %1$d à %2$d</item>
+        <item quantity="one">Air a ghluasad gu ionad %1$d à %2$d</item>
+        <item quantity="other">Air a ghluasad gu ionad %1$d à %2$d</item>
+        <item quantity="two">Air a ghluasad gu ionad %1$d à %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">o YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Na h-uimhir as motha de dh\'earrannan ann an Ri thighinn</string>
+    <string name="brink_podcast_settings_archive_help">Cunntaidh Cuir an fheadhainn neo-ghnìomhach san tasglann an ùine on a chaidh earrann a chluich, a luchdadh a-nuas no a sganadh an turas mu dheireadh. Cuiridh Cùm an fheadhainn as ùire earrannan nas sine thar na h-àireimh sin san tasglann, ach cumaidh e an earrann làithreach, Ri thighinn agus comharran-leabhair.</string>
+    <string name="brink_p12_sleep_set_this_episode">Tìmear cadail air a shuidheachadh gu deireadh na h-earrainn seo</string>
+    <string name="brink_p12_sleep_set_this_chapter">Tìmear cadail air a shuidheachadh gu deireadh a\' chaibideil seo</string>
+</resources>

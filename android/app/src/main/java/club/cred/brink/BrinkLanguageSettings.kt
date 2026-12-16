@@ -67,11 +67,11 @@ internal fun BrinkLanguageSettings(enabled: Boolean) {
     var open by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(enabled) { if (!enabled) open = false }
     ListItem(
-        content = { Text(title) },
-        supportingContent = { Text(if (selected.isEmpty()) deviceLabel else BrinkAppLanguages.nativeLabel(selected)) },
+        content = { Text(title, style = MaterialTheme.typography.titleMedium) },
+        supportingContent = { BrinkSettingsTag(if (selected.isEmpty()) deviceLabel else BrinkAppLanguages.nativeLabel(selected), enabled) },
         trailingContent = { Icon(BrinkSymbols.ArrowDropDown, null) },
         enabled = enabled,
-        modifier = Modifier.heightIn(min = 64.dp),
+        modifier = Modifier.heightIn(min = 72.dp).brinkSettingsTarget(title),
         onClick = { feedback(BrinkHaptic.Press); open = true },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     )
@@ -128,7 +128,7 @@ private fun BrinkLanguagePicker(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(searchLabel) },
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), shape = brinkInputShape(),
                 )
                 LazyColumn(Modifier.weight(1f).selectableGroup(), state = listState) {
                     if (showDevice) item {

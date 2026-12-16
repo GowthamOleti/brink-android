@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › Transcripts (iPhone Settings › Transcription) -->
+    <string name="brink_p15_tr_category">Transcripts</string>
+    <string name="brink_p15_tr_category_summary">Cloud transcripts, spoilers and explicit words</string>
+    <string name="brink_p15_tr_section">Transcription</string>
+    <string name="brink_p15_tr_prepare">Prepare Transcript &amp; Chapters During Playback</string>
+    <string name="brink_p15_tr_prepare_detail">When an episode starts playing, Brink gets its transcript and chapters ready and saves the transcript for replay. Publisher transcripts are used when available.</string>
+    <string name="brink_p15_tr_cloud">Cloud Transcripts</string>
+    <string name="brink_p15_tr_cloud_detail">For public episodes, Brink can use a transcript it has already prepared. Brink sends only a fingerprint of the episode, never your account or its audio. Private episodes stay on your device.</string>
+    <string name="brink_p15_tr_wifi">Use Wi-Fi Only for Cloud Transcripts</string>
+    <string name="brink_p15_tr_wifi_detail">When off, Brink can use mobile data to get cloud transcripts. A long episode\'s transcript can be a few megabytes.</string>
+    <string name="brink_p15_tr_show_default">Show Transcript by Default</string>
+    <string name="brink_p15_tr_show_default_detail">Open the lyric-style transcript whenever you start an episode.</string>
+    <string name="brink_p15_tr_spoilers">Avoid Spoilers</string>
+    <string name="brink_p15_tr_spoilers_detail">Scatter upcoming lines into dust until playback reaches them.</string>
+    <string name="brink_p15_tr_explicit">Hide Explicit Words</string>
+    <string name="brink_p15_tr_explicit_detail">Mask common profanity in transcript text. Audio is unaffected.</string>
+    <string name="brink_p15_tr_plus">Available with Brink+</string>
+    <string name="brink_p15_tr_plus_detail">Use Brink+ to get cloud transcripts and turn on the rest of these transcription settings.</string>
+    <string name="brink_p15_tr_plus_footer">Brink+ is required for cloud transcripts and these settings. Publisher transcripts stay free.</string>
+    <string name="brink_p15_tr_suggest">Suggest Shows for Cloud Transcripts</string>
+    <string name="brink_p15_tr_suggest_detail">Which podcasts do you listen to most? Email us their names so we can prioritize them. Please leave out private feed links.</string>
+    <string name="brink_p15_tr_suggest_subject">Cloud transcript suggestions</string>
+    <string name="brink_p15_tr_suggest_body">Hi Brink,\n\nPlease consider preparing cloud transcripts for these shows I listen to most often.\n\n1. \n2. \n3. </string>
+    <string name="brink_p15_tr_mail_failed">Couldn\'t open mail. Email your show suggestions to %1$s.</string>
+    <string name="brink_p15_tr_delete">Delete Saved Transcripts</string>
+    <string name="brink_p15_tr_delete_detail">Remove the transcripts saved on this phone, including ones transcribed on device.</string>
+    <string name="brink_p15_tr_delete_confirm">Delete all saved transcripts on this device?</string>
+    <string name="brink_p15_tr_delete_confirm_detail">Transcripts made on this phone will need to be transcribed again.</string>
+    <string name="brink_p15_tr_deleted">Saved transcripts deleted</string>
+    <!-- Settings › Privacy -->
+    <string name="brink_p15_tr_privacy_title">Cloud transcripts</string>
+    <string name="brink_p15_tr_privacy_detail">With Brink+, Brink may ask its server for a transcript it has prepared for a public episode. The request carries a fingerprint of the episode\'s audio link and ID, not your account, and no audio leaves your phone. Private episodes never ask. Turn it off in Settings › Transcripts.</string>
+</resources>

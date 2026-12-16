@@ -11,6 +11,41 @@ import java.io.OutputStreamWriter
 /** Atomic, bounded transcript cache. Serializes one cue at a time, never a whole JSON string. */
 internal object BrinkTranscriptCache {
     const val MAX_BYTES = 4L * 1024 * 1024
+    /** Read cache rows lazily. The editor retains only a bounded quote, even for word-level transcripts. */
+    fun passage(context: android.content.Context, bookmark: Bookmark): String {
+        val identity = BrinkFeedParser.stableId(bookmark.episodeId)
+        val files = listOf(File(context.cacheDir, "transcript-v2-$identity.json"),
+            BrinkDeviceTranscriptStore.finished(context, bookmark.episodeId))
+        for (file in files) {
+            if (!file.isFile || file.length() > MAX_BYTES) continue
+            val result = runCatching {
+                android.util.JsonReader(BrinkBoundedFeedInputStream(file.inputStream(), MAX_BYTES).reader()).use { reader ->
+                    val cues = sequence {
+                        reader.beginArray()
+                        while (reader.hasNext()) {
+                            reader.beginObject()
+                            var start = -1L
+                            var end = -1L
+                            var text = ""
+                            while (reader.hasNext()) when (reader.nextName()) {
+                                "startMs" -> start = reader.nextLong()
+                                "endMs" -> end = reader.nextLong()
+                                "text" -> text = reader.nextString()
+                                else -> reader.skipValue()
+                            }
+                            reader.endObject()
+                            if (start > bookmark.positionMs + 5_000) break
+                            yield(TranscriptCue(start, end, text))
+                        }
+                    }
+                    club.cred.brink.thirdparty.PocketCastsPassage.window(cues.asIterable(), bookmark.positionMs)
+                }
+            }.getOrNull()
+            if (!result.isNullOrBlank()) return result
+        }
+        return ""
+    }
+
     fun read(file: File): String {
         require(file.length() <= MAX_BYTES) { "Saved transcript is too large to load safely" }
         return file.inputStream().use { input -> BrinkBoundedFeedInputStream(input, MAX_BYTES).reader(Charsets.UTF_8).use { it.readText() } }

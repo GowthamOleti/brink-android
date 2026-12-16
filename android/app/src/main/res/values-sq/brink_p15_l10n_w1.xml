@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Nisja</string>
+    <string name="brink_p15_open_brink_to">Hap Brink te</string>
+    <string name="brink_p15_open_brink_to_help">Zgjidh faqen e parë që sheh kur hapet Brink.</string>
+    <string name="brink_p15_page_inbox">Inbox</string>
+    <string name="brink_p15_page_library">Biblioteka</string>
+    <string name="brink_p15_page_search">Kërkimi</string>
+    <string name="brink_p15_inbox_search">Kërko episode të reja</string>
+    <string name="brink_p15_inbox_no_matches">Asnjë përputhje</string>
+    <string name="brink_p15_inbox_no_matches_body">Provo një titull, program ose frazë tjetër nga përshkrimi i një episodi.</string>
+    <string name="brink_p15_inbox_caught_up">Je në hap me gjithçka</string>
+    <string name="brink_p15_inbox_caught_up_body">Episodet që i shton në radhë, i përfundon ose i arkivon largohen nga Inbox. Kërkoji te Në vazhdim, Historiku i dëgjimit ose Arkivi.</string>
+    <string name="brink_p15_inbox_check_new">Kontrollo për episode të reja</string>
+    <string name="brink_p15_inbox_heading_tip">Prek një titull seksioni për të palosur ose shpalosur episodet e tij.</string>
+    <string name="brink_p15_pill_show_first">Zhvendose në fillim</string>
+    <string name="brink_p15_pill_open_here">Bëje të parazgjedhur në Inbox</string>
+    <string name="brink_p15_pill_hide">Fshih filtrin</string>
+    <string name="brink_p15_group_collapsed">I palosur</string>
+    <string name="brink_p15_group_expanded">I shpalosur</string>
+    <string name="brink_p15_group_by_genre">Sipas zhanrit</string>
+    <string name="brink_p15_group_other">Tjetër</string>
+    <string name="brink_p15_episodes_per_show">Episode për program</string>
+    <string name="brink_p15_home_layout">Pamja e Kreut</string>
+    <string name="brink_p15_home_standard">Standarde</string>
+    <string name="brink_p15_home_simple">E thjeshtë</string>
+    <string name="brink_p15_home_standard_help">Nis me karuselin dhe seksionet e Kreut që ke zgjedhur.</string>
+    <string name="brink_p15_home_simple_help">Nis me Vazhdo dëgjimin dhe Inbox-in tënd.</string>
+    <string name="brink_p15_home_simple_inbox_help">Hapet drejtpërdrejt te Inbox-i yt.</string>
+    <string name="brink_p15_expected_card">Publikimet e pritshme</string>
+    <string name="brink_p15_expected_card_help">Karta që tregon cilat programe priten sot. Orari i plotë mbetet në menynë e Inbox.</string>
+    <string name="brink_p15_carousel_source">Shfaq në karusel</string>
+    <string name="brink_p15_carousel_cards">Kartat</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kartë</item>
+        <item quantity="other">%d karta</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episode të reja</string>
+    <string name="brink_p15_carousel_starred">Nga programet e tua të preferuara</string>
+    <string name="brink_p15_carousel_new_help">Gjithçka e re nga programet që ndjek.</string>
+    <string name="brink_p15_carousel_up_next_help">Episodet që shtove në radhë, sipas radhës së luajtjes.</string>
+    <string name="brink_p15_carousel_starred_help">Episode të reja nga programet që dëgjon më shumë.</string>
+    <string name="brink_p15_carousel_empty_new">Asgjë e re tani për tani</string>
+    <string name="brink_p15_carousel_empty_new_body">Ndiq një program dhe episodet e tij të reja do të shfaqen këtu, gati për t\'u luajtur.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ende asgjë në radhë</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Shto një episod në radhë dhe ai do të rreshtohet këtu.</string>
+    <string name="brink_p15_carousel_empty_starred">Ende pa të preferuara</string>
+    <string name="brink_p15_carousel_empty_starred_body">Dëgjo një program për një kohë dhe episodet e tij të reja do ta prijnë këtë karusel.</string>
+    <string name="brink_p15_carousel_show_new">Shfaq episodet e reja</string>
+    <string name="brink_p15_auto_added_up_next">Shtuar automatikisht te Në vazhdim</string>
+    <string name="brink_p15_releases_stale">Publikimet mund të mos jenë të përditësuara</string>
+    <string name="brink_p15_releases_stale_body">Përditësuar së fundi: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Rrëshqitje e plotë majtas</string>
+    <string name="brink_p15_show_limits">Kufijtë për program</string>
+    <string name="brink_p15_show_limits_help">Jepi një programi numrin e vet të episodeve në ditë.</string>
+    <string name="brink_p15_search_followed_shows">Kërko te programet e ndjekura</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d program ka kufirin e vet</item>
+        <item quantity="other">%d programe kanë kufirin e vet</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Një rrëshqitje e plotë kryen veprimin më të jashtëm. Rrëshqitja djathtas e shton episodin në radhë; rrëshqitja majtas e arkivon ose e shënon si të dëgjuar.</string>
+    <string name="brink_p15_your_schedule">Orari yt</string>
+    <string name="brink_p15_good_morning">Mirëmëngjes</string>
+    <string name="brink_p15_good_afternoon">Mirëdita</string>
+    <string name="brink_p15_good_evening">Mirëmbrëma</string>
+    <string name="brink_p15_tomorrow">Nesër</string>
+    <string name="brink_p15_next_hour">brenda orës së ardhshme</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">brenda %d ore të ardhshme</item>
+        <item quantity="other">brenda %d orëve të ardhshme</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Ke %1$d episod që del sot: %2$d kanë dalë tashmë dhe %3$d priten %4$s.</item>
+        <item quantity="other">Ke %1$d episode që dalin sot: %2$d kanë dalë tashmë dhe %3$d priten %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Ke %1$d episod që del sot: %2$d kanë dalë tashmë dhe %3$d priten ende.</item>
+        <item quantity="other">Ke %1$d episode që dalin sot: %2$d kanë dalë tashmë dhe %3$d priten ende.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Ke %1$d episod të pritur sot. Ende nuk ka dalë; pritet %2$s.</item>
+        <item quantity="other">Ke %1$d episode të pritura sot. Asnjë nuk ka dalë ende; të gjitha priten %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Ke %1$d episod të pritur sot. Ende nuk ka dalë.</item>
+        <item quantity="other">Ke %1$d episode të pritura sot. Asnjë nuk ka dalë ende.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Episodi yt i pritur sot (%1$d) ka dalë tashmë.</item>
+        <item quantity="other">Të %1$d episodet e pritura sot kanë dalë tashmë.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ke %1$d episod të pritur nesër, rreth orës %2$s.</item>
+        <item quantity="other">Ke %1$d episode të pritura nesër, duke nisur rreth orës %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ke %1$d episod të pritur nesër.</item>
+        <item quantity="other">Ke %1$d episode të pritura nesër.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">Ke %1$d episod të pritur (%2$s), rreth orës %3$s.</item>
+        <item quantity="other">Ke %1$d episode të pritura (%2$s), duke nisur rreth orës %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">Ke %1$d episod të pritur (%2$s).</item>
+        <item quantity="other">Ke %1$d episode të pritura (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Tani · %1$s</string>
+    <string name="brink_p15_delayed">Me vonesë</string>
+    <string name="brink_p15_new_daily">Episode të reja çdo ditë</string>
+    <string name="brink_p15_usually_drops">Zakonisht del: %1$s</string>
+    <string name="brink_p15_surprise_drop">Publikim i papritur</string>
+    <string name="brink_p15_back_after">Rikthehet pas %1$s</string>
+    <string name="brink_p15_span_pair">%1$s dhe %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ditë</item>
+        <item quantity="other">%d ditë</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d muaj</item>
+        <item quantity="other">%d muaj</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d vit</item>
+        <item quantity="other">%d vjet</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Asgjë e pritur</string>
+    <string name="brink_p15_nothing_expected_on">Asnjë program që ndjek nuk del zakonisht atë ditë (%1$s).</string>
+    <string name="brink_p15_cadence_daily">Çdo ditë</string>
+    <string name="brink_p15_cadence_every">Çdo javë: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Çdo javë</string>
+    <string name="brink_p15_cadence_biweekly">Çdo dy javë</string>
+    <string name="brink_p15_cadence_monthly">Çdo muaj</string>
+    <string name="brink_p15_cadence_occasional">Herë pas here</string>
+    <string name="brink_p15_mark_as_played">Shëno si të dëgjuar</string>
+    <string name="brink_p15_mark_at_the_end">Në fund</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Mbetet %d min</item>
+        <item quantity="other">Mbeten %d min</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Quhet i përfunduar kur mbetet %d minutë, që mbylljet të mos e lënë të papërfunduar. Pauza nuk llogaritet kurrë. Nën 10 minuta, llogaritet dëgjimi i 90%%.</item>
+        <item quantity="other">Quhet i përfunduar kur mbeten %d minuta, që mbylljet të mos e lënë të papërfunduar. Pauza nuk llogaritet kurrë. Nën 10 minuta, llogaritet dëgjimi i 90%%.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Quhet i përfunduar vetëm në fund fare.</string>
+    <string name="brink_p15_rewind_on_resume">Kthim prapa kur vazhdon</string>
+    <string name="brink_p15_rewind_on_resume_help">Riluan pak audio pasi ke qenë larguar, që të rikujtosh kontekstin.</string>
+    <string name="brink_p15_rewind_amounts_footer">Sa riluhet varet nga sa gjatë ke bërë pauzë.</string>
+    <string name="brink_p15_rewind_right_away">Menjëherë</string>
+    <string name="brink_p15_rewind_after_30_minutes">Pas 30 minutash</string>
+    <string name="brink_p15_rewind_more_than_a_day">Mbi 24 orë</string>
+    <string name="brink_p15_rewind_none">Asnjë</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d sekondë</item>
+        <item quantity="other">%d sekonda</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minutë</item>
+        <item quantity="other">%d minuta</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Shfaq luajtësin e plotë kur nis një episod të ri në Brink.</string>
+    <string name="brink_p15_bookmarks">Faqerojtësit</string>
+    <string name="brink_p15_one_tap_bookmark">Faqerojtës me një prekje</string>
+    <string name="brink_p15_one_tap_bookmark_help">Ruaj një faqerojtës menjëherë kur prek Faqerojtës te luajtësi. Mbaj të shtypur butonin për të shtuar një shënim.</string>
+    <string name="brink_p15_bookmark_chime">Tingulli i faqerojtësit</string>
+    <string name="brink_p15_bookmark_chime_help">Luaj një tingull të shkurtër sa herë ruhet një faqerojtës.</string>
+    <string name="brink_p15_bookmark_saved">Faqerojtësi u ruajt</string>
+    <string name="brink_p15_bookmark_with_note">Shto një faqerojtës me shënim</string>
+    <string name="brink_p15_download_upcoming">Shkarko episodet e radhës</string>
+    <string name="brink_p15_no_upcoming_downloads">Asnjë episod i radhës nuk ka nevojë për shkarkim.</string>
+    <string name="brink_p15_mark_up_next_played">Shëno Në vazhdim si të dëgjuar</string>
+    <string name="brink_p15_mark_up_next_played_title">Të shënohet Në vazhdim si i dëgjuar?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d episod në pritje do të shënohet si i dëgjuar dhe do të largohet nga Në vazhdim. Mund ta rikthesh radhën nga historiku i Në vazhdim.</item>
+        <item quantity="other">%d episode në pritje do të shënohen si të dëgjuara dhe do të largohen nga Në vazhdim. Mund ta rikthesh radhën nga historiku i Në vazhdim.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Shënoji të gjitha si të dëgjuara</string>
+    <string name="brink_p15_queue_at_speed">%1$s · me %2$s</string>
+    <string name="brink_p15_history_search">Kërko episode dhe programe</string>
+    <string name="brink_p15_history_all">Të gjitha</string>
+    <string name="brink_p15_history_in_progress">Në vijim</string>
+    <string name="brink_p15_history_played">Të dëgjuara</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Rendit</string>
+    <string name="brink_p15_history_sort_recent">Më të rejat në fillim</string>
+    <string name="brink_p15_history_sort_oldest">Më të vjetrat në fillim</string>
+    <string name="brink_p15_history_sort_show">Emri i programit</string>
+    <string name="brink_p15_history_sort_length">Kohëzgjatja e episodit</string>
+    <string name="brink_p15_history_this_week">Më herët këtë javë</string>
+    <string name="brink_p15_history_this_month">Këtë muaj</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% e dëgjuar</string>
+    <string name="brink_p15_history_none_in_progress">Asnjë episod në vijim</string>
+    <string name="brink_p15_history_none_played">Asnjë episod i dëgjuar</string>
+    <string name="brink_p15_history_show_all">Shfaqi të gjitha</string>
+    <string name="brink_p15_history_remove_selected">Hiq nga historiku</string>
+    <string name="brink_p15_history_remove_detail">Pozicionet e ruajtura, shënimet e dëgjimit dhe statistikat e dëgjimit mbeten.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Të hiqet %d episod nga historiku?</item>
+        <item quantity="other">Të hiqen %d episode nga historiku?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Hiq %d episod</item>
+        <item quantity="other">Hiq %d episode</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Aktiviteti i fundit</string>
+    <string name="brink_p15_stats_share">Shpërndaj statistikat</string>
+    <string name="brink_p15_privacy_permissions">Lejet e Brink në cilësimet e Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Njoftimet, hapësira ruajtëse dhe qasje të tjera</string>
+    <string name="brink_p15_privacy_how_title">Si i trajton Brink të dhënat</string>
+    <string name="brink_p15_privacy_no_tracking">Pa gjurmim mes aplikacioneve</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink nuk të gjurmon në aplikacionet ose faqet e internetit të kompanive të tjera.</string>
+</resources>

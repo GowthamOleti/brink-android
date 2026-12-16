@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transcript passage thlang rawh</string>
+    <string name="brink_use_passage">Selection hmang rawh</string>
+    <string name="brink_passage_missing">He bookmark bulah hian timed transcript a awm lo. Episode transcript hawng la, quote chu manual-in ziak lut rawh.</string>
+    <string name="brink_metered_paused">Metered data-ah playback a chawlhsan</string>
+    <string name="brink_play_linked_clip">Clip play rawh · %1$s–%2$s</string>
+</resources>

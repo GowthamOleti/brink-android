@@ -70,7 +70,7 @@ internal object BrinkFeedCredentials {
         require(credential.username.length <= MAX_FIELD && credential.password.length <= MAX_FIELD)
         val sealed = seal(JSONObject().put("u", credential.username).put("p", credential.password).toString())
         synchronized(lock) {
-            check(preferences(context).edit().putString(key, sealed).commit()) { "Feed password could not be saved" }
+            check(preferences(context).commitChanges { putString(key, sealed) }) { "Feed password could not be saved" }
             byHost = null
         }
     }
@@ -78,7 +78,7 @@ internal object BrinkFeedCredentials {
     fun remove(context: Context, feedUrl: String) {
         val key = key(feedUrl) ?: return
         synchronized(lock) {
-            preferences(context).edit().remove(key).commit()
+            preferences(context).commitChanges { remove(key) }
             byHost = null
         }
     }

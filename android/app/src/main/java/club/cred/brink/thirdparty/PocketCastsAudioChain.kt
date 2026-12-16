@@ -73,6 +73,7 @@ class BrinkAudioRenderersFactory(context: Context) : DefaultRenderersFactory(con
     override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParameters: Boolean): AudioSink =
         DefaultAudioSink.Builder(context)
             .setAudioProcessorChain(chain)
+            .setAudioOutputProvider(club.cred.brink.BrinkVoiceOutputProvider(context))
             // PCM16 is required by the trimming processor. Float/offloaded playback would bypass it.
             .setEnableFloatOutput(false)
             .setEnableAudioOutputPlaybackParameters(false)

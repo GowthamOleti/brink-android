@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Синхронизация библиотеки Google недоступна в этой сборке.</string>
+    <string name="brink_car_sync_description">Используйте ту же учетную запись Google, что и на телефоне, для синхронизации подкастов, плейлистов и информации о ходе прослушивания.</string>
+    <string name="brink_car_opml_link">HTTPS-ссылка на файл OPML</string>
+    <string name="brink_car_section_sync">Синхронизация библиотеки</string>
+    <string name="brink_car_library_load_failed">Не удалось открыть вашу библиотеку. Закройте настройки и повторите попытку.</string>
+    <string name="brink_car_search_no_results">Нет подкастов, соответствующих \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Найдите подкаст, на который хотите подписаться.</string>
+    <string name="brink_car_refresh_episodes">Обновить выпуски</string>
+    <string name="brink_car_library_empty">Вы еще не подписаны ни на один подкаст. Добавьте некоторые, а затем просмотрите их на экране мультимедиа.</string>
+    <string name="brink_car_speed">Скорость</string>
+    <string name="brink_car_trim_silence_detail">Сокращает паузы в речи.</string>
+    <string name="brink_car_volume_boost">Увеличение громкости</string>
+    <string name="brink_car_volume_boost_detail">Громче голоса из-за дорожного шума</string>
+    <string name="brink_car_show_played">Показать проигранные эпизоды</string>
+    <string name="brink_car_show_played_detail">Включать воспроизведенные эпизоды при просмотре подкаста</string>
+    <string name="brink_car_metered_downloads">Загрузка через мобильные данные</string>
+    <string name="brink_car_metered_downloads_detail">Выключено: загрузка эпизодов по Wi-Fi будет отключена.</string>
+    <string name="brink_car_downloads_note">Загруженные эпизоды отображаются в разделе «Библиотека» → «Загрузки» на экране мультимедиа и воспроизводятся без подключения.</string>
+    <string name="brink_car_notices">Уведомления</string>
+    <string name="brink_car_library_notices">%1$s уведомления</string>
+    <string name="brink_car_document_load_failed">Не удалось загрузить этот документ.</string>
+    <string name="brink_car_about_version">Бринк для авто %1$s</string>
+    <string name="brink_car_about_guest">Слушайте в качестве гостя или подключите свою учетную запись Google для синхронизации библиотеки.</string>
+    <string name="brink_car_open_source_licences">Лицензии с открытым исходным кодом</string>
+</resources>

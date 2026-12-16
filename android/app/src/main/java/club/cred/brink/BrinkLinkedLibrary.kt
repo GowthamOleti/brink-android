@@ -32,23 +32,32 @@ internal object BrinkLinkedLibrary {
     private val timestamp = DateTimeFormatterBuilder().appendInstant(3).toFormatter()
     private val generation = AtomicLong()
 
-    fun invalidate() { generation.incrementAndGet() }
+    // Media hosts may bind the playback service without starting any activity.
+    @Volatile internal var service = java.lang.ref.WeakReference<BrinkPlaybackService>(null)
 
-    suspend fun synchronize(context: Context, model: BrinkViewModel? = null) = BrinkDriveBackup.mutex.withLock {
+    fun invalidate() { generation.incrementAndGet(); BrinkLiveChannel.credentialsChanged() }
+
+    /** True asks a background worker to retry a transient failure or unfinished page. */
+    suspend fun synchronize(context: Context, model: BrinkViewModel? = null, queueOnly: Boolean = false, positionId: String? = null): Boolean = BrinkDriveBackup.mutex.withLock {
         if (!BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED || !BrinkGoogleSyncClient.available || model?.canCheckCloud == false ||
-            BrinkGoogleSync.recoveringOnSignIn(context)) return@withLock
-        if (model == null && withContext(Dispatchers.IO) { BrinkStorage.googleSyncState(context).owner == null }) return@withLock
+            BrinkGoogleSync.recoveringOnSignIn(context)) return@withLock false
+        if (model == null && withContext(Dispatchers.IO) {
+            BrinkStorage.googleSyncState(context).owner == null &&
+                BrinkStorage.preferences(context, "brink-linked-sync-owner").getString("account", null) == null
+        }) return@withLock false
         val lease = generation.get()
+        val epoch = BrinkStorage.restoreEpoch()
         val coroutine = currentCoroutineContext()
         fun checkCurrent() {
             coroutine.ensureActive()
-            if (generation.get() != lease) throw CancellationException("The account link changed")
+            if (generation.get() != lease || epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring)
+                throw CancellationException("The account or library changed")
         }
         try {
-            val email = BrinkGoogleAccounts.email(context) ?: return@withLock
+            val email = BrinkGoogleAccounts.email(context) ?: return@withLock false
             val session = withContext(Dispatchers.IO) {
                 BrinkGoogleSyncSessionStore.read(context)?.takeIf { it.email.equals(email, true) && it.expiresAt > Instant.now() }
-            } ?: return@withLock
+            } ?: return@withLock false
             // The same guard as Drive sync: a library another Google account owns is never shared into this one.
             withContext(Dispatchers.IO) { BrinkGoogleSync.checkOwner(context, email, session.userId) }
             val link = BrinkGoogleSyncClient.linkedLibrary(session)
@@ -58,7 +67,7 @@ internal object BrinkLinkedLibrary {
                 BrinkStorage.linkedLibrary(context) { db ->
                     checkCurrent()
                     requireLocalOwner(context, session.userId)
-                    Pass(context, db, scope).capture()
+                    Pass(context, db, scope).capture(queueOnly, positionId)
                 }
             }
             repeat(12) {
@@ -77,20 +86,32 @@ internal object BrinkLinkedLibrary {
                     BrinkStorage.linkedLibrary(context) { db ->
                         checkCurrent()
                         val pass = Pass(context, db, scope)
-                        pass.capture() // Preserve commits made while the request was in flight.
+                        pass.capture(queueOnly) // Preserve commits made while the request was in flight.
                         pass.apply(reply, request.getJSONArray("mutations"))
                     }
                 }
-                if (model != null) {
-                    if (reply.getJSONArray("changes").length() > 0) model.refreshLinkedLibrary()
-                    applyPendingQueue(context, model, scope, ::checkCurrent)
+                if (model != null && reply.getJSONArray("changes").length() > 0) model.refreshLinkedLibrary()
+                if (!reply.getBoolean("hasMore")) {
+                    val drained = withContext(Dispatchers.IO) {
+                        BrinkStorage.linkedLibrary(context) { db -> Pass(context, db, scope).pending().length() == 0 }
+                    }
+                    if (drained) {
+                        applyPendingQueue(context, model, scope, ::checkCurrent)
+                        return@withLock false
+                    }
                 }
-                if (!reply.getBoolean("hasMore") && request.getJSONArray("mutations").length() < MAX_OUTBOX) return@withLock
             }
+            true
         } catch (cancelled: CancellationException) {
             if (!coroutine.isActive) throw cancelled
+            false
+        } catch (failure: BrinkGoogleSyncHttp) {
+            failure.status == 409 || failure.status == 429 || failure.status >= 500
+        } catch (_: java.io.IOException) {
+            true
         } catch (_: Exception) {
-            // Cursor and outstanding mutations are durable; a later foreground pass retries.
+            // Cursor and outstanding mutations are durable. Leave authentication and data errors to foreground sync.
+            false
         }
     }
 
@@ -101,17 +122,44 @@ internal object BrinkLinkedLibrary {
         val prefs = BrinkStorage.preferences(context, "brink-linked-sync-owner")
         val stored = prefs.getString("account", null)
         check(stored == null || stored == userId) { "A different Brink account owns this local library" }
-        if (stored == null) check(prefs.edit().putString("account", userId).commit())
+        if (stored == null) check(prefs.commitChanges { putString("account", userId) })
     }
 
-    private suspend fun applyPendingQueue(context: Context, model: BrinkViewModel, scope: String, checkCurrent: () -> Unit) {
+    private suspend fun applyPendingQueue(context: Context, model: BrinkViewModel?, scope: String, checkCurrent: () -> Unit) {
         val pending = withContext(Dispatchers.IO) {
             BrinkStorage.linkedLibrary(context) { db -> Pass(context, db, scope).pendingQueue() }
         } ?: return
         checkCurrent()
-        if (!model.applyLinkedQueue(pending.expected, pending.episodes)) return
+        val applied = withContext(Dispatchers.Main.immediate) {
+            checkCurrent()
+            val player = service.get()
+            when {
+                player != null -> player.applyLinkedQueue(pending, checkCurrent)
+                model != null -> model.applyLinkedQueue(pending.expected, pending.episodes)
+                else -> withContext(Dispatchers.IO) {
+                    BrinkStorage.linkedLibrary(context) { db ->
+                        checkCurrent()
+                        if (service.get() != null || BrinkStorage.restoring) return@linkedLibrary false
+                        val pass = Pass(context, db, scope)
+                        if (pass.pendingQueue()?.revision != pending.revision) return@linkedLibrary false
+                        val store = BrinkPlaybackStore(context)
+                        val before = store.snapshot()
+                        val target = queueTarget(pending.expected, pending.episodes, before,
+                            before.queue.filter { localOnlyEpisode(context, it) })
+                        if (before.queue != target) store.save(before.copy(queue = target))
+                        pass.didApplyQueue(pending.revision)
+                        false // Already acknowledged atomically with the cold timeline.
+                    }
+                }
+            }
+        }
+        if (!applied) return
+        checkCurrent()
         withContext(Dispatchers.IO) {
-            BrinkStorage.linkedLibrary(context) { db -> Pass(context, db, scope).didApplyQueue(pending.revision) }
+            BrinkStorage.linkedLibrary(context) { db ->
+                checkCurrent()
+                Pass(context, db, scope).didApplyQueue(pending.revision)
+            }
         }
     }
 
@@ -127,6 +175,13 @@ internal object BrinkLinkedLibrary {
                 arrayOf(to, from))
             for ((from, to) in shows) db.execSQL("UPDATE linked_library_items SET local_id = ? WHERE kind = 'follow' AND local_id = ?", arrayOf(to, from))
         }
+
+    internal fun queueTarget(expected: List<String>, shared: List<String>, before: PlaybackSnapshot,
+        deviceOnly: List<String>): List<String> {
+        val merged = if (before.queue == expected) shared else
+            BrinkCloudLibraryMerge.mergeQueues(expected, before.queue, shared, remoteFirst = false)
+        return (merged + deviceOnly).distinct().filterNot { it == before.currentId }
+    }
 
     internal data class PendingQueue(val revision: String, val expected: List<String>, val episodes: List<String>)
 
@@ -178,12 +233,14 @@ internal object BrinkLinkedLibrary {
             }
         }
 
-        fun capture() {
+        fun capture(queueOnly: Boolean = false, positionId: String? = null) {
+            if (positionId != null) captureResumes(positionId)
             val revision = BrinkStorage.googleSyncState(context).revision
             val captured = db.rawQuery("SELECT captured FROM linked_library_state WHERE scope = ?", arrayOf(scope)).use {
                 if (it.moveToFirst()) it.getLong(0) else -1
             }
-            if (captured == revision) return
+            captureQueueEdits()
+            if (queueOnly || captured == revision) return
             seeding = captured < 0 && cursor() == 0L
             val followed = prefs.getStringSet("followed", emptySet()).orEmpty()
             val liked = prefs.getStringSet("liked", emptySet()).orEmpty()
@@ -217,7 +274,7 @@ internal object BrinkLinkedLibrary {
                 captureItem("episode", "star:" + sha(starID.toByteArray()), id, payload)
             }
             captureRemovals("follow", followed, followedFeeds)
-            captureResumes(includeCompleted = !linked)
+            captureResumes()
             if (linked) {
                 captureRemovals("episode", liked)
                 captureBookmarks()
@@ -283,8 +340,8 @@ internal object BrinkLinkedLibrary {
             }
         }
 
-        private fun captureResumes(includeCompleted: Boolean) {
-            BrinkProgress(context).forEachLinkedResume(includeCompleted) { resume, completed ->
+        private fun captureResumes(positionId: String? = null) {
+            BrinkProgress(context).forEachLinkedResume(positionId) { resume, completed ->
                 if (resume.lastPlayedAt <= 0) return@forEachLinkedResume
                 val time = timestamp.format(Instant.ofEpochMilli(resume.lastPlayedAt))
                 val previousID = localKey("history", resume.episodeId)
@@ -295,7 +352,7 @@ internal object BrinkLinkedLibrary {
                 val prior = item("history", id)
                 if (prior != null && prior.modified >= time) return@forEachLinkedResume
                 val payload = wire.put("kind", "linked-resume-v1").put("positionMs", resume.positionMs)
-                if (includeCompleted) payload.put("completed", completed)
+                payload.put("completed", completed)
                 val mutation = UUID.randomUUID().toString()
                 enqueue("history", id, mutation, "upsert", time, payload)
                 put("history", id, Item(resume.episodeId, payload.toString(), time, mutation, ""))
@@ -314,8 +371,11 @@ internal object BrinkLinkedLibrary {
                 val previous = item("bookmark", id)
                 val payload = JSONObject().put("kind", "linked-bookmark-v1").put("episode", wire)
                     .put("positionMs", bookmark.positionMs).put("note", bookmark.note).put("excerpt", bookmark.excerpt)
+                    // Android's own key: the iPhone payload's "title" is the episode title, and it ignores unknown keys.
+                    .apply { if (bookmark.title.isNotEmpty()) put("bookmarkTitle", bookmark.title) }
                 val old = previous?.value?.let(::JSONObject)
-                if (old != null && old.optString("note") == bookmark.note && old.optString("excerpt") == bookmark.excerpt) continue
+                if (old != null && old.optString("note") == bookmark.note && old.optString("excerpt") == bookmark.excerpt &&
+                    old.optString("bookmarkTitle") == bookmark.title) continue
                 val time = if (previous == null && seeding) SEED_TIME else editedAt("bookmarks")
                 val mutation = UUID.randomUUID().toString()
                 enqueue("bookmark", id, mutation, "upsert", time, payload)
@@ -334,7 +394,7 @@ internal object BrinkLinkedLibrary {
                 val mutation = UUID.randomUUID().toString()
                 val time = editedAt("bookmarks")
                 enqueue("bookmark", key, mutation, "delete", time,
-                    old.apply { remove("note"); remove("excerpt") })
+                    old.apply { remove("note"); remove("excerpt"); remove("bookmarkTitle") })
                 put("bookmark", key, Item(local, null, time, mutation, ""))
             }
         }
@@ -410,17 +470,88 @@ internal object BrinkLinkedLibrary {
             put("folder", "podcast-folders", Item(null, data, time, revision, ""))
         }
 
+        private fun order(name: String): List<String> {
+            val values = item("queue-state", name)?.value?.let(::JSONArray) ?: return emptyList()
+            return List(values.length(), values::getString)
+        }
+
+        private fun saveOrder(name: String, ids: List<String>) =
+            put("queue-state", name, Item(null, JSONArray(ids).toString(), "", "", ""))
+
+        // "local" is the last observed device order, "sent" its public keys and "server" the
+        // ordered echo. Never diff against a partial server page or a deferred player replacement.
+        private fun captureQueueEdits() {
+            val local = BrinkPlaybackStore(context).existingSnapshot()?.queue ?: return
+            val previous = order("local")
+            if (local == previous) return
+            val before = order("sent")
+            val byKey = linkedMapOf<String, String>()
+            for (id in local) {
+                val known = localKey("queue-episode", id)
+                val key = known ?: BrinkCatalogStore.preview(context, id)?.let(::queueEpisode)?.let {
+                    BrinkQueueDelta.key(it.getString("audioURL"))
+                } ?: continue
+                byKey.putIfAbsent(key, id)
+            }
+            val time = editedAt(BrinkSyncEditTimes.QUEUE)
+            val next = byKey.keys.toList()
+            BrinkQueueDelta.diff(before, next) { key, after, add ->
+                val episode = if (add) BrinkCatalogStore.preview(context, byKey.getValue(key))?.let(::queueEpisode) else null
+                if (!add || episode != null) {
+                    val mutation = UUID.randomUUID().toString()
+                    if (add) put("queue-episode", key, Item(byKey[key], "1", time, mutation, ""))
+                    enqueue("queue", "item:$key", mutation, "upsert", time, BrinkQueueDelta.edit(key, after, episode))
+                }
+            }
+            saveOrder("local", local)
+            saveOrder("sent", next)
+        }
+
+        private fun receiveQueueEdits(rows: JSONArray) {
+            var server: MutableList<String>? = null
+            var revision = ""
+            for (index in 0 until rows.length()) {
+                val row = rows.getJSONObject(index)
+                val change = BrinkQueueDelta.read(row) ?: continue
+                val key = change.getString("key")
+                val episode = change.optJSONObject("episode")
+                if (episode != null) {
+                    val local = item("queue-episode", key)?.local?.takeIf { BrinkCatalogStore.containsEpisode(context, it) }
+                        ?: episodeFor(episode) ?: continue
+                    put("queue-episode", key, Item(local, "1", "", "", ""))
+                }
+                val list = server ?: order("server").toMutableList().also { server = it }
+                BrinkQueueDelta.apply(list, change)
+                revision = row.getString("mutationID")
+            }
+            val keys = server ?: return
+            saveOrder("server", keys)
+            val episodes = keys.mapNotNull { item("queue-episode", it)?.local }.distinct()
+            val expected = BrinkPlaybackStore(context).existingSnapshot()?.queue.orEmpty()
+            val value = JSONObject().put("episodes", JSONArray(episodes)).put("expected", JSONArray(expected))
+                .put("delta", true)
+            put("queue", "pending", Item(null, value.toString(), "", revision, ""))
+        }
+
         private fun captureQueue() {
             val previous = item("queue", "up-next")
             if (item("queue", "pending")?.value != null) return
             val playback = BrinkPlaybackStore(context).snapshot()
             val queue = JSONArray()
-            for (id in playback.queue) BrinkCatalogStore.preview(context, id)?.let(::queueEpisode)?.let(queue::put)
+            var bytes = 2
+            for (id in playback.queue) {
+                val row = BrinkCatalogStore.preview(context, id)?.let(::queueEpisode) ?: continue
+                bytes += row.toString().toByteArray().size + if (queue.length() == 0) 0 else 1
+                // An oversize queue must not block progress or publish a truncated replacement.
+                if (bytes > MAX_QUEUE) return
+                queue.put(row)
+            }
             val fingerprint = queueIdentity(queue)
             if (previous?.value == fingerprint || previous == null && queue.length() == 0) return
             val id = UUID.randomUUID().toString()
-            val time = if (previous == null && seeding) SEED_TIME else timestamp.format(Instant.now())
+            val time = if (previous == null && seeding) SEED_TIME else editedAt(BrinkSyncEditTimes.QUEUE)
             val manifest = encodeChunks("queue", id, "up-next-chunk", queue, time).put("kind", "up-next-manifest")
+                .put("androidEdits", true)
             enqueue("queue", "up-next", id, "upsert", time, manifest)
             put("queue", "up-next", Item(null, fingerprint, time, id, ""))
         }
@@ -445,6 +576,7 @@ internal object BrinkLinkedLibrary {
             require(next >= cursor())
             val rows = response.getJSONArray("changes")
             for (index in 0 until rows.length()) applyChange(rows.getJSONObject(index))
+            receiveQueueEdits(rows)
             // A successful response covers submitted IDs even on retry, when the server
             // may already have accepted an ID and omits it from acceptedMutationIDs.
             for (index in 0 until sent.length()) {
@@ -523,7 +655,8 @@ internal object BrinkLinkedLibrary {
                     val local = if (upsert) episodeFor(wire) else previous?.local
                     if (local != null) {
                         BrinkBookmarksStore(context).applyLinked(Bookmark(local, position,
-                            payload.optString("note").take(20_000), payload.optString("excerpt").take(20_000)), upsert)
+                            payload.optString("note").take(20_000), payload.optString("excerpt").take(20_000),
+                            payload.optString("bookmarkTitle").take(Bookmark.TITLE_MAX)), upsert)
                     }
                     put(kind, key, Item(local, payload.toString().takeIf { upsert && local != null }, time, revision, device))
                 }
@@ -548,7 +681,7 @@ internal object BrinkLinkedLibrary {
                     }
                     val remaining = before.filter { it.getString("id") != id }
                     val next = if (updated == null) remaining else remaining + updated
-                    check(prefs.edit().putString("playlists", JSONArray(next).toString()).commit())
+                    check(prefs.commitChanges { putString("playlists", JSONArray(next).toString()) })
                 }
                 kind == "folder" && key == "podcast-folders" && tag == "podcast-folder-state" && upsert -> {
                     val rows = payload.getJSONArray("definitions")
@@ -571,7 +704,13 @@ internal object BrinkLinkedLibrary {
                 }
                 kind == "queue" && key == "up-next" && tag == "up-next-manifest" && upsert -> {
                     val queue = assembleQueue(payload)
+                    if (payload.optBoolean("androidEdits")) {
+                        put(kind, key, Item(null, queueIdentity(queue), time, revision, device))
+                        return
+                    }
                     val episodes = List(queue.length()) { index -> episodeFor(queue.getJSONObject(index)) }.filterNotNull().distinct()
+                    // An unreadable/private-only manifest is not an explicit Clear Up Next.
+                    if (queue.length() > 0 && episodes.isEmpty()) return
                     val pending = JSONObject().put("episodes", JSONArray(episodes))
                         .put("expected", JSONArray(BrinkPlaybackStore(context).snapshot().queue))
                     put("queue", "pending", Item(null, pending.toString(), time, revision, device))
@@ -583,7 +722,7 @@ internal object BrinkLinkedLibrary {
         private fun membership(pref: String, id: String, enabled: Boolean) {
             val before = prefs.getStringSet(pref, emptySet()).orEmpty()
             val next = if (enabled) before + id else before - id
-            if (next != before) check(prefs.edit().putStringSet(pref, next).commit())
+            if (next != before) check(prefs.commitChanges { putStringSet(pref, next) })
         }
 
         private fun showFor(feed: String, name: String, artist: String, art: String): String? {
@@ -658,6 +797,17 @@ internal object BrinkLinkedLibrary {
         }
 
         fun didApplyQueue(revision: String) {
+            val pending = item("queue", "pending") ?: return
+            if (pending.winner != revision) return
+            val value = JSONObject(pending.value ?: return)
+            if (value.optBoolean("delta")) {
+                val ids = value.getJSONArray("episodes")
+                val current = BrinkPlaybackStore(context).existingSnapshot()?.currentId
+                val shared = List(ids.length(), ids::getString).filterNot { it == current }
+                val currentKey = current?.let { localKey("queue-episode", it) }
+                saveOrder("sent", order("server").filterNot { it == currentKey })
+                saveOrder("local", shared)
+            }
             db.delete("linked_library_items", "scope = ? AND kind = 'queue' AND id = 'pending' AND winner = ?", arrayOf(scope, revision))
             db.execSQL("UPDATE linked_library_state SET captured = -1 WHERE scope = ?", arrayOf(scope))
         }
@@ -701,6 +851,29 @@ internal object BrinkLinkedLibrary {
         "bookmark:" + sha("${audioKey(audio)}|$position".toByteArray())
 
     private fun audioKey(value: String): String = web(value) ?: value
+
+    internal suspend fun remoteDescription(context: Context, local: String): Pair<String, String>? =
+        withContext(Dispatchers.IO) {
+            val episode = BrinkCatalogStore.preview(context, local) ?: return@withContext null
+            val wire = queueEpisode(episode) ?: return@withContext null
+            ("resume:" + sha(wire.getString("audioURL").toByteArray())) to episode.title.ifBlank { "Episode" }
+        }
+
+    internal suspend fun remoteEpisode(context: Context, key: String): String? {
+        val session = withContext(Dispatchers.IO) { BrinkGoogleSyncSessionStore.read(context) } ?: return null
+        val scope = BrinkGoogleSyncClient.linkedLibrary(session) ?: "google:${session.userId}"
+        suspend fun lookup() = withContext(Dispatchers.IO) {
+            BrinkStorage.linkedLibrary(context) { db ->
+                db.rawQuery("SELECT local_id FROM linked_library_items WHERE scope=? AND kind='history' AND id=? AND value IS NOT NULL",
+                    arrayOf(scope, key)).use { if (it.moveToFirst()) it.getString(0) else null }
+            }
+        }
+        val id = lookup() ?: run {
+            synchronize(context, queueOnly = true)
+            lookup()
+        } ?: return null
+        return id.takeIf { remoteDescription(context, id)?.first == key }
+    }
 
     private fun queueEpisode(episode: Episode): JSONObject? {
         if (episode.showId == "local-files") return null

@@ -13,14 +13,12 @@
     <string name="brink_ui2_topic_lame_jokes">Glume proaste</string>
     <string name="brink_ui2_topic_history">Istoric</string>
     <string name="brink_download_filter_title">Starea descărcării</string>
-    <string name="brink_playlist_new_smart">Playlist inteligent nou</string>
     <string name="brink_shortcut_no_downloads">Nimic descărcat încă</string>
     <string name="brink_shortcut_no_likes">Nimic păstrat aproape încă</string>
     <string name="brink_shortcut_no_bookmarks">Niciun moment marcat încă</string>
     <string name="brink_search_liked">Caută în episoadele apreciate</string>
     <string name="brink_collection_liked_episodes">Episoade apreciate</string>
     <string name="brink_collection_favourites">PREFERATELE TALE</string>
-    <string name="brink_bookmark_note_unsaved">Salvezi modificările?</string>
     <string name="brink_bookmark_note_play_clip">Redă clipul</string>
     <string name="brink_collection_offline">SALVAT OFFLINE</string>
     <string name="brink_collection_cleanup">Curăță</string>

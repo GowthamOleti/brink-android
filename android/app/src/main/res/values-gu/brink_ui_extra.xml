@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ની સાચવેલી સૂચિના દરેક સાંભળેલા એપિસોડ આર્કાઇવ કરો. ઑફલાઇન નકલો અને અપ નેક્સ્ટની બાકી એન્ટ્રીઓ દૂર કરવામાં આવે છે. હાલનો એપિસોડ, ગમ્યું, બુકમાર્ક અને સાંભળવાનો ઇતિહાસ રહે છે.</string>
     <string name="brink_ui_archive_selected_d70bea">પસંદ કરેલા આર્કાઇવ કરો</string>
     <string name="brink_ui_archived_eddc81">આર્કાઇવ કરેલા</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">મર્યાદા પર, “આગળ ચલાવો” એ જ રિફ્રેશના “પછી ચલાવો” રિલીઝને બદલી શકે છે. અપ નેક્સ્ટમાં પહેલેથી રહેલા એપિસોડ કતારમાં રહે છે.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">મર્યાદા પર, હવે પછી ચલાવો એ જ રિફ્રેશની છેલ્લે ચલાવો રિલીઝને બદલી શકે છે. અપ નેક્સ્ટમાં પહેલેથી રહેલા એપિસોડ કતારમાં જ રહે છે.</string>
     <string name="brink_ui_audio_and_video_0b7345">ઑડિયો અને વીડિયો</string>
     <string name="brink_ui_audio_only_bdba76">માત્ર ઑડિયો</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">સેટિંગ્સ → ડાઉનલોડ્સમાં સ્વચાલિત ડાઉનલોડ બંધ છે; આ કામ કરે તે માટે તેને ચાલુ કરો.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">તમારી લાઇબ્રેરી લોડ અથવા રિસ્ટોર થતી હોય ત્યારે સ્વચાલિત કતાર સેટિંગ્સ ઉપલબ્ધ નથી.</string>
     <string name="brink_ui_available_offline_3e5798">ઑફલાઇન ઉપલબ્ધ</string>
-    <string name="brink_ui_best_day_16161d">શ્રેષ્ઠ દિવસ %1$s</string>
     <string name="brink_ui_black_b406fb">કાળો</string>
     <string name="brink_ui_bookmark_441da1">બુકમાર્ક</string>
     <string name="brink_ui_bookmark_current_position_1a8553">હાલની જગ્યા બુકમાર્ક કરો</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">સંસ્કૃતિ અને કલા</string>
     <string name="brink_ui_current_folder_5aeab2">હાલનું ફોલ્ડર</string>
     <string name="brink_ui_cycle_playback_speed_0405db">પ્લેબેક ગતિ બદલો</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">છેલ્લા 30 દિવસનું રોજનું સાંભળવું</string>
     <string name="brink_ui_dark_ae1ef0">ઘેરો</string>
     <string name="brink_ui_date_followed_462d1d">અનુસર્યાની તારીખ</string>
     <string name="brink_ui_days_listened_817604">સાંભળેલા દિવસો</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">છુપાવેલા શો</string>
     <string name="brink_ui_hide_transcript_53025e">ટ્રાન્સક્રિપ્ટ છુપાવો</string>
     <string name="brink_ui_ideas_interviews_6a9add">વિચારો અને ઇન્ટરવ્યૂ</string>
-    <string name="brink_ui_in_total_9fdc22">કુલ %1$s</string>
     <string name="brink_ui_in_up_next_102205">અપ નેક્સ્ટમાં</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">અપ નેક્સ્ટમાં છે. અપ નેક્સ્ટમાંથી દૂર કરો</string>
-    <string name="brink_ui_inactive_episodes_010081">નિષ્ક્રિય એપિસોડ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ઇનબોક્સ વિકલ્પો</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">બધા અનુસરેલા શો સામેલ છે</string>
     <string name="brink_ui_intro_and_outro_32444e">ઇન્ટ્રો અને આઉટ્રો</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">પ્લેબેક અટક્યું · ફરી પ્રયાસ કરવા ચલાવો દબાવો</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">સાંભળેલા એપિસોડ “પૂર્ણ” માં છે.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">સાંભળેલા એપિસોડ “પૂર્ણ” માં અને આર્કાઇવ કરેલા “આર્કાઇવ કરેલા” માં છે.</string>
-    <string name="brink_ui_played_episodes_fcf595">સાંભળેલા એપિસોડ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">પ્લેયર અને મિની-પ્લેયર</string>
     <string name="brink_ui_playing_298c39">ચાલી રહ્યું છે</string>
     <string name="brink_ui_playing_now_885700">હમણાં ચાલી રહ્યું છે</string>
@@ -355,10 +350,6 @@
         <item quantity="one">પ્રકરણ 1 પહેલાં · %1$d પ્રકરણ</item>
         <item quantity="other">પ્રકરણ 1 પહેલાં · %1$d પ્રકરણ</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d દિવસ સાંભળ્યું · શ્રેષ્ઠ દિવસ %2$s</item>
-        <item quantity="other">%1$d દિવસ સાંભળ્યું · શ્રેષ્ઠ દિવસ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">%1$d ડાઉનલોડ ડિલીટ કરો · %2$s</item>
         <item quantity="other">%1$d ડાઉનલોડ ડિલીટ કરો · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">%2$s ના સૌથી નવા %1$d ન સાંભળેલા એપિસોડ ઑફલાઇન સાંભળવા માટે સાચવો. ડાઉનલોડ્સ તમારા મોબાઇલ-ડેટા સેટિંગને અનુસરે છે.</item>
         <item quantity="other">%2$s ના સૌથી નવા %1$d ન સાંભળેલા એપિસોડ ઑફલાઇન સાંભળવા માટે સાચવો. ડાઉનલોડ્સ તમારા મોબાઇલ-ડેટા સેટિંગને અનુસરે છે.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">પહેલા %1$d પસંદ કરો</item>
-        <item quantity="other">પહેલા %1$d પસંદ કરો</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">%2$d માંથી પહેલા %1$d એપિસોડ બતાવી રહ્યા છે.</item>

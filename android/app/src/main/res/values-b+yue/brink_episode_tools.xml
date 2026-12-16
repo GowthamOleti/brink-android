@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">揀轉錄段落</string>
+    <string name="brink_use_passage">用選擇</string>
+    <string name="brink_passage_missing">呢個書籤附近冇定時轉錄文件。打開劇集轉錄或者手動輸入報價。</string>
+    <string name="brink_metered_paused">播放暫停咗計量數據</string>
+    <string name="brink_play_linked_clip">播放片段 · %1$s–%2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ପାସ୍ ବାଛନ୍ତୁ |</string>
+    <string name="brink_use_passage">ଚୟନ ବ୍ୟବହାର କରନ୍ତୁ |</string>
+    <string name="brink_passage_missing">ଏହି ବୁକମାର୍କ ନିକଟରେ କ tim ଣସି ସମୟସୀମା ନାହିଁ | ଏପିସୋଡ୍ ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ ଖୋଲନ୍ତୁ କିମ୍ବା ନିଜେ କୋଟ୍ ପ୍ରବେଶ କରନ୍ତୁ |</string>
+    <string name="brink_metered_paused">ମିଟର ଡାଟା ଉପରେ ପ୍ଲେକ୍ ବିରାମ |</string>
+    <string name="brink_play_linked_clip">କ୍ଲିପ୍ ଚଲାନ୍ତୁ · %1$s–%2$s</string>
+</resources>

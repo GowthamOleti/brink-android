@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google ביבליאָטעק סינק איז ניט בנימצא אין דעם בילד.</string>
+    <string name="brink_car_sync_description">ניצן די זעלבע Google חשבון ווי אויף דיין טעלעפאָן צו סינק דיין פּאָדקאַסץ, פּלייַליסץ און צוגעהערט פּראָגרעס.</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">ביבליאָטעק סינק</string>
+    <string name="brink_car_library_load_failed">אײַער ביבליאָטעק האָט ניט געקענט עפֿענען. נאָענט סעטטינגס און פּרובירן ווידער.</string>
+    <string name="brink_car_search_no_results">קיין פּאָדקאַסץ גלייַכן \"%1$s\".</string>
+    <string name="brink_car_search_prompt">זוכן פֿאַר אַ פּאָדקאַסט צו נאָכפאָלגן.</string>
+    <string name="brink_car_refresh_episodes">דערפרישן עפּיזאָדן</string>
+    <string name="brink_car_library_empty">איר נאָכפאָלגן נאָך קיין פּאָדקאַסץ. לייג עטלעכע, און בלעטער זיי פֿון די מידיאַ פאַרשטעלן.</string>
+    <string name="brink_car_speed">ספּיד</string>
+    <string name="brink_car_trim_silence_detail">פאַרקירצט פּויזעס אין רייד</string>
+    <string name="brink_car_volume_boost">בוסט באַנד</string>
+    <string name="brink_car_volume_boost_detail">העכערע קולות איבער וועג־רעש</string>
+    <string name="brink_car_show_played">ווייַזן פּלייַעד עפּיסאָודז</string>
+    <string name="brink_car_show_played_detail">אַרייַננעמען פּלייַעד עפּיסאָודז ווען איר בראַוזינג אַ פּאָדקאַסט</string>
+    <string name="brink_car_metered_downloads">אראפקאפיע אויף רירעוודיק דאַטן</string>
+    <string name="brink_car_metered_downloads_detail">אויסגעלאשן האלט עפּיזאָד דאַונלאָודז צו Wi-Fi</string>
+    <string name="brink_car_downloads_note">דאַונלאָודיד עפּיסאָודז דערשייַנען אונטער ביבליאָטעק → דאַונלאָודז אויף די מידיאַ פאַרשטעלן און שפּיל אָן אַ קשר.</string>
+    <string name="brink_car_notices">נאטיצן</string>
+    <string name="brink_car_library_notices">%1$s נאטיצן</string>
+    <string name="brink_car_document_load_failed">דער דאקומענט קען ניט זיין לאָודיד.</string>
+    <string name="brink_car_about_version">ברינק פֿאַר קאַרס %1$s</string>
+    <string name="brink_car_about_guest">הערן ווי אַ גאַסט אָדער פאַרבינדן דיין Google חשבון אין ביבליאָטעק סינק.</string>
+    <string name="brink_car_open_source_licences">עפֿענען מקור לייסאַנסיז</string>
+</resources>

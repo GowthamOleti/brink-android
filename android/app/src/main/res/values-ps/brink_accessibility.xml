@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">لاسرسی</string>
+    <string name="brink_a11y_high_contrast">برعکس زیات کړئ</string>
+    <string name="brink_a11y_high_contrast_help">متن او سرحدونه روښانه کړئ. د نقلونو لپاره اعظمي برعکس وکاروئ.</string>
+    <string name="brink_a11y_bold_text">پنډ لیک</string>
+    <string name="brink_a11y_bold_text_help">د سرلیکونو، لیبلونو او متن لپاره غټ توري وکاروئ.</string>
+    <string name="brink_a11y_manual_transcript">په لاسي ډول لیږدونه سکرول کړئ</string>
+    <string name="brink_a11y_manual_transcript_help">د اتومات خوځېدو لپاره «پلے بیک تعقیب کړئ» وټاکئ.</string>
+    <string name="brink_a11y_extended_undo">د بیرته راګرځولو لپاره ډیر وخت</string>
+    <string name="brink_a11y_extended_undo_help">«بېرته ګرځول» لږ تر لږه د 30 ثانیو لپاره وښایئ.</string>
+    <string name="brink_a11y_system">Android · لاسرسی · ترتیبات</string>
+    <string name="brink_a11y_system_help">د متن اندازه، لویوالی، د سکرین لوستونکي او نور ترتیبات تنظیم کړئ.</string>
+    <string name="brink_a11y_time">%1$s له %2$s</string>
+</resources>

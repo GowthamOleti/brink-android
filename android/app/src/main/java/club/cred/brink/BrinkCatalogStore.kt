@@ -10,6 +10,8 @@ import java.io.Reader
 import java.lang.ref.WeakReference
 import java.math.BigDecimal
 import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneId
 import java.util.UUID
 
 /** Incremental catalog: startup reads headers and screens fetch previews in pages. Full bodies are
@@ -17,12 +19,13 @@ import java.util.UUID
 internal data class BrinkEpisodePreviewPage(val episodes: List<Episode>, val nextOffset: Int, val total: Int, val generation: Long)
 
 internal data class BrinkEpisodeBrowseKey(val id: String, val title: String, val publishedAt: Long,
-    val durationSeconds: Long, val seasonNumber: Int?, val audio: String, val guid: String) {
+    val durationSeconds: Long, val seasonNumber: Int?, val audio: String, val guid: String,
+    val episodeNumber: Int? = null) {
     companion object {
         fun decode(row: JSONObject) = BrinkEpisodeBrowseKey(row.getString("id"), row.getString("title"),
             row.optLong("publishedAt"), row.optLong("duration"), (row.opt("seasonNumber") as? Number)?.let { value ->
                 value.toInt().takeIf { it > 0 && it.toDouble() == value.toDouble() }
-            }, row.getString("audio"), row.optString("guid"))
+            }, row.getString("audio"), row.optString("guid"), BrinkCatalogCodec.episodeNumber(row))
     }
 }
 
@@ -51,7 +54,7 @@ internal object BrinkCatalogStore {
             val value = byte.toInt() and 255; chars[index * 2] = digits[value ushr 4]; chars[index * 2 + 1] = digits[value and 15]
         } }.concatToString()
     }
-    private fun digest(value: String) = hex(MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8)))
+    private fun digest(value: String) = BrinkDigests.sha256Hex(value)
     private fun showKey(id: String) = PREFIX + "show/" + digest(id)
     internal val localFilesRecord: String by lazy { showKey("local-files") }
     private fun episodeKey(slot: String, id: String) = PREFIX + "episode/" + slot + "/" + digest(id)
@@ -201,6 +204,50 @@ internal object BrinkCatalogStore {
             checkCurrent()
             previews(context, showId, batch)
         }.also { checkCurrent() }
+    }
+
+    /** Read one eligible preview per local day when indexed, with a streaming fallback for older catalogs. */
+    fun releasePreviews(context: Context, showId: String, since: Long, until: Long, zone: ZoneId,
+        maxDays: Int, checkCurrent: () -> Unit): Sequence<Episode> {
+        require(maxDays > 0)
+        checkCurrent()
+        val stored = document(context, showKey(showId))
+        val slot = stored.getString("slot")
+        fun preview(id: String) = BrinkCatalogCodec.episode(document(context, previewKey(slot, id)), detailsLoaded = false)
+        val sample = ArrayList<Episode>(maxDays)
+        var newestSampleDayStart = Long.MAX_VALUE
+        val indexed = BrinkStorage.visitCatalogDatedIds(context, slot, stored.getInt("episodeCount"), since, until) { id, published ->
+            checkCurrent()
+            if (published < newestSampleDayStart) {
+                val episode = preview(id)
+                if (!BrinkYouTubeFeedUrl.isWatch(episode)) {
+                    sample += episode
+                    newestSampleDayStart = Instant.ofEpochMilli(published).atZone(zone).toLocalDate()
+                        .atStartOfDay(zone).toInstant().toEpochMilli()
+                }
+            }
+            sample.size < maxDays
+        }
+        if (indexed) return sample.asSequence()
+        // Older catalogs populate browse keys in small batches. The schedule still holds only its newest days.
+        return browseKeys(context, showId, checkCurrent).filter { it.publishedAt in since.coerceAtLeast(1L)..until }
+            .map { checkCurrent(); preview(it.id) }
+    }
+
+    /** Car browsing cannot wait for a legacy show's entire index to be populated. */
+    internal fun carRelease(context: Context, showId: String, since: Long, until: Long,
+        eligible: (String) -> Boolean): Episode? {
+        val stored = document(context, showKey(showId))
+        val ids = ArrayList<String>(4)
+        val indexed = BrinkStorage.visitCatalogDatedIds(context, stored.getString("slot"), stored.getInt("episodeCount"),
+            since, until) { id, _ ->
+            if (eligible(id)) ids.add(id)
+            ids.size < 4
+        }
+        val candidates = if (indexed) previews(context, showId, ids)
+            else showPreviewPage(context, showId, 0, 4).episodes
+        return candidates.asSequence().filter { it.publishedAt in since..until && eligible(it.id) && !BrinkYouTubeFeedUrl.isWatch(it) }
+            .maxByOrNull { it.publishedAt }
     }
 
     fun latestEligiblePreview(context: Context, showId: String, until: Long,
@@ -370,6 +417,19 @@ internal object BrinkCatalogStore {
             episodeShowId(context, id)
         }
 
+    internal fun fillDuration(context: Context, id: String, audio: String, seconds: Long) = BrinkStorage.transaction(context) {
+        val slot = reference(context, id)?.getString("slot") ?: return@transaction
+        val name = previewKey(slot, id)
+        val preview = document(context, name)
+        if (seconds <= 0 || preview.optLong("duration") > 0 || preview.optString("audio") != audio) return@transaction
+        val key = episodeKey(slot, id)
+        val body = document(context, key)
+        if (body.optLong("duration") > 0 || body.optString("audio") != audio) return@transaction
+        BrinkStorage.writeCatalogRecord(context, key, body.put("duration", seconds).toString())
+        BrinkStorage.writeCatalogRecord(context, name, preview.put("duration", seconds).toString())
+        BrinkStorage.saveCatalogBrowseKey(context, name, BrinkEpisodeBrowseKey.decode(preview))
+    }
+
     fun preview(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
         val index = reference(context, id) ?: return@transaction null
         BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
@@ -519,7 +579,7 @@ internal object BrinkCatalogStore {
             // Kotlin's stable sort preserves publisher order for tied dates, followed by retained rows.
             (episodes.episodeDates() + older).sortedByDescending { it.second }.forEach { (id, _) ->
                 checkCurrent()
-                if (id in episodes.ids) target.episode(episodes.read(id, header)) else target.keepEpisode(id)
+                if (id in episodes.ids) target.feedEpisode(episodes.read(id, header)) else target.keepEpisode(id)
             }
             target.finish(BrinkCatalogCodec.header(header))
         }
@@ -583,7 +643,7 @@ internal object BrinkCatalogStore {
         ordered.forEach { id ->
             val episode = incoming[id]
             if (episode != null && (episode.detailsLoaded || !BrinkStorage.hasRecord(context, episodeKey(target.slot, id))))
-                target.episode(BrinkCatalogCodec.episode(episode))
+                target.feedEpisode(BrinkCatalogCodec.episode(episode))
             else target.keepEpisode(id)
         }
         target.finish(BrinkCatalogCodec.header(show))
@@ -757,6 +817,17 @@ internal object BrinkCatalogStore {
             owner.write(idsKey(slot, page++), JSONArray(pendingIds).toString(), slot)
             pendingIds.clear()
         }
+        // A later refresh of an RSS feed without durations must not erase a recovered length.
+        // Read only the preview for this slot and never inherit across changed enclosures or restores.
+        fun feedEpisode(json: JSONObject) {
+            if (json.optLong("duration") <= 0) {
+                val prior = BrinkStorage.read(context, previewKey(slot, json.getString("id")))?.let(::JSONObject)
+                if (prior != null && prior.optString("audio") == json.optString("audio") && prior.optLong("duration") > 0)
+                    json.put("duration", prior.optLong("duration"))
+            }
+            episode(json)
+        }
+
         fun episode(json: JSONObject) {
             val id = json.getString("id")
             BrinkCatalogCodec.episode(json) // Validate one frame only.

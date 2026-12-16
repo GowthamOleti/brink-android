@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google kitaplık senkronizasyonu bu yapıda kullanılamıyor.</string>
+    <string name="brink_car_sync_description">Podcast\'lerinizi, çalma listelerinizi ve dinleme ilerlemenizi senkronize etmek için telefonunuzdakiyle aynı Google hesabını kullanın.</string>
+    <string name="brink_car_opml_link">OPML dosyasına HTTPS bağlantısı</string>
+    <string name="brink_car_section_sync">Kitaplık senkronizasyonu</string>
+    <string name="brink_car_library_load_failed">Kitaplığınız açılamadı. Ayarları kapatıp tekrar deneyin.</string>
+    <string name="brink_car_search_no_results">\"%1$s\" ile eşleşen podcast yok.</string>
+    <string name="brink_car_search_prompt">Takip edilecek bir podcast arayın.</string>
+    <string name="brink_car_refresh_episodes">Bölümleri yenile</string>
+    <string name="brink_car_library_empty">Henüz herhangi bir podcast\'i takip etmiyorsunuz. Biraz ekleyin, ardından medya ekranından bunlara göz atın.</string>
+    <string name="brink_car_speed">Hız</string>
+    <string name="brink_car_trim_silence_detail">Konuşmadaki duraklamaları kısaltır</string>
+    <string name="brink_car_volume_boost">Ses artırma</string>
+    <string name="brink_car_volume_boost_detail">Yol gürültüsünden dolayı daha yüksek sesler</string>
+    <string name="brink_car_show_played">Oynatılan bölümleri göster</string>
+    <string name="brink_car_show_played_detail">Bir podcast\'e göz atarken çalınan bölümleri dahil et</string>
+    <string name="brink_car_metered_downloads">Mobil veriden indirin</string>
+    <string name="brink_car_metered_downloads_detail">Kapalı, bölüm indirmelerinin Wi-Fi üzerinden yapılmasını sağlar</string>
+    <string name="brink_car_downloads_note">İndirilen bölümler medya ekranında Kitaplık → İndirilenler altında görünür ve bağlantı olmadan oynatılır.</string>
+    <string name="brink_car_notices">Bildirimler</string>
+    <string name="brink_car_library_notices">%1$s bildirimler</string>
+    <string name="brink_car_document_load_failed">Bu belge yüklenemedi.</string>
+    <string name="brink_car_about_version">Arabalar için eşik %1$s</string>
+    <string name="brink_car_about_guest">Konuk olarak dinleyin veya Google hesabınızı Kitaplık senkronizasyonuna bağlayın.</string>
+    <string name="brink_car_open_source_licences">Açık kaynak lisansları</string>
+</resources>

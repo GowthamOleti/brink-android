@@ -3,12 +3,21 @@ package club.cred.brink
 import android.app.ActivityManager
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
 /** Use the normal heap budget; largeHeap would hide regressions on entry-level phones. */
-internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheBytes: Long) {
-    val decorativeEffects: Boolean get() = !constrained
+internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheBytes: Long,
+    /** Settings › Appearance › Reduce animations, or the system's Remove animations. Memory choices ignore it. */
+    val reduceMotion: Boolean = false) {
+    val decorativeEffects: Boolean get() = !constrained && !reduceMotion
+    /** Page slides, item placement and press morphs: off on low-RAM phones and when motion is reduced. */
+    val calmMotion: Boolean get() = constrained || reduceMotion
 
     companion object {
         @Volatile private var cached: BrinkDeviceProfile? = null
@@ -41,5 +50,30 @@ internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheB
 @Composable
 internal fun rememberBrinkDeviceProfile(): BrinkDeviceProfile {
     val context = LocalContext.current.applicationContext
-    return remember(context) { BrinkDeviceProfile.from(context) }
+    val base = remember(context) { BrinkDeviceProfile.from(context) }
+    val reduce = rememberBrinkExperience().value.reduceAnimations || LocalBrinkSystemMotionOff.current
+    return if (reduce) remember(base) { base.copy(reduceMotion = true) } else base
+}
+
+/** Developer options or Accessibility › Remove animations sets the animator scale to 0. */
+internal fun brinkSystemAnimationsOff(context: android.content.Context): Boolean = runCatching {
+    android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+}.getOrDefault(false)
+
+internal val LocalBrinkSystemMotionOff = compositionLocalOf { false }
+
+@Composable
+internal fun rememberSystemMotionOff(): Boolean {
+    val context = LocalContext.current.applicationContext
+    var off by remember(context) { mutableStateOf(brinkSystemAnimationsOff(context)) }
+    LifecycleResumeEffect(context) {
+        val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { off = brinkSystemAnimationsOff(context) }
+        }
+        val settings = android.provider.Settings.Global.getUriFor(android.provider.Settings.Global.ANIMATOR_DURATION_SCALE)
+        context.contentResolver.registerContentObserver(settings, false, observer)
+        off = brinkSystemAnimationsOff(context)
+        onPauseOrDispose { context.contentResolver.unregisterContentObserver(observer) }
+    }
+    return off
 }

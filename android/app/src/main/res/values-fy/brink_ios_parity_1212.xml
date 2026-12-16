@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Wachtrige altyd shuffelje stiet oan. De folgjende ôflevering wurdt willekeurich keazen.</string>
+    <string name="brink_p12_after_up_next_list">Nei de wachtrige: gean fierder mei de list dy\'t jo begûn binne</string>
+    <string name="brink_p12_after_up_next_show">Nei de wachtrige: automatysk fierder mei dizze podcast, as dat kin</string>
+    <string name="brink_p12_after_up_next_stops">Nei de wachtrige: it ôfspyljen stopt</string>
+    <string name="brink_p12_up_next_settings">Ynstellings foar wachtrige</string>
+    <string name="brink_p12_shuffle_order_once">Folchoarder ien kear shuffelje</string>
+    <string name="brink_p12_auto_added">Automatysk tafoege</string>
+    <string name="brink_p12_manually_queued">Mei de hân yn de wachtrige set</string>
+    <string name="brink_p12_not_downloaded">Net downloade</string>
+    <string name="brink_p12_playlist_save_limit">Bewarje oant 1.000 ôfleveringen yn in ôfspyllist.</string>
+    <string name="brink_p12_unliked">Net mear leuk fûn</string>
+    <string name="brink_p12_manage_playlists">Ôfspyllisten beheare</string>
+    <string name="brink_p12_manage_playlists_hint">Tik op in ôfspyllist om dizze ôflevering ta te foegjen. Tik op in oanfinke ôfspyllist om him fuort te heljen.</string>
+    <string name="brink_p12_removed_from_playlist">Fuorthelle út %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Gjin wizigingen bewarre. Kontrolearje oft de ôflevering beskikber is en de ôfspyllist noch romte hat.</string>
+    <string name="brink_p12_playlist_play_title">Hoe moat dizze ôfspyllist ôfspile wurde?</string>
+    <string name="brink_p12_playlist_play_body">Spylje folgjende en Spylje lêste foegje allinnich ûntbrekkende ôfleveringen ta en hâlde jo hjoeddeistige wachtrige. Ferfange begjint it ôfspyljen no en hellet %1$s fuort. Jo foarige wachtrige wurdt bewarre yn de skiednis fan wachtrige.</string>
+    <string name="brink_p12_replace_and_play">Wachtrige ferfange en ôfspylje</string>
+    <string name="brink_p12_playlist_type">Type ôfspyllist</string>
+    <string name="brink_p12_playlist_type_manual">Mei de hân</string>
+    <string name="brink_p12_playlist_type_smart">Tûk</string>
+    <string name="brink_p12_smart_rule_guide">Kies in regel om oerienkommende ôfleveringen automatysk ta te foegjen.</string>
+    <string name="brink_p12_smart_footer">Oerienkommende ôfleveringen ferskine automatysk.</string>
+    <string name="brink_p12_manual_footer">Kies sels ôfleveringen fia it menu fan in ôflevering.</string>
+    <string name="brink_p12_create_smart_playlist">Tûke ôfspyllist meitsje</string>
+    <string name="brink_p12_filters_daily_limit">Filters en deilimyt</string>
+    <string name="brink_p12_custom_filters_daily_limit">Eigen filters en deilimyt</string>
+    <string name="brink_p12_auto_add_front">Nije ôfleveringen komme foarop yn de wachtrige.</string>
+    <string name="brink_p12_auto_add_end">Nije ôfleveringen komme efteroan yn de wachtrige.</string>
+    <string name="brink_p12_auto_add_starts_newest">As jo dit oansette, begjint it mei de nijste beskikbere ôflevering en wurde dêrnei takomstige ôfleveringen tafoege.</string>
+    <string name="brink_p12_episode_filters">Ôfleveringsfilters</string>
+    <string name="brink_p12_any_length">Elke lingte</string>
+    <string name="brink_p12_unknown_length_passes">Ôfleveringen mei in ûnbekende lingte komme troch de lingtefilters.</string>
+    <string name="brink_p12_minimum_length">Minimale lingte</string>
+    <string name="brink_p12_maximum_length">Maksimale lingte</string>
+    <string name="brink_p12_episode_title">Titel fan ôflevering</string>
+    <string name="brink_p12_title_includes">Titel befettet</string>
+    <string name="brink_p12_title_excludes">Titel befettet net</string>
+    <string name="brink_p12_any_of_these_words">Ien fan dizze wurden</string>
+    <string name="brink_p12_none_of_these_words">Gjin fan dizze wurden</string>
+    <string name="brink_p12_daily_queue_limit">Deistige wachtrigelimyt</string>
+    <string name="brink_p12_daily_limit_footer">Telt automatyske tafoegings fan dizze podcast op dit apparaat. In ôflevering ôfspylje of fuortheljen makket gjin plak frij. Wurdt om middernacht weromset.</string>
+    <string name="brink_p12_filters_future_only">Wizigingen jilde foar takomstige ôfleveringen. Al oerslein ôfleveringen wurde net wer tafoege.</string>
+    <string name="brink_p12_reset_filters">Filters weromsette</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d deis</item>
+        <item quantity="other">%d deis</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automatysk downloade</string>
+    <string name="brink_p12_download_settings">Downloadynstellings</string>
+    <string name="brink_p12_library_search_catalog">Sykje mei deselde wurden yn de podcastkatalogus.</string>
+    <string name="brink_p12_search_all_podcasts">Alle podcasts trochsykje</string>
+    <string name="brink_p12_search_your_library">Jo biblioteek trochsykje</string>
+    <string name="brink_p12_following_status">Folgjend. %1$s</string>
+    <string name="brink_p12_alerts_on">Meldingen foar nije ôfleveringen steane oan.</string>
+    <string name="brink_p12_alerts_off">Meldingen foar nije ôfleveringen steane út.</string>
+    <string name="brink_p12_alerts_allow">Stean meldingen ta om meldingen oer nije ôfleveringen te krijen.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Slieptimer ynsteld op %d minút</item>
+        <item quantity="other">Slieptimer ynsteld op %d minuten</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Slieptimer ynsteld op it ein fan dizze ôflevering</item>
+        <item quantity="other">Slieptimer ynsteld op it ein fan %d ôfleveringen</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Slieptimer ynsteld op it ein fan dit haadstik</item>
+        <item quantity="other">Slieptimer ynsteld op it ein fan %d haadstikken</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Slieptimer mei %d minút ferlinge</item>
+        <item quantity="other">Slieptimer mei %d minuten ferlinge</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Slieptimer út</string>
+    <string name="brink_p12_now_playing_label">No oan it spyljen: %1$s, fan %2$s</string>
+    <string name="brink_p12_open_full_player">de folsleine spiler iepenje</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Ferpleatst nei posysje %1$d fan %2$d</item>
+        <item quantity="other">Ferpleatst nei posysje %1$d fan %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">fan YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. ôfleveringen yn de wachtrige</string>
+    <string name="brink_podcast_settings_archive_help">Ynaktive argivearje telt de tiid sûnt in ôflevering foar it lêst ôfspile, downloade of skend is. Nijste hâlde argivearret âldere ôfleveringen boppe dat oantal, mar hâldt de hjoeddeistige ôflevering, de wachtrige en blêdwizers.</string>
+    <string name="brink_p12_sleep_set_this_episode">Slieptimer ynsteld op it ein fan dizze ôflevering</string>
+    <string name="brink_p12_sleep_set_this_chapter">Slieptimer ynsteld op it ein fan dit haadstik</string>
+</resources>

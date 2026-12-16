@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Indítás</string>
+    <string name="brink_p15_open_brink_to">A Brink ezzel nyílik meg</string>
+    <string name="brink_p15_open_brink_to_help">Válaszd ki az első oldalt, amelyet a Brink megnyitásakor látsz.</string>
+    <string name="brink_p15_page_inbox">Bejövő</string>
+    <string name="brink_p15_page_library">Könyvtár</string>
+    <string name="brink_p15_page_search">Keresés</string>
+    <string name="brink_p15_inbox_search">Új epizódok keresése</string>
+    <string name="brink_p15_inbox_no_matches">Nincs találat</string>
+    <string name="brink_p15_inbox_no_matches_body">Próbálj másik címet, műsort vagy egy kifejezést az epizód leírásából.</string>
+    <string name="brink_p15_inbox_caught_up">Mindennel naprakész vagy</string>
+    <string name="brink_p15_inbox_caught_up_body">A sorba állított, befejezett vagy archivált epizódok kikerülnek a Bejövőből. Keresd őket a Következőkben, a Hallgatási előzményekben vagy az Archívumban.</string>
+    <string name="brink_p15_inbox_check_new">Új epizódok keresése</string>
+    <string name="brink_p15_inbox_heading_tip">Koppints egy címsorra az epizódjai összecsukásához vagy kibontásához.</string>
+    <string name="brink_p15_pill_show_first">Előre helyezés</string>
+    <string name="brink_p15_pill_open_here">Alapértelmezés a Bejövőben</string>
+    <string name="brink_p15_pill_hide">Szűrő elrejtése</string>
+    <string name="brink_p15_group_collapsed">Összecsukva</string>
+    <string name="brink_p15_group_expanded">Kibontva</string>
+    <string name="brink_p15_group_by_genre">Műfaj szerint</string>
+    <string name="brink_p15_group_other">Egyéb</string>
+    <string name="brink_p15_episodes_per_show">Epizódok műsoronként</string>
+    <string name="brink_p15_home_layout">Kezdőlap elrendezése</string>
+    <string name="brink_p15_home_standard">Normál</string>
+    <string name="brink_p15_home_simple">Egyszerű</string>
+    <string name="brink_p15_home_standard_help">A körhintával és a kiválasztott Kezdőlap-szakaszokkal indul.</string>
+    <string name="brink_p15_home_simple_help">A Hallgatás folytatásával és a Bejövővel indul.</string>
+    <string name="brink_p15_home_simple_inbox_help">Egyenesen a Bejövőre nyílik.</string>
+    <string name="brink_p15_expected_card">Várható megjelenések</string>
+    <string name="brink_p15_expected_card_help">A kártya, amely megmutatja, mely műsorok várhatók ma. A teljes menetrend a Bejövő menüjében marad.</string>
+    <string name="brink_p15_carousel_source">Megjelenítés a körhintában</string>
+    <string name="brink_p15_carousel_cards">Kártyák</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d kártya</item>
+        <item quantity="other">%d kártya</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Új epizódok</string>
+    <string name="brink_p15_carousel_starred">A kedvenc műsoraidból</string>
+    <string name="brink_p15_carousel_new_help">Minden újdonság a követett műsoraidtól.</string>
+    <string name="brink_p15_carousel_up_next_help">A sorba állított epizódok, lejátszási sorrendben.</string>
+    <string name="brink_p15_carousel_starred_help">Új epizódok azoktól a műsoroktól, amelyeket a legtöbbet hallgatsz.</string>
+    <string name="brink_p15_carousel_empty_new">Most nincs újdonság</string>
+    <string name="brink_p15_carousel_empty_new_body">Kövess egy műsort, és az új epizódjai itt jelennek meg, lejátszásra készen.</string>
+    <string name="brink_p15_carousel_empty_up_next">Még nincs semmi a sorban</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Adj hozzá egy epizódot a sorhoz, és itt sorakozik majd.</string>
+    <string name="brink_p15_carousel_empty_starred">Még nincsenek kedvencek</string>
+    <string name="brink_p15_carousel_empty_starred_body">Hallgass egy műsort egy ideig, és az új epizódjai vezetik majd ezt a körhintát.</string>
+    <string name="brink_p15_carousel_show_new">Új epizódok megjelenítése</string>
+    <string name="brink_p15_auto_added_up_next">Automatikusan hozzáadva a Következőkhöz</string>
+    <string name="brink_p15_releases_stale">A megjelenések elavultak lehetnek</string>
+    <string name="brink_p15_releases_stale_body">Utoljára frissítve: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Teljes csúsztatás balra</string>
+    <string name="brink_p15_show_limits">Műsoronkénti korlátok</string>
+    <string name="brink_p15_show_limits_help">Adj egy műsornak saját napi epizódszámot.</string>
+    <string name="brink_p15_search_followed_shows">Követett műsorok keresése</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d műsornak saját korlátja van</item>
+        <item quantity="other">%d műsornak saját korlátja van</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">A teljes csúsztatás a legkülső műveletet hajtja végre. Jobbra csúsztatva sorba állítod az epizódot; balra csúsztatva archiválod vagy lejátszottként jelölöd meg.</string>
+    <string name="brink_p15_your_schedule">Menetrended</string>
+    <string name="brink_p15_good_morning">Jó reggelt</string>
+    <string name="brink_p15_good_afternoon">Jó napot</string>
+    <string name="brink_p15_good_evening">Jó estét</string>
+    <string name="brink_p15_tomorrow">Holnap</string>
+    <string name="brink_p15_next_hour">a következő órában</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">a következő %d órában</item>
+        <item quantity="other">a következő %d órában</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Ma %1$d epizódod jelenik meg: %2$d már megjelent, %3$d pedig %4$s várható.</item>
+        <item quantity="other">Ma %1$d epizódod jelenik meg: %2$d már megjelent, %3$d pedig %4$s várható.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Ma %1$d epizódod jelenik meg: %2$d már megjelent, %3$d pedig még várható.</item>
+        <item quantity="other">Ma %1$d epizódod jelenik meg: %2$d már megjelent, %3$d pedig még várható.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Ma %1$d epizódod várható. Még nem jelent meg, %2$s várható.</item>
+        <item quantity="other">Ma %1$d epizódod várható. Még egyik sem jelent meg, mind %2$s várható.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Ma %1$d epizódod várható. Még nem jelent meg.</item>
+        <item quantity="other">Ma %1$d epizódod várható. Még egyik sem jelent meg.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">A mára várt %1$d epizódod már megjelent.</item>
+        <item quantity="other">Mind a(z) %1$d mára várt epizód megjelent már.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Holnap %1$d epizódod várható, %2$s körül.</item>
+        <item quantity="other">Holnap %1$d epizódod várható, %2$s körül kezdve.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Holnap %1$d epizódod várható.</item>
+        <item quantity="other">Holnap %1$d epizódod várható.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%1$d epizódod várható (%2$s), %3$s körül.</item>
+        <item quantity="other">%1$d epizódod várható (%2$s), %3$s körül kezdve.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%1$d epizódod várható (%2$s).</item>
+        <item quantity="other">%1$d epizódod várható (%2$s).</item>
+    </plurals>
+    <string name="brink_p15_now">Most · %1$s</string>
+    <string name="brink_p15_delayed">Késik</string>
+    <string name="brink_p15_new_daily">Naponta új epizódok</string>
+    <string name="brink_p15_usually_drops">Általában ekkor jelenik meg: %1$s</string>
+    <string name="brink_p15_surprise_drop">Meglepetés-megjelenés</string>
+    <string name="brink_p15_back_after">Visszatér %1$s szünet után</string>
+    <string name="brink_p15_span_pair">%1$s és %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d nap</item>
+        <item quantity="other">%d nap</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d hónap</item>
+        <item quantity="other">%d hónap</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d év</item>
+        <item quantity="other">%d év</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Nincs várható megjelenés</string>
+    <string name="brink_p15_nothing_expected_on">Egyik követett műsorod sem jelenik meg általában ekkor: %1$s.</string>
+    <string name="brink_p15_cadence_daily">Naponta</string>
+    <string name="brink_p15_cadence_every">Hetente: %1$s</string>
+    <string name="brink_p15_cadence_weekly">Hetente</string>
+    <string name="brink_p15_cadence_biweekly">Kéthetente</string>
+    <string name="brink_p15_cadence_monthly">Havonta</string>
+    <string name="brink_p15_cadence_occasional">Alkalmanként</string>
+    <string name="brink_p15_mark_as_played">Megjelölés lejátszottként</string>
+    <string name="brink_p15_mark_at_the_end">A végén</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d perc van hátra</item>
+        <item quantity="other">%d perc van hátra</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Befejezettnek számít, ha %d perc van hátra, így a zárószövegek miatt nem marad befejezetlen. A szüneteltetés sosem számít. 10 percnél rövidebb epizódnál a 90%% lejátszás számít.</item>
+        <item quantity="other">Befejezettnek számít, ha %d perc van hátra, így a zárószövegek miatt nem marad befejezetlen. A szüneteltetés sosem számít. 10 percnél rövidebb epizódnál a 90%% lejátszás számít.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Csak a legvégén számít befejezettnek.</string>
+    <string name="brink_p15_rewind_on_resume">Visszatekerés folytatáskor</string>
+    <string name="brink_p15_rewind_on_resume_help">Egy kis hangot újra lejátszik, ha egy ideig távol voltál, hogy visszatalálj a fonalhoz.</string>
+    <string name="brink_p15_rewind_amounts_footer">Az újrajátszott rész hossza attól függ, mennyi ideig szüneteltettél.</string>
+    <string name="brink_p15_rewind_right_away">Azonnal</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 perc után</string>
+    <string name="brink_p15_rewind_more_than_a_day">Több mint 24 óra után</string>
+    <string name="brink_p15_rewind_none">Nincs</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d másodperc</item>
+        <item quantity="other">%d másodperc</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d perc</item>
+        <item quantity="other">%d perc</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">A teljes lejátszó megjelenítése, amikor új epizódot indítasz a Brinkben.</string>
+    <string name="brink_p15_bookmarks">Könyvjelzők</string>
+    <string name="brink_p15_one_tap_bookmark">Könyvjelző egy koppintással</string>
+    <string name="brink_p15_one_tap_bookmark_help">A könyvjelző azonnal mentődik, amikor a lejátszóban a Könyvjelzőre koppintasz. Tartsd lenyomva a gombot, ha jegyzetet adnál hozzá.</string>
+    <string name="brink_p15_bookmark_chime">Könyvjelző hangjelzése</string>
+    <string name="brink_p15_bookmark_chime_help">Rövid hang lejátszása minden könyvjelző mentésekor.</string>
+    <string name="brink_p15_bookmark_saved">Könyvjelző mentve</string>
+    <string name="brink_p15_bookmark_with_note">Könyvjelző hozzáadása jegyzettel</string>
+    <string name="brink_p15_download_upcoming">Következő epizódok letöltése</string>
+    <string name="brink_p15_no_upcoming_downloads">Egyik következő epizódot sem kell letölteni.</string>
+    <string name="brink_p15_mark_up_next_played">Következők megjelölése lejátszottként</string>
+    <string name="brink_p15_mark_up_next_played_title">Megjelölöd a Következőket lejátszottként?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d várakozó epizód lejátszottként lesz megjelölve, és kikerül a Következőkből. A sorrendet a Következők előzményeiből állíthatod vissza.</item>
+        <item quantity="other">%d várakozó epizód lejátszottként lesz megjelölve, és kikerül a Következőkből. A sorrendet a Következők előzményeiből állíthatod vissza.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Összes megjelölése lejátszottként</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s sebességgel</string>
+    <string name="brink_p15_history_search">Epizódok és műsorok keresése</string>
+    <string name="brink_p15_history_all">Összes</string>
+    <string name="brink_p15_history_in_progress">Folyamatban</string>
+    <string name="brink_p15_history_played">Lejátszott</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Rendezés</string>
+    <string name="brink_p15_history_sort_recent">Legújabb elöl</string>
+    <string name="brink_p15_history_sort_oldest">Legrégebbi elöl</string>
+    <string name="brink_p15_history_sort_show">Műsor neve</string>
+    <string name="brink_p15_history_sort_length">Epizód hossza</string>
+    <string name="brink_p15_history_this_week">A hét korábbi részében</string>
+    <string name="brink_p15_history_this_month">Ebben a hónapban</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% meghallgatva</string>
+    <string name="brink_p15_history_none_in_progress">Nincs folyamatban lévő epizód</string>
+    <string name="brink_p15_history_none_played">Nincs lejátszott epizód</string>
+    <string name="brink_p15_history_show_all">Összes megjelenítése</string>
+    <string name="brink_p15_history_remove_selected">Eltávolítás az előzményekből</string>
+    <string name="brink_p15_history_remove_detail">A mentett pozíciók, a lejátszott jelölések és a hallgatási statisztikák megmaradnak.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Eltávolítasz %d epizódot az előzményekből?</item>
+        <item quantity="other">Eltávolítasz %d epizódot az előzményekből?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d epizód eltávolítása</item>
+        <item quantity="other">%d epizód eltávolítása</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Legutóbbi tevékenység</string>
+    <string name="brink_p15_stats_share">Statisztikák megosztása</string>
+    <string name="brink_p15_privacy_permissions">Brink-engedélyek az Android beállításaiban</string>
+    <string name="brink_p15_privacy_permissions_detail">Értesítések, tárhely és egyéb hozzáférések</string>
+    <string name="brink_p15_privacy_how_title">Hogyan kezeli a Brink az adatokat</string>
+    <string name="brink_p15_privacy_no_tracking">Nincs alkalmazások közötti követés</string>
+    <string name="brink_p15_privacy_no_tracking_detail">A Brink nem követ más cégek alkalmazásaiban vagy webhelyein.</string>
+</resources>

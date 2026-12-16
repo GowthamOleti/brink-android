@@ -153,7 +153,7 @@ class BrinkWatchDownloadWorker(context: Context, params: WorkerParameters) : Cor
         val directory = library.partFileFor(episode).parentFile
         val transfer = BrinkWatchTransfer(
             stopped = { isStopped || library.find(episode.id)?.replica != episode.replica },
-            hasSpace = { incoming -> BrinkWatchStoragePolicy.allows(incoming, library.savedBytes(episode.id), directory?.usableSpace ?: 0) },
+            hasSpace = { incoming -> BrinkWatchStoragePolicy.allows(incoming, library.savedBytes(episode.id), directory?.watchFreeBytes() ?: 0) },
             progress = { done, total -> library.updateDownload(episode) { if (it.replica == episode.replica) it.copy(downloadedBytes = done, totalBytes = total) else it } },
         )
         return transfer.run(library.partFileFor(episode)) { from -> open(network, episode.audioUrl, from) }
@@ -215,3 +215,7 @@ internal class BrinkWatchNetwork private constructor(
         }
     }
 }
+
+// Downloads must fit without evicting any other cached files on the watch.
+@android.annotation.SuppressLint("UsableSpace")
+internal fun java.io.File.watchFreeBytes(): Long = usableSpace

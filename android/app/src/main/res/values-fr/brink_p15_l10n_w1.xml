@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Démarrage</string>
+    <string name="brink_p15_open_brink_to">Ouvrir Brink sur</string>
+    <string name="brink_p15_open_brink_to_help">Choisissez la première page affichée à l’ouverture de Brink.</string>
+    <string name="brink_p15_page_inbox">Boîte de réception</string>
+    <string name="brink_p15_page_library">Bibliothèque</string>
+    <string name="brink_p15_page_search">Recherche</string>
+    <string name="brink_p15_inbox_search">Rechercher dans les nouveaux épisodes</string>
+    <string name="brink_p15_inbox_no_matches">Aucun résultat</string>
+    <string name="brink_p15_inbox_no_matches_body">Essayez un autre titre, une autre émission ou une expression tirée de la description d’un épisode.</string>
+    <string name="brink_p15_inbox_caught_up">Vous êtes à jour</string>
+    <string name="brink_p15_inbox_caught_up_body">Les épisodes que vous ajoutez à la file, terminez ou archivez quittent la boîte de réception. Consultez la file d’attente, l’historique d’écoute ou les archives.</string>
+    <string name="brink_p15_inbox_check_new">Rechercher de nouveaux épisodes</string>
+    <string name="brink_p15_inbox_heading_tip">Touchez un titre de section pour réduire ou développer ses épisodes.</string>
+    <string name="brink_p15_pill_show_first">Placer en premier</string>
+    <string name="brink_p15_pill_open_here">Démarrer la boîte de réception sur ce filtre</string>
+    <string name="brink_p15_pill_hide">Masquer le filtre</string>
+    <string name="brink_p15_group_collapsed">Réduit</string>
+    <string name="brink_p15_group_expanded">Développé</string>
+    <string name="brink_p15_group_by_genre">Par genre</string>
+    <string name="brink_p15_group_other">Autre</string>
+    <string name="brink_p15_episodes_per_show">Épisodes par émission</string>
+    <string name="brink_p15_home_layout">Disposition de l’accueil</string>
+    <string name="brink_p15_home_standard">Standard</string>
+    <string name="brink_p15_home_simple">Simple</string>
+    <string name="brink_p15_home_standard_help">Commencer par le carrousel et les sections de l’accueil choisies.</string>
+    <string name="brink_p15_home_simple_help">Commencer par Reprendre l’écoute et votre boîte de réception.</string>
+    <string name="brink_p15_home_simple_inbox_help">Ouvrir directement votre boîte de réception.</string>
+    <string name="brink_p15_expected_card">Sorties attendues</string>
+    <string name="brink_p15_expected_card_help">La carte indiquant les émissions attendues aujourd’hui. Le programme complet reste dans le menu de la boîte de réception.</string>
+    <string name="brink_p15_carousel_source">Afficher dans le carrousel</string>
+    <string name="brink_p15_carousel_cards">Cartes</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d carte</item>
+        <item quantity="many">%d cartes</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Nouveaux épisodes</string>
+    <string name="brink_p15_carousel_starred">De vos émissions favorites</string>
+    <string name="brink_p15_carousel_new_help">Toutes les nouveautés des émissions auxquelles vous êtes abonné.</string>
+    <string name="brink_p15_carousel_up_next_help">Les épisodes de votre file d’attente, dans l’ordre de lecture.</string>
+    <string name="brink_p15_carousel_starred_help">Les nouveaux épisodes des émissions que vous écoutez le plus.</string>
+    <string name="brink_p15_carousel_empty_new">Rien de nouveau pour l’instant</string>
+    <string name="brink_p15_carousel_empty_new_body">Abonnez-vous à une émission : ses nouveaux épisodes apparaîtront ici, prêts à être lus.</string>
+    <string name="brink_p15_carousel_empty_up_next">Rien dans la file pour l’instant</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Ajoutez un épisode à votre file d’attente et il s’affichera ici.</string>
+    <string name="brink_p15_carousel_empty_starred">Pas encore de favoris</string>
+    <string name="brink_p15_carousel_empty_starred_body">Écoutez une émission pendant un moment et ses nouveaux épisodes ouvriront ce carrousel.</string>
+    <string name="brink_p15_carousel_show_new">Afficher les nouveaux épisodes</string>
+    <string name="brink_p15_auto_added_up_next">Ajouté automatiquement à la file d’attente</string>
+    <string name="brink_p15_releases_stale">Les sorties ne sont peut-être pas à jour</string>
+    <string name="brink_p15_releases_stale_body">Dernière mise à jour : %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Balayage complet vers la gauche</string>
+    <string name="brink_p15_show_limits">Limites par émission</string>
+    <string name="brink_p15_show_limits_help">Attribuez à une émission son propre nombre d’épisodes par jour.</string>
+    <string name="brink_p15_search_followed_shows">Rechercher dans vos abonnements</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d émission a sa propre limite</item>
+        <item quantity="many">%d émissions ont leur propre limite</item>
+        <item quantity="other">%d émissions ont leur propre limite</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Un balayage complet lance l’action la plus extérieure. Vers la droite, l’épisode est ajouté à la file ; vers la gauche, il est archivé ou marqué comme lu.</string>
+    <string name="brink_p15_your_schedule">Votre programme</string>
+    <string name="brink_p15_good_morning">Bonjour</string>
+    <string name="brink_p15_good_afternoon">Bon après-midi</string>
+    <string name="brink_p15_good_evening">Bonsoir</string>
+    <string name="brink_p15_tomorrow">Demain</string>
+    <string name="brink_p15_next_hour">dans l’heure qui vient</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">dans les %d prochaines heures</item>
+        <item quantity="many">dans les %d prochaines heures</item>
+        <item quantity="other">dans les %d prochaines heures</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">%1$d épisode sort aujourd’hui : %2$d déjà disponible et %3$d attendu %4$s.</item>
+        <item quantity="many">%1$d épisodes sortent aujourd’hui : %2$d déjà disponibles et %3$d attendus %4$s.</item>
+        <item quantity="other">%1$d épisodes sortent aujourd’hui : %2$d déjà disponibles et %3$d attendus %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">%1$d épisode sort aujourd’hui : %2$d déjà disponible et %3$d encore attendu.</item>
+        <item quantity="many">%1$d épisodes sortent aujourd’hui : %2$d déjà disponibles et %3$d encore attendus.</item>
+        <item quantity="other">%1$d épisodes sortent aujourd’hui : %2$d déjà disponibles et %3$d encore attendus.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">%1$d épisode est attendu aujourd’hui : pas encore sorti, attendu %2$s.</item>
+        <item quantity="many">%1$d épisodes sont attendus aujourd’hui : aucun n’est encore sorti, tous attendus %2$s.</item>
+        <item quantity="other">%1$d épisodes sont attendus aujourd’hui : aucun n’est encore sorti, tous attendus %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">%1$d épisode est attendu aujourd’hui : pas encore sorti.</item>
+        <item quantity="many">%1$d épisodes sont attendus aujourd’hui : aucun n’est encore sorti.</item>
+        <item quantity="other">%1$d épisodes sont attendus aujourd’hui : aucun n’est encore sorti.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Votre %1$d épisode attendu aujourd’hui est déjà sorti.</item>
+        <item quantity="many">Les %1$d épisodes attendus aujourd’hui sont déjà sortis.</item>
+        <item quantity="other">Les %1$d épisodes attendus aujourd’hui sont déjà sortis.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">%1$d épisode est attendu demain, vers %2$s.</item>
+        <item quantity="many">%1$d épisodes sont attendus demain, à partir de %2$s environ.</item>
+        <item quantity="other">%1$d épisodes sont attendus demain, à partir de %2$s environ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">%1$d épisode est attendu demain.</item>
+        <item quantity="many">%1$d épisodes sont attendus demain.</item>
+        <item quantity="other">%1$d épisodes sont attendus demain.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%1$d épisode est attendu %2$s, vers %3$s.</item>
+        <item quantity="many">%1$d épisodes sont attendus %2$s, à partir de %3$s environ.</item>
+        <item quantity="other">%1$d épisodes sont attendus %2$s, à partir de %3$s environ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%1$d épisode est attendu %2$s.</item>
+        <item quantity="many">%1$d épisodes sont attendus %2$s.</item>
+        <item quantity="other">%1$d épisodes sont attendus %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Maintenant · %1$s</string>
+    <string name="brink_p15_delayed">En retard</string>
+    <string name="brink_p15_new_daily">Nouveaux épisodes chaque jour</string>
+    <string name="brink_p15_usually_drops">Sort généralement le %1$s</string>
+    <string name="brink_p15_surprise_drop">Sortie surprise</string>
+    <string name="brink_p15_back_after">De retour après %1$s</string>
+    <string name="brink_p15_span_pair">%1$s et %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d mois</item>
+        <item quantity="many">%d mois</item>
+        <item quantity="other">%d mois</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d an</item>
+        <item quantity="many">%d ans</item>
+        <item quantity="other">%d ans</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Aucune sortie attendue</string>
+    <string name="brink_p15_nothing_expected_on">Aucune de vos émissions ne sort habituellement le %1$s.</string>
+    <string name="brink_p15_cadence_daily">Quotidien</string>
+    <string name="brink_p15_cadence_every">Chaque %1$s</string>
+    <string name="brink_p15_cadence_weekly">Hebdomadaire</string>
+    <string name="brink_p15_cadence_biweekly">Toutes les deux semaines</string>
+    <string name="brink_p15_cadence_monthly">Mensuel</string>
+    <string name="brink_p15_cadence_occasional">Occasionnel</string>
+    <string name="brink_p15_mark_as_played">Marquer comme lu</string>
+    <string name="brink_p15_mark_at_the_end">À la fin</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d min restante</item>
+        <item quantity="many">%d min restantes</item>
+        <item quantity="other">%d min restantes</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Terminé quand il reste %d minute, pour que les génériques de fin ne laissent pas l’épisode inachevé. Une pause ne compte jamais. Sous 10 minutes, 90 %% écoutés suffisent.</item>
+        <item quantity="many">Terminé quand il reste %d minutes, pour que les génériques de fin ne laissent pas l’épisode inachevé. Une pause ne compte jamais. Sous 10 minutes, 90 %% écoutés suffisent.</item>
+        <item quantity="other">Terminé quand il reste %d minutes, pour que les génériques de fin ne laissent pas l’épisode inachevé. Une pause ne compte jamais. Sous 10 minutes, 90 %% écoutés suffisent.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Terminé seulement à la toute fin.</string>
+    <string name="brink_p15_rewind_on_resume">Reculer à la reprise</string>
+    <string name="brink_p15_rewind_on_resume_help">Réécouter un court passage après une absence, pour retrouver le fil.</string>
+    <string name="brink_p15_rewind_amounts_footer">La durée réécoutée dépend de la longueur de la pause.</string>
+    <string name="brink_p15_rewind_right_away">Tout de suite</string>
+    <string name="brink_p15_rewind_after_30_minutes">Après 30 minutes</string>
+    <string name="brink_p15_rewind_more_than_a_day">Plus de 24 heures</string>
+    <string name="brink_p15_rewind_none">Aucun</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d seconde</item>
+        <item quantity="many">%d secondes</item>
+        <item quantity="other">%d secondes</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="many">%d minutes</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Afficher le lecteur en plein écran quand vous lancez un nouvel épisode dans Brink.</string>
+    <string name="brink_p15_bookmarks">Signets</string>
+    <string name="brink_p15_one_tap_bookmark">Signet en un geste</string>
+    <string name="brink_p15_one_tap_bookmark_help">Enregistrer un signet immédiatement quand vous touchez Signet dans le lecteur. Maintenez le bouton appuyé pour ajouter une note.</string>
+    <string name="brink_p15_bookmark_chime">Son du signet</string>
+    <string name="brink_p15_bookmark_chime_help">Émettre un court son chaque fois qu’un signet est enregistré.</string>
+    <string name="brink_p15_bookmark_saved">Signet enregistré</string>
+    <string name="brink_p15_bookmark_with_note">Ajouter un signet avec une note</string>
+    <string name="brink_p15_download_upcoming">Télécharger les prochains épisodes</string>
+    <string name="brink_p15_no_upcoming_downloads">Aucun prochain épisode à télécharger.</string>
+    <string name="brink_p15_mark_up_next_played">Marquer la file d’attente comme lue</string>
+    <string name="brink_p15_mark_up_next_played_title">Marquer la file d’attente comme lue ?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d épisode en attente sera marqué comme lu et quittera la file d’attente. Vous pourrez rétablir l’ordre depuis l’historique de la file d’attente.</item>
+        <item quantity="many">%d épisodes en attente seront marqués comme lus et quitteront la file d’attente. Vous pourrez rétablir l’ordre depuis l’historique de la file d’attente.</item>
+        <item quantity="other">%d épisodes en attente seront marqués comme lus et quitteront la file d’attente. Vous pourrez rétablir l’ordre depuis l’historique de la file d’attente.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Tout marquer comme lu</string>
+    <string name="brink_p15_queue_at_speed">%1$s · à %2$s</string>
+    <string name="brink_p15_history_search">Rechercher des épisodes et des émissions</string>
+    <string name="brink_p15_history_all">Tous</string>
+    <string name="brink_p15_history_in_progress">En cours</string>
+    <string name="brink_p15_history_played">Lus</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Trier</string>
+    <string name="brink_p15_history_sort_recent">Plus récents d’abord</string>
+    <string name="brink_p15_history_sort_oldest">Plus anciens d’abord</string>
+    <string name="brink_p15_history_sort_show">Nom de l’émission</string>
+    <string name="brink_p15_history_sort_length">Durée de l’épisode</string>
+    <string name="brink_p15_history_this_week">Plus tôt cette semaine</string>
+    <string name="brink_p15_history_this_month">Ce mois-ci</string>
+    <string name="brink_p15_history_percent_listened">%1$d %% écouté</string>
+    <string name="brink_p15_history_none_in_progress">Aucun épisode en cours</string>
+    <string name="brink_p15_history_none_played">Aucun épisode lu</string>
+    <string name="brink_p15_history_show_all">Tout afficher</string>
+    <string name="brink_p15_history_remove_selected">Retirer de l’historique</string>
+    <string name="brink_p15_history_remove_detail">Les positions enregistrées, les marques de lecture et les statistiques d’écoute sont conservées.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Retirer %d épisode de l’historique ?</item>
+        <item quantity="many">Retirer %d épisodes de l’historique ?</item>
+        <item quantity="other">Retirer %d épisodes de l’historique ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Retirer %d épisode</item>
+        <item quantity="many">Retirer %d épisodes</item>
+        <item quantity="other">Retirer %d épisodes</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Activité récente</string>
+    <string name="brink_p15_stats_share">Partager les statistiques</string>
+    <string name="brink_p15_privacy_permissions">Autorisations de Brink dans les paramètres Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifications, stockage et autres accès</string>
+    <string name="brink_p15_privacy_how_title">Comment Brink traite les données</string>
+    <string name="brink_p15_privacy_no_tracking">Aucun suivi entre apps</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink ne vous suit pas à travers les apps ou les sites web d’autres entreprises.</string>
+</resources>

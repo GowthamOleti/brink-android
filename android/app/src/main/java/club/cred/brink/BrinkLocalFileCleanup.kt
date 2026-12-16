@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.content.Context
 import android.net.Uri
 import java.io.File
@@ -30,7 +32,7 @@ internal object BrinkLocalFileCleanup {
     }
 
     internal fun ownedFile(root: File, uri: String): File? = runCatching {
-        val source = Uri.parse(uri)
+        val source = uri.toUri()
         if (source.scheme != "file" || !source.authority.isNullOrEmpty()) return null
         val file = File(source.path ?: return null)
         if (Files.isSymbolicLink(file.toPath()) || file.canonicalFile.parentFile != root.canonicalFile) return null
@@ -57,7 +59,7 @@ internal object BrinkLocalFileCleanup {
             BrinkCatalogStore.removeLocalEpisodes(context, removed)
             forgetReferences(context, removed)
         }
-        check(prefs.edit().putInt(CURSOR, if (page.nextOffset >= page.total) 0 else (page.nextOffset - removed.size).coerceAtLeast(0)).commit())
+        check(prefs.commitChanges { putInt(CURSOR, if (page.nextOffset >= page.total) 0 else (page.nextOffset - removed.size).coerceAtLeast(0)) })
         return page.nextOffset < page.total
     }
 }

@@ -54,7 +54,8 @@ import club.cred.brink.BrinkLayout
 import club.cred.brink.BrinkSpatialChrome
 import club.cred.brink.LocalBrinkSpatialChrome
 import club.cred.brink.R
-import club.cred.brink.brinkNavigationDestinations
+import club.cred.brink.BrinkTab
+import club.cred.brink.navigationIcon
 import club.cred.brink.brinkNavigationLabel
 import kotlinx.coroutines.launch
 
@@ -110,9 +111,10 @@ private fun BrinkXrNavigationRail(selected: Int, onSelect: (Int) -> Unit, orbiti
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(Modifier.widthIn(min = RailWidth).padding(vertical = RailSpacing).selectableGroup(),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(RailSpacing)) {
-                    brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
-                        NavigationRailItem(selected = selected == index, onClick = { onSelect(index) }, icon = { Icon(icon, null) },
-                            label = { Text(brinkNavigationLabel(label), maxLines = 2, overflow = TextOverflow.Ellipsis) })
+                    BrinkTab.entries.forEach { destination ->
+                        NavigationRailItem(selected = selected == destination.id, onClick = { onSelect(destination.id) },
+                            icon = { Icon(destination.navigationIcon, null) },
+                            label = { Text(brinkNavigationLabel(destination.label), maxLines = 2, overflow = TextOverflow.Ellipsis) })
                     }
                 }
             }

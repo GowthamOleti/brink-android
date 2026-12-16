@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Välj avskriftspassage</string>
+    <string name="brink_use_passage">Använd urval</string>
+    <string name="brink_passage_missing">Ingen tidsinställd avskrift nära detta bokmärke. Öppna avsnittsutskriften eller skriv in offerten manuellt.</string>
+    <string name="brink_metered_paused">Uppspelning pausad på mätdata</string>
+    <string name="brink_play_linked_clip">Spela klippet · %1$s–%2$s</string>
+</resources>

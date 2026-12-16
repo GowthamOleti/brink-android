@@ -23,13 +23,14 @@ internal data class BrinkShowEpisodePresentation(
 /** The list keeps its stable keys while only nearby pages hold decoded previews. */
 @Composable
 internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, state: BrinkState, model: BrinkViewModel,
-    listState: LazyListState, firstEpisodeRow: Int, includeArchived: Boolean = false, includeGroupHeaders: Boolean = true): BrinkShowEpisodePresentation {
+    listState: LazyListState, firstEpisodeRow: Int, includeArchived: Boolean = false, includeGroupHeaders: Boolean = true,
+    season: Int? = null): BrinkShowEpisodePresentation {
     val context = LocalContext.current
     val legacyOrder = state.showPreferences[show.id]?.sortOrder ?: BrinkShowSortOrder.Newest
     val epoch = BrinkStorage.restoreEpoch()
     var refresh by remember(show.id) { mutableIntStateOf(0) }
     var settingsError by remember(show.id, epoch) { mutableStateOf<Int?>(null) }
-    val memoryKey = remember(show.id, epoch, filter, includeArchived) { BrinkPageMemory.key("show:${show.id}:${filter.key}:$includeArchived") }
+    val memoryKey = remember(show.id, epoch, filter, includeArchived, season) { BrinkPageMemory.key("show:${show.id}:${filter.key}:$includeArchived:${season ?: 0}") }
     val memory = remember(memoryKey) { BrinkShowPageMemory.get(memoryKey) }
     val display by key(show.id, epoch) { produceState(memory?.display, legacyOrder, state.showDisplayVersion, refresh) {
         settingsError = null
@@ -60,21 +61,21 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, stat
     val membership = remember(completed, archived, liked, downloaded, inProgress, membershipReady) {
         if (membershipReady) BrinkShowEpisodeQueryContext(completed, archived, liked, inProgress.orEmpty(), downloaded.orEmpty()) else null
     }
-    var visibleLimit by rememberSaveable(show.id, filter) {
+    var visibleLimit by rememberSaveable(show.id, filter, season) {
         mutableIntStateOf(BrinkEpisodePaging.PAGE_SIZE)
     }
     // Returning to a show (Back from a show it recommended) started from no index: the first frame had
     // no episode rows, so the saved scroll position could not be restored and the page opened at the top.
-    var index by remember(show.id, epoch, filter, display) {
+    var index by remember(show.id, epoch, filter, display, season) {
         mutableStateOf(memory?.takeIf { it.display == display }?.index)
     }
-    var error by remember(show.id, epoch, filter, display) { mutableStateOf<Int?>(null) }
-    LaunchedEffect(show.id, state.catalogVersion, state.restoring, epoch, filter, display, membership, refresh) {
+    var error by remember(show.id, epoch, filter, display, season) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(show.id, state.catalogVersion, state.restoring, epoch, filter, display, membership, refresh, season) {
         val settings = display ?: return@LaunchedEffect
         val members = membership ?: return@LaunchedEffect
         error = null
         try {
-            val query = BrinkShowEpisodeQuery(filter.key, settings, UUID.randomUUID().toString())
+            val query = BrinkShowEpisodeQuery(filter.key, settings, UUID.randomUUID().toString(), season)
             index = model.indexShowEpisodes(show.id, query, members)
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { error = R.string.brink_ui2_episodes_failed }
@@ -86,7 +87,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, stat
     // archive) used to start from empty pages, so every visible row flashed to a blank placeholder
     // and the list jumped while previews reloaded. The new window keeps the previous window's
     // previews by ID until its own pages arrive; it holds at most two windows of previews.
-    val windows = remember(show.id, epoch, filter, display) {
+    val windows = remember(show.id, epoch, filter, display, season) {
         arrayOfNulls<BrinkShowPreviewWindow>(1).also { held ->
             memory?.takeIf { it.display == display && it.index === index }?.let { held[0] = BrinkShowPreviewWindow(it.previews) }
         }
@@ -177,4 +178,26 @@ internal class BrinkShowPreviewWindow(carried: Map<String, Episode> = emptyMap()
         if (previous.isEmpty()) return page
         return page.map { fresh -> previous[fresh.id]?.takeIf { it == fresh } ?: fresh }
     }
+}
+
+/** One season of a show and how many episodes it has; the season chip's picker. */
+internal data class BrinkShowSeason(val number: Int, val count: Int)
+
+/** Seasons from the show's lightweight browse keys, read off the main thread; empty for an unseasoned feed. */
+@Composable
+internal fun rememberBrinkShowSeasons(showId: String, catalogVersion: Long, model: BrinkViewModel): List<BrinkShowSeason> {
+    val seasons by produceState(emptyList<BrinkShowSeason>(), showId, catalogVersion) {
+        try {
+            value = model.readCatalog { app, check ->
+                if (!BrinkCatalogStore.containsShow(app, showId)) emptyList() else {
+                    val counts = HashMap<Int, Int>()
+                    BrinkCatalogStore.browseKeys(app, showId, check).forEach { key ->
+                        key.seasonNumber?.takeIf { it > 0 }?.let { counts[it] = (counts[it] ?: 0) + 1 }
+                    }
+                    counts.entries.sortedBy { it.key }.map { BrinkShowSeason(it.key, it.value) }
+                }
+            }
+        } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { /* Keep the last seasons. */ }
+    }
+    return seasons
 }

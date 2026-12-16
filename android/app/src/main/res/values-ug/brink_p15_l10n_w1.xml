@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">قوزغىلىش</string>
+    <string name="brink_p15_open_brink_to">Brink ئېچىلغاندا</string>
+    <string name="brink_p15_open_brink_to_help">Brink ئېچىلغاندا تۇنجى كۆرىدىغان بەتنى تاللاڭ.</string>
+    <string name="brink_p15_page_inbox">خەت ساندۇقى</string>
+    <string name="brink_p15_page_library">كۈتۈپخانا</string>
+    <string name="brink_p15_page_search">ئىزدەش</string>
+    <string name="brink_p15_inbox_search">يېڭى قىسىملارنى ئىزدەش</string>
+    <string name="brink_p15_inbox_no_matches">ماس كېلىدىغىنى يوق</string>
+    <string name="brink_p15_inbox_no_matches_body">باشقا ماۋزۇ، پروگرامما ياكى قىسىم چۈشەندۈرۈشىدىكى بىر جۈملىنى سىناپ بېقىڭ.</string>
+    <string name="brink_p15_inbox_caught_up">ھەممىسىنى كۆرۈپ بولدىڭىز</string>
+    <string name="brink_p15_inbox_caught_up_body">تىزىمغا قوشقان، تۈگەتكەن ياكى ئارخىپلىغان قىسىملار خەت ساندۇقىدىن چىقىدۇ. ئۇلارنى كېيىنكى، ئاڭلاش تارىخى ياكى ئارخىپتىن ئىزدەڭ.</string>
+    <string name="brink_p15_inbox_check_new">يېڭى قىسىملارنى تەكشۈرۈش</string>
+    <string name="brink_p15_inbox_heading_tip">قىسىملىرىنى يىغىش ياكى يېيىش ئۈچۈن بىر ماۋزۇنى چېكىڭ.</string>
+    <string name="brink_p15_pill_show_first">ئالدىغا يۆتكەش</string>
+    <string name="brink_p15_pill_open_here">خەت ساندۇقىنى بۇ سۈزگۈچتە باشلاش</string>
+    <string name="brink_p15_pill_hide">سۈزگۈچنى يوشۇرۇش</string>
+    <string name="brink_p15_group_collapsed">يىغىلغان</string>
+    <string name="brink_p15_group_expanded">يېيىلغان</string>
+    <string name="brink_p15_group_by_genre">ژانىر بويىچە</string>
+    <string name="brink_p15_group_other">باشقا</string>
+    <string name="brink_p15_episodes_per_show">ھەر پروگراممىنىڭ قىسىم سانى</string>
+    <string name="brink_p15_home_layout">باش بەت ئورۇنلاشتۇرۇلۇشى</string>
+    <string name="brink_p15_home_standard">ئۆلچەملىك</string>
+    <string name="brink_p15_home_simple">ئاددىي</string>
+    <string name="brink_p15_home_standard_help">ئايلانما تاختا ۋە سىز تاللىغان باش بەت بۆلەكلىرى بىلەن باشلاڭ.</string>
+    <string name="brink_p15_home_simple_help">ئاڭلاشنى داۋاملاشتۇرۇش ۋە خەت ساندۇقى بىلەن باشلاڭ.</string>
+    <string name="brink_p15_home_simple_inbox_help">بىۋاسىتە خەت ساندۇقىدا ئېچىلىدۇ.</string>
+    <string name="brink_p15_expected_card">كۈتۈلگەن ئېلانلار</string>
+    <string name="brink_p15_expected_card_help">بۈگۈن قايسى پروگراممىلارنىڭ كۈتۈلىدىغانلىقىنى كۆرسىتىدىغان كارتا. تولۇق ۋاقىت جەدۋىلى خەت ساندۇقى تىزىملىكىدە قالىدۇ.</string>
+    <string name="brink_p15_carousel_source">ئايلانما تاختىدا كۆرسىتىش</string>
+    <string name="brink_p15_carousel_cards">كارتىلار</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d كارتا</item>
+        <item quantity="other">%d كارتا</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">يېڭى قىسىملار</string>
+    <string name="brink_p15_carousel_starred">يۇلتۇز بەلگىلىك پروگراممىلىرىڭىزدىن</string>
+    <string name="brink_p15_carousel_new_help">ئەگەشكەن پروگراممىلاردىكى بارلىق يېڭىلىقلار.</string>
+    <string name="brink_p15_carousel_up_next_help">تىزىمغا قوشقان قىسىملىرىڭىز، قويۇش تەرتىپى بويىچە.</string>
+    <string name="brink_p15_carousel_starred_help">ئەڭ كۆپ ئاڭلايدىغان پروگراممىلىرىڭىزنىڭ يېڭى قىسىملىرى.</string>
+    <string name="brink_p15_carousel_empty_new">ھازىرچە يېڭى نەرسە يوق</string>
+    <string name="brink_p15_carousel_empty_new_body">بىر پروگراممىغا ئەگىشىڭ، ئۇنىڭ يېڭى قىسىملىرى بۇ يەردە قويۇشقا تەييار ھالدا كۆرۈنىدۇ.</string>
+    <string name="brink_p15_carousel_empty_up_next">تىزىمدا تېخى ھېچنېمە يوق</string>
+    <string name="brink_p15_carousel_empty_up_next_body">تىزىمىڭىزغا بىر قىسىم قوشۇڭ، ئۇ بۇ يەردە تىزىلىدۇ.</string>
+    <string name="brink_p15_carousel_empty_starred">تېخى ياقتۇرغانلار يوق</string>
+    <string name="brink_p15_carousel_empty_starred_body">بىر پروگراممىنى بىر مەزگىل ئاڭلاڭ، ئۇنىڭ يېڭى قىسىملىرى بۇ ئايلانما تاختىنىڭ ئالدىدا بولىدۇ.</string>
+    <string name="brink_p15_carousel_show_new">يېڭى قىسىملارنى كۆرسىتىش</string>
+    <string name="brink_p15_auto_added_up_next">كېيىنكىگە ئاپتوماتىك قوشۇلدى</string>
+    <string name="brink_p15_releases_stale">ئېلانلار ۋاقتىدا يېڭىلانمىغان بولۇشى مۇمكىن</string>
+    <string name="brink_p15_releases_stale_body">ئاخىرقى يېڭىلانغان ۋاقىت: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">سولغا تولۇق سىيرىش</string>
+    <string name="brink_p15_show_limits">پروگرامما چەكلىمىلىرى</string>
+    <string name="brink_p15_show_limits_help">بىر پروگراممىغا كۈندىلىك ئۆزىگە خاس قىسىم سانى بېكىتىڭ.</string>
+    <string name="brink_p15_search_followed_shows">ئەگەشكەن پروگراممىلارنى ئىزدەش</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d پروگراممىنىڭ ئۆز چەكلىمىسى بار</item>
+        <item quantity="other">%d پروگراممىنىڭ ئۆز چەكلىمىسى بار</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">تولۇق سىيرىش ئەڭ سىرتقى مەشغۇلاتنى ئىجرا قىلىدۇ. ئوڭغا سىيرىش قىسىمنى تىزىمغا قوشىدۇ؛ سولغا سىيرىش ئۇنى ئارخىپلايدۇ ياكى قويۇلدى دەپ بەلگىلەيدۇ.</string>
+    <string name="brink_p15_your_schedule">ۋاقىت جەدۋىلىڭىز</string>
+    <string name="brink_p15_good_morning">خەيرلىك ئەتىگەن</string>
+    <string name="brink_p15_good_afternoon">خەيرلىك چۈشتىن كېيىن</string>
+    <string name="brink_p15_good_evening">خەيرلىك كەچ</string>
+    <string name="brink_p15_tomorrow">ئەتە</string>
+    <string name="brink_p15_next_hour">كېيىنكى بىر سائەت</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">كېيىنكى %d سائەت</item>
+        <item quantity="other">كېيىنكى %d سائەت</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">بۈگۈن %1$d قىسىم ئېلان قىلىنىدۇ — %2$d قىسمى چىقتى، %3$d قىسمى %4$s ئىچىدە كۈتۈلىدۇ.</item>
+        <item quantity="other">بۈگۈن %1$d قىسىم ئېلان قىلىنىدۇ — %2$d قىسمى چىقتى، %3$d قىسمى %4$s ئىچىدە كۈتۈلىدۇ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">بۈگۈن %1$d قىسىم ئېلان قىلىنىدۇ — %2$d قىسمى چىقتى، %3$d قىسمى يەنىلا كۈتۈلىدۇ.</item>
+        <item quantity="other">بۈگۈن %1$d قىسىم ئېلان قىلىنىدۇ — %2$d قىسمى چىقتى، %3$d قىسمى يەنىلا كۈتۈلىدۇ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">بۈگۈن %1$d قىسىم كۈتۈلىدۇ — تېخى چىقمىدى، %2$s ئىچىدە كۈتۈلىدۇ.</item>
+        <item quantity="other">بۈگۈن %1$d قىسىم كۈتۈلىدۇ — تېخى ھېچقايسىسى چىقمىدى، ھەممىسى %2$s ئىچىدە كۈتۈلىدۇ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">بۈگۈن %1$d قىسىم كۈتۈلىدۇ — تېخى چىقمىدى.</item>
+        <item quantity="other">بۈگۈن %1$d قىسىم كۈتۈلىدۇ — تېخى ھېچقايسىسى چىقمىدى.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">بۈگۈن كۈتۈلگەن %1$d قىسىم چىقىپ بولدى.</item>
+        <item quantity="other">بۈگۈن كۈتۈلگەن %1$d قىسىمنىڭ ھەممىسى چىقىپ بولدى.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">ئەتە %1$d قىسىم كۈتۈلىدۇ، تەخمىنەن %2$s.</item>
+        <item quantity="other">ئەتە %1$d قىسىم كۈتۈلىدۇ، تەخمىنەن %2$s تىن باشلاپ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">ئەتە %1$d قىسىم كۈتۈلىدۇ.</item>
+        <item quantity="other">ئەتە %1$d قىسىم كۈتۈلىدۇ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s كۈنى %1$d قىسىم كۈتۈلىدۇ، تەخمىنەن %3$s.</item>
+        <item quantity="other">%2$s كۈنى %1$d قىسىم كۈتۈلىدۇ، تەخمىنەن %3$s تىن باشلاپ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s كۈنى %1$d قىسىم كۈتۈلىدۇ.</item>
+        <item quantity="other">%2$s كۈنى %1$d قىسىم كۈتۈلىدۇ.</item>
+    </plurals>
+    <string name="brink_p15_now">ھازىر · %1$s</string>
+    <string name="brink_p15_delayed">كېچىكتى</string>
+    <string name="brink_p15_new_daily">ھەر كۈنى يېڭى قىسىم</string>
+    <string name="brink_p15_usually_drops">ئادەتتە %1$s كۈنى چىقىدۇ</string>
+    <string name="brink_p15_surprise_drop">ئويلىمىغان ئېلان</string>
+    <string name="brink_p15_back_after">%1$s دىن كېيىن قايتىپ كەلدى</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d كۈن</item>
+        <item quantity="other">%d كۈن</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ئاي</item>
+        <item quantity="other">%d ئاي</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d يىل</item>
+        <item quantity="other">%d يىل</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ھېچنېمە كۈتۈلمەيدۇ</string>
+    <string name="brink_p15_nothing_expected_on">ئەگەشكەن پروگراممىلارنىڭ ھېچقايسىسى ئادەتتە %1$s كۈنى چىقمايدۇ.</string>
+    <string name="brink_p15_cadence_daily">ھەر كۈنى</string>
+    <string name="brink_p15_cadence_every">ھەر %1$s</string>
+    <string name="brink_p15_cadence_weekly">ھەپتىلىك</string>
+    <string name="brink_p15_cadence_biweekly">ئىككى ھەپتىدە بىر</string>
+    <string name="brink_p15_cadence_monthly">ئايلىق</string>
+    <string name="brink_p15_cadence_occasional">ئارىلاپ</string>
+    <string name="brink_p15_mark_as_played">قويۇلدى دەپ بەلگىلەش</string>
+    <string name="brink_p15_mark_at_the_end">ئاخىرىدا</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d مىنۇت قالدى</item>
+        <item quantity="other">%d مىنۇت قالدى</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d مىنۇت قالغاندا تاماملىنىدۇ، شۇنداق بولغاندا ئاخىرقى قىسمى ئۇنى تاماملانمىغان ھالەتتە قالدۇرمايدۇ. ۋاقىتلىق توختىتىش ھەرگىز ھېسابلانمايدۇ. 10 مىنۇتتىن قىسقا قىسىملاردا %%90 قويۇلسا ھېسابلىنىدۇ.</item>
+        <item quantity="other">%d مىنۇت قالغاندا تاماملىنىدۇ، شۇنداق بولغاندا ئاخىرقى قىسمى ئۇنى تاماملانمىغان ھالەتتە قالدۇرمايدۇ. ۋاقىتلىق توختىتىش ھەرگىز ھېسابلانمايدۇ. 10 مىنۇتتىن قىسقا قىسىملاردا %%90 قويۇلسا ھېسابلىنىدۇ.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">پەقەت ئەڭ ئاخىرىدىلا تاماملىنىدۇ.</string>
+    <string name="brink_p15_rewind_on_resume">داۋاملاشتۇرغاندا كەينىگە ياندۇرۇش</string>
+    <string name="brink_p15_rewind_on_resume_help">بىر مەزگىل ئايرىلىپ قايتقاندا، مەزمۇننى ئېسىڭىزگە كەلتۈرۈش ئۈچۈن ئاۋازنىڭ بىر ئاز قىسمىنى قايتا قويىدۇ.</string>
+    <string name="brink_p15_rewind_amounts_footer">قايتا قويۇلىدىغان مىقدار قانچىلىك توختاتقانلىقىڭىزغا باغلىق.</string>
+    <string name="brink_p15_rewind_right_away">دەرھال</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 مىنۇتتىن كېيىن</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 سائەتتىن كۆپ</string>
+    <string name="brink_p15_rewind_none">يوق</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d سېكۇنت</item>
+        <item quantity="other">%d سېكۇنت</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d مىنۇت</item>
+        <item quantity="other">%d مىنۇت</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink دا يېڭى قىسىم باشلىغاندا تولۇق قويغۇچنى كۆرسىتىش.</string>
+    <string name="brink_p15_bookmarks">خەتكۈچلەر</string>
+    <string name="brink_p15_one_tap_bookmark">بىر چېكىشتە خەتكۈچ</string>
+    <string name="brink_p15_one_tap_bookmark_help">قويغۇچتىكى «خەتكۈچ» نى چەككەندە خەتكۈچنى دەرھال ساقلايدۇ. ئىزاھات قوشۇش ئۈچۈن كۇنۇپكىنى بېسىپ تۇرۇڭ.</string>
+    <string name="brink_p15_bookmark_chime">خەتكۈچ ئاۋازى</string>
+    <string name="brink_p15_bookmark_chime_help">ھەر قېتىم خەتكۈچ ساقلانغاندا قىسقا ئاۋاز چىقىرىدۇ.</string>
+    <string name="brink_p15_bookmark_saved">خەتكۈچ ساقلاندى</string>
+    <string name="brink_p15_bookmark_with_note">ئىزاھاتلىق خەتكۈچ قوشۇش</string>
+    <string name="brink_p15_download_upcoming">كېلىدىغان قىسىملارنى چۈشۈرۈش</string>
+    <string name="brink_p15_no_upcoming_downloads">چۈشۈرۈشكە تېگىشلىك كېلىدىغان قىسىم يوق.</string>
+    <string name="brink_p15_mark_up_next_played">كېيىنكىنى قويۇلدى دەپ بەلگىلەش</string>
+    <string name="brink_p15_mark_up_next_played_title">كېيىنكى قويۇلدى دەپ بەلگىلەنسۇنمۇ؟</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">ساقلاۋاتقان %d قىسىم قويۇلدى دەپ بەلگىلىنىپ كېيىنكىدىن چىقىدۇ. تەرتىپنى كېيىنكى تارىخىدىن ئەسلىگە كەلتۈرەلەيسىز.</item>
+        <item quantity="other">ساقلاۋاتقان %d قىسىم قويۇلدى دەپ بەلگىلىنىپ كېيىنكىدىن چىقىدۇ. تەرتىپنى كېيىنكى تارىخىدىن ئەسلىگە كەلتۈرەلەيسىز.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ھەممىسىنى قويۇلدى دەپ بەلگىلەش</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s سۈرئەتتە</string>
+    <string name="brink_p15_history_search">قىسىم ۋە پروگراممىلارنى ئىزدەش</string>
+    <string name="brink_p15_history_all">ھەممىسى</string>
+    <string name="brink_p15_history_in_progress">داۋاملىشىۋاتىدۇ</string>
+    <string name="brink_p15_history_played">قويۇلغان</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">تەرتىپلەش</string>
+    <string name="brink_p15_history_sort_recent">ئەڭ يېڭىسى ئالدىدا</string>
+    <string name="brink_p15_history_sort_oldest">ئەڭ كونىسى ئالدىدا</string>
+    <string name="brink_p15_history_sort_show">پروگرامما نامى</string>
+    <string name="brink_p15_history_sort_length">قىسىم ئۇزۇنلۇقى</string>
+    <string name="brink_p15_history_this_week">بۇ ھەپتىنىڭ بېشىدا</string>
+    <string name="brink_p15_history_this_month">بۇ ئاي</string>
+    <string name="brink_p15_history_percent_listened">%%%1$d ئاڭلاندى</string>
+    <string name="brink_p15_history_none_in_progress">داۋاملىشىۋاتقان قىسىم يوق</string>
+    <string name="brink_p15_history_none_played">قويۇلغان قىسىم يوق</string>
+    <string name="brink_p15_history_show_all">ھەممىسىنى كۆرسىتىش</string>
+    <string name="brink_p15_history_remove_selected">تارىختىن چىقىرىۋېتىش</string>
+    <string name="brink_p15_history_remove_detail">ساقلانغان ئورۇنلار، قويۇلدى بەلگىلىرى ۋە ئاڭلاش ستاتىستىكىسى ساقلىنىپ قالىدۇ.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d قىسىم تارىختىن چىقىرىۋېتىلسۇنمۇ؟</item>
+        <item quantity="other">%d قىسىم تارىختىن چىقىرىۋېتىلسۇنمۇ؟</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d قىسىمنى چىقىرىۋېتىش</item>
+        <item quantity="other">%d قىسىمنى چىقىرىۋېتىش</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">يېقىنقى پائالىيەت</string>
+    <string name="brink_p15_stats_share">ستاتىستىكىنى ھەمبەھىرلەش</string>
+    <string name="brink_p15_privacy_permissions">Android تەڭشەكلىرىدىكى Brink ئىجازەتلىرى</string>
+    <string name="brink_p15_privacy_permissions_detail">ئۇقتۇرۇشلار، ساقلاش بوشلۇقى ۋە باشقا زىيارەت</string>
+    <string name="brink_p15_privacy_how_title">Brink سانلىق مەلۇماتنى قانداق بىر تەرەپ قىلىدۇ</string>
+    <string name="brink_p15_privacy_no_tracking">ئەپلەر ئارا ئىز قوغلاش يوق</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink سىزنى باشقا شىركەتلەرنىڭ ئەپلىرى ياكى تور بېكەتلىرىدە ئىز قوغلىمايدۇ.</string>
+</resources>

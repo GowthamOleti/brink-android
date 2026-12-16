@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ट्रान्सक्रिप्ट पॅसेज निवडा</string>
+    <string name="brink_use_passage">निवड वापरा</string>
+    <string name="brink_passage_missing">या बुकमार्कजवळ कालबद्ध उतारा नाही. भाग उतारा उघडा किंवा स्वहस्ते कोट प्रविष्ट करा.</string>
+    <string name="brink_metered_paused">मीटर केलेल्या डेटावर प्लेबॅकला विराम दिला</string>
+    <string name="brink_play_linked_clip">क्लिप प्ले करा · %1$s–%2$s</string>
+</resources>

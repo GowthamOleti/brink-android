@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">ဤတည်ဆောက်မှုတွင် Google စာကြည့်တိုက် စင့်ခ်လုပ်ခြင်းကို မရနိုင်ပါ။</string>
+    <string name="brink_car_sync_description">သင်၏ပေါ့တ်ကာစ်များ၊ အစီအစဉ်များနှင့် နားထောင်ခြင်းတိုးတက်မှုကို စင့်ခ်လုပ်ရန် သင့်ဖုန်းတွင်ကဲ့သို့ Google အကောင့်ကို အသုံးပြုပါ။</string>
+    <string name="brink_car_opml_link">HTTPS သည် OPML ဖိုင်တစ်ခုသို့ လင့်ခ်ချိတ်သည်။</string>
+    <string name="brink_car_section_sync">စာကြည့်တိုက် စင့်ခ်လုပ်ခြင်း။</string>
+    <string name="brink_car_library_load_failed">သင့်စာကြည့်တိုက်ကို ဖွင့်၍မရပါ။ ဆက်တင်များကိုပိတ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="brink_car_search_no_results">ပေါ့တ်ကာစ်များ \"%1$s\" နှင့် မကိုက်ညီပါ။</string>
+    <string name="brink_car_search_prompt">လိုက်ကြည့်ရန် ပေါ့တ်ကာစ်ကို ရှာပါ။</string>
+    <string name="brink_car_refresh_episodes">အပိုင်းများကို ပြန်လည်စတင်ပါ။</string>
+    <string name="brink_car_library_empty">သင်သည် ပေါ့တ်ကာစ်များကို မလိုက်ကြည့်ရသေးပါ။ အချို့ကိုထည့်ပါ၊ ထို့နောက် ၎င်းတို့ကို မီဒီယာစခရင်မှ ရှာဖွေပါ။</string>
+    <string name="brink_car_speed">အရှိန်</string>
+    <string name="brink_car_trim_silence_detail">စကားပြောရာတွင် ခေတ္တရပ်ခြင်းကို တိုစေပါသည်။</string>
+    <string name="brink_car_volume_boost">အသံအတိုးအကျယ်</string>
+    <string name="brink_car_volume_boost_detail">လမ်းမပေါ်မှ အသံများ ကျယ်လောင်လာသည်။</string>
+    <string name="brink_car_show_played">ကစားခဲ့သော ဇာတ်လမ်းတွဲများကို ပြသပါ။</string>
+    <string name="brink_car_show_played_detail">ပေါ့တ်ကာစ်ကိုကြည့်ရှုသောအခါတွင် ကစားခဲ့သော အပိုင်းများကို ထည့်သွင်းပါ။</string>
+    <string name="brink_car_metered_downloads">မိုဘိုင်းဒေတာတွင် ဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="brink_car_metered_downloads_detail">Off သည် အပိုင်းများကို Wi-Fi သို့ ဒေါင်းလုဒ်လုပ်ထားသည်။</string>
+    <string name="brink_car_downloads_note">ဒေါင်းလုဒ်လုပ်ထားသောအပိုင်းများကို စာကြည့်တိုက် → မီဒီယာစခရင်ပေါ်တွင် ဒေါင်းလုဒ်များ ပေါ်လာပြီး ချိတ်ဆက်မှုမရှိဘဲ ကစားပါ။</string>
+    <string name="brink_car_notices">သတိပေးချက်များ</string>
+    <string name="brink_car_library_notices">%1$s သတိပေးချက်များ</string>
+    <string name="brink_car_document_load_failed">ဤစာရွက်စာတမ်းကို တင်၍မရပါ။</string>
+    <string name="brink_car_about_version">ကားများအတွက် ကမ်းနားလမ်း %1$s</string>
+    <string name="brink_car_about_guest">ဧည့်သည်အဖြစ် နားထောင်ပါ သို့မဟုတ် စာကြည့်တိုက် စင့်ခ်လုပ်ရာတွင် သင်၏ Google အကောင့်ကို ချိတ်ဆက်ပါ။</string>
+    <string name="brink_car_open_source_licences">Open source လိုင်စင်များ</string>
+</resources>

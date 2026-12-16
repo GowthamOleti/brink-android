@@ -11,7 +11,6 @@
     <string name="brink_home_filter_priority">Priorität</string>
     <string name="brink_home_filter_yesterday">Gestern</string>
     <string name="brink_inbox_expected_releases">Erwartete Veröffentlichungen</string>
-    <string name="brink_library_add_suggested">Vorgeschlagene Ordner hinzufügen</string>
     <string name="brink_library_caught_up">Alles gehört</string>
     <string name="brink_library_create_folder">Ordner erstellen</string>
     <string name="brink_library_default_view">Standardansicht</string>
@@ -30,10 +29,8 @@
     <string name="brink_onboarding_cancel">Abbrechen</string>
     <string name="brink_onboarding_clear_search">Suche löschen</string>
     <string name="brink_onboarding_dismiss">Schließen</string>
-    <string name="brink_onboarding_done">Fertig</string>
     <string name="brink_onboarding_following">Folge ich</string>
     <string name="brink_onboarding_guest">Als Gast fortfahren</string>
-    <string name="brink_onboarding_import_action">Importieren</string>
     <string name="brink_onboarding_import_title">Bring deine Podcasts zu Brink</string>
     <string name="brink_onboarding_opml_help">Wie komme ich an eine OPML-Datei?</string>
     <string name="brink_onboarding_retry">Noch mal versuchen</string>
@@ -42,7 +39,6 @@
     <string name="brink_onboarding_screenshot_scanning">Suche nach Podcast-Namen …</string>
     <string name="brink_onboarding_search">Podcasts suchen</string>
     <string name="brink_onboarding_suggestions">Podcasts zum Folgen wählen</string>
-    <string name="brink_onboarding_tap_to_continue">Tippe irgendwohin, um fortzufahren</string>
     <string name="brink_onboarding_topics">Wähle, was du liebst</string>
     <string name="brink_onboarding_topics_detail">Tippe die Themen an, die zu dir passen. Brink lernt weiter, während du hörst.</string>
     <string name="brink_open_show">Podcast öffnen</string>
@@ -59,9 +55,7 @@
     <string name="brink_strip_loading">Wiedergabe wird geladen</string>
     <string name="brink_sync_now">Jetzt synchronisieren</string>
     <string name="brink_ui_add_to_queue_34b25c">Zur Warteliste</string>
-    <string name="brink_ui_audio_effects_6f8bfb">Audioeffekte</string>
     <string name="brink_ui_automatic_downloads_349326">Automatische Downloads</string>
-    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">Verfügbare Veröffentlichungen von Podcasts, denen du folgst.</string>
     <string name="brink_ui_bedtime_57f8d3">Schlafenszeit</string>
     <string name="brink_ui_bookmark_note_cefaf2">Lesezeichen-Notiz</string>
     <string name="brink_ui_clear_queue_history_dc8880">Wartelisten-Verlauf löschen?</string>
@@ -72,9 +66,7 @@
     <string name="brink_ui_dark_up_next_f0c399">Dunkles „Als Nächstes“</string>
     <string name="brink_ui_delete_this_file_ee4e10">Diese Datei löschen?</string>
     <string name="brink_ui_disconnect_acfc5b">Trennen</string>
-    <string name="brink_ui_episode_notes_8ef7ac">Shownotes</string>
     <string name="brink_ui_library_backup_3bc589">Mediathek-Backup</string>
-    <string name="brink_ui_listened_320591">Gehört</string>
     <string name="brink_ui_max_minutes_b561b3">Max. Minuten</string>
     <string name="brink_ui_min_minutes_e7bfeb">Min. Minuten</string>
     <string name="brink_ui_move_earlier_736612">Nach vorne verschieben</string>
@@ -83,18 +75,15 @@
     <string name="brink_ui_open_library_11e903">Mediathek öffnen</string>
     <string name="brink_ui_open_up_next_560237">„Als Nächstes“ öffnen</string>
     <string name="brink_ui_order_6be090">Reihenfolge</string>
-    <string name="brink_ui_priority_show_cf2e34">Priorisierter Podcast</string>
     <string name="brink_ui_rate_brink_caf818">Brink bewerten</string>
     <string name="brink_ui_refresh_0e9161">Aktualisieren</string>
     <string name="brink_ui_remove_selected_downloads_b2c997">Ausgewählte Downloads entfernen?</string>
-    <string name="brink_ui_replace_up_next_59007e">„Als Nächstes“ ersetzen?</string>
     <string name="brink_ui_reset_daee76">Zurücksetzen</string>
     <string name="brink_ui_search_shows_b67257">Podcasts suchen</string>
     <string name="brink_ui_show_settings_1be61d">Podcast-Einstellungen</string>
     <string name="brink_ui_skip_buttons_28df8f">Sprungtasten</string>
     <string name="brink_ui_skip_intro_5ee6bb">Intro überspringen</string>
     <string name="brink_ui_wi_fi_only_ca99bb">Nur WLAN</string>
-    <string name="brink_ui_your_inbox_a114f6">Dein Posteingang</string>
     <string name="brink_ui_your_name_2c6b2e">Dein Name</string>
     <string name="brink_ui_your_top_shows_f81924">Deine Top-Podcasts</string>
     <string name="brink_youtube_open">In YouTube öffnen</string>

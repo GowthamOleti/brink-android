@@ -50,6 +50,29 @@ class BrinkSmartPlaylistEngineTest {
         assertEquals(listOf("saved"), query(entries, BrinkSmartRules(downloaded = BrinkSmartDownload.Downloaded), ctx).ids)
         assertEquals(listOf("failed", "pending"), query(entries, BrinkSmartRules(downloaded = BrinkSmartDownload.NotDownloaded), ctx).ids)
     }
+    @Test fun genresAndUnfinishedScopeTheRankedEpisodeLimit() {
+        val episodes = (1..20).map { episode("match-$it", "a", published = it.toLong()) } +
+            listOf(episode("in-progress", "b", published = 25), episode("completed", "a", published = 26),
+                episode("other-genre", "c", published = 27), episode("unfollowed", "d", published = 28))
+        val genres = mapOf("a" to setOf("history"), "b" to setOf("news"), "c" to setOf("comedy"), "d" to setOf("history"))
+        val ctx = context(followed = setOf("a", "b", "c"), completed = setOf("completed"), inProgress = setOf("in-progress"))
+            .copy(genresForShow = { genres[it].orEmpty() })
+        val rules = BrinkSmartRules(genres = setOf(" History ", "NEWS"), status = BrinkSmartStatus.Unfinished, resultLimit = 10)
+        val saved = BrinkSmartPlaylist("id", "History and news", rules)
+
+        assertEquals(saved, BrinkSmartPlaylistCodec.decode(BrinkSmartPlaylistCodec.encode(saved)))
+        val expected = listOf("in-progress") + (20 downTo 12).map { "match-$it" }
+        assertEquals(expected, query(episodes, rules, ctx).ids)
+        assertEquals(10, query(episodes, rules, ctx, limit = 4).totalCount)
+        assertEquals(expected.take(4), query(episodes, rules, ctx, limit = 4).ids)
+        assertEquals(expected, BrinkSmartPlaylistEngine.top(episodes.asSequence(), mapOf("id" to rules), ctx, 50)
+            .getValue("id").map { it.id })
+        assertTrue(BrinkSmartPlaylistEngine.contains(episodes.first { it.id == "match-12" }, rules, ctx) { episodes.asSequence() })
+        assertFalse(BrinkSmartPlaylistEngine.contains(episodes.first { it.id == "match-11" }, rules, ctx) { episodes.asSequence() })
+        assertFalse(BrinkSmartPlaylistEngine.contains(episodes.first { it.id == "other-genre" }, rules, ctx) {
+            error("Out-of-scope episodes do not need a catalog scan")
+        })
+    }
     @Test fun durationIsInclusiveAndUnknownDurationsDoNotPretendToBeShortEpisodes() {
         val entries = listOf(episode("min", duration = 600), episode("max", duration = 1200), episode("below", duration = 599),
             episode("above", duration = 1201), episode("unknown", duration = 0))

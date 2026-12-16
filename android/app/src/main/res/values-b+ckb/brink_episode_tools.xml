@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">بڕگەی وەرگێڕان هەڵبژێرە</string>
+    <string name="brink_use_passage">هەڵبژاردن بەکاربهێنە</string>
+    <string name="brink_passage_missing">هیچ نووسراوێکی کاتی لە نزیک ئەم نیشانەیەدا نییە. وەرگێڕانی ئەڵقەکە بکەرەوە یان بە دەستی وەرگێڕانەکە داخڵ بکە.</string>
+    <string name="brink_metered_paused">پەخشکردن لەسەر داتا پێوانەکراوەکان وەستا</string>
+    <string name="brink_play_linked_clip">کلیپ لێبدە · %1$s–%2$s</string>
+</resources>

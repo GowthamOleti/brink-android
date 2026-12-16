@@ -30,7 +30,8 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", args.ios_tag):
         parser.error("Expected an iOS locale tag such as de or zh-Hans.")
-    folder = f"values-{args.qualifier}"
+    qualifier = {"he": "iw", "id": "in", "yi": "ji"}.get(args.qualifier, args.qualifier)
+    folder = f"values-{qualifier}"
     if not re.fullmatch(r"[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[a-z]{2,3}(?:\+[A-Za-z0-9]{2,8})+", args.qualifier):
         parser.error("Expected a locale-only Android resource qualifier.")
     tag = translation_tag(folder)

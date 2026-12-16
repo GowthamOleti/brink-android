@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">“Sagda amestisar Avutne” si aktivo. E avutni epizòda alosardol bi plani.</string>
+    <string name="brink_p12_after_up_next_list">Pala Avutne: ʒa angle e listaça save kezdisardan</string>
+    <string name="brink_p12_after_up_next_show">Pala Avutne: bašav automatikane katar kadaj emìsia, te si</string>
+    <string name="brink_p12_after_up_next_stops">Pala Avutne: o bašavipe ačhol</string>
+    <string name="brink_p12_up_next_settings">Paramètrură Avutne</string>
+    <string name="brink_p12_shuffle_order_once">Amestisar o rèndo jekhvar</string>
+    <string name="brink_p12_auto_added">Thodino automatikane</string>
+    <string name="brink_p12_manually_queued">Thodino vastença</string>
+    <string name="brink_p12_not_downloaded">Na teleśardo</string>
+    <string name="brink_p12_playlist_save_limit">Arakh ʒi 1000 epizòde ande jekh playlist.</string>
+    <string name="brink_p12_unliked">O kamipe ikalardo</string>
+    <string name="brink_p12_manage_playlists">Lačhar e playlists</string>
+    <string name="brink_p12_manage_playlists_hint">Dabav jekh playlist te thos kadaj epizòda. Dabav jekh semnadi playlist te ikales la odotar.</string>
+    <string name="brink_p12_removed_from_playlist">Ikalardo katar %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nisoso na arakhlo. Dikh te si e epizòda resli thaj te si than ande playlist.</string>
+    <string name="brink_p12_playlist_play_title">Sar te bašavel kadaj playlist?</string>
+    <string name="brink_p12_playlist_play_body">“Bašav sar avutno” thaj “Bašav sar palutno” thon numa e epizòde save naj thaj arakhen tiri akanutni lista. O paruvipe kezdisarel akana o bašavipe thaj ikalel %1$s. Tiri anglutni lista arakhlol ande Istòria Avutne.</string>
+    <string name="brink_p12_replace_and_play">Paruv Avutne thaj bašav</string>
+    <string name="brink_p12_playlist_type">Fèlo playlistaqo</string>
+    <string name="brink_p12_playlist_type_manual">Vastença</string>
+    <string name="brink_p12_playlist_type_smart">Godǐaver</string>
+    <string name="brink_p12_smart_rule_guide">Alosar jekh kanuni te thon pe automatikane e epizòde save mothaven.</string>
+    <string name="brink_p12_smart_footer">E epizòde save mothaven sikavdon automatikane.</string>
+    <string name="brink_p12_manual_footer">Alosar korkoro e epizòde katar o menu svako epizòdaqo.</string>
+    <string name="brink_p12_create_smart_playlist">Ker godǐaver playlist</string>
+    <string name="brink_p12_filters_daily_limit">Filtrură thaj divesesqi limìta</string>
+    <string name="brink_p12_custom_filters_daily_limit">Tire filtrură thaj divesesqi limìta</string>
+    <string name="brink_p12_auto_add_front">E neve epizòde ʒan ando anglunipe Avutnengo.</string>
+    <string name="brink_p12_auto_add_end">E neve epizòde ʒan ando agor Avutnengo.</string>
+    <string name="brink_p12_auto_add_starts_newest">Kana aktivisares, kezdisarel e maj nevi epizòdaça, pa thol e avutne epizòde.</string>
+    <string name="brink_p12_episode_filters">Filtrură epizòdengo</string>
+    <string name="brink_p12_any_length">Savo vi lungipe</string>
+    <string name="brink_p12_unknown_length_passes">E epizòde bi ʒanglo lungipnaça nakhen e lungipnasqe filtrură.</string>
+    <string name="brink_p12_minimum_length">Maj cikno lungipe</string>
+    <string name="brink_p12_maximum_length">Maj baro lungipe</string>
+    <string name="brink_p12_episode_title">Anav epizòdaqo</string>
+    <string name="brink_p12_title_includes">O anav si les</string>
+    <string name="brink_p12_title_excludes">O anav naj les</string>
+    <string name="brink_p12_any_of_these_words">Savo vi katar kadala lava</string>
+    <string name="brink_p12_none_of_these_words">Nisavo katar kadala lava</string>
+    <string name="brink_p12_daily_queue_limit">Divesesqi limìta e listaqi</string>
+    <string name="brink_p12_daily_limit_footer">Ginel e automatikane thodimata katar kadaj emìsia pe kadaj aparàta. O bašavipe vaj o ikalipe jekhe epizòdaqo na mukel than. Resetisardol ande paš-rat.</string>
+    <string name="brink_p12_filters_future_only">E paruvimata si vaš e avutne epizòde. E epizòde save već nakhavde na thona pe palem.</string>
+    <string name="brink_p12_reset_filters">Resetisar e filtrură</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d pe dives</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Teleśardo automatikane</string>
+    <string name="brink_p12_download_settings">Paramètrură e teleśarimasqe</string>
+    <string name="brink_p12_library_search_catalog">Rod ando katalògo podkastengo kadala lavença.</string>
+    <string name="brink_p12_search_all_podcasts">Rod ande sa e podkàstură</string>
+    <string name="brink_p12_search_your_library">Rod ande tiri bibliotèka</string>
+    <string name="brink_p12_following_status">Ʒas palal. %1$s</string>
+    <string name="brink_p12_alerts_on">E notifikàcie vaš neve epizòde si aktivo.</string>
+    <string name="brink_p12_alerts_off">E notifikàcie vaš neve epizòde naj aktivo.</string>
+    <string name="brink_p12_alerts_allow">Mukh e notifikàcie te les ʒanglimata vaš neve epizòde.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">O taimeri sovipnasqo thodino pe %d minùte</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">O taimeri sovipnasqo thodino ʒi o agor %d epizòdengo</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">O taimeri sovipnasqo thodino ʒi o agor %d kapitolengo</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">O taimeri sovipnasqo lungardo %d minùtença</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">O taimeri sovipnasqo naj aktivo</string>
+    <string name="brink_p12_now_playing_label">Akana bašavel: %1$s, katar %2$s</string>
+    <string name="brink_p12_open_full_player">putar o pherdo bašavno</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">Inklisto pe than %1$d katar %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">katar YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maj but epizòde ande Avutne</string>
+    <string name="brink_podcast_settings_archive_help">“Arhivisar e inaktivura” ginel o vaxt katar o palutno bašavipe, teleśaripe vaj skanipe e epizòdaqo. “Arakh e maj neve” arhivisarel e maj phurane epizòde opral kodo gin, thaj arakhel e akanutni epizòda, Avutne thaj e semnura.</string>
+    <string name="brink_p12_sleep_set_this_episode">O taimeri sovipnasqo thodino ʒi o agor 1 epizòdengo</string>
+    <string name="brink_p12_sleep_set_this_chapter">O taimeri sovipnasqo thodino ʒi o agor 1 kapitolengo</string>
+</resources>

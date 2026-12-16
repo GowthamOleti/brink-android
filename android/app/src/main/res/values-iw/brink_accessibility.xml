@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">נגישות</string>
+    <string name="brink_a11y_high_contrast">הגדל את הניגודיות</string>
+    <string name="brink_a11y_high_contrast_help">הפוך טקסט וגבולות ברורים יותר. השתמש בניגודיות מקסימלית לתמלולים.</string>
+    <string name="brink_a11y_bold_text">טקסט מודגש</string>
+    <string name="brink_a11y_bold_text_help">השתמש באותיות עבות יותר עבור כותרות, תוויות וטקסט.</string>
+    <string name="brink_a11y_manual_transcript">גלול תמלילים באופן ידני</string>
+    <string name="brink_a11y_manual_transcript_help">שמרו את מקומכם בזמן הקשיבה. בחרו ב\"עקוב אחר השמעה\" כדי לגלול אוטומטית שוב.</string>
+    <string name="brink_a11y_extended_undo">עוד זמן לביטול</string>
+    <string name="brink_a11y_extended_undo_help">שמרו את האפשרות לבטל לפחות ל-30 שניות.</string>
+    <string name="brink_a11y_system">הגדרות נגישות של אנדרואיד</string>
+    <string name="brink_a11y_system_help">התאם את גודל הטקסט, הגדלה, קוראי מסך והגדרות אחרות.</string>
+    <string name="brink_a11y_time">%1$s מתוך %2$s</string>
+</resources>

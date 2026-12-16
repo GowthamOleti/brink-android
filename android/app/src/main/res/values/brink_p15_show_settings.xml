@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_show_manage">Manage</string>
+    <string name="brink_p15_headphone_previous_chapter">Previous chapter</string>
+    <string name="brink_p15_headphone_next_chapter">Next chapter</string>
+    <string name="brink_p15_headphone_nothing">Do nothing</string>
+    <string name="brink_p15_show_remove_after_finish">Remove after I finish</string>
+    <string name="brink_p15_show_remove_after_finish_help">Delete this show\'s automatic downloads once you\'ve played them.</string>
+    <string name="brink_p15_show_default">Default</string>
+    <string name="brink_p15_show_default_value">Default (%1$s)</string>
+    <string name="brink_p15_show_on">On</string>
+    <string name="brink_p15_show_off">Off</string>
+    <string name="brink_p15_show_rewind_default_on">Default follows Rewind on Resume in Settings, which is on.</string>
+    <string name="brink_p15_show_rewind_default_off">Default follows Rewind on Resume in Settings, which is off.</string>
+    <string name="brink_p15_show_headphones_help">What the previous and next buttons on headphones and cars do while this show plays.</string>
+    <string name="brink_p15_show_smart_skip">Smart Skip</string>
+    <string name="brink_p15_show_skip_ads_all">Skip ads (all podcasts)</string>
+    <string name="brink_p15_show_check_new">Check for new episodes</string>
+    <string name="brink_p15_show_check_done">Up Next is up to date for this show.</string>
+    <string name="brink_p15_show_check_failed">Couldn\'t finish checking. Your settings are saved. Try again when you\'re connected and Auto Add is on.</string>
+    <string name="brink_p15_unfollow_and_remove">Unfollow and remove %1$s</string>
+    <string name="brink_p15_unfollow_and_remove_both">Unfollow and remove %1$s and %2$s</string>
+    <plurals name="brink_p15_unfollow_downloads">
+        <item quantity="one">%d download</item>
+        <item quantity="other">%d downloads</item>
+    </plurals>
+    <plurals name="brink_p15_unfollow_up_next">
+        <item quantity="one">%d Up Next episode</item>
+        <item quantity="other">%d Up Next episodes</item>
+    </plurals>
+</resources>

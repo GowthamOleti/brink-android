@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Yangi epizod ogohlantirishlari</string>
+    <string name="brink_p15_au_alerts">Yangi epizod ogohlantirishlari</string>
+    <string name="brink_p15_au_links_title">Epizod limitlari va havolalar</string>
+    <string name="brink_p15_au_bedtime_not_now">Hozir emas</string>
+    <string name="brink_p15_au_folder_restore">Qayta tiklash</string>
+    <string name="brink_p15_ex_walk_1_title">Xush kelibsiz Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Boblar</string>
+    <string name="brink_p15_ex_walk_next">Keyingi</string>
+    <string name="brink_p15_ex_walk_done">Tinglashni boshlang</string>
+    <string name="brink_p15_ex_walk_skip">Oʻtkazib yuborish</string>
+    <string name="brink_p15_ex_walk_page">Sahifa: %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">Epizod tafsilotlari</string>
+    <string name="brink_p15_ex_tap_play">Ijro etish</string>
+    <string name="brink_p15_ex_tap_download">Yuklab olish</string>
+    <string name="brink_p15_ex_compact">Ixcham epizod kartalari</string>
+    <string name="brink_p15_ex_preview">Ko‘rib chiqish</string>
+    <string name="brink_p15_ex_whats_new_unread">Yangi</string>
+    <string name="brink_p15_ex_topic_home">Bosh sahifa</string>
+    <string name="brink_p15_ex_topic_up_next">Keyingi</string>
+    <string name="brink_p15_ex_topic_library">Kutubxona</string>
+    <string name="brink_p15_ex_topic_search">Qidiruv</string>
+    <string name="brink_p15_ex_search_settings">Sozlamalar</string>
+    <string name="brink_p15_un_expanded">Yoyilgan</string>
+    <string name="brink_p15_un_collapsed">Yigʻilgan</string>
+    <string name="brink_p15_un_like">Yoqtirish</string>
+    <string name="brink_settings_reminders">Eslatmalar tinglash</string>
+</resources>

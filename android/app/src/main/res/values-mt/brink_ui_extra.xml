@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arkivja kull episodju li smajt fil-katalogu ssejvjat ta\' %1$s. Il-kopji offline u d-dħul pendenti fil-kju jitneħħew. L-episodju kurrenti, l-għoġbijiet, il-bookmarks u l-istorja tal-ismigħ jinżammu.</string>
     <string name="brink_ui_archive_selected_d70bea">Arkivja l-magħżulin</string>
     <string name="brink_ui_archived_eddc81">Arkivjati</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Fil-limitu, Play Next jista\' jieħu post ħarġa ta\' Play Later mill-istess aġġornament. L-episodji li diġà huma f\'Up Next jibqgħu fil-kju.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Fil-limitu, Doqq li jmiss jista\' jissostitwixxi rilaxx ta\' Doqq l-aħħar mill-istess aġġornament. L-episodji li diġà jinsabu f\'Up Next jibqgħu fil-kju.</string>
     <string name="brink_ui_audio_and_video_0b7345">Awdjo u vidjo</string>
     <string name="brink_ui_audio_only_bdba76">Awdjo biss</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Id-downloads awtomatiċi huma mitfija f\'Settings → Downloads; ixgħelhom biex dan jaħdem.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Is-settings tal-kju awtomatiku mhumiex disponibbli waqt li l-librerija qed titgħabba jew tiġi rkuprata.</string>
     <string name="brink_ui_available_offline_3e5798">Disponibbli offline</string>
-    <string name="brink_ui_best_day_16161d">L-aħjar jum: %1$s</string>
     <string name="brink_ui_black_b406fb">Iswed</string>
     <string name="brink_ui_bookmark_441da1">Bookmark</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Bookmark tal-pożizzjoni kurrenti</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura u Arti</string>
     <string name="brink_ui_current_folder_5aeab2">Folder kurrenti</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Biddel il-veloċità tal-playback</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Smigħ ta\' kuljum fl-aħħar 30 jum</string>
     <string name="brink_ui_dark_ae1ef0">Skur</string>
     <string name="brink_ui_date_followed_462d1d">Data tas-segwiment</string>
     <string name="brink_ui_days_listened_817604">Jiem ta\' smigħ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Programmi moħbija</string>
     <string name="brink_ui_hide_transcript_53025e">Aħbi t-traskrizzjoni</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideat u Intervisti</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s b\'kollox</string>
     <string name="brink_ui_in_up_next_102205">F\'Up Next</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">F\'Up Next. Neħħi minn Up Next</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodji inattivi</string>
     <string name="brink_ui_inbox_options_2cfaa5">Għażliet tal-Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Jinkludi l-programmi kollha li qed issegwi</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro u outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Il-playback twaqqaf · taptap play biex terġa\' tipprova</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">L-episodji mdoqqin jinsabu f\'Lesti.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">L-episodji mdoqqin jinsabu f\'Lesti, dawk arkivjati f\'Arkivjati.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodji mdoqqin</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Plejer u mini-plejer</string>
     <string name="brink_ui_playing_298c39">Qed jindaqq</string>
     <string name="brink_ui_playing_now_885700">Qed jindaqq issa</string>
@@ -361,13 +356,6 @@
         <item quantity="many">Qabel il-kapitlu 1 · %1$d kapitlu</item>
         <item quantity="other">Qabel il-kapitlu 1 · %1$d kapitlu</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d jum smajt · l-aħjar jum %2$s</item>
-        <item quantity="two">%1$d jumejn smajt · l-aħjar jum %2$s</item>
-        <item quantity="few">%1$d jiem smajt · l-aħjar jum %2$s</item>
-        <item quantity="many">%1$d jum smajt · l-aħjar jum %2$s</item>
-        <item quantity="other">%1$d jum smajt · l-aħjar jum %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Ħassar %1$d download · %2$s</item>
         <item quantity="two">Ħassar %1$d downloads · %2$s</item>
@@ -437,13 +425,6 @@
         <item quantity="few">Issejvja l-aħħar %1$d episodji li ma smajtx ta\' %2$s biex tismagħhom offline. Id-downloads isegwu s-setting tad-data mobbli tiegħek.</item>
         <item quantity="many">Issejvja l-aħħar %1$d episodju li ma smajtx ta\' %2$s biex tismagħhom offline. Id-downloads isegwu s-setting tad-data mobbli tiegħek.</item>
         <item quantity="other">Issejvja l-aħħar %1$d episodju li ma smajtx ta\' %2$s biex tismagħhom offline. Id-downloads isegwu s-setting tad-data mobbli tiegħek.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Agħżel l-ewwel %1$d</item>
-        <item quantity="two">Agħżel l-ewwel %1$d</item>
-        <item quantity="few">Agħżel l-ewwel %1$d</item>
-        <item quantity="many">Agħżel l-ewwel %1$d</item>
-        <item quantity="other">Agħżel l-ewwel %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Qed jintwera l-ewwel %1$d minn %2$d episodju.</item>

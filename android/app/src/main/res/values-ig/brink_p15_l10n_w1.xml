@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Mmalite</string>
+    <string name="brink_p15_open_brink_to">Mepee Brink na</string>
+    <string name="brink_p15_open_brink_to_help">Họrọ peeji mbụ ị ga-ahụ mgbe Brink mepere.</string>
+    <string name="brink_p15_page_inbox">Igbe mbata</string>
+    <string name="brink_p15_page_library">Ọbá akwụkwọ</string>
+    <string name="brink_p15_page_search">Chọọ</string>
+    <string name="brink_p15_inbox_search">Chọọ ihe omume ọhụrụ</string>
+    <string name="brink_p15_inbox_no_matches">Ọ dịghị ihe dabara</string>
+    <string name="brink_p15_inbox_no_matches_body">Nwalee aha ọzọ, pọdkastị ọzọ, ma ọ bụ nkebiokwu sitere na nkọwa ihe omume.</string>
+    <string name="brink_p15_inbox_caught_up">Ị gụchaala ihe niile</string>
+    <string name="brink_p15_inbox_caught_up_body">Ihe omume ị tinyere n\'ahịrị, gụchaa ma ọ bụ chekwaa n\'ebe nchekwa na-apụ n\'Igbe mbata. Lelee na Na-esote, Akụkọ ige ntị ma ọ bụ Ebe nchekwa.</string>
+    <string name="brink_p15_inbox_check_new">Lelee ihe omume ọhụrụ</string>
+    <string name="brink_p15_inbox_heading_tip">Pịa isiokwu iji kpachie ma ọ bụ gbasaa ihe omume ya.</string>
+    <string name="brink_p15_pill_show_first">Bulie gaa n\'ihu</string>
+    <string name="brink_p15_pill_open_here">Malite Igbe mbata na nzacha a</string>
+    <string name="brink_p15_pill_hide">Zoo nzacha</string>
+    <string name="brink_p15_group_collapsed">Akpachiri</string>
+    <string name="brink_p15_group_expanded">Agbasara</string>
+    <string name="brink_p15_group_by_genre">Site n\'ụdị</string>
+    <string name="brink_p15_group_other">Ndị ọzọ</string>
+    <string name="brink_p15_episodes_per_show">Ihe omume n\'otu pọdkastị</string>
+    <string name="brink_p15_home_layout">Nhazi Ụlọ</string>
+    <string name="brink_p15_home_standard">Nkịtị</string>
+    <string name="brink_p15_home_simple">Dị mfe</string>
+    <string name="brink_p15_home_standard_help">Malite na karosel na akụkụ Ụlọ ndị ị họọrọ.</string>
+    <string name="brink_p15_home_simple_help">Malite na Gaa n\'ihu Ige Ntị na Igbe mbata gị.</string>
+    <string name="brink_p15_home_simple_inbox_help">Mepee ozugbo n\'Igbe mbata gị.</string>
+    <string name="brink_p15_expected_card">Mwepụta a tụrụ anya ya</string>
+    <string name="brink_p15_expected_card_help">Kaadị na-egosi pọdkastị ndị a tụrụ anya taa. Usoro oge zuru ezu na-anọ na menu Igbe mbata.</string>
+    <string name="brink_p15_carousel_source">Ihe a ga-egosi na karosel</string>
+    <string name="brink_p15_carousel_cards">Kaadị</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">Kaadị %d</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Ihe omume ọhụrụ</string>
+    <string name="brink_p15_carousel_starred">Site na pọdkastị gị nwere kpakpando</string>
+    <string name="brink_p15_carousel_new_help">Ihe ọhụrụ niile sitere na pọdkastị ị na-eso.</string>
+    <string name="brink_p15_carousel_up_next_help">Ihe omume ị tinyere n\'ahịrị, n\'usoro ọkpụkpọ.</string>
+    <string name="brink_p15_carousel_starred_help">Ihe omume ọhụrụ sitere na pọdkastị ị na-egekarị ntị.</string>
+    <string name="brink_p15_carousel_empty_new">Ọ dịghị ihe ọhụrụ ugbu a</string>
+    <string name="brink_p15_carousel_empty_new_body">Soro pọdkastị, ihe omume ọhụrụ ya ga-apụta ebe a, dị njikere ịkpọ.</string>
+    <string name="brink_p15_carousel_empty_up_next">Ọ dịbeghị ihe n\'ahịrị</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Tinye ihe omume n\'ahịrị gị, ọ ga-eguzo n\'usoro ebe a.</string>
+    <string name="brink_p15_carousel_empty_starred">Ọ dịbeghị ọkacha mmasị</string>
+    <string name="brink_p15_carousel_empty_starred_body">Gee pọdkastị ntị nwa oge, ihe omume ọhụrụ ya ga-ebute ụzọ na karosel a.</string>
+    <string name="brink_p15_carousel_show_new">Gosi ihe omume ọhụrụ</string>
+    <string name="brink_p15_auto_added_up_next">Etinyere onwe ya na Na-esote</string>
+    <string name="brink_p15_releases_stale">Mwepụta nwere ike ọ gaghị abụ nke ọhụrụ</string>
+    <string name="brink_p15_releases_stale_body">Emelitere ikpeazụ %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Swipe zuru ezu n\'aka ekpe</string>
+    <string name="brink_p15_show_limits">Oke pọdkastị</string>
+    <string name="brink_p15_show_limits_help">Nye pọdkastị ọnụ ọgụgụ ihe omume nke ya kwa ụbọchị.</string>
+    <string name="brink_p15_search_followed_shows">Chọọ pọdkastị ị na-eso</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">Pọdkastị %d nwere oke nke ha</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Swipe zuru ezu na-eme omume dị n\'ọnụ ọnụ. Swipe n\'aka nri na-etinye ihe omume n\'ahịrị; swipe n\'aka ekpe na-echekwa ya n\'ebe nchekwa ma ọ bụ kaa ya akara dị ka egere.</string>
+    <string name="brink_p15_your_schedule">Usoro oge gị</string>
+    <string name="brink_p15_good_morning">Ụtụtụ ọma</string>
+    <string name="brink_p15_good_afternoon">Ehihie ọma</string>
+    <string name="brink_p15_good_evening">Mgbede ọma</string>
+    <string name="brink_p15_tomorrow">Echi</string>
+    <string name="brink_p15_next_hour">elekere na-abịa</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">elekere %d na-abịa</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Ị nwere ihe omume %1$d na-apụta taa — %2$d apụtalarịrị, a na-atụkwa anya %3$d n\'ime %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Ị nwere ihe omume %1$d na-apụta taa — %2$d apụtalarịrị, a ka na-atụkwa anya %3$d.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya taa — ọ dịbeghị nke pụtara, a na-atụ anya ha niile n\'ime %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya taa — ọ dịbeghị nke pụtara.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Ihe omume %1$d niile a tụrụ anya taa apụtalarịrị.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya echi, malite ihe dị ka %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya echi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya na %2$s, malite ihe dị ka %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Ị nwere ihe omume %1$d a tụrụ anya na %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Ugbu a · %1$s</string>
+    <string name="brink_p15_delayed">Egbuola oge</string>
+    <string name="brink_p15_new_daily">Ihe omume ọhụrụ kwa ụbọchị</string>
+    <string name="brink_p15_usually_drops">Na-apụtakarị na %1$s</string>
+    <string name="brink_p15_surprise_drop">Mwepụta na-atụghị anya</string>
+    <string name="brink_p15_back_after">Lọghachiri mgbe %1$s gasịrị</string>
+    <string name="brink_p15_span_pair">%1$s na %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">ụbọchị %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">ọnwa %d</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">afọ %d</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ọ dịghị ihe a tụrụ anya ya</string>
+    <string name="brink_p15_nothing_expected_on">Ọ dịghị pọdkastị ị na-eso na-apụtakarị na %1$s.</string>
+    <string name="brink_p15_cadence_daily">Kwa ụbọchị</string>
+    <string name="brink_p15_cadence_every">Kwa %1$s</string>
+    <string name="brink_p15_cadence_weekly">Kwa izu</string>
+    <string name="brink_p15_cadence_biweekly">Kwa izu abụọ</string>
+    <string name="brink_p15_cadence_monthly">Kwa ọnwa</string>
+    <string name="brink_p15_cadence_occasional">Mgbe ụfọdụ</string>
+    <string name="brink_p15_mark_as_played">Kaa akara dị ka egere</string>
+    <string name="brink_p15_mark_at_the_end">Na njedebe</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Nkeji %d fọdụrụ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Mechaa mgbe nkeji %d fọdụrụ, ka njedebe ihe omume ghara ime ka ọ ghara imecha. Nkwụsịtụ anaghị agụ agụ. N\'okpuru nkeji 10, ige 90%% na-agụ.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Mechaa naanị na njedebe kpọmkwem.</string>
+    <string name="brink_p15_rewind_on_resume">Weghachite mgbe ịmalitegharị</string>
+    <string name="brink_p15_rewind_on_resume_help">Kpọghachi ụda ntakịrị mgbe ị nọrọ ebe ọzọ, ka i nwee ike icheta ihe a na-ekwu.</string>
+    <string name="brink_p15_rewind_amounts_footer">Ole a na-akpọghachi dabere n\'ogologo oge ị kwụsịtụrụ.</string>
+    <string name="brink_p15_rewind_right_away">Ozugbo</string>
+    <string name="brink_p15_rewind_after_30_minutes">Mgbe nkeji 30 gasịrị</string>
+    <string name="brink_p15_rewind_more_than_a_day">Karịa awa 24</string>
+    <string name="brink_p15_rewind_none">Ọ dịghị</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">sekọnd %d</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">nkeji %d</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Gosi ngwa ọkpụkpọ zuru ezu mgbe ị malitere ihe omume ọhụrụ na Brink.</string>
+    <string name="brink_p15_bookmarks">Ibe edokwubara</string>
+    <string name="brink_p15_one_tap_bookmark">Ibe edokwubara n\'otu mpị</string>
+    <string name="brink_p15_one_tap_bookmark_help">Chekwaa ibe edokwubara ozugbo ị pịrị Ibe edokwubara na ngwa ọkpụkpọ. Metụ ma jide bọtịnụ ahụ iji tinye ndetu.</string>
+    <string name="brink_p15_bookmark_chime">Ụda ibe edokwubara</string>
+    <string name="brink_p15_bookmark_chime_help">Kpọọ ụda dị mkpụmkpụ mgbe ọ bụla echekwara ibe edokwubara.</string>
+    <string name="brink_p15_bookmark_saved">Echekwara ibe edokwubara</string>
+    <string name="brink_p15_bookmark_with_note">Tinye ibe edokwubara nwere ndetu</string>
+    <string name="brink_p15_download_upcoming">Budata ihe omume na-abịa</string>
+    <string name="brink_p15_no_upcoming_downloads">Ọ dịghị ihe omume na-abịa chọrọ ibudata.</string>
+    <string name="brink_p15_mark_up_next_played">Kaa Na-esote akara dị ka egere</string>
+    <string name="brink_p15_mark_up_next_played_title">Kaa Na-esote akara dị ka egere?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">A ga-aka ihe omume %d na-eche akara dị ka egere, ha ga-apụkwa na Na-esote. Ị nwere ike iweghachi usoro ahụ site n\'Akụkọ Na-esote.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Kaa ihe niile akara dị ka egere</string>
+    <string name="brink_p15_queue_at_speed">%1$s · na %2$s</string>
+    <string name="brink_p15_history_search">Chọọ ihe omume na pọdkastị</string>
+    <string name="brink_p15_history_all">Niile</string>
+    <string name="brink_p15_history_in_progress">Na-aga n\'ihu</string>
+    <string name="brink_p15_history_played">Egere</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Hazie</string>
+    <string name="brink_p15_history_sort_recent">Nke ọhụrụ buru ụzọ</string>
+    <string name="brink_p15_history_sort_oldest">Kacha ochie buru ụzọ</string>
+    <string name="brink_p15_history_sort_show">Aha pọdkastị</string>
+    <string name="brink_p15_history_sort_length">Ogologo ihe omume</string>
+    <string name="brink_p15_history_this_week">Na mbụ n\'izu a</string>
+    <string name="brink_p15_history_this_month">Ọnwa a</string>
+    <string name="brink_p15_history_percent_listened">Egere %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Ọ dịghị ihe omume na-aga n\'ihu</string>
+    <string name="brink_p15_history_none_played">Ọ dịghị ihe omume egere</string>
+    <string name="brink_p15_history_show_all">Gosi niile</string>
+    <string name="brink_p15_history_remove_selected">Wepụ n\'akụkọ</string>
+    <string name="brink_p15_history_remove_detail">Ebe echekwara, akara egere na ọnụ ọgụgụ ige ntị ga-anọgide.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Wepụ ihe omume %d n\'akụkọ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Wepụ ihe omume %d</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Ọrụ na nso nso a</string>
+    <string name="brink_p15_stats_share">Kesaa ọnụ ọgụgụ</string>
+    <string name="brink_p15_privacy_permissions">Ikike Brink na ntọala Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Amamọkwa, nchekwa na ohere ndị ọzọ</string>
+    <string name="brink_p15_privacy_how_title">Otu Brink si ejikwa data</string>
+    <string name="brink_p15_privacy_no_tracking">Enweghị nsochi n\'etiti ngwa</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink anaghị esochi gị na ngwa ma ọ bụ weebụsaịtị nke ụlọ ọrụ ndị ọzọ.</string>
+</resources>

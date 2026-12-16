@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">%1$s ၏ သိမ်းဆည်းထားသော ကတ်တလောက်ရှိ ဖွင့်ပြီးသော အပိုင်းတိုင်းကို မော်ကွန်းတင်ပါ။ အော့ဖ်လိုင်းမိတ္တူများနှင့် စောင့်ဆိုင်းနေသော တန်းစီမှုများကို ဖယ်ရှားပါမည်။ လက်ရှိအပိုင်း၊ သဘောကျမှုများ၊ စာညှပ်များနှင့် နားထောင်မှုမှတ်တမ်းကို ဆက်သိမ်းထားပါမည်။</string>
     <string name="brink_ui_archive_selected_d70bea">ရွေးထားသည်များကို မော်ကွန်းတင်ပါ</string>
     <string name="brink_ui_archived_eddc81">မော်ကွန်းတင်ပြီး</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ကန့်သတ်ချက်ရောက်သောအခါ နောက်ဖွင့်ရန်သည် တူညီသော ပြန်လည်စတင်မှုမှ နောက်မှဖွင့်ရန် ထုတ်ပြန်မှုကို အစားထိုးနိုင်သည်။ နောက်ဖွင့်ရန်ထဲတွင် ရှိပြီးသော အပိုင်းများသည် တန်းစီထားဆဲဖြစ်သည်။</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">ကန့်သတ်ချက် ပြည့်သောအခါ နောက်တစ်ခုအဖြစ် ဖွင့်ရန်သည် တူညီသော ပြန်လည်စတင်မှုမှ နောက်ဆုံးအဖြစ် ဖွင့်ရန် အပိုင်းကို အစားထိုးနိုင်သည်။ နောက်ဖွင့်ရန်တွင် ရှိပြီးသား အပိုင်းများ တန်းစီစာရင်းတွင် ဆက်ရှိမည်။</string>
     <string name="brink_ui_audio_and_video_0b7345">အသံနှင့် ဗီဒီယို</string>
     <string name="brink_ui_audio_only_bdba76">အသံသာ</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">အလိုအလျောက်ဒေါင်းလုဒ်များကို ဆက်တင်များ → ဒေါင်းလုဒ်များတွင် ပိတ်ထားသည်။ ဤအရာအလုပ်လုပ်ရန် ဖွင့်ပါ။</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">သင့်ဒစ်ဂျစ်တိုက်ကို ဖွင့်နေစဉ် သို့မဟုတ် ပြန်လည်ရယူနေစဉ် အလိုအလျောက်တန်းစီမှု ဆက်တင်များကို မသုံးနိုင်ပါ။</string>
     <string name="brink_ui_available_offline_3e5798">အော့ဖ်လိုင်းတွင် ရနိုင်သည်</string>
-    <string name="brink_ui_best_day_16161d">အကောင်းဆုံးရက် %1$s</string>
     <string name="brink_ui_black_b406fb">အနက်</string>
     <string name="brink_ui_bookmark_441da1">စာညှပ်</string>
     <string name="brink_ui_bookmark_current_position_1a8553">လက်ရှိနေရာကို စာညှပ်ထည့်ပါ</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">ယဉ်ကျေးမှုနှင့် အနုပညာ</string>
     <string name="brink_ui_current_folder_5aeab2">လက်ရှိဖိုင်တွဲ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">ဖွင့်မြန်နှုန်းကို လှည့်ပြောင်းပါ</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">နောက်ဆုံး ၃၀ ရက်အတွက် နေ့စဉ်နားထောင်မှု</string>
     <string name="brink_ui_dark_ae1ef0">မှောင်</string>
     <string name="brink_ui_date_followed_462d1d">လိုက်ကြည့်သည့်ရက်စွဲ</string>
     <string name="brink_ui_days_listened_817604">နားထောင်ခဲ့သည့်ရက်များ</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">ဝှက်ထားသော ရှိုးများ</string>
     <string name="brink_ui_hide_transcript_53025e">စာသားမှတ်တမ်းကို ဝှက်ပါ</string>
     <string name="brink_ui_ideas_interviews_6a9add">အတွေးအမြင်များနှင့် ဆွေးနွေးမေးမြန်းမှုများ</string>
-    <string name="brink_ui_in_total_9fdc22">စုစုပေါင်း %1$s</string>
     <string name="brink_ui_in_up_next_102205">နောက်ဖွင့်ရန်ထဲတွင်</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">နောက်ဖွင့်ရန်ထဲတွင်။ နောက်ဖွင့်ရန်မှ ဖယ်ရှားပါ</string>
-    <string name="brink_ui_inactive_episodes_010081">မလှုပ်ရှားသော အပိုင်းများ</string>
     <string name="brink_ui_inbox_options_2cfaa5">ဝင်စာ ရွေးချယ်စရာများ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">လိုက်ကြည့်နေသော ရှိုးအားလုံး ပါဝင်သည်</string>
     <string name="brink_ui_intro_and_outro_32444e">နိဒါန်းနှင့် နိဂုံး</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">ဖွင့်မှု ရပ်သွားသည် · ထပ်စမ်းရန် ဖွင့်ရန်ကို နှိပ်ပါ</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">ဖွင့်ပြီးသော အပိုင်းများသည် ပြီးစီးပြီးအောက်တွင် ရှိသည်။</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">ဖွင့်ပြီးသော အပိုင်းများသည် ပြီးစီးပြီးအောက်တွင်၊ မော်ကွန်းတင်ထားသည်များသည် မော်ကွန်းတင်ပြီးအောက်တွင် ရှိသည်။</string>
-    <string name="brink_ui_played_episodes_fcf595">ဖွင့်ပြီးသော အပိုင်းများ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">ပလေယာနှင့် မီနီပလေယာ</string>
     <string name="brink_ui_playing_298c39">ဖွင့်နေသည်</string>
     <string name="brink_ui_playing_now_885700">ယခုဖွင့်နေသည်</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">အခန်း ၁ မတိုင်မီ · အခန်း %1$d ခု</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">နားထောင်ခဲ့သည့် %1$d ရက် · အကောင်းဆုံးရက် %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">ဒေါင်းလုဒ် %1$d ခု ဖျက်ပါ · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">အော့ဖ်လိုင်းနားထောင်ရန် %2$s ၏ မဖွင့်ရသေးသော အပိုင်းအသစ်ဆုံး %1$d ခုကို သိမ်းပါ။ ဒေါင်းလုဒ်များသည် သင့်မိုဘိုင်းဒေတာဆက်တင်ကို လိုက်နာသည်။</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">ပထမ %1$d ခုကို ရွေးပါ</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">%2$d ခုအနက် ပထမ %1$d ခုကို ပြနေသည်။</item>

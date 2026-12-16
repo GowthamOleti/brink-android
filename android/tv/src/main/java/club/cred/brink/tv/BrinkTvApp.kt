@@ -20,6 +20,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Tab
@@ -53,7 +56,7 @@ internal fun BrinkTvApp(model: BrinkViewModel, state: BrinkState, stack: List<Tv
     }
     var tabsFocused by remember { mutableStateOf(false) }
     when {
-        state.loadFailed -> TvMessage("Your library could not be opened. Restart Brink to try again.")
+        state.loadFailed -> TvMessage(stringResource(R.string.brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb))
         !state.loaded -> TvLoading()
         state.pendingRestore != null -> TvRestorePrompt(model, state.pendingRestore)
         state.streamWarning != null -> TvStreamWarning(model, state.streamWarning, navigate)
@@ -113,15 +116,22 @@ private fun TvTopBar(tab: TvTab, selectTab: (TvTab) -> Unit, state: BrinkState, 
                     colors = TabDefaults.pillIndicatorTabColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         selectedContentColor = MaterialTheme.colorScheme.onSurface, focusedContentColor = MaterialTheme.colorScheme.surface,
                         focusedSelectedContentColor = MaterialTheme.colorScheme.surface)) {
-                    Text(entry.label, style = MaterialTheme.typography.titleSmall,
+                    Text(stringResource(entry.label), style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space75))
                 }
             }
         }
         Spacer(Modifier.weight(1f))
         state.current?.let { episode ->
-            Text((if (state.playing) "▶ " else "❚❚ ") + episode.title, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, modifier = Modifier.widthIn(max = 260.dp))
+            // The glyph is decoration; screen readers hear the title with a Playing/Paused state instead.
+            val playback = stringResource(if (state.playing) R.string.brink_ui_playing_298c39 else R.string.brink_ui_paused_c7dfb6)
+            Row(Modifier.widthIn(max = 260.dp).semantics(mergeDescendants = true) { stateDescription = playback },
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(if (state.playing) "▶ " else "❚❚ ", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics { })
+                Text(episode.title, style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
         }
     }
 }

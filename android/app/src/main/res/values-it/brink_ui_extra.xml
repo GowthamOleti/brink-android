@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archivia ogni episodio riprodotto nel catalogo salvato di %1$s. Le copie offline e le voci in sospeso in coda vengono rimosse. L’episodio corrente, i Mi piace, i segnalibri e la cronologia di ascolto restano.</string>
     <string name="brink_ui_archive_selected_d70bea">Archivia selezionati</string>
     <string name="brink_ui_archived_eddc81">Archiviato</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al limite, Riproduci dopo può sostituire una novità di Riproduci più tardi dello stesso aggiornamento. Gli episodi già in coda restano in coda.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Al limite, Riproduci subito dopo può sostituire un’uscita Riproduci per ultimo dello stesso aggiornamento. Gli episodi già presenti in In coda restano in coda.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio e video</string>
     <string name="brink_ui_audio_only_bdba76">Solo audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Gli scaricamenti automatici sono disattivati in Impostazioni → File scaricati; attivali per farlo funzionare.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Le impostazioni della coda automatica non sono disponibili mentre la libreria si carica o viene ripristinata.</string>
     <string name="brink_ui_available_offline_3e5798">Disponibile offline</string>
-    <string name="brink_ui_best_day_16161d">Giorno migliore: %1$s</string>
     <string name="brink_ui_black_b406fb">Nero</string>
     <string name="brink_ui_bookmark_441da1">Segnalibro</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Aggiungi segnalibro alla posizione corrente</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultura e arte</string>
     <string name="brink_ui_current_folder_5aeab2">Cartella corrente</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Cambia velocità di riproduzione</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ascolto giornaliero degli ultimi 30 giorni</string>
     <string name="brink_ui_dark_ae1ef0">Scuro</string>
     <string name="brink_ui_date_followed_462d1d">Data di inizio</string>
     <string name="brink_ui_days_listened_817604">Giorni di ascolto</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Podcast nascosti</string>
     <string name="brink_ui_hide_transcript_53025e">Nascondi trascrizione</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idee e interviste</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s in totale</string>
     <string name="brink_ui_in_up_next_102205">In coda</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">In coda. Rimuovi dalla coda</string>
-    <string name="brink_ui_inactive_episodes_010081">Episodi inattivi</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opzioni di In arrivo</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Include tutti i podcast che segui</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro e outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Riproduzione interrotta · tocca Riproduci per riprovare</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Gli episodi riprodotti si trovano in Completati.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Gli episodi riprodotti si trovano in Completati, quelli archiviati in Archiviati.</string>
-    <string name="brink_ui_played_episodes_fcf595">Episodi riprodotti</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Lettore e mini lettore</string>
     <string name="brink_ui_playing_298c39">In riproduzione</string>
     <string name="brink_ui_playing_now_885700">In riproduzione ora</string>
@@ -357,11 +352,6 @@
         <item quantity="many">Prima del capitolo 1 · %1$d di capitoli</item>
         <item quantity="other">Prima del capitolo 1 · %1$d capitoli</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d giorno di ascolto · giorno migliore: %2$s</item>
-        <item quantity="many">%1$d di giorni di ascolto · giorno migliore: %2$s</item>
-        <item quantity="other">%1$d giorni di ascolto · giorno migliore: %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Elimina %1$d file scaricato · %2$s</item>
         <item quantity="many">Elimina %1$d di file scaricati · %2$s</item>
@@ -411,11 +401,6 @@
         <item quantity="one">Salva l’ultimo episodio non riprodotto di %2$s (%1$d) per l’ascolto offline. Gli scaricamenti seguono l’impostazione dei dati mobili.</item>
         <item quantity="many">Salva gli ultimi %1$d episodi non riprodotti di %2$s per l’ascolto offline. Gli scaricamenti seguono l’impostazione dei dati mobili.</item>
         <item quantity="other">Salva gli ultimi %1$d episodi non riprodotti di %2$s per l’ascolto offline. Gli scaricamenti seguono l’impostazione dei dati mobili.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Seleziona i primi %1$d</item>
-        <item quantity="many">Seleziona i primi %1$d</item>
-        <item quantity="other">Seleziona i primi %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Visualizzazione dei primi %1$d episodi su %2$d.</item>

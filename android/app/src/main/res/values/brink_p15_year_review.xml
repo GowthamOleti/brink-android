@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Year in Review story (iPhone YearInReviewView), 15 Dec. English only for now. -->
+<resources>
+    <string name="brink_p15_yir_title">Year in Review</string>
+    <string name="brink_p15_yir_subtitle">Your year in podcasts</string>
+    <string name="brink_p15_yir_entry_label">Your %1$s in Review</string>
+    <string name="brink_p15_yir_close">Close Year in Review</string>
+    <string name="brink_p15_yir_loading">Rewinding your year…</string>
+    <string name="brink_p15_yir_empty_title">Your year is still warming up</string>
+    <string name="brink_p15_yir_empty_updating">Press play on a few episodes and your story will start writing itself here.</string>
+    <string name="brink_p15_yir_empty_past">There’s no listening history for this year.</string>
+    <string name="brink_p15_yir_through">Listening through %1$s counts.</string>
+    <string name="brink_p15_yir_time">Time listened</string>
+    <string name="brink_p15_yir_less_minute">Less than a minute</string>
+    <string name="brink_p15_yir_minutes_of_listening">minutes of listening</string>
+    <string name="brink_p15_yir_shows">Shows</string>
+    <string name="brink_p15_yir_episodes_played">Episodes played</string>
+    <string name="brink_p15_yir_weekday">Your day of the week</string>
+    <string name="brink_p15_yir_biggest_day">Your biggest day</string>
+    <string name="brink_p15_yir_usual_day">%1$d× your usual day</string>
+    <string name="brink_p15_yir_streak">Your longest streak</string>
+    <string name="brink_p15_yir_days_in_row">days in a row</string>
+    <string name="brink_p15_yir_you_were">This year you were</string>
+    <string name="brink_p15_yir_loyalist">The Loyalist</string>
+    <string name="brink_p15_yir_explorer">The Explorer</string>
+    <string name="brink_p15_yir_regular">The Regular</string>
+    <string name="brink_p15_yir_marathoner">The Marathoner</string>
+    <string name="brink_p15_yir_loyalist_line">%1$s of your year went to one show.</string>
+    <plurals name="brink_p15_yir_explorer_line">
+        <item quantity="one">You played %d show this year.</item>
+        <item quantity="other">You played %d shows this year.</item>
+    </plurals>
+    <plurals name="brink_p15_yir_regular_line">
+        <item quantity="one">You listened on %d day this year.</item>
+        <item quantity="other">You listened on %d days this year.</item>
+    </plurals>
+    <string name="brink_p15_yir_marathoner_line">About %1$s on every day you listened.</string>
+    <string name="brink_p15_yir_busiest_month">Busiest listening month</string>
+    <string name="brink_p15_yir_guessed">You guessed it!</string>
+    <string name="brink_p15_yir_not_quite_guess">Not quite. You guessed %1$s.</string>
+    <string name="brink_p15_yir_take_guess">Take a guess</string>
+    <string name="brink_p15_yir_reveal_month">Reveal month</string>
+    <string name="brink_p15_yir_busiest_announce">Your busiest listening month was %1$s.</string>
+    <string name="brink_p15_yir_top_show">Your top show</string>
+    <string name="brink_p15_yir_top_shows">Your top shows</string>
+    <string name="brink_p15_yir_share_of_year">%1$s of your year</string>
+    <string name="brink_p15_yir_summary">My year in podcasts</string>
+    <string name="brink_p15_yir_summary_so_far">My year in podcasts so far</string>
+    <string name="brink_p15_yir_minutes">Minutes</string>
+    <string name="brink_p15_yir_listening_days">Listening days</string>
+    <string name="brink_p15_yir_continue">Continue</string>
+    <string name="brink_p15_yir_next">Next</string>
+    <string name="brink_p15_yir_skip">Skip</string>
+    <string name="brink_p15_yir_watch_again">Watch again</string>
+    <string name="brink_p15_yir_page_of">Page %1$d of %2$d</string>
+    <string name="brink_p15_yir_rank">Rank %1$d</string>
+</resources>

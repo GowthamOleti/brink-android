@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Արխիվացնել %1$s-ի պահված կատալոգի յուրաքանչյուր լսված դրվագ։ Անցանց օրինակները և սպասվող հերթի գրառումները հեռացվում են։ Ընթացիկ դրվագը, հավանածները, էջանիշերը և լսումների պատմությունը պահպանվում են։</string>
     <string name="brink_ui_archive_selected_d70bea">Արխիվացնել ընտրվածները</string>
     <string name="brink_ui_archived_eddc81">Արխիվացված</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Սահմանին «Նվագարկել հաջորդը»-ը կարող է փոխարինել նույն թարմացման «Նվագարկել հետո» թողարկմանը։ Արդեն Հաջորդը հերթում գտնվող դրվագները մնում են հերթում։</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Սահմանաչափին հասնելիս «Նվագարկել հաջորդը»-ն կարող է փոխարինել նույն թարմացումից «Նվագարկել վերջում» թողարկմանը։ «Հաջորդը»-ում արդեն գտնվող դրվագները մնում են հերթում։</string>
     <string name="brink_ui_audio_and_video_0b7345">Աուդիո և տեսանյութ</string>
     <string name="brink_ui_audio_only_bdba76">Միայն աուդիո</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Ավտոմատ ներբեռնումները անջատված են Կարգավորումներ → Ներբեռնումներ բաժնում։ Միացրեք դրանք, որ սա աշխատի։</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Ավտոմատ հերթի կարգավորումները հասանելի չեն, մինչ գրադարանը բեռնվում կամ վերականգնվում է։</string>
     <string name="brink_ui_available_offline_3e5798">Հասանելի է անցանց</string>
-    <string name="brink_ui_best_day_16161d">Լավագույն օրը՝ %1$s</string>
     <string name="brink_ui_black_b406fb">Սև</string>
     <string name="brink_ui_bookmark_441da1">Էջանիշ</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Էջանիշ ընթացիկ դիրքում</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Մշակույթ և արվեստ</string>
     <string name="brink_ui_current_folder_5aeab2">Ընթացիկ թղթապանակ</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Փոխել նվագարկման արագությունը</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Օրական լսումներ վերջին 30 օրվա համար</string>
     <string name="brink_ui_dark_ae1ef0">Մուգ</string>
     <string name="brink_ui_date_followed_462d1d">Հետևելու ամսաթիվ</string>
     <string name="brink_ui_days_listened_817604">Լսման օրեր</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Թաքցված հաղորդումներ</string>
     <string name="brink_ui_hide_transcript_53025e">Թաքցնել սղագրությունը</string>
     <string name="brink_ui_ideas_interviews_6a9add">Գաղափարներ և հարցազրույցներ</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s ընդհանուր</string>
     <string name="brink_ui_in_up_next_102205">Հաջորդը հերթում</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Հաջորդը հերթում։ Հեռացնել Հաջորդից</string>
-    <string name="brink_ui_inactive_episodes_010081">Ոչ ակտիվ դրվագներ</string>
     <string name="brink_ui_inbox_options_2cfaa5">Մուտքի արկղի ընտրանքներ</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ներառում է բոլոր հետևվող հաղորդումները</string>
     <string name="brink_ui_intro_and_outro_32444e">Սկիզբ և եզրափակում</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Նվագարկումը դադարեց · կրկին փորձելու համար հպեք նվագարկմանը</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Նվագարկված դրվագները Ավարտվածներում են։</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Նվագարկված դրվագները Ավարտվածներում են, արխիվացվածները՝ Արխիվացվածներում։</string>
-    <string name="brink_ui_played_episodes_fcf595">Նվագարկված դրվագներ</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Նվագարկիչ և մինի նվագարկիչ</string>
     <string name="brink_ui_playing_298c39">Նվագարկվում է</string>
     <string name="brink_ui_playing_now_885700">Հիմա նվագարկվում է</string>
@@ -355,10 +350,6 @@
         <item quantity="one">Մինչև 1-ին գլուխը · %1$d գլուխ</item>
         <item quantity="other">Մինչև 1-ին գլուխը · %1$d գլուխ</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="one">%1$d օր լսված · լավագույն օրը՝ %2$s</item>
-        <item quantity="other">%1$d օր լսված · լավագույն օրը՝ %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="one">Ջնջել %1$d ներբեռնում · %2$s</item>
         <item quantity="other">Ջնջել %1$d ներբեռնում · %2$s</item>
@@ -398,10 +389,6 @@
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="one">Պահել %2$s-ի չլսված վերջին %1$d դրվագը անցանց լսելու համար։ Ներբեռնումները հետևում են ձեր բջջային տվյալների կարգավորմանը։</item>
         <item quantity="other">Պահել %2$s-ի չլսված վերջին %1$d դրվագը անցանց լսելու համար։ Ներբեռնումները հետևում են ձեր բջջային տվյալների կարգավորմանը։</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="one">Ընտրել առաջին %1$d-ը</item>
-        <item quantity="other">Ընտրել առաջին %1$d-ը</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="one">Ցուցադրվում է %2$d դրվագից առաջին %1$d-ը։</item>

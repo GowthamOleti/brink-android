@@ -1,6 +1,9 @@
 package club.cred.brink
 
 import android.content.Context
+import com.google.android.gms.wearable.CapabilityClient
+import kotlinx.coroutines.*
+import kotlinx.coroutines.tasks.await
 import android.util.Log
 import club.cred.brink.wear.protocol.BrinkRemoteCommand
 import club.cred.brink.wear.protocol.BrinkRemoteEpisode
@@ -40,12 +43,14 @@ internal object BrinkWearRemoteMapping {
     fun state(widget: BrinkWidgetState, speed: Float, current: Episode?, queued: List<Episode>, pendingTotal: Int): BrinkRemoteState {
         val phase = phase(widget.phase)
         val id = widget.episodeId
-        if (!phase.hasEpisode || id == null) return BrinkRemoteState(if (phase == BrinkRemotePhase.Restoring) phase else BrinkRemotePhase.Empty)
+        if (phase == BrinkRemotePhase.Restoring) return BrinkRemoteState(phase)
+        val upNext = queued.asSequence().filter { it.id != id && it.id.length <= BrinkWearProtocol.MAX_ID && it.id.none(Char::isISOControl) }.distinctBy { it.id }
+            .take(BrinkWearProtocol.MAX_UP_NEXT).map(::episode).toList()
+        if (!phase.hasEpisode || id == null) return BrinkRemoteState(BrinkRemotePhase.Empty,
+            upNext = upNext, upNextTotal = pendingTotal.coerceAtLeast(upNext.size))
         val preview = current?.takeIf { it.id == id }
         val playing = if (preview == null) BrinkRemoteEpisode(id, widget.title, widget.showTitle, widget.durationMs, "")
             else episode(preview).copy(title = widget.title.ifBlank { preview.title }, showTitle = widget.showTitle.ifBlank { preview.showTitle })
-        val upNext = queued.asSequence().filter { it.id != id && it.id.length <= BrinkWearProtocol.MAX_ID && it.id.none(Char::isISOControl) }.distinctBy { it.id }
-            .take(BrinkWearProtocol.MAX_UP_NEXT).map(::episode).toList()
         val safeSpeed = speed.takeIf { it.isFinite() }?.coerceIn(BrinkRemoteState.MIN_SPEED, BrinkRemoteState.MAX_SPEED) ?: 1f
         return BrinkRemoteState(phase, playing, widget.positionMs.coerceAtLeast(0), widget.durationMs.coerceAtLeast(0), safeSpeed,
             upNext, pendingTotal.coerceAtLeast(upNext.size), widget.offline)
@@ -77,10 +82,10 @@ internal object BrinkWearRemoteReader {
         if (BrinkStorage.restoring) return@transaction BrinkRemoteState(BrinkRemotePhase.Restoring)
         val live = BrinkPlayerWidgets.liveSnapshot()
         val widget = BrinkWidgetStateReader.read(context, live)
-        val id = widget.episodeId ?: return@transaction BrinkWearRemoteMapping.state(widget, 1f, null, emptyList(), 0)
+        val id = widget.episodeId
         val pending = BrinkWearRemoteMapping.pendingIds(BrinkStorage.read(context, "playback"), id)
         val queued = pending.asSequence().take(BrinkWearProtocol.MAX_UP_NEXT).mapNotNull { BrinkCatalogStore.preview(context, it) }.toList()
-        BrinkWearRemoteMapping.state(widget, live?.playbackSpeed ?: 1f, BrinkCatalogStore.preview(context, id), queued, pending.size)
+        BrinkWearRemoteMapping.state(widget, live?.playbackSpeed ?: 1f, id?.let { BrinkCatalogStore.preview(context, it) }, queued, pending.size)
     }
 }
 
@@ -108,11 +113,11 @@ class BrinkWearRemoteService : WearableListenerService() {
                         .setAction(BrinkWearEpisodeActionReceiver.HANDOFF).putExtra("episode", request.episodeId)
                         .putExtra("position", request.positionMs).putExtra("node", event.sourceNodeId))
                 }
-                BrinkWearProtocol.PLAY_EPISODE_PATH -> {
+                BrinkWearProtocol.NEXT_PATH, BrinkWearProtocol.REMOVE_PATH, BrinkWearProtocol.PLAY_EPISODE_PATH -> {
                     val request = BrinkWearCodec.decodePlayEpisode(event.data)
                     sendBroadcast(android.content.Intent(this, BrinkWearEpisodeActionReceiver::class.java)
                         .setAction(BrinkWearEpisodeActionReceiver.ACTION).putExtra("episode", request.episodeId)
-                        .putExtra("current", request.expectedCurrentId).putExtra("node", event.sourceNodeId))
+                        .putExtra("path", event.path).putExtra("current", request.expectedCurrentId).putExtra("node", event.sourceNodeId))
                 }
                 BrinkWearProtocol.COMMAND_PATH -> {
                     val command = BrinkWearCodec.decodeCommand(event.data)
@@ -139,5 +144,41 @@ class BrinkWearRemoteService : WearableListenerService() {
         const val TAG = "BrinkWear"
         /** Widget IDs are positive; zero keeps watch commands in their own receiver data URI. */
         const val WEAR_WIDGET_ID = 0
+    }
+}
+
+/** Only a watch with the remote activity started advertises this capability. */
+internal object BrinkWearRemoteUpdates {
+    private val changes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    @Volatile private var nodes = emptySet<String>()
+
+    fun changed() {
+        if (nodes.isNotEmpty()) changes.trySend(Unit)
+    }
+
+    fun install(context: Context) {
+        val app = context.applicationContext
+        val client = Wearable.getCapabilityClient(app)
+        val name = BrinkWearProtocol.VISIBLE_REMOTE
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        var revision = 0L
+        fun update(info: com.google.android.gms.wearable.CapabilityInfo) {
+            nodes = info.nodes.map { it.id }.toSet()
+            changed()
+        }
+        client.addListener(CapabilityClient.OnCapabilityChangedListener { revision++; update(it) }, name)
+        client.getCapability(name, CapabilityClient.FILTER_REACHABLE).addOnSuccessListener { if (revision == 0L) update(it) }
+        scope.launch {
+            for (ignored in changes) {
+                delay(180)
+                changes.tryReceive()
+                if (nodes.isEmpty()) continue
+                try {
+                    val bytes = BrinkWearCodec.encodeState(BrinkWearRemoteReader.read(app))
+                    for (node in nodes) Wearable.getMessageClient(app).sendMessage(node, BrinkWearProtocol.STATE_PATH, bytes).await()
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) { /* A reachability change requests another snapshot. */ }
+            }
+        }
     }
 }

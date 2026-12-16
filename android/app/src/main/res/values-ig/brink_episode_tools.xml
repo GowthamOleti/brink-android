@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Họrọ akụkụ ederede</string>
+    <string name="brink_use_passage">Jiri nhọrọ</string>
+    <string name="brink_passage_missing">Enweghị ndegharị oge n\'akụkụ ibe edokọbara a. Mepee ndegharị ihe omume ahụ ma ọ bụ jiri aka tinye nhota ahụ.</string>
+    <string name="brink_metered_paused">Akwụsịla ịkpọghachi na data metered</string>
+    <string name="brink_play_linked_clip">Kpọọ klip · %1$s–%2$s</string>
+</resources>

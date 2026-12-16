@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Aðgengi</string>
+    <string name="brink_a11y_high_contrast">Auka birtuskil</string>
+    <string name="brink_a11y_high_contrast_help">Gerðu texta og ramma skýrari. Notaðu hámarks birtuskil fyrir afrit.</string>
+    <string name="brink_a11y_bold_text">Feitletraður texti</string>
+    <string name="brink_a11y_bold_text_help">Notaðu þykkari stafi fyrir fyrirsagnir, merkimiða og texta.</string>
+    <string name="brink_a11y_manual_transcript">Skrunaðu afrit handvirkt</string>
+    <string name="brink_a11y_manual_transcript_help">Halda stað þegar þú listur. Veldu \"Fylgstu með spilun\" til að sláa aftur sjálfkrafa.</string>
+    <string name="brink_a11y_extended_undo">Meiri tími til að afturkalla</string>
+    <string name="brink_a11y_extended_undo_help">Halda \"Undan\" tilgöngulegu í minnsta mál 30 sekúndur.</string>
+    <string name="brink_a11y_system">Aðgengisstillingar Android</string>
+    <string name="brink_a11y_system_help">Stilltu textastærð, stækkun, skjálesara og aðrar stillingar.</string>
+    <string name="brink_a11y_time">%1$s af %2$s</string>
+</resources>

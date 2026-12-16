@@ -39,15 +39,20 @@ internal fun BrinkAdaptiveShell(selected: Int, onSelect: (Int) -> Unit, hideNavi
         // In XR Full Space the side navigation becomes an orbiter, so the panel keeps its whole width.
         val layout = if (spatial != null && windowLayout.navigation != BrinkNavigation.Bottom)
             windowLayout.copy(navigation = BrinkNavigation.Rail, navigationWidth = 0f, gap = 0f) else windowLayout
+        val compactRail = layout.navigation == BrinkNavigation.Rail && layout.navigationWidth == BrinkAdaptivePolicy.COMPACT_RAIL_WIDTH
         val panePadding = layout.paneInsets.paddingValues()
         Row(Modifier.fillMaxSize().padding(panePadding).consumeWindowInsets(panePadding)) {
             if (spatial != null && layout.navigation != BrinkNavigation.Bottom) {
                 spatial.navigation(selected, onSelect)
             } else if (layout.navigation != BrinkNavigation.Bottom) {
-                BrinkSideNavigation(layout.navigation, selected, onSelect, layout.navigationWidth.dp, Modifier.fillMaxHeight())
+                if (compactRail) {
+                    BrinkLandscapeNavigation(selected, onSelect, layout.navigationWidth.dp)
+                } else BrinkSideNavigation(layout.navigation, selected, onSelect, layout.navigationWidth.dp, Modifier.fillMaxHeight())
                 if (layout.gap > 0f) Spacer(Modifier.width(layout.gap.dp))
             }
-            val leadingInset = PaddingValues(start = (layout.navigationWidth + layout.gap).dp)
+            val cutout = if (compactRail) WindowInsets.safeDrawing.asPaddingValues()
+                .calculateStartPadding(LocalLayoutDirection.current) else 0.dp
+            val leadingInset = PaddingValues(start = (layout.navigationWidth + layout.gap).dp + cutout)
             Box(Modifier.weight(1f).fillMaxHeight().consumeWindowInsets(leadingInset).clipToBounds()) { content(layout) }
         }
     }

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ہمیشہ اگلا نوں شفل کرو چالو اے۔ اگلی قسط بے ترتیب طور تے چُنی جاندی اے۔</string>
+    <string name="brink_p12_after_up_next_list">اگلا دی قطار توں بعد: تہاڈی شروع کیتی لسٹ جاری رہوے گی</string>
+    <string name="brink_p12_after_up_next_show">اگلا دی قطار توں بعد: دستیاب ہوون تے ایس شو توں آٹو پلے ہووے گا</string>
+    <string name="brink_p12_after_up_next_stops">اگلا دی قطار توں بعد: پلے بیک رُک جاوے گا</string>
+    <string name="brink_p12_up_next_settings">اگلا دیاں ترتیبات</string>
+    <string name="brink_p12_shuffle_order_once">اک وار ترتیب شفل کرو</string>
+    <string name="brink_p12_auto_added">آپے شامل کیتا</string>
+    <string name="brink_p12_manually_queued">آپ قطار وچ پایا</string>
+    <string name="brink_p12_not_downloaded">ڈاؤن لوڈ نہیں کیتا</string>
+    <string name="brink_p12_playlist_save_limit">اک پلے لسٹ وچ 1,000 تک قسطاں محفوظ کرو۔</string>
+    <string name="brink_p12_unliked">پسند ہٹا دتی</string>
+    <string name="brink_p12_manage_playlists">پلے لسٹاں دا انتظام کرو</string>
+    <string name="brink_p12_manage_playlists_hint">ایہہ قسط شامل کرن لئی کسے پلے لسٹ تے ٹیپ کرو۔ ہٹاؤن لئی چیک کیتی پلے لسٹ تے ٹیپ کرو۔</string>
+    <string name="brink_p12_removed_from_playlist">%1$s توں ہٹا دتا</string>
+    <string name="brink_p12_playlist_no_changes">کوئی تبدیلی محفوظ نہیں ہوئی۔ چیک کرو کہ قسط دستیاب اے تے پلے لسٹ وچ جگہ اے۔</string>
+    <string name="brink_p12_playlist_play_title">ایہہ پلے لسٹ کیویں چلے؟</string>
+    <string name="brink_p12_playlist_play_body">اس توں بعد چلاؤ تے اخیر وچ چلاؤ صرف غائب قسطاں شامل کردے نیں تے تہاڈی موجودہ قطار برقرار رکھدے نیں۔ بدلن نال پلے بیک ہُنے شروع ہوندا اے تے %1$s ہٹ جاندے نیں۔ تہاڈی پچھلی قطار اگلا دی تاریخ وچ محفوظ اے۔</string>
+    <string name="brink_p12_replace_and_play">اگلا دی قطار بدلو تے چلاؤ</string>
+    <string name="brink_p12_playlist_type">پلے لسٹ دی قسم</string>
+    <string name="brink_p12_playlist_type_manual">دستی</string>
+    <string name="brink_p12_playlist_type_smart">سمارٹ</string>
+    <string name="brink_p12_smart_rule_guide">ملدیاں قسطاں آپے شامل کرن لئی کوئی اصول چُنو۔</string>
+    <string name="brink_p12_smart_footer">ملدیاں قسطاں آپے وکھائی دیندیاں نیں۔</string>
+    <string name="brink_p12_manual_footer">کسے وی قسط دے مینیو توں آپ قسطاں چُنو۔</string>
+    <string name="brink_p12_create_smart_playlist">سمارٹ پلے لسٹ بناؤ</string>
+    <string name="brink_p12_filters_daily_limit">فلٹر تے روزانہ حد</string>
+    <string name="brink_p12_custom_filters_daily_limit">اپنی مرضی دے فلٹر تے روزانہ حد</string>
+    <string name="brink_p12_auto_add_front">نویاں قسطاں اگلا دی قطار دے شروع وچ جاندیاں نیں۔</string>
+    <string name="brink_p12_auto_add_end">نویاں قسطاں اگلا دی قطار دے اخیر وچ جاندیاں نیں۔</string>
+    <string name="brink_p12_auto_add_starts_newest">ایہنوں چالو کرن نال سب توں نویں دستیاب قسط توں شروعات ہوندی اے، فیر آؤن والیاں ریلیزاں شامل ہوندیاں نیں۔</string>
+    <string name="brink_p12_episode_filters">قسط فلٹر</string>
+    <string name="brink_p12_any_length">کوئی وی لمبائی</string>
+    <string name="brink_p12_unknown_length_passes">انجان لمبائی والیاں قسطاں لمبائی دے فلٹر پار کر لیندیاں نیں۔</string>
+    <string name="brink_p12_minimum_length">گھٹ توں گھٹ لمبائی</string>
+    <string name="brink_p12_maximum_length">ودھ توں ودھ لمبائی</string>
+    <string name="brink_p12_episode_title">قسط دا سرناواں</string>
+    <string name="brink_p12_title_includes">سرناویں وچ شامل</string>
+    <string name="brink_p12_title_excludes">سرناویں وچ شامل نہیں</string>
+    <string name="brink_p12_any_of_these_words">ایہناں وچوں کوئی وی لفظ</string>
+    <string name="brink_p12_none_of_these_words">ایہناں وچوں کوئی لفظ نہیں</string>
+    <string name="brink_p12_daily_queue_limit">روزانہ قطار دی حد</string>
+    <string name="brink_p12_daily_limit_footer">ایس ڈیوائس تے ایس شو توں آپے شامل ہوئیاں قسطاں گِندا اے۔ کوئی قسط چلاؤن یا ہٹاؤن نال جگہ خالی نہیں ہوندی۔ ادھی رات نوں ری سیٹ ہوندا اے۔</string>
+    <string name="brink_p12_filters_future_only">تبدیلیاں آؤن والیاں ریلیزاں تے لاگو ہوندیاں نیں۔ پہلاں چھڈیاں گئیاں قسطاں دوبارہ شامل نہیں ہون گیاں۔</string>
+    <string name="brink_p12_reset_filters">فلٹر ری سیٹ کرو</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">دن وچ %d</item>
+        <item quantity="other">دن وچ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">آپے ڈاؤن لوڈ ہویا</string>
+    <string name="brink_p12_download_settings">ڈاؤن لوڈ دیاں ترتیبات</string>
+    <string name="brink_p12_library_search_catalog">ایہناں ای لفظاں نال پوڈکاسٹ کیٹلاگ وچ لبھو۔</string>
+    <string name="brink_p12_search_all_podcasts">سارے پوڈکاسٹ لبھو</string>
+    <string name="brink_p12_search_your_library">اپنی لائبریری وچ لبھو</string>
+    <string name="brink_p12_following_status">فالو کر رہے او۔ %1$s</string>
+    <string name="brink_p12_alerts_on">نویں قسط دیاں اطلاعاں چالو نیں۔</string>
+    <string name="brink_p12_alerts_off">نویں قسط دیاں اطلاعاں بند نیں۔</string>
+    <string name="brink_p12_alerts_allow">نویں قسط دیاں اطلاعاں لین لئی نوٹیفکیشناں دی اجازت دیو۔</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">سلیپ ٹائمر %d منٹ لئی سیٹ کیتا</item>
+        <item quantity="other">سلیپ ٹائمر %d منٹاں لئی سیٹ کیتا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">سلیپ ٹائمر %d قسطاں دے اخیر تک سیٹ کیتا</item>
+        <item quantity="other">سلیپ ٹائمر %d قسطاں دے اخیر تک سیٹ کیتا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">سلیپ ٹائمر %d باباں دے اخیر تک سیٹ کیتا</item>
+        <item quantity="other">سلیپ ٹائمر %d باباں دے اخیر تک سیٹ کیتا</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">سلیپ ٹائمر %d منٹ ودھایا گیا</item>
+        <item quantity="other">سلیپ ٹائمر %d منٹ ودھایا گیا</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">سلیپ ٹائمر بند</string>
+    <string name="brink_p12_now_playing_label">ہُن چل رہیا اے: %1$s، %2$s توں</string>
+    <string name="brink_p12_open_full_player">پورا پلیئر کھولو</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d وچوں %1$d تھاں تے لے گئے</item>
+        <item quantity="other">%2$d وچوں %1$d تھاں تے لے گئے</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube توں</string>
+    <string name="brink_podcast_settings_queue_limit">اگلا دی قطار وچ ودھ توں ودھ قسطاں</string>
+    <string name="brink_podcast_settings_archive_help">غیر فعال آرکائیو کرو اوہ ویلا گِندا اے جدوں کوئی قسط آخری وار چلائی، ڈاؤن لوڈ یا سکین کیتی گئی سی۔ تازہ ترین رکھو اوس گنتی توں ودھ پرانیاں قسطاں آرکائیو کردا اے، پر موجودہ قسط، اگلا دی قطار تے بُک مارک رکھدا اے۔</string>
+    <string name="brink_p12_sleep_set_this_episode">سلیپ ٹائمر ایس قسط دے اخیر تک سیٹ کیتا</string>
+    <string name="brink_p12_sleep_set_this_chapter">سلیپ ٹائمر ایس باب دے اخیر تک سیٹ کیتا</string>
+</resources>

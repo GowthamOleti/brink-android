@@ -1,5 +1,14 @@
 package club.cred.brink
 
+import androidx.core.graphics.get
+import androidx.core.graphics.withSave
+import androidx.core.graphics.withTranslation
+import androidx.core.graphics.createBitmap
+
+import androidx.core.net.toUri
+
+import club.cred.brink.thirdparty.PocketCastsTimestamp
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -26,6 +35,13 @@ import java.util.Locale
  * [BrinkWebShareLinks]) so every share opens the same web page. `brink://episode` stays for Engage, launcher
  * shortcuts and saved launch state. Inbound links never start playback.
  */
+data class BrinkLinkedPlayback(val episodeId: String, val startMs: Long, val endMs: Long?) {
+    companion object {
+        internal fun from(id: String, request: BrinkShareLinks.Request): BrinkLinkedPlayback? =
+            if (request.startMs > 0 || request.endMs != null) BrinkLinkedPlayback(id, request.startMs, request.endMs) else null
+    }
+}
+
 internal object BrinkShareLinks {
     const val SCHEME = "brink"
     private const val HOST = "episode"
@@ -78,15 +94,19 @@ internal object BrinkShareLinks {
     /** Share text with the web link shortened like Brink for iPhone. Call off the main thread's critical path. */
     suspend fun shortShareText(context: Context, episode: Episode, startMs: Long? = null, endMs: Long? = null, quote: String? = null) =
         shareText(context, episode, startMs, endMs, quote, BrinkWebShareLinks.shorten(publisherLink(episode, startMs)))
+    private fun seconds(ms: Long) = java.math.BigDecimal.valueOf(ms, 3).stripTrailingZeros().toPlainString()
     fun uri(request: Request): Uri = when {
-        request.shortId.isNotEmpty() -> BrinkWebShareLinks.shortUri(request.shortId, request.startMs)
+        request.shortId.isNotEmpty() -> BrinkWebShareLinks.shortUri(request.shortId, 0).buildUpon().apply {
+            if (request.startMs > 0) appendQueryParameter("time", seconds(request.startMs))
+            request.endMs?.let { appendQueryParameter("end", seconds(it)) }
+        }.build()
         request.isShow -> Uri.Builder().scheme("https").authority(BrinkWebShareLinks.HOST).path("/podcast")
             .appendQueryParameter("feedURL", request.feedUrl).build()
         else -> Uri.Builder().scheme(SCHEME).authority(HOST).appendQueryParameter("feed", request.feedUrl).apply {
             if (request.guid.isNotEmpty()) appendQueryParameter("guid", request.guid)
             if (request.audio.isNotEmpty()) appendQueryParameter("audio", request.audio)
-            if (request.startMs > 0) appendQueryParameter("t", (request.startMs / 1000).toString())
-            request.endMs?.let { appendQueryParameter("end", (it / 1000).toString()) }
+            if (request.startMs > 0) appendQueryParameter("t", seconds(request.startMs))
+            request.endMs?.let { appendQueryParameter("end", seconds(it)) }
         }.build()
     }
     /** Strict inbound parser: https feed, bounded identifiers and times; anything else is ignored. */
@@ -101,9 +121,8 @@ internal object BrinkShareLinks {
         if (guid.isEmpty() && audio.isEmpty()) return null
         // A present but malformed time rejects the whole link rather than silently opening at 0:00.
         val rawStart = uri.getQueryParameter("t"); val rawEnd = uri.getQueryParameter("end")
-        val start = if (rawStart == null) 0L else rawStart.toLongOrNull()?.takeIf { it in 0..MAX_SECONDS } ?: return null
-        val end = if (rawEnd == null) null else (rawEnd.toLongOrNull()?.takeIf { it in 0..MAX_SECONDS } ?: return null).takeIf { it > start }
-        Request(feed, guid, audio, start * 1000, end?.times(1000))
+        val (start, end) = PocketCastsTimestamp.range(rawStart, rawEnd, MAX_SECONDS) ?: return null
+        Request(feed, guid, audio, start, end)
     }.getOrNull()
 }
 
@@ -183,8 +202,7 @@ internal object BrinkWebShareLinks {
     /** `trybrink.app/p/…`, the share page's `brink://podcast?d=…` button and legacy `feedURL=` links. */
     fun parse(uri: Uri): BrinkShareLinks.Request? = runCatching {
         val rawTime = uri.getQueryParameter("time")
-        val startMs = if (rawTime == null) 0L
-            else rawTime.toLongOrNull()?.takeIf { it in 0..BrinkShareLinks.MAX_SECONDS }?.times(1000) ?: return null
+        val (startMs, endMs) = PocketCastsTimestamp.range(rawTime, uri.getQueryParameter("end"), BrinkShareLinks.MAX_SECONDS) ?: return null
         val web = uri.scheme.equals("https", true) && uri.host?.lowercase(Locale.ROOT) in hosts
         val app = uri.scheme == BrinkShareLinks.SCHEME && uri.authority == "podcast"
         if (!web && !app) return null
@@ -193,7 +211,7 @@ internal object BrinkWebShareLinks {
         val payload = when {
             token != null && token.startsWith("s_") -> {
                 val id = token.removePrefix("s_").takeIf(shortIdPattern::matches) ?: return null
-                return BrinkShareLinks.Request("", "", "", startMs, shortId = id)
+                return BrinkShareLinks.Request("", "", "", startMs, endMs, shortId = id)
             }
             token != null -> decode(token) ?: return null
             app || path == "/podcast" || path == "/brink/podcast" -> Payload(uri.getQueryParameter("feedURL").orEmpty(),
@@ -204,7 +222,7 @@ internal object BrinkWebShareLinks {
         val guid = payload.episodeId.takeIf { it.length <= 4096 } ?: return null
         // iPhone shares any enclosure; Brink only follows https ones and matches the rest by ID.
         val audio = payload.audio.takeIf { it.startsWith("https://", true) && it.length <= 8192 }.orEmpty()
-        BrinkShareLinks.Request(feed, guid, audio, startMs)
+        BrinkShareLinks.Request(feed, guid, audio, startMs, endMs)
     }.getOrNull()
 
     /** Off in host tests so they never reach Brink's worker. */
@@ -216,7 +234,7 @@ internal object BrinkWebShareLinks {
 
     /** `POST /api/shorten`. Returns [url] unchanged when it is not a long Brink link or the worker fails. */
     suspend fun shorten(url: String): String {
-        val uri = Uri.parse(url)
+        val uri = url.toUri()
         val token = uri.path?.takeIf { uri.host == HOST }?.let(pathPattern::find)?.groupValues?.get(1)
             ?.takeIf { networkEnabled && !it.startsWith("s_") && tokenPattern.matches(it) } ?: return url
         val query = uri.query?.takeIf { Regex("time=\\d{1,8}").matches(it) }
@@ -239,8 +257,8 @@ internal object BrinkWebShareLinks {
             val record = request("resolve/${request.shortId}", null)
             val token = record.getString("token").takeIf { tokenPattern.matches(it) && !it.startsWith("s_") } ?: return@runCatching null
             val query = record.optString("query").takeIf { Regex("time=\\d{1,8}").matches(it) }
-            val resolved = parse(Uri.parse("https://$HOST/p/$token" + (query?.let { "?$it" } ?: ""))) ?: return@runCatching null
-            if (request.startMs > 0) resolved.copy(startMs = request.startMs) else resolved
+            val resolved = parse(("https://$HOST/p/$token" + (query?.let { "?$it" } ?: "")).toUri()) ?: return@runCatching null
+            if (request.startMs > 0 || request.endMs != null) resolved.copy(startMs = request.startMs, endMs = request.endMs) else resolved
         }.getOrNull()
     }
 
@@ -325,11 +343,11 @@ internal object BrinkBookmarkSharing {
             uri.scheme.equals("https", true) && !uri.host.isNullOrBlank() && uri.rawUserInfo == null
         }.getOrDefault(false) }
 
-    /** A saved note stays private; only the explicitly saved transcript passage is shared. */
+    /** A saved note stays private; the saved transcript passage is shared, or the bookmark's title without one (iPhone). */
     suspend fun text(context: Context, episode: Episode, bookmark: Bookmark): String? {
         if (bookmark.episodeId != episode.id || !canShare(episode)) return null
         return BrinkShareLinks.shortShareText(context, episode, bookmark.positionMs.coerceAtLeast(0),
-            quote = bookmark.excerpt.takeIf { it.isNotBlank() })
+            quote = bookmark.excerpt.ifBlank { bookmark.title }.takeIf { it.isNotBlank() })
     }
 }
 
@@ -359,11 +377,11 @@ internal object BrinkShareCards {
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { null }
         currentCoroutineContext().ensureActive()
-        val bitmap = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(outputWidth, outputHeight)
         val canvas = Canvas(bitmap)
         val dark = 0xFF151515.toInt()
         val white = android.graphics.Color.WHITE
-        val accent = art?.getPixel(art.width / 2, art.height / 2)?.let { ColorUtils.setAlphaComponent(it, 255) } ?: 0xFF303030.toInt()
+        val accent = art?.let { it[it.width / 2, it.height / 2] }?.let { ColorUtils.setAlphaComponent(it, 255) } ?: 0xFF303030.toInt()
         val background = when (style) {
             BrinkCardStyle.Cover -> accent
             BrinkCardStyle.Editorial -> 0xFFFAF7F0.toInt()
@@ -388,11 +406,11 @@ internal object BrinkShareCards {
             val crop = minOf(art.width, art.height)
             val left = (art.width - crop) / 2
             val top = (art.height - crop) / 2
-            canvas.save()
-            val clip = android.graphics.Path().apply { addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW) }
-            canvas.clipPath(clip)
-            canvas.drawBitmap(art, android.graphics.Rect(left, top, left + crop, top + crop), rect, paint)
-            canvas.restore()
+            canvas.withSave {
+                val clip = android.graphics.Path().apply { addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW) }
+                canvas.clipPath(clip)
+                canvas.drawBitmap(art, android.graphics.Rect(left, top, left + crop, top + crop), rect, paint)
+            }
         }
         val scale = shortEdge / 1080f
         fun textBlock(x: Float, start: Float, width: Float, titleSize: Float, centered: Boolean = false, serif: Boolean = false) {
@@ -408,7 +426,7 @@ internal object BrinkShareCards {
                 val textWidth = width.toInt().coerceAtLeast(1)
                 val layout = StaticLayout.Builder.obtain(text, 0, text.length, p, textWidth)
                     .setAlignment(alignment).setIncludePad(false).setMaxLines(maxLines).setEllipsize(android.text.TextUtils.TruncateAt.END).build()
-                canvas.save(); canvas.translate(x, y); layout.draw(canvas); canvas.restore()
+                canvas.withTranslation(x, y) { layout.draw(canvas) }
                 y += layout.height + size * scale * .28f
             }
             block(card.title, titleSize, ink, true, 3)

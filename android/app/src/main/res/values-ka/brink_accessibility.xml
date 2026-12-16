@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">წვდომა</string>
+    <string name="brink_a11y_high_contrast">კონტრასტის გაზრდა</string>
+    <string name="brink_a11y_high_contrast_help">გახადეთ ტექსტი და საზღვრები უფრო მკაფიო. გამოიყენეთ მაქსიმალური კონტრასტი ტრანსკრიპტებისთვის.</string>
+    <string name="brink_a11y_bold_text">მუქი ტექსტი</string>
+    <string name="brink_a11y_bold_text_help">გამოიყენეთ სქელი ასოები სათაურებისთვის, ეტიკეტებისთვის და ტექსტისთვის.</string>
+    <string name="brink_a11y_manual_transcript">გადაახვიეთ ტრანსკრიპტები ხელით</string>
+    <string name="brink_a11y_manual_transcript_help">შეინახეთ ადგილი მოსმენისას. აირჩიეთ დაკვრის დაკვრა ხელახლა ავტომატურად გადასასვლელად.</string>
+    <string name="brink_a11y_extended_undo">მეტი დრო გასაუქმებლად</string>
+    <string name="brink_a11y_extended_undo_help">„უკანა\" შესრულება შეინახული იქნება მინიმუმ 30 წამის განმავლობაში.</string>
+    <string name="brink_a11y_system">Android-ის ხელმისაწვდომობის პარამეტრები</string>
+    <string name="brink_a11y_system_help">დაარეგულირეთ ტექსტის ზომა, გადიდება, ეკრანის წამკითხველები და სხვა პარამეტრები.</string>
+    <string name="brink_a11y_time">%1$s / %2$s</string>
+</resources>

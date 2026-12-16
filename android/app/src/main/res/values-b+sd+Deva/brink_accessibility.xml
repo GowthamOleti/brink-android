@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">पहुंच</string>
+    <string name="brink_a11y_high_contrast">कॉन्ट्रास्ट वधायो</string>
+    <string name="brink_a11y_high_contrast_help">अखर ऐं किनारा चिटा करियो। नकल लाइ वधि में वधि कॉन्ट्रास्ट रखो।</string>
+    <string name="brink_a11y_bold_text">थुल्हा अखर</string>
+    <string name="brink_a11y_bold_text_help">सिरन, लेबलन ऐं लिखत लाइ थुल्हा अखर इस्तेमाल करियो।</string>
+    <string name="brink_a11y_manual_transcript">नकल पाण स्क्रोल करियो</string>
+    <string name="brink_a11y_manual_transcript_help">पाणमुरादो स्क्रोल लाइ “प्लेबैक जी फॉलो कर्यो” चुंडियो।</string>
+    <string name="brink_a11y_extended_undo">वापस करण लाइ वधीक वक़्त</string>
+    <string name="brink_a11y_extended_undo_help">“वापस कयो” घट में घट 30 सेकंड लाइ ॾेखारियो।</string>
+    <string name="brink_a11y_system">Android · पहुंच · सैटिन्ग</string>
+    <string name="brink_a11y_system_help">अखरनि जी माप, वडो करण ऐं स्क्रीन रीडर</string>
+    <string name="brink_a11y_time">%2$s मां %1$s</string>
+</resources>

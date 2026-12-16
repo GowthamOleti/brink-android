@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ٹرانسکرپٹ گزرنے کا انتخاب کریں۔</string>
+    <string name="brink_use_passage">انتخاب کا استعمال کریں۔</string>
+    <string name="brink_passage_missing">اس بک مارک کے قریب کوئی ٹائمڈ ٹرانسکرپٹ نہیں۔ ایپی سوڈ ٹرانسکرپٹ کھولیں یا دستی طور پر اقتباس درج کریں۔</string>
+    <string name="brink_metered_paused">میٹرڈ ڈیٹا پر پلے بیک موقوف ہے۔</string>
+    <string name="brink_play_linked_clip">کلپ چلائیں · %1$s–%2$s</string>
+</resources>

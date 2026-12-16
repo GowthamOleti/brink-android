@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Khởi động</string>
+    <string name="brink_p15_open_brink_to">Mở Brink tại</string>
+    <string name="brink_p15_open_brink_to_help">Chọn trang đầu tiên bạn thấy khi mở Brink.</string>
+    <string name="brink_p15_page_inbox">Hộp thư</string>
+    <string name="brink_p15_page_library">Thư viện</string>
+    <string name="brink_p15_page_search">Tìm kiếm</string>
+    <string name="brink_p15_inbox_search">Tìm tập mới</string>
+    <string name="brink_p15_inbox_no_matches">Không có kết quả phù hợp</string>
+    <string name="brink_p15_inbox_no_matches_body">Hãy thử tiêu đề, chương trình khác hoặc một cụm từ trong phần mô tả tập.</string>
+    <string name="brink_p15_inbox_caught_up">Bạn đã xem hết</string>
+    <string name="brink_p15_inbox_caught_up_body">Các tập bạn thêm vào hàng chờ, nghe xong hoặc lưu trữ sẽ rời Hộp thư. Hãy xem trong Tiếp theo, Lịch sử nghe hoặc Lưu trữ.</string>
+    <string name="brink_p15_inbox_check_new">Kiểm tra tập mới</string>
+    <string name="brink_p15_inbox_heading_tip">Nhấn vào tiêu đề nhóm để thu gọn hoặc mở rộng các tập trong đó.</string>
+    <string name="brink_p15_pill_show_first">Đưa lên đầu</string>
+    <string name="brink_p15_pill_open_here">Đặt làm mặc định cho Hộp thư</string>
+    <string name="brink_p15_pill_hide">Ẩn bộ lọc</string>
+    <string name="brink_p15_group_collapsed">Đã thu gọn</string>
+    <string name="brink_p15_group_expanded">Đã mở rộng</string>
+    <string name="brink_p15_group_by_genre">Theo thể loại</string>
+    <string name="brink_p15_group_other">Khác</string>
+    <string name="brink_p15_episodes_per_show">Số tập mỗi chương trình</string>
+    <string name="brink_p15_home_layout">Bố cục Trang chủ</string>
+    <string name="brink_p15_home_standard">Tiêu chuẩn</string>
+    <string name="brink_p15_home_simple">Đơn giản</string>
+    <string name="brink_p15_home_standard_help">Bắt đầu với băng chuyền và các mục Trang chủ bạn đã chọn.</string>
+    <string name="brink_p15_home_simple_help">Bắt đầu với Tiếp tục nghe và Hộp thư của bạn.</string>
+    <string name="brink_p15_home_simple_inbox_help">Mở thẳng vào Hộp thư của bạn.</string>
+    <string name="brink_p15_expected_card">Dự kiến phát hành</string>
+    <string name="brink_p15_expected_card_help">Thẻ cho biết chương trình nào sẽ ra tập hôm nay. Lịch đầy đủ vẫn nằm trong menu Hộp thư.</string>
+    <string name="brink_p15_carousel_source">Hiển thị trong băng chuyền</string>
+    <string name="brink_p15_carousel_cards">Thẻ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d thẻ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Tập mới</string>
+    <string name="brink_p15_carousel_starred">Từ các chương trình bạn gắn sao</string>
+    <string name="brink_p15_carousel_new_help">Mọi nội dung mới từ các chương trình bạn theo dõi.</string>
+    <string name="brink_p15_carousel_up_next_help">Các tập bạn đã thêm vào hàng chờ, theo thứ tự phát.</string>
+    <string name="brink_p15_carousel_starred_help">Tập mới từ các chương trình bạn nghe nhiều nhất.</string>
+    <string name="brink_p15_carousel_empty_new">Hiện chưa có gì mới</string>
+    <string name="brink_p15_carousel_empty_new_body">Theo dõi một chương trình và các tập mới của chương trình đó sẽ xuất hiện ở đây, sẵn sàng để phát.</string>
+    <string name="brink_p15_carousel_empty_up_next">Chưa có gì trong hàng chờ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Thêm một tập vào hàng chờ và tập đó sẽ xếp ở đây.</string>
+    <string name="brink_p15_carousel_empty_starred">Chưa có mục yêu thích</string>
+    <string name="brink_p15_carousel_empty_starred_body">Nghe một chương trình một thời gian và các tập mới của chương trình đó sẽ dẫn đầu băng chuyền này.</string>
+    <string name="brink_p15_carousel_show_new">Hiện tập mới</string>
+    <string name="brink_p15_auto_added_up_next">Đã tự động thêm vào Tiếp theo</string>
+    <string name="brink_p15_releases_stale">Thông tin phát hành có thể đã cũ</string>
+    <string name="brink_p15_releases_stale_body">Cập nhật lần cuối %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Vuốt hết sang trái</string>
+    <string name="brink_p15_show_limits">Giới hạn theo chương trình</string>
+    <string name="brink_p15_show_limits_help">Đặt số tập mỗi ngày riêng cho một chương trình.</string>
+    <string name="brink_p15_search_followed_shows">Tìm chương trình đang theo dõi</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d chương trình có giới hạn riêng</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Vuốt hết sẽ thực hiện thao tác ngoài cùng. Vuốt phải để thêm tập vào hàng chờ; vuốt trái để lưu trữ hoặc đánh dấu là đã phát.</string>
+    <string name="brink_p15_your_schedule">Lịch của bạn</string>
+    <string name="brink_p15_good_morning">Chào buổi sáng</string>
+    <string name="brink_p15_good_afternoon">Chào buổi chiều</string>
+    <string name="brink_p15_good_evening">Chào buổi tối</string>
+    <string name="brink_p15_tomorrow">Ngày mai</string>
+    <string name="brink_p15_next_hour">1 giờ tới</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d giờ tới</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Hôm nay bạn có %1$d tập phát hành — %2$d tập đã ra và %3$d tập dự kiến ra trong %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Hôm nay bạn có %1$d tập phát hành — %2$d tập đã ra và %3$d tập vẫn đang chờ.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Hôm nay bạn có %1$d tập dự kiến — chưa tập nào ra, dự kiến ra trong %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Hôm nay bạn có %1$d tập dự kiến — chưa tập nào ra.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Cả %1$d tập dự kiến hôm nay đều đã ra.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Ngày mai bạn có %1$d tập dự kiến, bắt đầu khoảng %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Ngày mai bạn có %1$d tập dự kiến.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Bạn có %1$d tập dự kiến vào %2$s, bắt đầu khoảng %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Bạn có %1$d tập dự kiến vào %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Bây giờ · %1$s</string>
+    <string name="brink_p15_delayed">Bị trễ</string>
+    <string name="brink_p15_new_daily">Tập mới hằng ngày</string>
+    <string name="brink_p15_usually_drops">Thường ra vào %1$s</string>
+    <string name="brink_p15_surprise_drop">Ra bất ngờ</string>
+    <string name="brink_p15_back_after">Trở lại sau %1$s</string>
+    <string name="brink_p15_span_pair">%1$s và %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d tháng</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d năm</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Không có gì dự kiến</string>
+    <string name="brink_p15_nothing_expected_on">Không có chương trình bạn theo dõi nào thường ra vào %1$s.</string>
+    <string name="brink_p15_cadence_daily">Hằng ngày</string>
+    <string name="brink_p15_cadence_every">Mỗi %1$s</string>
+    <string name="brink_p15_cadence_weekly">Hằng tuần</string>
+    <string name="brink_p15_cadence_biweekly">Hai tuần một lần</string>
+    <string name="brink_p15_cadence_monthly">Hằng tháng</string>
+    <string name="brink_p15_cadence_occasional">Thỉnh thoảng</string>
+    <string name="brink_p15_mark_as_played">Đánh dấu là đã phát</string>
+    <string name="brink_p15_mark_at_the_end">Khi phát đến cuối</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Còn %d phút</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Hoàn tất khi còn %d phút, để phần kết không khiến tập bị coi là chưa nghe xong. Tạm dừng không bao giờ được tính. Với tập dưới 10 phút, phát 90%% được tính là xong.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Chỉ hoàn tất khi phát đến hết.</string>
+    <string name="brink_p15_rewind_on_resume">Tua lại khi tiếp tục</string>
+    <string name="brink_p15_rewind_on_resume_help">Phát lại một đoạn âm thanh ngắn sau khi bạn rời đi một lúc, để bạn nắm lại mạch nội dung.</string>
+    <string name="brink_p15_rewind_amounts_footer">Thời lượng phát lại tùy thuộc vào thời gian bạn đã tạm dừng.</string>
+    <string name="brink_p15_rewind_right_away">Ngay lập tức</string>
+    <string name="brink_p15_rewind_after_30_minutes">Sau 30 phút</string>
+    <string name="brink_p15_rewind_more_than_a_day">Hơn 24 giờ</string>
+    <string name="brink_p15_rewind_none">Không</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d giây</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Hiện trình phát toàn màn hình khi bạn bắt đầu một tập mới trong Brink.</string>
+    <string name="brink_p15_bookmarks">Dấu trang</string>
+    <string name="brink_p15_one_tap_bookmark">Dấu trang một chạm</string>
+    <string name="brink_p15_one_tap_bookmark_help">Lưu dấu trang ngay khi bạn nhấn Dấu trang trong trình phát. Nhấn giữ nút để thêm ghi chú.</string>
+    <string name="brink_p15_bookmark_chime">Âm báo dấu trang</string>
+    <string name="brink_p15_bookmark_chime_help">Phát một âm thanh ngắn mỗi khi lưu dấu trang.</string>
+    <string name="brink_p15_bookmark_saved">Đã lưu dấu trang</string>
+    <string name="brink_p15_bookmark_with_note">Thêm dấu trang kèm ghi chú</string>
+    <string name="brink_p15_download_upcoming">Tải xuống các tập sắp phát</string>
+    <string name="brink_p15_no_upcoming_downloads">Không có tập sắp phát nào cần tải xuống.</string>
+    <string name="brink_p15_mark_up_next_played">Đánh dấu Tiếp theo là đã phát</string>
+    <string name="brink_p15_mark_up_next_played_title">Đánh dấu Tiếp theo là đã phát?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">%d tập đang chờ sẽ được đánh dấu là đã phát và rời Tiếp theo. Bạn có thể khôi phục thứ tự từ lịch sử Tiếp theo.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Đánh dấu tất cả là đã phát</string>
+    <string name="brink_p15_queue_at_speed">%1$s · ở tốc độ %2$s</string>
+    <string name="brink_p15_history_search">Tìm tập và chương trình</string>
+    <string name="brink_p15_history_all">Tất cả</string>
+    <string name="brink_p15_history_in_progress">Đang nghe</string>
+    <string name="brink_p15_history_played">Đã phát</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Sắp xếp</string>
+    <string name="brink_p15_history_sort_recent">Gần đây nhất trước</string>
+    <string name="brink_p15_history_sort_oldest">Cũ nhất trước</string>
+    <string name="brink_p15_history_sort_show">Tên chương trình</string>
+    <string name="brink_p15_history_sort_length">Thời lượng tập</string>
+    <string name="brink_p15_history_this_week">Đầu tuần này</string>
+    <string name="brink_p15_history_this_month">Tháng này</string>
+    <string name="brink_p15_history_percent_listened">Đã nghe %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Không có tập nào đang nghe</string>
+    <string name="brink_p15_history_none_played">Không có tập nào đã phát</string>
+    <string name="brink_p15_history_show_all">Hiện tất cả</string>
+    <string name="brink_p15_history_remove_selected">Xóa khỏi lịch sử</string>
+    <string name="brink_p15_history_remove_detail">Vị trí đã lưu, dấu đã phát và thống kê nghe vẫn được giữ.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Xóa %d tập khỏi lịch sử?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Xóa %d tập</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Hoạt động gần đây</string>
+    <string name="brink_p15_stats_share">Chia sẻ thống kê</string>
+    <string name="brink_p15_privacy_permissions">Quyền của Brink trong cài đặt Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Thông báo, bộ nhớ và các quyền truy cập khác</string>
+    <string name="brink_p15_privacy_how_title">Cách Brink xử lý dữ liệu</string>
+    <string name="brink_p15_privacy_no_tracking">Không theo dõi trên nhiều ứng dụng</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink không theo dõi bạn trên ứng dụng hoặc trang web của các công ty khác.</string>
+</resources>

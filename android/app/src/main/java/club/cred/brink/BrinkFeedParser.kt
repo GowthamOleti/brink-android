@@ -21,19 +21,55 @@ import javax.xml.parsers.SAXParserFactory
 
 /** Streaming RSS/Atom/OPML parser. Keeps one item's bounded text, never a feed DOM. */
 object BrinkFeedParser {
-    fun stableId(value: String): String {
-        val bytes = MessageDigest.getInstance("SHA-256").digest(value.toByteArray())
-        val hex = "0123456789abcdef"
-        return buildString(32) { for (index in 0 until 16) { val byte = bytes[index].toInt() and 255; append(hex[byte ushr 4]); append(hex[byte and 15]) } }
-    }
+    fun stableId(value: String): String = BrinkDigests.sha256Hex(value, byteCount = 16)
     private val whitespace = Regex("\\s+")
     private val itunesNamespaces = setOf("http://www.itunes.com/dtds/podcast-1.0.dtd", "https://www.itunes.com/dtds/podcast-1.0.dtd")
     // Checked for every element of every item; built once rather than per element.
     private val capturedTags = setOf("title", "author", "managingeditor", "guid", "id", "pubdate", "published", "updated", "duration",
         "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")
     private val richTags = setOf("description", "encoded", "summary", "content")
+    // podcastindex.org namespace, plus the GitHub URL early feeds declared.
+    private val podcastNamespaces = setOf("https://podcastindex.org/namespace/1.0", "http://podcastindex.org/namespace/1.0",
+        "https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md")
+    /** iTunes text tags kept at both levels: item numbering and type, and explicit at either level. */
+    private val itunesTextTags = setOf("episode", "episodetype", "explicit")
     private val mediaMediums = setOf("audio", "video")
-    fun clean(raw: String): String = decodeEntities(withoutMarkup(raw)).replace(whitespace, " ").trim()
+    fun clean(raw: String): String = collapseWhitespace(decodeEntities(withoutMarkup(raw)))
+
+    /** Single-pass trim + whitespace collapse; avoids Regex matcher overhead on large episode descriptions. */
+    private fun collapseWhitespace(text: String): String {
+        val len = text.length
+        var start = 0
+        while (start < len && text[start].isWhitespace()) start++
+        var end = len
+        while (end > start && text[end - 1].isWhitespace()) end--
+        if (start == end) return ""
+        // Fast scan: check if any internal whitespace needs collapsing or normalizing to ' '.
+        var prevSpace = false
+        var needsBuild = false
+        for (i in start until end) {
+            val c = text[i]
+            if (c.isWhitespace()) {
+                if (prevSpace || c != ' ') { needsBuild = true; break }
+                prevSpace = true
+            } else {
+                prevSpace = false
+            }
+        }
+        if (!needsBuild) return if (start == 0 && end == len) text else text.substring(start, end)
+        val out = StringBuilder(end - start)
+        prevSpace = false
+        for (i in start until end) {
+            val c = text[i]
+            if (c.isWhitespace()) {
+                if (!prevSpace) { out.append(' '); prevSpace = true }
+            } else {
+                out.append(c)
+                prevSpace = false
+            }
+        }
+        return out.toString()
+    }
 
     private val entity = Regex("&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,31});")
     // Publisher notes carry HTML entities in CDATA. Only five were decoded, so summaries showed "&nbsp;", "&#8217;"
@@ -51,6 +87,11 @@ object BrinkFeedParser {
         "uuml" to "\u00FC", "Auml" to "\u00C4", "Ouml" to "\u00D6", "Uuml" to "\u00DC", "szlig" to "\u00DF",
         "ntilde" to "\u00F1", "Ntilde" to "\u00D1", "ccedil" to "\u00E7", "Ccedil" to "\u00C7", "acirc" to "\u00E2",
         "ecirc" to "\u00EA", "ocirc" to "\u00F4", "oslash" to "\u00F8", "aring" to "\u00E5",
+        // Nordic and Latin Extended letters Danish, Norwegian, Icelandic and Czech feeds use (iPhone 12-12).
+        "Aring" to "\u00C5", "aelig" to "\u00E6", "AElig" to "\u00C6", "Oslash" to "\u00D8", "eth" to "\u00F0",
+        "ETH" to "\u00D0", "thorn" to "\u00FE", "THORN" to "\u00DE", "yacute" to "\u00FD", "Yacute" to "\u00DD",
+        "yuml" to "\u00FF", "Yuml" to "\u0178", "oelig" to "\u0153", "OElig" to "\u0152", "scaron" to "\u0161",
+        "Scaron" to "\u0160", "zcaron" to "\u017E", "Zcaron" to "\u017D",
     )
 
     /** One pass, so "&amp;lt;" becomes the text "&lt;" rather than "<". Unknown entities stay as written. */
@@ -132,6 +173,47 @@ object BrinkFeedParser {
             throw BrinkUserArgumentFailure(R.string.brink_ui2_feed_unsupported_xml).apply { initCause(failure) }
         }
     }
+    /** Read only the publisher declaration. Never use episode or embedded content languages. */
+    internal fun channelLanguage(reader: Reader): String {
+        class Done : RuntimeException()
+        var result = ""
+        val handler = object : DefaultHandler() {
+            var depth = 0
+            var rss = false
+            var channel = false
+            var capture = false
+            val text = StringBuilder()
+            override fun startElement(uri: String, localName: String, qName: String, attributes: Attributes) {
+                depth++
+                when {
+                    depth == 1 && localName == "feed" && uri == "http://www.w3.org/2005/Atom" -> {
+                        result = attributes.getValue("http://www.w3.org/XML/1998/namespace", "lang").orEmpty()
+                        throw Done()
+                    }
+                    depth == 1 -> rss = localName == "rss" && uri.isEmpty()
+                    depth == 2 -> channel = rss && localName == "channel" && uri.isEmpty()
+                    depth == 3 && channel && uri.isEmpty() && localName == "language" -> capture = true
+                    depth == 3 && channel && uri.isEmpty() && localName == "item" -> throw Done()
+                    capture || depth > 32 -> throw Done()
+                }
+            }
+            override fun characters(ch: CharArray, start: Int, length: Int) {
+                if (!capture) return
+                if (text.length + length > 64) throw Done()
+                text.append(ch, start, length)
+            }
+            override fun endElement(uri: String, localName: String, qName: String) {
+                if (capture) {
+                    result = text.toString()
+                    throw Done()
+                }
+                depth--
+            }
+        }
+        try { read(reader, handler) } catch (_: Done) { /* Header complete. */ }
+        return BrinkFeedMetadata.language(result)
+    }
+
     fun parse(xml: String, original: Show): Show = parse(StringReader(xml), original)
     fun parse(reader: Reader, original: Show): Show = parse(reader, original, null)
     fun parse(xml: String, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show =
@@ -206,6 +288,7 @@ object BrinkFeedParser {
         val transcripts = arrayListOf<String>()
         val transcriptTypes = arrayListOf<String>()
         val chapters = arrayListOf<Chapter>()
+        val persons = arrayListOf<BrinkPerson>()
     }
     private data class Existing(val index: Int, val episode: Episode)
     private class FeedHandler(private val original: Show,
@@ -224,6 +307,10 @@ object BrinkFeedParser {
         private val podroll = JSONArray()
         private var publisherDepth = -1
         private val publisherFeeds = JSONArray()
+        private val showPersons = arrayListOf<BrinkPerson>()
+        private val showFunding = arrayListOf<BrinkFunding>()
+        /** Attributes of the open podcast:person or podcast:funding element; its text arrives at its end. */
+        private var pendingAttrs: Map<String, String> = emptyMap()
         private val audioIndex = HashMap<String, Existing>()
         private val guidIndex = HashMap<String, Existing>()
         private val dateLabel = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH).withZone(ZoneId.systemDefault())
@@ -317,6 +404,21 @@ object BrinkFeedParser {
                 if (current != null && tag == "season" && uri in itunesNamespaces) {
                     capture = Capture("season", depth, 64, false)
                 }
+                if (tag in itunesTextTags && uri in itunesNamespaces && (current != null || tag == "explicit")) {
+                    capture = Capture("itunes:$tag", depth, 64, false)
+                }
+                if (current == null && tag == "language" && uri.isNullOrEmpty()) capture = Capture("language", depth, 64, false)
+                if (uri in podcastNamespaces) when (tag) {
+                    "person" -> if ((current?.persons ?: showPersons).size < BrinkFeedMetadata.MAX_PERSONS) {
+                        pendingAttrs = mapOf("role" to attrs.attr("role"), "img" to attrs.attr("img"), "href" to attrs.attr("href"))
+                        capture = Capture("podcast:person", depth, 400, false)
+                    }
+                    "funding" -> if (current == null && showFunding.size < BrinkFeedMetadata.MAX_FUNDING) {
+                        pendingAttrs = mapOf("url" to attrs.attr("url"))
+                        capture = Capture("podcast:funding", depth, 400, false)
+                    }
+                    "location" -> if (current != null) capture = Capture("podcast:location", depth, 400, false)
+                }
                 if (tag in capturedTags) {
                     val rich = tag in richTags
                     capture = Capture(tag, depth, if (rich) 500_000 else 20_000, rich)
@@ -348,6 +450,17 @@ object BrinkFeedParser {
                         if (item != null) { if (item!!.image.isBlank()) item!!.image = text }
                         else if (showImage.isBlank()) showImage = text
                     } else if (active.name == "genre") addGenre(text)
+                    else if (active.name == "podcast:person") {
+                        val persons = item?.persons ?: showPersons
+                        BrinkFeedMetadata.person(text, pendingAttrs["role"].orEmpty(), pendingAttrs["img"].orEmpty(), pendingAttrs["href"].orEmpty())
+                            ?.takeIf { person -> persons.none { it.name.equals(person.name, true) && it.role == person.role } }
+                            ?.let(persons::add)
+                        pendingAttrs = emptyMap()
+                    } else if (active.name == "podcast:funding") {
+                        BrinkFeedMetadata.funding(pendingAttrs["url"].orEmpty(), text)
+                            ?.takeIf { funding -> showFunding.none { it.url == funding.url } }?.let(showFunding::add)
+                        pendingAttrs = emptyMap()
+                    }
                     else (item?.values ?: values).putIfAbsent(active.name, text)
                     capture = null
                 } else if (depth > active.depth && active.rich) active.append("</$tag>")
@@ -386,7 +499,11 @@ object BrinkFeedParser {
                     item.directEnclosure.isNotBlank() -> item.directMime
                     item.linkedEnclosure.isNotBlank() -> item.linkedMime
                     else -> item.contentMime
-                }, publisherHlsUrl = item.publisherHlsUrl?.takeUnless { it == audio })
+                }, publisherHlsUrl = item.publisherHlsUrl?.takeUnless { it == audio },
+                episodeNumber = BrinkFeedMetadata.episodeNumber(item.values["itunes:episode"]),
+                episodeType = BrinkFeedMetadata.episodeType(item.values["itunes:episodetype"]),
+                persons = BrinkFeedMetadata.ordered(item.persons),
+                location = BrinkFeedMetadata.location(item.values["podcast:location"].orEmpty()))
             onEpisode(episode)
         }
         fun result(): Show {
@@ -399,7 +516,11 @@ object BrinkFeedParser {
                 artworkUrl = image, genres = genres.values.toList().ifEmpty { original.genres },
                 link = BrinkShowLinksPolicy.web(values["link"].orEmpty()).ifBlank { original.link },
                 podroll = BrinkShowLinksPolicy.podroll(podroll).ifEmpty { original.podroll },
-                publisherFeeds = BrinkShowLinksPolicy.podroll(publisherFeeds).ifEmpty { original.publisherFeeds }, episodes = emptyList())
+                publisherFeeds = BrinkShowLinksPolicy.podroll(publisherFeeds).ifEmpty { original.publisherFeeds }, episodes = emptyList(),
+                persons = BrinkFeedMetadata.ordered(showPersons).ifEmpty { original.persons },
+                funding = showFunding.toList().ifEmpty { original.funding },
+                explicit = BrinkFeedMetadata.explicit(values["itunes:explicit"]) ?: original.explicit,
+                language = BrinkFeedMetadata.language(values["language"].orEmpty()).ifEmpty { original.language })
         }
     }
     fun parseOpml(xml: String): List<String> = parseOpml(StringReader(xml))

@@ -119,28 +119,22 @@ internal fun BrinkStatsToggle(labels: List<String>, selected: Int, accent: Int =
     val (checkedColor, checkedInk) = brinkPastelPair(accent)
     val feedback = LocalBrinkFeedback.current
     val height: Dp = if (compact) 36.dp else 48.dp
-    Row((if (compact) Modifier else Modifier.fillMaxWidth()).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-        labels.forEachIndexed { index, label ->
-            val checked = index == selected
-            val leading = index == 0
-            FilledTonalToggleButton(checked, onCheckedChange = {
-                if (!checked) { feedback(BrinkHaptic.Selection); onSelect(index) }
-            }, modifier = (if (compact) Modifier else Modifier.weight(1f)).heightIn(min = height),
-                shapes = FilledTonalToggleButtonDefaults.shapesFor(height).copy(
-                    shape = if (leading) ButtonGroupDefaults.connectedLeadingButtonShape else ButtonGroupDefaults.connectedTrailingButtonShape,
-                    pressedShape = if (leading) ButtonGroupDefaults.connectedLeadingButtonPressShape else ButtonGroupDefaults.connectedTrailingButtonPressShape,
-                    checkedShape = CircleShape,
-                ), colors = FilledTonalToggleButtonDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    checkedContainerColor = checkedColor,
-                    checkedContentColor = checkedInk,
-                ), contentPadding = PaddingValues(horizontal = if (compact) BrinkSpacing.space150 else BrinkSpacing.space100,
-                    vertical = BrinkSpacing.space50)) {
-                Text(label, style = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmallEmphasized,
-                    textAlign = TextAlign.Center, maxLines = 1)
-            }
+    BrinkConnectedRow(labels.size, Modifier.selectableGroup(), scrollable = compact) { index, segment ->
+        val label = labels[index]
+        val checked = index == selected
+        FilledTonalToggleButton(checked, onCheckedChange = {
+            if (!checked) { feedback(BrinkHaptic.Selection); onSelect(index) }
+        }, modifier = segment.modifier.heightIn(min = height),
+            interactionSource = segment.source, shapes = segment.shapes.copy(checkedShape = CircleShape),
+            colors = FilledTonalToggleButtonDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                checkedContainerColor = checkedColor,
+                checkedContentColor = checkedInk,
+            ), contentPadding = PaddingValues(horizontal = if (compact) BrinkSpacing.space150 else BrinkSpacing.space100,
+                vertical = BrinkSpacing.space50)) {
+            Text(label, style = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmallEmphasized,
+                textAlign = TextAlign.Center, maxLines = 1)
         }
     }
 }
@@ -492,6 +486,51 @@ internal fun BrinkStatsGenresCard(genres: List<BrinkListeningInsights.Genre>) {
 }
 
 /** Time saved as one segmented bar with a dot legend; colours match between bar and rows. */
+/** Seven days of listening as bars, with the average over those days (iPhone "Recent activity"). */
+@Composable
+internal fun BrinkStatsRecentActivityCard(days: List<Pair<java.time.LocalDate, Long>>) {
+    val scheme = MaterialTheme.colorScheme
+    val locale = LocalConfiguration.current.locales[0]
+    val average = BrinkListeningInsights.recentAverageMs(days)
+    val peak = days.maxOfOrNull { it.second }?.takeIf { it > 0 } ?: 1L
+    val bar = brinkPastelAccent(2)
+    val empty = scheme.surfaceContainerHighest
+    val grow = rememberBrinkListeningEntrance(days.sumOf { it.second })
+    val weekday = remember(locale) { java.time.format.DateTimeFormatter.ofPattern("EEEEE", locale) }
+    val longDay = remember(locale) { java.time.format.DateTimeFormatter.ofPattern("EEEE", locale) }
+    val summary = days.joinToString { (day, ms) -> "${day.format(longDay)} ${brinkStatsDuration(ms, locale)}" }
+    BrinkStatsCard(stringResource(R.string.brink_p15_stats_recent_activity), action = {
+        Column(horizontalAlignment = Alignment.End) {
+            BrinkStatsNumber(brinkStatsDuration(average, locale), MaterialTheme.typography.titleLargeEmphasized, unitColor = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.brink_stats_daily_average), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+        }
+    }) {
+        Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = summary },
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+            Canvas(Modifier.fillMaxWidth().height(96.dp)) {
+                val count = days.size.coerceAtLeast(1)
+                val gap = 8.dp.toPx()
+                val width = ((size.width - gap * (count - 1)) / count).coerceAtLeast(1f)
+                val radius = CornerRadius(width / 2, width / 2)
+                days.forEachIndexed { index, (_, ms) ->
+                    val x = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) index * (width + gap)
+                        else size.width - (index + 1) * (width + gap) + gap
+                    // Quiet days keep a short neutral stub so the week still reads as seven days.
+                    val fraction = (ms.toFloat() / peak) * grow.value.coerceIn(0f, 1f)
+                    val height = if (ms <= 0) width.coerceAtMost(size.height) else (size.height * fraction).coerceAtLeast(width.coerceAtMost(size.height))
+                    drawRoundRect(if (ms <= 0) empty else bar, Offset(x, size.height - height), Size(width, height), radius)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                days.forEach { (day, _) ->
+                    Text(day.format(weekday), Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun BrinkStatsTimeSavedCard(stats: BrinkListeningStats) {
     val scheme = MaterialTheme.colorScheme

@@ -23,6 +23,17 @@ internal class BrinkChapterTimeline(chapters: List<Chapter>, durationMs: Long) {
     }
 }
 
+/**
+ * Previous/next arrow targets step over chapters the listener skipped (iPhone 12-12). Landing in a skipped chapter
+ * bounced straight back, so Previous could never get past it.
+ */
+internal fun BrinkChapterTimeline.stepTargets(index: Int, skipped: Set<Long>): Pair<Chapter?, Chapter?> {
+    if (chapters.isEmpty()) return null to null
+    val previous = (index - 1 downTo 0).asSequence().map { chapters[it] }.firstOrNull { it.startMs !in skipped }
+    val next = ((index + 1).coerceAtLeast(0) until chapters.size).asSequence().map { chapters[it] }.firstOrNull { it.startMs !in skipped }
+    return previous to next
+}
+
 internal data class BrinkChapterProgress(val index: Int, val current: Chapter?, val previous: Chapter?, val next: Chapter?,
     val elapsed: Float, val remaining: Float, val hasKnownDuration: Boolean)
 

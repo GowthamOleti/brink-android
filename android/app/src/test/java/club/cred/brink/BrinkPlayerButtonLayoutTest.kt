@@ -1,6 +1,7 @@
 package club.cred.brink
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.*
 import org.junit.Test
@@ -122,11 +123,12 @@ class BrinkPlayerButtonLayoutTest {
     }
 
     @Test fun stripUsesCompactPhoneChromeAndClassicRemainsAvailable() {
-        assertTrue(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 360, 800, false))
-        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Classic, BrinkNavigation.Bottom, 360, 800, false))
-        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 520, 320, false))
-        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 360, 800, true))
-        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Rail, 700, 900, false))
+        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 360, 800, false, gestureNavigation = false))
+        assertTrue(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 360, 800, false, gestureNavigation = true))
+        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Classic, BrinkNavigation.Bottom, 360, 800, false, gestureNavigation = true))
+        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 520, 320, false, gestureNavigation = true))
+        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Bottom, 360, 800, true, gestureNavigation = true))
+        assertFalse(brinkUsesPlayerStrip(BrinkBottomPlayerStyle.Strip, BrinkNavigation.Rail, 700, 900, false, gestureNavigation = true))
     }
 
     @Test fun artworkReservesTitleSpaceOnlyWhenTheTitleIsBesideIt() {
@@ -136,13 +138,27 @@ class BrinkPlayerButtonLayoutTest {
         assertEquals(72f, brinkStackedArtworkHeight(320f, 180f, 2f, titleInArtwork = true))
     }
 
-    @Test fun skipButtonsGrowButStaySmallerThanPlay() {
-        for ((compact, oldWidth) in listOf(true to 212, false to 260)) {
-            val size = brinkTransportSizing(compact)
-            assertTrue(size.skipWidthDp > (oldWidth - 4) / 3.5f + 5)
-            assertTrue(size.playWidthDp > size.skipWidthDp)
-            assertTrue(size.skipGlyphDp > 30)
-            assertTrue(size.playGlyphDp > size.skipGlyphDp)
+    @Test fun transportKeepsAWeightierCenterAndRoomForPressMotion() {
+        for (compact in listOf(true, false)) {
+            val sizing = brinkTransportSizing(compact)
+            val segments = sizing.segments(sizing.widthDp.dp, 2.dp)
+            assertEquals(sizing.heightDp.dp, segments.skip)
+            assertTrue(segments.play > segments.skip)
+            assertEquals(8.dp, segments.compression)
+            assertTrue(sizing.playGlyphDp > sizing.skipGlyphDp)
+        }
+    }
+
+    @Test fun transportCompressionProtectsTouchTargetsAcrossWindowWidths() {
+        for (compact in listOf(true, false)) {
+            val sizing = brinkTransportSizing(compact)
+            for (width in 148..400) {
+                val segments = sizing.segments(width.dp, 2.dp)
+                assertEquals(minOf(width, sizing.widthDp).dp, segments.skip * 2 + segments.play + 4.dp)
+                assertTrue(segments.play >= segments.skip)
+                assertTrue(segments.skip - segments.compression >= 48.dp)
+            }
+            assertEquals(0.dp, sizing.segments(148.dp, 2.dp).compression)
         }
     }
 

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Saat dibuka</string>
+    <string name="brink_p15_open_brink_to">Buka Brink ke</string>
+    <string name="brink_p15_open_brink_to_help">Pilih halaman pertama yang Anda lihat saat Brink dibuka.</string>
+    <string name="brink_p15_page_inbox">Kotak Masuk</string>
+    <string name="brink_p15_page_library">Perpustakaan</string>
+    <string name="brink_p15_page_search">Cari</string>
+    <string name="brink_p15_inbox_search">Cari episode baru</string>
+    <string name="brink_p15_inbox_no_matches">Tidak ada yang cocok</string>
+    <string name="brink_p15_inbox_no_matches_body">Coba judul, acara, atau frasa lain dari deskripsi episode.</string>
+    <string name="brink_p15_inbox_caught_up">Semua sudah terkejar</string>
+    <string name="brink_p15_inbox_caught_up_body">Episode yang Anda antrekan, selesaikan, atau arsipkan akan keluar dari Kotak Masuk. Lihat di Berikutnya, Riwayat mendengarkan, atau Arsip.</string>
+    <string name="brink_p15_inbox_check_new">Periksa episode baru</string>
+    <string name="brink_p15_inbox_heading_tip">Ketuk judul grup untuk menciutkan atau meluaskan episodenya.</string>
+    <string name="brink_p15_pill_show_first">Pindahkan ke depan</string>
+    <string name="brink_p15_pill_open_here">Jadikan default Kotak Masuk</string>
+    <string name="brink_p15_pill_hide">Sembunyikan filter</string>
+    <string name="brink_p15_group_collapsed">Diciutkan</string>
+    <string name="brink_p15_group_expanded">Diluaskan</string>
+    <string name="brink_p15_group_by_genre">Menurut genre</string>
+    <string name="brink_p15_group_other">Lainnya</string>
+    <string name="brink_p15_episodes_per_show">Episode per acara</string>
+    <string name="brink_p15_home_layout">Tata letak Beranda</string>
+    <string name="brink_p15_home_standard">Standar</string>
+    <string name="brink_p15_home_simple">Sederhana</string>
+    <string name="brink_p15_home_standard_help">Mulai dengan carousel dan bagian Beranda pilihan Anda.</string>
+    <string name="brink_p15_home_simple_help">Mulai dengan Lanjutkan Mendengarkan dan Kotak Masuk Anda.</string>
+    <string name="brink_p15_home_simple_inbox_help">Langsung buka Kotak Masuk Anda.</string>
+    <string name="brink_p15_expected_card">Perkiraan rilis</string>
+    <string name="brink_p15_expected_card_help">Kartu yang menunjukkan acara mana yang dijadwalkan hari ini. Jadwal lengkap tetap ada di menu Kotak Masuk.</string>
+    <string name="brink_p15_carousel_source">Tampilkan di carousel</string>
+    <string name="brink_p15_carousel_cards">Kartu</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">%d kartu</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Episode baru</string>
+    <string name="brink_p15_carousel_starred">Dari acara berbintang Anda</string>
+    <string name="brink_p15_carousel_new_help">Semua yang baru dari acara yang Anda ikuti.</string>
+    <string name="brink_p15_carousel_up_next_help">Episode yang Anda antrekan, sesuai urutan putar.</string>
+    <string name="brink_p15_carousel_starred_help">Episode baru dari acara yang paling sering Anda dengarkan.</string>
+    <string name="brink_p15_carousel_empty_new">Belum ada yang baru</string>
+    <string name="brink_p15_carousel_empty_new_body">Ikuti sebuah acara dan episode barunya akan muncul di sini, siap diputar.</string>
+    <string name="brink_p15_carousel_empty_up_next">Belum ada antrean</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Tambahkan episode ke antrean Anda dan episode itu akan berbaris di sini.</string>
+    <string name="brink_p15_carousel_empty_starred">Belum ada favorit</string>
+    <string name="brink_p15_carousel_empty_starred_body">Dengarkan sebuah acara untuk sementara waktu dan episode barunya akan memimpin carousel ini.</string>
+    <string name="brink_p15_carousel_show_new">Tampilkan episode baru</string>
+    <string name="brink_p15_auto_added_up_next">Otomatis ditambahkan ke Berikutnya</string>
+    <string name="brink_p15_releases_stale">Rilis mungkin sudah usang</string>
+    <string name="brink_p15_releases_stale_body">Terakhir diperbarui %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Geser penuh ke kiri</string>
+    <string name="brink_p15_show_limits">Batas per acara</string>
+    <string name="brink_p15_show_limits_help">Beri acara jumlah episode per hari tersendiri.</string>
+    <string name="brink_p15_search_followed_shows">Cari acara yang diikuti</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">%d acara memiliki batasnya sendiri</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Geser penuh menjalankan tindakan terluar. Geser ke kanan untuk mengantrekan episode; geser ke kiri untuk mengarsipkannya atau menandainya sudah diputar.</string>
+    <string name="brink_p15_your_schedule">Jadwal Anda</string>
+    <string name="brink_p15_good_morning">Selamat pagi</string>
+    <string name="brink_p15_good_afternoon">Selamat siang</string>
+    <string name="brink_p15_good_evening">Selamat malam</string>
+    <string name="brink_p15_tomorrow">Besok</string>
+    <string name="brink_p15_next_hour">1 jam ke depan</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d jam ke depan</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">Ada %1$d episode yang rilis hari ini — %2$d sudah keluar dan %3$d diperkirakan keluar dalam %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">Ada %1$d episode yang rilis hari ini — %2$d sudah keluar dan %3$d masih ditunggu.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis hari ini — belum ada yang keluar, diperkirakan dalam %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis hari ini — belum ada yang keluar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">Semua %1$d episode yang diperkirakan hari ini sudah keluar.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis besok, mulai sekitar %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis besok.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis pada %2$s, mulai sekitar %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">Ada %1$d episode yang diperkirakan rilis pada %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">Sekarang · %1$s</string>
+    <string name="brink_p15_delayed">Tertunda</string>
+    <string name="brink_p15_new_daily">Episode baru setiap hari</string>
+    <string name="brink_p15_usually_drops">Biasanya rilis pada %1$s</string>
+    <string name="brink_p15_surprise_drop">Rilis kejutan</string>
+    <string name="brink_p15_back_after">Kembali setelah %1$s</string>
+    <string name="brink_p15_span_pair">%1$s dan %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d bulan</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d tahun</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Tidak ada yang dijadwalkan</string>
+    <string name="brink_p15_nothing_expected_on">Tidak ada acara yang Anda ikuti yang biasanya rilis pada %1$s.</string>
+    <string name="brink_p15_cadence_daily">Harian</string>
+    <string name="brink_p15_cadence_every">Setiap %1$s</string>
+    <string name="brink_p15_cadence_weekly">Mingguan</string>
+    <string name="brink_p15_cadence_biweekly">Dua mingguan</string>
+    <string name="brink_p15_cadence_monthly">Bulanan</string>
+    <string name="brink_p15_cadence_occasional">Sesekali</string>
+    <string name="brink_p15_mark_as_played">Tandai sudah diputar</string>
+    <string name="brink_p15_mark_at_the_end">Di akhir</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">Sisa %d mnt</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">Selesai saat tersisa %d menit, agar bagian penutup tidak membuatnya belum selesai. Jeda tidak pernah dihitung. Untuk episode di bawah 10 menit, 90%% diputar dianggap selesai.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Selesai hanya di bagian paling akhir.</string>
+    <string name="brink_p15_rewind_on_resume">Mundur saat melanjutkan</string>
+    <string name="brink_p15_rewind_on_resume_help">Putar ulang sedikit audio setelah Anda pergi sebentar, agar Anda bisa mengingat konteksnya.</string>
+    <string name="brink_p15_rewind_amounts_footer">Durasi yang diputar ulang tergantung berapa lama Anda menjeda.</string>
+    <string name="brink_p15_rewind_right_away">Langsung</string>
+    <string name="brink_p15_rewind_after_30_minutes">Setelah 30 menit</string>
+    <string name="brink_p15_rewind_more_than_a_day">Lebih dari 24 jam</string>
+    <string name="brink_p15_rewind_none">Tidak ada</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d detik</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d menit</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Tampilkan pemutar penuh saat Anda memulai episode baru di Brink.</string>
+    <string name="brink_p15_bookmarks">Markah</string>
+    <string name="brink_p15_one_tap_bookmark">Markah sekali ketuk</string>
+    <string name="brink_p15_one_tap_bookmark_help">Simpan markah langsung saat Anda mengetuk Markah di pemutar. Sentuh lama tombolnya untuk menambahkan catatan.</string>
+    <string name="brink_p15_bookmark_chime">Bunyi markah</string>
+    <string name="brink_p15_bookmark_chime_help">Putar suara singkat setiap kali markah disimpan.</string>
+    <string name="brink_p15_bookmark_saved">Markah disimpan</string>
+    <string name="brink_p15_bookmark_with_note">Tambahkan markah dengan catatan</string>
+    <string name="brink_p15_download_upcoming">Unduh episode mendatang</string>
+    <string name="brink_p15_no_upcoming_downloads">Tidak ada episode mendatang yang perlu diunduh.</string>
+    <string name="brink_p15_mark_up_next_played">Tandai Berikutnya sudah diputar</string>
+    <string name="brink_p15_mark_up_next_played_title">Tandai Berikutnya sudah diputar?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">%d episode yang menunggu akan ditandai sudah diputar dan keluar dari Berikutnya. Anda dapat memulihkan urutannya dari riwayat Berikutnya.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Tandai semua sudah diputar</string>
+    <string name="brink_p15_queue_at_speed">%1$s · pada %2$s</string>
+    <string name="brink_p15_history_search">Cari episode dan acara</string>
+    <string name="brink_p15_history_all">Semua</string>
+    <string name="brink_p15_history_in_progress">Sedang didengarkan</string>
+    <string name="brink_p15_history_played">Sudah diputar</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Urutkan</string>
+    <string name="brink_p15_history_sort_recent">Terbaru dulu</string>
+    <string name="brink_p15_history_sort_oldest">Terlama dulu</string>
+    <string name="brink_p15_history_sort_show">Nama acara</string>
+    <string name="brink_p15_history_sort_length">Durasi episode</string>
+    <string name="brink_p15_history_this_week">Awal minggu ini</string>
+    <string name="brink_p15_history_this_month">Bulan ini</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% didengarkan</string>
+    <string name="brink_p15_history_none_in_progress">Tidak ada episode yang sedang didengarkan</string>
+    <string name="brink_p15_history_none_played">Tidak ada episode yang sudah diputar</string>
+    <string name="brink_p15_history_show_all">Tampilkan semua</string>
+    <string name="brink_p15_history_remove_selected">Hapus dari riwayat</string>
+    <string name="brink_p15_history_remove_detail">Posisi tersimpan, tanda sudah diputar, dan statistik mendengarkan tetap ada.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">Hapus %d episode dari riwayat?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">Hapus %d episode</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Aktivitas terbaru</string>
+    <string name="brink_p15_stats_share">Bagikan statistik</string>
+    <string name="brink_p15_privacy_permissions">Izin Brink di setelan Android</string>
+    <string name="brink_p15_privacy_permissions_detail">Notifikasi, penyimpanan, dan akses lainnya</string>
+    <string name="brink_p15_privacy_how_title">Cara Brink menangani data</string>
+    <string name="brink_p15_privacy_no_tracking">Tanpa pelacakan lintas aplikasi</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink tidak melacak Anda di aplikasi atau situs web milik perusahaan lain.</string>
+</resources>

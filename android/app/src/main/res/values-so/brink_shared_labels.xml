@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Ogeysiisyo dhacdo cusub</string>
+    <string name="brink_p15_au_alerts">Ogeysiisyo dhacdo cusub</string>
+    <string name="brink_p15_au_links_title">Xadka qaybaha iyo xiriirinta</string>
+    <string name="brink_p15_au_bedtime_not_now">Hadda maaha</string>
+    <string name="brink_p15_au_folder_restore">Soo celi</string>
+    <string name="brink_p15_ex_walk_1_title">Ku soo dhawoow Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Cutubyo</string>
+    <string name="brink_p15_ex_walk_next">Xiga</string>
+    <string name="brink_p15_ex_walk_done">Bilaw dhegeysiga</string>
+    <string name="brink_p15_ex_walk_skip">Ka bood</string>
+    <string name="brink_p15_ex_walk_page">Bogga %1$d ee %2$d</string>
+    <string name="brink_p15_ex_tap_details">Faahfaahinta qaybta</string>
+    <string name="brink_p15_ex_tap_play">Ciyaar</string>
+    <string name="brink_p15_ex_compact">Kaararka qaybaha oo yaryar</string>
+    <string name="brink_p15_ex_preview">Horudhac</string>
+    <string name="brink_p15_ex_whats_new_unread">Cusub</string>
+    <string name="brink_p15_ex_topic_home">Bogga hore</string>
+    <string name="brink_p15_ex_topic_up_next">Safka Dhageysiga</string>
+    <string name="brink_p15_ex_topic_library">Maktabadda</string>
+    <string name="brink_p15_ex_topic_search">Raadi</string>
+    <string name="brink_p15_ex_search_settings">Dejinta</string>
+    <string name="brink_p15_un_expanded">La fidiyay</string>
+    <string name="brink_p15_un_collapsed">La laabay</string>
+    <string name="brink_p15_un_like">Jeclow</string>
+    <string name="brink_settings_reminders">Xusuusinta dhegeysiga</string>
+</resources>

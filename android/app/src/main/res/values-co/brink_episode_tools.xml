@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Sceglite u passaghju di trascrizione</string>
+    <string name="brink_use_passage">Utilizà a selezzione</string>
+    <string name="brink_passage_missing">Nisuna trascrizione cronometrata vicinu à stu marcatu. Aprite a trascrizione di l\'episodiu o inserite a citazione manualmente.</string>
+    <string name="brink_metered_paused">A riproduzione hè in pausa nantu à i dati misurati</string>
+    <string name="brink_play_linked_clip">Leghje u stralciu · %1$s–%2$s</string>
+</resources>

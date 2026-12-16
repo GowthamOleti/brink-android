@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Arhivē kotru atskaņuotū podkasta %1$s epizodi saglobuotajā kataloga. Bezsaistes kopejis i gaidūšī rindys īraksti byus nūjimti. Pošreizejuo epizode, patykušuos epizodis, gruomotzeimis i klauseišonys viesture paliks.</string>
     <string name="brink_ui_archive_selected_d70bea">Arhivēt izvālātū</string>
     <string name="brink_ui_archived_eddc81">Arhivāts</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Kod sasnāgts ierūbežuojums, “Atskaņuot nuokamū” var aizstuot “Atskaņuot vāluok” īrakstu nu tuos pošas atsvaidzynuošonys. Epizodis, kas jau ir sadaļā Nuokamī, polīk rindā.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Sasnīdzūt limitu, “Atskaņuot nuokamū” var aizstuot “Atskaņuot pādejū” izlaidumu nu tuos pošys atsvaidzynuošonys. Epizodes, kas jau ir Nuokamūs, palīk ryndā.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio i video</string>
     <string name="brink_ui_audio_only_bdba76">Tikai audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatiskuos lejupluodes ir izslāgtys Īstatejumi → Lejupluodiešonys; īslēdz jūs, lai tys darbuotūs.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">Automatiskuos rindys īstatejumi nav pīejami, kamēr biblioteka tiek īluodēta voi atjaunuota.</string>
     <string name="brink_ui_available_offline_3e5798">Pīejams bezsaistē</string>
-    <string name="brink_ui_best_day_16161d">Lobuokuo dīna: %1$s</string>
     <string name="brink_ui_black_b406fb">Melns</string>
     <string name="brink_ui_bookmark_441da1">Gruomotzeime</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Pīvīnuot gruomotzeimi pošreizejai vītai</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Kultura i muokslys</string>
     <string name="brink_ui_current_folder_5aeab2">Pošreizejuo mape</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Pōrslēgt atskaņuošonys ātrumu</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Ikdīnys klauseišonuos pādejuos 30 dīnuos</string>
     <string name="brink_ui_dark_ae1ef0">Tumšs</string>
     <string name="brink_ui_date_followed_462d1d">Sekuošonys datums</string>
     <string name="brink_ui_days_listened_817604">Klauseišonys dīnys</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Paslāptī podkasti</string>
     <string name="brink_ui_hide_transcript_53025e">Paslāpt pīroksti</string>
     <string name="brink_ui_ideas_interviews_6a9add">Idejis i intervijis</string>
-    <string name="brink_ui_in_total_9fdc22">Kūpā: %1$s</string>
     <string name="brink_ui_in_up_next_102205">Sadaļā Nuokamī</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">Sadaļā Nuokamī. Nūjimt nu sadaļys Nuokamī</string>
-    <string name="brink_ui_inactive_episodes_010081">Neaktivuos epizodis</string>
     <string name="brink_ui_inbox_options_2cfaa5">Īrokstu kastes īspiejis</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Ītver vysus podkastus, kam sekoj</string>
     <string name="brink_ui_intro_and_outro_32444e">Īvods i nūslāgums</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Atskaņuošona apstuoja · pīskaries atskaņuot, lai raudzeitu vēļreiz</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Atskaņuotuos epizodis ir sadaļā Pabeigts.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Atskaņuotuos epizodis ir sadaļā Pabeigts, arhivātuos – sadaļā Arhivāts.</string>
-    <string name="brink_ui_played_episodes_fcf595">Atskaņuotuos epizodis</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Atskaņuotuojs i mini atskaņuotuojs</string>
     <string name="brink_ui_playing_298c39">Atskaņoj</string>
     <string name="brink_ui_playing_now_885700">Tagad atskaņoj</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Pyrms 1. nūdaļys · nūdaļys: %1$d</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">Klauseišonys dīnys: %1$d · lobuokuo dīna %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">Izdzēst lejupluodes: %1$d · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Saglobuot jaunuokuos neatskaņuotuos podkasta %2$s epizodis klauseišonai bezsaistē (%1$d). Lejupluodes īvēroj tovu mobilūs datu īstatejumu.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Izavālēt pyrmuos: %1$d</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">Ruoda pyrmuos epizodis: %1$d nu %2$d.</item>

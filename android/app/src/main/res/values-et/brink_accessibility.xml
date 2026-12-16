@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Juurdepääsetavus</string>
+    <string name="brink_a11y_high_contrast">Suurenda kontrasti</string>
+    <string name="brink_a11y_high_contrast_help">Muutke tekst ja äärised selgemaks. Kasutage transkriptsioonide jaoks maksimaalset kontrasti.</string>
+    <string name="brink_a11y_bold_text">Paks tekst</string>
+    <string name="brink_a11y_bold_text_help">Kasutage pealkirjade, siltide ja teksti jaoks paksemaid tähti.</string>
+    <string name="brink_a11y_manual_transcript">Kerige ärakirju käsitsi</string>
+    <string name="brink_a11y_manual_transcript_help">Hoidke oma kohta kuulates. Valige \"Jälgige taasesitust\", et taastada automaatne lugemine.</string>
+    <string name="brink_a11y_extended_undo">Rohkem aega tagasivõtmiseks</string>
+    <string name="brink_a11y_extended_undo_help">Hoidke \"Tähtu tagasi\" vähemalt 30 sekundit.</string>
+    <string name="brink_a11y_system">Androidi saadavuse seaded</string>
+    <string name="brink_a11y_system_help">Reguleerige teksti suurust, suurendust, ekraanilugejaid ja muid seadeid.</string>
+    <string name="brink_a11y_time">%1$s/%2$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Accessibilità</string>
+    <string name="brink_a11y_high_contrast">Aumentà u cuntrastu</string>
+    <string name="brink_a11y_high_contrast_help">Fate u testu è e fruntiere più chjaru. Aduprate u massimu cuntrastu per e trascrizioni.</string>
+    <string name="brink_a11y_bold_text">Testu in grassetu</string>
+    <string name="brink_a11y_bold_text_help">Aduprate lettere più spesse per intestazioni, etichette è testu.</string>
+    <string name="brink_a11y_manual_transcript">Scrollà i transcriti manualmente</string>
+    <string name="brink_a11y_manual_transcript_help">Mantèni u vostru locu mentre chistà. Seleziona \"Segui a riproduzione\" pèr scrollà automaticamente di novu.</string>
+    <string name="brink_a11y_extended_undo">Più tempu per annullà</string>
+    <string name="brink_a11y_extended_undo_help">Mantèni l\'annullu dispunibule pèr almenu 30 secunni.</string>
+    <string name="brink_a11y_system">Impostazioni d\'accessibilità d\'Android</string>
+    <string name="brink_a11y_system_help">Aghjustate a dimensione di u testu, l\'ingrandimentu, i lettori di schermu è altre paràmetri.</string>
+    <string name="brink_a11y_time">%1$s di %2$s</string>
+</resources>

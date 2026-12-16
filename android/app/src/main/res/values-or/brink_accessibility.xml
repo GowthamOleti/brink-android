@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ସୁଗମତା</string>
+    <string name="brink_a11y_high_contrast">ବିପରୀତ ବୃଦ୍ଧି କରନ୍ତୁ |</string>
+    <string name="brink_a11y_high_contrast_help">ପାଠ୍ୟ ଏବଂ ସୀମାକୁ ଅଧିକ ସ୍ପଷ୍ଟ କରନ୍ତୁ | ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ପାଇଁ ସର୍ବାଧିକ ବିପରୀତ ବ୍ୟବହାର କରନ୍ତୁ |</string>
+    <string name="brink_a11y_bold_text">ମୋଟା ଅକ୍ଷର</string>
+    <string name="brink_a11y_bold_text_help">ହେଡିଙ୍ଗ୍, ଲେବଲ୍ ଏବଂ ଟେକ୍ସଟ୍ ପାଇଁ ମୋଟା ଅକ୍ଷର ବ୍ୟବହାର କରନ୍ତୁ |</string>
+    <string name="brink_a11y_manual_transcript">ହସ୍ତକୃତ ଭାବରେ ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ |</string>
+    <string name="brink_a11y_manual_transcript_help">ସ୍ୱୟଂଚାଳିତ ସ୍କ୍ରୋଲ୍ ପାଇଁ “ପ୍ଲେକ୍ ଅନୁସରଣ କରନ୍ତୁ” ବାଛନ୍ତୁ।</string>
+    <string name="brink_a11y_extended_undo">ପୂର୍ବବତ୍ କରିବାକୁ ଅଧିକ ସମୟ |</string>
+    <string name="brink_a11y_extended_undo_help">“ପୂର୍ବବତ୍ କରନ୍ତୁ” ବିକଳ୍ପକୁ ଅତି କମରେ 30 ସେକେଣ୍ଡ ପାଇଁ ଦେଖାନ୍ତୁ।</string>
+    <string name="brink_a11y_system">Android · ସୁଗମତା · ସେଟିଂସମୂହ</string>
+    <string name="brink_a11y_system_help">ପାଠ୍ୟ ଆକାର, ବୃଦ୍ଧି, ସ୍କ୍ରିନ୍ ପାଠକ ଏବଂ ଅନ୍ୟାନ୍ୟ ସେଟିଂସମୂହ ଆଡଜଷ୍ଟ୍ କରନ୍ତୁ |</string>
+    <string name="brink_a11y_time">%2$sରୁ %1$s</string>
+</resources>

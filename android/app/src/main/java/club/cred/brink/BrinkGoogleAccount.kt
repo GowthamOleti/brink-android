@@ -226,8 +226,8 @@ internal object BrinkGoogleAccounts {
     }
 
     fun save(context: Context, account: BrinkGoogleAccount) {
-        check(prefs(context).edit().putString("email", account.email).putString("name", account.name)
-            .putString("givenName", account.givenName).putString("photo", account.photoUrl).commit())
+        check(prefs(context).commitChanges { putString("email", account.email).putString("name", account.name)
+            .putString("givenName", account.givenName).putString("photo", account.photoUrl) })
     }
 
     /**
@@ -245,7 +245,7 @@ internal object BrinkGoogleAccounts {
                 // Per-key removal: clear() does not notify listeners before Android 11, which would leave
                 // an open Library Backup screen showing the old Drive connection.
                 listOf(prefs(context), BrinkDriveBackup.prefs(context)).forEach { prefs ->
-                    prefs.edit().apply { prefs.all.keys.forEach(::remove) }.commit()
+                    prefs.commitChanges { prefs.all.keys.forEach(::remove) }
                 }
             }
             BrinkGoogleSync.endSignInRecovery(BrinkSignInRecovery.Off)
@@ -446,13 +446,15 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
             revokeQuietly(result.session)
             throw error
         }
+        BrinkLiveChannel.credentialsChanged()
         previous?.let { old -> viewModelScope.launch { revokeQuietly(old) } }
+        BrinkGoogleSync.schedule(app)
         finishSignIn(account)
     }
 
     private suspend fun finishSignIn(account: BrinkGoogleAccount) {
-        // The listener is here: ask for Drive permission now, so sign-in alone restores and syncs the library.
-        if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) startDriveRecovery(account, allowConsentPrompt = true)
+        // Use an existing backup grant quietly. Account queue sync requires no Drive consent.
+        if (BuildConfig.LIBRARY_CLOUD_AUTOMATION_ENABLED) startDriveRecovery(account, allowConsentPrompt = false)
         else completed(account)
     }
 
@@ -561,7 +563,7 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
         }
     }
 
-    override fun onCleared() { prefs.unregisterOnSharedPreferenceChangeListener(listener); super.onCleared() }
+    override fun onCleared() { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
 }
 
 /**

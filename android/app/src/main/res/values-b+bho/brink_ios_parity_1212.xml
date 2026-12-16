@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">अप नेक्स्ट हमेशा शफल करीं चालू बा। अगिला एपिसोड बेतरतीब चुनल जाला।</string>
+    <string name="brink_p12_after_up_next_list">अप नेक्स्ट के बाद: रउआ शुरू कइल सूची जारी रही</string>
+    <string name="brink_p12_after_up_next_show">अप नेक्स्ट के बाद: मिलला पर एही शो से ऑटोप्ले</string>
+    <string name="brink_p12_after_up_next_stops">अप नेक्स्ट के बाद: प्लेबैक रुक जाई</string>
+    <string name="brink_p12_up_next_settings">अप नेक्स्ट सेटिंग्स</string>
+    <string name="brink_p12_shuffle_order_once">क्रम एक बेर शफल करीं</string>
+    <string name="brink_p12_auto_added">अपने-आप जोड़ाइल</string>
+    <string name="brink_p12_manually_queued">खुद कतार में जोड़ल गइल</string>
+    <string name="brink_p12_not_downloaded">डाउनलोड नइखे भइल</string>
+    <string name="brink_p12_playlist_save_limit">एगो प्लेलिस्ट में 1,000 एपिसोड ले सहेजीं।</string>
+    <string name="brink_p12_unliked">पसंद हटावल गइल</string>
+    <string name="brink_p12_manage_playlists">प्लेलिस्ट सँभालीं</string>
+    <string name="brink_p12_manage_playlists_hint">ई एपिसोड जोड़े खातिर कवनो प्लेलिस्ट पर टैप करीं। हटावे खातिर चुनल प्लेलिस्ट पर टैप करीं।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s से हटावल गइल</string>
+    <string name="brink_p12_playlist_no_changes">कवनो बदलाव ना सहेजाइल। जाँच लीं कि एपिसोड मौजूद बा आ प्लेलिस्ट में जगह बा।</string>
+    <string name="brink_p12_playlist_play_title">ई प्लेलिस्ट कइसे चले?</string>
+    <string name="brink_p12_playlist_play_body">अगिला चलाईं आ आखिर में चलाईं खाली छूटल एपिसोड जोड़ेला आ रउआ मौजूदा कतार के बनवले राखेला। बदलला पर प्लेबैक अबहीं शुरू होला आ %1$s हट जाला। रउआ पिछला कतार अप नेक्स्ट के इतिहास में सहेजल जाला।</string>
+    <string name="brink_p12_replace_and_play">अप नेक्स्ट बदलीं आ चलाईं</string>
+    <string name="brink_p12_playlist_type">प्लेलिस्ट के प्रकार</string>
+    <string name="brink_p12_playlist_type_manual">मैनुअल</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट</string>
+    <string name="brink_p12_smart_rule_guide">मेल खाए वाला एपिसोड अपने-आप जोड़े खातिर एगो नियम चुनीं।</string>
+    <string name="brink_p12_smart_footer">मेल खाए वाला एपिसोड अपने-आप देखाई देला।</string>
+    <string name="brink_p12_manual_footer">कवनो एपिसोड के मेन्यू से खुद एपिसोड चुनीं।</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट प्लेलिस्ट बनाईं</string>
+    <string name="brink_p12_filters_daily_limit">फिल्टर आ रोज के सीमा</string>
+    <string name="brink_p12_custom_filters_daily_limit">कस्टम फिल्टर आ रोज के सीमा</string>
+    <string name="brink_p12_auto_add_front">नया एपिसोड अप नेक्स्ट के शुरू में जाला।</string>
+    <string name="brink_p12_auto_add_end">नया एपिसोड अप नेक्स्ट के आखिर में जाला।</string>
+    <string name="brink_p12_auto_add_starts_newest">एकरा चालू कइला पर सबसे नया मौजूद एपिसोड से शुरुआत होला, फेर आगे के रिलीज जोड़ाला।</string>
+    <string name="brink_p12_episode_filters">एपिसोड फिल्टर</string>
+    <string name="brink_p12_any_length">कवनो लंबाई</string>
+    <string name="brink_p12_unknown_length_passes">अनजान लंबाई वाला एपिसोड लंबाई फिल्टर पार कर लेला।</string>
+    <string name="brink_p12_minimum_length">कम से कम लंबाई</string>
+    <string name="brink_p12_maximum_length">ढेर से ढेर लंबाई</string>
+    <string name="brink_p12_episode_title">एपिसोड के शीर्षक</string>
+    <string name="brink_p12_title_includes">शीर्षक में शामिल बा</string>
+    <string name="brink_p12_title_excludes">शीर्षक में शामिल नइखे</string>
+    <string name="brink_p12_any_of_these_words">एह में से कवनो शब्द</string>
+    <string name="brink_p12_none_of_these_words">एह में से कवनो शब्द ना</string>
+    <string name="brink_p12_daily_queue_limit">रोज के कतार सीमा</string>
+    <string name="brink_p12_daily_limit_footer">एह डिवाइस पर एह शो से अपने-आप जोड़ल एपिसोड गिनल जाला। कवनो एपिसोड चलवला भा हटवला से स्लॉट खाली ना होला। आधा रात के रीसेट होला।</string>
+    <string name="brink_p12_filters_future_only">बदलाव आगे के रिलीज पर लागू होई। पहिले से छोड़ल एपिसोड फेर ना जोड़ाई।</string>
+    <string name="brink_p12_reset_filters">फिल्टर रीसेट करीं</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">रोज %d</item>
+        <item quantity="other">रोज %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">अपने-आप डाउनलोड भइल</string>
+    <string name="brink_p12_download_settings">डाउनलोड सेटिंग्स</string>
+    <string name="brink_p12_library_search_catalog">एही शब्दन से पॉडकास्ट कैटलॉग में खोजीं।</string>
+    <string name="brink_p12_search_all_podcasts">सब पॉडकास्ट में खोजीं</string>
+    <string name="brink_p12_search_your_library">आपन पुस्तकालय में खोजीं</string>
+    <string name="brink_p12_following_status">फॉलो कइल। %1$s</string>
+    <string name="brink_p12_alerts_on">नया एपिसोड के अलर्ट चालू बा।</string>
+    <string name="brink_p12_alerts_off">नया एपिसोड के अलर्ट बंद बा।</string>
+    <string name="brink_p12_alerts_allow">नया एपिसोड के अलर्ट पावे खातिर सूचना के अनुमति दीं।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">स्लीप टाइमर %d मिनट खातिर सेट भइल</item>
+        <item quantity="other">स्लीप टाइमर %d मिनट खातिर सेट भइल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">स्लीप टाइमर एह एपिसोड के आखिर ले सेट भइल</item>
+        <item quantity="other">स्लीप टाइमर %d एपिसोड के आखिर ले सेट भइल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">स्लीप टाइमर एह चैप्टर के आखिर ले सेट भइल</item>
+        <item quantity="other">स्लीप टाइमर %d चैप्टर के आखिर ले सेट भइल</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">स्लीप टाइमर %d मिनट बढ़ावल गइल</item>
+        <item quantity="other">स्लीप टाइमर %d मिनट बढ़ावल गइल</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">स्लीप टाइमर बंद</string>
+    <string name="brink_p12_now_playing_label">अबहीं चल रहल बा: %1$s, %2$s से</string>
+    <string name="brink_p12_open_full_player">पूरा प्लेयर खोलीं</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d में से जगह %1$d पर ले जाइल गइल</item>
+        <item quantity="other">%2$d में से जगह %1$d पर ले जाइल गइल</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube से</string>
+    <string name="brink_podcast_settings_queue_limit">अप नेक्स्ट में ढेर से ढेर एपिसोड</string>
+    <string name="brink_podcast_settings_archive_help">निष्क्रिय के संग्रह करीं ओह समय के गिनेला जब से कवनो एपिसोड आखिरी बेर चलल, डाउनलोड भइल भा स्कैन भइल रहे। नयका राखीं ओह गिनती से पुरान एपिसोड के संग्रह करेला, आ मौजूदा एपिसोड, अप नेक्स्ट आ बुकमार्क के राखेला।</string>
+    <string name="brink_p12_sleep_set_this_episode">स्लीप टाइमर एह एपिसोड के आखिर ले सेट भइल</string>
+    <string name="brink_p12_sleep_set_this_chapter">स्लीप टाइमर एह चैप्टर के आखिर ले सेट भइल</string>
+</resources>

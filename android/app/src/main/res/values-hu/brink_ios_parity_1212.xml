@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">A Következők mindig keverése be van kapcsolva. A következő epizódot véletlenszerűen választja.</string>
+    <string name="brink_p12_after_up_next_list">A Következők után: a megkezdett lista folytatódik</string>
+    <string name="brink_p12_after_up_next_show">A Következők után: automatikus lejátszás ebből a műsorból, ha elérhető</string>
+    <string name="brink_p12_after_up_next_stops">A Következők után: a lejátszás leáll</string>
+    <string name="brink_p12_up_next_settings">Következők beállításai</string>
+    <string name="brink_p12_shuffle_order_once">Sorrend keverése egyszer</string>
+    <string name="brink_p12_auto_added">Automatikusan hozzáadva</string>
+    <string name="brink_p12_manually_queued">Kézzel sorba állítva</string>
+    <string name="brink_p12_not_downloaded">Nincs letöltve</string>
+    <string name="brink_p12_playlist_save_limit">Egy lejátszási listába legfeljebb 1000 epizódot menthetsz.</string>
+    <string name="brink_p12_unliked">Kedvelés visszavonva</string>
+    <string name="brink_p12_manage_playlists">Lejátszási listák kezelése</string>
+    <string name="brink_p12_manage_playlists_hint">Koppints egy lejátszási listára az epizód hozzáadásához. Koppints egy bejelölt listára az eltávolításához.</string>
+    <string name="brink_p12_removed_from_playlist">Eltávolítva innen: %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nem mentődött változás. Ellenőrizd, hogy az epizód elérhető-e, és van-e hely a lejátszási listában.</string>
+    <string name="brink_p12_playlist_play_title">Hogyan szóljon ez a lejátszási lista?</string>
+    <string name="brink_p12_playlist_play_body">A Lejátszás következőként és a Lejátszás utolsóként csak a hiányzó epizódokat adja hozzá, és megtartja a jelenlegi sort. A csere azonnal elindítja a lejátszást, és eltávolítja ezt: %1$s. Az előző sor a Következők előzményeibe mentődik.</string>
+    <string name="brink_p12_replace_and_play">Következők cseréje és lejátszás</string>
+    <string name="brink_p12_playlist_type">Lejátszási lista típusa</string>
+    <string name="brink_p12_playlist_type_manual">Kézi</string>
+    <string name="brink_p12_playlist_type_smart">Intelligens</string>
+    <string name="brink_p12_smart_rule_guide">Válassz egy szabályt az egyező epizódok automatikus hozzáadásához.</string>
+    <string name="brink_p12_smart_footer">Az egyező epizódok automatikusan megjelennek.</string>
+    <string name="brink_p12_manual_footer">Az epizódokat te választod ki bármely epizód menüjéből.</string>
+    <string name="brink_p12_create_smart_playlist">Intelligens lejátszási lista létrehozása</string>
+    <string name="brink_p12_filters_daily_limit">Szűrők és napi korlát</string>
+    <string name="brink_p12_custom_filters_daily_limit">Egyéni szűrők és napi korlát</string>
+    <string name="brink_p12_auto_add_front">Az új epizódok a Következők elejére kerülnek.</string>
+    <string name="brink_p12_auto_add_end">Az új epizódok a Következők végére kerülnek.</string>
+    <string name="brink_p12_auto_add_starts_newest">Bekapcsoláskor a legújabb elérhető epizóddal kezd, majd hozzáadja a jövőbeli megjelenéseket.</string>
+    <string name="brink_p12_episode_filters">Epizódszűrők</string>
+    <string name="brink_p12_any_length">Bármilyen hossz</string>
+    <string name="brink_p12_unknown_length_passes">Az ismeretlen hosszúságú epizódok átmennek a hosszszűrőkön.</string>
+    <string name="brink_p12_minimum_length">Minimális hossz</string>
+    <string name="brink_p12_maximum_length">Maximális hossz</string>
+    <string name="brink_p12_episode_title">Epizód címe</string>
+    <string name="brink_p12_title_includes">A cím tartalmazza</string>
+    <string name="brink_p12_title_excludes">A cím nem tartalmazza</string>
+    <string name="brink_p12_any_of_these_words">Bármelyik szó ezek közül</string>
+    <string name="brink_p12_none_of_these_words">Egyik szó sem ezek közül</string>
+    <string name="brink_p12_daily_queue_limit">Napi sorkorlát</string>
+    <string name="brink_p12_daily_limit_footer">Az ebből a műsorból ezen az eszközön történt automatikus hozzáadásokat számolja. Egy epizód lejátszása vagy eltávolítása nem szabadít fel helyet. Éjfélkor nullázódik.</string>
+    <string name="brink_p12_filters_future_only">A változások a jövőbeli megjelenésekre vonatkoznak. A már kihagyott epizódok nem kerülnek újra hozzáadásra.</string>
+    <string name="brink_p12_reset_filters">Szűrők visszaállítása</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d perc</item>
+        <item quantity="other">%d perc</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">Napi %d</item>
+        <item quantity="other">Napi %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Automatikusan letöltve</string>
+    <string name="brink_p12_download_settings">Letöltési beállítások</string>
+    <string name="brink_p12_library_search_catalog">Keress a podcastkatalógusban ugyanezekkel a szavakkal.</string>
+    <string name="brink_p12_search_all_podcasts">Keresés az összes podcastban</string>
+    <string name="brink_p12_search_your_library">Keresés a könyvtáradban</string>
+    <string name="brink_p12_following_status">Követve. %1$s</string>
+    <string name="brink_p12_alerts_on">Az új epizódokról szóló értesítések be vannak kapcsolva.</string>
+    <string name="brink_p12_alerts_off">Az új epizódokról szóló értesítések ki vannak kapcsolva.</string>
+    <string name="brink_p12_alerts_allow">Engedélyezd az értesítéseket, hogy értesülj az új epizódokról.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Alvásidőzítő beállítva %d percre</item>
+        <item quantity="other">Alvásidőzítő beállítva %d percre</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Alvásidőzítő beállítva az epizód végére</item>
+        <item quantity="other">Alvásidőzítő beállítva %d epizód végére</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Alvásidőzítő beállítva a fejezet végére</item>
+        <item quantity="other">Alvásidőzítő beállítva %d fejezet végére</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Alvásidőzítő meghosszabbítva %d perccel</item>
+        <item quantity="other">Alvásidőzítő meghosszabbítva %d perccel</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Alvásidőzítő kikapcsolva</string>
+    <string name="brink_p12_now_playing_label">Most szól: %1$s, innen: %2$s</string>
+    <string name="brink_p12_open_full_player">teljes lejátszó megnyitása</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Áthelyezve: %1$d. hely a(z) %2$d közül</item>
+        <item quantity="other">Áthelyezve: %1$d. hely a(z) %2$d közül</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">forrás: YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Epizódok maximális száma a Következőkben</string>
+    <string name="brink_podcast_settings_archive_help">Az inaktívak archiválása az epizód utolsó lejátszása, letöltése vagy beolvasása óta eltelt időt számolja. A legújabbak megtartása a számon felüli régebbi epizódokat archiválja, a jelenlegi epizódot, a Következőket és a könyvjelzőket viszont megtartja.</string>
+    <string name="brink_p12_sleep_set_this_episode">Alvásidőzítő beállítva az epizód végére</string>
+    <string name="brink_p12_sleep_set_this_chapter">Alvásidőzítő beállítva a fejezet végére</string>
+</resources>

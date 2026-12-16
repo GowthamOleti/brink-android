@@ -83,7 +83,8 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
                 })
         }) {
         val episodeActionsLabel = stringResource(R.string.brink_ui_episode_actions_5fdaa4)
-        content(Modifier.semantics {
+        val menu = if (enabled) Modifier.brinkMenuKey { scope.launch { tooltip.show() } } else Modifier
+        content(menu.semantics {
             if (enabled) customActions = listOf(CustomAccessibilityAction(episodeActionsLabel) {
                 scope.launch { tooltip.show() }; true
             })

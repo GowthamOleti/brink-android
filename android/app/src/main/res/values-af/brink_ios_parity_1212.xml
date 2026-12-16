@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Skommel altyd Volgende is aan. Die volgende episode word lukraak gekies.</string>
+    <string name="brink_p12_after_up_next_list">Ná Volgende: gaan voort met die lys wat jy begin het</string>
+    <string name="brink_p12_after_up_next_show">Ná Volgende: speel outomaties van hierdie program as dit beskikbaar is</string>
+    <string name="brink_p12_after_up_next_stops">Ná Volgende: afspeel stop</string>
+    <string name="brink_p12_up_next_settings">Volgende-instellings</string>
+    <string name="brink_p12_shuffle_order_once">Skommel volgorde een keer</string>
+    <string name="brink_p12_auto_added">Outomaties bygevoeg</string>
+    <string name="brink_p12_manually_queued">Self in die ry gesit</string>
+    <string name="brink_p12_not_downloaded">Nie afgelaai nie</string>
+    <string name="brink_p12_playlist_save_limit">Stoor tot 1 000 episodes in \'n snitlys.</string>
+    <string name="brink_p12_unliked">Nie meer gelaaik nie</string>
+    <string name="brink_p12_manage_playlists">Bestuur snitlyste</string>
+    <string name="brink_p12_manage_playlists_hint">Tik op \'n snitlys om hierdie episode by te voeg. Tik op \'n gemerkte snitlys om dit te verwyder.</string>
+    <string name="brink_p12_removed_from_playlist">Verwyder uit %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Geen veranderinge gestoor nie. Maak seker dat die episode beskikbaar is en dat die snitlys plek het.</string>
+    <string name="brink_p12_playlist_play_title">Hoe moet hierdie snitlys speel?</string>
+    <string name="brink_p12_playlist_play_body">Speel volgende en Speel laaste voeg net ontbrekende episodes by en hou jou huidige ry. Vervang begin nou afspeel en verwyder %1$s. Jou vorige ry word in Volgende-geskiedenis gestoor.</string>
+    <string name="brink_p12_replace_and_play">Vervang Volgende en speel</string>
+    <string name="brink_p12_playlist_type">Snitlystipe</string>
+    <string name="brink_p12_playlist_type_manual">Handmatig</string>
+    <string name="brink_p12_playlist_type_smart">Slim</string>
+    <string name="brink_p12_smart_rule_guide">Kies \'n reël om passende episodes outomaties by te voeg.</string>
+    <string name="brink_p12_smart_footer">Passende episodes verskyn outomaties.</string>
+    <string name="brink_p12_manual_footer">Kies self episodes uit enige episode se kieslys.</string>
+    <string name="brink_p12_create_smart_playlist">Skep slim snitlys</string>
+    <string name="brink_p12_filters_daily_limit">Filters en daaglikse limiet</string>
+    <string name="brink_p12_custom_filters_daily_limit">Gepasmaakte filters en daaglikse limiet</string>
+    <string name="brink_p12_auto_add_front">Nuwe episodes gaan na die begin van Volgende.</string>
+    <string name="brink_p12_auto_add_end">Nuwe episodes gaan na die einde van Volgende.</string>
+    <string name="brink_p12_auto_add_starts_newest">As jy dit aanskakel, begin dit met die nuutste beskikbare episode en voeg dan toekomstige vrystellings by.</string>
+    <string name="brink_p12_episode_filters">Episodefilters</string>
+    <string name="brink_p12_any_length">Enige lengte</string>
+    <string name="brink_p12_unknown_length_passes">Episodes met onbekende lengtes slaag die lengtefilters.</string>
+    <string name="brink_p12_minimum_length">Minimum lengte</string>
+    <string name="brink_p12_maximum_length">Maksimum lengte</string>
+    <string name="brink_p12_episode_title">Episodetitel</string>
+    <string name="brink_p12_title_includes">Titel bevat</string>
+    <string name="brink_p12_title_excludes">Titel bevat nie</string>
+    <string name="brink_p12_any_of_these_words">Enige van hierdie woorde</string>
+    <string name="brink_p12_none_of_these_words">Geen van hierdie woorde nie</string>
+    <string name="brink_p12_daily_queue_limit">Daaglikse rylimiet</string>
+    <string name="brink_p12_daily_limit_footer">Tel outomatiese byvoegings van hierdie program op hierdie toestel. As jy \'n episode speel of verwyder, word geen plek vrygemaak nie. Stel om middernag terug.</string>
+    <string name="brink_p12_filters_future_only">Veranderinge geld vir toekomstige vrystellings. Episodes wat reeds oorgeslaan is, sal nie weer bygevoeg word nie.</string>
+    <string name="brink_p12_reset_filters">Stel filters terug</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d per dag</item>
+        <item quantity="other">%d per dag</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Outomaties afgelaai</string>
+    <string name="brink_p12_download_settings">Aflaai-instellings</string>
+    <string name="brink_p12_library_search_catalog">Soek die podsendingkatalogus met dieselfde woorde.</string>
+    <string name="brink_p12_search_all_podcasts">Soek alle podsendings</string>
+    <string name="brink_p12_search_your_library">Soek jou biblioteek</string>
+    <string name="brink_p12_following_status">Volg tans. %1$s</string>
+    <string name="brink_p12_alerts_on">Kennisgewings oor nuwe episodes is aan.</string>
+    <string name="brink_p12_alerts_off">Kennisgewings oor nuwe episodes is af.</string>
+    <string name="brink_p12_alerts_allow">Laat kennisgewings toe om kennisgewings oor nuwe episodes te kry.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Slaaptydhouer gestel vir %d minuut</item>
+        <item quantity="other">Slaaptydhouer gestel vir %d minute</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Slaaptydhouer gestel vir die einde van hierdie episode</item>
+        <item quantity="other">Slaaptydhouer gestel vir die einde van %d episodes</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Slaaptydhouer gestel vir die einde van hierdie hoofstuk</item>
+        <item quantity="other">Slaaptydhouer gestel vir die einde van %d hoofstukke</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Slaaptydhouer met %d minuut verleng</item>
+        <item quantity="other">Slaaptydhouer met %d minute verleng</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Slaaptydhouer af</string>
+    <string name="brink_p12_now_playing_label">Speel nou: %1$s, van %2$s</string>
+    <string name="brink_p12_open_full_player">maak die volle speler oop</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">Geskuif na posisie %1$d van %2$d</item>
+        <item quantity="other">Geskuif na posisie %1$d van %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">van YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maksimum episodes in Volgende</string>
+    <string name="brink_podcast_settings_archive_help">Argiveer onaktief tel die tyd sedert \'n episode laas gespeel, afgelaai of geskandeer is. Hou nuutste argiveer ouer episodes bo daardie getal, terwyl die huidige episode, Volgende en boekmerke behou word.</string>
+    <string name="brink_p12_sleep_set_this_episode">Slaaptydhouer gestel vir die einde van hierdie episode</string>
+    <string name="brink_p12_sleep_set_this_chapter">Slaaptydhouer gestel vir die einde van hierdie hoofstuk</string>
+</resources>

@@ -167,8 +167,8 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
                 onContextMenu = { menu = true },
                 trailing = {
                     Box {
-                        BrinkEpisodeMoreButton(episode.id, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),
-                            BrinkSymbols.MoreHoriz, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer,
+                        BrinkMoreButton(stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),
+                            MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer,
                             onClick = { menu = true })
                         BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
                     }
@@ -183,19 +183,24 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
 private fun BrinkContinueEpisodeMenu(expanded: Boolean, close: () -> Unit, episode: Episode, state: BrinkState,
     model: BrinkViewModel, open: (String) -> Unit, show: (String) -> Unit) {
     val editable = state.loaded && !state.loadFailed && !state.restoring && !state.bulkWorking
-    DropdownMenu(expanded, onDismissRequest = close) {
-        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) }, enabled = editable && state.connected,
-            leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, onClick = { close(); model.enqueue(episode, true) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) }, enabled = editable && state.connected,
-            leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, onClick = { close(); model.enqueue(episode) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, enabled = editable,
-            onClick = { close(); model.requestPlaylist(episode.id) })
-        DropdownMenuItem(text = { Text(brinkUiLabel("Mark played")) }, enabled = editable, onClick = { close(); model.markCompleted(episode.id) })
-        if (episode.showId != "local-files") DropdownMenuItem(text = { Text(brinkUiLabel("Archive")) }, enabled = editable,
-            onClick = { close(); model.archiveFromInbox(listOf(episode.id)) })
-        DropdownMenuItem(text = { Text(brinkUiLabel("Episode info")) }, onClick = { close(); open(episode.id) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) }, onClick = { close(); show(episode.showId) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.brink_continue_remove)) }, enabled = editable,
-            leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, null) }, onClick = { close(); model.removeFromContinueListening(episode.id) })
+    BrinkEpisodePopup(expanded, close = close) {
+        buildList {
+            add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistPlay) { close(); model.enqueue(episode, true) })
+            add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistAdd) { close(); model.enqueue(episode) })
+            add(BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200), enabled = editable, icon = BrinkSymbols.PlaylistAdd) { close(); model.requestPlaylist(episode.id) })
+            // iPhone Continue Listening cards also offer Like, Download and Share.
+            val liked = episode.id in state.liked
+            add(BrinkMenuEntry(stringResource(if (liked) R.string.brink_ui_unlike_e4fc40 else R.string.brink_ui_like_c7e02c), enabled = editable, icon = if (liked) BrinkSymbols.Favorite else BrinkSymbols.FavoriteBorder) { close(); model.like(episode.id) })
+            val saved = state.downloads.containsKey(episode.id)
+            if (saved) add(BrinkMenuEntry(stringResource(R.string.brink_ui_remove_download_147742), enabled = editable, icon = BrinkSymbols.Check) { close(); model.removeDownload(episode.id) })
+            else if (BrinkPublisherVideo.canDownload(episode)) add(BrinkMenuEntry(stringResource(R.string.brink_ui_download_d6eafe), enabled = editable && state.connected, icon = BrinkSymbols.Download) { close(); model.download(episode) })
+            if (episode.link.startsWith("https://") || episode.audio.startsWith("https://"))
+                add(BrinkMenuEntry(stringResource(R.string.brink_ui_share_29887a), icon = BrinkSymbols.Share) { close(); model.shareEpisode(episode, null) })
+            add(BrinkMenuEntry(brinkUiLabel("Mark played"), enabled = editable, icon = BrinkSymbols.DoneAll) { close(); model.markCompleted(episode.id) })
+            if (episode.showId != "local-files") add(BrinkMenuEntry(brinkUiLabel("Archive"), enabled = editable, icon = BrinkSymbols.Archive) { close(); model.archiveFromInbox(listOf(episode.id)) })
+            add(BrinkMenuEntry(brinkUiLabel("Episode info"), icon = BrinkSymbols.Info) { close(); open(episode.id) })
+            add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), icon = BrinkSymbols.Podcasts) { close(); show(episode.showId) })
+            add(BrinkMenuEntry(stringResource(R.string.brink_continue_remove), enabled = editable, icon = BrinkSymbols.RemoveCircleOutline) { close(); model.removeFromContinueListening(episode.id) })
+        }
     }
 }

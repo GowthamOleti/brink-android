@@ -66,6 +66,20 @@ class BrinkCatalogStoreTest {
         assertEquals(archive.first().notesHtml, BrinkCatalogStore.episode(context, archive.first().id)!!.notesHtml)
     }
 
+    @Test fun releaseScheduleSamplesOnePodcastPerLocalDayAndSkipsFutureAndYouTubeEntries() {
+        val zone = java.time.ZoneId.of("Asia/Kolkata")
+        val today = java.time.LocalDate.of(2026, 11, 26)
+        fun published(daysAgo: Long, hour: Int) = today.minusDays(daysAgo).atTime(hour, 0).atZone(zone).toInstant().toEpochMilli()
+        val rows = listOf(episode("video").copy(publishedAt = published(0, 8), mimeType = BrinkYouTubeFeedUrl.MIME_TYPE),
+            episode("old").copy(publishedAt = published(2, 9)), episode("early").copy(publishedAt = published(0, 4)),
+            episode("future").copy(publishedAt = published(0, 20)), episode("latest").copy(publishedAt = published(0, 7)),
+            episode("yesterday").copy(publishedAt = published(1, 23)))
+        BrinkCatalogStore.save(context, listOf(show(rows)))
+        val sample = BrinkCatalogStore.releasePreviews(context, "show", published(5, 0), published(0, 10), zone, 2) {}.toList()
+        assertEquals(listOf("latest", "yesterday"), sample.map(Episode::id))
+        assertTrue(sample.none(Episode::detailsLoaded))
+    }
+
     @Test fun automaticDownloadsFindRecentEligibleRowsAcrossUnsortedArchivePages() {
         val archive = List(300) { index -> episode("episode-$index").copy(publishedAt = index.toLong()) }
         val ties = listOf(episode("first-tie"), episode("second-tie")).map { it.copy(publishedAt = 285) }

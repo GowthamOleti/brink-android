@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Hygyrchedd</string>
+    <string name="brink_a11y_high_contrast">Cynyddu cyferbyniad</string>
+    <string name="brink_a11y_high_contrast_help">Gwneud testun a borderi yn gliriach. Defnyddiwch y cyferbyniad mwyaf ar gyfer trawsgrifiadau.</string>
+    <string name="brink_a11y_bold_text">Testun trwm</string>
+    <string name="brink_a11y_bold_text_help">Defnyddiwch lythrennau mwy trwchus ar gyfer penawdau, labeli a thestun.</string>
+    <string name="brink_a11y_manual_transcript">Sgroliwch y trawsgrifiadau â llaw</string>
+    <string name="brink_a11y_manual_transcript_help">Cadw eich lle wrth listennu. Dewis \'Dilynwch chwarae\' i scofio\'n awtomatig eto.</string>
+    <string name="brink_a11y_extended_undo">Mwy o amser i ddadwneud</string>
+    <string name="brink_a11y_extended_undo_help">Cadw ail-drefnu ar gael am o leiaf 30 eiliad.</string>
+    <string name="brink_a11y_system">Gofynion ddylwythiaeth Android</string>
+    <string name="brink_a11y_system_help">Addaswch faint testun, chwyddhad, darllenwyr sgrin a gosodiadau eraill.</string>
+    <string name="brink_a11y_time">%1$s o %2$s</string>
+</resources>

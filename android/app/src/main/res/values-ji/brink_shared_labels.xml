@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">נייַ עפּיזאָד אַלערץ</string>
+    <string name="brink_p15_au_alerts">נייַ עפּיזאָד אַלערץ</string>
+    <string name="brink_p15_au_links_title">עפּיזאָד־גרענעצן און לינקען</string>
+    <string name="brink_p15_au_bedtime_not_now">נישט איצט</string>
+    <string name="brink_p15_au_folder_restore">אומקערן</string>
+    <string name="brink_p15_ex_walk_1_title">ברוכים הבאים צו Brink</string>
+    <string name="brink_p15_ex_walk_3_title">קאפיטלען</string>
+    <string name="brink_p15_ex_walk_next">ווײַטער</string>
+    <string name="brink_p15_ex_walk_done">אָנהייב צוגעהערט</string>
+    <string name="brink_p15_ex_walk_skip">איבערשפּרינגען</string>
+    <string name="brink_p15_ex_walk_page">בלאַט %1$d פֿון %2$d</string>
+    <string name="brink_p15_ex_tap_details">עפּיזאָד פרטים</string>
+    <string name="brink_p15_ex_tap_play">שפּיל</string>
+    <string name="brink_p15_ex_tap_download">אראפקאפיע</string>
+    <string name="brink_p15_ex_compact">קאָמפּאַקטע עפּיזאָד־קאַרטלעך</string>
+    <string name="brink_p15_ex_preview">פאָרויסיקע ווייַזונג</string>
+    <string name="brink_p15_ex_whats_new_unread">ניו</string>
+    <string name="brink_p15_ex_topic_home">היים</string>
+    <string name="brink_p15_ex_topic_up_next">הער־ריי</string>
+    <string name="brink_p15_ex_topic_library">ביבליאָטעק</string>
+    <string name="brink_p15_ex_topic_search">זוכן</string>
+    <string name="brink_p15_ex_search_settings">סעטטינגס</string>
+    <string name="brink_p15_un_expanded">אויפֿגעעפֿנט</string>
+    <string name="brink_p15_un_collapsed">צונויפֿגעלייגט</string>
+    <string name="brink_p15_un_like">באַליבט</string>
+    <string name="brink_settings_reminders">צוגעהערט רימיינדערז</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Vel avritsbrot</string>
+    <string name="brink_use_passage">Brúka val</string>
+    <string name="brink_passage_missing">Einki tíðarfest upprit nærhendis hesum bókamerkinum. Opna sendingaruppskriftina ella skriva tilboðið manuelt.</string>
+    <string name="brink_metered_paused">Avspæling steðgað á mátaðum dátum</string>
+    <string name="brink_play_linked_clip">Spæl brot · %1$s–%2$s</string>
+</resources>

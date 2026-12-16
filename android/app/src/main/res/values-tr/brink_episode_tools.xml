@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Transkript pasajını seçin</string>
+    <string name="brink_use_passage">Seçimi kullan</string>
+    <string name="brink_passage_missing">Bu yer işaretinin yakınında zamanlı transkript yok. Bölüm metnini açın veya teklifi manuel olarak girin.</string>
+    <string name="brink_metered_paused">Ölçülen verilerde oynatma duraklatıldı</string>
+    <string name="brink_play_linked_clip">Klibi oynat · %1$s–%2$s</string>
+</resources>

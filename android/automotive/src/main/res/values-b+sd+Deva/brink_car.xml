@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">गूगल लाइब्रेरी सिंक बंद आहे</string>
+    <string name="brink_car_sync_description">गूगल लाइब्रेरी सिंक</string>
+    <string name="brink_car_opml_link">OPML · HTTPS</string>
+    <string name="brink_car_section_sync">गूगल लाइब्रेरी सिंक</string>
+    <string name="brink_car_library_load_failed">तवहां जी लाइब्रेरी लोड न थी सकी । तवहां जा बचियल पल रखे विया आहिनि</string>
+    <string name="brink_car_search_no_results">न कोई मैच · %1$s</string>
+    <string name="brink_car_search_prompt">पॉडकास्टु खोजो</string>
+    <string name="brink_car_refresh_episodes">ताज़ा कर्यो</string>
+    <string name="brink_car_library_empty">न कोई फॉलो कयो शो</string>
+    <string name="brink_car_speed">प्लेबैक जी रफ़्तार</string>
+    <string name="brink_car_trim_silence_detail">खामोशी खे टराई</string>
+    <string name="brink_car_volume_boost">आवाज़ में इज़ाफ़ा</string>
+    <string name="brink_car_volume_boost_detail">शांत आवाज़नि खे सुणु में आसान बणाई</string>
+    <string name="brink_car_show_played">कार में अदा कयल एपिसोड</string>
+    <string name="brink_car_show_played_detail">कार में अदा कयल एपिसोड</string>
+    <string name="brink_car_metered_downloads">मोबाइल डाटा ते डाउनलोड कर्यो</string>
+    <string name="brink_car_metered_downloads_detail">बंद · Wi-Fi सिर्फ़</string>
+    <string name="brink_car_downloads_note">डाउनलोड</string>
+    <string name="brink_car_notices">ओपन सोर्स लाइसैंस</string>
+    <string name="brink_car_library_notices">%1$s · ओपन सोर्स लाइसैंस</string>
+    <string name="brink_car_document_load_failed">हीउ लाइसेंस दस्तावेज़ लोड न थी सघियो।</string>
+    <string name="brink_car_about_version">Brink · %1$s</string>
+    <string name="brink_car_about_guest">मेहमान तौर जारी रहियो · गूगल लाइब्रेरी सिंक</string>
+    <string name="brink_car_open_source_licences">ओपन सोर्स लाइसैंस</string>
+</resources>

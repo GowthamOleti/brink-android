@@ -1,24 +1,22 @@
 <resources>
     <string name="brink_apple_sign_in">Appleでサインイン</string>
     <string name="brink_apple_access_title">iPhoneのBrink+</string>
-    <string name="brink_apple_access_reason">iPhoneでBrinkを使っていましたか？Appleでサインインすると、Brink+を引き継ぎ、ライブラリを移行できます。</string>
-    <string name="brink_apple_access_detail">iPhoneでBrinkにサインインするときと同じApple Accountを使用してください。</string>
+    <string name="brink_apple_access_reason">iPhoneでBrinkを使っていましたか？Appleでログインすると、Brink+を引き継ぎ、ライブラリを移行できます。</string>
+    <string name="brink_apple_access_detail">iPhoneでBrinkにログインするときと同じApple Accountを使用してください。</string>
     <string name="brink_apple_access_active">Brink+を復元しました</string>
     <string name="brink_apple_access_no_purchase">このApple AccountのBrink+購入が見つかりません。iPhoneでこのアカウントにサインインした状態でBrinkを開き、アカウント設定の「購入を復元」をタップしてから、ここでもう一度確認してください。</string>
-    <string name="brink_apple_access_check">Brink+の利用状況を確認</string>
     <string name="brink_apple_access_checking">Brink+を確認中…</string>
-    <string name="brink_apple_access_sign_out">BrinkでApple Accountからサインアウト</string>
-    <string name="brink_apple_sign_in_waiting">ブラウザでAppleでのサインインを完了してから、Brinkに戻ってください。</string>
-    <string name="brink_apple_sign_in_retry">Appleでのサインインを完了できませんでした。もう一度お試しください。</string>
-    <string name="brink_apple_sign_in_unavailable">現在、Appleでのサインインを利用できません。もう一度お試しください。</string>
-    <string name="brink_apple_sign_in_expired">Brinkのセッションの有効期限が切れました。Appleで再度サインインしてください。</string>
+    <string name="brink_apple_access_sign_out">BrinkでAppleからログアウト</string>
+    <string name="brink_apple_sign_in_waiting">ブラウザでAppleでのログインを完了してから、Brinkに戻ってください。</string>
+    <string name="brink_apple_sign_in_retry">Appleでのログインが完了しませんでした。もう一度お試しください。</string>
+    <string name="brink_apple_sign_in_unavailable">現在、Appleでログインできません。もう一度お試しください。</string>
+    <string name="brink_apple_sign_in_expired">Brinkのログインの有効期限が切れました。Appleでもう一度ログインしてください。</string>
     <string name="brink_apple_access_unavailable">購入を確認できませんでした。インターネットに接続してから再度お試しください。</string>
     <string name="brink_iphone_backup_reading">iPhoneのバックアップを読み込み中…</string>
-    <string name="brink_iphone_backup_import">iPhoneのバックアップを読み込む</string>
-    <string name="brink_iphone_backup_detail">iPhoneのBrinkから書き出した.brinkbackupファイルを選択してください。</string>
-    <string name="brink_iphone_backup_confirm">このiPhoneのライブラリを読み込みますか？</string>
-    <string name="brink_iphone_backup_summary">バックアップの内容：番組%1$d件、エピソード%2$d件、プレイリスト%3$d件、ブックマーク%4$d件。読み込んだ項目は現在のライブラリに追加されます。音声ファイルは再ダウンロードできます。</string>
-    <string name="brink_apple_signed_in">Appleでサインイン済み</string>
-    <string name="brink_apple_checking_sign_in">Appleでのサインインを確認中…</string>
-    <string name="brink_apple_check_sign_in">Appleでのサインインを確認</string>
+    <string name="brink_iphone_backup_import">iPhoneのバックアップをインポート</string>
+    <string name="brink_iphone_backup_confirm">このiPhoneのライブラリをインポートしますか？</string>
+    <string name="brink_iphone_backup_summary">"番組  %1$d   ·   エピソード  %2$d\nプレイリスト  %3$d   ·   ブックマーク  %4$d\n\nインポートした項目は現在のライブラリに追加されます。音声ファイルは再ダウンロードできます。"</string>
+    <string name="brink_apple_signed_in">Appleでログイン済み</string>
+    <string name="brink_apple_checking_sign_in">Appleでのログインを確認中…</string>
+    <string name="brink_apple_check_sign_in">Appleでのログインを確認</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Następna premiera</string>
+    <string name="brink_inbox_release_time_unconfirmed">Dziś · godzina niepotwierdzona</string>
+    <string name="brink_inbox_release_today_around">Oczekiwane około %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Zwykle do %1$s</string>
+</resources>

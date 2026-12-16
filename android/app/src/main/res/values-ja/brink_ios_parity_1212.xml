@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">「再生キューを常にシャッフル」がオンです。次のエピソードはランダムに選ばれます。</string>
+    <string name="brink_p12_after_up_next_list">再生キュー終了後：開始したリストの続きを再生</string>
+    <string name="brink_p12_after_up_next_show">再生キュー終了後：可能な場合はこの番組から自動再生</string>
+    <string name="brink_p12_after_up_next_stops">再生キュー終了後：再生を停止</string>
+    <string name="brink_p12_up_next_settings">再生キューの設定</string>
+    <string name="brink_p12_shuffle_order_once">順番を1回シャッフル</string>
+    <string name="brink_p12_auto_added">自動追加</string>
+    <string name="brink_p12_manually_queued">手動で追加</string>
+    <string name="brink_p12_not_downloaded">未ダウンロード</string>
+    <string name="brink_p12_playlist_save_limit">1つのプレイリストに保存できるエピソードは最大1,000件です。</string>
+    <string name="brink_p12_unliked">お気に入りから削除しました</string>
+    <string name="brink_p12_manage_playlists">プレイリストを管理</string>
+    <string name="brink_p12_manage_playlists_hint">プレイリストをタップするとこのエピソードを追加します。チェック済みのプレイリストをタップすると削除します。</string>
+    <string name="brink_p12_removed_from_playlist">%1$sから削除しました</string>
+    <string name="brink_p12_playlist_no_changes">変更は保存されませんでした。エピソードが利用可能か、プレイリストに空きがあるかを確認してください。</string>
+    <string name="brink_p12_playlist_play_title">このプレイリストをどのように再生しますか？</string>
+    <string name="brink_p12_playlist_play_body">「次に再生」と「最後に再生」は、まだないエピソードだけを追加し、現在のキューはそのまま残します。置き換えると今すぐ再生が始まり、%1$sが削除されます。以前のキューは再生キューの履歴に保存されます。</string>
+    <string name="brink_p12_replace_and_play">再生キューを置き換えて再生</string>
+    <string name="brink_p12_playlist_type">プレイリストの種類</string>
+    <string name="brink_p12_playlist_type_manual">手動</string>
+    <string name="brink_p12_playlist_type_smart">スマート</string>
+    <string name="brink_p12_smart_rule_guide">ルールを選ぶと、条件に合うエピソードが自動的に追加されます。</string>
+    <string name="brink_p12_smart_footer">条件に合うエピソードが自動的に表示されます。</string>
+    <string name="brink_p12_manual_footer">各エピソードのメニューから自分でエピソードを選びます。</string>
+    <string name="brink_p12_create_smart_playlist">スマートプレイリストを作成</string>
+    <string name="brink_p12_filters_daily_limit">フィルターと1日の上限</string>
+    <string name="brink_p12_custom_filters_daily_limit">カスタムフィルターと1日の上限</string>
+    <string name="brink_p12_auto_add_front">新しいエピソードは再生キューの先頭に追加されます。</string>
+    <string name="brink_p12_auto_add_end">新しいエピソードは再生キューの末尾に追加されます。</string>
+    <string name="brink_p12_auto_add_starts_newest">オンにすると、配信中の最新エピソードから始めて、今後の新しいエピソードを追加します。</string>
+    <string name="brink_p12_episode_filters">エピソードのフィルター</string>
+    <string name="brink_p12_any_length">長さ指定なし</string>
+    <string name="brink_p12_unknown_length_passes">長さが不明なエピソードは長さのフィルターで除外されません。</string>
+    <string name="brink_p12_minimum_length">最小の長さ</string>
+    <string name="brink_p12_maximum_length">最大の長さ</string>
+    <string name="brink_p12_episode_title">エピソードのタイトル</string>
+    <string name="brink_p12_title_includes">タイトルに含む</string>
+    <string name="brink_p12_title_excludes">タイトルに含まない</string>
+    <string name="brink_p12_any_of_these_words">次のいずれかの語</string>
+    <string name="brink_p12_none_of_these_words">次のいずれの語も含まない</string>
+    <string name="brink_p12_daily_queue_limit">1日のキュー上限</string>
+    <string name="brink_p12_daily_limit_footer">このデバイスでこの番組から自動追加された数をカウントします。エピソードを再生または削除しても枠は空きません。毎日午前0時にリセットされます。</string>
+    <string name="brink_p12_filters_future_only">変更は今後配信されるエピソードに適用されます。すでにスキップしたエピソードは再度追加されません。</string>
+    <string name="brink_p12_reset_filters">フィルターをリセット</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d分</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">1日%d件</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">自動ダウンロード済み</string>
+    <string name="brink_p12_download_settings">ダウンロードの設定</string>
+    <string name="brink_p12_library_search_catalog">同じ語でポッドキャストのカタログを検索します。</string>
+    <string name="brink_p12_search_all_podcasts">すべてのポッドキャストを検索</string>
+    <string name="brink_p12_search_your_library">ライブラリを検索</string>
+    <string name="brink_p12_following_status">フォロー中。%1$s</string>
+    <string name="brink_p12_alerts_on">新しいエピソードの通知はオンです。</string>
+    <string name="brink_p12_alerts_off">新しいエピソードの通知はオフです。</string>
+    <string name="brink_p12_alerts_allow">新しいエピソードの通知を受け取るには、通知を許可してください。</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">スリープタイマーを%d分に設定しました</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">スリープタイマーを%dエピソードの終了時に設定しました</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">スリープタイマーを%dチャプターの終了時に設定しました</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">スリープタイマーを%d分延長しました</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">スリープタイマーをオフにしました</string>
+    <string name="brink_p12_now_playing_label">再生中：%1$s（%2$s）</string>
+    <string name="brink_p12_open_full_player">フルプレーヤーを開く</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d件中%1$d番目に移動しました</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTubeから</string>
+    <string name="brink_podcast_settings_queue_limit">再生キューの最大エピソード数</string>
+    <string name="brink_podcast_settings_archive_help">「非アクティブをアーカイブ」は、エピソードが最後に再生、ダウンロード、またはスキャンされてからの時間で判断します。「最新を保持」は、その数を超える古いエピソードをアーカイブしますが、現在のエピソード、再生キュー、ブックマークは保持します。</string>
+    <string name="brink_p12_sleep_set_this_episode">スリープタイマーをこのエピソードの終了時に設定しました</string>
+    <string name="brink_p12_sleep_set_this_chapter">スリープタイマーをこのチャプターの終了時に設定しました</string>
+</resources>

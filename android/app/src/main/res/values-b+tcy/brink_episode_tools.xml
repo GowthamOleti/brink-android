@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">ಟ್ರಾನ್ಸ್ಕ್ರಿಪ್ಟ್ ಪಾಸೇಜ್ ನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_use_passage">ಆಯ್ಕೆನ್ ಬಳಕೆ ಮಲ್ಪುಲೆ</string>
+    <string name="brink_passage_missing">ಈ ಬುಕ್ಮಾರ್ಕ್ ದ ಎದುರುಡು ಟೈಮ್ಡ್ ಟ್ರಾನ್ಸ್ಕ್ರಿಪ್ಟ್ ಇಜ್ಜಿ. ಎಪಿಸೋಡ್ ಟ್ರಾನ್ಸ್ಕ್ರಿಪ್ಟ್ ನ್ ತೆರೆಲೆ ಅತ್ತ್ಂಡ ಉಲ್ಲೇಖೊನು ಕೈಟ್ ನಮೂದಿಸಲೆ.</string>
+    <string name="brink_metered_paused">ಮೀಟರ್ ಮಲ್ತಿನ ಡೇಟಾಡ್ ಪ್ಲೇಬ್ಯಾಕ್ ನ್ ಸ್ಥಗಿತ ಮಲ್ತೆರ್</string>
+    <string name="brink_play_linked_clip">ಕ್ಲಿಪ್ ಪ್ಲೇ ಮಲ್ಪುಲೆ · %1$s–%2$s</string>
+</resources>

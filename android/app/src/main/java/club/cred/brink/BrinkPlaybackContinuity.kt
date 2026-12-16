@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.app.DownloadManager
 import android.content.Context
 import android.media.AudioFocusRequest
@@ -16,39 +18,48 @@ import androidx.media3.extractor.mp3.Mp3Extractor
 import org.json.JSONArray
 import kotlin.random.Random
 
-/** Pocket Casts intelligent resumption: rewind more after longer pauses, never before zero. */
+/** Rewind on Resume (iPhone three bands, see [BrinkResumeRewind]): rewind more after longer pauses, never before zero. */
 internal object BrinkIntelligentResumption {
-    fun rewindMs(pausedForMs: Long): Long = when {
-        pausedForMs > 24 * 60 * 60_000L -> 30_000
-        pausedForMs > 60 * 60_000L -> 15_000
-        pausedForMs > 5 * 60_000L -> 10_000
-        else -> 0
-    }
+    fun rewindMs(pausedForMs: Long, settings: BrinkPlaybackSettings = BrinkPlaybackSettings()): Long =
+        BrinkResumeRewind.rewindMs(pausedForMs, settings)
     /** Applies only while playback still sits where it was paused; a seek after the pause opts out. */
     fun resumePosition(
         record: BrinkPauseRecord?, currentId: String?, positionMs: Long, nowMs: Long, soughtSincePause: Boolean = false,
+        settings: BrinkPlaybackSettings = BrinkPlaybackSettings(),
     ): Long {
         if (soughtSincePause || record == null || currentId == null || record.episodeId != currentId) return positionMs
         if (kotlin.math.abs(record.positionMs - positionMs) > 1_500 || nowMs < record.pausedAtMs) return positionMs
-        return (positionMs - rewindMs(nowMs - record.pausedAtMs)).coerceAtLeast(0)
+        return (positionMs - rewindMs(nowMs - record.pausedAtMs, settings)).coerceAtLeast(0)
     }
 }
 
 internal data class BrinkPauseRecord(val episodeId: String, val positionMs: Long, val pausedAtMs: Long)
 
-/** Device-local pause marker. It survives process death so a next-day resume still rewinds. */
+/** Device-local pause marker. Kept in its own tiny family so pause/play never rewrites brink-native. */
 internal object BrinkPauseRecordStore {
+    const val FAMILY = "brink-pause"
     private const val ID = "lastPauseId"; private const val POSITION = "lastPausePosition"; private const val AT = "lastPauseAt"
     fun read(context: Context): BrinkPauseRecord? {
-        val prefs = BrinkStorage.preferences(context, "brink-native")
-        val id = prefs.getString(ID, null)?.takeIf { it.isNotBlank() && it.length <= 4096 } ?: return null
-        return BrinkPauseRecord(id, prefs.getLong(POSITION, 0).coerceAtLeast(0), prefs.getLong(AT, 0))
+        val prefs = BrinkStorage.preferences(context, FAMILY)
+        val id = prefs.getString(ID, null)?.takeIf { it.isNotBlank() && it.length <= 4096 }
+        if (id != null) return BrinkPauseRecord(id, prefs.getLong(POSITION, 0).coerceAtLeast(0), prefs.getLong(AT, 0))
+        // Seamless one-time fallback for devices upgrading from when the marker lived in brink-native.
+        val legacy = BrinkStorage.preferences(context, "brink-native")
+        val legacyId = legacy.getString(ID, null)?.takeIf { it.isNotBlank() && it.length <= 4096 } ?: return null
+        return BrinkPauseRecord(legacyId, legacy.getLong(POSITION, 0).coerceAtLeast(0), legacy.getLong(AT, 0))
     }
     fun write(context: Context, record: BrinkPauseRecord) {
-        BrinkStorage.preferences(context, "brink-native").edit().putString(ID, record.episodeId)
-            .putLong(POSITION, record.positionMs).putLong(AT, record.pausedAtMs).commit()
+        BrinkStorage.preferences(context, FAMILY).commitChanges { putString(ID, record.episodeId)
+            .putLong(POSITION, record.positionMs).putLong(AT, record.pausedAtMs) }
     }
-    fun clear(context: Context) { BrinkStorage.preferences(context, "brink-native").edit().remove(ID).remove(POSITION).remove(AT).commit() }
+    fun clear(context: Context) {
+        val prefs = BrinkStorage.preferences(context, FAMILY)
+        if (prefs.contains(ID) || prefs.contains(POSITION) || prefs.contains(AT)) {
+            prefs.commitChanges { remove(ID).remove(POSITION).remove(AT) }
+        }
+        val legacy = BrinkStorage.preferences(context, "brink-native")
+        if (legacy.contains(ID)) legacy.commitChanges { remove(ID).remove(POSITION).remove(AT) }
+    }
 }
 
 /** MP3 index seeking is slower to open a seek but lands exactly on VBR files; read on the loader thread. */
@@ -113,7 +124,7 @@ internal object BrinkAutoPlaySourceStore {
     private const val KEY = "autoPlaySource"
     fun read(context: Context): BrinkAutoPlaySource = BrinkAutoPlaySource.decode(BrinkStorage.preferences(context, "brink-native").getString(KEY, null))
     fun write(context: Context, source: BrinkAutoPlaySource) {
-        BrinkStorage.preferences(context, "brink-native").edit().putString(KEY, source.encode()).commit()
+        BrinkStorage.preferences(context, "brink-native").commitChanges { putString(KEY, source.encode()) }
     }
 }
 
@@ -189,7 +200,7 @@ internal class BrinkAutoPlaySelector(context: Context) {
                 // restarted from the top of the list.
                 val ctx = BrinkSmartPlaylistContext(native.getStringSet("followed", emptySet()).orEmpty(), collections.folders,
                     completed - setOfNotNull(currentId), progress.resumes.filterValues { it.positionMs > 0 }.keys - setOfNotNull(currentId), downloadRows.keys,
-                    liked, System.currentTimeMillis(), archived)
+                    liked, System.currentTimeMillis(), archived, BrinkPlaylistGenres.fromCatalog(app))
                 val all = sequence {
                     var offset = 0
                     do {
@@ -304,19 +315,24 @@ class BrinkWholeEpisodeCacheWorker(context: Context, parameters: androidx.work.W
         val app = applicationContext
         if (BrinkDownloads(app).lookup(id)?.status == DownloadManager.STATUS_SUCCESSFUL) return@withContext Result.success()
         val cap = BrinkAudioCachePolicy.budget(BrinkDeviceProfile.from(app).constrained) * 3 / 4
-        val source = BrinkAudioCache.factory(app, BrinkRedirectMemoDataSource.Factory(app, androidx.media3.datasource.DefaultDataSource.Factory(app))).createDataSource()
-        val spec = androidx.media3.datasource.DataSpec.Builder().setUri(Uri.parse(url)).setKey(id).build()
+        val source = BrinkAudioCache.writerDataSource(app, BrinkRedirectMemoDataSource.Factory(app, androidx.media3.datasource.DefaultDataSource.Factory(app)))
+            ?: return@withContext Result.success()
+        val spec = androidx.media3.datasource.DataSpec.Builder().setUri(url.toUri()).setKey(id).setLength(cap).build()
+        val writer = androidx.media3.datasource.cache.CacheWriter(
+            source,
+            spec,
+            ByteArray(64 * 1024),
+            androidx.media3.datasource.cache.CacheWriter.ProgressListener { _, bytesCached, _ ->
+                if (isStopped || bytesCached >= cap) throw java.io.InterruptedIOException("Whole-episode cache budget reached")
+            },
+        )
         try {
-            source.open(spec)
-            val buffer = ByteArray(64 * 1024)
-            var total = 0L
-            while (!isStopped && total < cap) {
-                val read = source.read(buffer, 0, buffer.size)
-                if (read == C.RESULT_END_OF_INPUT) break
-                total += read
-            }
+            writer.cache()
             Result.success()
-        } catch (_: java.io.IOException) { Result.failure() }
-        finally { runCatching { source.close() } }
+        } catch (_: java.io.InterruptedIOException) {
+            Result.success()
+        } catch (_: java.io.IOException) {
+            Result.failure()
+        }
     }
 }

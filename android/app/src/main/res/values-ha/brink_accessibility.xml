@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Sauƙin amfani</string>
+    <string name="brink_a11y_high_contrast">Ƙara bambanci</string>
+    <string name="brink_a11y_high_contrast_help">Sanya rubutu da iyakoki karara. Yi amfani da mafi girman bambanci don kwafi.</string>
+    <string name="brink_a11y_bold_text">Rubutu mai kauri</string>
+    <string name="brink_a11y_bold_text_help">Yi amfani da manyan haruffa don kanun labarai, lakabi da rubutu.</string>
+    <string name="brink_a11y_manual_transcript">Gungura rubutun da hannu</string>
+    <string name="brink_a11y_manual_transcript_help">Zaɓi “Bi sake kunnawa” domin a sake gungurawa ta atomatik.</string>
+    <string name="brink_a11y_extended_undo">Ƙarin lokaci don warwarewa</string>
+    <string name="brink_a11y_extended_undo_help">A nuna “Soke” na aƙalla daƙiƙoƙi 30.</string>
+    <string name="brink_a11y_system">Android · Sauƙin amfani · Saituna</string>
+    <string name="brink_a11y_system_help">Daidaita girman rubutu, haɓakawa, masu karanta allo da sauran saitunan.</string>
+    <string name="brink_a11y_time">%1$s cikin %2$s</string>
+</resources>

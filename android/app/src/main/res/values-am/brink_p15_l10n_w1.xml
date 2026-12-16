@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">ጅምር</string>
+    <string name="brink_p15_open_brink_to">Brink የሚከፈትበት ገጽ</string>
+    <string name="brink_p15_open_brink_to_help">Brink ሲከፈት መጀመሪያ የሚያዩትን ገጽ ይምረጡ።</string>
+    <string name="brink_p15_page_inbox">የገቢ መልእክት ሳጥን</string>
+    <string name="brink_p15_page_library">ቤተ መፃህፍት</string>
+    <string name="brink_p15_page_search">ፈልግ</string>
+    <string name="brink_p15_inbox_search">አዲስ ክፍሎችን ይፈልጉ</string>
+    <string name="brink_p15_inbox_no_matches">ምንም የሚዛመድ የለም</string>
+    <string name="brink_p15_inbox_no_matches_body">ሌላ ርዕስ፣ ትዕይንት ወይም ከክፍል መግለጫ የተወሰደ ሐረግ ይሞክሩ።</string>
+    <string name="brink_p15_inbox_caught_up">ሁሉንም ጨርሰዋል</string>
+    <string name="brink_p15_inbox_caught_up_body">ወደ ወረፋ የሚያክሏቸው፣ የሚጨርሷቸው ወይም ወደ ማህደር የሚያስገቧቸው ክፍሎች ከየገቢ መልእክት ሳጥን ይወጣሉ። በቀጣይ፣ በየማዳመጥ ታሪክ ወይም በማህደር ውስጥ ይመልከቱ።</string>
+    <string name="brink_p15_inbox_check_new">አዲስ ክፍሎችን ፈትሽ</string>
+    <string name="brink_p15_inbox_heading_tip">ክፍሎቹን ለመሰብሰብ ወይም ለመዘርጋት ርዕስን መታ ያድርጉ።</string>
+    <string name="brink_p15_pill_show_first">ወደ ፊት አንቀሳቅስ</string>
+    <string name="brink_p15_pill_open_here">የገቢ መልእክት ሳጥንን በዚህ ማጣሪያ ጀምር</string>
+    <string name="brink_p15_pill_hide">ማጣሪያን ደብቅ</string>
+    <string name="brink_p15_group_collapsed">ተሰብስቧል</string>
+    <string name="brink_p15_group_expanded">ተዘርግቷል</string>
+    <string name="brink_p15_group_by_genre">በዘውግ</string>
+    <string name="brink_p15_group_other">ሌላ</string>
+    <string name="brink_p15_episodes_per_show">ክፍሎች በእያንዳንዱ ትዕይንት</string>
+    <string name="brink_p15_home_layout">የመነሻ አቀማመጥ</string>
+    <string name="brink_p15_home_standard">መደበኛ</string>
+    <string name="brink_p15_home_simple">ቀላል</string>
+    <string name="brink_p15_home_standard_help">በካሮሰሉ እና በመረጧቸው የመነሻ ክፍሎች ይጀምሩ።</string>
+    <string name="brink_p15_home_simple_help">በማዳመጥ ቀጥል እና በየገቢ መልእክት ሳጥንዎ ይጀምሩ።</string>
+    <string name="brink_p15_home_simple_inbox_help">በቀጥታ ወደ የገቢ መልእክት ሳጥንዎ ይክፈቱ።</string>
+    <string name="brink_p15_expected_card">የሚጠበቁ ልቀቶች</string>
+    <string name="brink_p15_expected_card_help">ዛሬ የሚጠበቁትን ትዕይንቶች የሚያሳየው ካርድ። ሙሉው መርሐ ግብር በየገቢ መልእክት ሳጥን ምናሌ ውስጥ ይቀራል።</string>
+    <string name="brink_p15_carousel_source">በካሮሰሉ ውስጥ የሚታየው</string>
+    <string name="brink_p15_carousel_cards">ካርዶች</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ካርድ</item>
+        <item quantity="other">%d ካርዶች</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">አዲስ ክፍሎች</string>
+    <string name="brink_p15_carousel_starred">ኮከብ ካደረጉባቸው ትዕይንቶች</string>
+    <string name="brink_p15_carousel_new_help">ከሚከተሏቸው ትዕይንቶች ሁሉም አዲስ ነገር።</string>
+    <string name="brink_p15_carousel_up_next_help">ወደ ወረፋ ያከሏቸው ክፍሎች፣ በመጫወቻ ቅደም ተከተል።</string>
+    <string name="brink_p15_carousel_starred_help">በብዛት ከሚያዳምጧቸው ትዕይንቶች አዲስ ክፍሎች።</string>
+    <string name="brink_p15_carousel_empty_new">አሁን ምንም አዲስ ነገር የለም</string>
+    <string name="brink_p15_carousel_empty_new_body">ትዕይንትን ይከተሉ፣ አዲስ ክፍሎቹም ለመጫወት ዝግጁ ሆነው እዚህ ይታያሉ።</string>
+    <string name="brink_p15_carousel_empty_up_next">እስካሁን በወረፋ ውስጥ ምንም የለም</string>
+    <string name="brink_p15_carousel_empty_up_next_body">ክፍልን ወደ ወረፋዎ ያክሉ፣ እዚህም ይሰለፋል።</string>
+    <string name="brink_p15_carousel_empty_starred">እስካሁን ተወዳጆች የሉም</string>
+    <string name="brink_p15_carousel_empty_starred_body">ትዕይንትን ለተወሰነ ጊዜ ያዳምጡ፣ አዲስ ክፍሎቹም ይህን ካሮሰል ይመራሉ።</string>
+    <string name="brink_p15_carousel_show_new">አዲስ ክፍሎችን አሳይ</string>
+    <string name="brink_p15_auto_added_up_next">በራስ-ሰር ወደ ቀጣይ ታክሏል</string>
+    <string name="brink_p15_releases_stale">ልቀቶቹ ጊዜ ያለፈባቸው ሊሆኑ ይችላሉ</string>
+    <string name="brink_p15_releases_stale_body">ለመጨረሻ ጊዜ የተዘመነው %1$s።</string>
+    <string name="brink_p15_swipe_left_edge">ሙሉ ወደ ግራ ማንሸራተት</string>
+    <string name="brink_p15_show_limits">የትዕይንት ገደቦች</string>
+    <string name="brink_p15_show_limits_help">ለትዕይንት በቀን የራሱን የክፍሎች ብዛት ይስጡት።</string>
+    <string name="brink_p15_search_followed_shows">የሚከተሏቸውን ትዕይንቶች ይፈልጉ</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ትዕይንት የራሱ ገደብ አለው</item>
+        <item quantity="other">%d ትዕይንቶች የራሳቸው ገደብ አላቸው</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">ሙሉ ማንሸራተት የውጨኛውን እርምጃ ያከናውናል። ወደ ቀኝ ማንሸራተት ክፍሉን ወደ ወረፋ ያክላል፤ ወደ ግራ ማንሸራተት ወደ ማህደር ያስገባዋል ወይም እንደተጫወተ ምልክት ያደርግበታል።</string>
+    <string name="brink_p15_your_schedule">የእርስዎ መርሐ ግብር</string>
+    <string name="brink_p15_good_morning">እንደምን አደሩ</string>
+    <string name="brink_p15_good_afternoon">እንደምን ዋሉ</string>
+    <string name="brink_p15_good_evening">እንደምን አመሹ</string>
+    <string name="brink_p15_tomorrow">ነገ</string>
+    <string name="brink_p15_next_hour">በሚቀጥለው ሰዓት</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">በሚቀጥለው %d ሰዓት</item>
+        <item quantity="other">በሚቀጥሉት %d ሰዓታት</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">ዛሬ የሚለቀቅ %1$d ክፍል አለዎት — %2$d አስቀድሞ ወጥቷል፣ %3$d ደግሞ %4$s ውስጥ ይጠበቃል።</item>
+        <item quantity="other">ዛሬ የሚለቀቁ %1$d ክፍሎች አሉዎት — %2$d አስቀድመው ወጥተዋል፣ %3$d ደግሞ %4$s ውስጥ ይጠበቃሉ።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">ዛሬ የሚለቀቅ %1$d ክፍል አለዎት — %2$d አስቀድሞ ወጥቷል፣ %3$d ደግሞ አሁንም ይጠበቃል።</item>
+        <item quantity="other">ዛሬ የሚለቀቁ %1$d ክፍሎች አሉዎት — %2$d አስቀድመው ወጥተዋል፣ %3$d ደግሞ አሁንም ይጠበቃሉ።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">ዛሬ የሚጠበቅ %1$d ክፍል አለዎት — እስካሁን አልወጣም፣ %2$s ውስጥ ይጠበቃል።</item>
+        <item quantity="other">ዛሬ የሚጠበቁ %1$d ክፍሎች አሉዎት — እስካሁን አንዳቸውም አልወጡም፣ ሁሉም %2$s ውስጥ ይጠበቃሉ።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">ዛሬ የሚጠበቅ %1$d ክፍል አለዎት — እስካሁን አልወጣም።</item>
+        <item quantity="other">ዛሬ የሚጠበቁ %1$d ክፍሎች አሉዎት — እስካሁን አንዳቸውም አልወጡም።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">ዛሬ የሚጠበቀው %1$d ክፍልዎ አስቀድሞ ወጥቷል።</item>
+        <item quantity="other">ዛሬ የሚጠበቁት ሁሉም %1$d ክፍሎች አስቀድመው ወጥተዋል።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">ነገ በ%2$s አካባቢ የሚጠበቅ %1$d ክፍል አለዎት።</item>
+        <item quantity="other">ነገ ከ%2$s አካባቢ ጀምሮ የሚጠበቁ %1$d ክፍሎች አሉዎት።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">ነገ የሚጠበቅ %1$d ክፍል አለዎት።</item>
+        <item quantity="other">ነገ የሚጠበቁ %1$d ክፍሎች አሉዎት።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">በ%2$s፣ በ%3$s አካባቢ የሚጠበቅ %1$d ክፍል አለዎት።</item>
+        <item quantity="other">በ%2$s፣ ከ%3$s አካባቢ ጀምሮ የሚጠበቁ %1$d ክፍሎች አሉዎት።</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">በ%2$s የሚጠበቅ %1$d ክፍል አለዎት።</item>
+        <item quantity="other">በ%2$s የሚጠበቁ %1$d ክፍሎች አሉዎት።</item>
+    </plurals>
+    <string name="brink_p15_now">አሁን · %1$s</string>
+    <string name="brink_p15_delayed">ዘግይቷል</string>
+    <string name="brink_p15_new_daily">በየቀኑ አዲስ ክፍሎች</string>
+    <string name="brink_p15_usually_drops">ብዙውን ጊዜ በ%1$s ይለቀቃል</string>
+    <string name="brink_p15_surprise_drop">ያልተጠበቀ ልቀት</string>
+    <string name="brink_p15_back_after">ከ%1$s በኋላ ተመልሷል</string>
+    <string name="brink_p15_span_pair">%1$s እና %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d ቀን</item>
+        <item quantity="other">%d ቀናት</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ወር</item>
+        <item quantity="other">%d ወራት</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d ዓመት</item>
+        <item quantity="other">%d ዓመታት</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">ምንም አይጠበቅም</string>
+    <string name="brink_p15_nothing_expected_on">ከሚከተሏቸው ትዕይንቶች ውስጥ በ%1$s የሚለቀቅ የለም።</string>
+    <string name="brink_p15_cadence_daily">በየቀኑ</string>
+    <string name="brink_p15_cadence_every">በየ%1$s</string>
+    <string name="brink_p15_cadence_weekly">በየሳምንቱ</string>
+    <string name="brink_p15_cadence_biweekly">በየሁለት ሳምንቱ</string>
+    <string name="brink_p15_cadence_monthly">በየወሩ</string>
+    <string name="brink_p15_cadence_occasional">አልፎ አልፎ</string>
+    <string name="brink_p15_mark_as_played">እንደተጫወተ ምልክት አድርግ</string>
+    <string name="brink_p15_mark_at_the_end">መጨረሻ ላይ</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d ደቂቃ ቀርቷል</item>
+        <item quantity="other">%d ደቂቃ ቀርቷል</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d ደቂቃ ሲቀር እንደተጠናቀቀ ይቆጠር፣ በዚህም የመዝጊያ ክፍሎች ሳይጠናቀቅ እንዲቀር አያደርጉትም። ባለበት ማቆም በጭራሽ አይቆጠርም። ከ10 ደቂቃ በታች ከሆነ 90%% መጫወቱ ይቆጠራል።</item>
+        <item quantity="other">%d ደቂቃዎች ሲቀሩ እንደተጠናቀቀ ይቆጠር፣ በዚህም የመዝጊያ ክፍሎች ሳይጠናቀቅ እንዲቀር አያደርጉትም። ባለበት ማቆም በጭራሽ አይቆጠርም። ከ10 ደቂቃ በታች ከሆነ 90%% መጫወቱ ይቆጠራል።</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">በመጨረሻው ቅጽበት ብቻ ይጠናቀቅ።</string>
+    <string name="brink_p15_rewind_on_resume">ሲቀጥል ወደኋላ መልስ</string>
+    <string name="brink_p15_rewind_on_resume_help">ርቀው ከቆዩ በኋላ ትንሽ ድምፅ እንደገና ያጫውቱ፣ በዚህም ዐውዱን መልሰው ያገኛሉ።</string>
+    <string name="brink_p15_rewind_amounts_footer">እንደገና የሚጫወተው መጠን ለምን ያህል ጊዜ ባለበት እንዳቆሙት ይወሰናል።</string>
+    <string name="brink_p15_rewind_right_away">ወዲያውኑ</string>
+    <string name="brink_p15_rewind_after_30_minutes">ከ30 ደቂቃ በኋላ</string>
+    <string name="brink_p15_rewind_more_than_a_day">ከ24 ሰዓታት በላይ</string>
+    <string name="brink_p15_rewind_none">ምንም</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d ሰከንድ</item>
+        <item quantity="other">%d ሰከንዶች</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d ደቂቃ</item>
+        <item quantity="other">%d ደቂቃዎች</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">በBrink ውስጥ አዲስ ክፍል ሲጀምሩ ሙሉውን ማጫወቻ አሳይ።</string>
+    <string name="brink_p15_bookmarks">ዕልባቶች</string>
+    <string name="brink_p15_one_tap_bookmark">በአንድ መታ ማድረግ ዕልባት</string>
+    <string name="brink_p15_one_tap_bookmark_help">በማጫወቻው ውስጥ ዕልባትን መታ ሲያደርጉ ዕልባትን ወዲያውኑ ያስቀምጡ። ማስታወሻ ለማከል አዝራሩን ነክተው ይያዙት።</string>
+    <string name="brink_p15_bookmark_chime">የዕልባት ድምፅ</string>
+    <string name="brink_p15_bookmark_chime_help">ዕልባት በተቀመጠ ቁጥር አጭር ድምፅ አጫውት።</string>
+    <string name="brink_p15_bookmark_saved">ዕልባት ተቀምጧል</string>
+    <string name="brink_p15_bookmark_with_note">ከማስታወሻ ጋር ዕልባት አክል</string>
+    <string name="brink_p15_download_upcoming">መጪ ክፍሎችን አውርድ</string>
+    <string name="brink_p15_no_upcoming_downloads">መውረድ የሚያስፈልጋቸው መጪ ክፍሎች የሉም።</string>
+    <string name="brink_p15_mark_up_next_played">ቀጣይን እንደተጫወተ ምልክት አድርግ</string>
+    <string name="brink_p15_mark_up_next_played_title">ቀጣይ እንደተጫወተ ምልክት ይደረግበት?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">በመጠባበቅ ላይ ያለ %d ክፍል እንደተጫወተ ምልክት ይደረግበታል እና ከቀጣይ ይወጣል። ቅደም ተከተሉን ከቀጣይ ታሪክ መመለስ ይችላሉ።</item>
+        <item quantity="other">በመጠባበቅ ላይ ያሉ %d ክፍሎች እንደተጫወቱ ምልክት ይደረግባቸዋል እና ከቀጣይ ይወጣሉ። ቅደም ተከተሉን ከቀጣይ ታሪክ መመለስ ይችላሉ።</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ሁሉንም እንደተጫወቱ ምልክት አድርግ</string>
+    <string name="brink_p15_queue_at_speed">%1$s · በ%2$s</string>
+    <string name="brink_p15_history_search">ክፍሎችን እና ትዕይንቶችን ይፈልጉ</string>
+    <string name="brink_p15_history_all">ሁሉም</string>
+    <string name="brink_p15_history_in_progress">በሂደት ላይ</string>
+    <string name="brink_p15_history_played">የተጫወቱ</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">ደርድር</string>
+    <string name="brink_p15_history_sort_recent">የቅርብ ጊዜው መጀመሪያ</string>
+    <string name="brink_p15_history_sort_oldest">አሮጌው መጀመሪያ</string>
+    <string name="brink_p15_history_sort_show">የትዕይንት ስም</string>
+    <string name="brink_p15_history_sort_length">የክፍል ርዝመት</string>
+    <string name="brink_p15_history_this_week">በዚህ ሳምንት ቀደም ብሎ</string>
+    <string name="brink_p15_history_this_month">በዚህ ወር</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% ተደምጧል</string>
+    <string name="brink_p15_history_none_in_progress">በሂደት ላይ ያሉ ክፍሎች የሉም</string>
+    <string name="brink_p15_history_none_played">የተጫወቱ ክፍሎች የሉም</string>
+    <string name="brink_p15_history_show_all">ሁሉንም አሳይ</string>
+    <string name="brink_p15_history_remove_selected">ከታሪክ አስወግድ</string>
+    <string name="brink_p15_history_remove_detail">የተቀመጡ ቦታዎች፣ የተጫወተ ምልክቶች እና የማዳመጥ ስታቲስቲክስ ይቆያሉ።</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ክፍል ከታሪክ ይወገድ?</item>
+        <item quantity="other">%d ክፍሎች ከታሪክ ይወገዱ?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ክፍል አስወግድ</item>
+        <item quantity="other">%d ክፍሎችን አስወግድ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">የቅርብ ጊዜ እንቅስቃሴ</string>
+    <string name="brink_p15_stats_share">ስታቲስቲክስ አጋራ</string>
+    <string name="brink_p15_privacy_permissions">በAndroid ቅንብሮች ውስጥ የBrink ፈቃዶች</string>
+    <string name="brink_p15_privacy_permissions_detail">ማሳወቂያዎች፣ ማከማቻ እና ሌሎች መዳረሻዎች</string>
+    <string name="brink_p15_privacy_how_title">Brink ውሂብን እንዴት እንደሚይዝ</string>
+    <string name="brink_p15_privacy_no_tracking">በመተግበሪያዎች መካከል ክትትል የለም</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink በሌሎች ኩባንያዎች መተግበሪያዎች ወይም ድር ጣቢያዎች ላይ አይከታተልዎትም።</string>
+</resources>

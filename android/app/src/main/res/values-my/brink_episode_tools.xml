@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">စာသားမှတ်တမ်းကို ရွေးပါ။</string>
+    <string name="brink_use_passage">ရွေးချယ်မှုကို အသုံးပြုပါ။</string>
+    <string name="brink_passage_missing">ဤစာညှပ်အနီးတွင် အချိန်သတ်မှတ်ထားသော စာသားမရှိပါ။ ဇာတ်လမ်းတွဲမှတ်တမ်းကိုဖွင့်ပါ သို့မဟုတ် ကိုးကားချက်ကို ကိုယ်တိုင်ရိုက်ထည့်ပါ။</string>
+    <string name="brink_metered_paused">မီတာဒေတာတွင် ပြန်ဖွင့်ခြင်းကို ခေတ္တရပ်ထားသည်။</string>
+    <string name="brink_play_linked_clip">ကလစ် ဖွင့်ပါ · %1$s–%2$s</string>
+</resources>

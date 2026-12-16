@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">«Përziej gjithmonë Në vazhdim» është aktiv. Episodi tjetër zgjidhet rastësisht.</string>
+    <string name="brink_p12_after_up_next_list">Pas Në vazhdim: vazhdon lista që nise</string>
+    <string name="brink_p12_after_up_next_show">Pas Në vazhdim: luhet automatikisht nga ky program, nëse ka</string>
+    <string name="brink_p12_after_up_next_stops">Pas Në vazhdim: luajtja ndalon</string>
+    <string name="brink_p12_up_next_settings">Cilësimet e Në vazhdim</string>
+    <string name="brink_p12_shuffle_order_once">Përziej radhën një herë</string>
+    <string name="brink_p12_auto_added">Shtuar automatikisht</string>
+    <string name="brink_p12_manually_queued">Shtuar në radhë me dorë</string>
+    <string name="brink_p12_not_downloaded">Pa shkarkuar</string>
+    <string name="brink_p12_playlist_save_limit">Ruaj deri në 1.000 episode në një listë luajtjeje.</string>
+    <string name="brink_p12_unliked">Pëlqimi u hoq</string>
+    <string name="brink_p12_manage_playlists">Menaxho listat e luajtjes</string>
+    <string name="brink_p12_manage_playlists_hint">Prek një listë luajtjeje për të shtuar këtë episod. Prek një listë të shënuar për ta hequr.</string>
+    <string name="brink_p12_removed_from_playlist">U hoq nga %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nuk u ruajt asnjë ndryshim. Kontrollo që episodi të jetë i disponueshëm dhe lista të ketë vend.</string>
+    <string name="brink_p12_playlist_play_title">Si të luhet kjo listë luajtjeje?</string>
+    <string name="brink_p12_playlist_play_body">«Luaj si të radhës» dhe «Luaj si të fundit» shtojnë vetëm episodet që mungojnë dhe e mbajnë radhën aktuale. Zëvendësimi e nis luajtjen tani dhe heq %1$s. Radha jote e mëparshme ruhet te historiku i Në vazhdim.</string>
+    <string name="brink_p12_replace_and_play">Zëvendëso Në vazhdim dhe luaj</string>
+    <string name="brink_p12_playlist_type">Lloji i listës së luajtjes</string>
+    <string name="brink_p12_playlist_type_manual">Manuale</string>
+    <string name="brink_p12_playlist_type_smart">Inteligjente</string>
+    <string name="brink_p12_smart_rule_guide">Zgjidh një rregull për të shtuar automatikisht episodet që përputhen.</string>
+    <string name="brink_p12_smart_footer">Episodet që përputhen shfaqen automatikisht.</string>
+    <string name="brink_p12_manual_footer">Zgjidhi vetë episodet nga menyja e çdo episodi.</string>
+    <string name="brink_p12_create_smart_playlist">Krijo listë luajtjeje inteligjente</string>
+    <string name="brink_p12_filters_daily_limit">Filtrat dhe kufiri ditor</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtra të personalizuar dhe kufiri ditor</string>
+    <string name="brink_p12_auto_add_front">Episodet e reja shkojnë në fillim të Në vazhdim.</string>
+    <string name="brink_p12_auto_add_end">Episodet e reja shkojnë në fund të Në vazhdim.</string>
+    <string name="brink_p12_auto_add_starts_newest">Kur e aktivizon, nis me episodin më të ri të disponueshëm, pastaj shton publikimet e ardhshme.</string>
+    <string name="brink_p12_episode_filters">Filtrat e episodeve</string>
+    <string name="brink_p12_any_length">Çdo kohëzgjatje</string>
+    <string name="brink_p12_unknown_length_passes">Episodet me kohëzgjatje të panjohur i kalojnë filtrat e kohëzgjatjes.</string>
+    <string name="brink_p12_minimum_length">Kohëzgjatja minimale</string>
+    <string name="brink_p12_maximum_length">Kohëzgjatja maksimale</string>
+    <string name="brink_p12_episode_title">Titulli i episodit</string>
+    <string name="brink_p12_title_includes">Titulli përmban</string>
+    <string name="brink_p12_title_excludes">Titulli nuk përmban</string>
+    <string name="brink_p12_any_of_these_words">Cilado nga këto fjalë</string>
+    <string name="brink_p12_none_of_these_words">Asnjë nga këto fjalë</string>
+    <string name="brink_p12_daily_queue_limit">Kufiri ditor i radhës</string>
+    <string name="brink_p12_daily_limit_footer">Numëron shtimet automatike nga ky program në këtë pajisje. Luajtja ose heqja e një episodi nuk liron vend. Rivendoset në mesnatë.</string>
+    <string name="brink_p12_filters_future_only">Ndryshimet vlejnë për publikimet e ardhshme. Episodet e kapërcyera tashmë nuk do të shtohen sërish.</string>
+    <string name="brink_p12_reset_filters">Rivendos filtrat</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">%d në ditë</item>
+        <item quantity="other">%d në ditë</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Shkarkuar automatikisht</string>
+    <string name="brink_p12_download_settings">Cilësimet e shkarkimit</string>
+    <string name="brink_p12_library_search_catalog">Kërko në katalogun e podkasteve me të njëjtat fjalë.</string>
+    <string name="brink_p12_search_all_podcasts">Kërko në të gjitha podkastet</string>
+    <string name="brink_p12_search_your_library">Kërko në bibliotekën tënde</string>
+    <string name="brink_p12_following_status">Po e ndjek. %1$s</string>
+    <string name="brink_p12_alerts_on">Njoftimet për episode të reja janë aktive.</string>
+    <string name="brink_p12_alerts_off">Njoftimet për episode të reja janë joaktive.</string>
+    <string name="brink_p12_alerts_allow">Lejo njoftimet për të marrë njoftime për episode të reja.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Kohëmatësi i gjumit u caktua për %d minutë</item>
+        <item quantity="other">Kohëmatësi i gjumit u caktua për %d minuta</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Kohëmatësi i gjumit u caktua për fundin e këtij episodi</item>
+        <item quantity="other">Kohëmatësi i gjumit u caktua për fundin e %d episodeve</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Kohëmatësi i gjumit u caktua për fundin e këtij kapitulli</item>
+        <item quantity="other">Kohëmatësi i gjumit u caktua për fundin e %d kapitujve</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Kohëmatësi i gjumit u zgjat me %d minutë</item>
+        <item quantity="other">Kohëmatësi i gjumit u zgjat me %d minuta</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Kohëmatësi i gjumit joaktiv</string>
+    <string name="brink_p12_now_playing_label">Po luhet: %1$s, nga %2$s</string>
+    <string name="brink_p12_open_full_player">hap luajtësin e plotë</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">U zhvendos në pozicionin %1$d nga %2$d</item>
+        <item quantity="other">U zhvendos në pozicionin %1$d nga %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">nga YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maksimumi i episodeve te Në vazhdim</string>
+    <string name="brink_podcast_settings_archive_help">«Arkivo joaktivët» numëron kohën që nga luajtja, shkarkimi ose skanimi i fundit i një episodi. «Mbaj më të rejat» arkivon episodet më të vjetra përtej atij numri, duke mbajtur episodin aktual, Në vazhdim dhe faqeshënuesit.</string>
+    <string name="brink_p12_sleep_set_this_episode">Kohëmatësi i gjumit u caktua për fundin e këtij episodi</string>
+    <string name="brink_p12_sleep_set_this_chapter">Kohëmatësi i gjumit u caktua për fundin e këtij kapitulli</string>
+</resources>

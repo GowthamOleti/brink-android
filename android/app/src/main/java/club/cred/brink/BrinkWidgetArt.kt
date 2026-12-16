@@ -1,5 +1,9 @@
 package club.cred.brink
 
+import androidx.core.graphics.scale
+
+import androidx.core.graphics.createBitmap
+
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -61,7 +65,7 @@ internal object BrinkWidgetArt {
         if (shapedFor?.get() === source) shaped?.let { return it }
         val size = minOf(source.width, source.height)
         if (size <= 0) return null
-        val out = runCatching { Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888) }.getOrNull() ?: return null
+        val out = runCatching { createBitmap(size, size) }.getOrNull() ?: return null
         val shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
             // Centre-crop non-square covers.
             setLocalMatrix(android.graphics.Matrix().apply {
@@ -88,7 +92,7 @@ internal object BrinkWidgetArt {
     }
 
     private fun sample(source: Bitmap, night: Boolean): BrinkWidgetPalette? {
-        val small = Bitmap.createScaledBitmap(source, SAMPLE, SAMPLE, true)
+        val small = source.scale(SAMPLE, SAMPLE, true)
         val pixels = IntArray(SAMPLE * SAMPLE)
         small.getPixels(pixels, 0, SAMPLE, 0, 0, SAMPLE, SAMPLE)
         if (small !== source) small.recycle()

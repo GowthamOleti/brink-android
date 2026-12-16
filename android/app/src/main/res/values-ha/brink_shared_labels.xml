@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Sabbin faɗakarwa</string>
+    <string name="brink_p15_au_alerts">Sabbin faɗakarwa</string>
+    <string name="brink_p15_au_links_title">Iyakokin shirye-shirye da hanyoyin haɗi</string>
+    <string name="brink_p15_au_bedtime_not_now">Ba yanzu</string>
+    <string name="brink_p15_au_folder_restore">Maida</string>
+    <string name="brink_p15_ex_walk_1_title">Barka da zuwa Brink</string>
+    <string name="brink_p15_ex_walk_3_title">Babi</string>
+    <string name="brink_p15_ex_walk_next">Na gaba</string>
+    <string name="brink_p15_ex_walk_done">Fara sauraro</string>
+    <string name="brink_p15_ex_walk_skip">Tsallake</string>
+    <string name="brink_p15_ex_walk_page">Shafi %1$d cikin %2$d</string>
+    <string name="brink_p15_ex_tap_details">Cikakken bayani</string>
+    <string name="brink_p15_ex_tap_play">Kunna</string>
+    <string name="brink_p15_ex_tap_download">Zazzagewa</string>
+    <string name="brink_p15_ex_compact">Ƙananan katunan shiri</string>
+    <string name="brink_p15_ex_preview">Dubawa</string>
+    <string name="brink_p15_ex_whats_new_unread">Sabo</string>
+    <string name="brink_p15_ex_topic_home">Gida</string>
+    <string name="brink_p15_ex_topic_up_next">Jerin Na Gaba</string>
+    <string name="brink_p15_ex_topic_library">Laburare</string>
+    <string name="brink_p15_ex_topic_search">Bincika</string>
+    <string name="brink_p15_ex_search_settings">Saituna</string>
+    <string name="brink_p15_un_expanded">An buɗe</string>
+    <string name="brink_p15_un_collapsed">An naɗe</string>
+    <string name="brink_p15_un_like">So</string>
+    <string name="brink_settings_reminders">Tunatarwa na sauraro</string>
+</resources>

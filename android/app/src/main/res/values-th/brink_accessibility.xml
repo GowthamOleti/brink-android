@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">การเข้าถึง</string>
+    <string name="brink_a11y_high_contrast">เพิ่มความคมชัด</string>
+    <string name="brink_a11y_high_contrast_help">ทำให้ข้อความและเส้นขอบชัดเจนยิ่งขึ้น ใช้คอนทราสต์สูงสุดสำหรับการถอดเสียง</string>
+    <string name="brink_a11y_bold_text">ตัวหนา</string>
+    <string name="brink_a11y_bold_text_help">ใช้ตัวอักษรที่หนาขึ้นสำหรับส่วนหัว ป้ายกำกับ และข้อความ</string>
+    <string name="brink_a11y_manual_transcript">เลื่อนการถอดเสียงด้วยตนเอง</string>
+    <string name="brink_a11y_manual_transcript_help">รักษาตำแหน่งขณะฟัง เลือกติดตามการเล่นเพื่อเลื่อนอัตโนมัติอีกครั้ง</string>
+    <string name="brink_a11y_extended_undo">มีเวลามากขึ้นในการเลิกทำ</string>
+    <string name="brink_a11y_extended_undo_help">รักษาการยกเลิกพร้อมใช้งานอย่างน้อย 30 วินาที</string>
+    <string name="brink_a11y_system">การตั้งค่าการเข้าถึงของ Android</string>
+    <string name="brink_a11y_system_help">ปรับขนาดข้อความ การขยาย โปรแกรมอ่านหน้าจอ และการตั้งค่าอื่นๆ</string>
+    <string name="brink_a11y_time">%1$s จาก %2$s</string>
+</resources>

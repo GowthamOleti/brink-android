@@ -81,6 +81,8 @@ private fun onboardingTopicCornerShape(index: Int): RoundedPolygon = TopicCorner
 internal fun OnboardingTopics(
     model: BrinkViewModel,
     topics: List<String>,
+    language: BrinkOnboardingLanguage,
+    choices: List<BrinkOnboardingTopic>,
     decorative: Boolean,
     onToggle: (String) -> Unit,
     onContinue: () -> Unit,
@@ -111,9 +113,12 @@ internal fun OnboardingTopics(
                     OnboardingHeading(stringResource(R.string.brink_onboarding_topics), stringResource(R.string.brink_onboarding_topics_detail),
                         Modifier.padding(bottom = BrinkSpacing.space50))
                 }
-                itemsIndexed(BrinkOnboardingPolicy.topics, key = { _, topic -> topic.name }) { index, topic ->
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    BrinkLanguageSettings(enabled = true)
+                }
+                itemsIndexed(choices, key = { _, topic -> "${language.code}:${topic.name}" }) { index, topic ->
                     val covers by produceState(emptyList<Show>(), topic, decorative) {
-                        if (decorative) value = permits.withPermit { model.onboardingTopicShows(topic).take(3) }
+                        if (decorative) value = permits.withPermit { model.onboardingTopicShows(topic, language, preview = true) }
                     }
                     OnboardingTopicTile(topic, index, topic.name in topics, covers, decorative) { onToggle(topic.name) }
                 }
@@ -123,13 +128,9 @@ internal fun OnboardingTopics(
             .onSizeChanged { actionsHeight = it.height }
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
             OnboardingActions {
-                val remaining = (BrinkOnboardingPolicy.MinimumTopics - topics.size).coerceAtLeast(0)
                 val colors = MaterialTheme.colorScheme
                 OnboardingContinue(
-                    label = if (remaining != 0) pluralStringResource(R.plurals.brink_onboarding_pick_more, remaining, remaining)
-                        else stringResource(R.string.brink_ui_continue_31fbef),
-                    enabled = remaining == 0,
-                    // Opaque while waiting for picks: it floats over the tiles, which showed through the default.
+                    label = stringResource(if (topics.isEmpty()) R.string.brink_onboarding_import_skip else R.string.brink_ui_continue_31fbef),
                     colors = ButtonDefaults.buttonColors(
                         disabledContainerColor = colors.onSurface.copy(alpha = .12f).compositeOver(colors.surface),
                         disabledContentColor = colors.onSurface.copy(alpha = .38f).compositeOver(colors.surface),

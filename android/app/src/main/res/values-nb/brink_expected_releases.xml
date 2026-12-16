@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Neste utgivelse</string>
+    <string name="brink_inbox_release_time_unconfirmed">I dag · tidspunkt ikke bekreftet</string>
+    <string name="brink_inbox_release_today_around">Forventet rundt %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Vanligvis innen %1$s</string>
+</resources>

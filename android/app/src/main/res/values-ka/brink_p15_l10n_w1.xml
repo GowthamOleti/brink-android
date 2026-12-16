@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">გაშვება</string>
+    <string name="brink_p15_open_brink_to">Brink-ის საწყისი გვერდი</string>
+    <string name="brink_p15_open_brink_to_help">აირჩიეთ პირველი გვერდი, რომელსაც Brink-ის გახსნისას დაინახავთ.</string>
+    <string name="brink_p15_page_inbox">შემოსულები</string>
+    <string name="brink_p15_page_library">ბიბლიოთეკა</string>
+    <string name="brink_p15_page_search">ძიება</string>
+    <string name="brink_p15_inbox_search">ახალი ეპიზოდების ძიება</string>
+    <string name="brink_p15_inbox_no_matches">დამთხვევები არ არის</string>
+    <string name="brink_p15_inbox_no_matches_body">სცადეთ სხვა სათაური, გადაცემა ან ფრაზა ეპიზოდის აღწერიდან.</string>
+    <string name="brink_p15_inbox_caught_up">ყველაფერი მოსმენილია</string>
+    <string name="brink_p15_inbox_caught_up_body">ეპიზოდები, რომლებსაც რიგში ამატებთ, ასრულებთ ან აარქივებთ, ტოვებს „შემოსულებს“. ნახეთ „შემდეგი“, მოსმენის ისტორია ან არქივი.</string>
+    <string name="brink_p15_inbox_check_new">ახალი ეპიზოდების შემოწმება</string>
+    <string name="brink_p15_inbox_heading_tip">შეეხეთ სათაურს მისი ეპიზოდების ჩასაკეცად ან გასაშლელად.</string>
+    <string name="brink_p15_pill_show_first">პირველ ადგილზე გადატანა</string>
+    <string name="brink_p15_pill_open_here">„შემოსულების“ ნაგულისხმევ ფილტრად დაყენება</string>
+    <string name="brink_p15_pill_hide">ფილტრის დამალვა</string>
+    <string name="brink_p15_group_collapsed">ჩაკეცილი</string>
+    <string name="brink_p15_group_expanded">გაშლილი</string>
+    <string name="brink_p15_group_by_genre">ჟანრის მიხედვით</string>
+    <string name="brink_p15_group_other">სხვა</string>
+    <string name="brink_p15_episodes_per_show">ეპიზოდები თითო გადაცემაზე</string>
+    <string name="brink_p15_home_layout">მთავარი გვერდის განლაგება</string>
+    <string name="brink_p15_home_standard">სტანდარტული</string>
+    <string name="brink_p15_home_simple">მარტივი</string>
+    <string name="brink_p15_home_standard_help">დაიწყეთ კარუსელით და მთავარი გვერდის თქვენ მიერ არჩეული განყოფილებებით.</string>
+    <string name="brink_p15_home_simple_help">დაიწყეთ „მოსმენის გაგრძელებით“ და „შემოსულებით“.</string>
+    <string name="brink_p15_home_simple_inbox_help">პირდაპირ „შემოსულების“ გახსნა.</string>
+    <string name="brink_p15_expected_card">მოსალოდნელი გამოშვებები</string>
+    <string name="brink_p15_expected_card_help">ბარათი, რომელიც აჩვენებს, რომელი გადაცემებია მოსალოდნელი დღეს. სრული განრიგი რჩება „შემოსულების“ მენიუში.</string>
+    <string name="brink_p15_carousel_source">კარუსელში ჩვენება</string>
+    <string name="brink_p15_carousel_cards">ბარათები</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ბარათი</item>
+        <item quantity="other">%d ბარათი</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">ახალი ეპიზოდები</string>
+    <string name="brink_p15_carousel_starred">თქვენი ვარსკვლავით მონიშნული გადაცემებიდან</string>
+    <string name="brink_p15_carousel_new_help">ყველაფერი ახალი გადაცემებიდან, რომლებსაც მიჰყვებით.</string>
+    <string name="brink_p15_carousel_up_next_help">რიგში დამატებული ეპიზოდები, დაკვრის თანმიმდევრობით.</string>
+    <string name="brink_p15_carousel_starred_help">ახალი ეპიზოდები გადაცემებიდან, რომლებსაც ყველაზე ხშირად უსმენთ.</string>
+    <string name="brink_p15_carousel_empty_new">ახლა ახალი არაფერია</string>
+    <string name="brink_p15_carousel_empty_new_body">გამოიწერეთ გადაცემა და მისი ახალი ეპიზოდები აქ გამოჩნდება, დასაკრავად მზად.</string>
+    <string name="brink_p15_carousel_empty_up_next">რიგში ჯერ არაფერია</string>
+    <string name="brink_p15_carousel_empty_up_next_body">დაამატეთ ეპიზოდი რიგში და ის აქ ჩადგება.</string>
+    <string name="brink_p15_carousel_empty_starred">რჩეულები ჯერ არ არის</string>
+    <string name="brink_p15_carousel_empty_starred_body">მოუსმინეთ გადაცემას ცოტა ხანს და მისი ახალი ეპიზოდები ამ კარუსელს სათავეში ჩაუდგება.</string>
+    <string name="brink_p15_carousel_show_new">ახალი ეპიზოდების ჩვენება</string>
+    <string name="brink_p15_auto_added_up_next">ავტომატურად დაემატა „შემდეგს“</string>
+    <string name="brink_p15_releases_stale">გამოშვებები შეიძლება მოძველებული იყოს</string>
+    <string name="brink_p15_releases_stale_body">ბოლოს განახლდა: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">სრული გადაფურცვლა მარცხნივ</string>
+    <string name="brink_p15_show_limits">გადაცემების ლიმიტები</string>
+    <string name="brink_p15_show_limits_help">მიეცით გადაცემას დღეში ეპიზოდების საკუთარი რაოდენობა.</string>
+    <string name="brink_p15_search_followed_shows">გამოწერილი გადაცემების ძიება</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d გადაცემას აქვს საკუთარი ლიმიტი</item>
+        <item quantity="other">%d გადაცემას აქვს საკუთარი ლიმიტი</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">სრული გადაფურცვლა ასრულებს ყველაზე კიდურა მოქმედებას. მარჯვნივ გადაფურცვლა ეპიზოდს რიგში ამატებს; მარცხნივ გადაფურცვლა მას აარქივებს ან მოსმენილად მონიშნავს.</string>
+    <string name="brink_p15_your_schedule">თქვენი განრიგი</string>
+    <string name="brink_p15_good_morning">დილა მშვიდობისა</string>
+    <string name="brink_p15_good_afternoon">შუადღე მშვიდობისა</string>
+    <string name="brink_p15_good_evening">საღამო მშვიდობისა</string>
+    <string name="brink_p15_tomorrow">ხვალ</string>
+    <string name="brink_p15_next_hour">მომდევნო საათში</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">მომდევნო %d საათში</item>
+        <item quantity="other">მომდევნო %d საათში</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">დღეს გამოდის %1$d ეპიზოდი — %2$d უკვე გამოვიდა, %3$d კი მოსალოდნელია %4$s.</item>
+        <item quantity="other">დღეს გამოდის %1$d ეპიზოდი — %2$d უკვე გამოვიდა, %3$d კი მოსალოდნელია %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">დღეს გამოდის %1$d ეპიზოდი — %2$d უკვე გამოვიდა, %3$d კი ჯერ კიდევ მოსალოდნელია.</item>
+        <item quantity="other">დღეს გამოდის %1$d ეპიზოდი — %2$d უკვე გამოვიდა, %3$d კი ჯერ კიდევ მოსალოდნელია.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">დღეს მოსალოდნელია %1$d ეპიზოდი — ჯერ არ გამოსულა, მოსალოდნელია %2$s.</item>
+        <item quantity="other">დღეს მოსალოდნელია %1$d ეპიზოდი — ჯერ არცერთი არ გამოსულა, ყველა მოსალოდნელია %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">დღეს მოსალოდნელია %1$d ეპიზოდი — ჯერ არ გამოსულა.</item>
+        <item quantity="other">დღეს მოსალოდნელია %1$d ეპიზოდი — ჯერ არცერთი არ გამოსულა.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">დღეს მოსალოდნელი თქვენი %1$d ეპიზოდი უკვე გამოვიდა.</item>
+        <item quantity="other">დღეს მოსალოდნელი ყველა %1$d ეპიზოდი უკვე გამოვიდა.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">ხვალ მოსალოდნელია %1$d ეპიზოდი, დაახლოებით %2$s-ზე.</item>
+        <item quantity="other">ხვალ მოსალოდნელია %1$d ეპიზოდი, დაახლოებით %2$s-დან.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">ხვალ მოსალოდნელია %1$d ეპიზოდი.</item>
+        <item quantity="other">ხვალ მოსალოდნელია %1$d ეპიზოდი.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s: მოსალოდნელია %1$d ეპიზოდი, დაახლოებით %3$s-ზე.</item>
+        <item quantity="other">%2$s: მოსალოდნელია %1$d ეპიზოდი, დაახლოებით %3$s-დან.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s: მოსალოდნელია %1$d ეპიზოდი.</item>
+        <item quantity="other">%2$s: მოსალოდნელია %1$d ეპიზოდი.</item>
+    </plurals>
+    <string name="brink_p15_now">ახლა · %1$s</string>
+    <string name="brink_p15_delayed">აგვიანებს</string>
+    <string name="brink_p15_new_daily">ახალი ეპიზოდები ყოველდღე</string>
+    <string name="brink_p15_usually_drops">ჩვეულებრივ გამოდის: %1$s</string>
+    <string name="brink_p15_surprise_drop">მოულოდნელი გამოშვება</string>
+    <string name="brink_p15_back_after">დაბრუნდა %1$s შემდეგ</string>
+    <string name="brink_p15_span_pair">%1$s და %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d დღე</item>
+        <item quantity="other">%d დღე</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d თვე</item>
+        <item quantity="other">%d თვე</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d წელი</item>
+        <item quantity="other">%d წელი</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">არაფერია მოსალოდნელი</string>
+    <string name="brink_p15_nothing_expected_on">გამოწერილი გადაცემებიდან არცერთი ჩვეულებრივ არ გამოდის ამ დღეს: %1$s.</string>
+    <string name="brink_p15_cadence_daily">ყოველდღიური</string>
+    <string name="brink_p15_cadence_every">ყოველკვირეული: %1$s</string>
+    <string name="brink_p15_cadence_weekly">ყოველკვირეული</string>
+    <string name="brink_p15_cadence_biweekly">ორ კვირაში ერთხელ</string>
+    <string name="brink_p15_cadence_monthly">ყოველთვიური</string>
+    <string name="brink_p15_cadence_occasional">დროდადრო</string>
+    <string name="brink_p15_mark_as_played">მოსმენილად მონიშვნა</string>
+    <string name="brink_p15_mark_at_the_end">ბოლოს</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">დარჩა %d წთ</item>
+        <item quantity="other">დარჩა %d წთ</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">დასრულებულად ჩაითვლება, როცა %d წუთი დარჩება, რათა დასკვნითმა ნაწილებმა ის დაუმთავრებელი არ დატოვოს. პაუზა არასოდეს ითვლება. 10 წუთზე მოკლე ეპიზოდებისთვის ითვლება 90%%-ის მოსმენა.</item>
+        <item quantity="other">დასრულებულად ჩაითვლება, როცა %d წუთი დარჩება, რათა დასკვნითმა ნაწილებმა ის დაუმთავრებელი არ დატოვოს. პაუზა არასოდეს ითვლება. 10 წუთზე მოკლე ეპიზოდებისთვის ითვლება 90%%-ის მოსმენა.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">დასრულებულად ჩაითვლება მხოლოდ სულ ბოლოს.</string>
+    <string name="brink_p15_rewind_on_resume">უკან გადახვევა გაგრძელებისას</string>
+    <string name="brink_p15_rewind_on_resume_help">ხანგრძლივი შესვენების შემდეგ ცოტა აუდიოს ხელახლა დაკვრა, რათა კონტექსტი გაიხსენოთ.</string>
+    <string name="brink_p15_rewind_amounts_footer">ხელახლა დაკრული ნაწილის ხანგრძლივობა დამოკიდებულია იმაზე, რამდენ ხანს იყო პაუზა.</string>
+    <string name="brink_p15_rewind_right_away">მაშინვე</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 წუთის შემდეგ</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 საათზე მეტი</string>
+    <string name="brink_p15_rewind_none">არცერთი</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d წამი</item>
+        <item quantity="other">%d წამი</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d წუთი</item>
+        <item quantity="other">%d წუთი</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">სრული პლეერის ჩვენება, როცა Brink-ში ახალ ეპიზოდს იწყებთ.</string>
+    <string name="brink_p15_bookmarks">სანიშნეები</string>
+    <string name="brink_p15_one_tap_bookmark">სანიშნე ერთი შეხებით</string>
+    <string name="brink_p15_one_tap_bookmark_help">სანიშნე მაშინვე შეინახება, როცა პლეერში სანიშნეს ღილაკს შეეხებით. შენიშვნის დასამატებლად ხანგრძლივად შეეხეთ ღილაკს.</string>
+    <string name="brink_p15_bookmark_chime">სანიშნის ხმოვანი სიგნალი</string>
+    <string name="brink_p15_bookmark_chime_help">მოკლე ხმის დაკვრა ყოველი სანიშნის შენახვისას.</string>
+    <string name="brink_p15_bookmark_saved">სანიშნე შენახულია</string>
+    <string name="brink_p15_bookmark_with_note">სანიშნის დამატება შენიშვნით</string>
+    <string name="brink_p15_download_upcoming">მომავალი ეპიზოდების ჩამოტვირთვა</string>
+    <string name="brink_p15_no_upcoming_downloads">ჩამოსატვირთი მომავალი ეპიზოდები არ არის.</string>
+    <string name="brink_p15_mark_up_next_played">„შემდეგის“ მოსმენილად მონიშვნა</string>
+    <string name="brink_p15_mark_up_next_played_title">მოინიშნოს „შემდეგი“ მოსმენილად?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">მოლოდინში მყოფი %d ეპიზოდი მოინიშნება მოსმენილად და დატოვებს „შემდეგს“. თანმიმდევრობის აღდგენა შეგიძლიათ „შემდეგის“ ისტორიიდან.</item>
+        <item quantity="other">მოლოდინში მყოფი %d ეპიზოდი მოინიშნება მოსმენილად და დატოვებს „შემდეგს“. თანმიმდევრობის აღდგენა შეგიძლიათ „შემდეგის“ ისტორიიდან.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">ყველას მოსმენილად მონიშვნა</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s სიჩქარით</string>
+    <string name="brink_p15_history_search">ეპიზოდებისა და გადაცემების ძიება</string>
+    <string name="brink_p15_history_all">ყველა</string>
+    <string name="brink_p15_history_in_progress">მიმდინარე</string>
+    <string name="brink_p15_history_played">მოსმენილი</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">დალაგება</string>
+    <string name="brink_p15_history_sort_recent">ჯერ უახლესი</string>
+    <string name="brink_p15_history_sort_oldest">ჯერ უძველესი</string>
+    <string name="brink_p15_history_sort_show">გადაცემის სახელი</string>
+    <string name="brink_p15_history_sort_length">ეპიზოდის ხანგრძლივობა</string>
+    <string name="brink_p15_history_this_week">ამ კვირის დასაწყისში</string>
+    <string name="brink_p15_history_this_month">ამ თვეში</string>
+    <string name="brink_p15_history_percent_listened">მოსმენილია %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">მიმდინარე ეპიზოდები არ არის</string>
+    <string name="brink_p15_history_none_played">მოსმენილი ეპიზოდები არ არის</string>
+    <string name="brink_p15_history_show_all">ყველას ჩვენება</string>
+    <string name="brink_p15_history_remove_selected">ისტორიიდან წაშლა</string>
+    <string name="brink_p15_history_remove_detail">შენახული პოზიციები, მოსმენის ნიშნები და მოსმენის სტატისტიკა დარჩება.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">წაიშალოს %d ეპიზოდი ისტორიიდან?</item>
+        <item quantity="other">წაიშალოს %d ეპიზოდი ისტორიიდან?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ეპიზოდის წაშლა</item>
+        <item quantity="other">%d ეპიზოდის წაშლა</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">ბოლო აქტივობა</string>
+    <string name="brink_p15_stats_share">სტატისტიკის გაზიარება</string>
+    <string name="brink_p15_privacy_permissions">Brink-ის ნებართვები Android-ის პარამეტრებში</string>
+    <string name="brink_p15_privacy_permissions_detail">შეტყობინებები, მეხსიერება და სხვა წვდომა</string>
+    <string name="brink_p15_privacy_how_title">როგორ ამუშავებს Brink მონაცემებს</string>
+    <string name="brink_p15_privacy_no_tracking">აპებს შორის თვალთვალის გარეშე</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink არ გითვალთვალებთ სხვა კომპანიების აპებსა თუ ვებსაიტებზე.</string>
+</resources>

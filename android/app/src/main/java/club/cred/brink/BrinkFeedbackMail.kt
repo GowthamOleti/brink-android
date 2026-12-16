@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.net.toUri
+
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -66,7 +68,7 @@ internal object BrinkFeedbackMail {
         val subject = subject(device)
         val body = body(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong(), BuildConfig.BUILD_TYPE, device,
             Build.VERSION.RELEASE.orEmpty(), Build.VERSION.SDK_INT, Locale.getDefault().toLanguageTag())
-        val mailto = Uri.parse("mailto:$ADDRESS?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}")
+        val mailto = "mailto:$ADDRESS?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}".toUri()
         if (attachment == null) {
             return Intent(Intent.ACTION_SENDTO, mailto)
                 .putExtra(Intent.EXTRA_EMAIL, arrayOf(ADDRESS))
@@ -76,10 +78,10 @@ internal object BrinkFeedbackMail {
         }
         val uri = FileProvider.getUriForFile(context, context.packageName + ".shares", attachment)
         val mailApps = context.packageManager.queryIntentActivities(
-            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), 0
+            Intent(Intent.ACTION_SENDTO, "mailto:".toUri()), 0
         ).mapNotNull { it.activityInfo?.packageName }.distinct()
         val preferredMail = context.packageManager.resolveActivity(
-            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY
+            Intent(Intent.ACTION_SENDTO, "mailto:".toUri()), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY
         )?.activityInfo?.packageName?.takeIf { it in mailApps } ?: mailApps.firstOrNull()
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"

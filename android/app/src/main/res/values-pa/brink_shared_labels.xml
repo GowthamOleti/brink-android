@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">ਨਵੇਂ ਐਪੀਸੋਡ ਚੇਤਾਵਨੀਆਂ</string>
+    <string name="brink_p15_au_alerts">ਨਵੇਂ ਐਪੀਸੋਡ ਚੇਤਾਵਨੀਆਂ</string>
+    <string name="brink_p15_au_links_title">ਐਪੀਸੋਡ ਸੀਮਾਵਾਂ ਅਤੇ ਲਿੰਕ</string>
+    <string name="brink_p15_au_bedtime_not_now">ਹਾਲੇ ਨਹੀਂ</string>
+    <string name="brink_p15_au_folder_restore">ਰੀਸਟੋਰ ਕਰੋ</string>
+    <string name="brink_p15_ex_walk_1_title">Brink ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ</string>
+    <string name="brink_p15_ex_walk_3_title">ਅਧਿਆਏ</string>
+    <string name="brink_p15_ex_walk_next">ਅੱਗੇ</string>
+    <string name="brink_p15_ex_walk_done">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="brink_p15_ex_walk_skip">ਛੱਡੋ</string>
+    <string name="brink_p15_ex_walk_page">%2$d ਵਿੱਚੋਂ ਪੰਨਾ %1$d</string>
+    <string name="brink_p15_ex_tap_details">ਐਪੀਸੋਡ ਵੇਰਵੇ</string>
+    <string name="brink_p15_ex_tap_play">ਚਲਾਓ</string>
+    <string name="brink_p15_ex_tap_download">ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="brink_p15_ex_compact">ਸੰਖੇਪ ਐਪੀਸੋਡ ਕਾਰਡ</string>
+    <string name="brink_p15_ex_preview">ਝਲਕ</string>
+    <string name="brink_p15_ex_whats_new_unread">ਨਵਾਂ</string>
+    <string name="brink_p15_ex_topic_home">ਹੋਮ</string>
+    <string name="brink_p15_ex_topic_up_next">ਅੱਗੇ</string>
+    <string name="brink_p15_ex_topic_library">ਲਾਇਬ੍ਰੇਰੀ</string>
+    <string name="brink_p15_ex_topic_search">ਖੋਜ</string>
+    <string name="brink_p15_ex_search_settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="brink_p15_un_expanded">ਖੁੱਲ੍ਹਿਆ ਹੋਇਆ</string>
+    <string name="brink_p15_un_collapsed">ਸਮੇਟਿਆ ਹੋਇਆ</string>
+    <string name="brink_p15_un_like">ਪਸੰਦ ਕਰੋ</string>
+    <string name="brink_settings_reminders">ਸੁਣਨ ਦੇ ਰੀਮਾਈਂਡਰ</string>
+</resources>

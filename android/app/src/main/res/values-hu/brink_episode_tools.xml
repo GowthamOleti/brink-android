@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Válassza ki az átírási részt</string>
+    <string name="brink_use_passage">Használja a kijelölést</string>
+    <string name="brink_passage_missing">Nincs időzített átirat a könyvjelző közelében. Nyissa meg az epizód átiratát, vagy írja be kézzel az idézetet.</string>
+    <string name="brink_metered_paused">A mért adatok lejátszása szünetel</string>
+    <string name="brink_play_linked_clip">Klip lejátszása · %1$s–%2$s</string>
+</resources>

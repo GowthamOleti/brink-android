@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">Nýggjar sendingar áminningar</string>
+    <string name="brink_p15_au_alerts">Nýggjar sendingar áminningar</string>
+    <string name="brink_p15_au_links_title">Mørk fyri tættir og leinki</string>
+    <string name="brink_p15_au_bedtime_not_now">ikki nú</string>
+    <string name="brink_p15_au_folder_restore">Umvæla</string>
+    <string name="brink_p15_ex_walk_1_title">Vælkomin til Brink</string>
+    <string name="brink_p15_ex_walk_3_title">2. kapitlar.</string>
+    <string name="brink_p15_ex_walk_next">Næsta</string>
+    <string name="brink_p15_ex_walk_done">Byrja at lurta</string>
+    <string name="brink_p15_ex_walk_skip">Leyp um</string>
+    <string name="brink_p15_ex_walk_page">Síða %1$d av %2$d</string>
+    <string name="brink_p15_ex_tap_details">Smálutir um sendingina</string>
+    <string name="brink_p15_ex_tap_play">Spæla</string>
+    <string name="brink_p15_ex_tap_download">Niðurtøka</string>
+    <string name="brink_p15_ex_compact">Smá táttakort</string>
+    <string name="brink_p15_ex_preview">Forskoðan</string>
+    <string name="brink_p15_ex_whats_new_unread">Nýgjgur</string>
+    <string name="brink_p15_ex_topic_home">Heima</string>
+    <string name="brink_p15_ex_topic_up_next">Bíðirøð</string>
+    <string name="brink_p15_ex_topic_library">Bókasavn</string>
+    <string name="brink_p15_ex_topic_search">Leita</string>
+    <string name="brink_p15_ex_search_settings">Innstillingar</string>
+    <string name="brink_p15_un_expanded">Víst</string>
+    <string name="brink_p15_un_collapsed">Fjalt</string>
+    <string name="brink_p15_un_like">Dáma</string>
+    <string name="brink_settings_reminders">Lurta á áminningar</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Ishga tushish</string>
+    <string name="brink_p15_open_brink_to">Brink ochiladigan sahifa</string>
+    <string name="brink_p15_open_brink_to_help">Brink ochilganda birinchi koʻradigan sahifani tanlang.</string>
+    <string name="brink_p15_page_inbox">Kiruvchi quti</string>
+    <string name="brink_p15_page_library">Kutubxona</string>
+    <string name="brink_p15_page_search">Qidiruv</string>
+    <string name="brink_p15_inbox_search">Yangi epizodlardan qidirish</string>
+    <string name="brink_p15_inbox_no_matches">Mos kelmadi</string>
+    <string name="brink_p15_inbox_no_matches_body">Boshqa nom, podkast yoki epizod tavsifidagi iborani sinab koʻring.</string>
+    <string name="brink_p15_inbox_caught_up">Hammasini koʻrdingiz</string>
+    <string name="brink_p15_inbox_caught_up_body">Navbatga qoʻshgan, tugatgan yoki arxivlagan epizodlaringiz Kiruvchi qutidan chiqadi. Ularni Keyingi, Tinglash tarixi yoki Arxivdan qidiring.</string>
+    <string name="brink_p15_inbox_check_new">Yangi epizodlarni tekshirish</string>
+    <string name="brink_p15_inbox_heading_tip">Epizodlarini yigʻish yoki yoyish uchun sarlavhaga bosing.</string>
+    <string name="brink_p15_pill_show_first">Boshiga koʻchirish</string>
+    <string name="brink_p15_pill_open_here">Kiruvchi qutida asosiy qilish</string>
+    <string name="brink_p15_pill_hide">Filtrni yashirish</string>
+    <string name="brink_p15_group_collapsed">Yigʻilgan</string>
+    <string name="brink_p15_group_expanded">Yoyilgan</string>
+    <string name="brink_p15_group_by_genre">Janr boʻyicha</string>
+    <string name="brink_p15_group_other">Boshqa</string>
+    <string name="brink_p15_episodes_per_show">Har bir podkastdagi epizodlar</string>
+    <string name="brink_p15_home_layout">Bosh sahifa tartibi</string>
+    <string name="brink_p15_home_standard">Standart</string>
+    <string name="brink_p15_home_simple">Oddiy</string>
+    <string name="brink_p15_home_standard_help">Karusel va oʻzingiz tanlagan Bosh sahifa boʻlimlaridan boshlang.</string>
+    <string name="brink_p15_home_simple_help">Tinglashni davom ettirish va Kiruvchi qutidan boshlang.</string>
+    <string name="brink_p15_home_simple_inbox_help">Toʻgʻridan-toʻgʻri Kiruvchi qutida ochiladi.</string>
+    <string name="brink_p15_expected_card">Kutilayotgan relizlar</string>
+    <string name="brink_p15_expected_card_help">Bugun qaysi podkastlar kutilayotganini koʻrsatadigan karta. Toʻliq jadval Kiruvchi quti menyusida qoladi.</string>
+    <string name="brink_p15_carousel_source">Karuselda koʻrsatish</string>
+    <string name="brink_p15_carousel_cards">Kartalar</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d ta karta</item>
+        <item quantity="other">%d ta karta</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Yangi epizodlar</string>
+    <string name="brink_p15_carousel_starred">Yulduzcha qoʻyilgan podkastlaringizdan</string>
+    <string name="brink_p15_carousel_new_help">Obuna boʻlgan podkastlaringizdagi barcha yangiliklar.</string>
+    <string name="brink_p15_carousel_up_next_help">Navbatga qoʻshgan epizodlaringiz, ijro tartibida.</string>
+    <string name="brink_p15_carousel_starred_help">Eng koʻp tinglaydigan podkastlaringizdan yangi epizodlar.</string>
+    <string name="brink_p15_carousel_empty_new">Hozircha yangi narsa yoʻq</string>
+    <string name="brink_p15_carousel_empty_new_body">Podkastga obuna boʻling, uning yangi epizodlari shu yerda ijroga tayyor holda chiqadi.</string>
+    <string name="brink_p15_carousel_empty_up_next">Navbatda hali hech narsa yoʻq</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Navbatingizga epizod qoʻshing, u shu yerda tizilib turadi.</string>
+    <string name="brink_p15_carousel_empty_starred">Hali sevimlilar yoʻq</string>
+    <string name="brink_p15_carousel_empty_starred_body">Podkastni bir muddat tinglang, uning yangi epizodlari bu karuselning boshida boʻladi.</string>
+    <string name="brink_p15_carousel_show_new">Yangi epizodlarni koʻrsatish</string>
+    <string name="brink_p15_auto_added_up_next">Keyingiga avtomatik qoʻshildi</string>
+    <string name="brink_p15_releases_stale">Relizlar eskirgan boʻlishi mumkin</string>
+    <string name="brink_p15_releases_stale_body">Oxirgi yangilanish: %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">Chapga toʻliq surish</string>
+    <string name="brink_p15_show_limits">Podkast cheklovlari</string>
+    <string name="brink_p15_show_limits_help">Podkastga kuniga oʻz epizodlar sonini bering.</string>
+    <string name="brink_p15_search_followed_shows">Obuna boʻlingan podkastlardan qidirish</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d ta podkastning oʻz cheklovi bor</item>
+        <item quantity="other">%d ta podkastning oʻz cheklovi bor</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Toʻliq surish eng chetdagi amalni bajaradi. Oʻngga surish epizodni navbatga qoʻshadi; chapga surish uni arxivlaydi yoki ijro etilgan deb belgilaydi.</string>
+    <string name="brink_p15_your_schedule">Jadvalingiz</string>
+    <string name="brink_p15_good_morning">Xayrli tong</string>
+    <string name="brink_p15_good_afternoon">Xayrli kun</string>
+    <string name="brink_p15_good_evening">Xayrli kech</string>
+    <string name="brink_p15_tomorrow">Ertaga</string>
+    <string name="brink_p15_next_hour">keyingi bir soat</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">keyingi %d soat</item>
+        <item quantity="other">keyingi %d soat</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Bugun %1$d ta epizod chiqadi — %2$d tasi chiqdi, %3$d tasi %4$s ichida kutilmoqda.</item>
+        <item quantity="other">Bugun %1$d ta epizod chiqadi — %2$d tasi chiqdi, %3$d tasi %4$s ichida kutilmoqda.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Bugun %1$d ta epizod chiqadi — %2$d tasi chiqdi, %3$d tasi hali kutilmoqda.</item>
+        <item quantity="other">Bugun %1$d ta epizod chiqadi — %2$d tasi chiqdi, %3$d tasi hali kutilmoqda.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Bugun %1$d ta epizod kutilmoqda — hali chiqmadi, %2$s ichida kutilmoqda.</item>
+        <item quantity="other">Bugun %1$d ta epizod kutilmoqda — hali birortasi chiqmadi, hammasi %2$s ichida kutilmoqda.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Bugun %1$d ta epizod kutilmoqda — hali chiqmadi.</item>
+        <item quantity="other">Bugun %1$d ta epizod kutilmoqda — hali birortasi chiqmadi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Bugun kutilgan %1$d ta epizod allaqachon chiqdi.</item>
+        <item quantity="other">Bugun kutilgan %1$d ta epizodning hammasi allaqachon chiqdi.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Ertaga %1$d ta epizod kutilmoqda, taxminan %2$s.</item>
+        <item quantity="other">Ertaga %1$d ta epizod kutilmoqda, birinchisi taxminan %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Ertaga %1$d ta epizod kutilmoqda.</item>
+        <item quantity="other">Ertaga %1$d ta epizod kutilmoqda.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s kuni %1$d ta epizod kutilmoqda, taxminan %3$s.</item>
+        <item quantity="other">%2$s kuni %1$d ta epizod kutilmoqda, birinchisi taxminan %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s kuni %1$d ta epizod kutilmoqda.</item>
+        <item quantity="other">%2$s kuni %1$d ta epizod kutilmoqda.</item>
+    </plurals>
+    <string name="brink_p15_now">Hozir · %1$s</string>
+    <string name="brink_p15_delayed">Kechikmoqda</string>
+    <string name="brink_p15_new_daily">Har kuni yangi epizodlar</string>
+    <string name="brink_p15_usually_drops">Odatda %1$s kuni chiqadi</string>
+    <string name="brink_p15_surprise_drop">Kutilmagan reliz</string>
+    <string name="brink_p15_back_after">%1$s tanaffusdan keyin qaytdi</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d kun</item>
+        <item quantity="other">%d kun</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d oy</item>
+        <item quantity="other">%d oy</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d yil</item>
+        <item quantity="other">%d yil</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Hech narsa kutilmaydi</string>
+    <string name="brink_p15_nothing_expected_on">Obuna boʻlgan podkastlaringizdan hech biri odatda %1$s kuni chiqmaydi.</string>
+    <string name="brink_p15_cadence_daily">Har kuni</string>
+    <string name="brink_p15_cadence_every">Har %1$s</string>
+    <string name="brink_p15_cadence_weekly">Har hafta</string>
+    <string name="brink_p15_cadence_biweekly">Ikki haftada bir</string>
+    <string name="brink_p15_cadence_monthly">Har oy</string>
+    <string name="brink_p15_cadence_occasional">Vaqti-vaqti bilan</string>
+    <string name="brink_p15_mark_as_played">Ijro etilgan deb belgilash</string>
+    <string name="brink_p15_mark_at_the_end">Oxirida</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d daq qoldi</item>
+        <item quantity="other">%d daq qoldi</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">%d daqiqa qolganda yakunlanadi, shunda yakuniy qismlar epizodni chala qoldirmaydi. Pauza hech qachon hisoblanmaydi. 10 daqiqadan qisqa epizodlarda 90%% ijro etilsa yetarli.</item>
+        <item quantity="other">%d daqiqa qolganda yakunlanadi, shunda yakuniy qismlar epizodni chala qoldirmaydi. Pauza hech qachon hisoblanmaydi. 10 daqiqadan qisqa epizodlarda 90%% ijro etilsa yetarli.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Faqat eng oxirida yakunlanadi.</string>
+    <string name="brink_p15_rewind_on_resume">Davom ettirganda orqaga qaytarish</string>
+    <string name="brink_p15_rewind_on_resume_help">Bir muddat uzoqlashganingizdan keyin mavzuni eslash uchun audioning bir qismini qayta ijro etadi.</string>
+    <string name="brink_p15_rewind_amounts_footer">Qayta ijro etiladigan qism qancha pauza qilganingizga bogʻliq.</string>
+    <string name="brink_p15_rewind_right_away">Darhol</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 daqiqadan keyin</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 soatdan koʻp</string>
+    <string name="brink_p15_rewind_none">Yoʻq</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d soniya</item>
+        <item quantity="other">%d soniya</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d daqiqa</item>
+        <item quantity="other">%d daqiqa</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink’da yangi epizodni boshlaganda toʻliq pleyerni koʻrsatish.</string>
+    <string name="brink_p15_bookmarks">Xatchoʻplar</string>
+    <string name="brink_p15_one_tap_bookmark">Bir bosishda xatchoʻp</string>
+    <string name="brink_p15_one_tap_bookmark_help">Pleyerda «Xatchoʻp»ni bosganingizda xatchoʻpni darhol saqlaydi. Izoh qoʻshish uchun tugmani bosib turing.</string>
+    <string name="brink_p15_bookmark_chime">Xatchoʻp ovozi</string>
+    <string name="brink_p15_bookmark_chime_help">Har safar xatchoʻp saqlanganda qisqa ovoz chaladi.</string>
+    <string name="brink_p15_bookmark_saved">Xatchoʻp saqlandi</string>
+    <string name="brink_p15_bookmark_with_note">Izohli xatchoʻp qoʻshish</string>
+    <string name="brink_p15_download_upcoming">Kelgusi epizodlarni yuklab olish</string>
+    <string name="brink_p15_no_upcoming_downloads">Yuklab olinishi kerak boʻlgan kelgusi epizod yoʻq.</string>
+    <string name="brink_p15_mark_up_next_played">Keyingini ijro etilgan deb belgilash</string>
+    <string name="brink_p15_mark_up_next_played_title">Keyingi ijro etilgan deb belgilansinmi?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Kutayotgan %d ta epizod ijro etilgan deb belgilanadi va Keyingidan chiqadi. Tartibni Keyingi tarixidan tiklashingiz mumkin.</item>
+        <item quantity="other">Kutayotgan %d ta epizod ijro etilgan deb belgilanadi va Keyingidan chiqadi. Tartibni Keyingi tarixidan tiklashingiz mumkin.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Hammasini ijro etilgan deb belgilash</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s tezlikda</string>
+    <string name="brink_p15_history_search">Epizodlar va podkastlardan qidirish</string>
+    <string name="brink_p15_history_all">Hammasi</string>
+    <string name="brink_p15_history_in_progress">Tinglanmoqda</string>
+    <string name="brink_p15_history_played">Ijro etilgan</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Saralash</string>
+    <string name="brink_p15_history_sort_recent">Avval yangilari</string>
+    <string name="brink_p15_history_sort_oldest">Avval eskilari</string>
+    <string name="brink_p15_history_sort_show">Podkast nomi</string>
+    <string name="brink_p15_history_sort_length">Epizod davomiyligi</string>
+    <string name="brink_p15_history_this_week">Shu hafta boshida</string>
+    <string name="brink_p15_history_this_month">Shu oy</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% tinglandi</string>
+    <string name="brink_p15_history_none_in_progress">Tinglanayotgan epizod yoʻq</string>
+    <string name="brink_p15_history_none_played">Ijro etilgan epizod yoʻq</string>
+    <string name="brink_p15_history_show_all">Hammasini koʻrsatish</string>
+    <string name="brink_p15_history_remove_selected">Tarixdan olib tashlash</string>
+    <string name="brink_p15_history_remove_detail">Saqlangan joylar, ijro belgilari va tinglash statistikasi saqlanib qoladi.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">%d ta epizod tarixdan olib tashlansinmi?</item>
+        <item quantity="other">%d ta epizod tarixdan olib tashlansinmi?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">%d ta epizodni olib tashlash</item>
+        <item quantity="other">%d ta epizodni olib tashlash</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Soʻnggi faollik</string>
+    <string name="brink_p15_stats_share">Statistikani ulashish</string>
+    <string name="brink_p15_privacy_permissions">Android sozlamalaridagi Brink ruxsatlari</string>
+    <string name="brink_p15_privacy_permissions_detail">Bildirishnomalar, xotira va boshqa ruxsatlar</string>
+    <string name="brink_p15_privacy_how_title">Brink maʼlumotlarga qanday ishlov beradi</string>
+    <string name="brink_p15_privacy_no_tracking">Ilovalararo kuzatuv yoʻq</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink sizni boshqa kompaniyalarning ilovalari yoki veb-saytlarida kuzatmaydi.</string>
+</resources>

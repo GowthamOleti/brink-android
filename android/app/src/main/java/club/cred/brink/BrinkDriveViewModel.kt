@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.app.Application
 import android.content.SharedPreferences
 import androidx.activity.result.IntentSenderRequest
@@ -63,21 +65,21 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
     }
 
     fun automatic(enabled: Boolean) {
-        prefs.edit().putBoolean("automatic", enabled).apply(); BrinkDriveBackup.schedule(getApplication())
+        prefs.edit { putBoolean("automatic", enabled) }; BrinkDriveBackup.schedule(getApplication())
     }
     fun wifiOnly(enabled: Boolean) {
-        prefs.edit().putBoolean("wifiOnly", enabled).apply()
+        prefs.edit { putBoolean("wifiOnly", enabled) }
         BrinkDriveBackup.schedule(getApplication())
         BrinkGoogleSync.schedule(getApplication())
     }
     fun importedAudio(enabled: Boolean) {
         val account = prefs.getString("account", null) ?: return
-        if (!enabled) prefs.edit().putBoolean("importedAudio", false).apply()
+        if (!enabled) prefs.edit { putBoolean("importedAudio", false) }
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 BrinkStorage.markGoogleSyncDirty(getApplication())
                 if (enabled && prefs.getString("account", null) == account) {
-                    check(prefs.edit().putBoolean("importedAudio", true).commit())
+                    check(prefs.commitChanges { putBoolean("importedAudio", true) })
                 }
             }
             BrinkGoogleSync.schedule(getApplication())
@@ -149,7 +151,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                     val writer = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(getApplication()))
                     val saved = BrinkDriveBackup.upload(getApplication(), writer, prefs.getBoolean("importedAudio", false),
                         checkOwner = ::checkOwner)
-                    prefs.edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
+                    prefs.edit { putLong("lastBackup", System.currentTimeMillis()).remove("problem") }
                     val page = try { client.backups() }
                     catch (cancelled: CancellationException) { throw cancelled }
                     catch (_: Exception) { null }
@@ -205,7 +207,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                 BrinkDriveBackup.mutex.withLock {
                     Identity.getAuthorizationClient(getApplication<Application>()).revokeAccess(RevokeAccessRequest.builder()
                         .setAccount(Account(account, "com.google")).setScopes(listOf(Scope(BrinkDriveClient.SCOPE))).build()).await()
-                    prefs.edit().clear().apply()
+                    prefs.edit { clear() }
                     BrinkDriveBackup.schedule(getApplication())
                     BrinkGoogleSync.schedule(getApplication())
                     mutable.value = DriveState(message = text(R.string.brink_ui2_drive_disconnected))
@@ -220,6 +222,5 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
     override fun onCleared() {
         googlePrefs.unregisterOnSharedPreferenceChangeListener(accountListener)
         prefs.unregisterOnSharedPreferenceChangeListener(listener)
-        super.onCleared()
     }
 }

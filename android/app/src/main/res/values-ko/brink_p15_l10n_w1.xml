@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">시작</string>
+    <string name="brink_p15_open_brink_to">Brink 시작 화면</string>
+    <string name="brink_p15_open_brink_to_help">Brink를 열 때 처음 보이는 페이지를 선택하세요.</string>
+    <string name="brink_p15_page_inbox">수신함</string>
+    <string name="brink_p15_page_library">라이브러리</string>
+    <string name="brink_p15_page_search">검색</string>
+    <string name="brink_p15_inbox_search">새 에피소드 검색</string>
+    <string name="brink_p15_inbox_no_matches">일치하는 항목 없음</string>
+    <string name="brink_p15_inbox_no_matches_body">다른 제목, 프로그램 또는 에피소드 설명의 문구로 검색해 보세요.</string>
+    <string name="brink_p15_inbox_caught_up">모두 확인했습니다</string>
+    <string name="brink_p15_inbox_caught_up_body">대기열에 추가하거나 다 듣거나 아카이빙한 에피소드는 수신함에서 빠집니다. 다음 차례, 청취 기록 또는 아카이브에서 확인하세요.</string>
+    <string name="brink_p15_inbox_check_new">새 에피소드 확인</string>
+    <string name="brink_p15_inbox_heading_tip">제목을 탭하면 해당 에피소드를 접거나 펼칠 수 있습니다.</string>
+    <string name="brink_p15_pill_show_first">맨 앞으로 이동</string>
+    <string name="brink_p15_pill_open_here">수신함 기본 필터로 설정</string>
+    <string name="brink_p15_pill_hide">필터 숨기기</string>
+    <string name="brink_p15_group_collapsed">접힘</string>
+    <string name="brink_p15_group_expanded">펼쳐짐</string>
+    <string name="brink_p15_group_by_genre">장르별</string>
+    <string name="brink_p15_group_other">기타</string>
+    <string name="brink_p15_episodes_per_show">프로그램당 에피소드 수</string>
+    <string name="brink_p15_home_layout">홈 레이아웃</string>
+    <string name="brink_p15_home_standard">기본</string>
+    <string name="brink_p15_home_simple">간단히</string>
+    <string name="brink_p15_home_standard_help">캐러셀과 선택한 홈 섹션으로 시작합니다.</string>
+    <string name="brink_p15_home_simple_help">이어서 듣기와 수신함으로 시작합니다.</string>
+    <string name="brink_p15_home_simple_inbox_help">수신함을 바로 엽니다.</string>
+    <string name="brink_p15_expected_card">공개 예정</string>
+    <string name="brink_p15_expected_card_help">오늘 공개 예정인 프로그램을 보여 주는 카드입니다. 전체 일정은 수신함 메뉴에서 볼 수 있습니다.</string>
+    <string name="brink_p15_carousel_source">캐러셀에 표시할 항목</string>
+    <string name="brink_p15_carousel_cards">카드</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">카드 %d장</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">새 에피소드</string>
+    <string name="brink_p15_carousel_starred">별표한 프로그램에서</string>
+    <string name="brink_p15_carousel_new_help">팔로우하는 프로그램의 모든 새 에피소드.</string>
+    <string name="brink_p15_carousel_up_next_help">대기열에 추가한 에피소드를 재생 순서대로 보여 줍니다.</string>
+    <string name="brink_p15_carousel_starred_help">가장 많이 듣는 프로그램의 새 에피소드.</string>
+    <string name="brink_p15_carousel_empty_new">지금은 새 에피소드가 없습니다</string>
+    <string name="brink_p15_carousel_empty_new_body">프로그램을 팔로우하면 새 에피소드가 여기에 표시되어 바로 재생할 수 있습니다.</string>
+    <string name="brink_p15_carousel_empty_up_next">아직 대기열이 비어 있습니다</string>
+    <string name="brink_p15_carousel_empty_up_next_body">에피소드를 대기열에 추가하면 여기에 차례로 표시됩니다.</string>
+    <string name="brink_p15_carousel_empty_starred">아직 즐겨 듣는 프로그램이 없습니다</string>
+    <string name="brink_p15_carousel_empty_starred_body">프로그램을 한동안 들으면 새 에피소드가 이 캐러셀 맨 앞에 표시됩니다.</string>
+    <string name="brink_p15_carousel_show_new">새 에피소드 보기</string>
+    <string name="brink_p15_auto_added_up_next">다음 차례에 자동 추가됨</string>
+    <string name="brink_p15_releases_stale">공개 정보가 최신이 아닐 수 있습니다</string>
+    <string name="brink_p15_releases_stale_body">마지막 업데이트: %1$s</string>
+    <string name="brink_p15_swipe_left_edge">왼쪽으로 끝까지 스와이프</string>
+    <string name="brink_p15_show_limits">프로그램별 한도</string>
+    <string name="brink_p15_show_limits_help">프로그램마다 하루 에피소드 수를 따로 지정합니다.</string>
+    <string name="brink_p15_search_followed_shows">팔로우하는 프로그램 검색</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">프로그램 %d개에 개별 한도가 있습니다</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">끝까지 스와이프하면 가장 바깥쪽 동작이 실행됩니다. 오른쪽으로 스와이프하면 에피소드를 대기열에 추가하고, 왼쪽으로 스와이프하면 아카이빙하거나 재생됨으로 표시합니다.</string>
+    <string name="brink_p15_your_schedule">내 일정</string>
+    <string name="brink_p15_good_morning">좋은 아침이에요</string>
+    <string name="brink_p15_good_afternoon">좋은 오후예요</string>
+    <string name="brink_p15_good_evening">좋은 저녁이에요</string>
+    <string name="brink_p15_tomorrow">내일</string>
+    <string name="brink_p15_next_hour">1시간</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">%d시간</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">오늘 공개되는 에피소드는 %1$d개입니다. %2$d개는 이미 공개되었고 %3$d개는 앞으로 %4$s 안에 공개될 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">오늘 공개되는 에피소드는 %1$d개입니다. %2$d개는 이미 공개되었고 %3$d개는 아직 공개 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">오늘 공개 예정인 에피소드는 %1$d개입니다. 아직 공개된 것은 없으며 앞으로 %2$s 안에 공개될 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">오늘 공개 예정인 에피소드는 %1$d개입니다. 아직 공개된 것은 없습니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">오늘 공개 예정인 에피소드 %1$d개가 모두 공개되었습니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">내일 %2$s쯤부터 에피소드 %1$d개가 공개될 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">내일 에피소드 %1$d개가 공개될 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$s %3$s쯤부터 에피소드 %1$d개가 공개될 예정입니다.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$s에 에피소드 %1$d개가 공개될 예정입니다.</item>
+    </plurals>
+    <string name="brink_p15_now">지금 · %1$s</string>
+    <string name="brink_p15_delayed">지연됨</string>
+    <string name="brink_p15_new_daily">매일 새 에피소드</string>
+    <string name="brink_p15_usually_drops">보통 %1$s에 공개</string>
+    <string name="brink_p15_surprise_drop">깜짝 공개</string>
+    <string name="brink_p15_back_after">%1$s 만에 복귀</string>
+    <string name="brink_p15_span_pair">%1$s %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d개월</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d년</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">공개 예정 없음</string>
+    <string name="brink_p15_nothing_expected_on">팔로우하는 프로그램 중 보통 %1$s에 공개되는 프로그램이 없습니다.</string>
+    <string name="brink_p15_cadence_daily">매일</string>
+    <string name="brink_p15_cadence_every">매주 %1$s</string>
+    <string name="brink_p15_cadence_weekly">매주</string>
+    <string name="brink_p15_cadence_biweekly">격주</string>
+    <string name="brink_p15_cadence_monthly">매월</string>
+    <string name="brink_p15_cadence_occasional">비정기</string>
+    <string name="brink_p15_mark_as_played">재생됨으로 표시</string>
+    <string name="brink_p15_mark_at_the_end">끝까지 들었을 때</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d분 남았을 때</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">%d분 남았을 때 완료로 처리하므로 아웃트로 때문에 미완료로 남지 않습니다. 일시정지는 포함되지 않습니다. 10분 미만 에피소드는 90%% 재생하면 완료됩니다.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">맨 끝까지 들었을 때만 완료로 처리합니다.</string>
+    <string name="brink_p15_rewind_on_resume">재개 시 되감기</string>
+    <string name="brink_p15_rewind_on_resume_help">한동안 자리를 비웠다가 돌아오면 오디오를 조금 다시 재생해 흐름을 되찾을 수 있게 합니다.</string>
+    <string name="brink_p15_rewind_amounts_footer">다시 재생되는 길이는 일시정지한 시간에 따라 달라집니다.</string>
+    <string name="brink_p15_rewind_right_away">바로</string>
+    <string name="brink_p15_rewind_after_30_minutes">30분 후</string>
+    <string name="brink_p15_rewind_more_than_a_day">24시간 이상</string>
+    <string name="brink_p15_rewind_none">없음</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d초</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d분</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink에서 새 에피소드를 시작하면 전체 플레이어를 표시합니다.</string>
+    <string name="brink_p15_bookmarks">북마크</string>
+    <string name="brink_p15_one_tap_bookmark">원탭 북마크</string>
+    <string name="brink_p15_one_tap_bookmark_help">플레이어에서 북마크를 탭하면 즉시 저장합니다. 버튼을 길게 누르면 메모를 추가할 수 있습니다.</string>
+    <string name="brink_p15_bookmark_chime">북마크 알림음</string>
+    <string name="brink_p15_bookmark_chime_help">북마크가 저장될 때마다 짧은 소리를 재생합니다.</string>
+    <string name="brink_p15_bookmark_saved">북마크 저장됨</string>
+    <string name="brink_p15_bookmark_with_note">메모와 함께 북마크 추가</string>
+    <string name="brink_p15_download_upcoming">다음 에피소드 다운로드</string>
+    <string name="brink_p15_no_upcoming_downloads">다운로드할 다음 에피소드가 없습니다.</string>
+    <string name="brink_p15_mark_up_next_played">다음 차례를 재생됨으로 표시</string>
+    <string name="brink_p15_mark_up_next_played_title">다음 차례를 재생됨으로 표시할까요?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">대기 중인 에피소드 %d개가 재생됨으로 표시되고 다음 차례에서 빠집니다. 다음 차례 기록에서 순서를 복원할 수 있습니다.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">모두 재생됨으로 표시</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s 속도</string>
+    <string name="brink_p15_history_search">에피소드 및 프로그램 검색</string>
+    <string name="brink_p15_history_all">전체</string>
+    <string name="brink_p15_history_in_progress">듣는 중</string>
+    <string name="brink_p15_history_played">재생됨</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">정렬</string>
+    <string name="brink_p15_history_sort_recent">최신순</string>
+    <string name="brink_p15_history_sort_oldest">오래된순</string>
+    <string name="brink_p15_history_sort_show">프로그램 이름</string>
+    <string name="brink_p15_history_sort_length">에피소드 길이</string>
+    <string name="brink_p15_history_this_week">이번 주</string>
+    <string name="brink_p15_history_this_month">이번 달</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% 들음</string>
+    <string name="brink_p15_history_none_in_progress">듣는 중인 에피소드 없음</string>
+    <string name="brink_p15_history_none_played">재생한 에피소드 없음</string>
+    <string name="brink_p15_history_show_all">모두 보기</string>
+    <string name="brink_p15_history_remove_selected">기록에서 제거</string>
+    <string name="brink_p15_history_remove_detail">저장된 재생 위치, 재생됨 표시, 청취 통계는 유지됩니다.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">에피소드 %d개를 기록에서 제거할까요?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">에피소드 %d개 제거</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">최근 활동</string>
+    <string name="brink_p15_stats_share">통계 공유</string>
+    <string name="brink_p15_privacy_permissions">Android 설정의 Brink 권한</string>
+    <string name="brink_p15_privacy_permissions_detail">알림, 저장공간 및 기타 액세스</string>
+    <string name="brink_p15_privacy_how_title">Brink의 데이터 처리 방식</string>
+    <string name="brink_p15_privacy_no_tracking">앱 간 추적 없음</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink는 다른 회사의 앱이나 웹사이트에서 사용자를 추적하지 않습니다.</string>
+</resources>

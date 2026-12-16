@@ -234,6 +234,7 @@ internal class BrinkSleepTimerController(
     }
     private fun confirmShake() {
         // A short confirmation remains audible when the display is off; release its native resource.
+        if (!BrinkExperience.soundsOnCached()) return
         runCatching {
             tone?.release()
             tone = ToneGenerator(AudioManager.STREAM_MUSIC, 30).also { it.startTone(ToneGenerator.TONE_PROP_BEEP, 120) }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google bibliotekys sinhronizaceja itymā uzbyuvē nav pīejama.</string>
+    <string name="brink_car_sync_description">Izmontojit tū pošu Google kontu kai sovā telefonā, kab sinhronizātu sovus podkāstus, atskaņuošonys sarokstus i klauseišonuos progresu.</string>
+    <string name="brink_car_opml_link">HTTPS saite iz OPML failu .</string>
+    <string name="brink_car_section_sync">Bibliotekys sinhronizaceja</string>
+    <string name="brink_car_library_load_failed">Jūs biblioteku navarēja atvērt. Aizver īstatejumus i raugi vēļreiz.</string>
+    <string name="brink_car_search_no_results">Nivīns podkāsts naatbylst \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Meklejit podkāstu, kam sekuot leidza.</string>
+    <string name="brink_car_refresh_episodes">Atsvaidzynuot epizodis .</string>
+    <string name="brink_car_library_empty">Tu vēļ nasekoj nivīnam podkāstam. Pīvīnojit dažys, tod puorskotit nu medeju ekrana.</string>
+    <string name="brink_car_speed">Ātrums</string>
+    <string name="brink_car_trim_silence_detail">Saeisynoj pauzis runā .</string>
+    <string name="brink_car_volume_boost">Skaļuma palelynuošona .</string>
+    <string name="brink_car_volume_boost_detail">100 Skaļuoki bolsi puori ceļa trūksnim .</string>
+    <string name="brink_car_show_played">Paruodeit atskaņuotuos epizodis .</string>
+    <string name="brink_car_show_played_detail">Īkļaut atskaņuotys epizodis , puorlyukojūt podkāstu .</string>
+    <string name="brink_car_metered_downloads">Lejupluodēt iz mobilūs datu .</string>
+    <string name="brink_car_metered_downloads_detail">Izslāgts tur epizožu lejupluodiešonys iz Wi-Fi .</string>
+    <string name="brink_car_downloads_note">Lejupluodātuos epizodis pasaruoda zam Biblioteka → Lejupluodiešonys iz medeju ekrana i atskaņuos bez savīnuojuma.</string>
+    <string name="brink_car_notices">Paziņuojumi</string>
+    <string name="brink_car_library_notices">%1$s paziņuojumi</string>
+    <string name="brink_car_document_load_failed">Itū dokumentu navarēja īluodēt.</string>
+    <string name="brink_car_about_version">Brink mašynom %1$s .</string>
+    <string name="brink_car_about_guest">Klausīs kai gosts voi savīnoj sovu Google kontu Bibliotekys sinhronizacejā.</string>
+    <string name="brink_car_open_source_licences">Atvārtuo koda licencis .</string>
+</resources>

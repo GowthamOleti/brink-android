@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">Գործարկում</string>
+    <string name="brink_p15_open_brink_to">Բացել Brink-ը</string>
+    <string name="brink_p15_open_brink_to_help">Ընտրեք առաջին էջը, որը կտեսնեք Brink-ը բացելիս։</string>
+    <string name="brink_p15_page_inbox">Մուտքի արկղ</string>
+    <string name="brink_p15_page_library">Գրադարան</string>
+    <string name="brink_p15_page_search">Որոնում</string>
+    <string name="brink_p15_inbox_search">Որոնել նոր դրվագներ</string>
+    <string name="brink_p15_inbox_no_matches">Համընկնումներ չկան</string>
+    <string name="brink_p15_inbox_no_matches_body">Փորձեք այլ վերնագիր, հաղորդում կամ արտահայտություն դրվագի նկարագրությունից։</string>
+    <string name="brink_p15_inbox_caught_up">Ամեն ինչ լսված է</string>
+    <string name="brink_p15_inbox_caught_up_body">Դրվագները, որոնք հերթագրում, ավարտում կամ արխիվացնում եք, դուրս են գալիս Մուտքի արկղից։ Նայեք «Հաջորդը», Լսումների պատմություն կամ Արխիվ բաժիններում։</string>
+    <string name="brink_p15_inbox_check_new">Ստուգել նոր դրվագներ</string>
+    <string name="brink_p15_inbox_heading_tip">Հպեք վերնագրին՝ դրա դրվագները ծալելու կամ բացելու համար։</string>
+    <string name="brink_p15_pill_show_first">Տեղափոխել առաջին տեղ</string>
+    <string name="brink_p15_pill_open_here">Դարձնել Մուտքի արկղի հիմնական զտիչ</string>
+    <string name="brink_p15_pill_hide">Թաքցնել զտիչը</string>
+    <string name="brink_p15_group_collapsed">Ծալված</string>
+    <string name="brink_p15_group_expanded">Բացված</string>
+    <string name="brink_p15_group_by_genre">Ըստ ժանրի</string>
+    <string name="brink_p15_group_other">Այլ</string>
+    <string name="brink_p15_episodes_per_show">Դրվագներ յուրաքանչյուր հաղորդումից</string>
+    <string name="brink_p15_home_layout">Գլխավորի դասավորություն</string>
+    <string name="brink_p15_home_standard">Ստանդարտ</string>
+    <string name="brink_p15_home_simple">Պարզ</string>
+    <string name="brink_p15_home_standard_help">Սկսեք կարուսելով և Գլխավորի ձեր ընտրած բաժիններով։</string>
+    <string name="brink_p15_home_simple_help">Սկսեք «Շարունակել լսել»-ով և ձեր Մուտքի արկղով։</string>
+    <string name="brink_p15_home_simple_inbox_help">Բացել անմիջապես ձեր Մուտքի արկղը։</string>
+    <string name="brink_p15_expected_card">Սպասվող թողարկումներ</string>
+    <string name="brink_p15_expected_card_help">Քարտը, որը ցույց է տալիս, թե որ հաղորդումներն են սպասվում այսօր։ Ամբողջական ժամանակացույցը մնում է Մուտքի արկղի ընտրացանկում։</string>
+    <string name="brink_p15_carousel_source">Ցուցադրել կարուսելում</string>
+    <string name="brink_p15_carousel_cards">Քարտեր</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d քարտ</item>
+        <item quantity="other">%d քարտ</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">Նոր դրվագներ</string>
+    <string name="brink_p15_carousel_starred">Ձեր աստղանշված հաղորդումներից</string>
+    <string name="brink_p15_carousel_new_help">Ամեն նոր բան այն հաղորդումներից, որոնց հետևում եք։</string>
+    <string name="brink_p15_carousel_up_next_help">Ձեր հերթագրած դրվագները՝ նվագարկման հերթականությամբ։</string>
+    <string name="brink_p15_carousel_starred_help">Նոր դրվագներ այն հաղորդումներից, որոնք ամենաշատն եք լսում։</string>
+    <string name="brink_p15_carousel_empty_new">Հիմա նոր բան չկա</string>
+    <string name="brink_p15_carousel_empty_new_body">Հետևեք հաղորդմանը, և դրա նոր դրվագները կհայտնվեն այստեղ՝ պատրաստ նվագարկման։</string>
+    <string name="brink_p15_carousel_empty_up_next">Հերթում դեռ ոչինչ չկա</string>
+    <string name="brink_p15_carousel_empty_up_next_body">Ավելացրեք դրվագ ձեր հերթին, և այն կշարվի այստեղ։</string>
+    <string name="brink_p15_carousel_empty_starred">Դեռ սիրելիներ չկան</string>
+    <string name="brink_p15_carousel_empty_starred_body">Որոշ ժամանակ լսեք հաղորդումը, և դրա նոր դրվագները կգլխավորեն այս կարուսելը։</string>
+    <string name="brink_p15_carousel_show_new">Ցուցադրել նոր դրվագները</string>
+    <string name="brink_p15_auto_added_up_next">Ավտոմատ ավելացվել է «Հաջորդը» ցանկին</string>
+    <string name="brink_p15_releases_stale">Թողարկումները կարող են հնացած լինել</string>
+    <string name="brink_p15_releases_stale_body">Վերջին թարմացումը՝ %1$s։</string>
+    <string name="brink_p15_swipe_left_edge">Ամբողջական սահեցում ձախ</string>
+    <string name="brink_p15_show_limits">Հաղորդումների սահմանաչափեր</string>
+    <string name="brink_p15_show_limits_help">Տվեք հաղորդմանը օրական դրվագների իր սեփական քանակը։</string>
+    <string name="brink_p15_search_followed_shows">Որոնել հետևվող հաղորդումները</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d հաղորդում ունի իր սահմանաչափը</item>
+        <item quantity="other">%d հաղորդում ունեն իրենց սահմանաչափը</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">Ամբողջական սահեցումը կատարում է ամենածայրի գործողությունը։ Աջ սահեցումը դրվագը հերթագրում է, ձախ սահեցումը՝ արխիվացնում կամ նշում որպես լսված։</string>
+    <string name="brink_p15_your_schedule">Ձեր ժամանակացույցը</string>
+    <string name="brink_p15_good_morning">Բարի լույս</string>
+    <string name="brink_p15_good_afternoon">Բարի օր</string>
+    <string name="brink_p15_good_evening">Բարի երեկո</string>
+    <string name="brink_p15_tomorrow">Վաղը</string>
+    <string name="brink_p15_next_hour">հաջորդ ժամվա</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">հաջորդ %d ժամվա</item>
+        <item quantity="other">հաջորդ %d ժամվա</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">Այսօր ունեք %1$d թողարկվող դրվագ․ %2$d-ն արդեն թողարկվել է, իսկ %3$d-ը սպասվում է %4$s ընթացքում։</item>
+        <item quantity="other">Այսօր ունեք %1$d թողարկվող դրվագ․ %2$d-ն արդեն թողարկվել են, իսկ %3$d-ը սպասվում են %4$s ընթացքում։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">Այսօր ունեք %1$d թողարկվող դրվագ․ %2$d-ն արդեն թողարկվել է, իսկ %3$d-ը դեռ սպասվում է։</item>
+        <item quantity="other">Այսօր ունեք %1$d թողարկվող դրվագ․ %2$d-ն արդեն թողարկվել են, իսկ %3$d-ը դեռ սպասվում են։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">Այսօր սպասվում է %1$d դրվագ․ դեռ չի թողարկվել, սպասվում է %2$s ընթացքում։</item>
+        <item quantity="other">Այսօր սպասվում է %1$d դրվագ․ դեռ ոչ մեկը չի թողարկվել, բոլորը սպասվում են %2$s ընթացքում։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">Այսօր սպասվում է %1$d դրվագ․ դեռ չի թողարկվել։</item>
+        <item quantity="other">Այսօր սպասվում է %1$d դրվագ․ դեռ ոչ մեկը չի թողարկվել։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">Այսօր սպասվող ձեր %1$d դրվագն արդեն թողարկվել է։</item>
+        <item quantity="other">Այսօր սպասվող բոլոր %1$d դրվագներն արդեն թողարկվել են։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">Վաղը սպասվում է %1$d դրվագ՝ մոտ %2$s-ին։</item>
+        <item quantity="other">Վաղը սպասվում է %1$d դրվագ՝ սկսած մոտ %2$s-ից։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">Վաղը սպասվում է %1$d դրվագ։</item>
+        <item quantity="other">Վաղը սպասվում է %1$d դրվագ։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">%2$s օրը սպասվում է %1$d դրվագ՝ մոտ %3$s-ին։</item>
+        <item quantity="other">%2$s օրը սպասվում է %1$d դրվագ՝ սկսած մոտ %3$s-ից։</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">%2$s օրը սպասվում է %1$d դրվագ։</item>
+        <item quantity="other">%2$s օրը սպասվում է %1$d դրվագ։</item>
+    </plurals>
+    <string name="brink_p15_now">Հիմա · %1$s</string>
+    <string name="brink_p15_delayed">Ուշանում է</string>
+    <string name="brink_p15_new_daily">Նոր դրվագներ ամեն օր</string>
+    <string name="brink_p15_usually_drops">Սովորաբար թողարկվում է %1$s օրը</string>
+    <string name="brink_p15_surprise_drop">Անսպասելի թողարկում</string>
+    <string name="brink_p15_back_after">Վերադարձել է %1$s անց</string>
+    <string name="brink_p15_span_pair">%1$s և %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d օր</item>
+        <item quantity="other">%d օր</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d ամիս</item>
+        <item quantity="other">%d ամիս</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d տարի</item>
+        <item quantity="other">%d տարի</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">Ոչինչ չի սպասվում</string>
+    <string name="brink_p15_nothing_expected_on">Ձեր հետևած հաղորդումներից ոչ մեկը սովորաբար չի թողարկվում %1$s օրը։</string>
+    <string name="brink_p15_cadence_daily">Ամեն օր</string>
+    <string name="brink_p15_cadence_every">Ամեն %1$s</string>
+    <string name="brink_p15_cadence_weekly">Ամեն շաբաթ</string>
+    <string name="brink_p15_cadence_biweekly">Երկու շաբաթը մեկ</string>
+    <string name="brink_p15_cadence_monthly">Ամեն ամիս</string>
+    <string name="brink_p15_cadence_occasional">Ժամանակ առ ժամանակ</string>
+    <string name="brink_p15_mark_as_played">Նշել որպես լսված</string>
+    <string name="brink_p15_mark_at_the_end">Վերջում</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">Մնաց %d րոպե</item>
+        <item quantity="other">Մնաց %d րոպե</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">Ավարտել, երբ մնում է %d րոպե, որպեսզի ավարտական հատվածները այն չթողնեն անավարտ։ Դադարը երբեք չի հաշվվում։ 10 րոպեից կարճ դրվագների դեպքում հաշվվում է 90%% լսելը։</item>
+        <item quantity="other">Ավարտել, երբ մնում է %d րոպե, որպեսզի ավարտական հատվածները այն չթողնեն անավարտ։ Դադարը երբեք չի հաշվվում։ 10 րոպեից կարճ դրվագների դեպքում հաշվվում է 90%% լսելը։</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">Ավարտել միայն ամենավերջում։</string>
+    <string name="brink_p15_rewind_on_resume">Հետ գնալ վերսկսելիս</string>
+    <string name="brink_p15_rewind_on_resume_help">Կրկին նվագարկել մի փոքր աուդիո, երբ որոշ ժամանակ բացակայել եք, որպեսզի վերհիշեք համատեքստը։</string>
+    <string name="brink_p15_rewind_amounts_footer">Կրկնվող հատվածի տևողությունը կախված է նրանից, թե որքան երկար եք դադար տվել։</string>
+    <string name="brink_p15_rewind_right_away">Անմիջապես</string>
+    <string name="brink_p15_rewind_after_30_minutes">30 րոպե անց</string>
+    <string name="brink_p15_rewind_more_than_a_day">Ավելի քան 24 ժամ</string>
+    <string name="brink_p15_rewind_none">Ոչ մի</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d վայրկյան</item>
+        <item quantity="other">%d վայրկյան</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d րոպե</item>
+        <item quantity="other">%d րոպե</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Ցուցադրել ամբողջական նվագարկիչը, երբ Brink-ում նոր դրվագ եք սկսում։</string>
+    <string name="brink_p15_bookmarks">Էջանիշեր</string>
+    <string name="brink_p15_one_tap_bookmark">Էջանիշ մեկ հպումով</string>
+    <string name="brink_p15_one_tap_bookmark_help">Անմիջապես պահել էջանիշը, երբ նվագարկիչում հպում եք Էջանիշ կոճակին։ Հպեք և պահեք կոճակը՝ նշում ավելացնելու համար։</string>
+    <string name="brink_p15_bookmark_chime">Էջանիշի ազդանշան</string>
+    <string name="brink_p15_bookmark_chime_help">Նվագարկել կարճ ձայն ամեն անգամ, երբ էջանիշը պահվում է։</string>
+    <string name="brink_p15_bookmark_saved">Էջանիշը պահվեց</string>
+    <string name="brink_p15_bookmark_with_note">Ավելացնել էջանիշ նշումով</string>
+    <string name="brink_p15_download_upcoming">Ներբեռնել առաջիկա դրվագները</string>
+    <string name="brink_p15_no_upcoming_downloads">Ներբեռնման կարիք ունեցող առաջիկա դրվագներ չկան։</string>
+    <string name="brink_p15_mark_up_next_played">Նշել «Հաջորդը» ցանկը որպես լսված</string>
+    <string name="brink_p15_mark_up_next_played_title">Նշե՞լ «Հաջորդը» ցանկը որպես լսված</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">Սպասող %d դրվագը կնշվի որպես լսված և դուրս կգա «Հաջորդը» ցանկից։ Հերթականությունը կարող եք վերականգնել «Հաջորդը» պատմությունից։</item>
+        <item quantity="other">Սպասող %d դրվագները կնշվեն որպես լսված և դուրս կգան «Հաջորդը» ցանկից։ Հերթականությունը կարող եք վերականգնել «Հաջորդը» պատմությունից։</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">Նշել բոլորը որպես լսված</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s արագությամբ</string>
+    <string name="brink_p15_history_search">Որոնել դրվագներ և հաղորդումներ</string>
+    <string name="brink_p15_history_all">Բոլորը</string>
+    <string name="brink_p15_history_in_progress">Ընթացքի մեջ</string>
+    <string name="brink_p15_history_played">Լսված</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">Տեսակավորել</string>
+    <string name="brink_p15_history_sort_recent">Նախ վերջինները</string>
+    <string name="brink_p15_history_sort_oldest">Սկզբում ամենահինները</string>
+    <string name="brink_p15_history_sort_show">Հաղորդման անվանում</string>
+    <string name="brink_p15_history_sort_length">Դրվագի տևողություն</string>
+    <string name="brink_p15_history_this_week">Այս շաբաթվա սկզբին</string>
+    <string name="brink_p15_history_this_month">Այս ամիս</string>
+    <string name="brink_p15_history_percent_listened">Լսված է %1$d%%</string>
+    <string name="brink_p15_history_none_in_progress">Ընթացքի մեջ գտնվող դրվագներ չկան</string>
+    <string name="brink_p15_history_none_played">Լսված դրվագներ չկան</string>
+    <string name="brink_p15_history_show_all">Ցուցադրել բոլորը</string>
+    <string name="brink_p15_history_remove_selected">Հեռացնել պատմությունից</string>
+    <string name="brink_p15_history_remove_detail">Պահված դիրքերը, լսված նշումները և լսումների վիճակագրությունը կմնան։</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">Հեռացնե՞լ %d դրվագ պատմությունից</item>
+        <item quantity="other">Հեռացնե՞լ %d դրվագ պատմությունից</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">Հեռացնել %d դրվագ</item>
+        <item quantity="other">Հեռացնել %d դրվագ</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">Վերջին ակտիվություն</string>
+    <string name="brink_p15_stats_share">Կիսվել վիճակագրությամբ</string>
+    <string name="brink_p15_privacy_permissions">Brink-ի թույլտվությունները Android-ի կարգավորումներում</string>
+    <string name="brink_p15_privacy_permissions_detail">Ծանուցումներ, պահոց և այլ հասանելիություն</string>
+    <string name="brink_p15_privacy_how_title">Ինչպես է Brink-ը մշակում տվյալները</string>
+    <string name="brink_p15_privacy_no_tracking">Առանց հավելվածների միջև հետագծման</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink-ը ձեզ չի հետագծում այլ ընկերությունների հավելվածներում կամ կայքերում։</string>
+</resources>

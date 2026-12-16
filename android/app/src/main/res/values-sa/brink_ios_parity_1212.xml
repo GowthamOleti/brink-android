@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">आगामिसूचीं सर्वदा यादृच्छिकं कुर्वन्तु इति सक्रियम् अस्ति। अग्रिमः एपिसोड् यादृच्छिकरूपेण चीयते।</string>
+    <string name="brink_p12_after_up_next_list">आगामिसूच्याः अनन्तरम्: भवता आरब्धा सूची अनुवर्तते</string>
+    <string name="brink_p12_after_up_next_show">आगामिसूच्याः अनन्तरम्: उपलब्धे सति अस्मात् एव कार्यक्रमात् स्वतः वादनम्</string>
+    <string name="brink_p12_after_up_next_stops">आगामिसूच्याः अनन्तरम्: वादनं स्थगितं भवति</string>
+    <string name="brink_p12_up_next_settings">आगामिसूची-सेटिंग्स्</string>
+    <string name="brink_p12_shuffle_order_once">क्रमम् एकवारं यादृच्छिकं कुर्वन्तु</string>
+    <string name="brink_p12_auto_added">स्वतः योजितम्</string>
+    <string name="brink_p12_manually_queued">स्वयं पङ्क्तौ योजितम्</string>
+    <string name="brink_p12_not_downloaded">न अवारोपितम्</string>
+    <string name="brink_p12_playlist_save_limit">एकस्यां वादनसूच्यां 1,000 पर्यन्तं एपिसोड् रक्षन्तु।</string>
+    <string name="brink_p12_unliked">पसन्दं निष्कासितम्</string>
+    <string name="brink_p12_manage_playlists">वादनसूचीः प्रबन्धयन्तु</string>
+    <string name="brink_p12_manage_playlists_hint">एतं एपिसोड् योजयितुं वादनसूचीं स्पृशन्तु। निष्कासयितुं चिह्नितां वादनसूचीं स्पृशन्तु।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s तः निष्कासितम्</string>
+    <string name="brink_p12_playlist_no_changes">कोऽपि परिवर्तनः न रक्षितः। एपिसोड् उपलब्धः अस्ति, वादनसूच्यां स्थानम् अस्ति इति परीक्षन्ताम्।</string>
+    <string name="brink_p12_playlist_play_title">एषा वादनसूची कथं वाद्यताम्?</string>
+    <string name="brink_p12_playlist_play_body">अनन्तरं वादयन्तु, अन्ते वादयन्तु च केवलम् अनुपस्थितान् एपिसोड् योजयतः, भवतः वर्तमानपङ्क्तिं च रक्षतः। प्रतिस्थापनेन वादनम् इदानीम् आरभते, %1$s निष्कास्यन्ते च। भवतः पूर्वपङ्क्तिः आगामिसूच्याः इतिहासे रक्ष्यते।</string>
+    <string name="brink_p12_replace_and_play">आगामिसूचीं प्रतिस्थाप्य वादयन्तु</string>
+    <string name="brink_p12_playlist_type">वादनसूच्याः प्रकारः</string>
+    <string name="brink_p12_playlist_type_manual">स्वहस्तकृता</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट्</string>
+    <string name="brink_p12_smart_rule_guide">अनुरूपान् एपिसोड् स्वतः योजयितुं नियमं चिन्वन्तु।</string>
+    <string name="brink_p12_smart_footer">अनुरूपाः एपिसोड् स्वतः दृश्यन्ते।</string>
+    <string name="brink_p12_manual_footer">कस्यापि एपिसोड् इत्यस्य मेनूतः स्वयं एपिसोड् चिन्वन्तु।</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट् वादनसूचीं रचयन्तु</string>
+    <string name="brink_p12_filters_daily_limit">फिल्टर्, दैनिकसीमा च</string>
+    <string name="brink_p12_custom_filters_daily_limit">विशिष्टफिल्टर्, दैनिकसीमा च</string>
+    <string name="brink_p12_auto_add_front">नूतनाः एपिसोड् आगामिसूच्याः आरम्भे गच्छन्ति।</string>
+    <string name="brink_p12_auto_add_end">नूतनाः एपिसोड् आगामिसूच्याः अन्ते गच्छन्ति।</string>
+    <string name="brink_p12_auto_add_starts_newest">एतत् सक्रियं कृते नूतनतमात् उपलब्धात् एपिसोड् तः आरभ्यते, ततः भाविप्रकाशनानि योज्यन्ते।</string>
+    <string name="brink_p12_episode_filters">एपिसोड्-फिल्टर्</string>
+    <string name="brink_p12_any_length">कापि दीर्घता</string>
+    <string name="brink_p12_unknown_length_passes">अज्ञातदीर्घतायुक्ताः एपिसोड् दीर्घताफिल्टर् उत्तरन्ति।</string>
+    <string name="brink_p12_minimum_length">न्यूनतमदीर्घता</string>
+    <string name="brink_p12_maximum_length">अधिकतमदीर्घता</string>
+    <string name="brink_p12_episode_title">एपिसोड् इत्यस्य शीर्षकम्</string>
+    <string name="brink_p12_title_includes">शीर्षके अस्ति</string>
+    <string name="brink_p12_title_excludes">शीर्षके नास्ति</string>
+    <string name="brink_p12_any_of_these_words">एषु कोऽपि शब्दः</string>
+    <string name="brink_p12_none_of_these_words">एषु कोऽपि शब्दः न</string>
+    <string name="brink_p12_daily_queue_limit">दैनिकपङ्क्तिसीमा</string>
+    <string name="brink_p12_daily_limit_footer">अस्मिन् उपकरणे अस्मात् कार्यक्रमात् स्वतः योजिताः एपिसोड् गण्यन्ते। एपिसोड् वादनेन निष्कासनेन वा स्थानं रिक्तं न भवति। अर्धरात्रे पुनः आरभ्यते।</string>
+    <string name="brink_p12_filters_future_only">परिवर्तनानि भाविप्रकाशनेषु प्रवर्तन्ते। पूर्वमेव त्यक्ताः एपिसोड् पुनः न योजयिष्यन्ते।</string>
+    <string name="brink_p12_reset_filters">फिल्टर् पुनःस्थापयन्तु</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">%d निमेषाः</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">प्रतिदिनं %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">स्वतः अवारोपितम्</string>
+    <string name="brink_p12_download_settings">अवारोपण-सेटिंग्स्</string>
+    <string name="brink_p12_library_search_catalog">एतैः एव शब्दैः पॉडकास्ट्-सूच्यां अन्विष्यन्तु।</string>
+    <string name="brink_p12_search_all_podcasts">सर्वेषु पॉडकास्ट्-कार्यक्रमेषु अन्विष्यन्तु</string>
+    <string name="brink_p12_search_your_library">स्वपुस्तकालये अन्विष्यन्तु</string>
+    <string name="brink_p12_following_status">अनुसरण। %1$s</string>
+    <string name="brink_p12_alerts_on">नूतन-एपिसोड्-सूचनाः सक्रियाः सन्ति।</string>
+    <string name="brink_p12_alerts_off">नूतन-एपिसोड्-सूचनाः निष्क्रियाः सन्ति।</string>
+    <string name="brink_p12_alerts_allow">नूतन-एपिसोड्-सूचनाः प्राप्तुं अधिसूचनानाम् अनुमतिं ददतु।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">निद्रासमयकः %d निमेषेभ्यः स्थापितः</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">निद्रासमयकः %d एपिसोड् इत्येषाम् अन्तपर्यन्तं स्थापितः</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">निद्रासमयकः %d अध्यायानाम् अन्तपर्यन्तं स्थापितः</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">निद्रासमयकः %d निमेषैः वर्धितः</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">निद्रासमयकः निष्क्रियः</string>
+    <string name="brink_p12_now_playing_label">इदानीं वाद्यते: %1$s, %2$s तः</string>
+    <string name="brink_p12_open_full_player">पूर्णं वादकं उद्घाटयन्तु</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">%2$d मध्ये %1$d स्थानं प्रति चालितम्</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube तः</string>
+    <string name="brink_podcast_settings_queue_limit">आगामिसूच्याम् अधिकतमाः एपिसोड्</string>
+    <string name="brink_podcast_settings_archive_help">निष्क्रियान् अभिलेखागारे स्थापयन्तु इति एपिसोड् अन्तिमवारं वादितः, अवारोपितः, परीक्षितः वा ततः आरभ्य कालं गणयति। नूतनतमान् रक्षन्तु इति तस्याः सङ्ख्यायाः परं पुरातनान् एपिसोड् अभिलेखागारे स्थापयति, वर्तमानं एपिसोड्, आगामिसूचीं, पुस्तचिह्नानि च रक्षति।</string>
+    <string name="brink_p12_sleep_set_this_episode">निद्रासमयकः 1 एपिसोड् इत्येषाम् अन्तपर्यन्तं स्थापितः</string>
+    <string name="brink_p12_sleep_set_this_chapter">निद्रासमयकः 1 अध्यायानाम् अन्तपर्यन्तं स्थापितः</string>
+</resources>

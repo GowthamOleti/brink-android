@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">उननिखौ सब्बथिनो सफल खालाम खेवनाय दं। उननि एपिसडखौ गोनां गैयैयै सायखनो।</string>
+    <string name="brink_p12_after_up_next_list">उननि उननाव: नोंथाङा जागायनाय लिस्टआ सोलिफिन थाखोयो</string>
+    <string name="brink_p12_after_up_next_show">उननि उननाव: मोनथाब्ला बे शोनिफ्राय गावनोगाव दामनाय</string>
+    <string name="brink_p12_after_up_next_stops">उननि उननाव: प्लेबेकआ थादो</string>
+    <string name="brink_p12_up_next_settings">उननि सेटिंस</string>
+    <string name="brink_p12_shuffle_order_once">फारिखौ मोनसेबां सफल खालाम</string>
+    <string name="brink_p12_auto_added">गावनोगाव दाजाबनाय</string>
+    <string name="brink_p12_manually_queued">गाव गाव सारियाव दाजाबनाय</string>
+    <string name="brink_p12_not_downloaded">डाउनल\'ड खालामा</string>
+    <string name="brink_p12_playlist_save_limit">मोनसे प्लेलिस्टआव 1,000 सिम एपिसड थिना दोन।</string>
+    <string name="brink_p12_unliked">मोजां मोननाय बोखारनाय जादों</string>
+    <string name="brink_p12_manage_playlists">प्लेलिस्टफोरखौ सान्दों</string>
+    <string name="brink_p12_manage_playlists_hint">बे एपिसडखौ दाजाबनो मोनसे प्लेलिस्टआव टेप खालाम। बोखारनो सायखनाय प्लेलिस्टआव टेप खालाम।</string>
+    <string name="brink_p12_removed_from_playlist">%1$s निफ्राय बोखारनाय जादों</string>
+    <string name="brink_p12_playlist_no_changes">जेबो सोलायनाय थिना दोनाय जाया। एपिसडआ दं आरो प्लेलिस्टआव जायगा दं नामा नायफिन।</string>
+    <string name="brink_p12_playlist_play_title">बे प्लेलिस्टआ माबोरै दामनो?</string>
+    <string name="brink_p12_playlist_play_body">उनाव दाम आरो जोबथायाव दाम आ गोमानाय एपिसडफोरखौल\' दाजाबो आरो नोंथांनि दानिफ्रायनि सारिखौ दोनथियो। सोलायनायाव प्लेबेकआ दानोसिम जागायो आरो %1$s बोखारनाय जायो। नोंथांनि सिगांनि सारिआ उननिनि जारिमिनआव थिना दोनाय जायो।</string>
+    <string name="brink_p12_replace_and_play">उननिखौ सोलायना दाम</string>
+    <string name="brink_p12_playlist_type">प्लेलिस्टनि रोखोम</string>
+    <string name="brink_p12_playlist_type_manual">म्यानुयेल</string>
+    <string name="brink_p12_playlist_type_smart">स्मार्ट</string>
+    <string name="brink_p12_smart_rule_guide">गोरोबनाय एपिसडफोरखौ गावनोगाव दाजाबनो मोनसे आयेन सायख।</string>
+    <string name="brink_p12_smart_footer">गोरोबनाय एपिसडफोरा गावनोगाव नुजाथियो।</string>
+    <string name="brink_p12_manual_footer">जायखिजाया एपिसडनि मेनुनिफ्राय गाव एपिसड सायख।</string>
+    <string name="brink_p12_create_smart_playlist">स्मार्ट प्लेलिस्ट सोरजि</string>
+    <string name="brink_p12_filters_daily_limit">फिल्टार आरो सानफ्रोमनि सीमा</string>
+    <string name="brink_p12_custom_filters_daily_limit">गावनि फिल्टार आरो सानफ्रोमनि सीमा</string>
+    <string name="brink_p12_auto_add_front">गोदान एपिसडफोरा उननिनि सिगांआव थांगोन।</string>
+    <string name="brink_p12_auto_add_end">गोदान एपिसडफोरा उननिनि जोबथायाव थांगोन।</string>
+    <string name="brink_p12_auto_add_starts_newest">बेखौ खेवब्ला गासेबो गोदान मोनथाब एपिसडनिफ्राय जागायो, उननाव फैगौ रिलिजफोरखौ दाजाबो।</string>
+    <string name="brink_p12_episode_filters">एपिसड फिल्टारफोर</string>
+    <string name="brink_p12_any_length">जायखिजाया गोलाव</string>
+    <string name="brink_p12_unknown_length_passes">गोलाव मिथियि एपिसडफोरा गोलावनि फिल्टारखौ बारो।</string>
+    <string name="brink_p12_minimum_length">खमसिन गोलाव</string>
+    <string name="brink_p12_maximum_length">बांसिन गोलाव</string>
+    <string name="brink_p12_episode_title">एपिसडनि बिमुं</string>
+    <string name="brink_p12_title_includes">बिमुंआव दं</string>
+    <string name="brink_p12_title_excludes">बिमुंआव गैया</string>
+    <string name="brink_p12_any_of_these_words">बेफोरनिफ्राय जायखिजाया सोदोब</string>
+    <string name="brink_p12_none_of_these_words">बेफोरनिफ्राय जेबो सोदोब नङा</string>
+    <string name="brink_p12_daily_queue_limit">सानफ्रोमनि सारि सीमा</string>
+    <string name="brink_p12_daily_limit_footer">बे डिभाइसआव बे शोनिफ्राय गावनोगाव दाजाबनाय एपिसडफोरखौ सानो। एपिसड दामब्ला एबा बोखारब्ला जायगा खाली जाया। मोनदोमा हरआव फिन जागायो।</string>
+    <string name="brink_p12_filters_future_only">सोलायनायफोरा फैगौ रिलिजफोराव गोनां जागोन। सिगांनिफ्राय नागारनाय एपिसडफोरखौ फिन दाजाबा।</string>
+    <string name="brink_p12_reset_filters">फिल्टारफोरखौ फिन जागाय</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d मिनिट</item>
+        <item quantity="other">%d मिनिट</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">सानफ्रोम %d</item>
+        <item quantity="other">सानफ्रोम %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">गावनोगाव डाउनल\'ड जादों</string>
+    <string name="brink_p12_download_settings">डाउनल\'ड सेटिंस</string>
+    <string name="brink_p12_library_search_catalog">बे सोदोबफोरजों पडकास्ट केटालगआव नागिर।</string>
+    <string name="brink_p12_search_all_podcasts">गासै पडकास्टआव नागिर</string>
+    <string name="brink_p12_search_your_library">नोंथांनि बिजाब बुथुमसालियाव नागिर</string>
+    <string name="brink_p12_following_status">उनसंनाय। %1$s</string>
+    <string name="brink_p12_alerts_on">गोदान एपिसडनि सोंनायफोरा खेवनाय दं।</string>
+    <string name="brink_p12_alerts_off">गोदान एपिसडनि सोंनायफोरा बन्द दं।</string>
+    <string name="brink_p12_alerts_allow">गोदान एपिसडनि सोंनाय मोननो जानाय सोंनायखौ गनायथि हो।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">सिरि टाइमारखौ %d मिनिटनि थाखाय फजाबनाय जादों</item>
+        <item quantity="other">सिरि टाइमारखौ %d मिनिटनि थाखाय फजाबनाय जादों</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">सिरि टाइमारखौ बे एपिसडनि जोबथा सिम फजाबनाय जादों</item>
+        <item quantity="other">सिरि टाइमारखौ %d एपिसडनि जोबथा सिम फजाबनाय जादों</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">सिरि टाइमारखौ बे बाहागोनि जोबथा सिम फजाबनाय जादों</item>
+        <item quantity="other">सिरि टाइमारखौ %d बाहागोनि जोबथा सिम फजाबनाय जादों</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">सिरि टाइमारखौ %d मिनिट गोबांहोनाय जादों</item>
+        <item quantity="other">सिरि टाइमारखौ %d मिनिट गोबांहोनाय जादों</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">सिरि टाइमार बन्द</string>
+    <string name="brink_p12_now_playing_label">दानो दामगासिनो दं: %1$s, %2$s निफ्राय</string>
+    <string name="brink_p12_open_full_player">आबुं प्लेयारखौ खेव</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d नि गेजेरनिफ्राय %1$d जायगायाव लोरिहोनाय जादों</item>
+        <item quantity="other">%2$d नि गेजेरनिफ्राय %1$d जायगायाव लोरिहोनाय जादों</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube निफ्राय</string>
+    <string name="brink_podcast_settings_queue_limit">उननियाव बांसिन एपिसड</string>
+    <string name="brink_podcast_settings_archive_help">हाबायि आर्काइभ आ मोनसे एपिसडखौ जोबथा दामनाय, डाउनल\'ड खालामनाय एबा स्केन खालामनायनिफ्राय समखौ सानो। गोदानसिनखौ दोन आ बे अनजिमानिख्रुइ गोजाम एपिसडफोरखौ आर्काइभ खालामो, आरो दानिफ्रायनि एपिसड, उननि आरो बुकमार्कफोरखौ दोनथियो।</string>
+    <string name="brink_p12_sleep_set_this_episode">सिरि टाइमारखौ बे एपिसडनि जोबथा सिम फजाबनाय जादों</string>
+    <string name="brink_p12_sleep_set_this_chapter">सिरि टाइमारखौ बे बाहागोनि जोबथा सिम फजाबनाय जादों</string>
+</resources>

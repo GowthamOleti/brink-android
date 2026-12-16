@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Baralhar sempre Seguintes está ativado. O episódio seguinte é escolhido aleatoriamente.</string>
+    <string name="brink_p12_after_up_next_list">Depois de Seguintes: continuar a lista que começou</string>
+    <string name="brink_p12_after_up_next_show">Depois de Seguintes: reprodução automática deste programa, se disponível</string>
+    <string name="brink_p12_after_up_next_stops">Depois de Seguintes: a reprodução para</string>
+    <string name="brink_p12_up_next_settings">Definições de Seguintes</string>
+    <string name="brink_p12_shuffle_order_once">Baralhar a ordem uma vez</string>
+    <string name="brink_p12_auto_added">Adicionado automaticamente</string>
+    <string name="brink_p12_manually_queued">Adicionado manualmente</string>
+    <string name="brink_p12_not_downloaded">Não transferido</string>
+    <string name="brink_p12_playlist_save_limit">Guarde até 1000 episódios numa playlist.</string>
+    <string name="brink_p12_unliked">Apreciação removida</string>
+    <string name="brink_p12_manage_playlists">Gerir playlists</string>
+    <string name="brink_p12_manage_playlists_hint">Toque numa playlist para adicionar este episódio. Toque numa playlist assinalada para o remover.</string>
+    <string name="brink_p12_removed_from_playlist">Removido de %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nenhuma alteração guardada. Verifique se o episódio está disponível e se a playlist tem espaço.</string>
+    <string name="brink_p12_playlist_play_title">Como deve ser reproduzida esta playlist?</string>
+    <string name="brink_p12_playlist_play_body">Reproduzir a seguir e Reproduzir no fim adicionam apenas os episódios em falta e mantêm a sua fila atual. Substituir inicia já a reprodução e remove %1$s. A sua fila anterior fica guardada no Histórico de Seguintes.</string>
+    <string name="brink_p12_replace_and_play">Substituir Seguintes e reproduzir</string>
+    <string name="brink_p12_playlist_type">Tipo de playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manual</string>
+    <string name="brink_p12_playlist_type_smart">Inteligente</string>
+    <string name="brink_p12_smart_rule_guide">Escolha uma regra para adicionar automaticamente os episódios correspondentes.</string>
+    <string name="brink_p12_smart_footer">Os episódios correspondentes aparecem automaticamente.</string>
+    <string name="brink_p12_manual_footer">Escolha os episódios a partir do menu de qualquer episódio.</string>
+    <string name="brink_p12_create_smart_playlist">Criar playlist inteligente</string>
+    <string name="brink_p12_filters_daily_limit">Filtros e limite diário</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtros personalizados e limite diário</string>
+    <string name="brink_p12_auto_add_front">Os novos episódios vão para o início de Seguintes.</string>
+    <string name="brink_p12_auto_add_end">Os novos episódios vão para o fim de Seguintes.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ao ativar, começa pelo episódio disponível mais recente e depois adiciona os lançamentos futuros.</string>
+    <string name="brink_p12_episode_filters">Filtros de episódios</string>
+    <string name="brink_p12_any_length">Qualquer duração</string>
+    <string name="brink_p12_unknown_length_passes">Os episódios com duração desconhecida passam nos filtros de duração.</string>
+    <string name="brink_p12_minimum_length">Duração mínima</string>
+    <string name="brink_p12_maximum_length">Duração máxima</string>
+    <string name="brink_p12_episode_title">Título do episódio</string>
+    <string name="brink_p12_title_includes">O título inclui</string>
+    <string name="brink_p12_title_excludes">O título exclui</string>
+    <string name="brink_p12_any_of_these_words">Qualquer uma destas palavras</string>
+    <string name="brink_p12_none_of_these_words">Nenhuma destas palavras</string>
+    <string name="brink_p12_daily_queue_limit">Limite diário da fila</string>
+    <string name="brink_p12_daily_limit_footer">Conta as adições automáticas deste programa neste dispositivo. Reproduzir ou remover um episódio não liberta uma vaga. Repõe à meia-noite.</string>
+    <string name="brink_p12_filters_future_only">As alterações aplicam-se aos lançamentos futuros. Os episódios já ignorados não voltam a ser adicionados.</string>
+    <string name="brink_p12_reset_filters">Repor filtros</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="many">%d min</item>
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="many">%d por dia</item>
+        <item quantity="one">%d por dia</item>
+        <item quantity="other">%d por dia</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Transferido automaticamente</string>
+    <string name="brink_p12_download_settings">Definições de transferência</string>
+    <string name="brink_p12_library_search_catalog">Pesquise as mesmas palavras no catálogo de podcasts.</string>
+    <string name="brink_p12_search_all_podcasts">Pesquisar todos os podcasts</string>
+    <string name="brink_p12_search_your_library">Pesquisar na sua biblioteca</string>
+    <string name="brink_p12_following_status">A seguir. %1$s</string>
+    <string name="brink_p12_alerts_on">Os alertas de novos episódios estão ativados.</string>
+    <string name="brink_p12_alerts_off">Os alertas de novos episódios estão desativados.</string>
+    <string name="brink_p12_alerts_allow">Permita as notificações para receber alertas de novos episódios.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="many">Temporizador definido para %d minutos</item>
+        <item quantity="one">Temporizador definido para %d minuto</item>
+        <item quantity="other">Temporizador definido para %d minutos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="many">Temporizador definido para o fim de %d episódios</item>
+        <item quantity="one">Temporizador definido para o fim de %d episódios</item>
+        <item quantity="other">Temporizador definido para o fim de %d episódios</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="many">Temporizador definido para o fim de %d capítulos</item>
+        <item quantity="one">Temporizador definido para o fim de %d capítulos</item>
+        <item quantity="other">Temporizador definido para o fim de %d capítulos</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="many">Temporizador prolongado %d minutos</item>
+        <item quantity="one">Temporizador prolongado %d minuto</item>
+        <item quantity="other">Temporizador prolongado %d minutos</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Temporizador desativado</string>
+    <string name="brink_p12_now_playing_label">A reproduzir: %1$s, de %2$s</string>
+    <string name="brink_p12_open_full_player">abrir o leitor completo</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="many">Movido para a posição %1$d de %2$d</item>
+        <item quantity="one">Movido para a posição %1$d de %2$d</item>
+        <item quantity="other">Movido para a posição %1$d de %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">do YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Máximo de episódios em Seguintes</string>
+    <string name="brink_podcast_settings_archive_help">Arquivar inativos conta o tempo desde a última vez que um episódio foi reproduzido, transferido ou analisado. Manter os mais recentes arquiva os episódios mais antigos além desse número, mantendo o episódio atual, Seguintes e os marcadores.</string>
+    <string name="brink_p12_sleep_set_this_episode">Temporizador definido para o fim deste episódio</string>
+    <string name="brink_p12_sleep_set_this_chapter">Temporizador definido para o fim deste capítulo</string>
+</resources>

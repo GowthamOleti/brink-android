@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.core.database.sqlite.transaction
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
@@ -51,8 +52,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
             val feed = BrinkCatalogStore.header(context, id).optString("feedUrl")
             feedKey(feed)?.let { feedOwners.putIfAbsent(it, id) }
         }
-        staged.beginTransaction()
-        try {
+        staged.transaction {
             staged.rawQuery("SELECT key, feed FROM shows ORDER BY followed DESC, rowid", null).use { rows ->
                 while (rows.moveToNext()) {
                     val key = rows.getString(0)
@@ -102,9 +102,6 @@ internal class BrinkIphoneLibraryBackup private constructor(
                     }
                 }
             }
-            staged.setTransactionSuccessful()
-        } finally {
-            staged.endTransaction()
         }
     }
 
@@ -196,15 +193,16 @@ internal class BrinkIphoneLibraryBackup private constructor(
         }
         collections.save(current.copy(folders = folders))
 
-        val editor = prefs.edit().putStringSet("followed", followed).putStringSet("liked", liked)
-            .putString("bookmarks", bookmarks.toString()).putString("playlists", playlists.toString())
-        val rate = playbackPreferences.optDouble("playbackRate").toFloat()
-        if (!prefs.contains("speed") && rate in .5f..5f) editor.putFloat("speed", rate)
-        for (key in listOf("skipBackSeconds", "skipForwardSeconds")) {
-            val seconds = playbackPreferences.optInt(key)
-            if (!prefs.contains(key) && seconds in 5..120) editor.putInt(key, seconds)
-        }
-        brinkCheck(editor.commit(), R.string.brink_ui2_iphone_save_failed)
+        brinkCheck(prefs.commitChanges {
+            putStringSet("followed", followed).putStringSet("liked", liked)
+                .putString("bookmarks", bookmarks.toString()).putString("playlists", playlists.toString())
+            val rate = playbackPreferences.optDouble("playbackRate").toFloat()
+            if (!prefs.contains("speed") && rate in .5f..5f) putFloat("speed", rate)
+            for (key in listOf("skipBackSeconds", "skipForwardSeconds")) {
+                val seconds = playbackPreferences.optInt(key)
+                if (!prefs.contains(key) && seconds in 5..120) putInt(key, seconds)
+            }
+        }, R.string.brink_ui2_iphone_save_failed)
 
         val player = BrinkPlaybackStore(context)
         val playback = player.snapshot()
@@ -444,12 +442,8 @@ internal class BrinkIphoneLibraryBackup private constructor(
                 db.execSQL("CREATE TABLE items (kind TEXT NOT NULL, ref TEXT NOT NULL, owner TEXT NOT NULL, label TEXT NOT NULL, at INTEGER NOT NULL, position INTEGER NOT NULL, completed INTEGER NOT NULL)")
                 db.execSQL("CREATE INDEX item_source ON items(kind, owner)")
                 val parser = Parser(db, context.getString(R.string.brink_ui_playlist_cd95b4), checkActive)
-                db.beginTransaction()
-                try {
+                db.transaction {
                     expand(input, checkActive) { parser.parse(it) }
-                    db.setTransactionSuccessful()
-                } finally {
-                    db.endTransaction()
                 }
                 fun count(query: String) = db.rawQuery(query, null).use { it.moveToFirst(); it.getInt(0) }
                 return BrinkIphoneLibraryBackup(file, db,

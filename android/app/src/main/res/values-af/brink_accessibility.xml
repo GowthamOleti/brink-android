@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">Toeganklikheid</string>
+    <string name="brink_a11y_high_contrast">Verhoog kontras</string>
+    <string name="brink_a11y_high_contrast_help">Maak teks en grense duideliker. Gebruik maksimum kontras vir transkripsies.</string>
+    <string name="brink_a11y_bold_text">Vet teks</string>
+    <string name="brink_a11y_bold_text_help">Gebruik dikker letters vir opskrifte, byskrifte en teks.</string>
+    <string name="brink_a11y_manual_transcript">Blaai transkripsies met die hand</string>
+    <string name="brink_a11y_manual_transcript_help">Hou jou plek tydens luister. Kies \"Volg afspeel\" om weer outomaties te blaai.</string>
+    <string name="brink_a11y_extended_undo">Meer tyd om te ontdoen</string>
+    <string name="brink_a11y_extended_undo_help">Hou \"Ongedaan maak\" beskikbaar vir ten minste 30 sekondes.</string>
+    <string name="brink_a11y_system">Android-toeganklikheidsinstellings</string>
+    <string name="brink_a11y_system_help">Pas teksgrootte, vergroting, skermlesers en ander instellings aan.</string>
+    <string name="brink_a11y_time">%1$s van %2$s</string>
+</resources>

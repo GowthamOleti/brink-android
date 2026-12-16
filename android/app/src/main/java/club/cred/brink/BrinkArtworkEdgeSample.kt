@@ -11,11 +11,12 @@ internal object BrinkArtworkEdgeSample {
         if (width <= 0 || height <= 0 || width > pixels.size / height) return Edges(null, null)
         val band = ((height.toLong() * percent.coerceIn(1, 100)) / 100).toInt().coerceAtLeast(1)
         val corner = (width + 19) / 20
+        val buckets = IntArray(512 * 4)
         fun edge(startY: Int): Color? {
-            val color = majority(pixels, width, startY, band, 0, width) ?: return null
+            val color = majority(pixels, width, startY, band, 0, width, buckets) ?: return null
             if (saturation(color) >= .18f || brightness(color) >= .35f) return color
-            val left = majority(pixels, width, startY, band, 0, corner) ?: return color
-            val right = majority(pixels, width, startY, band, width - corner, width) ?: return color
+            val left = majority(pixels, width, startY, band, 0, corner, buckets) ?: return color
+            val right = majority(pixels, width, startY, band, width - corner, width, buckets) ?: return color
             if (minOf(saturation(left), saturation(right)) <= .30f || minOf(brightness(left), brightness(right)) <= .45f) return color
             if (maxOf(abs(left.red - right.red), abs(left.green - right.green), abs(left.blue - right.blue)) >= .12f) return color
             return Color((left.red + right.red) / 2, (left.green + right.green) / 2, (left.blue + right.blue) / 2)
@@ -29,8 +30,8 @@ internal object BrinkArtworkEdgeSample {
         return if (max == 0f) 0f else (max - minOf(c.red, c.green, c.blue)) / max
     }
 
-    private fun majority(pixels: IntArray, stride: Int, startY: Int, height: Int, left: Int, right: Int): Color? {
-        val buckets = IntArray(512 * 4)
+    private fun majority(pixels: IntArray, stride: Int, startY: Int, height: Int, left: Int, right: Int, buckets: IntArray): Color? {
+        buckets.fill(0)
         for (y in startY until (startY + height)) for (x in left until right) {
             val pixel = pixels[y * stride + x]
             if (pixel ushr 24 <= 63) continue

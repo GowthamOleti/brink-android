@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Sinhronizacija Google biblioteke nije dostupna u ovoj verziji.</string>
+    <string name="brink_car_sync_description">Koristite isti Google nalog kao na telefonu da sinhronizujete svoje podcaste, plejliste i napredak slušanja.</string>
+    <string name="brink_car_opml_link">HTTPS veza do OPML datoteke</string>
+    <string name="brink_car_section_sync">Sinhronizacija biblioteke</string>
+    <string name="brink_car_library_load_failed">Nije moguće otvoriti vašu biblioteku. Zatvorite postavke i pokušajte ponovo.</string>
+    <string name="brink_car_search_no_results">Nijedan podcast ne odgovara \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Potražite podcast za praćenje.</string>
+    <string name="brink_car_refresh_episodes">Osvježi epizode</string>
+    <string name="brink_car_library_empty">Još ne pratite nijedan podcast. Dodajte neke, a zatim ih pregledajte sa medijskog ekrana.</string>
+    <string name="brink_car_speed">Brzina</string>
+    <string name="brink_car_trim_silence_detail">Skraćuje pauze u govoru</string>
+    <string name="brink_car_volume_boost">Povećanje jačine zvuka</string>
+    <string name="brink_car_volume_boost_detail">Glasniji glasovi preko buke na putu</string>
+    <string name="brink_car_show_played">Prikaži odigrane epizode</string>
+    <string name="brink_car_show_played_detail">Uključite reprodukovane epizode kada pretražujete podcast</string>
+    <string name="brink_car_metered_downloads">Preuzimanje putem mobilnih podataka</string>
+    <string name="brink_car_metered_downloads_detail">Isključeno zadržava preuzimanja epizoda na Wi-Fi</string>
+    <string name="brink_car_downloads_note">Preuzete epizode se pojavljuju pod Biblioteka → Preuzimanja na ekranu medija i reprodukuju se bez veze.</string>
+    <string name="brink_car_notices">Obavještenja</string>
+    <string name="brink_car_library_notices">%1$s obaveštenja</string>
+    <string name="brink_car_document_load_failed">Ovaj dokument nije mogao biti učitan.</string>
+    <string name="brink_car_about_version">Ivica za automobile %1$s</string>
+    <string name="brink_car_about_guest">Slušajte kao gost ili povežite svoj Google račun u sinhronizaciji biblioteke.</string>
+    <string name="brink_car_open_source_licences">Licence otvorenog koda</string>
+</resources>

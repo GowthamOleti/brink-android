@@ -5,12 +5,12 @@
     <string name="brink_ui_actions_ff8059" formatted="false">アクション</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">プレイリストに追加</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">残り時間を調整</string>
-    <string name="brink_ui_advanced_9f088d" formatted="false">上級者向け</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">詳細設定</string>
     <string name="brink_ui_all_a52ace" formatted="false">すべて</string>
     <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">すべてのポッドキャスト</string>
     <string name="brink_ui_appearance_3907fa" formatted="false">外観</string>
     <string name="brink_ui_archive_66f480" formatted="false">アーカイブ</string>
-    <string name="brink_ui_archive_episode_c9b729" formatted="false">エピソードをアーカイブしますか ?</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">エピソードをアーカイブしますか？</string>
     <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">非アクティブなエピソードをアーカイブ</string>
     <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">再生済みエピソードをアーカイブ</string>
     <string name="brink_ui_auto_archive_eca6b8" formatted="false">自動アーカイブ</string>
@@ -26,11 +26,11 @@
     <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">ポッドキャストを選択</string>
     <string name="brink_ui_clear_83b12c" formatted="false">クリア</string>
     <string name="brink_ui_clear_all_29a390" formatted="false">すべてクリア</string>
-    <string name="brink_ui_clear_up_next_c7598e" formatted="false">「次に再生」をクリア</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">再生キューをクリア</string>
     <string name="brink_ui_close_player_df6a15" formatted="false">プレーヤーを閉じる</string>
     <string name="brink_ui_close_search_55656b" formatted="false">検索を閉じる</string>
     <string name="brink_ui_continue_31fbef" formatted="false">次へ</string>
-    <string name="brink_ui_continue_listening_7d9d58" formatted="false">聴き続ける</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">続きから聴く</string>
     <string name="brink_ui_create_clip_6cc23f" formatted="false">クリップを作成</string>
     <string name="brink_ui_custom_order_8c750b" formatted="false">カスタム順</string>
     <string name="brink_ui_delete_e2d0a5" formatted="false">削除</string>

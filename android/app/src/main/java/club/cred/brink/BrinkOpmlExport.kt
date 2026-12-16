@@ -20,7 +20,8 @@ internal object BrinkOpmlExport {
     private const val MAX_TOTAL_CHARS = 2 * 1024 * 1024
 
     /** Spool a consistent snapshot before touching a potentially slow document provider. */
-    suspend fun export(context: Context, destination: Uri): Int = withContext(Dispatchers.IO) {
+    /** [includePrivate] false leaves out password-protected feeds and feed links that carry an access key (iPhone 12-12). */
+    suspend fun export(context: Context, destination: Uri, includePrivate: Boolean = true): Int = withContext(Dispatchers.IO) {
         val app = context.applicationContext
         val task = currentCoroutineContext()
         val file = File.createTempFile("brink-subscriptions-", ".opml", app.cacheDir)
@@ -50,7 +51,7 @@ internal object BrinkOpmlExport {
                 checkSnapshot()
                 val header = BrinkCatalogStore.header(app, id)
                 Subscription(header.optString("title"), header.optString("feedUrl"))
-            }
+            }.filter { includePrivate || !private(app, it.feedUrl) }
             val count = file.bufferedWriter(Charsets.UTF_8).use { output ->
                 write(output, subscriptions, checkActive = ::checkSnapshot)
             }.also { checkSnapshot() }
@@ -114,6 +115,9 @@ internal object BrinkOpmlExport {
         output.flush()
         return seen.size
     }
+
+    fun private(context: Context, feedUrl: String): Boolean =
+        BrinkShowListLink.blocksSharing(feedUrl) { BrinkFeedCredentials.has(context, it) }
 
     private fun isWebUrl(value: String): Boolean = runCatching {
         val uri = URI(value)

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Amestecă mereu Urmează este activat. Următorul episod este ales aleatoriu.</string>
+    <string name="brink_p12_after_up_next_list">După Urmează: continuă lista pe care ai început-o</string>
+    <string name="brink_p12_after_up_next_show">După Urmează: redare automată din această emisiune, dacă este disponibilă</string>
+    <string name="brink_p12_after_up_next_stops">După Urmează: redarea se oprește</string>
+    <string name="brink_p12_up_next_settings">Setări Urmează</string>
+    <string name="brink_p12_shuffle_order_once">Amestecă ordinea o dată</string>
+    <string name="brink_p12_auto_added">Adăugat automat</string>
+    <string name="brink_p12_manually_queued">Adăugat manual</string>
+    <string name="brink_p12_not_downloaded">Nedescărcat</string>
+    <string name="brink_p12_playlist_save_limit">Salvează până la 1.000 de episoade într-un playlist.</string>
+    <string name="brink_p12_unliked">Apreciere eliminată</string>
+    <string name="brink_p12_manage_playlists">Gestionează playlisturile</string>
+    <string name="brink_p12_manage_playlists_hint">Atinge un playlist pentru a adăuga acest episod. Atinge un playlist bifat pentru a-l elimina.</string>
+    <string name="brink_p12_removed_from_playlist">Eliminat din %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Nicio modificare salvată. Verifică dacă episodul este disponibil și dacă playlistul are loc.</string>
+    <string name="brink_p12_playlist_play_title">Cum să fie redat acest playlist?</string>
+    <string name="brink_p12_playlist_play_body">Redă următorul și Redă ultimul adaugă doar episoadele lipsă și păstrează coada actuală. Înlocuirea pornește redarea acum și elimină %1$s. Coada anterioară este salvată în Istoric Urmează.</string>
+    <string name="brink_p12_replace_and_play">Înlocuiește Urmează și redă</string>
+    <string name="brink_p12_playlist_type">Tip de playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manual</string>
+    <string name="brink_p12_playlist_type_smart">Inteligent</string>
+    <string name="brink_p12_smart_rule_guide">Alege o regulă pentru a adăuga automat episoadele potrivite.</string>
+    <string name="brink_p12_smart_footer">Episoadele potrivite apar automat.</string>
+    <string name="brink_p12_manual_footer">Alege tu episoadele din meniul oricărui episod.</string>
+    <string name="brink_p12_create_smart_playlist">Creează un playlist inteligent</string>
+    <string name="brink_p12_filters_daily_limit">Filtre și limită zilnică</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtre personalizate și limită zilnică</string>
+    <string name="brink_p12_auto_add_front">Episoadele noi ajung la începutul listei Urmează.</string>
+    <string name="brink_p12_auto_add_end">Episoadele noi ajung la sfârșitul listei Urmează.</string>
+    <string name="brink_p12_auto_add_starts_newest">La activare se începe cu cel mai nou episod disponibil, apoi se adaugă lansările viitoare.</string>
+    <string name="brink_p12_episode_filters">Filtre pentru episoade</string>
+    <string name="brink_p12_any_length">Orice durată</string>
+    <string name="brink_p12_unknown_length_passes">Episoadele cu durată necunoscută trec de filtrele de durată.</string>
+    <string name="brink_p12_minimum_length">Durată minimă</string>
+    <string name="brink_p12_maximum_length">Durată maximă</string>
+    <string name="brink_p12_episode_title">Titlul episodului</string>
+    <string name="brink_p12_title_includes">Titlul include</string>
+    <string name="brink_p12_title_excludes">Titlul exclude</string>
+    <string name="brink_p12_any_of_these_words">Oricare dintre aceste cuvinte</string>
+    <string name="brink_p12_none_of_these_words">Niciunul dintre aceste cuvinte</string>
+    <string name="brink_p12_daily_queue_limit">Limită zilnică a cozii</string>
+    <string name="brink_p12_daily_limit_footer">Numără adăugările automate din această emisiune pe acest dispozitiv. Redarea sau eliminarea unui episod nu eliberează un loc. Se resetează la miezul nopții.</string>
+    <string name="brink_p12_filters_future_only">Modificările se aplică lansărilor viitoare. Episoadele deja omise nu vor mai fi adăugate.</string>
+    <string name="brink_p12_reset_filters">Resetează filtrele</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="few">%d min</item>
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="few">%d pe zi</item>
+        <item quantity="one">%d pe zi</item>
+        <item quantity="other">%d pe zi</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Descărcat automat</string>
+    <string name="brink_p12_download_settings">Setări de descărcare</string>
+    <string name="brink_p12_library_search_catalog">Caută aceleași cuvinte în catalogul de podcasturi.</string>
+    <string name="brink_p12_search_all_podcasts">Caută în toate podcasturile</string>
+    <string name="brink_p12_search_your_library">Caută în biblioteca ta</string>
+    <string name="brink_p12_following_status">Urmărești. %1$s</string>
+    <string name="brink_p12_alerts_on">Alertele pentru episoade noi sunt activate.</string>
+    <string name="brink_p12_alerts_off">Alertele pentru episoade noi sunt dezactivate.</string>
+    <string name="brink_p12_alerts_allow">Permite notificările pentru a primi alerte despre episoade noi.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="few">Temporizatorul de somn este setat la %d minute</item>
+        <item quantity="one">Temporizatorul de somn este setat la %d minut</item>
+        <item quantity="other">Temporizatorul de somn este setat la %d de minute</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="few">Temporizatorul de somn este setat la finalul a %d episoade</item>
+        <item quantity="one">Temporizatorul de somn este setat la finalul acestui episod</item>
+        <item quantity="other">Temporizatorul de somn este setat la finalul a %d de episoade</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="few">Temporizatorul de somn este setat la finalul a %d capitole</item>
+        <item quantity="one">Temporizatorul de somn este setat la finalul acestui capitol</item>
+        <item quantity="other">Temporizatorul de somn este setat la finalul a %d de capitole</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="few">Temporizatorul de somn a fost prelungit cu %d minute</item>
+        <item quantity="one">Temporizatorul de somn a fost prelungit cu %d minut</item>
+        <item quantity="other">Temporizatorul de somn a fost prelungit cu %d de minute</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Temporizatorul de somn este oprit</string>
+    <string name="brink_p12_now_playing_label">Se redă: %1$s, din %2$s</string>
+    <string name="brink_p12_open_full_player">deschide playerul complet</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="few">Mutat pe poziția %1$d din %2$d</item>
+        <item quantity="one">Mutat pe poziția %1$d din %2$d</item>
+        <item quantity="other">Mutat pe poziția %1$d din %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">de pe YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Numărul maxim de episoade în Urmează</string>
+    <string name="brink_podcast_settings_archive_help">Arhivează inactivele numără timpul de când un episod a fost redat, descărcat sau scanat ultima dată. Păstrează cele mai noi arhivează episoadele mai vechi peste acest număr, păstrând episodul curent, Urmează și marcajele.</string>
+    <string name="brink_p12_sleep_set_this_episode">Temporizatorul de somn este setat la finalul acestui episod</string>
+    <string name="brink_p12_sleep_set_this_chapter">Temporizatorul de somn este setat la finalul acestui capitol</string>
+</resources>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Ieslēgts “Vienmēr jaukt Nākamos”. Nākamā epizode tiek izvēlēta nejauši.</string>
+    <string name="brink_p12_after_up_next_list">Pēc Nākamajiem: turpināt iesākto sarakstu</string>
+    <string name="brink_p12_after_up_next_show">Pēc Nākamajiem: automātiski atskaņot no šī raidījuma, ja pieejams</string>
+    <string name="brink_p12_after_up_next_stops">Pēc Nākamajiem: atskaņošana apstājas</string>
+    <string name="brink_p12_up_next_settings">Nākamo iestatījumi</string>
+    <string name="brink_p12_shuffle_order_once">Vienreiz sajaukt secību</string>
+    <string name="brink_p12_auto_added">Pievienots automātiski</string>
+    <string name="brink_p12_manually_queued">Ievietots rindā manuāli</string>
+    <string name="brink_p12_not_downloaded">Nav lejupielādēts</string>
+    <string name="brink_p12_playlist_save_limit">Atskaņošanas sarakstā saglabājiet līdz 1000 epizodēm.</string>
+    <string name="brink_p12_unliked">Atzīme “Patīk” noņemta</string>
+    <string name="brink_p12_manage_playlists">Pārvaldīt atskaņošanas sarakstus</string>
+    <string name="brink_p12_manage_playlists_hint">Pieskarieties sarakstam, lai pievienotu šo epizodi. Pieskarieties atzīmētam sarakstam, lai to no tā noņemtu.</string>
+    <string name="brink_p12_removed_from_playlist">Noņemts no %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Izmaiņas nav saglabātas. Pārbaudiet, vai epizode ir pieejama un vai sarakstā ir vieta.</string>
+    <string name="brink_p12_playlist_play_title">Kā atskaņot šo atskaņošanas sarakstu?</string>
+    <string name="brink_p12_playlist_play_body">“Atskaņot nākamo” un “Atskaņot pēdējo” pievieno tikai trūkstošās epizodes un saglabā pašreizējo rindu. Aizstāšana uzreiz sāk atskaņošanu un noņem %1$s. Iepriekšējā rinda tiek saglabāta Nākamo vēsturē.</string>
+    <string name="brink_p12_replace_and_play">Aizstāt Nākamos un atskaņot</string>
+    <string name="brink_p12_playlist_type">Atskaņošanas saraksta veids</string>
+    <string name="brink_p12_playlist_type_manual">Manuāls</string>
+    <string name="brink_p12_playlist_type_smart">Viedais</string>
+    <string name="brink_p12_smart_rule_guide">Izvēlieties kārtulu, lai atbilstošās epizodes tiktu pievienotas automātiski.</string>
+    <string name="brink_p12_smart_footer">Atbilstošās epizodes parādās automātiski.</string>
+    <string name="brink_p12_manual_footer">Izvēlieties epizodes paši jebkuras epizodes izvēlnē.</string>
+    <string name="brink_p12_create_smart_playlist">Izveidot viedo atskaņošanas sarakstu</string>
+    <string name="brink_p12_filters_daily_limit">Filtri un dienas limits</string>
+    <string name="brink_p12_custom_filters_daily_limit">Pielāgoti filtri un dienas limits</string>
+    <string name="brink_p12_auto_add_front">Jaunās epizodes nonāk Nākamo sākumā.</string>
+    <string name="brink_p12_auto_add_end">Jaunās epizodes nonāk Nākamo beigās.</string>
+    <string name="brink_p12_auto_add_starts_newest">Ieslēdzot sāk ar jaunāko pieejamo epizodi, pēc tam pievieno nākotnes izlaidumus.</string>
+    <string name="brink_p12_episode_filters">Epizožu filtri</string>
+    <string name="brink_p12_any_length">Jebkurš garums</string>
+    <string name="brink_p12_unknown_length_passes">Epizodes ar nezināmu garumu iziet cauri garuma filtriem.</string>
+    <string name="brink_p12_minimum_length">Minimālais garums</string>
+    <string name="brink_p12_maximum_length">Maksimālais garums</string>
+    <string name="brink_p12_episode_title">Epizodes nosaukums</string>
+    <string name="brink_p12_title_includes">Nosaukumā ir</string>
+    <string name="brink_p12_title_excludes">Nosaukumā nav</string>
+    <string name="brink_p12_any_of_these_words">Jebkurš no šiem vārdiem</string>
+    <string name="brink_p12_none_of_these_words">Neviens no šiem vārdiem</string>
+    <string name="brink_p12_daily_queue_limit">Rindas dienas limits</string>
+    <string name="brink_p12_daily_limit_footer">Skaita automātiskos pievienojumus no šī raidījuma šajā ierīcē. Epizodes atskaņošana vai noņemšana neatbrīvo vietu. Tiek atiestatīts pusnaktī.</string>
+    <string name="brink_p12_filters_future_only">Izmaiņas attiecas uz nākotnes izlaidumiem. Jau izlaistās epizodes netiks pievienotas vēlreiz.</string>
+    <string name="brink_p12_reset_filters">Atiestatīt filtrus</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="zero">%d min</item>
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="zero">%d dienā</item>
+        <item quantity="one">%d dienā</item>
+        <item quantity="other">%d dienā</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Lejupielādēts automātiski</string>
+    <string name="brink_p12_download_settings">Lejupielādes iestatījumi</string>
+    <string name="brink_p12_library_search_catalog">Meklēt podkāstu katalogā ar tiem pašiem vārdiem.</string>
+    <string name="brink_p12_search_all_podcasts">Meklēt visos podkāstos</string>
+    <string name="brink_p12_search_your_library">Meklēt bibliotēkā</string>
+    <string name="brink_p12_following_status">Sekošana. %1$s</string>
+    <string name="brink_p12_alerts_on">Paziņojumi par jaunām epizodēm ir ieslēgti.</string>
+    <string name="brink_p12_alerts_off">Paziņojumi par jaunām epizodēm ir izslēgti.</string>
+    <string name="brink_p12_alerts_allow">Atļaujiet paziņojumus, lai saņemtu brīdinājumus par jaunām epizodēm.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="zero">Miega taimeris iestatīts uz %d minūtēm</item>
+        <item quantity="one">Miega taimeris iestatīts uz %d minūti</item>
+        <item quantity="other">Miega taimeris iestatīts uz %d minūtēm</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="zero">Miega taimeris iestatīts līdz %d epizožu beigām</item>
+        <item quantity="one">Miega taimeris iestatīts līdz %d epizodes beigām</item>
+        <item quantity="other">Miega taimeris iestatīts līdz %d epizožu beigām</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="zero">Miega taimeris iestatīts līdz %d nodaļu beigām</item>
+        <item quantity="one">Miega taimeris iestatīts līdz %d nodaļas beigām</item>
+        <item quantity="other">Miega taimeris iestatīts līdz %d nodaļu beigām</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="zero">Miega taimeris pagarināts par %d minūtēm</item>
+        <item quantity="one">Miega taimeris pagarināts par %d minūti</item>
+        <item quantity="other">Miega taimeris pagarināts par %d minūtēm</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Miega taimeris izslēgts</string>
+    <string name="brink_p12_now_playing_label">Tagad atskaņo: %1$s, no %2$s</string>
+    <string name="brink_p12_open_full_player">atvērt pilno atskaņotāju</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="zero">Pārvietots uz %1$d. vietu no %2$d</item>
+        <item quantity="one">Pārvietots uz %1$d. vietu no %2$d</item>
+        <item quantity="other">Pārvietots uz %1$d. vietu no %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">no YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Maks. epizožu Nākamajos</string>
+    <string name="brink_podcast_settings_archive_help">“Arhivēt neaktīvās” skaita laiku kopš epizodes pēdējās atskaņošanas, lejupielādes vai skenēšanas. “Paturēt jaunākās” arhivē vecākas epizodes virs šī skaita, saglabājot pašreizējo epizodi, Nākamos un grāmatzīmes.</string>
+    <string name="brink_p12_sleep_set_this_episode">Miega taimeris iestatīts līdz 1 epizodes beigām</string>
+    <string name="brink_p12_sleep_set_this_chapter">Miega taimeris iestatīts līdz 1 nodaļas beigām</string>
+</resources>

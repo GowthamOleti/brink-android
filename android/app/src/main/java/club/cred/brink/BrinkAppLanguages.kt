@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.core.content.edit
+
 import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
@@ -86,14 +88,14 @@ internal object BrinkAppLanguages {
         if (tag.isNotEmpty() && tag in tags(context) && manager.applicationLocales.isEmpty) {
             manager.applicationLocales = LocaleList.forLanguageTags(tag)
         }
-        preferences.edit().remove("tag").apply()
+        preferences.edit { remove("tag") }
     }
 
     fun apply(context: Context, tag: String) {
         require(tag.isEmpty() || tag in tags(context))
         if (Build.VERSION.SDK_INT >= 33) context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
         else {
-            preferences(context).edit().putString("tag", tag).apply()
+            preferences(context).edit { putString("tag", tag) }
             generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.recreate()
         }
     }

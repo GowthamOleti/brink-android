@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">نویں قسط دے انتباہات</string>
+    <string name="brink_p15_au_alerts">نویں قسط دے انتباہات</string>
+    <string name="brink_p15_au_links_title">قسطاں دیاں حداں تے لنک</string>
+    <string name="brink_p15_au_bedtime_not_now">اجے نئیں</string>
+    <string name="brink_p15_au_folder_restore">بحال کرو</string>
+    <string name="brink_p15_ex_walk_1_title">Brink تے جی آیاں نوں۔</string>
+    <string name="brink_p15_ex_walk_3_title">ابواب</string>
+    <string name="brink_p15_ex_walk_next">اگلا صفحہ</string>
+    <string name="brink_p15_ex_walk_done">سننا شروع کرو</string>
+    <string name="brink_p15_ex_walk_skip">چھڈو</string>
+    <string name="brink_p15_ex_walk_page">صفحہ %1$d از %2$d</string>
+    <string name="brink_p15_ex_tap_details">قسط دی تفصیلات</string>
+    <string name="brink_p15_ex_tap_play">چلاؤ</string>
+    <string name="brink_p15_ex_tap_download">ڈاؤن لوڈ کرو</string>
+    <string name="brink_p15_ex_compact">چھوٹے قسط کارڈ</string>
+    <string name="brink_p15_ex_preview">پیش نظارہ</string>
+    <string name="brink_p15_ex_whats_new_unread">نواں</string>
+    <string name="brink_p15_ex_topic_home">ہوم</string>
+    <string name="brink_p15_ex_topic_up_next">اگلا</string>
+    <string name="brink_p15_ex_topic_library">لائبریری</string>
+    <string name="brink_p15_ex_search_settings">ترتیبات</string>
+    <string name="brink_p15_un_expanded">کھلیا ہویا</string>
+    <string name="brink_p15_un_collapsed">سمٹیا ہویا</string>
+    <string name="brink_p15_un_like">پسند کرو</string>
+    <string name="brink_settings_reminders">سنن دیاں یاد دہانیاں</string>
+</resources>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">אָנהייב</string>
+    <string name="brink_p15_open_brink_to">עפֿן Brink אויף</string>
+    <string name="brink_p15_open_brink_to_help">קלייַב אויס דעם ערשטן בלאַט וואָס דו זעסט ווען Brink עפֿנט זיך.</string>
+    <string name="brink_p15_page_inbox">ינבאָקס</string>
+    <string name="brink_p15_page_library">ביבליאָטעק</string>
+    <string name="brink_p15_page_search">זוכן</string>
+    <string name="brink_p15_inbox_search">זוכן נייַע עפּיזאָדן</string>
+    <string name="brink_p15_inbox_no_matches">קיין פּאַסיקע רעזולטאַטן</string>
+    <string name="brink_p15_inbox_no_matches_body">פּרוביר אַן אַנדער טיטל, פּראָגראַם אָדער פֿראַזע פֿון אַן עפּיזאָד־באַשרייַבונג.</string>
+    <string name="brink_p15_inbox_caught_up">אַלץ איז דורכגעהערט</string>
+    <string name="brink_p15_inbox_caught_up_body">עפּיזאָדן וואָס דו שטעלסט אין ריי, ענדיקסט אָדער אַרכיווירסט, פֿאַרלאָזן דעם ינבאָקס. קוק אין הער־ריי, צוהערן־געשיכטע אָדער אַרכיוו.</string>
+    <string name="brink_p15_inbox_check_new">קאָנטראָלירן פֿאַר נייַע עפּיזאָדן</string>
+    <string name="brink_p15_inbox_heading_tip">טאַפּ אויף אַ קעפּל כּדי צונויפֿצולייגן אָדער אויפֿצועפֿענען זייַנע עפּיזאָדן.</string>
+    <string name="brink_p15_pill_show_first">רוקן צום אָנהייב</string>
+    <string name="brink_p15_pill_open_here">אָנהייבן דעם ינבאָקס מיט דעם פֿילטער</string>
+    <string name="brink_p15_pill_hide">באַהאַלטן פֿילטער</string>
+    <string name="brink_p15_group_collapsed">צונויפֿגעלייגט</string>
+    <string name="brink_p15_group_expanded">אויפֿגעעפֿנט</string>
+    <string name="brink_p15_group_by_genre">לויט זשאַנער</string>
+    <string name="brink_p15_group_other">אַנדערע</string>
+    <string name="brink_p15_episodes_per_show">עפּיזאָדן פּער פּראָגראַם</string>
+    <string name="brink_p15_home_layout">היים־אויסשטעל</string>
+    <string name="brink_p15_home_standard">נאָרמאַל</string>
+    <string name="brink_p15_home_simple">פּשוט</string>
+    <string name="brink_p15_home_standard_help">הייב אָן מיט דעם קאַרוסעל און די היים־אָפּטיילן וואָס דו האָסט אויסגעקליבן.</string>
+    <string name="brink_p15_home_simple_help">הייב אָן מיט פֿאָרזעצן צוהערן און דייַן ינבאָקס.</string>
+    <string name="brink_p15_home_simple_inbox_help">עפֿן גלייַך דייַן ינבאָקס.</string>
+    <string name="brink_p15_expected_card">דערוואַרטע אַרויסגאַבעס</string>
+    <string name="brink_p15_expected_card_help">די קאַרטל וואָס ווייַזט וועלכע פּראָגראַמען ווערן הייַנט דערוואַרט. דער פֿולער פּלאַן בלייַבט אין דעם ינבאָקס־מעניו.</string>
+    <string name="brink_p15_carousel_source">ווייַזן אין דעם קאַרוסעל</string>
+    <string name="brink_p15_carousel_cards">קאַרטלעך</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="one">%d קאַרטל</item>
+        <item quantity="other">%d קאַרטלעך</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">נייַע עפּיזאָדן</string>
+    <string name="brink_p15_carousel_starred">פֿון דייַנע באַשטערנטע פּראָגראַמען</string>
+    <string name="brink_p15_carousel_new_help">אַלץ נייַס פֿון פּראָגראַמען וואָס דו פֿאָלגסט נאָך.</string>
+    <string name="brink_p15_carousel_up_next_help">די עפּיזאָדן וואָס דו האָסט געשטעלט אין ריי, אין שפּיל־סדר.</string>
+    <string name="brink_p15_carousel_starred_help">נייַע עפּיזאָדן פֿון די פּראָגראַמען וואָס דו הערסט צו אַממייסטן.</string>
+    <string name="brink_p15_carousel_empty_new">איצט גאָרנישט נייַס</string>
+    <string name="brink_p15_carousel_empty_new_body">פֿאָלג נאָך אַ פּראָגראַם און זייַנע נייַע עפּיזאָדן וועלן זיך באַווייַזן דאָ, גרייט צו שפּילן.</string>
+    <string name="brink_p15_carousel_empty_up_next">נאָך גאָרנישט אין ריי</string>
+    <string name="brink_p15_carousel_empty_up_next_body">לייג צו אַן עפּיזאָד צו דייַן ריי און ער וועט זיך דאָ אויפֿשטעלן.</string>
+    <string name="brink_p15_carousel_empty_starred">נאָך קיין באַליבטע</string>
+    <string name="brink_p15_carousel_empty_starred_body">הער צו אַ פּראָגראַם אַ וויַילע און זייַנע נייַע עפּיזאָדן וועלן פֿירן דעם קאַרוסעל.</string>
+    <string name="brink_p15_carousel_show_new">ווייַזן נייַע עפּיזאָדן</string>
+    <string name="brink_p15_auto_added_up_next">אויטאָמאַטיש צוגעגעבן צו הער־ריי</string>
+    <string name="brink_p15_releases_stale">די אַרויסגאַבעס קענען זייַן פֿאַרעלטערט</string>
+    <string name="brink_p15_releases_stale_body">לעצטנס דערהייַנטיקט %1$s.</string>
+    <string name="brink_p15_swipe_left_edge">פֿולער סוויפּ אויף לינקס</string>
+    <string name="brink_p15_show_limits">פּראָגראַם־גרענעצן</string>
+    <string name="brink_p15_show_limits_help">גיב אַ פּראָגראַם זייַן אייגענע צאָל עפּיזאָדן אַ טאָג.</string>
+    <string name="brink_p15_search_followed_shows">זוכן פּראָגראַמען וואָס דו פֿאָלגסט נאָך</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="one">%d פּראָגראַם האָט אַן אייגענעם גרענעץ</item>
+        <item quantity="other">%d פּראָגראַמען האָבן אַן אייגענעם גרענעץ</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">אַ פֿולער סוויפּ פֿירט אויס די אויסערלעכסטע אַקציע. סוויפּ אויף רעכטס שטעלט דעם עפּיזאָד אין ריי; סוויפּ אויף לינקס אַרכיווירט אים אָדער צייכנט אים ווי געהערט.</string>
+    <string name="brink_p15_your_schedule">דייַן פּלאַן</string>
+    <string name="brink_p15_good_morning">גוט מאָרגן</string>
+    <string name="brink_p15_good_afternoon">גוטן נאָכמיטאָג</string>
+    <string name="brink_p15_good_evening">גוטן אָוונט</string>
+    <string name="brink_p15_tomorrow">מאָרגן</string>
+    <string name="brink_p15_next_hour">קומענדיקע שעה</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="one">קומענדיקע %d שעה</item>
+        <item quantity="other">קומענדיקע %d שעה</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד וואָס קומט אַרויס הייַנט — %2$d איז שוין אַרויס און %3$d ווערט דערוואַרט אין די %4$s.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן וואָס קומען אַרויס הייַנט — %2$d זענען שוין אַרויס און %3$d ווערן דערוואַרט אין די %4$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד וואָס קומט אַרויס הייַנט — %2$d איז שוין אַרויס און %3$d ווערט נאָך דערוואַרט.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן וואָס קומען אַרויס הייַנט — %2$d זענען שוין אַרויס און %3$d ווערן נאָך דערוואַרט.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט הייַנט — נאָך נישט אַרויס, דערוואַרט אין די %2$s.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט הייַנט — קיינער נאָך נישט אַרויס, אַלע דערוואַרט אין די %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט הייַנט — נאָך נישט אַרויס.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט הייַנט — קיינער נאָך נישט אַרויס.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="one">דייַן %1$d עפּיזאָד וואָס איז דערוואַרט הייַנט איז שוין אַרויס.</item>
+        <item quantity="other">אַלע %1$d עפּיזאָדן וואָס זענען דערוואַרט הייַנט זענען שוין אַרויס.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט מאָרגן, אַרום %2$s.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט מאָרגן, אָנהייבנדיק אַרום %2$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט מאָרגן.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט מאָרגן.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט %2$s, אַרום %3$s.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט %2$s, אָנהייבנדיק אַרום %3$s.</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="one">דו האָסט %1$d עפּיזאָד דערוואַרט %2$s.</item>
+        <item quantity="other">דו האָסט %1$d עפּיזאָדן דערוואַרט %2$s.</item>
+    </plurals>
+    <string name="brink_p15_now">איצט · %1$s</string>
+    <string name="brink_p15_delayed">פֿאַרשפּעטיקט</string>
+    <string name="brink_p15_new_daily">נייַע עפּיזאָדן יעדן טאָג</string>
+    <string name="brink_p15_usually_drops">קומט געוויינטלעך אַרויס %1$s</string>
+    <string name="brink_p15_surprise_drop">איבערראַשנדיקע אַרויסגאַבע</string>
+    <string name="brink_p15_back_after">צוריק נאָך %1$s</string>
+    <string name="brink_p15_span_pair">%1$s און %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="one">%d טאָג</item>
+        <item quantity="other">%d טעג</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="one">%d חודש</item>
+        <item quantity="other">%d חדשים</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="one">%d יאָר</item>
+        <item quantity="other">%d יאָר</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">גאָרנישט דערוואַרט</string>
+    <string name="brink_p15_nothing_expected_on">קיין פּראָגראַם וואָס דו פֿאָלגסט נאָך קומט נישט געוויינטלעך אַרויס %1$s.</string>
+    <string name="brink_p15_cadence_daily">טעגלעך</string>
+    <string name="brink_p15_cadence_every">יעדן %1$s</string>
+    <string name="brink_p15_cadence_weekly">וועכנטלעך</string>
+    <string name="brink_p15_cadence_biweekly">יעדע צוויי וואָכן</string>
+    <string name="brink_p15_cadence_monthly">חודשלעך</string>
+    <string name="brink_p15_cadence_occasional">פֿון צייַט צו צייַט</string>
+    <string name="brink_p15_mark_as_played">צייכענען ווי געהערט</string>
+    <string name="brink_p15_mark_at_the_end">בײַם סוף</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="one">%d מינוט געבליבן</item>
+        <item quantity="other">%d מינוט געבליבן</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="one">ענדיק ווען %d מינוט בלייַבט, אַז די סוף־טיילן זאָלן אים נישט לאָזן נישט־געענדיקט. פּויזירן ווערט קיינמאָל נישט גערעכנט. אונטער 10 מינוט, ווערט 90%% געהערט גערעכנט.</item>
+        <item quantity="other">ענדיק ווען %d מינוט בלייַבן, אַז די סוף־טיילן זאָלן אים נישט לאָזן נישט־געענדיקט. פּויזירן ווערט קיינמאָל נישט גערעכנט. אונטער 10 מינוט, ווערט 90%% געהערט גערעכנט.</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">ענדיק נאָר גאָר בײַם סוף.</string>
+    <string name="brink_p15_rewind_on_resume">צוריקדרייען בײַם פֿאָרזעצן</string>
+    <string name="brink_p15_rewind_on_resume_help">שפּיל איבער אַ ביסל אַודיאָ נאָך דעם ווי דו ביסט געווען אַוועק, כּדי דו זאָלסט קענען צוריקכאַפּן דעם קאָנטעקסט.</string>
+    <string name="brink_p15_rewind_amounts_footer">וויפֿל עס ווערט איבערגעשפּילט הענגט אָפּ פֿון ווי לאַנג דו האָסט פּויזירט.</string>
+    <string name="brink_p15_rewind_right_away">גלייַך</string>
+    <string name="brink_p15_rewind_after_30_minutes">נאָך 30 מינוט</string>
+    <string name="brink_p15_rewind_more_than_a_day">מער ווי 24 שעה</string>
+    <string name="brink_p15_rewind_none">קיין</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="one">%d סעקונדע</item>
+        <item quantity="other">%d סעקונדעס</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="one">%d מינוט</item>
+        <item quantity="other">%d מינוט</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">ווייַזן דעם פֿולן שפּילער ווען דו הייבסט אָן אַ נייַעם עפּיזאָד אין Brink.</string>
+    <string name="brink_p15_bookmarks">בוקמאַרקס</string>
+    <string name="brink_p15_one_tap_bookmark">בוקמאַרק מיט איין טאַפּ</string>
+    <string name="brink_p15_one_tap_bookmark_help">היט אָפּ אַ בוקמאַרק גלייַך ווען דו טאַפּסט בוקמאַרק אין שפּילער. האַלט אָנגעדריקט דעם קנעפּל כּדי צוצולייגן אַ נאָטיץ.</string>
+    <string name="brink_p15_bookmark_chime">בוקמאַרק־קלונג</string>
+    <string name="brink_p15_bookmark_chime_help">שפּיל אַ קורצן קלאַנג יעדעס מאָל ווען אַ בוקמאַרק ווערט אָפּגעהיט.</string>
+    <string name="brink_p15_bookmark_saved">בוקמאַרק אָפּגעהיט</string>
+    <string name="brink_p15_bookmark_with_note">צולייגן אַ בוקמאַרק מיט אַ נאָטיץ</string>
+    <string name="brink_p15_download_upcoming">אַראָפּלאָדן קומענדיקע עפּיזאָדן</string>
+    <string name="brink_p15_no_upcoming_downloads">קיין קומענדיקע עפּיזאָדן דאַרפֿן נישט אַראָפּגעלאָדן ווערן.</string>
+    <string name="brink_p15_mark_up_next_played">צייכענען הער־ריי ווי געהערט</string>
+    <string name="brink_p15_mark_up_next_played_title">צייכענען הער־ריי ווי געהערט?</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="one">%d וואַרטנדיקער עפּיזאָד וועט ווערן געצייכנט ווי געהערט און פֿאַרלאָזן הער־ריי. דו קענסט צוריקשטעלן דעם סדר פֿון הער־ריי היסטאָריע.</item>
+        <item quantity="other">%d וואַרטנדיקע עפּיזאָדן וועלן ווערן געצייכנט ווי געהערט און פֿאַרלאָזן הער־ריי. דו קענסט צוריקשטעלן דעם סדר פֿון הער־ריי היסטאָריע.</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">צייכענען אַלץ ווי געהערט</string>
+    <string name="brink_p15_queue_at_speed">%1$s · בײַ %2$s</string>
+    <string name="brink_p15_history_search">זוכן עפּיזאָדן און פּראָגראַמען</string>
+    <string name="brink_p15_history_all">אַלע</string>
+    <string name="brink_p15_history_in_progress">אין פּראָגרעס</string>
+    <string name="brink_p15_history_played">געהערט</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">סאָרטירן</string>
+    <string name="brink_p15_history_sort_recent">נייַסטע ערשט</string>
+    <string name="brink_p15_history_sort_oldest">עלטסטע ערשט</string>
+    <string name="brink_p15_history_sort_show">נאָמען פֿון פּראָגראַם</string>
+    <string name="brink_p15_history_sort_length">לענג פֿון עפּיזאָד</string>
+    <string name="brink_p15_history_this_week">פֿריִער די וואָך</string>
+    <string name="brink_p15_history_this_month">דעם חודש</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% צוגעהערט</string>
+    <string name="brink_p15_history_none_in_progress">קיין עפּיזאָדן אין פּראָגרעס</string>
+    <string name="brink_p15_history_none_played">קיין געהערטע עפּיזאָדן</string>
+    <string name="brink_p15_history_show_all">ווייַזן אַלע</string>
+    <string name="brink_p15_history_remove_selected">אַוועקנעמען פֿון געשיכטע</string>
+    <string name="brink_p15_history_remove_detail">אָפּגעהיטע ערטער, געהערט־צייכנס און צוהערן סטאַטיסטיק בלייַבן.</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="one">אַוועקנעמען %d עפּיזאָד פֿון געשיכטע?</item>
+        <item quantity="other">אַוועקנעמען %d עפּיזאָדן פֿון געשיכטע?</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="one">אַוועקנעמען %d עפּיזאָד</item>
+        <item quantity="other">אַוועקנעמען %d עפּיזאָדן</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">לעצטע אַקטיוויטעט</string>
+    <string name="brink_p15_stats_share">טיילן סטאַטיסטיק</string>
+    <string name="brink_p15_privacy_permissions">Brink־דערלויבענישן אין Android־סעטטינגס</string>
+    <string name="brink_p15_privacy_permissions_detail">נאָוטאַפאַקיישאַנז, סטאָרידזש און אַנדער צוטריט</string>
+    <string name="brink_p15_privacy_how_title">ווי Brink באַהאַנדלט דאַטן</string>
+    <string name="brink_p15_privacy_no_tracking">קיין נאָכשפּירן צווישן אַפּס</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink שפּירט דיך נישט נאָך אויף אַנדערע פֿירמעס אַפּס אָדער וועבזייטלעך.</string>
+</resources>

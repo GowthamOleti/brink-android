@@ -1,0 +1,28 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">නව කථාංග ඇඟවීම්</string>
+    <string name="brink_p15_au_alerts">නව කථාංග ඇඟවීම්</string>
+    <string name="brink_p15_au_links_title">කථාංග සීමා සහ සබැඳි</string>
+    <string name="brink_p15_au_bedtime_not_now">දැන් නොවේ</string>
+    <string name="brink_p15_au_folder_restore">ප්‍රතිෂ්ඨාපනය කරන්න</string>
+    <string name="brink_p15_ex_walk_1_title">Brink වෙත සාදරයෙන් පිළිගනිමු</string>
+    <string name="brink_p15_ex_walk_3_title">පරිච්ඡේද</string>
+    <string name="brink_p15_ex_walk_next">ඊළඟ</string>
+    <string name="brink_p15_ex_walk_done">සවන් දීමට පටන් ගන්න</string>
+    <string name="brink_p15_ex_walk_skip">මඟ හරින්න</string>
+    <string name="brink_p15_ex_walk_page">පිටුව %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">කථාංග විස්තර</string>
+    <string name="brink_p15_ex_tap_play">වාදනය කරන්න</string>
+    <string name="brink_p15_ex_tap_download">බාගන්න</string>
+    <string name="brink_p15_ex_compact">සංයුක්ත කථාංග කාඩ්පත්</string>
+    <string name="brink_p15_ex_preview">පෙරදසුන</string>
+    <string name="brink_p15_ex_whats_new_unread">අලුත්</string>
+    <string name="brink_p15_ex_topic_home">මුල් පිටුව</string>
+    <string name="brink_p15_ex_topic_up_next">ඊළඟට</string>
+    <string name="brink_p15_ex_topic_library">පුස්තකාලය</string>
+    <string name="brink_p15_ex_topic_search">සොයන්න</string>
+    <string name="brink_p15_ex_search_settings">සැකසීම්</string>
+    <string name="brink_p15_un_expanded">දිග හැර ඇත</string>
+    <string name="brink_p15_un_collapsed">හකුළා ඇත</string>
+    <string name="brink_p15_un_like">කැමති වන්න</string>
+    <string name="brink_settings_reminders">සවන් දීමේ මතක් කිරීම්</string>
+</resources>

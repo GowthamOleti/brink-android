@@ -37,8 +37,8 @@
     <string name="brink_msg_episode_actions_could_not_finish_try_aga_9e7db9">Les actions de l’épisode n’ont pas pu se terminer. Réessayez.</string>
     <string name="brink_msg_queue_changed_but_its_undo_history_could_2550bd">File d’attente modifiée, mais son historique d’annulation n’a pas pu être enregistré.</string>
     <string name="brink_msg_up_next_could_not_be_sorted_try_again_0575e0">La file d’attente n’a pas pu être triée. Réessayez.</string>
-    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Cet historique de file d’attente appartient à une ancienne bibliothèque.</string>
-    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">L’historique de la file d’attente n’a pas pu être restauré. Réessayez.</string>
+    <string name="brink_msg_this_queue_history_belongs_to_an_older_l_2a20e1">Cet historique de la file d’attente appartient à une ancienne bibliothèque.</string>
+    <string name="brink_msg_queue_history_could_not_be_restored_plea_b3b1ef">Impossible de restaurer l’historique de la file d’attente. Veuillez réessayer.</string>
     <string name="brink_msg_removed_from_up_next_410e02">Retiré de la file d’attente</string>
     <string name="brink_msg_playback_changed_before_the_queue_edit_p_173ed9">La lecture a changé avant la modification de la file d’attente. Réessayez.</string>
     <string name="brink_msg_the_passage_could_not_be_bookmarked_549571">Le passage n’a pas pu être ajouté aux signets.</string>
@@ -94,8 +94,8 @@
     <string name="brink_msg_up_next_is_already_in_this_order_574c59">La file d’attente est déjà dans cet ordre</string>
     <string name="brink_msg_queue_sorted_saving_will_retry_747997">File d’attente triée. L’enregistrement sera retenté.</string>
     <string name="brink_msg_queue_sorted_undo_history_could_not_be_s_aa1ded">File d’attente triée. L’historique d’annulation n’a pas pu être enregistré.</string>
-    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">File d’attente triée · Annulation dans l’historique de la file d’attente</string>
-    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">La file d’attente a changé. Rouvrez l’historique de la file d’attente et réessayez.</string>
+    <string name="brink_msg_queue_sorted_undo_in_queue_history_f59f12">File triée · Annuler dans l’historique de la file d’attente</string>
+    <string name="brink_msg_queue_changed_reopen_queue_history_and_t_e99d8b">La file a changé. Rouvrez l’historique de la file d’attente et réessayez.</string>
     <string name="brink_msg_up_next_restored_4bc669">File d’attente restaurée</string>
     <string name="brink_msg_no_episodes_to_add_46f603">Aucun épisode à ajouter</string>
     <string name="brink_msg_undo_history_could_not_be_saved_c8c7a7">L’historique d’annulation n’a pas pu être enregistré</string>

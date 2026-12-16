@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p15_startup">စတင်ခြင်း</string>
+    <string name="brink_p15_open_brink_to">Brink ဖွင့်လျှင် ပြမည့်စာမျက်နှာ</string>
+    <string name="brink_p15_open_brink_to_help">Brink ကို ဖွင့်သည့်အခါ ပထမဆုံးမြင်ရမည့် စာမျက်နှာကို ရွေးပါ။</string>
+    <string name="brink_p15_page_inbox">ဝင်စာ</string>
+    <string name="brink_p15_page_library">ဒစ်ဂျစ်တိုက်</string>
+    <string name="brink_p15_page_search">ရှာရန်</string>
+    <string name="brink_p15_inbox_search">အပိုင်းအသစ်များ ရှာရန်</string>
+    <string name="brink_p15_inbox_no_matches">ကိုက်ညီသည်များ မရှိပါ</string>
+    <string name="brink_p15_inbox_no_matches_body">အခြားခေါင်းစဉ်၊ ရှိုး သို့မဟုတ် အပိုင်းဖော်ပြချက်မှ စကားစုကို စမ်းကြည့်ပါ။</string>
+    <string name="brink_p15_inbox_caught_up">အားလုံး မီပြီ</string>
+    <string name="brink_p15_inbox_caught_up_body">တန်းစီထားသော၊ နားထောင်ပြီးသော သို့မဟုတ် မော်ကွန်းတင်ထားသော အပိုင်းများသည် ဝင်စာမှ ထွက်သွားပါသည်။ နောက်ဖွင့်ရန်၊ နားထောင်မှုမှတ်တမ်း သို့မဟုတ် မော်ကွန်းတွင် ကြည့်ပါ။</string>
+    <string name="brink_p15_inbox_check_new">အပိုင်းအသစ်များ စစ်ဆေးရန်</string>
+    <string name="brink_p15_inbox_heading_tip">ခေါင်းစဉ်ကို တို့၍ ၎င်း၏အပိုင်းများကို ခေါက်ရန် သို့မဟုတ် ဖြန့်ရန်။</string>
+    <string name="brink_p15_pill_show_first">ရှေ့ဆုံးသို့ ရွှေ့ရန်</string>
+    <string name="brink_p15_pill_open_here">ဝင်စာကို ဤစစ်ထုတ်မှုဖြင့် စတင်ရန်</string>
+    <string name="brink_p15_pill_hide">စစ်ထုတ်မှုကို ဝှက်ရန်</string>
+    <string name="brink_p15_group_collapsed">ခေါက်ထားသည်</string>
+    <string name="brink_p15_group_expanded">ဖြန့်ထားသည်</string>
+    <string name="brink_p15_group_by_genre">အမျိုးအစားအလိုက်</string>
+    <string name="brink_p15_group_other">အခြား</string>
+    <string name="brink_p15_episodes_per_show">ရှိုးတစ်ခုလျှင် အပိုင်းအရေအတွက်</string>
+    <string name="brink_p15_home_layout">ပင်မ အပြင်အဆင်</string>
+    <string name="brink_p15_home_standard">စံ</string>
+    <string name="brink_p15_home_simple">ရိုးရှင်း</string>
+    <string name="brink_p15_home_standard_help">ကာရိုဆယ်နှင့် သင်ရွေးထားသော ပင်မကဏ္ဍများဖြင့် စတင်ပါ။</string>
+    <string name="brink_p15_home_simple_help">ဆက်နားထောင်ရန်နှင့် သင့်ဝင်စာဖြင့် စတင်ပါ။</string>
+    <string name="brink_p15_home_simple_inbox_help">သင့်ဝင်စာသို့ တိုက်ရိုက်ဖွင့်ပါ။</string>
+    <string name="brink_p15_expected_card">မျှော်မှန်းထုတ်ဝေမှုများ</string>
+    <string name="brink_p15_expected_card_help">ယနေ့ မည်သည့်ရှိုးများ ထွက်ရန်ရှိသည်ကို ပြသော ကတ်။ အချိန်ဇယားအပြည့်အစုံသည် ဝင်စာမီနူးတွင် ရှိနေဆဲဖြစ်သည်။</string>
+    <string name="brink_p15_carousel_source">ကာရိုဆယ်တွင် ပြရန်</string>
+    <string name="brink_p15_carousel_cards">ကတ်များ</string>
+    <plurals name="brink_p15_carousel_cards_count">
+        <item quantity="other">ကတ် %d ခု</item>
+    </plurals>
+    <string name="brink_p15_carousel_new">အပိုင်းအသစ်များ</string>
+    <string name="brink_p15_carousel_starred">သင်ကြယ်ပွင့်ပေးထားသော ရှိုးများမှ</string>
+    <string name="brink_p15_carousel_new_help">သင်လိုက်ကြည့်နေသော ရှိုးများမှ အသစ်အားလုံး။</string>
+    <string name="brink_p15_carousel_up_next_help">သင်တန်းစီထားသော အပိုင်းများ၊ ဖွင့်မည့်အစီအစဉ်အတိုင်း။</string>
+    <string name="brink_p15_carousel_starred_help">သင်အများဆုံး နားထောင်သော ရှိုးများမှ အပိုင်းအသစ်များ။</string>
+    <string name="brink_p15_carousel_empty_new">ယခု အသစ်မရှိသေးပါ</string>
+    <string name="brink_p15_carousel_empty_new_body">ရှိုးတစ်ခုကို လိုက်ကြည့်လျှင် ၎င်း၏အပိုင်းအသစ်များ ဤနေရာတွင် ဖွင့်ရန်အသင့် ပေါ်လာပါမည်။</string>
+    <string name="brink_p15_carousel_empty_up_next">တန်းစီထားသည် မရှိသေးပါ</string>
+    <string name="brink_p15_carousel_empty_up_next_body">အပိုင်းတစ်ခုကို သင့်တန်းစီစာရင်းထဲ ထည့်လျှင် ဤနေရာတွင် စီထားပါမည်။</string>
+    <string name="brink_p15_carousel_empty_starred">အကြိုက်ဆုံး မရှိသေးပါ</string>
+    <string name="brink_p15_carousel_empty_starred_body">ရှိုးတစ်ခုကို အချိန်အတန်ကြာ နားထောင်လျှင် ၎င်း၏အပိုင်းအသစ်များသည် ဤကာရိုဆယ်၏ ရှေ့ဆုံးတွင် ရှိပါမည်။</string>
+    <string name="brink_p15_carousel_show_new">အပိုင်းအသစ်များ ပြရန်</string>
+    <string name="brink_p15_auto_added_up_next">နောက်ဖွင့်ရန်သို့ အလိုအလျောက် ထည့်ပြီး</string>
+    <string name="brink_p15_releases_stale">ထုတ်ဝေမှုအချက်အလက် ခေတ်မမီတော့နိုင်ပါ</string>
+    <string name="brink_p15_releases_stale_body">နောက်ဆုံး အပ်ဒိတ်လုပ်ချိန် %1$s။</string>
+    <string name="brink_p15_swipe_left_edge">ဘယ်ဘက်သို့ အဆုံးထိ ပွတ်ဆွဲရန်</string>
+    <string name="brink_p15_show_limits">ရှိုးအလိုက် ကန့်သတ်ချက်များ</string>
+    <string name="brink_p15_show_limits_help">ရှိုးတစ်ခုအတွက် တစ်ရက်လျှင် အပိုင်းအရေအတွက်ကို သီးသန့်သတ်မှတ်ပါ။</string>
+    <string name="brink_p15_search_followed_shows">လိုက်ကြည့်နေသော ရှိုးများ ရှာရန်</string>
+    <plurals name="brink_p15_show_limits_count">
+        <item quantity="other">ရှိုး %d ခုတွင် ကိုယ်ပိုင်ကန့်သတ်ချက် ရှိသည်</item>
+    </plurals>
+    <string name="brink_p15_swipe_help">အဆုံးထိ ပွတ်ဆွဲလျှင် အပြင်ဆုံးလုပ်ဆောင်ချက်ကို လုပ်ဆောင်ပါသည်။ ညာဘက်ပွတ်ဆွဲလျှင် အပိုင်းကို တန်းစီပြီး ဘယ်ဘက်ပွတ်ဆွဲလျှင် မော်ကွန်းတင် သို့မဟုတ် ဖွင့်ပြီးဟု မှတ်သားပါသည်။</string>
+    <string name="brink_p15_your_schedule">သင့်အချိန်ဇယား</string>
+    <string name="brink_p15_good_morning">မင်္ဂလာနံနက်ခင်းပါ</string>
+    <string name="brink_p15_good_afternoon">မင်္ဂလာနေ့လယ်ခင်းပါ</string>
+    <string name="brink_p15_good_evening">မင်္ဂလာညနေခင်းပါ</string>
+    <string name="brink_p15_tomorrow">မနက်ဖြန်</string>
+    <string name="brink_p15_next_hour">နောက် ၁ နာရီ</string>
+    <plurals name="brink_p15_next_hours">
+        <item quantity="other">နောက် %d နာရီ</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed_hours">
+        <item quantity="other">ယနေ့ သင့်တွင် ထွက်မည့်အပိုင်း %1$d ခု ရှိသည် — %2$d ခု ထွက်ပြီးပြီး %3$d ခုကို %4$s အတွင်း မျှော်မှန်းထားသည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_mixed">
+        <item quantity="other">ယနေ့ သင့်တွင် ထွက်မည့်အပိုင်း %1$d ခု ရှိသည် — %2$d ခု ထွက်ပြီးပြီး %3$d ခု ကျန်သေးသည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending_hours">
+        <item quantity="other">ယနေ့ သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိသည် — မထွက်သေးဘဲ %2$s အတွင်း မျှော်မှန်းထားသည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_pending">
+        <item quantity="other">ယနေ့ သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိသည် — မထွက်သေးပါ။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_all_out">
+        <item quantity="other">ယနေ့ မျှော်မှန်းထားသော အပိုင်း %1$d ခုလုံး ထွက်ပြီးပါပြီ။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow_time">
+        <item quantity="other">မနက်ဖြန် သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိပြီး %2$s ခန့်မှ စတင်ပါမည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_tomorrow">
+        <item quantity="other">မနက်ဖြန် သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိသည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day_time">
+        <item quantity="other">%2$sနေ့တွင် သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိပြီး %3$s ခန့်မှ စတင်ပါမည်။</item>
+    </plurals>
+    <plurals name="brink_p15_briefing_day">
+        <item quantity="other">%2$sနေ့တွင် သင့်တွင် မျှော်မှန်းထားသော အပိုင်း %1$d ခု ရှိသည်။</item>
+    </plurals>
+    <string name="brink_p15_now">ယခု · %1$s</string>
+    <string name="brink_p15_delayed">နောက်ကျနေသည်</string>
+    <string name="brink_p15_new_daily">နေ့စဉ် အပိုင်းအသစ်</string>
+    <string name="brink_p15_usually_drops">များသောအားဖြင့် %1$sနေ့တွင် ထွက်သည်</string>
+    <string name="brink_p15_surprise_drop">မမျှော်လင့်ဘဲ ထွက်လာသည်</string>
+    <string name="brink_p15_back_after">%1$s ကြာပြီးနောက် ပြန်လာသည်</string>
+    <string name="brink_p15_span_pair">%1$s နှင့် %2$s</string>
+    <plurals name="brink_p15_span_days">
+        <item quantity="other">%d ရက်</item>
+    </plurals>
+    <plurals name="brink_p15_span_months">
+        <item quantity="other">%d လ</item>
+    </plurals>
+    <plurals name="brink_p15_span_years">
+        <item quantity="other">%d နှစ်</item>
+    </plurals>
+    <string name="brink_p15_nothing_expected">မျှော်မှန်းထားသည် မရှိပါ</string>
+    <string name="brink_p15_nothing_expected_on">သင်လိုက်ကြည့်နေသော ရှိုးများထဲတွင် %1$sနေ့တွင် ပုံမှန်ထွက်သည့် ရှိုး မရှိပါ။</string>
+    <string name="brink_p15_cadence_daily">နေ့စဉ်</string>
+    <string name="brink_p15_cadence_every">%1$sနေ့တိုင်း</string>
+    <string name="brink_p15_cadence_weekly">အပတ်စဉ်</string>
+    <string name="brink_p15_cadence_biweekly">နှစ်ပတ်တစ်ကြိမ်</string>
+    <string name="brink_p15_cadence_monthly">လစဉ်</string>
+    <string name="brink_p15_cadence_occasional">ရံဖန်ရံခါ</string>
+    <string name="brink_p15_mark_as_played">ဖွင့်ပြီးဟု မှတ်သားရန်</string>
+    <string name="brink_p15_mark_at_the_end">အဆုံးတွင်</string>
+    <plurals name="brink_p15_minutes_left">
+        <item quantity="other">%d မိနစ် ကျန်</item>
+    </plurals>
+    <plurals name="brink_p15_mark_window_help">
+        <item quantity="other">%d မိနစ် ကျန်သည့်အခါ ပြီးဆုံးဟု သတ်မှတ်သဖြင့် နိဂုံးပိုင်းကြောင့် မပြီးဘဲ ကျန်မနေပါ။ ခေတ္တရပ်ခြင်းကို ဘယ်တော့မှ မရေတွက်ပါ။ ၁၀ မိနစ်အောက် အပိုင်းများတွင် 90%% ဖွင့်လျှင် ပြီးဆုံးဟု ရေတွက်သည်။</item>
+    </plurals>
+    <string name="brink_p15_mark_at_end_help">အဆုံးအထိ ရောက်မှသာ ပြီးဆုံးဟု သတ်မှတ်ပါ။</string>
+    <string name="brink_p15_rewind_on_resume">ပြန်ဖွင့်သည့်အခါ နောက်ပြန်ရစ်ရန်</string>
+    <string name="brink_p15_rewind_on_resume_help">အချိန်အတန်ကြာ ထွက်သွားပြီးနောက် အသံအနည်းငယ်ကို ပြန်ဖွင့်ပေးသဖြင့် အကြောင်းအရာကို ပြန်လည်မှတ်မိနိုင်ပါသည်။</string>
+    <string name="brink_p15_rewind_amounts_footer">ပြန်ဖွင့်သည့်ပမာဏသည် သင်ခေတ္တရပ်ထားသည့် ကြာချိန်ပေါ် မူတည်သည်။</string>
+    <string name="brink_p15_rewind_right_away">ချက်ချင်း</string>
+    <string name="brink_p15_rewind_after_30_minutes">မိနစ် 30 ကြာပြီးနောက်</string>
+    <string name="brink_p15_rewind_more_than_a_day">24 နာရီထက် ပို၍</string>
+    <string name="brink_p15_rewind_none">မရှိ</string>
+    <plurals name="brink_p15_rewind_seconds">
+        <item quantity="other">%d စက္ကန့်</item>
+    </plurals>
+    <plurals name="brink_p15_rewind_minutes">
+        <item quantity="other">%d မိနစ်</item>
+    </plurals>
+    <string name="brink_p15_open_player_help">Brink တွင် အပိုင်းအသစ်တစ်ခု စဖွင့်သည့်အခါ ပလေယာအပြည့်ကို ပြပါ။</string>
+    <string name="brink_p15_bookmarks">စာညှပ်များ</string>
+    <string name="brink_p15_one_tap_bookmark">တစ်ချက်တို့ စာညှပ်</string>
+    <string name="brink_p15_one_tap_bookmark_help">ပလေယာတွင် စာညှပ် ကို တို့သည့်အခါ ချက်ချင်း သိမ်းပါ။ မှတ်စုထည့်ရန် ခလုတ်ကို ဖိထားပါ။</string>
+    <string name="brink_p15_bookmark_chime">စာညှပ် အချက်ပေးသံ</string>
+    <string name="brink_p15_bookmark_chime_help">စာညှပ် သိမ်းတိုင်း အသံတိုလေး ဖွင့်ပါ။</string>
+    <string name="brink_p15_bookmark_saved">စာညှပ် သိမ်းပြီး</string>
+    <string name="brink_p15_bookmark_with_note">မှတ်စုပါသော စာညှပ် ထည့်ရန်</string>
+    <string name="brink_p15_download_upcoming">လာမည့်အပိုင်းများကို ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="brink_p15_no_upcoming_downloads">ဒေါင်းလုဒ်လုပ်ရန် လိုသော လာမည့်အပိုင်း မရှိပါ။</string>
+    <string name="brink_p15_mark_up_next_played">နောက်ဖွင့်ရန်ကို ဖွင့်ပြီးဟု မှတ်သားရန်</string>
+    <string name="brink_p15_mark_up_next_played_title">နောက်ဖွင့်ရန်ကို ဖွင့်ပြီးဟု မှတ်သားမလား။</string>
+    <plurals name="brink_p15_mark_up_next_played_body">
+        <item quantity="other">စောင့်နေသော အပိုင်း %d ခုကို ဖွင့်ပြီးဟု မှတ်သားပြီး နောက်ဖွင့်ရန်မှ ဖယ်ပါမည်။ နောက်ဖွင့်ရန် မှတ်တမ်းမှ အစီအစဉ်ကို ပြန်ယူနိုင်ပါသည်။</item>
+    </plurals>
+    <string name="brink_p15_mark_all_played">အားလုံးကို ဖွင့်ပြီးဟု မှတ်သားရန်</string>
+    <string name="brink_p15_queue_at_speed">%1$s · %2$s နှုန်းဖြင့်</string>
+    <string name="brink_p15_history_search">အပိုင်းများနှင့် ရှိုးများ ရှာရန်</string>
+    <string name="brink_p15_history_all">အားလုံး</string>
+    <string name="brink_p15_history_in_progress">နားထောင်ဆဲ</string>
+    <string name="brink_p15_history_played">ဖွင့်ပြီး</string>
+    <string name="brink_p15_history_filter_count">%1$s · %2$s</string>
+    <string name="brink_p15_history_sort">စီရန်</string>
+    <string name="brink_p15_history_sort_recent">နောက်ဆုံး အရင်</string>
+    <string name="brink_p15_history_sort_oldest">အဟောင်းဆုံး အရင်</string>
+    <string name="brink_p15_history_sort_show">ရှိုးအမည်</string>
+    <string name="brink_p15_history_sort_length">အပိုင်းကြာချိန်</string>
+    <string name="brink_p15_history_this_week">ဤအပတ်အစောပိုင်း</string>
+    <string name="brink_p15_history_this_month">ဤလ</string>
+    <string name="brink_p15_history_percent_listened">%1$d%% နားထောင်ပြီး</string>
+    <string name="brink_p15_history_none_in_progress">နားထောင်ဆဲ အပိုင်း မရှိပါ</string>
+    <string name="brink_p15_history_none_played">ဖွင့်ပြီးသော အပိုင်း မရှိပါ</string>
+    <string name="brink_p15_history_show_all">အားလုံး ပြပါ</string>
+    <string name="brink_p15_history_remove_selected">မှတ်တမ်းမှ ဖယ်ရှားရန်</string>
+    <string name="brink_p15_history_remove_detail">သိမ်းထားသော နေရာများ၊ ဖွင့်ပြီး အမှတ်အသားများနှင့် နားထောင်မှုစာရင်းအင်းများ ကျန်ရှိနေပါမည်။</string>
+    <plurals name="brink_p15_history_remove_title">
+        <item quantity="other">အပိုင်း %d ခုကို မှတ်တမ်းမှ ဖယ်ရှားမလား။</item>
+    </plurals>
+    <plurals name="brink_p15_history_remove_confirm">
+        <item quantity="other">အပိုင်း %d ခု ဖယ်ရှားရန်</item>
+    </plurals>
+    <string name="brink_p15_stats_recent_activity">မကြာသေးမီ လုပ်ဆောင်ချက်</string>
+    <string name="brink_p15_stats_share">စာရင်းအင်း မျှဝေရန်</string>
+    <string name="brink_p15_privacy_permissions">Android ဆက်တင်များရှိ Brink ခွင့်ပြုချက်များ</string>
+    <string name="brink_p15_privacy_permissions_detail">အသိပေးချက်များ၊ သိုလှောင်ခန်းနှင့် အခြားဝင်ရောက်ခွင့်</string>
+    <string name="brink_p15_privacy_how_title">Brink က ဒေတာကို ကိုင်တွယ်ပုံ</string>
+    <string name="brink_p15_privacy_no_tracking">အက်ပ်ဖြတ်ကျော် ခြေရာခံခြင်း မရှိ</string>
+    <string name="brink_p15_privacy_no_tracking_detail">Brink သည် အခြားကုမ္ပဏီများ၏ အက်ပ်များ သို့မဟုတ် ဝက်ဘ်ဆိုက်များတွင် သင့်ကို ခြေရာမခံပါ။</string>
+</resources>

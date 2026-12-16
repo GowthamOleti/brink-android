@@ -46,3 +46,36 @@ internal class BrinkChromeGestureOrigin {
 
 internal fun brinkBottomChromeTravel(expandedHeight: Float, compactHeight: Float): Float =
     if (expandedHeight.isFinite() && compactHeight.isFinite()) (expandedHeight - compactHeight).coerceAtLeast(0f) else 0f
+
+// Move the player aside before it descends. The toolbar contracts sooner to make room for it.
+// Each position is a function of the same spring, so reversing a drag retraces the same path.
+internal fun brinkChromeSideProgress(progress: Float): Float = progress * (2f - progress)
+
+internal fun brinkChromeTabFraction(progress: Float, besidePlayer: Boolean = true): Float {
+    // The freestanding bar can use the whole spring. With a player beside it, ease most
+    // of the way in before the player descends, without a hard stop halfway through.
+    val t = progress.coerceIn(0f, 1f)
+    val remaining = 1f - t
+    if (!besidePlayer) return remaining
+    val cube = remaining * remaining * remaining
+    return cube * cube * (1f + 6f * t)
+}
+
+internal fun brinkChromeTabCenter(expanded: Float, diameter: Float, fraction: Float): Float =
+    diameter / 2f + (expanded - diameter / 2f) * fraction
+
+internal fun brinkChromePlayerBottom(expanded: Float, collapsed: Float, progress: Float): Float =
+    expanded - progress * progress * progress * brinkBottomChromeTravel(expanded, collapsed)
+
+// The bar contracts horizontally first. With an inline player the scaffold releases its
+// extra row at rest, so that row must no longer be subtracted from the measured inset.
+internal fun brinkCreateButtonDrop(progress: Float, inlinePlayer: Boolean, reserveExpanded: Boolean,
+    tabHeight: Float, playerHeight: Float): Float {
+    val travel = when {
+        !inlinePlayer -> tabHeight
+        reserveExpanded -> playerHeight
+        else -> 0f
+    }
+    val t = progress.coerceIn(0f, 1f)
+    return t * t * t * travel
+}

@@ -20,6 +20,9 @@ object BrinkWearProtocol {
     const val STATE_REQUEST_PATH = "/brink/wear/v1/state-request"
     const val STATE_PATH = "/brink/wear/v1/state"
     const val COMMAND_PATH = "/brink/wear/v1/command"
+    const val QUEUE_CAPABILITY = "brink_phone_queue_v2"
+    const val NEXT_PATH = "/brink/wear/v1/queue-next"
+    const val REMOVE_PATH = "/brink/wear/v1/queue-remove"
     const val PLAY_EPISODE_PATH = "/brink/wear/v1/play-episode"
     const val HANDOFF_PATH = "/brink/wear/v1/handoff"
     const val RESULT_PATH = "/brink/wear/v1/result"
@@ -27,6 +30,8 @@ object BrinkWearProtocol {
     const val BROWSE_PAGE_PATH = "/brink/wear/v1/browse-page"
     /** Declared by the phone app (res/values/wear.xml) so the watch only talks to nodes running Brink. */
     const val PHONE_CAPABILITY = "brink_phone_remote"
+    const val TAKEOVER_PATH = "/brink/wear/v2/takeover"
+    const val TAKEOVER_CAPABILITY = "brink_phone_takeover_v2"
     const val PHONE_ACTIONS_CAPABILITY = "brink_phone_actions_v1"
     const val PHONE_BROWSE_CAPABILITY = "brink_phone_browse_v1"
     const val PHONE_SEARCH_CAPABILITY = "brink_phone_search_v1"
@@ -34,6 +39,7 @@ object BrinkWearProtocol {
     const val MAX_BROWSE_NODE = 1024
     const val BROWSE_PAGE_SIZE = 4
     /** Declared by the watch app so the phone can tell whether a Brink watch is reachable. */
+    const val VISIBLE_REMOTE = "brink_watch_visible_v1"
     const val WATCH_CAPABILITY = "brink_watch"
 
     const val MAX_UP_NEXT = 10
@@ -106,11 +112,12 @@ data class BrinkRemoteState(
     }
 
     /** Position the watch should draw [elapsedMs] after the snapshot arrived. Paused/errored state does not advance. */
-    fun projectedPosition(elapsedMs: Long): Long {
+    fun projectedPosition(elapsedMs: Long, connected: Boolean = false): Long {
         val base = positionMs
         if (phase != BrinkRemotePhase.Playing) return clamp(base)
-        val advance = (elapsedMs.coerceIn(0, MAX_PROJECTION_MS) * speed).toLong()
-        return clamp(base + advance)
+        val limit = if (connected) 360_000_000L else MAX_PROJECTION_MS
+        val advance = (elapsedMs.coerceIn(0, limit) * speed).toLong()
+        return clamp(base + advance.coerceAtMost(Long.MAX_VALUE - base))
     }
     private fun clamp(value: Long) = if (durationMs > 0) value.coerceIn(0, durationMs) else value.coerceAtLeast(0)
 
@@ -138,7 +145,11 @@ object BrinkWearText {
 class BrinkWearProtocolException(message: String) : IOException(message)
 
 data class BrinkWearPlayEpisode(val episodeId: String, val expectedCurrentId: String) {
-    init { require(listOf(episodeId, expectedCurrentId).all { it.isNotBlank() && it.length <= BrinkWearProtocol.MAX_ID && it.none(Char::isISOControl) }) }
+    // Empty expectedCurrentId explicitly targets a detached queue.
+    init {
+        fun valid(id: String) = id.isNotBlank() && id.length <= BrinkWearProtocol.MAX_ID && id.none(Char::isISOControl)
+        require(valid(episodeId) && (expectedCurrentId.isEmpty() || valid(expectedCurrentId)))
+    }
 }
 data class BrinkWearHandoff(val episodeId: String, val positionMs: Long) {
     init { require(episodeId.isNotBlank() && episodeId.length <= BrinkWearProtocol.MAX_ID && episodeId.none(Char::isISOControl) && positionMs in 0..360_000_000L) }

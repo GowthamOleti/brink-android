@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">La sincronizazion de biblioteche di Google no je disponibile in cheste version.</string>
+    <string name="brink_car_sync_description">Utilizâ il stes conto Google dal telefonin par sincronizâ i podcast, lis lis di riproduzion e il progrès dal ascult.</string>
+    <string name="brink_car_opml_link">Colegât HTTPS a un file OPML</string>
+    <string name="brink_car_section_sync">Sincronizazion de biblioteche</string>
+    <string name="brink_car_library_load_failed">La tô biblioteche no je stade vierte. Sierâ lis impostazions e provâ di gnûf.</string>
+    <string name="brink_car_search_no_results">Nissun podcast al corispuint a \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Cirî un podcast par seguî.</string>
+    <string name="brink_car_refresh_episodes">Rifrescjâ i episodi</string>
+    <string name="brink_car_library_empty">No stâs ancjemò seguint nissun podcast. Azontâ cualchidun, daspò sfogjâju de scherme media.</string>
+    <string name="brink_car_speed">Velocitât</string>
+    <string name="brink_car_trim_silence_detail">Scurtis lis pausis tal discors</string>
+    <string name="brink_car_volume_boost">Aument dal volum</string>
+    <string name="brink_car_volume_boost_detail">Vôs plui fuartis sore il brut de strade</string>
+    <string name="brink_car_show_played">Mostrâ i episodi reprodusûts</string>
+    <string name="brink_car_show_played_detail">Includi episodi riprodusûts cuant che si navighe intun podcast</string>
+    <string name="brink_car_metered_downloads">Scaricâ sui dâts mobils</string>
+    <string name="brink_car_metered_downloads_detail">Off al manten i scaricaments dai episodi su Wi-Fi</string>
+    <string name="brink_car_downloads_note">I episodi scaricâts a comparissin sot Biblioteche → Scaricâts sul schermi media e a son riprodusûts cence conession.</string>
+    <string name="brink_car_notices">Avîs</string>
+    <string name="brink_car_library_notices">%1$s avîs</string>
+    <string name="brink_car_document_load_failed">Chest document nol è stât cjapât sù.</string>
+    <string name="brink_car_about_version">Brink pes machinis %1$s</string>
+    <string name="brink_car_about_guest">Ascultâ come ospit o conetisi al to conto Google in sincronizazion de Biblioteche.</string>
+    <string name="brink_car_open_source_licences">Licencis di codiç viert</string>
+</resources>

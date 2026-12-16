@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Wybierz fragment transkrypcji</string>
+    <string name="brink_use_passage">Użyj selekcji</string>
+    <string name="brink_passage_missing">Brak transkrypcji czasowej w pobliżu tej zakładki. Otwórz transkrypcję odcinka lub wprowadź cytat ręcznie.</string>
+    <string name="brink_metered_paused">Odtwarzanie wstrzymane w przypadku danych pomiarowych</string>
+    <string name="brink_play_linked_clip">Odtwórz klip · %1$s–%2$s</string>
+</resources>

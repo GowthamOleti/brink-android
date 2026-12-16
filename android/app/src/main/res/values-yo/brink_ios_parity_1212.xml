@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">Da Atẹle pọ̀ nígbà gbogbo ti wà ní títàn. A ó yan iṣẹ́lẹ̀ tó kàn láìròtẹ́lẹ̀.</string>
+    <string name="brink_p12_after_up_next_list">Lẹ́yìn Atẹle: tẹ̀síwájú pẹ̀lú àkójọ tí o bẹ̀rẹ̀</string>
+    <string name="brink_p12_after_up_next_show">Lẹ́yìn Atẹle: mú ṣiṣẹ́ fúnra rẹ̀ láti inú ètò yìí tí ó bá wà</string>
+    <string name="brink_p12_after_up_next_stops">Lẹ́yìn Atẹle: ìmúṣiṣẹ́ yóò dúró</string>
+    <string name="brink_p12_up_next_settings">Àwọn ètò Atẹle</string>
+    <string name="brink_p12_shuffle_order_once">Da ètò pọ̀ lẹ́ẹ̀kan</string>
+    <string name="brink_p12_auto_added">Tí a fi kún fúnra rẹ̀</string>
+    <string name="brink_p12_manually_queued">Tí a fi sí ìlà fúnra ẹni</string>
+    <string name="brink_p12_not_downloaded">Kò tíì ṣe ìgbasílẹ̀</string>
+    <string name="brink_p12_playlist_save_limit">Fi tó iṣẹ́lẹ̀ 1,000 pamọ́ sínú akojọ orin kan.</string>
+    <string name="brink_p12_unliked">A ti yọ ìfẹ́ kúrò</string>
+    <string name="brink_p12_manage_playlists">Ṣàkóso àwọn akojọ orin</string>
+    <string name="brink_p12_manage_playlists_hint">Tẹ akojọ orin kan láti fi iṣẹ́lẹ̀ yìí kún un. Tẹ akojọ orin tí a ti sàmì sí láti yọ ọ́ kúrò.</string>
+    <string name="brink_p12_removed_from_playlist">A ti yọ kúrò nínú %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Kò sí àyípadà tí a fi pamọ́. Ṣàyẹ̀wò pé iṣẹ́lẹ̀ náà wà àti pé akojọ orin náà ní àyè.</string>
+    <string name="brink_p12_playlist_play_title">Báwo ni akojọ orin yìí ṣe yẹ kí ó ṣiṣẹ́?</string>
+    <string name="brink_p12_playlist_play_body">Mu ṣiṣẹ tókàn àti Mu ṣiṣẹ kẹ́yìn máa ń fi àwọn iṣẹ́lẹ̀ tí ó sọnù nìkan kún, wọ́n sì máa ń pa ìlà rẹ lọ́wọ́lọ́wọ́ mọ́. Rírọ́pò máa bẹ̀rẹ̀ ìmúṣiṣẹ́ báyìí, yóò sì yọ %1$s kúrò. A ti fi ìlà rẹ tẹ́lẹ̀ pamọ́ sínú Ìtàn Atẹle.</string>
+    <string name="brink_p12_replace_and_play">Rọ́pò Atẹle kí o sì mú ṣiṣẹ́</string>
+    <string name="brink_p12_playlist_type">Irú akojọ orin</string>
+    <string name="brink_p12_playlist_type_manual">Fúnra ẹni</string>
+    <string name="brink_p12_playlist_type_smart">Ọlọ́gbọ́n</string>
+    <string name="brink_p12_smart_rule_guide">Yan òfin kan láti fi àwọn iṣẹ́lẹ̀ tó bá a mu kún fúnra rẹ̀.</string>
+    <string name="brink_p12_smart_footer">Àwọn iṣẹ́lẹ̀ tó bá a mu máa ń hàn fúnra wọn.</string>
+    <string name="brink_p12_manual_footer">Yan àwọn iṣẹ́lẹ̀ fúnra rẹ láti inú àkójọ ìyàn iṣẹ́lẹ̀ èyíkéyìí.</string>
+    <string name="brink_p12_create_smart_playlist">Ṣẹ̀dá akojọ orin ọlọ́gbọ́n</string>
+    <string name="brink_p12_filters_daily_limit">Àwọn àlẹ̀mọ́ àti òdiwọ̀n ojoojúmọ́</string>
+    <string name="brink_p12_custom_filters_daily_limit">Àwọn àlẹ̀mọ́ àdáni àti òdiwọ̀n ojoojúmọ́</string>
+    <string name="brink_p12_auto_add_front">Àwọn iṣẹ́lẹ̀ tuntun máa ń lọ sí iwájú Atẹle.</string>
+    <string name="brink_p12_auto_add_end">Àwọn iṣẹ́lẹ̀ tuntun máa ń lọ sí ìparí Atẹle.</string>
+    <string name="brink_p12_auto_add_starts_newest">Títan èyí máa bẹ̀rẹ̀ pẹ̀lú iṣẹ́lẹ̀ tuntun jùlọ tó wà, lẹ́yìn náà yóò fi àwọn ìtújáde ọjọ́ iwájú kún.</string>
+    <string name="brink_p12_episode_filters">Àwọn àlẹ̀mọ́ iṣẹ́lẹ̀</string>
+    <string name="brink_p12_any_length">Gígùn èyíkéyìí</string>
+    <string name="brink_p12_unknown_length_passes">Àwọn iṣẹ́lẹ̀ tí a kò mọ gígùn wọn máa ń kọjá àwọn àlẹ̀mọ́ gígùn.</string>
+    <string name="brink_p12_minimum_length">Gígùn tó kéré jùlọ</string>
+    <string name="brink_p12_maximum_length">Gígùn tó pọ̀ jùlọ</string>
+    <string name="brink_p12_episode_title">Àkọlé iṣẹ́lẹ̀</string>
+    <string name="brink_p12_title_includes">Àkọlé ní nínú</string>
+    <string name="brink_p12_title_excludes">Àkọlé kò ní nínú</string>
+    <string name="brink_p12_any_of_these_words">Èyíkéyìí nínú àwọn ọ̀rọ̀ wọ̀nyí</string>
+    <string name="brink_p12_none_of_these_words">Kò sí ọ̀kankan nínú àwọn ọ̀rọ̀ wọ̀nyí</string>
+    <string name="brink_p12_daily_queue_limit">Òdiwọ̀n ìlà ojoojúmọ́</string>
+    <string name="brink_p12_daily_limit_footer">Ó ń ka àwọn àfikún aládàáṣe láti inú ètò yìí lórí ẹ̀rọ yìí. Mímú iṣẹ́lẹ̀ ṣiṣẹ́ tàbí yíyọ ọ́ kúrò kò ní ṣí àyè sílẹ̀. Ó máa ń tún bẹ̀rẹ̀ ní ọ̀gànjọ́ òru.</string>
+    <string name="brink_p12_filters_future_only">Àwọn àyípadà kan àwọn ìtújáde ọjọ́ iwájú. A kò ní tún fi àwọn iṣẹ́lẹ̀ tí a ti fò kún mọ́.</string>
+    <string name="brink_p12_reset_filters">Tún àwọn àlẹ̀mọ́ ṣe</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="other">Ìṣẹ́jú %d</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="other">%d lójúmọ́</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Tí a ṣe ìgbasílẹ̀ rẹ̀ fúnra rẹ̀</string>
+    <string name="brink_p12_download_settings">Àwọn ètò ìgbasílẹ̀</string>
+    <string name="brink_p12_library_search_catalog">Wá inú àkójọ podcast pẹ̀lú àwọn ọ̀rọ̀ kan náà.</string>
+    <string name="brink_p12_search_all_podcasts">Wá gbogbo podcast</string>
+    <string name="brink_p12_search_your_library">Wá inú ile-ikawe rẹ</string>
+    <string name="brink_p12_following_status">Ti o n tẹle. %1$s</string>
+    <string name="brink_p12_alerts_on">Àwọn ìkìlọ̀ iṣẹ́lẹ̀ tuntun ti wà ní títàn.</string>
+    <string name="brink_p12_alerts_off">Àwọn ìkìlọ̀ iṣẹ́lẹ̀ tuntun ti wà ní pípa.</string>
+    <string name="brink_p12_alerts_allow">Gba àwọn ìwífún láàyè láti gba àwọn ìkìlọ̀ iṣẹ́lẹ̀ tuntun.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="other">A ti ṣètò aago oorun fún ìṣẹ́jú %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="other">A ti ṣètò aago oorun fún ìparí iṣẹ́lẹ̀ %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="other">A ti ṣètò aago oorun fún ìparí orí %d</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="other">A ti fa aago oorun gùn sí i pẹ̀lú ìṣẹ́jú %d</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Aago oorun ti wà ní pípa</string>
+    <string name="brink_p12_now_playing_label">Ó ń ṣiṣẹ́ báyìí: %1$s, láti %2$s</string>
+    <string name="brink_p12_open_full_player">ṣí ẹ̀rọ orin kíkún</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="other">A ti gbé e lọ sí ipò %1$d nínú %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">láti YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Iye iṣẹ́lẹ̀ tó pọ̀ jùlọ nínú Atẹle</string>
+    <string name="brink_podcast_settings_archive_help">Fi àwọn tí kò ṣiṣẹ́ sí ilé-ìpamọ́ ń ka àkókò láti ìgbà tí a ti mú iṣẹ́lẹ̀ ṣiṣẹ́, ṣe ìgbasílẹ̀ rẹ̀ tàbí ṣàyẹ̀wò rẹ̀ kẹ́yìn. Pa tuntun jùlọ mọ́ ń fi àwọn iṣẹ́lẹ̀ àtijọ́ tó kọjá iye yẹn sí ilé-ìpamọ́, nígbà tí ó ń pa iṣẹ́lẹ̀ lọ́wọ́lọ́wọ́, Atẹle àti àwọn bukumaaki mọ́.</string>
+    <string name="brink_p12_sleep_set_this_episode">A ti ṣètò aago oorun fún ìparí iṣẹ́lẹ̀ 1</string>
+    <string name="brink_p12_sleep_set_this_chapter">A ti ṣètò aago oorun fún ìparí orí 1</string>
+</resources>

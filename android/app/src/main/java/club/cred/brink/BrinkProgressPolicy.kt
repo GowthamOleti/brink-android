@@ -2,6 +2,8 @@ package club.cred.brink
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.LocalDate
+import java.time.ZoneId
 
 data class ListeningEntry(val episodeId: String, val positionMs: Long, val listenedMs: Long, val lastPlayedAt: Long)
 
@@ -15,6 +17,12 @@ data class ListeningSnapshot(
 /** Pure progress rules and portable codec; history retention never controls resume retention. */
 internal object BrinkProgressPolicy {
     const val HISTORY_LIMIT = 500
+
+    fun historyThisWeekCount(history: List<ListeningEntry>, today: LocalDate, zone: ZoneId): Int {
+        val start = today.minusDays(6).atStartOfDay(zone).toInstant().toEpochMilli()
+        val end = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        return history.count { it.lastPlayedAt > 0 && it.lastPlayedAt >= start && it.lastPlayedAt < end }
+    }
 
     fun position(snapshot: ListeningSnapshot, id: String): Long =
         if (id in snapshot.completed) 0 else snapshot.resumes[id]?.positionMs ?: 0
@@ -34,12 +42,12 @@ internal object BrinkProgressPolicy {
     internal fun recordedEntry(id: String, previous: ListeningEntry?, position: Long, elapsed: Long, now: Long) =
         ListeningEntry(id, position.coerceAtLeast(0), plus(previous?.listenedMs ?: 0, elapsed.coerceAtLeast(0)), now.coerceAtLeast(0))
 
+    /** Listening again never revokes completion (iPhone 12-12): only Mark unplayed does. The playhead restarts at zero. */
     fun replay(snapshot: ListeningSnapshot, id: String, now: Long): ListeningSnapshot {
         val item = ListeningEntry(id, 0, snapshot.resumes[id]?.listenedMs ?: 0, now.coerceAtLeast(0))
         return snapshot.copy(
             history = (listOf(item) + snapshot.history.filter { it.episodeId != id }).take(HISTORY_LIMIT),
             resumes = snapshot.resumes + (id to item),
-            completed = snapshot.completed - id,
         )
     }
 

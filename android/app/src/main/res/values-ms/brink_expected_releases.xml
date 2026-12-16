@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Keluaran seterusnya</string>
+    <string name="brink_inbox_release_time_unconfirmed">Hari ini · masa belum disahkan</string>
+    <string name="brink_inbox_release_today_around">Dijangka sekitar %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Biasanya sebelum %1$s</string>
+</resources>

@@ -1,7 +1,14 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -34,27 +41,26 @@ internal fun BrinkActionPill(onClick: () -> Unit, label: @Composable () -> Unit,
  * pill to a rounded square when selected.
  */
 internal fun BrinkFilterPill(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
-    leadingIcon: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier, artwork: Boolean = false) {
+    modifier: Modifier = Modifier, leadingIcon: (@Composable () -> Unit)? = null, artwork: Boolean = false) {
     val nativeShapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp)
     // Constrained phones skip decorative morphs; the pill keeps the artwork colours either way.
     val morph = rememberBrinkDeviceProfile().decorativeEffects
-    if (artwork) BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
-        colorScheme = MaterialTheme.colorScheme, shapes = if (morph) nativeShapes else BrinkPillToggleShapes)
-    else BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
-        colorScheme = monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White),
-        shapes = nativeShapes.copy(checkedShape = CircleShape))
+    BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
+        colorScheme = if (artwork) MaterialTheme.colorScheme else monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White),
+        shapes = if (morph) nativeShapes else BrinkPillToggleShapes)
 }
 
 @Composable
 internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
     modifier: Modifier = Modifier, enabled: Boolean = true, leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
-    shapes: ToggleButtonShapes = BrinkPillToggleShapes, colorScheme: ColorScheme = MaterialTheme.colorScheme) {
+    shapes: ToggleButtonShapes = BrinkPillToggleShapes, colorScheme: ColorScheme = MaterialTheme.colorScheme,
+    interactionSource: MutableInteractionSource? = null) {
     val feedback = LocalBrinkFeedback.current
     FilledTonalToggleButton(checked = selected,
         onCheckedChange = { feedback(if (selected) BrinkHaptic.ToggleOff else BrinkHaptic.ToggleOn); onClick() },
         enabled = enabled, modifier = modifier.heightIn(min = 40.dp),
-        shapes = shapes,
+        shapes = shapes, interactionSource = interactionSource,
         colors = FilledTonalToggleButtonDefaults.colors(containerColor = colorScheme.secondaryContainer,
             contentColor = BrinkArtworkTones.ink(colorScheme.secondaryContainer),
             checkedContainerColor = colorScheme.primary,
@@ -63,5 +69,26 @@ internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @
         leadingIcon?.let { it(); Spacer(Modifier.width(BrinkSpacing.space100)) }
         label()
         trailingIcon?.let { Spacer(Modifier.width(BrinkSpacing.space100)); it() }
+    }
+}
+
+/** Short, mutually exclusive choices share the row and give space to the pressed segment. */
+@Composable
+internal fun <T> BrinkSegmentedChoices(options: List<T>, selected: T, modifier: Modifier = Modifier,
+    scrollable: Boolean = false, colorScheme: ColorScheme = MaterialTheme.colorScheme, label: @Composable (T) -> String, change: (T) -> Unit) {
+    BrinkConnectedRow(options.size, modifier.selectableGroup(), scrollable = scrollable) { index, segment ->
+        val option = options[index]
+        val chosen = option == selected
+        BrinkSelectionChip(
+            selected = chosen, onClick = { change(option) }, interactionSource = segment.source,
+            label = { Text(label(option), Modifier.wrapContentWidth(unbounded = scrollable),
+                maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = segment.modifier.heightIn(min = 48.dp).semantics {
+                role = Role.RadioButton
+                this.selected = chosen
+            },
+            shapes = segment.shapes,
+            colorScheme = colorScheme,
+        )
     }
 }

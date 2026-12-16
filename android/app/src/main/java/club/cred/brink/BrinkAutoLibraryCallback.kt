@@ -54,6 +54,8 @@ internal class BrinkAutoLibraryCallback(
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
         private set
+    private val cars = mutableSetOf<MediaSession.ControllerInfo>()
+    private var liveQueue: Job? = null
     private val subscriptions = linkedMapOf<MediaSession.ControllerInfo, MutableSet<String>>()
     private fun <T> background(action: () -> T): ListenableFuture<T> {
         val result = SettableFuture.create<T>()
@@ -66,15 +68,28 @@ internal class BrinkAutoLibraryCallback(
         return result
     }
     override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> =
-        connectController(controller)
+        connectController(controller, notification = session.isMediaNotificationController(controller))
+
+    /** iPhone Scrub from Lock Screen: false drops the seek bar from the notification and lock screen only. */
+    var lockScreenScrub: () -> Boolean = { true }
+    private fun playerCommands(notification: Boolean): Player.Commands =
+        if (notification && !lockScreenScrub()) MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS.buildUpon()
+            .remove(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM).build()
+        else MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS
+    /** Re-applies [lockScreenScrub] to the connected media notification controller after the setting changes. */
+    fun refreshNotificationCommands(session: MediaSession) {
+        val controller = session.mediaNotificationControllerInfo ?: return
+        val result = acceptedConnection(own = true, browseActions = controller.maxCommandsForMediaItems > 0, notification = true)
+        session.setAvailableCommands(controller, result.availableSessionCommands, result.availablePlayerCommands)
+    }
 
     // The Media3 legacy browser bridge can synchronously wait on main for
     // this future. Admit by identity/capability only, never through storage
     // or a coroutine that has to resume on that same looper.
-    internal fun connectController(controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> {
+    internal fun connectController(controller: MediaSession.ControllerInfo, notification: Boolean = false): ListenableFuture<MediaSession.ConnectionResult> {
         val own = controller.uid == android.os.Process.myUid()
         val browseActions = controller.maxCommandsForMediaItems > 0
-        if (own) return Futures.immediateFuture(acceptedConnection(own = true, browseActions = browseActions))
+        if (own) return Futures.immediateFuture(acceptedConnection(own = true, browseActions = browseActions, notification = notification))
         fun admission(): MediaSession.ConnectionResult =
             if (BrinkAutoControllerPolicy.allowed(context, controller)) acceptedConnection(own = false, browseActions = browseActions)
             else MediaSession.ConnectionResult.reject()
@@ -83,7 +98,7 @@ internal class BrinkAutoLibraryCallback(
         }
         return background { admission() }
     }
-    private fun acceptedConnection(own: Boolean, browseActions: Boolean): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
+    private fun acceptedConnection(own: Boolean, browseActions: Boolean, notification: Boolean = false): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
             MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
                 // Current-episode media actions for every accepted controller (notification, system UI, car).
                 if (mediaAction != null) BrinkMediaActionCommands.all.forEach(::add)
@@ -96,7 +111,7 @@ internal class BrinkAutoLibraryCallback(
                     if (sortQueue != null) add(BrinkQueueSortCommands.sort)
                     if (playerMenu != null) { add(BrinkPlayerMenuCommands.open); add(BrinkPlayerMenuCommands.execute) }
                 }
-            }.build(), MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
+            }.build(), playerCommands(notification))
     override fun onCustomCommand(session: MediaSession, controller: MediaSession.ControllerInfo,
         customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
         BrinkMediaActionCommands.parse(customCommand.customAction)?.let { action ->
@@ -105,6 +120,14 @@ internal class BrinkAutoLibraryCallback(
         BrinkCarBrowseAction.entries.firstOrNull { it.commandId == customCommand.customAction }?.let { action ->
             if (controller.maxCommandsForMediaItems <= 0) {
                 return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
+            }
+            if (action == BrinkCarBrowseAction.Control) {
+                val id = args.getString(MediaConstants.EXTRA_KEY_MEDIA_ID)
+                val request = id?.let { BrinkAutoBrowseRepository.deviceActions(BrinkDevices.state.value)[it] }
+                if (request == null || !(session.isAutomotiveController(controller) || session.isAutoCompanionController(controller)))
+                    return Futures.immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
+                BrinkDevices.control(request)
+                return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
             }
             val id = BrinkCarBrowseAction.episodeId(args)
                 ?: return Futures.immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
@@ -143,6 +166,17 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onGetLibraryRoot(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<MediaItem>> {
+        if (session.isAutomotiveController(browser) || session.isAutoCompanionController(browser)) {
+            cars.add(browser)
+            if (liveQueue?.isActive != true) liveQueue = scope.launch {
+                launch { BrinkGoogleSync.listen(context.applicationContext) }
+                BrinkDevices.state.collect {
+                    subscriptions.values.flatten().distinct().filter {
+                        BrinkAutoBrowseRepository.parse(it)?.kind in setOf("library", "devices", "device")
+                    }.forEach { session.notifyChildrenChanged(it, Int.MAX_VALUE, null) }
+                }
+            }
+        }
         val extras = Bundle().apply {
             putBoolean("android.media.browse.SEARCH_SUPPORTED", true)
             putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
@@ -189,9 +223,21 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
         subscriptions.remove(controller)
+        if (cars.remove(controller) && cars.isEmpty()) liveQueue?.cancel()
     }
-    fun notifyChanged(session: MediaLibraryService.MediaLibrarySession) {
-        subscriptions.values.flatten().distinct().forEach { session.notifyChildrenChanged(it, Int.MAX_VALUE, null) }
+    fun notifyChanged(session: MediaLibraryService.MediaLibrarySession, playbackOnly: Boolean = false) {
+        if (subscriptions.isEmpty()) return
+        val targets = subscriptions.values.flatten().distinct()
+        for (parentId in targets) {
+            if (playbackOnly) {
+                val kind = BrinkAutoBrowseRepository.parse(parentId)?.kind
+                if (kind !in PLAYBACK_BROWSE_KINDS) continue
+            }
+            session.notifyChildrenChanged(parentId, Int.MAX_VALUE, null)
+        }
+    }
+    private companion object {
+        val PLAYBACK_BROWSE_KINDS = setOf("upnext", "recent", "continue", "history", "releases")
     }
     override fun onSearch(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         query: String, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<Void>> {

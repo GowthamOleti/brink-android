@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_accessibility">ꯁꯤꯖꯤꯟꯅꯕ ꯂꯥꯏꯊꯣꯛꯄ</string>
+    <string name="brink_a11y_high_contrast">ꯀꯟꯠꯔꯁ꯭ꯠ ꯍꯦꯅꯒꯠꯍꯅꯕꯥ꯫</string>
+    <string name="brink_a11y_high_contrast_help">ꯇꯦꯛꯁ ꯑꯃꯁꯨꯡ ꯕꯣꯔꯗꯔꯁꯤꯡ ꯍꯦꯟꯅꯥ ꯃꯌꯦꯛ ꯁꯦꯡꯍꯅꯕꯥ꯫ ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯅꯁꯤꯡꯒꯤꯗꯃꯛꯇꯥ ꯃꯦꯛꯁꯤꯃꯝ ꯀꯟꯠꯔꯁ꯭ꯠ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
+    <string name="brink_a11y_bold_text">ꯑꯆꯧꯕ ꯃꯌꯦꯛ</string>
+    <string name="brink_a11y_bold_text_help">ꯍꯦꯗꯤꯡ, ꯂꯦꯕꯦꯜ ꯑꯃꯁꯨꯡ ꯇꯦꯛꯁꯇꯀꯤꯗꯃꯛꯇꯥ ꯍꯦꯟꯅꯥ ꯂꯨꯝꯕꯥ ꯑꯛꯁꯔꯁꯤꯡ ꯁꯤꯖꯤꯟꯅꯧ꯫</string>
+    <string name="brink_a11y_manual_transcript">ꯇ꯭ꯔꯥꯟꯁꯛꯔꯤꯄꯁꯅꯁꯤꯡ ꯃꯦꯅꯨꯑꯦꯜ ꯑꯣꯏꯅꯥ ꯁ꯭ꯛꯔꯣꯜ ꯇꯧ꯫</string>
+    <string name="brink_a11y_manual_transcript_help">ꯑꯃꯨꯛ ꯍꯟꯅ ꯑꯇꯣꯃꯦꯇꯤꯛ ꯁ꯭ꯀ꯭ꯔꯣꯜ ꯇꯧꯅꯕ “ꯄ꯭ꯂꯦꯕꯦꯛ ꯐꯣꯂꯣ ꯇꯧꯕꯤꯌꯨ꯫” ꯈꯜꯂꯨ꯫</string>
+    <string name="brink_a11y_extended_undo">ꯑꯟꯗꯣ ꯇꯧꯅꯕꯥ ꯃꯇꯝ ꯍꯦꯟꯅꯥ ꯂꯩ꯫</string>
+    <string name="brink_a11y_extended_undo_help">ꯑꯥꯅꯗꯨ ꯁꯦꯀꯦꯟꯗ 30 ꯅꯠꯠꯔꯒ ꯃꯁꯤꯗꯒꯤ ꯍꯦꯟꯅ ꯎꯠꯂꯣ꯫</string>
+    <string name="brink_a11y_system">Android · ꯁꯤꯖꯤꯟꯅꯕ ꯂꯥꯏꯊꯣꯛꯄ · ꯁꯦꯇꯤꯡꯁꯤꯡ꯫</string>
+    <string name="brink_a11y_system_help">ꯇꯦꯛꯁꯠ ꯁꯥꯏꯖ, ꯃꯦꯒ꯭ꯅꯤꯐꯤꯀꯦꯁꯟ, ꯁ꯭ꯛꯔꯤꯟ ꯔꯤꯗꯔꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯑꯇꯩ ꯁꯦꯇꯤꯡꯁꯤꯡ ꯑꯦꯗꯖꯁ꯭ꯠ ꯇꯧ꯫</string>
+    <string name="brink_a11y_time">%2$s ꯒꯤ ꯃꯅꯨꯡꯗꯒꯤ %1$s</string>
+</resources>

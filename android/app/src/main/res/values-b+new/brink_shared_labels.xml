@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_p15_au_alerts_title">न्हुगु श्रृंखला अलर्ट</string>
+    <string name="brink_p15_au_alerts">न्हुगु श्रृंखला अलर्ट</string>
+    <string name="brink_p15_au_links_title">एपिसोडया सीमा व लिङ्क</string>
+    <string name="brink_p15_au_bedtime_not_now">मखु आ</string>
+    <string name="brink_p15_au_folder_restore">पुनर्स्थापना</string>
+    <string name="brink_p15_ex_walk_1_title">Brink स लसकुस दु</string>
+    <string name="brink_p15_ex_walk_3_title">अध्याय</string>
+    <string name="brink_p15_ex_walk_next">लिपा</string>
+    <string name="brink_p15_ex_walk_done">न्यनेगु सुरु या</string>
+    <string name="brink_p15_ex_walk_skip">त्वःता</string>
+    <string name="brink_p15_ex_walk_page">पौ %1$d / %2$d</string>
+    <string name="brink_p15_ex_tap_details">श्रृंखला विवरण</string>
+    <string name="brink_p15_ex_tap_play">प्ले</string>
+    <string name="brink_p15_ex_tap_download">डाउनलोड</string>
+    <string name="brink_p15_ex_compact">चीधंगु एपिसोड कार्ड</string>
+    <string name="brink_p15_ex_preview">पूर्वावलोकन</string>
+    <string name="brink_p15_ex_whats_new_unread">न्हुगु</string>
+    <string name="brink_p15_ex_topic_home">होम</string>
+    <string name="brink_p15_ex_topic_up_next">अप नेक्स्ट</string>
+    <string name="brink_p15_ex_topic_search">मालेउ</string>
+    <string name="brink_p15_ex_search_settings">सेटिङ्ग</string>
+    <string name="brink_p15_un_expanded">ब्वयातःगु</string>
+    <string name="brink_p15_un_collapsed">मुंकातःगु</string>
+    <string name="brink_p15_un_like">लाइक</string>
+    <string name="brink_settings_reminders">लुमन्ति न्यनेगु</string>
+</resources>

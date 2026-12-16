@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -36,6 +37,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
@@ -46,7 +59,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextDecoration
@@ -109,6 +121,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val cues = publisherCues.ifEmpty { if (needsDevice) deviceCues else emptyList() }
     val onDevice = publisherCues.isEmpty() && cues.isNotEmpty()
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
+    // Settings › Transcripts: Brink+ settings, as on iPhone.
+    val readingSettings by rememberBrinkTranscriptSettings()
+    val plusUnlocked = rememberBrinkPlusUnlocked()
+    val hideExplicit = plusUnlocked && readingSettings.hideExplicitWords
     LaunchedEffect(episode.id, episode.transcriptUrls) {
         if (!matching || cues.isEmpty()) model.loadTranscript(episode)
     }
@@ -166,10 +182,12 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val activeCue by remember(ready) { derivedStateOf { ready?.highlightedCueAt(transcriptTime(playhead.longValue)) ?: -1 } }
     val activeParagraph = ready?.let { if (activeLine >= 0) it.lines.paragraph(activeLine) else it.paragraphForCue(activeCue) } ?: -1
     val list = rememberLazyListState()
-    var following by rememberSaveable { mutableStateOf(true) }
+    val manual = rememberBrinkExperience().value.manualTranscript || LocalBrinkAssistiveNavigation.current
+    val calm = rememberBrinkDeviceProfile().calmMotion
+    var following by rememberSaveable(episode.id, manual) { mutableStateOf(!manual) }
     var autoScrolls by remember { mutableIntStateOf(0) }
     var focusBounds by remember { mutableStateOf<TranscriptFocusBounds?>(null) }
-    val marginPx = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val marginPx = with(LocalDensity.current) { BrinkSpacing.space200.roundToPx() }
     val dragging by list.interactionSource.collectIsDraggedAsState()
     val feedback = LocalBrinkFeedback.current
     LaunchedEffect(dragging) { if (dragging) following = false }
@@ -182,7 +200,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         }
     }
     // Follows the line or cue, not each word, so a scroll isn't restarted (and cut short) several times a second.
-    LaunchedEffect(activeLine, activeCue, activeParagraph, following, ready, focusBounds) {
+    LaunchedEffect(activeLine, activeCue, activeParagraph, following, ready, focusBounds, searchHeaderHeight, calm) {
         if (!following || activeParagraph < 0 || ready == null || dragging) return@LaunchedEffect
         val itemIndex = activeParagraph + 1 // the reading label is the first lazy item
         // Wait for the document's actual item layout, rather than scrolling its loading row.
@@ -191,19 +209,24 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         val visible = layout.visibleItemsInfo.firstOrNull { it.index == itemIndex }
         val bounds = focusBounds?.takeIf { it.line == activeLine && it.cue == activeCue && it.paragraph == activeParagraph }
         val height = (layout.viewportEndOffset - layout.viewportStartOffset).coerceAtLeast(1)
+        // Keep the spoken line below the pinned passage actions, including at large font scales.
+        val readingTop = searchHeaderHeight + marginPx
+        val anchor = maxOf(readingTop, layout.viewportStartOffset + height / 5)
         autoScrolls++
         try {
-            if (visible == null) list.animateScrollToItem(itemIndex, -height / 5)
-            else if (bounds != null) {
+            if (visible == null) {
+                if (calm) list.scrollToItem(itemIndex, -anchor) else list.animateScrollToItem(itemIndex, -anchor)
+            } else if (bounds != null) {
                 val top = visible.offset + bounds.top
                 val bottom = visible.offset + minOf(bounds.bottom, bounds.top + height / 2f)
-                if (top < layout.viewportStartOffset + marginPx || bottom > layout.viewportEndOffset - marginPx) {
-                    list.animateScrollBy(top - (layout.viewportStartOffset + height / 5f))
+                if (top < readingTop || bottom > layout.viewportEndOffset - marginPx) {
+                    val delta = top - anchor
+                    if (calm) list.scrollBy(delta) else list.animateScrollBy(delta)
                 }
             }
         } finally { autoScrolls-- }
     }
-    LaunchedEffect(selectedMatch, searchBounds, searchHeaderHeight) {
+    LaunchedEffect(selectedMatch, searchBounds, searchHeaderHeight, calm) {
         val target = selectedMatch ?: return@LaunchedEffect
         val source = ready ?: return@LaunchedEffect
         snapshotFlow { list.layoutInfo.totalItemsCount }.first { it == source.paragraphs.size + 1 }
@@ -213,18 +236,22 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         val desiredTop = maxOf(layout.viewportStartOffset, 0) + searchHeaderHeight + marginPx
         autoScrolls++
         try {
-            if (visible == null) list.animateScrollToItem(itemIndex, -desiredTop)
-            else searchBounds?.takeIf { it.match == target }?.let { bounds ->
+            if (visible == null) {
+                if (calm) list.scrollToItem(itemIndex, -desiredTop) else list.animateScrollToItem(itemIndex, -desiredTop)
+            } else searchBounds?.takeIf { it.match == target }?.let { bounds ->
                 val top = visible.offset + bounds.top
                 val bottom = visible.offset + bounds.bottom
-                if (top < desiredTop || bottom > layout.viewportEndOffset - marginPx)
-                    list.animateScrollBy(top - desiredTop)
+                if (top < desiredTop || bottom > layout.viewportEndOffset - marginPx) {
+                    if (calm) list.scrollBy(top - desiredTop) else list.animateScrollBy(top - desiredTop)
+                }
             }
         } finally { autoScrolls-- }
     }
     Box(modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = contentInsets.calculateTopPadding() + 16.dp, bottom = contentInsets.calculateBottomPadding() + 88.dp),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
+        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+            top = contentInsets.calculateTopPadding() + BrinkSpacing.space50,
+            bottom = contentInsets.calculateBottomPadding() + BrinkSpacing.space900),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
             when {
                 !matching || state.transcriptLoading -> item(key = "transcript-loading") {
                     BrinkTextSkeleton(paragraphs = 3)
@@ -232,13 +259,13 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                 state.transcriptError != null -> item {
                     if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_transcript), compact = true)
                     else EmptyCollection(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), stringResource(state.transcriptError),
-                        Icons.Default.Subtitles, compact = true) {
+                        icon = Icons.Default.Subtitles, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
                     }
                 }
                 cues.isEmpty() && deviceRunning -> item(key = "device-transcript-progress") {
                     EmptyCollection(stringResource(R.string.brink_ui_transcribing_on_device), deviceStatus(deviceJob.phase),
-                        Icons.Default.Subtitles, compact = true) {
+                        icon = Icons.Default.Subtitles, compact = true) {
                         DeviceTranscriptProgress(deviceJob.phase) { BrinkDeviceTranscriber.cancel(episode.id) }
                     }
                 }
@@ -249,7 +276,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                         stringResource(if (hasPublisherLink) R.string.brink_ui_no_readable_transcript_7a8815 else R.string.brink_ui_no_publisher_transcript_652bd2),
                         failure ?: if (hasPublisherLink) stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8)
                             else if (deviceAvailable) stringResource(R.string.brink_ui_transcribe_on_device_message) else "",
-                        Icons.Default.Subtitles, compact = true,
+                        icon = Icons.Default.Subtitles, compact = true,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                             if (hasPublisherLink) {
@@ -264,16 +291,16 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                 ready == null -> item(key = "transcript-loading") { BrinkTextSkeleton(paragraphs = 3) }
                 ready.paragraphs.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_readable_transcript_7a8815),
-                        stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), Icons.Default.Subtitles, compact = true) {
+                        stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), icon = Icons.Default.Subtitles, compact = true) {
                         BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
                     }
                 }
                 else -> {
                     stickyHeader(key = "reading-label") {
-                        Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).onSizeChanged { searchHeaderHeight = it.height }.padding(vertical = BrinkSpacing.space100),
+                        Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).onSizeChanged { searchHeaderHeight = it.height }.padding(vertical = BrinkSpacing.space50),
                             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Text(stringResource(R.string.brink_ui_transcript_721164), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                                Text(stringResource(R.string.brink_ui_transcript_721164), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
                                 // Passage actions act on the paragraph being read now (or the first one before playback starts).
                                 val passage = ready.paragraphs.getOrNull(activeParagraph) ?: ready.paragraphs.firstOrNull()
                                 val passageText = passage?.phrases?.joinToString(" ") { it.text }.orEmpty()
@@ -303,7 +330,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     onValueChange = { searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
                                     label = { Text(stringResource(R.string.brink_ui_find_in_transcript_8e56ce)) }, singleLine = true,
                                     modifier = Modifier.fillMaxWidth(), leadingIcon = { Icon(Icons.Default.Search, null) },
-                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } })
+                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } }, shape = brinkInputShape())
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
@@ -311,7 +338,8 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                         found == null -> stringResource(R.string.brink_ui2_searching)
                                         count == 0 -> stringResource(R.string.brink_library_no_matches)
                                         else -> stringResource(if (found.hasMore) R.string.brink_ui2_match_position_more else R.string.brink_ui2_match_position, matchIndex + 1, count)
-                                    }, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                                    }, style = MaterialTheme.typography.labelMedium,
+                                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
                                     BrinkIconActionGroup(listOf(
                                         BrinkIconAction(Icons.Default.KeyboardArrowUp, "Previous transcript match", count > 0) {
                                             feedback(BrinkHaptic.Selection); following = false
@@ -343,8 +371,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                             }
                         }
                     }
+                    // Spoilers stay hidden until playback reaches them, except while the reader searches.
+                    val avoidSpoilers = plusUnlocked && readingSettings.avoidSpoilers && ready.timed && !searchOpen
                     items(ready.paragraphs, key = { it.index }) { paragraph ->
-                        TranscriptParagraph(ready, paragraph,
+                        TranscriptParagraph(ready, paragraph, hideExplicit, avoidSpoilers,
                             activeCue = if (activeCue >= 0 && paragraph.phrases.any { it.cueIndex == activeCue }) activeCue else -1,
                             activeLine = if (activeLine >= 0 && ready.lines.paragraph(activeLine) == paragraph.index) activeLine else -1,
                             playhead = playhead,
@@ -356,15 +386,15 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             }
         }
         val background = MaterialTheme.colorScheme.background
-        if (list.canScrollBackward && !searchOpen) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(32.dp)
+        if (list.canScrollBackward && !searchOpen) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(16.dp)
             .background(Brush.verticalGradient(listOf(background, background.copy(alpha = 0f)))))
-        if (list.canScrollForward) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(40.dp)
+        if (list.canScrollForward) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(16.dp)
             .background(Brush.verticalGradient(listOf(background.copy(alpha = 0f), background))))
         val motion = MaterialTheme.motionScheme
         AnimatedVisibility(visible = !following && ready?.timed == true && activeParagraph >= 0,
             modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = contentInsets.calculateBottomPadding() + 16.dp),
-            enter = slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.fastEffectsSpec()),
-            exit = slideOutVertically(motion.fastSpatialSpec()) { it / 2 } + fadeOut(motion.fastEffectsSpec()),
+            enter = if (calm) androidx.compose.animation.EnterTransition.None else slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.fastEffectsSpec()),
+            exit = if (calm) androidx.compose.animation.ExitTransition.None else slideOutVertically(motion.fastSpatialSpec()) { it / 2 } + fadeOut(motion.fastEffectsSpec()),
         ) {
             FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }, shapes = ButtonDefaults.shapes()) {
                 Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_follow_playback_3c732b))
@@ -406,32 +436,42 @@ private val transcriptSeekStyle = TextLinkStyles(style = SpanStyle(textDecoratio
 
 /** Link annotations keep accessibility and tap-to-seek while the glyphs use the reading foreground. */
 internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatches: List<BrinkTranscriptMatch>,
-    matchBackground: Color, activeRange: IntRange? = null, activeColor: Color = Color.Unspecified,
-    seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
+    matchBackground: Color, activeRange: IntRange? = null, activeColor: Color = Color.Unspecified, activeBackground: Color = Color.Unspecified,
+    hideExplicit: Boolean = false, seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
     paragraph.phrases.forEachIndexed { index, phrase ->
         if (index > 0) append(' ')
+        // Masking keeps each word's length, so highlight and search offsets still line up.
+        val shown = if (hideExplicit) BrinkTranscriptExplicitWords.mask(phrase.text) else phrase.text
         val start = phrase.startMs
-        if (start == null) append(phrase.text)
+        if (start == null) append(shown)
         else withLink(LinkAnnotation.Clickable("transcript:${phrase.cueIndex}", styles = transcriptSeekStyle,
-            linkInteractionListener = LinkInteractionListener { seek(start) })) { append(phrase.text) }
-    }
-    if (activeRange != null && activeRange.first >= 0 && activeRange.last < length) {
-        addStyle(SpanStyle(color = activeColor, fontWeight = FontWeight.Bold), activeRange.first, activeRange.last + 1)
+            linkInteractionListener = LinkInteractionListener { seek(start) })) { append(shown) }
     }
     searchMatches.forEach { match ->
         addStyle(SpanStyle(background = matchBackground), match.start, match.endExclusive)
     }
+    // Changing weight as each word is spoken can rewrap the entire paragraph.
+    if (activeRange != null && activeRange.first >= 0 && activeRange.last < length) {
+        addStyle(SpanStyle(color = activeColor, background = activeBackground), activeRange.first, activeRange.last + 1)
+    }
 }
 
-internal fun brinkTranscriptForegrounds(background: Color): Pair<Color, Color> {
+internal fun brinkTranscriptForegrounds(background: Color, contrast: BrinkContrastLevel = BrinkContrastLevel.Standard): Pair<Color, Color> {
     val current = if (BrinkArtworkTones.contrast(background, Color.White) >=
         BrinkArtworkTones.contrast(background, Color.Black)) Color.White else Color.Black
-    val muted = current.copy(alpha = .42f)
-    return muted to current
+    // At high contrast the highlight background distinguishes the spoken word.
+    if (contrast == BrinkContrastLevel.High) return current to current
+    val minimum = if (contrast == BrinkContrastLevel.Medium) 7f else 4.5f
+    for (percent in 60..95 step 5) {
+        val muted = current.copy(alpha = percent / 100f)
+        if (BrinkArtworkTones.contrast(background, muted.compositeOver(background)) >= minimum) return muted to current
+    }
+    return current to current
 }
 
 @Composable
-private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: BrinkTranscriptParagraph, activeCue: Int, activeLine: Int,
+private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: BrinkTranscriptParagraph,
+    hideExplicit: Boolean, avoidSpoilers: Boolean, activeCue: Int, activeLine: Int,
     playhead: LongState, onFocusBounds: (TranscriptFocusBounds) -> Unit,
     searchMatches: List<BrinkTranscriptMatch>, selectedMatch: BrinkTranscriptMatch?,
     onSearchBounds: (TranscriptSearchBounds) -> Unit, seek: (Long) -> Unit) {
@@ -439,7 +479,8 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     val focusNow by rememberUpdatedState(onFocusBounds)
     val searchNow by rememberUpdatedState(onSearchBounds)
     val background = MaterialTheme.colorScheme.background
-    val (inactive, current) = remember(background) { brinkTranscriptForegrounds(background) }
+    val contrast = BrinkContrast.level
+    val (inactive, current) = remember(background, contrast) { brinkTranscriptForegrounds(background, contrast) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val cueRange = remember(paragraph, activeCue) { paragraph.phraseRange(activeCue) }
     val lines = document.lines
@@ -447,9 +488,24 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
         derivedStateOf { if (activeLine < 0) null else lines.spokenRange(activeLine, transcriptTime(playhead.longValue)) }
     }
     val activeRange = spokenRange ?: cueRange
-    val text = remember(paragraph, searchMatches, activeRange, current) {
-        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f), activeRange, current) { seekNow(it) }
+    val text = remember(paragraph, searchMatches, activeRange, current, hideExplicit) {
+        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f), activeRange,
+            activeColor = if (current == Color.White) Color.Black else Color.White,
+            activeBackground = current, hideExplicit = hideExplicit) { seekNow(it) }
     }
+    // Avoid spoilers: a passage playback hasn't reached yet is scattered (blurred where the device can afford it,
+    // nearly transparent elsewhere) and settles into text as it is reached. Only the boolean recomposes.
+    val start = remember(paragraph) { paragraph.phrases.firstNotNullOfOrNull { it.startMs } }
+    val upcoming by remember(paragraph, playhead) {
+        derivedStateOf { start != null && start > transcriptTime(playhead.longValue) }
+    }
+    val hidden = avoidSpoilers && upcoming
+    val device = rememberBrinkDeviceProfile()
+    val blurs = device.decorativeEffects && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+    val settle: androidx.compose.animation.core.AnimationSpec<Float> = if (device.calmMotion) snap() else tween(durationMillis = 600)
+    val veil by animateFloatAsState(if (hidden) 1f else 0f, settle, label = "transcript-spoiler")
+    val veiled = if (veil <= 0f) Modifier else Modifier.graphicsLayer { alpha = 1f - veil * if (blurs) .45f else .93f }
+        .then(if (blurs) Modifier.blur(10.dp * veil, BlurredEdgeTreatment.Unbounded) else Modifier)
     LaunchedEffect(layout, activeLine, activeCue) {
         val measured = layout ?: return@LaunchedEffect
         val range = if (activeLine >= 0) lines.range(activeLine) else cueRange ?: return@LaunchedEffect
@@ -463,9 +519,11 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
         searchNow(TranscriptSearchBounds(match, measured.getLineTop(measured.getLineForOffset(match.start)),
             measured.getLineBottom(measured.getLineForOffset(match.endExclusive - 1))))
     }
-    SelectionContainer {
+    if (hidden) Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier.fillMaxWidth().then(veiled).clearAndSetSemantics {}, onTextLayout = { layout = it })
+    else SelectionContainer {
         Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().then(veiled),
             onTextLayout = { layout = it })
     }
 }

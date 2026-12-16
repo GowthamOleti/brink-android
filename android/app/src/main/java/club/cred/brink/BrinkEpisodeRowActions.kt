@@ -12,6 +12,8 @@ internal data class BrinkEpisodeRowUi(
     val primary: PocketCastsEpisodeRowAction, val primaryEnabled: Boolean, val queueSwipe: PocketCastsQueueRowAction?,
     val downloadStatus: Int?, val archived: Boolean, val liked: Boolean, val completed: Boolean, val queued: Boolean,
     val durationMs: Long, val resumePositionMs: Long, val compact: Boolean,
+    /** Settings › Up Next › Full swipe left: Mark played sits at the trailing edge. */
+    val edgeMarksPlayed: Boolean = false,
 ) {
     companion object {
         fun from(episode: Episode, state: BrinkState, hasModel: Boolean): BrinkEpisodeRowUi {
@@ -26,7 +28,7 @@ internal data class BrinkEpisodeRowUi(
                 if (hasModel) BrinkEpisodeRowPolicy.enabled(primary, state) else state.connected && editable,
                 BrinkEpisodeRowPolicy.queue(state, id), state.downloads[id]?.status, id in state.archived, id in state.liked,
                 id in state.completed, id in state.queueSet, duration, if (active) 0 else state.resumes[id]?.positionMs ?: 0L,
-                state.librarySettings.inbox.compact)
+                state.librarySettings.inbox.compact, state.playbackSettings.swipeEdgeMarksPlayed)
         }
     }
 }

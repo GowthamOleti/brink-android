@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_car_sync_unavailable">Google-bibliotheeksynchronisatie is neet besjikbaar in deze build.</string>
+    <string name="brink_car_sync_description">Gebruuk ‘tzelfde Google-account es op eur tillefoon um eur podcasts, afspeelliste en luisterveurtgang te synchronisere.</string>
+    <string name="brink_car_opml_link">HTTPS-link nao un OPML-bestand</string>
+    <string name="brink_car_section_sync">Bibliotheeksynchronisatie</string>
+    <string name="brink_car_library_load_failed">Uw bibliotheek koos neet weure geopend. Sluit de insjtellinge en probeer nog ummer.</string>
+    <string name="brink_car_search_no_results">Gein podcasts euvereinkomme mit \"%1$s\".</string>
+    <string name="brink_car_search_prompt">Zeuk nao un podcast um te volge.</string>
+    <string name="brink_car_refresh_episodes">Afleveringe vernuie</string>
+    <string name="brink_car_library_empty">Geer volg nog gein podcasts. Voeg d’r get toe en blaajer ze dan vanaaf ‘t mediasjerm.</string>
+    <string name="brink_car_speed">Snelheid</string>
+    <string name="brink_car_trim_silence_detail">Verkort pauzes in spraok</string>
+    <string name="brink_car_volume_boost">Volumeverhoging</string>
+    <string name="brink_car_volume_boost_detail">Luidder sjtum euver wegegeluid</string>
+    <string name="brink_car_show_played">Toon gesjpeeld aafleveringe</string>
+    <string name="brink_car_show_played_detail">Neem aafgespeelde aafleveringe op bie ‘t browse vaan ‘n podcast</string>
+    <string name="brink_car_metered_downloads">Download op mobiel data</string>
+    <string name="brink_car_metered_downloads_detail">Oet houdt downloads vaan aafleveringe op Wi-Fi</string>
+    <string name="brink_car_downloads_note">Gedownloade aafleveringe versjiene onder Bibliotheek → Downloads op ‘t mediasjerm en speule zonder verbinding.</string>
+    <string name="brink_car_notices">Kennisgevinge</string>
+    <string name="brink_car_library_notices">%1$s kennisgevinge</string>
+    <string name="brink_car_document_load_failed">Dit document koos neet weure gelaoje.</string>
+    <string name="brink_car_about_version">Brink veur auto\'s %1$s</string>
+    <string name="brink_car_about_guest">Luister es gas of verbind eur Google-account in Bibliotheeksynchronisatie.</string>
+    <string name="brink_car_open_source_licences">Open source licenties</string>
+</resources>

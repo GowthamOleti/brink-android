@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_inbox_next_release">Další vydání</string>
+    <string name="brink_inbox_release_time_unconfirmed">Dnes · čas nepotvrzen</string>
+    <string name="brink_inbox_release_today_around">Očekáváno zhruba: %1$s</string>
+    <string name="brink_inbox_release_usually_out_by">Obvykle do %1$s</string>
+</resources>

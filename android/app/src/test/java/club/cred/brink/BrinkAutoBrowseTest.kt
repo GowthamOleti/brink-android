@@ -146,6 +146,60 @@ class BrinkAutoBrowseTest {
         assertEquals(60_000L, metadata.durationMs ?: 0L)
         assertEquals(0.25, metadata.extras!!.getDouble(MediaConstants.EXTRAS_KEY_COMPLETION_PERCENTAGE), 0.0)
     }
+    @Test fun resumePagesSurviveClearedHistoryAndSkipMissingPreviews() {
+        seed(55)
+        val progress = BrinkProgress(context)
+        repeat(55) { progress.record("episode-$it", 15_000, 15_000) }
+        progress.record("missing", 15_000, 15_000)
+        progress.clearHistory()
+        val parent = BrinkAutoBrowseRepository.node("continue")
+        val expected = progress.snapshot().resumes.values.filter { it.episodeId != "missing" }
+            .sortedWith(compareByDescending<ListeningEntry> { it.lastPlayedAt }.thenBy { it.episodeId })
+        assertEquals(55, expected.size)
+        assertEquals(expected.map { it.episodeId }, collect(parent))
+        val metadata = repository.children(parent).first().mediaMetadata
+        assertEquals("Show", metadata.artist.toString())
+        assertTrue(metadata.subtitle.toString().endsWith(" · Show"))
+    }
+
+    @Test fun newEpisodesPicksOneRecentUnplayedReleasePerFollowedShow() {
+        val base = seed(1).single()
+        val now = System.currentTimeMillis()
+        fun show(id: String, vararg ages: Long) = Show(id, id, "", "", "", R.drawable.vergecast,
+            ages.mapIndexed { index, age -> base.copy(id = "$id-$index", showId = id, showTitle = id,
+                audio = "https://example.com/$id-$index.mp3", publishedAt = now - age) })
+        val shows = listOf(show("a", 1000, 4000, 5000), show("b", 2000, 6000), show("c", 15L * 86_400_000),
+            show("d", -86_400_000), show("e", 1000), show("f", 1000))
+        BrinkCatalogStore.save(context, shows)
+        BrinkStorage.preferences(context, "brink-native").edit().putStringSet("followed", shows.map { it.id }.toSet()).commit()
+        BrinkProgress(context).markCompleted("a-0", true)
+        BrinkArchiveStore(context).archive(listOf("e-0"))
+        BrinkPlaybackStore(context).save(PlaybackSnapshot("f-0", emptyList()))
+        val releases = repository.children(BrinkAutoBrowseRepository.node("library")).single {
+            BrinkAutoBrowseRepository.parse(it.mediaId)?.kind == "releases"
+        }
+        assertEquals(listOf("b-0", "a-1"), collect(releases.mediaId))
+        assertEquals(2, BrinkWearBrowseReader.page(context, BrinkWearBrowseRequest(1, releases.mediaId)).entries.size)
+    }
+
+    @Test fun upNextGroupsTheCurrentEpisodeAndOnlyOffersRemovalForPendingItems() {
+        seed(3)
+        BrinkPlaybackStore(context).save(PlaybackSnapshot("episode-0", listOf("episode-1")))
+        val rows = repository.children(BrinkAutoBrowseRepository.node("upnext")).map { it.mediaMetadata }
+        val key = MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE
+        assertNotEquals(rows.first().extras!!.getString(key), rows.last().extras!!.getString(key))
+        assertTrue(rows.first().supportedCommands.isEmpty())
+        assertEquals(BrinkCarBrowseAction.Remove.commandId, rows.last().supportedCommands.first())
+        assertFalse(BrinkCarBrowseAction.Remove.commandId in repository.children(
+            BrinkAutoBrowseRepository.node("show", "show")).first().mediaMetadata.supportedCommands)
+    }
+
+    @Test fun voiceCanNameAnEpisodeInsteadOfAlwaysPlayingTheLatestShowRelease() {
+        seed(8)
+        assertEquals("episode-2", repository.voice("Episode 2 from Show").single().mediaId)
+        assertEquals("episode-7", repository.voice("Show").single().mediaId)
+    }
+
     @Test fun carBrowseActionsAcceptOnlyCanonicalEpisodeTokens() {
         fun request(id: String) = BrinkCarBrowseAction.episodeId(Bundle().apply { putString(MediaConstants.EXTRA_KEY_MEDIA_ID, id) })
         assertEquals("episode-1", request(BrinkAutoBrowseRepository.node("episode", "episode-1")))

@@ -53,9 +53,16 @@ internal object BrinkDownloadAutomationCodec {
             .put("wifiOnly", it.wifiOnly).put("perShowLimit", it.perShowLimit).put("enabled", it.enabled)
             .put("autoDownloadOnFollow", it.autoDownloadOnFollow).put("onlyWhenCharging", it.onlyWhenCharging).put("playlistIds", JSONArray(it.playlistIds.sorted()))
             .apply { if (it.playlistLimits.isNotEmpty()) put("playlistLimits", JSONObject().apply { it.playlistLimits.toSortedMap().forEach { (id, n) -> put(id, n) } }) }
+            .put("allFollowedShows", it.allFollowedShows).put("followDownloadCount", it.followDownloadCount)
+            .put("cleanupAfterDays", it.cleanupAfterDays).put("keepAtMost", it.keepAtMost).put("addDownloadsToUpNext", it.addDownloadsToUpNext)
+            .apply {
+                if (it.allFollowedOptOuts.isNotEmpty()) put("allFollowedOptOuts", JSONArray(it.allFollowedOptOuts.sorted()))
+                it.storageLimitMb?.let { mb -> put("storageLimitMb", mb) }
+            }
     }
     fun decode(json: JSONObject): BrinkDownloadAutomationSettings {
-        listOf("autoDownloadUpNext", "cleanupPlayed", "wifiOnly", "enabled", "onlyWhenCharging", "autoDownloadOnFollow").forEach {
+        listOf("autoDownloadUpNext", "cleanupPlayed", "wifiOnly", "enabled", "onlyWhenCharging", "autoDownloadOnFollow",
+            "allFollowedShows", "addDownloadsToUpNext").forEach {
             require(!json.has(it) || json.get(it) is Boolean) { "Invalid download setting $it" }
         }
         if (json.has("perShowLimit")) { val n = json.get("perShowLimit"); require(n is Number && n.toDouble() == n.toInt().toDouble()) }
@@ -66,7 +73,17 @@ internal object BrinkDownloadAutomationCodec {
         val limits = if (!json.has("playlistLimits")) emptyMap() else (json.opt("playlistLimits") as? JSONObject ?: error("Invalid playlist download limits")).let { rows ->
             rows.keys().asSequence().associateWith { id -> (rows.get(id) as? Number)?.takeIf { n -> n.toDouble() == n.toInt().toDouble() }?.toInt() ?: error("Invalid playlist download limit") }
         }
+        val optOuts = json.optJSONArray("allFollowedOptOuts")?.let { rows -> (0 until minOf(rows.length(), 5000)).mapNotNull { rows.opt(it) as? String }
+            .filter { it.isNotBlank() && it.length <= 4096 }.toSet() }.orEmpty()
+        // Newer settings fall back to their defaults rather than failing an older or hand-edited backup.
+        fun choice(key: String, options: List<Int>, fallback: Int) = (json.opt(key) as? Number)?.toInt()?.takeIf { it in options } ?: fallback
         return BrinkDownloadAutomationSettings(json.optBoolean("autoDownloadUpNext"), json.optBoolean("cleanupPlayed"), json.optBoolean("wifiOnly", true),
-            json.optInt("perShowLimit", 3), json.optBoolean("enabled", true), json.optBoolean("onlyWhenCharging"), selected, json.optBoolean("autoDownloadOnFollow"), limits).validated()
+            json.optInt("perShowLimit", 3), json.optBoolean("enabled", true), json.optBoolean("onlyWhenCharging"), selected, json.optBoolean("autoDownloadOnFollow"), limits,
+            allFollowedShows = json.optBoolean("allFollowedShows"), allFollowedOptOuts = optOuts,
+            followDownloadCount = choice("followDownloadCount", BrinkDownloadAutomationSettings.FOLLOW_COUNTS, 1),
+            cleanupAfterDays = choice("cleanupAfterDays", BrinkDownloadAutomationSettings.CLEANUP_DAYS, 0),
+            keepAtMost = choice("keepAtMost", BrinkDownloadAutomationSettings.KEEP_LIMITS, 0),
+            storageLimitMb = (json.opt("storageLimitMb") as? Number)?.toInt()?.takeIf { it in BrinkDownloadAutomationSettings.STORAGE_LIMITS_MB },
+            addDownloadsToUpNext = json.optBoolean("addDownloadsToUpNext")).validated()
     }
 }

@@ -28,13 +28,12 @@
     <string name="brink_ui_archive_every_played_episode_in_s_saved_3802b7">Archiver eder aafgespeelde aaflevering in de opgeslage katalogus van %1$s. Offline kopieë en wachtende wachtrijitems waere verwijderd. De hudige aaflevering, gelike, boekmerke en luisterhistoorie blieve behauje.</string>
     <string name="brink_ui_archive_selected_d70bea">Selectie archivere</string>
     <string name="brink_ui_archived_eddc81">Gearchiveerd</string>
-    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Bie de limiet kin Spiel volgende ‘n Later aafspele-oetgave oet dezelfde verversing vervange. Aafleveringe die al in Volgende staon, blieve in de wachtrij.</string>
+    <string name="brink_ui_at_the_limit_play_next_can_replace_a_pla_e0ed92">Bie de limiet kan Speel volgende ein Speel letste-aflevering oet dezelfde vernuujing vervange. Aafleveringe die al in Volgende sjtaon, blieve in de wachrij.</string>
     <string name="brink_ui_audio_and_video_0b7345">Audio en video</string>
     <string name="brink_ui_audio_only_bdba76">Allein audio</string>
     <string name="brink_ui_automatic_downloads_are_off_in_settings_b9f625">Automatische downloads staon oet in Instellinge → Downloads; zèt ze aan zodat dit werk.</string>
     <string name="brink_ui_automatic_queue_settings_are_unavailable_bcad84">De instellinge veur de automatische wachtrij zeen neet beschikbaar terwiel de biebliotéék laad of hersteld weurt.</string>
     <string name="brink_ui_available_offline_3e5798">Offline beschikbaar</string>
-    <string name="brink_ui_best_day_16161d">Beste daag %1$s</string>
     <string name="brink_ui_black_b406fb">Zwart</string>
     <string name="brink_ui_bookmark_441da1">Boekmerk</string>
     <string name="brink_ui_bookmark_current_position_1a8553">Hudige positie es boekmerk opslaon</string>
@@ -68,7 +67,6 @@
     <string name="brink_ui_culture_arts_b7ee35">Cultuur en kunst</string>
     <string name="brink_ui_current_folder_5aeab2">Hudige map</string>
     <string name="brink_ui_cycle_playback_speed_0405db">Aafspeelsnelheid wissele</string>
-    <string name="brink_ui_daily_listening_for_the_last_30_days_9b34da">Daagelikse luisterbeurte in de lèste 30 daag</string>
     <string name="brink_ui_dark_ae1ef0">Donker</string>
     <string name="brink_ui_date_followed_462d1d">Datum van volge</string>
     <string name="brink_ui_days_listened_817604">Daag geluisterd</string>
@@ -130,10 +128,8 @@
     <string name="brink_ui_hidden_shows_5710d5">Verborge shows</string>
     <string name="brink_ui_hide_transcript_53025e">Transcript verberge</string>
     <string name="brink_ui_ideas_interviews_6a9add">Ideeë en interviews</string>
-    <string name="brink_ui_in_total_9fdc22">%1$s in totaal</string>
     <string name="brink_ui_in_up_next_102205">In Volgende</string>
     <string name="brink_ui_in_up_next_remove_from_up_next_b8a5cc">In Volgende. Oet Volgende verwijdere</string>
-    <string name="brink_ui_inactive_episodes_010081">Inactieve aafleveringe</string>
     <string name="brink_ui_inbox_options_2cfaa5">Opties veur Inbox</string>
     <string name="brink_ui_includes_all_followed_shows_68f786">Umvat alle gevolgde shows</string>
     <string name="brink_ui_intro_and_outro_32444e">Intro en outro</string>
@@ -231,7 +227,6 @@
     <string name="brink_ui_playback_stopped_tap_play_to_retry_f62891">Aafspele gestopt · tik op aafspele um opnuuj te probere</string>
     <string name="brink_ui_played_episodes_are_under_completed_a8439e">Aafgespeelde aafleveringe staon ónger Voltooid.</string>
     <string name="brink_ui_played_episodes_are_under_completed_arch_5e49d4">Aafgespeelde aafleveringe staon ónger Voltooid, gearchiveerde ónger Gearchiveerd.</string>
-    <string name="brink_ui_played_episodes_fcf595">Aafgespeelde aafleveringe</string>
     <string name="brink_ui_player_and_mini_player_bd2ee5">Speuler en minispeuler</string>
     <string name="brink_ui_playing_298c39">Aan ‘t aafspele</string>
     <string name="brink_ui_playing_now_885700">Noe aan ‘t aafspele</string>
@@ -353,9 +348,6 @@
     <plurals name="brink_ui_before_chapter_1_chapters_d76aed">
         <item quantity="other">Veur hoofstök 1 · %1$d hoofstök</item>
     </plurals>
-    <plurals name="brink_ui_days_listened_best_day_7164a5">
-        <item quantity="other">%1$d daag geluisterd · beste daag %2$s</item>
-    </plurals>
     <plurals name="brink_ui_delete_downloads_5a5359">
         <item quantity="other">%1$d download wisse · %2$s</item>
     </plurals>
@@ -385,9 +377,6 @@
     </plurals>
     <plurals name="brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b">
         <item quantity="other">Sloa de nuujste %1$d neet-aafgespeelde aaflevering van %2$s op veur offline luistere. Downloads volge diech instelling veur mobiel data.</item>
-    </plurals>
-    <plurals name="brink_ui_select_first_548874">
-        <item quantity="other">Eerste %1$d selectere</item>
     </plurals>
     <plurals name="brink_ui_showing_the_first_of_episodes_4fa154">
         <item quantity="other">De eerste %1$d van %2$d aafleveringe waere getoeand.</item>

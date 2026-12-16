@@ -59,7 +59,7 @@ object BrinkSleepStore {
         .put("customMinutes", value.customMinutes).put("episodeCount", value.episodeCount).put("chapterCount", value.chapterCount)
 
     fun saveSettings(context: Context, value: BrinkSleepSettings) {
-        check(prefs(context).edit().putString("sleepSettings", encodeSettings(value.validated()).toString()).commit())
+        check(prefs(context).commitChanges { putString("sleepSettings", encodeSettings(value.validated()).toString()) })
     }
     fun startMinutes(context: Context, minutes: Int) = BrinkStorage.transaction(context) {
         require(minutes in 1..240)
@@ -99,9 +99,10 @@ object BrinkSleepStore {
         write(context, transform(current)); true
     }
     private fun write(context: Context, value: BrinkSleepTimerState) {
-        val editor = prefs(context).edit().putString("sleepTimer", encode(value).toString())
-        if (value.mode == BrinkSleepMode.Time) editor.putLong("sleepUntil", value.deadlineMs) else editor.remove("sleepUntil")
-        check(editor.commit())
+        check(prefs(context).commitChanges {
+            putString("sleepTimer", encode(value).toString())
+            if (value.mode == BrinkSleepMode.Time) putLong("sleepUntil", value.deadlineMs) else remove("sleepUntil")
+        })
     }
     internal fun encode(value: BrinkSleepTimerState): JSONObject = JSONObject().put("mode", value.mode.name).put("deadlineMs", value.deadlineMs)
         .put("durationMs", value.durationMs).put("remainingCount", value.remainingCount).put("requestedCount", value.requestedCount)

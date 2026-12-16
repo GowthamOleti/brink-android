@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">Kies transcriptpassage</string>
+    <string name="brink_use_passage">Gebruik selectie</string>
+    <string name="brink_passage_missing">Geen getimede transcriptie in de buurt van deze bladwijzer. Open het transcript van de aflevering of voer de offerte handmatig in.</string>
+    <string name="brink_metered_paused">Afspelen gepauzeerd op gemeten gegevens</string>
+    <string name="brink_play_linked_clip">Clip afspelen · %1$s–%2$s</string>
+</resources>

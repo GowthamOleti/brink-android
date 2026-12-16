@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brink_discover_featured">Featured</string>
-    <string name="brink_discover_trending">Trending</string>
+    <string name="brink_discover_trending">Trending shows</string>
     <string name="brink_discover_most_popular">Most popular in %1$s</string>
     <string name="brink_discover_select_region">Select content region</string>
     <string name="brink_discover_clear_category">Clear category</string>
     <string name="brink_discover_show_all">Show all</string>
+    <string name="brink_discover_curious">I’m curious about…</string>
+    <string name="brink_discover_mix">Mix it up</string>
+    <string name="brink_discover_all_topics">All topics</string>
 </resources>

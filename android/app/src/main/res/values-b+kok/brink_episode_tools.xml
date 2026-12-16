@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine-assisted translation. Review with a fluent speaker. -->
+<resources>
+    <string name="brink_choose_passage">प्रतिलिपी भाग निवडात</string>
+    <string name="brink_use_passage">निवड वापरात</string>
+    <string name="brink_passage_missing">ह्या बुकमार्क लागसार वेळ दिल्लो प्रतिलिपी ना. एपिसोड ट्रान्सक्रिप्ट उगडात वा कोट हाताळणी दाखयात.</string>
+    <string name="brink_metered_paused">मीटर केल्ल्या डेटाचेर प्लेबॅक थांबलो</string>
+    <string name="brink_play_linked_clip">क्लिप वाजय · %1$s–%2$s</string>
+</resources>

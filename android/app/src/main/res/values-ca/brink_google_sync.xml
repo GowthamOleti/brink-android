@@ -28,8 +28,6 @@
     <string name="brink_link_unavailable">Brink no ha pogut comprovar l’enllaç de la biblioteca. Torna-ho a provar quan tinguis connexió.</string>
     <string name="brink_link_disconnect">Desenllaça la biblioteca</string>
     <string name="brink_link_disconnect_detail">Android i l’iPhone deixaran de compartir els canvis. Les biblioteques i les còpies de seguretat desades continuaran disponibles.</string>
-    <string name="brink_link_apple_account">Compte d’Apple</string>
     <string name="brink_link_apple_signed_in">Sessió iniciada amb Apple</string>
-    <string name="brink_link_checking_apple">S’està comprovant la sessió amb Apple…</string>
     <string name="brink_link_verify_apple">Comprova la sessió amb Apple</string>
 </resources>

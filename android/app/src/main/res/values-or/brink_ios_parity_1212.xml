@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">ସର୍ବଦା ଆଗାମୀ ତାଲିକା ଶଫଲ୍ କରନ୍ତୁ ଚାଲୁ ଅଛି। ପରବର୍ତ୍ତୀ ଏପିସୋଡ୍ ଅନିୟମିତ ଭାବେ ବଛାଯାଏ।</string>
+    <string name="brink_p12_after_up_next_list">ଆଗାମୀ ତାଲିକା ପରେ: ଆପଣ ଆରମ୍ଭ କରିଥିବା ତାଲିକା ଜାରି ରଖନ୍ତୁ</string>
+    <string name="brink_p12_after_up_next_show">ଆଗାମୀ ତାଲିକା ପରେ: ଉପଲବ୍ଧ ଥିଲେ ଏହି ଶୋ\'ରୁ ସ୍ୱତଃ ଚାଲିବ</string>
+    <string name="brink_p12_after_up_next_stops">ଆଗାମୀ ତାଲିକା ପରେ: ପ୍ଲେବ୍ୟାକ୍ ବନ୍ଦ ହୁଏ</string>
+    <string name="brink_p12_up_next_settings">ଆଗାମୀ ତାଲିକା ସେଟିଂସମୂହ</string>
+    <string name="brink_p12_shuffle_order_once">କ୍ରମ ଥରେ ଶଫଲ୍ କରନ୍ତୁ</string>
+    <string name="brink_p12_auto_added">ସ୍ୱତଃ ଯୋଡ଼ାଯାଇଛି</string>
+    <string name="brink_p12_manually_queued">ହସ୍ତଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି</string>
+    <string name="brink_p12_not_downloaded">ଡାଉନଲୋଡ୍ ହୋଇନାହିଁ</string>
+    <string name="brink_p12_playlist_save_limit">ଏକ ପ୍ଲେଲିଷ୍ଟରେ 1,000 ପର୍ଯ୍ୟନ୍ତ ଏପିସୋଡ୍ ସେଭ୍ କରନ୍ତୁ।</string>
+    <string name="brink_p12_unliked">ପସନ୍ଦ ହଟାଗଲା</string>
+    <string name="brink_p12_manage_playlists">ପ୍ଲେଲିଷ୍ଟଗୁଡିକ ପରିଚାଳନା କରନ୍ତୁ</string>
+    <string name="brink_p12_manage_playlists_hint">ଏହି ଏପିସୋଡ୍ ଯୋଡ଼ିବାକୁ ଏକ ପ୍ଲେଲିଷ୍ଟରେ ଟାପ୍ କରନ୍ତୁ। ହଟାଇବାକୁ ଚେକ୍ କରାଯାଇଥିବା ପ୍ଲେଲିଷ୍ଟରେ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="brink_p12_removed_from_playlist">%1$sରୁ ହଟାଗଲା</string>
+    <string name="brink_p12_playlist_no_changes">କୌଣସି ପରିବର୍ତ୍ତନ ସେଭ୍ ହୋଇନାହିଁ। ଏପିସୋଡ୍ ଉପଲବ୍ଧ ଅଛି ଏବଂ ପ୍ଲେଲିଷ୍ଟରେ ସ୍ଥାନ ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="brink_p12_playlist_play_title">ଏହି ପ୍ଲେଲିଷ୍ଟ କିପରି ଚାଲିବ?</string>
+    <string name="brink_p12_playlist_play_body">ଏହା ପରେ ଚଲାନ୍ତୁ ଏବଂ ଶେଷରେ ଚଲାନ୍ତୁ କେବଳ ଅନୁପସ୍ଥିତ ଏପିସୋଡ୍ ଯୋଡ଼େ ଏବଂ ଆପଣଙ୍କ ବର୍ତ୍ତମାନର କ୍ୟୁ ରଖେ। ବଦଳାଇଲେ ବର୍ତ୍ତମାନ ପ୍ଲେବ୍ୟାକ୍ ଆରମ୍ଭ ହୁଏ ଏବଂ %1$s ହଟାଯାଏ। ଆପଣଙ୍କ ପୂର୍ବ କ୍ୟୁ ଆଗାମୀ ତାଲିକା ଇତିହାସରେ ସେଭ୍ ହୋଇଛି।</string>
+    <string name="brink_p12_replace_and_play">ଆଗାମୀ ତାଲିକା ବଦଳାଇ ଚଲାନ୍ତୁ</string>
+    <string name="brink_p12_playlist_type">ପ୍ଲେଲିଷ୍ଟ ପ୍ରକାର</string>
+    <string name="brink_p12_playlist_type_manual">ହସ୍ତଚାଳିତ</string>
+    <string name="brink_p12_playlist_type_smart">ସ୍ମାର୍ଟ</string>
+    <string name="brink_p12_smart_rule_guide">ମେଳ ଖାଉଥିବା ଏପିସୋଡ୍ ସ୍ୱତଃ ଯୋଡ଼ିବାକୁ ଏକ ନିୟମ ବାଛନ୍ତୁ।</string>
+    <string name="brink_p12_smart_footer">ମେଳ ଖାଉଥିବା ଏପିସୋଡ୍ ସ୍ୱତଃ ଦେଖାଯାଏ।</string>
+    <string name="brink_p12_manual_footer">ଯେକୌଣସି ଏପିସୋଡ୍‌ର ମେନୁରୁ ନିଜେ ଏପିସୋଡ୍ ବାଛନ୍ତୁ।</string>
+    <string name="brink_p12_create_smart_playlist">ସ୍ମାର୍ଟ ପ୍ଲେଲିଷ୍ଟ ତିଆରି କରନ୍ତୁ</string>
+    <string name="brink_p12_filters_daily_limit">ଫିଲ୍ଟର ଏବଂ ଦୈନିକ ସୀମା</string>
+    <string name="brink_p12_custom_filters_daily_limit">କଷ୍ଟମ୍ ଫିଲ୍ଟର ଏବଂ ଦୈନିକ ସୀମା</string>
+    <string name="brink_p12_auto_add_front">ନୂଆ ଏପିସୋଡ୍ ଆଗାମୀ ତାଲିକାର ଆଗରେ ଯାଏ।</string>
+    <string name="brink_p12_auto_add_end">ନୂଆ ଏପିସୋଡ୍ ଆଗାମୀ ତାଲିକାର ଶେଷରେ ଯାଏ।</string>
+    <string name="brink_p12_auto_add_starts_newest">ଏହା ଚାଲୁ କଲେ ସର୍ବନୂତନ ଉପଲବ୍ଧ ଏପିସୋଡ୍‌ରୁ ଆରମ୍ଭ ହୁଏ, ତା\'ପରେ ଭବିଷ୍ୟତ ରିଲିଜ୍ ଯୋଡ଼େ।</string>
+    <string name="brink_p12_episode_filters">ଏପିସୋଡ୍ ଫିଲ୍ଟର</string>
+    <string name="brink_p12_any_length">ଯେକୌଣସି ଅବଧି</string>
+    <string name="brink_p12_unknown_length_passes">ଅଜଣା ଅବଧିର ଏପିସୋଡ୍ ଅବଧି ଫିଲ୍ଟର ପାର କରେ।</string>
+    <string name="brink_p12_minimum_length">ସର୍ବନିମ୍ନ ଅବଧି</string>
+    <string name="brink_p12_maximum_length">ସର୍ବାଧିକ ଅବଧି</string>
+    <string name="brink_p12_episode_title">ଏପିସୋଡ୍ ଶୀର୍ଷକ</string>
+    <string name="brink_p12_title_includes">ଶୀର୍ଷକରେ ଅଛି</string>
+    <string name="brink_p12_title_excludes">ଶୀର୍ଷକରେ ନାହିଁ</string>
+    <string name="brink_p12_any_of_these_words">ଏହି ଶବ୍ଦଗୁଡ଼ିକ ମଧ୍ୟରୁ ଯେକୌଣସି</string>
+    <string name="brink_p12_none_of_these_words">ଏହି ଶବ୍ଦଗୁଡ଼ିକ ମଧ୍ୟରୁ କୌଣସିଟି ନୁହେଁ</string>
+    <string name="brink_p12_daily_queue_limit">ଦୈନିକ କ୍ୟୁ ସୀମା</string>
+    <string name="brink_p12_daily_limit_footer">ଏହି ଡିଭାଇସରେ ଏହି ଶୋ\'ରୁ ସ୍ୱତଃ ଯୋଡ଼ାଯାଇଥିବା ଏପିସୋଡ୍ ଗଣନା କରେ। ଏକ ଏପିସୋଡ୍ ଚଲାଇଲେ କିମ୍ବା ହଟାଇଲେ ସ୍ଥାନ ଖାଲି ହୁଏ ନାହିଁ। ମଧ୍ୟରାତ୍ରିରେ ରିସେଟ୍ ହୁଏ।</string>
+    <string name="brink_p12_filters_future_only">ପରିବର୍ତ୍ତନ ଭବିଷ୍ୟତ ରିଲିଜ୍‌ରେ ଲାଗୁ ହୁଏ। ପୂର୍ବରୁ ଛାଡ଼ି ଦିଆଯାଇଥିବା ଏପିସୋଡ୍ ପୁଣି ଯୋଡ଼ାଯିବ ନାହିଁ।</string>
+    <string name="brink_p12_reset_filters">ଫିଲ୍ଟର ରିସେଟ୍ କରନ୍ତୁ</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="one">%d ମିନିଟ୍</item>
+        <item quantity="other">%d ମିନିଟ୍</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="one">ଦିନକୁ %d</item>
+        <item quantity="other">ଦିନକୁ %d</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">ସ୍ୱତଃ ଡାଉନଲୋଡ୍ ହୋଇଛି</string>
+    <string name="brink_p12_download_settings">ଡାଉନଲୋଡ୍ ସେଟିଂସମୂହ</string>
+    <string name="brink_p12_library_search_catalog">ସମାନ ଶବ୍ଦରେ ପଡ଼କାଷ୍ଟ କାଟାଲଗ୍ ସର୍ଚ୍ଚ କରନ୍ତୁ।</string>
+    <string name="brink_p12_search_all_podcasts">ସମସ୍ତ ପଡ଼କାଷ୍ଟ ସର୍ଚ୍ଚ କରନ୍ତୁ</string>
+    <string name="brink_p12_search_your_library">ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ ସର୍ଚ୍ଚ କରନ୍ତୁ</string>
+    <string name="brink_p12_following_status">ଅନୁସରଣ କରୁଥିବା। %1$s</string>
+    <string name="brink_p12_alerts_on">ନୂଆ ଏପିସୋଡ୍ ଆଲର୍ଟ ଚାଲୁ ଅଛି।</string>
+    <string name="brink_p12_alerts_off">ନୂଆ ଏପିସୋଡ୍ ଆଲର୍ଟ ବନ୍ଦ ଅଛି।</string>
+    <string name="brink_p12_alerts_allow">ନୂଆ ଏପିସୋଡ୍ ଆଲର୍ଟ ପାଇବାକୁ ବିଜ୍ଞପ୍ତି ଅନୁମତି ଦିଅନ୍ତୁ।</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">ସ୍ଲିପ୍ ଟାଇମର୍ %d ମିନିଟ୍ ପାଇଁ ସେଟ୍ ହେଲା</item>
+        <item quantity="other">ସ୍ଲିପ୍ ଟାଇମର୍ %d ମିନିଟ୍ ପାଇଁ ସେଟ୍ ହେଲା</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">ସ୍ଲିପ୍ ଟାଇମର୍ ଏହି ଏପିସୋଡ୍‌ର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</item>
+        <item quantity="other">ସ୍ଲିପ୍ ଟାଇମର୍ %d ଏପିସୋଡ୍‌ର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">ସ୍ଲିପ୍ ଟାଇମର୍ ଏହି ଅଧ୍ୟାୟର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</item>
+        <item quantity="other">ସ୍ଲିପ୍ ଟାଇମର୍ %d ଅଧ୍ୟାୟର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">ସ୍ଲିପ୍ ଟାଇମର୍ %d ମିନିଟ୍ ବଢ଼ାଗଲା</item>
+        <item quantity="other">ସ୍ଲିପ୍ ଟାଇମର୍ %d ମିନିଟ୍ ବଢ଼ାଗଲା</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">ସ୍ଲିପ୍ ଟାଇମର୍ ବନ୍ଦ</string>
+    <string name="brink_p12_now_playing_label">ବର୍ତ୍ତମାନ ଚାଲୁଛି: %1$s, %2$sରୁ</string>
+    <string name="brink_p12_open_full_player">ପୂର୍ଣ୍ଣ ପ୍ଲେୟାର୍ ଖୋଲନ୍ତୁ</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="one">%2$d ମଧ୍ୟରୁ %1$d ସ୍ଥାନକୁ ନିଆଗଲା</item>
+        <item quantity="other">%2$d ମଧ୍ୟରୁ %1$d ସ୍ଥାନକୁ ନିଆଗଲା</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">YouTube ରୁ</string>
+    <string name="brink_podcast_settings_queue_limit">ଆଗାମୀ ତାଲିକାରେ ସର୍ବାଧିକ ଏପିସୋଡ୍</string>
+    <string name="brink_podcast_settings_archive_help">ନିଷ୍କ୍ରିୟ ଅଭିଲେଖାଗାର ଏକ ଏପିସୋଡ୍ ଶେଷଥର ଚଲାଯିବା, ଡାଉନଲୋଡ୍ କିମ୍ବା ସ୍କାନ୍ ହେବା ପରଠାରୁ ସମୟ ଗଣନା କରେ। ସର୍ବଶେଷ ରଖନ୍ତୁ ସେହି ସଂଖ୍ୟାଠାରୁ ଅଧିକ ପୁରୁଣା ଏପିସୋଡ୍ ଅଭିଲେଖାଗାରକୁ ପଠାଏ, କିନ୍ତୁ ବର୍ତ୍ତମାନର ଏପିସୋଡ୍, ଆଗାମୀ ତାଲିକା ଏବଂ ବୁକମାର୍କ ରଖେ।</string>
+    <string name="brink_p12_sleep_set_this_episode">ସ୍ଲିପ୍ ଟାଇମର୍ ଏହି ଏପିସୋଡ୍‌ର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</string>
+    <string name="brink_p12_sleep_set_this_chapter">ସ୍ଲିପ୍ ଟାଇମର୍ ଏହି ଅଧ୍ୟାୟର ଶେଷ ପାଇଁ ସେଟ୍ ହେଲା</string>
+</resources>

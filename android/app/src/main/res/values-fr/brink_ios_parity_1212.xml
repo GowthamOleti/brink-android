@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_p12_shuffle_next_note">L’option « Toujours mélanger la file d’attente » est activée. L’épisode suivant est choisi au hasard.</string>
+    <string name="brink_p12_after_up_next_list">Après la file d’attente : continuer la liste commencée</string>
+    <string name="brink_p12_after_up_next_show">Après la file d’attente : lecture automatique de cette émission si possible</string>
+    <string name="brink_p12_after_up_next_stops">Après la file d’attente : la lecture s’arrête</string>
+    <string name="brink_p12_up_next_settings">Paramètres de la file d’attente</string>
+    <string name="brink_p12_shuffle_order_once">Mélanger l’ordre une fois</string>
+    <string name="brink_p12_auto_added">Ajouté automatiquement</string>
+    <string name="brink_p12_manually_queued">Ajouté manuellement à la file</string>
+    <string name="brink_p12_not_downloaded">Non téléchargé</string>
+    <string name="brink_p12_playlist_save_limit">Enregistrez jusqu’à 1 000 épisodes dans une playlist.</string>
+    <string name="brink_p12_unliked">J’aime retiré</string>
+    <string name="brink_p12_manage_playlists">Gérer les playlists</string>
+    <string name="brink_p12_manage_playlists_hint">Appuyez sur une playlist pour y ajouter cet épisode. Appuyez sur une playlist cochée pour l’en retirer.</string>
+    <string name="brink_p12_removed_from_playlist">Retiré de %1$s</string>
+    <string name="brink_p12_playlist_no_changes">Aucune modification enregistrée. Vérifiez que l’épisode est disponible et que la playlist n’est pas pleine.</string>
+    <string name="brink_p12_playlist_play_title">Comment lire cette playlist ?</string>
+    <string name="brink_p12_playlist_play_body">Lire ensuite et Lire en dernier n’ajoutent que les épisodes manquants et conservent votre file d’attente actuelle. Remplacer lance la lecture maintenant et retire %1$s. Votre file précédente est enregistrée dans l’historique de la file d’attente.</string>
+    <string name="brink_p12_replace_and_play">Remplacer la file d’attente et lire</string>
+    <string name="brink_p12_playlist_type">Type de playlist</string>
+    <string name="brink_p12_playlist_type_manual">Manuelle</string>
+    <string name="brink_p12_playlist_type_smart">Intelligente</string>
+    <string name="brink_p12_smart_rule_guide">Choisissez une règle pour ajouter automatiquement les épisodes correspondants.</string>
+    <string name="brink_p12_smart_footer">Les épisodes correspondants apparaissent automatiquement.</string>
+    <string name="brink_p12_manual_footer">Choisissez vous-même les épisodes depuis le menu de n’importe quel épisode.</string>
+    <string name="brink_p12_create_smart_playlist">Créer une playlist intelligente</string>
+    <string name="brink_p12_filters_daily_limit">Filtres et limite quotidienne</string>
+    <string name="brink_p12_custom_filters_daily_limit">Filtres personnalisés et limite quotidienne</string>
+    <string name="brink_p12_auto_add_front">Les nouveaux épisodes sont placés en tête de la file d’attente.</string>
+    <string name="brink_p12_auto_add_end">Les nouveaux épisodes sont placés en fin de file d’attente.</string>
+    <string name="brink_p12_auto_add_starts_newest">Si vous activez cette option, l’épisode disponible le plus récent est ajouté en premier, puis les prochaines sorties.</string>
+    <string name="brink_p12_episode_filters">Filtres d’épisodes</string>
+    <string name="brink_p12_any_length">Toute durée</string>
+    <string name="brink_p12_unknown_length_passes">Les épisodes de durée inconnue ne sont pas exclus par les filtres de durée.</string>
+    <string name="brink_p12_minimum_length">Durée minimale</string>
+    <string name="brink_p12_maximum_length">Durée maximale</string>
+    <string name="brink_p12_episode_title">Titre de l’épisode</string>
+    <string name="brink_p12_title_includes">Le titre contient</string>
+    <string name="brink_p12_title_excludes">Le titre ne contient pas</string>
+    <string name="brink_p12_any_of_these_words">N’importe lequel de ces mots</string>
+    <string name="brink_p12_none_of_these_words">Aucun de ces mots</string>
+    <string name="brink_p12_daily_queue_limit">Limite quotidienne de la file d’attente</string>
+    <string name="brink_p12_daily_limit_footer">Compte les ajouts automatiques de cette émission sur cet appareil. Lire ou retirer un épisode ne libère pas de place. Remise à zéro à minuit.</string>
+    <string name="brink_p12_filters_future_only">Les modifications s’appliquent aux prochaines sorties. Les épisodes déjà ignorés ne seront pas ajoutés à nouveau.</string>
+    <string name="brink_p12_reset_filters">Réinitialiser les filtres</string>
+    <plurals name="brink_p12_minutes">
+        <item quantity="many">%d min</item>
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <plurals name="brink_p12_daily_limit_value">
+        <item quantity="many">%d par jour</item>
+        <item quantity="one">%d par jour</item>
+        <item quantity="other">%d par jour</item>
+    </plurals>
+    <string name="brink_p12_downloaded_automatically">Téléchargé automatiquement</string>
+    <string name="brink_p12_download_settings">Paramètres de téléchargement</string>
+    <string name="brink_p12_library_search_catalog">Recherchez les mêmes mots dans le catalogue de podcasts.</string>
+    <string name="brink_p12_search_all_podcasts">Rechercher dans tous les podcasts</string>
+    <string name="brink_p12_search_your_library">Rechercher dans votre bibliothèque</string>
+    <string name="brink_p12_following_status">Émission suivie. %1$s</string>
+    <string name="brink_p12_alerts_on">Les alertes de nouveaux épisodes sont activées.</string>
+    <string name="brink_p12_alerts_off">Les alertes de nouveaux épisodes sont désactivées.</string>
+    <string name="brink_p12_alerts_allow">Autorisez les notifications pour recevoir les alertes de nouveaux épisodes.</string>
+    <plurals name="brink_p12_sleep_set_minutes">
+        <item quantity="one">Minuteur de veille réglé sur %d minute</item>
+        <item quantity="many">Minuteur de veille réglé sur %d minutes</item>
+        <item quantity="other">Minuteur de veille réglé sur %d minutes</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_episodes">
+        <item quantity="one">Minuteur de veille réglé sur la fin de %d épisode</item>
+        <item quantity="many">Minuteur de veille réglé sur la fin de %d épisodes</item>
+        <item quantity="other">Minuteur de veille réglé sur la fin de %d épisodes</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_set_chapters">
+        <item quantity="one">Minuteur de veille réglé sur la fin de %d chapitre</item>
+        <item quantity="many">Minuteur de veille réglé sur la fin de %d chapitres</item>
+        <item quantity="other">Minuteur de veille réglé sur la fin de %d chapitres</item>
+    </plurals>
+    <plurals name="brink_p12_sleep_extended">
+        <item quantity="one">Minuteur de veille prolongé de %d minute</item>
+        <item quantity="many">Minuteur de veille prolongé de %d minutes</item>
+        <item quantity="other">Minuteur de veille prolongé de %d minutes</item>
+    </plurals>
+    <string name="brink_p12_sleep_off">Minuteur de veille désactivé</string>
+    <string name="brink_p12_now_playing_label">En cours de lecture : %1$s, de %2$s</string>
+    <string name="brink_p12_open_full_player">ouvrir le lecteur complet</string>
+    <plurals name="brink_p12_moved_to_position">
+        <item quantity="many">Déplacé en position %1$d sur %2$d</item>
+        <item quantity="one">Déplacé en position %1$d sur %2$d</item>
+        <item quantity="other">Déplacé en position %1$d sur %2$d</item>
+    </plurals>
+    <string name="brink_p12_from_youtube">de YouTube</string>
+    <string name="brink_podcast_settings_queue_limit">Nombre max. d’épisodes dans la file d’attente</string>
+    <string name="brink_podcast_settings_archive_help">« Archiver les épisodes inactifs » compte le temps écoulé depuis la dernière lecture, le dernier téléchargement ou la dernière analyse d’un épisode. « Conserver les derniers épisodes » archive les épisodes plus anciens au-delà de ce nombre, tout en conservant l’épisode en cours, la file d’attente et les signets.</string>
+    <string name="brink_p12_sleep_set_this_episode">Minuteur de veille réglé sur la fin de cet épisode</string>
+    <string name="brink_p12_sleep_set_this_chapter">Minuteur de veille réglé sur la fin de ce chapitre</string>
+</resources>
