@@ -263,6 +263,7 @@ private fun LazyListScope.brinkDiscoverCategoryPage(
     val rows = shelf?.rows.orEmpty()
     // iPhone's "Explore <Category>": recent episodes from the category chart, the chart, then narrower topics.
     if (single) item(key = "explore:${category.genre}", contentType = "explore-header") {
+        BrinkDiscoverCategoryHeader(category)
         Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200).padding(bottom = BrinkSpacing.space200),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
             Text(stringResource(R.string.brink_p15_explore_category, brinkUiLabel(category.name)), Modifier.semantics { heading() },
