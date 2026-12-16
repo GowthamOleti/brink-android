@@ -18,6 +18,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal sealed interface BrinkShortcutTarget {
     data object Resume : BrinkShortcutTarget
     data object Player : BrinkShortcutTarget
+    data object Inbox : BrinkShortcutTarget
+    data class WidgetPlay(val id: String) : BrinkShortcutTarget
     data object UpNext : BrinkShortcutTarget
     data object Search : BrinkShortcutTarget
     data object Downloads : BrinkShortcutTarget
@@ -65,6 +67,8 @@ internal object BrinkLauncherShortcuts {
             BrinkShortcutTarget.Bookmarks -> "bookmarks"
             BrinkShortcutTarget.Resume -> "resume"
             BrinkShortcutTarget.Player -> "player"
+            BrinkShortcutTarget.Inbox -> "inbox"
+            is BrinkShortcutTarget.WidgetPlay -> error("Widget playback requires a private activity")
             BrinkShortcutTarget.UpNext -> "up-next"
             BrinkShortcutTarget.Search -> "search"
             BrinkShortcutTarget.Downloads -> "downloads"
@@ -79,6 +83,7 @@ internal object BrinkLauncherShortcuts {
             val target = when (intent.extras?.get(TARGET)) {
                 "resume" -> BrinkShortcutTarget.Resume
                 "player" -> BrinkShortcutTarget.Player
+                "inbox" -> BrinkShortcutTarget.Inbox
                 "up-next" -> BrinkShortcutTarget.UpNext
                 "search" -> BrinkShortcutTarget.Search
                 "downloads" -> BrinkShortcutTarget.Downloads
@@ -183,6 +188,7 @@ internal object BrinkLauncherShortcuts {
 
     private fun shortcut(context: Context, target: BrinkShortcutTarget, title: String?, customIcon: Icon? = null): ShortcutInfo {
         val (id, label, icon) = when (target) {
+            BrinkShortcutTarget.Inbox, is BrinkShortcutTarget.WidgetPlay -> error("Not a launcher shortcut")
             is BrinkShortcutTarget.Episode -> error("Episode destinations are not launcher shortcuts")
             is BrinkShortcutTarget.Link -> error("Links are not launcher shortcuts")
             BrinkShortcutTarget.Bookmarks -> Triple("brink-bookmarks", R.string.brink_shortcut_player, R.drawable.brink_shortcut_play)

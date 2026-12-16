@@ -14,6 +14,8 @@ internal object BrinkLaunchRequestState {
     fun save(context: Context, bundle: Bundle, request: BrinkShortcutRequest?) {
         bundle.remove(PENDING); bundle.remove(TOKEN); bundle.remove(VOICE); bundle.remove(HANDOFF)
         request ?: return
+        // A widget Play grant is deliberately one-shot, not replayable after recreation.
+        if (request.target is BrinkShortcutTarget.WidgetPlay) return
         bundle.putParcelable(PENDING, BrinkLauncherShortcuts.intent(context, request.target))
         bundle.putString(TOKEN, request.token)
         request.voiceQuery?.let { bundle.putString(VOICE, it) }

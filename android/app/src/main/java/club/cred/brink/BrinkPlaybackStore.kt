@@ -78,6 +78,7 @@ internal class BrinkPlaybackStore(context: Context) {
             writePosition(JSONObject().put("generation", generation).put("current", id).put("position", snapshot.positionMs))
         }
         BrinkStorage.write(app, "playback", document.toString())
+        if (old?.queue != snapshot.queue || old?.currentId != snapshot.currentId) BrinkHomeWidgets.refresh(app)
     }
 
     /** The ordered service writer has already saved the timeline for this episode. */

@@ -31,6 +31,46 @@ class BrinkWidgetsTest {
     @After fun close() { BrinkStorage.closeForTests(); BrinkSurfaceArtwork.clear() }
     private fun episode(id: String = "episode") = Episode(id, "show", "Episode title", "Show title", "rich notes", "https://example.invalid/audio", 120, "", 0)
     private fun catalog() = BrinkCatalogStore.save(context, listOf(Show("show", "Show title", "", "", "", 0, listOf(episode()))))
+    @Test
+    @Config(sdk = [28, 36])
+    fun newWidgetsInflateWithExplicitLaunchActions() {
+        val episode = episode()
+        for ((inbox, entries) in listOf(true to listOf(episode), false to listOf(episode), true to emptyList())) {
+            val result = BrinkHomeWidgets.views(context, 42, inbox, entries).apply(context, android.widget.FrameLayout(context))
+            val title = result.findViewById<android.widget.TextView>(R.id.brink_home_widget_title)
+            val action = result.findViewById<android.widget.ImageView>(R.id.brink_home_widget_action)
+            assertTrue(title.text.isNotBlank())
+            assertTrue(action.contentDescription.isNotBlank())
+            assertEquals(android.view.View.GONE, result.findViewById<android.view.View>(R.id.brink_home_widget_row_one).visibility)
+            if (inbox && entries.isNotEmpty()) assertTrue(action.contentDescription.contains(episode.title))
+        }
+    }
+
+    @Test fun homeWidgetsAdaptToTallSizeAndLargeFonts() {
+        assertEquals(1, BrinkHomeWidgets.visibleRows(110, 1f))
+        assertEquals(2, BrinkHomeWidgets.visibleRows(150, 1f))
+        assertEquals(3, BrinkHomeWidgets.visibleRows(190, 1f))
+        assertEquals(1, BrinkHomeWidgets.visibleRows(190, 2f))
+    }
+
+    @Test fun publicInboxIntentCannotForgeWidgetPlayback() {
+        val intent = BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.Inbox)
+            .setComponent(android.content.ComponentName(BuildConfig.APPLICATION_ID, MainActivity::class.java.name))
+            .setPackage(BuildConfig.APPLICATION_ID)
+            .putExtra("brink.widget.play.grant", "forged")
+        assertEquals(BrinkShortcutTarget.Inbox, BrinkExternalLaunchIntents.parse(intent)?.target)
+    }
+
+    @Test
+    @Config(sdk = [28, 36])
+    fun tallWideWidgetInflatesInRemoteViewsHost() {
+        val state = BrinkWidgetState(phase = BrinkWidgetPhase.Restoring)
+        val remoteViews = BrinkPlayerWidgets.views(context, 1, state, bitmap = null, compact = false, tall = true)
+        val widget = remoteViews.apply(context, android.widget.FrameLayout(context))
+        assertNotNull(widget.findViewById<android.view.View>(R.id.widget_title))
+        assertFalse(widget.findViewById<android.view.View>(R.id.widget_play).isEnabled)
+    }
+
     @Test fun coldWidgetReadsSavedPreviewAsPausedWithoutStartingPlayback() {
         catalog()
         BrinkStorage.write(context, "playback", PlaybackSnapshot("episode", positionMs = 30_000).json().toString())

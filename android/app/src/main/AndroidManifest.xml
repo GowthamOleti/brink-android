@@ -76,6 +76,16 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_compact_info" />
         </receiver>
+        <activity android:name=".BrinkHomeWidgetPlayActivity" android:exported="false" android:noHistory="true"
+            android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay" />
+        <receiver android:name=".BrinkInboxWidgetProvider" android:exported="false" android:label="@string/brink_widget_inbox_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_inbox_info" />
+        </receiver>
+        <receiver android:name=".BrinkUpNextWidgetProvider" android:exported="false" android:label="@string/brink_widget_queue_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_queue_info" />
+        </receiver>
         <receiver android:name=".BrinkWidePlayerWidgetProvider" android:exported="false" android:label="@string/brink_widget_wide_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_wide_info" />

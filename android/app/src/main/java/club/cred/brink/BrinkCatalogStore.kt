@@ -563,6 +563,7 @@ internal object BrinkCatalogStore {
                 }
             }
         }
+        BrinkHomeWidgets.refresh(context)
     }
 
     /** Updates one fetched show. Older publisher entries are retained by ID without hydrating previews. */

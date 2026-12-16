@@ -238,17 +238,31 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             if (!showingShow && baseRoute != scheduleOrigin) scheduleOrigin = null
         }
         val appResources = androidx.compose.ui.platform.LocalResources.current
+        val widgetContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+        LaunchedEffect(state.loaded, state.restoring, state.catalogVersion, state.followed, state.archived,
+            state.completed, state.librarySettings.inbox) {
+            BrinkHomeWidgets.refresh(widgetContext)
+        }
         LaunchedEffect(launchRequest?.token, state.loaded, state.connected, state.restoring, state.loadFailed) {
             val request = launchRequest ?: return@LaunchedEffect
             model.cancelEpisodeResolution()
             if (!state.loaded || state.restoring) return@LaunchedEffect
-            if (request.target == BrinkShortcutTarget.Resume && !state.connected) return@LaunchedEffect
+            if ((request.target == BrinkShortcutTarget.Resume || request.target is BrinkShortcutTarget.WidgetPlay) && !state.connected) return@LaunchedEffect
             if (state.loadFailed) { backup = true; return@LaunchedEffect }
             backup = false; settings = false; profile = false; showId = null; episodeId = null; collection = null; scheduleOrigin = null
             collectionFromProfile = false
             player = false; zoomFromMiniPlayer = false
             if (request.voiceQuery != null) { tab = 0; player = model.playFromVoiceSearch(request.voiceQuery) && state.playbackSettings.autoOpenPlayer }
             else when (val target = request.target) {
+                BrinkShortcutTarget.Inbox -> tab = 0
+                is BrinkShortcutTarget.WidgetPlay -> {
+                    tab = 0
+                    model.episodePreview(target.id)?.let { episode ->
+                        if (episode.showId in state.followed && episode.id !in state.archived && episode.id !in state.completed) {
+                            model.play(episode)
+                        }
+                    }
+                }
                 BrinkShortcutTarget.UpNext -> tab = 1
                 BrinkShortcutTarget.Search -> { searchReturnTab = 0; tab = 3 }
                 BrinkShortcutTarget.Downloads -> { tab = 2; enterCollection("Downloads") }
