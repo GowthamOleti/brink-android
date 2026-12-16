@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -167,6 +168,7 @@ internal fun OnboardingSuggestions(
         BrinkSpacing.space200
     val slide = with(density) { BrinkTransitionMotion.SlideDistance.roundToPx() } * (if (direction == LayoutDirection.Rtl) -1 else 1)
     val chart = selectedTopics.firstOrNull { it.name == seeAll }
+    val suggestionsScroll = rememberLazyListState()
     Box(Modifier.fillMaxSize()) {
         AnimatedContent(chart, Modifier.fillMaxSize(), label = "See all", transitionSpec = {
             brinkPageSlide(if (targetState != null) slide else -slide)
@@ -177,6 +179,7 @@ internal fun OnboardingSuggestions(
                 return@AnimatedContent
             }
             LazyColumn(Modifier.fillMaxSize().nestedScroll(dragDismiss),
+                state = suggestionsScroll,
                 contentPadding = PaddingValues(top = top, bottom = bottom),
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
                 item("heading") {
@@ -365,7 +368,6 @@ private fun OnboardingPodcastCard(show: Show, chosen: Boolean, enabled: Boolean,
         onCheckedChange = { onToggle() },
         enabled = enabled,
         modifier = Modifier.semantics { contentDescription = "$action, ${show.title}" },
-        shape = cover,
         color = Color.Transparent,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {

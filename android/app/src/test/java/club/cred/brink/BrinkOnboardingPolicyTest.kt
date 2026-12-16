@@ -140,6 +140,33 @@ class BrinkOnboardingPolicyTest {
         }
     }
 
+    @Test fun opmlKeepsValidSchemeVariantsAndDeduplicatesTrimmedUrls() {
+        val xml = """
+            <opml version="2.0"><body><outline text="Folder">
+                <outline text="First" xmlUrl="HTTPS://first.example/rss?one=1&amp;two=2"/>
+                <outline text="Second" xmlUrl="  https://second.example/rss  "/>
+                <outline text="Duplicate" xmlUrl="https://second.example/rss"/>
+                <outline text="Local file" xmlUrl="file:///not-a-feed"/>
+            </outline></body></opml>
+        """.trimIndent()
+        val expected = listOf("HTTPS://first.example/rss?one=1&two=2", "https://second.example/rss")
+        val fixture = File.createTempFile("opml-variants", ".opml")
+        try {
+            fixture.writeText(xml)
+            val titles = mutableMapOf<String, String>()
+            assertEquals(expected, BrinkImportFiles.opml(fixture) { url, title -> titles[url] = title })
+            assertEquals(mapOf(expected[0] to "First", expected[1] to "Second"), titles)
+            assertEquals(expected, BrinkFeedParser.parseOpml(xml))
+
+            val invalid = xml.replace("&amp;", "&")
+            fixture.writeText(invalid)
+            assertTrue(runCatching { BrinkImportFiles.opml(fixture) }.isFailure)
+            assertTrue(runCatching { BrinkFeedParser.parseOpml(invalid) }.isFailure)
+        } finally {
+            fixture.delete()
+        }
+    }
+
     @Test fun screenshotCandidatesFilterPocketCastsChromeAndRepeatedOrPrivateText() {
         val lines = listOf(
             BrinkScreenshotLine("Pocket Casts", .04f),
