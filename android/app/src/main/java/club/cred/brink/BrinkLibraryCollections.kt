@@ -213,6 +213,7 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
     val laterColors = if (accent == null) ButtonDefaults.filledTonalButtonColors()
         else ButtonDefaults.filledTonalButtonColors(containerColor = accent.first, contentColor = accent.second)
     val sources = remember { List(2) { MutableInteractionSource() } }
+    val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
     val pressed by sources[0].collectIsPressedAsState()
     val laterLabel = stringResource(R.string.brink_ui_add_to_queue_34b25c)
     val play = { feedback(BrinkHaptic.Press); onPlay() }
@@ -255,7 +256,8 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
             val shape = rememberBrinkConnectedPlayPauseShape(playing = false, pressed, height)
             Button(onClick = play, enabled = enabled, colors = playColors, contentPadding = padding,
                 shapes = ButtonDefaults.shapes(shape = shape, pressedShape = shape), interactionSource = sources[0],
-                modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(sources[0], 4.dp)) {
+                modifier = Modifier.weight(1f).heightIn(min = height)
+                    .then(if (animateWidths) Modifier.animateWidth(sources[0], 4.dp) else Modifier)) {
                 Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(playLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
@@ -264,11 +266,11 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
             DropdownMenuItem(text = { Text(playLabel) }, enabled = enabled, onClick = { menu.dismiss(); play() })
         })
         customItem(buttonGroupContent = {
-            Box(Modifier.weight(1f)) {
+            Box(Modifier.weight(1f).then(if (animateWidths) Modifier.animateWidth(sources[1], 4.dp) else Modifier)) {
                 FilledTonalButton(onClick = later, enabled = enabled, colors = laterColors, contentPadding = padding,
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[1],
-                    modifier = Modifier.fillMaxWidth().heightIn(min = height).animateWidth(sources[1], 4.dp)) {
+                    modifier = Modifier.fillMaxWidth().heightIn(min = height)) {
                     Icon(BrinkSymbols.PlaylistAdd, null, Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(laterLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)

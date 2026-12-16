@@ -10,7 +10,6 @@ import android.graphics.Bitmap
 import android.graphics.Paint
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -257,28 +256,17 @@ private data class BrinkStatsAction(val label: String, val icon: ImageVector, va
 /** Tonal secondary action joined to a filled primary one, as a native connected button group. */
 @Composable
 private fun BrinkStatsActions(leading: BrinkStatsAction, trailing: BrinkStatsAction) {
-    val sources = remember { List(2) { MutableInteractionSource() } }
     val feedback = LocalBrinkFeedback.current
-    ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-        customItem(buttonGroupContent = {
-            FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); leading.onClick() }, enabled = leading.enabled, interactionSource = sources[0],
-                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
-                Icon(leading.icon, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(brinkUiLabel(leading.label))
-            }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(brinkUiLabel(leading.label)) }, enabled = leading.enabled,
-            onClick = { menu.dismiss(); leading.onClick() }) })
-        customItem(buttonGroupContent = {
-            Button(onClick = { feedback(BrinkHaptic.Press); trailing.onClick() }, enabled = trailing.enabled, interactionSource = sources[1],
-                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                Icon(trailing.icon, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(brinkUiLabel(trailing.label))
-            }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(brinkUiLabel(trailing.label)) }, enabled = trailing.enabled,
-            onClick = { menu.dismiss(); trailing.onClick() }) })
+    BrinkConnectedRow(2) { index, segment ->
+        val action = if (index == 0) leading else trailing
+        val colors = if (index == 0) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors()
+        Button(onClick = { feedback(BrinkHaptic.Press); action.onClick() }, enabled = action.enabled,
+            interactionSource = segment.source, shapes = segment.buttonShapes, colors = colors,
+            modifier = segment.modifier.heightIn(min = 56.dp)) {
+            Icon(action.icon, null)
+            Spacer(Modifier.width(BrinkSpacing.space100))
+            Text(brinkUiLabel(action.label))
+        }
     }
 }
 

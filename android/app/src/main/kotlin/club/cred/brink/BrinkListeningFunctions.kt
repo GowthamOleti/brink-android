@@ -278,14 +278,14 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
      * @param episodes Number of episodes from 1 to 240. Use 1 for the end of this episode.
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
-    suspend fun stopAfterEpisodes(episodes: Int = 1) = startTimer(episodes, BrinkSleepStore::startEpisodes)
+    suspend fun stopAfterEpisodes(episodes: Int) = startTimer(episodes, BrinkSleepStore::startEpisodes)
 
     /**
      * Stop playback at a chapter boundary in a chaptered podcast.
      * @param chapters Number of chapters from 1 to 240, including the current chapter.
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
-    suspend fun stopAfterChapters(chapters: Int = 1) = startTimer(chapters, BrinkSleepStore::startChapters)
+    suspend fun stopAfterChapters(chapters: Int) = startTimer(chapters, BrinkSleepStore::startChapters)
 
     private suspend fun startTimer(count: Int, start: (android.content.Context, Int) -> Unit) {
         if (count !in 1..240) throw AppFunctionInvalidArgumentException("Choose a value between 1 and 240.")

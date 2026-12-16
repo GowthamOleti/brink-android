@@ -464,35 +464,11 @@ private fun BrinkBedtimeRemainingLabel(timer: BrinkSleepTimerState) {
 
 @Composable
 private fun BrinkBedtimeExtendButtons(enabled: Boolean, onExtend: (Int) -> Unit) {
-    val sources = remember { List(2) { MutableInteractionSource() } }
-    ButtonGroup(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-    ) {
-        listOf(1, 5).forEachIndexed { index, minutes ->
-            customItem(
-                buttonGroupContent = {
-                    val source = sources[index]
-                    FilledTonalButton(
-                        onClick = { onExtend(minutes) }, enabled = enabled, interactionSource = source,
-                        shapes = ButtonDefaults.shapes(
-                            shape = if (index == 0) ButtonGroupDefaults.connectedLeadingButtonShape
-                            else ButtonGroupDefaults.connectedTrailingButtonShape,
-                            pressedShape = if (index == 0) ButtonGroupDefaults.connectedLeadingButtonPressShape
-                            else ButtonGroupDefaults.connectedTrailingButtonPressShape,
-                        ),
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).animateWidth(source, 4.dp),
-                    ) { Text(stringResource(R.string.brink_bedtime_extend, minutes)) }
-                },
-                menuContent = { menu ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.brink_bedtime_extend, minutes)) },
-                        onClick = { menu.dismiss(); onExtend(minutes) },
-                        enabled = enabled,
-                    )
-                },
-            )
+    BrinkConnectedRow(2) { index, segment ->
+        val minutes = if (index == 0) 1 else 5
+        FilledTonalButton(onClick = { onExtend(minutes) }, enabled = enabled, interactionSource = segment.source,
+            shapes = segment.buttonShapes, modifier = segment.modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.brink_bedtime_extend, minutes))
         }
     }
 }

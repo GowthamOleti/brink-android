@@ -602,31 +602,24 @@ internal fun brinkPlaybackSpeedLabel(speed: Float): String = String.format(Local
 /** Connected controls float over the list; the sheet reserves their measured height. */
 @Composable
 internal fun BrinkSheetApplyToolbar(enabled: Boolean, onCancel: () -> Unit, onApply: () -> Unit) {
-    val sources = remember { List(2) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
     val feedback = LocalBrinkFeedback.current
     val cancel = { feedback(BrinkHaptic.Press); onCancel() }
     HorizontalFloatingToolbar(expanded = true, contentPadding = PaddingValues(0.dp),
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = Color.Transparent),
         expandedShadowElevation = 0.dp, modifier = Modifier.widthIn(max = 400.dp).fillMaxWidth()) {
-        ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
-            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-            customItem(buttonGroupContent = {
-                FilledTonalButton(onClick = cancel, interactionSource = sources[0],
-                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
-                    Icon(Icons.Default.Close, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_cancel_19766e))
-                }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_cancel_19766e)) }, onClick = { menu.dismiss(); cancel() }) })
-            customItem(buttonGroupContent = {
-                Button(onClick = onApply, enabled = enabled, interactionSource = sources[1],
-                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(BrinkSpacing.space100)); Text(stringResource(R.string.brink_ui_save_1509f5))
-                }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_save_1509f5)) }, enabled = enabled,
-                onClick = { menu.dismiss(); onApply() }) })
+        BrinkConnectedRow(2) { index, segment ->
+            val button = segment.modifier.heightIn(min = 56.dp)
+            if (index == 0) FilledTonalButton(onClick = cancel, interactionSource = segment.source,
+                shapes = segment.buttonShapes, modifier = button) {
+                Icon(Icons.Default.Close, null)
+                Spacer(Modifier.width(BrinkSpacing.space100))
+                Text(stringResource(R.string.brink_ui_cancel_19766e))
+            } else Button(onClick = onApply, enabled = enabled, interactionSource = segment.source,
+                shapes = segment.buttonShapes, modifier = button) {
+                Icon(Icons.Default.Check, null)
+                Spacer(Modifier.width(BrinkSpacing.space100))
+                Text(stringResource(R.string.brink_ui_save_1509f5))
+            }
         }
     }
 }

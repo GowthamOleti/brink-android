@@ -1005,6 +1005,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     }
     val actionHeight = 48.dp
     val sources = remember { List(2) { MutableInteractionSource() } }
+    val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
     val playPressed by sources[0].collectIsPressedAsState()
     val playShape = rememberBrinkConnectedPlayPauseShape(active, playPressed, actionHeight)
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
@@ -1106,7 +1107,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                                 interactionSource = sources[0],
                                 colors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = playInk),
                                 contentPadding = PaddingValues(horizontal = BrinkSpacing.space250),
-                                modifier = Modifier.weight(1f).height(actionHeight).animateWidth(sources[0], 4.dp),
+                                modifier = Modifier.weight(1f).height(actionHeight)
+                                    .then(if (animateWidths) Modifier.animateWidth(sources[0], 4.dp) else Modifier),
                             ) {
                                 BrinkPlaybackGlyph(active)
                                 Spacer(Modifier.width(BrinkSpacing.space100))
@@ -1116,7 +1118,8 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             leadingIcon = { Icon(if (active) BrinkSymbols.Pause else BrinkSymbols.PlayArrow, null) },
                             onClick = { overflow.dismiss(); playAction() }) })
                         customItem(buttonGroupContent = {
-                            Box(Modifier.size(actionHeight).animateWidth(sources[1], 4.dp)) {
+                            Box(Modifier.width(56.dp).height(actionHeight)
+                                .then(if (animateWidths) Modifier.animateWidth(sources[1], 4.dp) else Modifier)) {
                                 FilledTonalIconButton(
                                     onClick = { feedback(BrinkHaptic.Press); menu = true },
                                     interactionSource = sources[1],

@@ -209,20 +209,17 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                     BrinkSwipeTrayPolicy.actionWidth(width, buttonWidth, visible.size).toDp()
                 }
                 val colors = MaterialTheme.colorScheme
-                visible.forEachIndexed { index, action ->
+                // Keep the tray's total width tied to the swipe anchors while adjacent actions trade space.
+                BrinkConnectedRow(visible.size, Modifier.width(actionWidth * visible.size).fillMaxHeight()
+                    .padding(horizontal = BrinkSpacing.space25, vertical = BrinkSpacing.space50),
+                    compression = (actionWidth - 52.dp).coerceIn(0.dp, 4.dp)) { index, segment ->
+                    val action = visible[index]
                     val primary = index == 0
-                    val shapes = when {
-                        visible.size == 1 -> ButtonDefaults.shapes()
-                        primary -> ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape,
-                            ButtonGroupDefaults.connectedLeadingButtonPressShape)
-                        else -> ButtonDefaults.shapes(ButtonGroupDefaults.connectedTrailingButtonShape,
-                            ButtonGroupDefaults.connectedTrailingButtonPressShape)
-                    }
                     val label = brinkUiLabel(action.label)
                     val iconsOnly = !BrinkSwipeTrayPolicy.fitsLabels(actionWidth.value, density.fontScale)
                     val button: @Composable () -> Unit = {
-                        FilledTonalButton(onClick = { run(action) }, shapes = shapes,
-                            modifier = Modifier.width(actionWidth).fillMaxHeight().padding(horizontal = BrinkSpacing.space25, vertical = BrinkSpacing.space50),
+                        FilledTonalButton(onClick = { run(action) }, shapes = segment.buttonShapes,
+                            interactionSource = segment.source, modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(horizontal = BrinkSpacing.space25),
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = if (primary) colors.inverseSurface else colors.surfaceContainerHighest,
@@ -235,11 +232,13 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                             }
                         }
                     }
-                    if (iconsOnly) TooltipBox(
-                        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                        tooltip = { PlainTooltip { Text(label) } }, state = rememberTooltipState(),
-                        content = button,
-                    ) else button()
+                    Box(segment.modifier.fillMaxHeight()) {
+                        if (iconsOnly) TooltipBox(
+                            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+                            tooltip = { PlainTooltip { Text(label) } }, state = rememberTooltipState(),
+                            content = button,
+                        ) else button()
+                    }
                 }
             }
             Box(Modifier.fillMaxWidth()
