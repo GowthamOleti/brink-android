@@ -1710,6 +1710,20 @@ class BrinkPlaybackService : MediaLibraryService() {
     override fun onCreate() {
         super.onCreate()
         BrinkLinkedLibrary.service = java.lang.ref.WeakReference(this)
+        if (BrinkClosedBeta.expired()) {
+            stopSelf()
+            return
+        }
+        if (BrinkClosedBeta.enabled) serviceScope.launch {
+            BrinkClosedBeta.awaitExpiry()
+            engine?.pause()
+            checkpoint(force = true)
+            // Disconnect existing widget, headset, Wear and car media controllers, not just new ones.
+            session?.player?.let(BrinkDevices::detach)
+            session?.release()
+            session = null
+            stopSelf()
+        }
         val constrained = BrinkDeviceProfile.from(this).constrained
         val local = ExoPlayer.Builder(this, renderers)
             .setMediaSourceFactory(BrinkMediaSourceResolver.factory(this, downloadSources) { id, isLocal ->
@@ -2001,7 +2015,8 @@ class BrinkPlaybackService : MediaLibraryService() {
         super.onUpdateNotification(session, startInForegroundRequired)
     }
     // Authentication is asynchronous in onConnectAsync; returning a session here must stay fast.
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = session
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? =
+        session.takeUnless { BrinkClosedBeta.expired() }
     private fun widgetState(player: Player): BrinkWidgetLiveState {
         val item = player.currentMediaItem
         return BrinkWidgetLiveState(
@@ -2018,6 +2033,11 @@ class BrinkPlaybackService : MediaLibraryService() {
     override fun onDestroy() {
         session?.player?.let(BrinkDevices::detach)
         if (BrinkLinkedLibrary.service.get() === this) BrinkLinkedLibrary.service.clear()
+        if (engine == null && BrinkClosedBeta.expired()) {
+            serviceScope.cancel()
+            super.onDestroy()
+            return
+        }
         checkpoint()
         closing = true
         if (cacheRequestedId != null) BrinkWholeEpisodeCache.cancel(this)
@@ -2037,7 +2057,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         progressPreferences.unregisterOnSharedPreferenceChangeListener(progressListener)
         showStore?.preferences?.unregisterOnSharedPreferenceChangeListener(showPreferenceListener)
         unregisterAutoQueueSources(autoQueueSources); autoQueueSources = null
-        session?.run { player.release(); release() }
+        session?.run { player.release(); release() } ?: engine?.release()
         runCatching { localEngine?.release() } // CastPlayer releases its local player too; a second release is a no-op.
         session = null; engine = null; localEngine = null; libraryCallback = null
         BrinkDownloadPlaybackProtection.update(emptySet())

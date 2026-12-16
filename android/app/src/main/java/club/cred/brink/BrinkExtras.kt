@@ -382,7 +382,7 @@ private fun BrinkProfileAvatar(name: String, photo: String?, googlePhoto: String
 private fun BrinkPlusProfileEntry(enabled: Boolean, onClick: () -> Unit) {
     val member = BrinkPlusAccess.locksFeatures && rememberBrinkPlusUnlocked()
     ProfileLink(stringResource(R.string.brink_plus), BrinkSymbols.GraphicEq, 1,
-        subtitle = stringResource(if (member) R.string.brink_plus_profile_member else R.string.brink_plus_profile_detail), enabled = enabled,
+        subtitle = stringResource(when { BrinkClosedBeta.enabled -> R.string.brink_beta_included; member -> R.string.brink_plus_profile_member; else -> R.string.brink_plus_profile_detail }), enabled = enabled,
         shape = MaterialShapes.Cookie9Sided, onClick = onClick)
 }
 

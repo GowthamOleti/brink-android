@@ -19,6 +19,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +77,36 @@ class MainActivity : ComponentActivity() {
         }
         if (Build.VERSION.SDK_INT >= 37) observeEpisodeHandoff()
         setContent {
+            var betaExpired by remember { mutableStateOf(BrinkClosedBeta.expired()) }
+            if (BrinkClosedBeta.enabled) androidx.compose.runtime.LaunchedEffect(Unit) {
+                repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    BrinkClosedBeta.awaitExpiry()
+                    betaExpired = true
+                }
+            }
+            if (betaExpired) {
+                val export = androidx.activity.compose.rememberLauncherForActivityResult(
+                    androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
+                ) { uri -> uri?.let(model::exportBackup) }
+                androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(false)) {
+                    androidx.compose.material3.Surface {
+                        androidx.compose.foundation.layout.Column(
+                            modifier = androidx.compose.ui.Modifier.fillMaxSize().safeDrawingPadding().padding(BrinkSpacing.space300),
+                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(BrinkSpacing.space200, androidx.compose.ui.Alignment.CenterVertically)
+                        ) {
+                            androidx.compose.material3.Text(getString(R.string.brink_closed_beta_ended), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
+                            androidx.compose.material3.Text(getString(R.string.brink_closed_beta_update))
+                            androidx.compose.material3.Button(onClick = { openBrinkLink(this@MainActivity, "https://play.google.com/store/apps/details?id=com.brinkpod.app") }) {
+                                androidx.compose.material3.Text(getString(R.string.brink_closed_beta_open_play))
+                            }
+                            androidx.compose.material3.TextButton(onClick = { export.launch("Brink Library.json") }) {
+                                androidx.compose.material3.Text(getString(R.string.brink_closed_beta_export))
+                            }
+                        }
+                    }
+                }
+                return@setContent
+            }
             val state by model.state.collectAsStateWithLifecycle()
             val foldFlow = remember {
                 WindowInfoTracker.getOrCreate(this@MainActivity).windowLayoutInfo(this@MainActivity).map { info ->

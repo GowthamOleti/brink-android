@@ -33,8 +33,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-internal val brinkPlayPaywall: BrinkPaywallContent? = { feature, onClose, openAppleAccess ->
-    BrinkPaywall(feature, onClose, openAppleAccess)
+internal val brinkPlayPaywall: BrinkPaywallContent? = if (BrinkClosedBeta.enabled) {
+    { _, onClose, _ -> BrinkClosedBetaPlusScreen(onClose) }
+} else {
+    { feature, onClose, openAppleAccess -> BrinkPaywall(feature, onClose, openAppleAccess) }
 }
 
 /** Brink+ features lock only in builds that can sell it, or when `-Pbrink.previewPlusLocks=true` previews the locks. */
@@ -51,6 +53,67 @@ internal val brinkPlusAccessMonitor: (@Composable () -> Unit)? = if (!brinkPlusL
     LaunchedEffect(Unit) { apple.refresh() }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { billing.refresh() }
 } }
+
+/** Optional preview. This screen never creates a billing ViewModel or locks a feature. */
+@Composable
+private fun BrinkClosedBetaPlusScreen(onClose: () -> Unit) {
+    val (hero, ink) = brinkPastelPair(1)
+    val rows = listOf(
+        Triple(R.string.brink_plus_feature_transcripts, R.string.brink_beta_transcripts, 0),
+        Triple(R.string.brink_plus_feature_smart_playlists, R.string.brink_beta_smart_playlists, 2),
+        Triple(R.string.brink_plus_feature_effects, R.string.brink_beta_audio, 4)
+    )
+    Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
+        bottomBar = {
+            Surface(color = MaterialTheme.colorScheme.surface) {
+                Button(onClick = onClose, modifier = Modifier
+                    .navigationBarsPadding().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space200)
+                    .heightIn(min = 52.dp).fillMaxWidth()) {
+                    Text(stringResource(R.string.brink_beta_continue))
+                }
+            }
+        }
+    ) { insets ->
+        Column(
+            Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState())
+                .padding(horizontal = BrinkSpacing.space300),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)
+        ) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                IconButton(onClick = onClose) { Icon(Icons.Default.Close, stringResource(android.R.string.cancel)) }
+            }
+            Surface(shape = RoundedCornerShape(32.dp), color = hero, contentColor = ink, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    Icon(BrinkSymbols.GraphicEq, null, Modifier.size(40.dp))
+                    Text(stringResource(R.string.brink_beta_included), style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.brink_plus), style = MaterialTheme.typography.displayMedium,
+                        modifier = Modifier.semantics { heading() })
+                    Text(stringResource(R.string.brink_beta_window), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            rows.forEach { (title, detail, accent) ->
+                val (badge, badgeInk) = brinkPastelPair(accent)
+                Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Row(Modifier.fillMaxWidth().padding(BrinkSpacing.space200),
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Surface(Modifier.size(36.dp), shape = RoundedCornerShape(11.dp), color = badge, contentColor = badgeInk) {
+                            Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.Check, null, Modifier.size(18.dp)) }
+                        }
+                        Column {
+                            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(detail), style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            Text(stringResource(R.string.brink_beta_no_checkout), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = BrinkSpacing.space100))
+        }
+    }
+}
 
 @Composable
 private fun BrinkPaywall(feature: BrinkPlusFeature?, onClose: () -> Unit, openAppleAccess: () -> Unit) {

@@ -1,3 +1,4 @@
+import java.time.Instant
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.RegularFileProperty
@@ -58,7 +59,21 @@ android {
             // Live sync, scheduled Drive backups and restore on sign-in are on by default; -Pbrink.libraryCloudAutomation=false
             // builds a phone app with manual Drive backup only.
             (providers.gradleProperty("brink.libraryCloudAutomation").orNull != "false").toString())
-        val playBillingKey = providers.gradleProperty("brinkPlayBillingPublicKey")
+        val closedBetaUntil = providers.gradleProperty("brink.closedBetaUntil").orNull?.let {
+            Instant.parse(it).toEpochMilli().also { deadline ->
+                require(playPackage && deadline > System.currentTimeMillis()) {
+                    "The Play closed beta needs a future expiry instant."
+                }
+            }
+        } ?: 0L
+        require(closedBetaUntil == 0L || providers.gradleProperty("brink.requireRevenueCat").orNull != "true") {
+            "A free closed beta must not include RevenueCat checkout configuration."
+        }
+        require(closedBetaUntil == 0L || providers.gradleProperty("brink.previewPlusLocks").orNull != "true") {
+            "A free closed beta cannot enable preview locks."
+        }
+        buildConfigField("long", "CLOSED_BETA_UNTIL_MS", "${closedBetaUntil}L")
+        val playBillingKey = if (closedBetaUntil != 0L) "" else providers.gradleProperty("brinkPlayBillingPublicKey")
             .orElse(providers.environmentVariable("BRINK_PLAY_BILLING_PUBLIC_KEY")).orElse("").get().trim()
         if (playPackage && playBillingKey.isNotEmpty()) {
             require(runCatching {
@@ -68,7 +83,7 @@ android {
             }.isSuccess) { "Use the Base64 RSA licensing public key from Brink’s Play Console monetization setup." }
         }
         buildConfigField("String", "PLAY_BILLING_PUBLIC_KEY", "\"${playBillingKey.takeIf { playPackage }.orEmpty()}\"")
-        val revenueCatKey = providers.gradleProperty("brinkRevenueCatGooglePublicKey")
+        val revenueCatKey = if (closedBetaUntil != 0L) "" else providers.gradleProperty("brinkRevenueCatGooglePublicKey")
             .orElse(providers.environmentVariable("BRINK_REVENUECAT_GOOGLE_PUBLIC_SDK_KEY")).orElse("").get().trim()
         if (providers.gradleProperty("brink.requireRevenueCat").orNull == "true") {
             require(playPackage && revenueCatKey.isNotEmpty()) {

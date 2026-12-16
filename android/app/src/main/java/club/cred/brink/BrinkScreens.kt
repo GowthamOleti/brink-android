@@ -359,13 +359,13 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
             if (state.searchHistory.isNotEmpty() || recents.opens.isNotEmpty()) {
                 item(key = "recent-heading") { Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.brink_ui_recent_searches_228c84), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { leaveSearch { clearingHistory = true } }) { Text(stringResource(R.string.brink_ui_clear_all_29a390)) }
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { leaveSearch { clearingHistory = true } }) { Text(stringResource(R.string.brink_ui_clear_all_29a390)) }
                 } }
                 brinkRecentOpens(recents.opens, open = openRecent, remove = recents::remove)
                 items(state.searchHistory, key = { "recent:$it" }) { term ->
                     ListItem(onClick = { feedback(BrinkHaptic.Selection); input.edit { replace(0, length, term) } },
                         content = { Text(term, maxLines = 1) }, leadingContent = { Icon(BrinkSymbols.History, null) },
-                        trailingContent = { IconButton(onClick = { model.removeSearch(term) }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_remove_from_recent_searches_389121, term)) } })
+                        trailingContent = { IconButton(shapes = IconButtonDefaults.shapes(), onClick = { model.removeSearch(term) }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_remove_from_recent_searches_389121, term)) } })
                 }
             }
             return@results
@@ -631,8 +631,8 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     }
     if (clearingHistory) BrinkAlertDialog(onDismissRequest = { clearingHistory = false }, title = { Text(stringResource(R.string.brink_ui_clear_recent_searches_7c4fe3)) },
         text = { Text(stringResource(R.string.brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a)) },
-        confirmButton = { TextButton(onClick = { clearingHistory = false; model.clearSearchHistory(); recents.clear() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
-        dismissButton = { TextButton(onClick = { clearingHistory = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { clearingHistory = false; model.clearSearchHistory(); recents.clear() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { clearingHistory = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (addingFeed) {
         val normalizedFeed = remember(feedUrl) { BrinkFeedUrlPolicy.normalize(feedUrl) }
         // The link goes into Search, whose card previews the show (or asks for its password) before Add.
@@ -653,12 +653,12 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                 imeAction = androidx.compose.ui.text.input.ImeAction.Done, autoCorrectEnabled = false),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (normalizedFeed != null) submit() }), shape = brinkInputShape()) },
         confirmButton = {
-            TextButton(enabled = normalizedFeed != null, onClick = submit) {
+            TextButton(shapes = ButtonDefaults.shapes(), enabled = normalizedFeed != null, onClick = submit) {
                 Text(stringResource(if (normalizedFeed != null && BrinkYouTubeFeedUrl.isYouTubeLink(normalizedFeed)) R.string.brink_youtube_lookup
                     else R.string.brink_ui_follow_641d1e))
             }
         },
-        dismissButton = { TextButton(onClick = { addingFeed = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { addingFeed = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 
@@ -1025,11 +1025,11 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
         if (episodes.error != null && !searching) item(key = "episode-query-error") {
             Column(Modifier.padding(BrinkSpacing.space300)) {
                 Text(stringResource(episodes.error), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = episodes.retry) { Text(stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = episodes.retry) { Text(stringResource(R.string.brink_ui_retry_loading_episodes_dd9982)) }
             }
         }
         if (episodes.hasMore && !searching) item(key = "load-more") {
-            TextButton(onClick = { haptic(false); episodes.more() }, enabled = episodes.error == null,
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = { haptic(false); episodes.more() }, enabled = episodes.error == null,
                 modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) { Text(stringResource(R.string.brink_label_load_more_episodes_of, episodes.visibleCount, episodes.total)) }
         }
         // iPhone: under the last Current episode, what the list leaves out and where to find it.
@@ -1162,7 +1162,7 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
                 val member = BrinkPlusAccess.locksFeatures && rememberBrinkPlusUnlocked()
                 Box(Modifier.padding(bottom = BrinkSpacing.space200)) {
                     BrinkSettingsDestination(stringResource(R.string.brink_plus),
-                        stringResource(if (member) R.string.brink_plus_profile_member else R.string.brink_plus_profile_detail),
+                        stringResource(when { BrinkClosedBeta.enabled -> R.string.brink_beta_included; member -> R.string.brink_plus_profile_member; else -> R.string.brink_plus_profile_detail }),
                         BrinkSymbols.GraphicEq, 1, ListItemDefaults.segmentedShapes(0, 1)) { openPaywall(null) }
                 }
             }
