@@ -118,7 +118,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     val transition = updateTransition(followed, label = "Show follow controls")
     val progress by transition.animateFloat({ MaterialTheme.motionScheme.defaultSpatialSpec<Float>() }, label = "Follow morph") { if (it) 1f else 0f }
     val p = progress.coerceIn(0f, 1f)
-    val gap = 2.dp
+    val gap = ButtonGroupDefaults.ConnectedSpaceBetween
     val unit = (FollowGroupWidth - gap * 3) / 4
     // Unfollowing was one silent tap on the check mark, and it drops the show's place in a custom Library order.
     var confirmUnfollow by rememberSaveable(show.id) { mutableStateOf(false) }
@@ -142,9 +142,12 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
         BrinkIconAction(if (preferences.priority) BrinkSymbols.Star else BrinkSymbols.StarBorder,
             stringResource(if (preferences.priority) R.string.brink_ui_remove_priority_156793 else R.string.brink_ui_make_this_a_priority_show_1fa9b3),
             checked = preferences.priority) { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
-    // A plain Row with connected shapes: ButtonGroup's overflow measuring rejects slots whose widths animate.
+    // Only the reveal needs custom widths. Once settled, let Material redistribute presses across the four slots.
     Box(Modifier.fillMaxWidth(), contentAlignment = if (alignStart) Alignment.CenterStart else Alignment.Center) {
-        Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (followed && transition.currentState && !transition.isRunning) {
+            BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.Check,
+                stringResource(R.string.brink_ui_following_unfollow_def2df, show.title), onClick = toggleFollow)) + followedActions)
+        } else Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             FilledTonalButton(onClick = toggleFollow,
                 modifier = Modifier.width(lerp(144.dp, unit, p)).fillMaxHeight(),
                 contentPadding = PaddingValues(horizontal = BrinkSpacing.space150),

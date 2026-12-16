@@ -131,10 +131,18 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                             }
                         } }
                     }
-                    item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        TextButton(onClick = { offset = (offset - 8).coerceAtLeast(0) }, enabled = offset > 0) { Text(stringResource(R.string.brink_ui_newer_718c45)) }
-                        TextButton(onClick = { currentPage?.nextOffset?.let { offset = it } }, enabled = currentPage?.nextOffset != null) { Text(stringResource(R.string.brink_ui_older_03281c)) }
-                    } }
+                    item {
+                        BrinkConnectedRow(2) { index, segment ->
+                            val newer = index == 0
+                            FilledTonalButton(onClick = {
+                                if (newer) offset = (offset - 8).coerceAtLeast(0)
+                                else currentPage?.nextOffset?.let { offset = it }
+                            }, enabled = if (newer) offset > 0 else currentPage?.nextOffset != null,
+                                modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                                Text(stringResource(if (newer) R.string.brink_ui_newer_718c45 else R.string.brink_ui_older_03281c))
+                            }
+                        }
+                    }
                     item { BrinkSettingsAction(stringResource(R.string.brink_ui_clear_queue_history_1702de), stringResource(R.string.brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254),
                         BrinkSymbols.DeleteOutline, enabled && !busy) { confirmClear = true } }
                 }

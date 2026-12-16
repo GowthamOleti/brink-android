@@ -8,8 +8,11 @@ plugins {
 val wakeConfig = rootProject.file("app/google-services.json")
 if (wakeConfig.exists()) {
     apply(plugin = "com.google.gms.google-services")
-    tasks.withType<com.google.gms.googleservices.GoogleServicesTask>().configureEach {
-        googleServicesJsonFiles.set(listOf(wakeConfig))
+    androidComponents.onVariants { variant ->
+        val task = "process" + variant.name.replaceFirstChar { it.uppercase() } + "GoogleServices"
+        tasks.named<com.google.gms.googleservices.GoogleServicesTask>(task) {
+            googleServicesJsonFiles.set(listOf(wakeConfig))
+        }
     }
 }
 

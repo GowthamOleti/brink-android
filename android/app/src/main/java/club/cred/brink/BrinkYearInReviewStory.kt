@@ -246,18 +246,18 @@ private fun YearFooter(page: BrinkYearInReview.Page, position: Int, ink: Color, 
         else -> true
     }
     val tonal = IconButtonDefaults.filledTonalIconButtonColors(containerColor = ink.copy(alpha = .12f), contentColor = ink)
-    Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space150),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-        if (position > 0) FilledTonalIconButton(onClick = previous, modifier = Modifier.size(56.dp),
-            shapes = IconButtonDefaults.shapes(), colors = tonal) {
-            Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui2_previous))
-        }
-        if (canShare) FilledTonalIconButton(onClick = share, modifier = Modifier.size(56.dp),
-            shapes = IconButtonDefaults.shapes(), colors = tonal) {
-            Icon(BrinkSymbols.Share, stringResource(R.string.brink_ui_share_29887a))
-        }
-        Button(onClick = next, modifier = Modifier.weight(1f).heightIn(min = 56.dp), shapes = ButtonDefaults.shapes(),
+    val nextIndex = (if (position > 0) 1 else 0) + if (canShare) 1 else 0
+    BrinkConnectedRow(nextIndex + 1, Modifier.padding(horizontal = BrinkSpacing.space250, vertical = BrinkSpacing.space150),
+        weight = { if (it == nextIndex) 1f else 0f }) { index, segment ->
+        if (index != nextIndex) {
+            val back = index == 0 && position > 0
+            FilledTonalIconButton(onClick = if (back) previous else share, modifier = segment.modifier.size(56.dp),
+                interactionSource = segment.source, shapes = segment.iconShapes, colors = tonal) {
+                Icon(if (back) BrinkSymbols.ArrowBack else BrinkSymbols.Share,
+                    stringResource(if (back) R.string.brink_ui2_previous else R.string.brink_ui_share_29887a))
+            }
+        } else Button(onClick = next, modifier = segment.modifier.heightIn(min = 56.dp),
+            interactionSource = segment.source, shapes = segment.buttonShapes,
             colors = ButtonDefaults.buttonColors(containerColor = ink, contentColor = background)) {
             Text(stringResource(when {
                 page == BrinkYearInReview.Page.Intro -> R.string.brink_p15_yir_continue

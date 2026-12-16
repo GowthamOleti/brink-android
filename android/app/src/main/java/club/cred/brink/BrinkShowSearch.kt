@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -140,12 +141,11 @@ internal fun BrinkShowHiddenFooter(counts: BrinkShowHiddenCounts, archivedShown:
     Column(modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space200),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
         Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            if (counts.played > 0) TextButton(onClick = viewCompleted, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_p15_view_completed))
-            }
-            if (archived > 0) TextButton(onClick = viewArchived, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_p15_view_archived))
+        BrinkConnectedRow(if (counts.played > 0 && archived > 0) 2 else 1) { index, segment ->
+            val completed = index == 0 && counts.played > 0
+            FilledTonalButton(onClick = if (completed) viewCompleted else viewArchived, modifier = segment.modifier,
+                interactionSource = segment.source, shapes = segment.buttonShapes) {
+                Text(stringResource(if (completed) R.string.brink_p15_view_completed else R.string.brink_p15_view_archived))
             }
         }
     }

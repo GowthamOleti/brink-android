@@ -76,16 +76,17 @@ private fun ShowRow(show: Show, onShow: (String) -> Unit, follow: BrinkDiscoverA
             if (show.publisher.isNotBlank()) Text(show.publisher, style = MaterialTheme.typography.titleSmall)
             if (show.description.isNotBlank()) Text(show.description, maxLines = 6, overflow = TextOverflow.Ellipsis)
             // iPhone's preview menu: Open, Follow or Unfollow, Share.
-            Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                val followed = follow?.followed?.invoke(show) == true
-                if (follow != null && (!followed || unfollow != null)) FilledTonalButton(onClick = {
+            val followed = follow?.followed?.invoke(show) == true
+            val canFollow = follow != null && (!followed || unfollow != null)
+            val canShare = share != null && show.feedUrl.isNotBlank()
+            BrinkConnectedRow(listOf(canFollow, canShare).count { it }) { index, segment ->
+                if (index == 0 && canFollow && follow != null) FilledTonalButton(onClick = {
                     feedback(if (followed) BrinkHaptic.Press else BrinkHaptic.Confirm)
                     if (followed) unfollow?.invoke(show) else follow.follow(show)
-                }, shapes = ButtonDefaults.shapes()) {
+                }, modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
                     Text(stringResource(if (followed) R.string.brink_ui_unfollow_e3a6fe else R.string.brink_ui_follow_641d1e))
-                }
-                if (share != null && show.feedUrl.isNotBlank()) FilledTonalButton(onClick = { preview = false; share(show) },
-                    shapes = ButtonDefaults.shapes()) {
+                } else if (share != null && canShare) FilledTonalButton(onClick = { preview = false; share(show) },
+                    modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
                     Icon(BrinkSymbols.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(BrinkSpacing.space100))
                     Text(stringResource(R.string.brink_ui_share_29887a))
                 }
@@ -302,7 +303,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     var clearingHistory by remember { mutableStateOf(false) }
     val searchActions: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (input.text.isNotEmpty()) IconButton(onClick = {
+            if (input.text.isNotEmpty()) IconButton(shapes = IconButtonDefaults.shapes(), onClick = {
                 haptic(false); input.edit { replace(0, length, "") }
             }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
             if (!searchingBookmarks && input.text.isEmpty()) BrinkPhotoSearchButton(photoSearch, enabled = searchable && !offline)
@@ -901,10 +902,17 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
                 // iPhone offers Liked only once something in the show is liked, and All episodes only while played or
                 // archived episodes are hidden; Episodes then reads "Current episodes".
                 val somethingHidden = hiddenCounts.played + hiddenCounts.archived > 0
-                items(BrinkShowFilter.entries.filter { (it != BrinkShowFilter.Liked || anyLiked || filter == it) &&
-                    (it != BrinkShowFilter.All || somethingHidden || filter == it) }, key = { it.key }) { option ->
-                    BrinkFilterPill(selected = filter == option, onClick = { filterKey = option.key }, label = { Text(stringResource(
-                        if (option == BrinkShowFilter.Episodes && somethingHidden) R.string.brink_p15_current_episodes else option.label)) }, artwork = true)
+                val filters = BrinkShowFilter.entries.filter { (it != BrinkShowFilter.Liked || anyLiked || filter == it) &&
+                    (it != BrinkShowFilter.All || somethingHidden || filter == it) }
+                item(key = "episode-filters") {
+                    BrinkConnectedRow(filters.size, weight = { 0f }) { index, segment ->
+                        val option = filters[index]
+                        BrinkSelectionChip(filter == option, { filterKey = option.key }, modifier = segment.modifier,
+                            shapes = segment.shapes, interactionSource = segment.source, label = {
+                                Text(stringResource(if (option == BrinkShowFilter.Episodes && somethingHidden)
+                                    R.string.brink_p15_current_episodes else option.label), Modifier.wrapContentWidth(unbounded = true))
+                            })
+                    }
                 }
                 if (seasons.size > 1) item(key = "season") { BrinkShowSeasonPill(seasons, season) { seasonFilter = it } }
                 if (filter == BrinkShowFilter.Episodes) item { BrinkFilterPill(selected = showArchived, onClick = { showArchived = !showArchived },
@@ -926,26 +934,33 @@ private fun ShowScreenContent(show: Show, state: BrinkState, model: BrinkViewMod
                 if (!selection.active && !searching) {
                     // One tap to the show's order, as on iPhone; choosing one gives the show its own list settings.
                     var sortMenu by remember { mutableStateOf(false) }
-                    Box {
-                        TextButton(onClick = { feedback(BrinkHaptic.Press); sortMenu = true }, enabled = displaySort != null && !state.restoring,
-                            shapes = ButtonDefaults.shapes()) {
-                            Icon(BrinkSymbols.Sort, null, Modifier.size(18.dp))
-                            Spacer(Modifier.width(BrinkSpacing.space100))
-                            Text(stringResource(R.string.brink_p15_sort))
-                        }
-                        DropdownMenu(sortMenu, { sortMenu = false }) {
-                            BrinkShowEpisodeSort.entries.forEach { order ->
-                                DropdownMenuItem(text = { Text(brinkUiLabel(brinkShowSortLabel(order))) },
-                                    trailingIcon = if (order == displaySort) ({ Icon(BrinkSymbols.Check, null) }) else null,
-                                    onClick = {
-                                        sortMenu = false
-                                        if (order != displaySort) { feedback(BrinkHaptic.Selection); model.updateShowDisplaySort(show.id, order, false, legacyOrder) }
-                                    })
+                    BrinkConnectedRow(2, Modifier.width(184.dp)) { index, segment ->
+                        if (index == 0) Box(segment.modifier) {
+                            FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); sortMenu = true },
+                                enabled = displaySort != null && !state.restoring, modifier = Modifier.fillMaxWidth(),
+                                contentPadding = PaddingValues(horizontal = BrinkSpacing.space100),
+                                interactionSource = segment.source, shapes = segment.buttonShapes) {
+                                Icon(BrinkSymbols.Sort, null, Modifier.size(18.dp))
+                                Spacer(Modifier.width(BrinkSpacing.space100))
+                                Text(stringResource(R.string.brink_p15_sort))
                             }
+                            DropdownMenu(sortMenu, { sortMenu = false }) {
+                                BrinkShowEpisodeSort.entries.forEach { order ->
+                                    DropdownMenuItem(text = { Text(brinkUiLabel(brinkShowSortLabel(order))) },
+                                        trailingIcon = if (order == displaySort) ({ Icon(BrinkSymbols.Check, null) }) else null,
+                                        onClick = {
+                                            sortMenu = false
+                                            if (order != displaySort) { feedback(BrinkHaptic.Selection); model.updateShowDisplaySort(show.id, order, false, legacyOrder) }
+                                        })
+                                }
+                            }
+                        } else FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() },
+                            enabled = !state.bulkWorking && !state.restoring && episodes.visibleCount > 0,
+                            contentPadding = PaddingValues(horizontal = BrinkSpacing.space100),
+                            modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                            Text(stringResource(R.string.brink_ui_select_2a7802))
                         }
                     }
-                    TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() },
-                        enabled = !state.bulkWorking && !state.restoring && episodes.visibleCount > 0) { Text(stringResource(R.string.brink_ui_select_2a7802)) }
                 }
             }
         }
