@@ -5,3 +5,4 @@
 key.properties
 secrets.properties
 .env
+android/app/google-services.json

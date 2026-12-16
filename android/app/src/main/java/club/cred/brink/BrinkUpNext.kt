@@ -333,7 +333,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         top = LocalBrinkPageTopInset.current, bottom = BrinkSpacing.space100)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Text(stringResource(R.string.brink_queue_searching), Modifier.weight(1f))
-            TextButton(onClick = selection::clear) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = selection::clear) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
         }
     }
     val listGutter = if (isRoot) pageGutter else 0.dp
@@ -656,7 +656,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             }
         }
         if (visibleCount < filtered.size) item(key = "queue-more", contentType = "queue-more") {
-            TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + 50).coerceAtMost(filtered.size) },
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + 50).coerceAtMost(filtered.size) },
                 modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.brink_label_load_more_of, renderedIds.size, filtered.size))
             }
@@ -745,12 +745,12 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     if (markPlayedConfirm) BrinkAlertDialog(onDismissRequest = { markPlayedConfirm = false },
         title = { Text(stringResource(R.string.brink_p15_mark_up_next_played_title)) },
         text = { Text(pluralStringResource(R.plurals.brink_p15_mark_up_next_played_body, order.size, order.size)) },
-        confirmButton = { TextButton(onClick = {
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = {
             markPlayedConfirm = false; feedback(BrinkHaptic.Confirm)
             // The waiting episodes only: the one playing keeps going. Queue history keeps the order to restore.
             model.bulkEpisodes(order.filter { it != state.current?.id }, BrinkBulkAction.MarkPlayed)
         }) { Text(stringResource(R.string.brink_p15_mark_all_played)) } },
-        dismissButton = { TextButton(onClick = { markPlayedConfirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { markPlayedConfirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (toolbarSheet) BrinkUpNextToolbarSheet(state, model, readable) { toolbarSheet = false }
     if (historyVisible) BrinkQueueHistorySheet(enabled = readable && state.connected && !state.bulkWorking,
         pending = state.queueSet, currentId = state.current?.id,
@@ -771,6 +771,6 @@ internal object BrinkQueueDragPolicy {
 internal fun BrinkClearQueueDialog(count: Int, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_clear_up_next_d4dec0)) },
         text = { Text(stringResource(R.string.brink_label_remove_waiting_episodes_the_playing_episode_keeps_play, count)) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onConfirm) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

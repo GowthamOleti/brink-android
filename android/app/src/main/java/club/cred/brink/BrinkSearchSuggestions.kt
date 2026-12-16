@@ -273,7 +273,7 @@ internal fun LazyListScope.brinkRecentOpens(opens: List<BrinkRecentOpen>, open: 
                 else R.string.brink_p15_recent_show), item.subtitle).filter(String::isNotBlank).joinToString(" · "),
                 maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingContent = { Cover(R.drawable.brink_podcast_placeholder, size = 48.dp, artworkUrl = item.artworkUrl) },
-            trailingContent = { IconButton(onClick = { remove(item) }) {
+            trailingContent = { IconButton(shapes = IconButtonDefaults.shapes(), onClick = { remove(item) }) {
                 Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_remove_from_recent_searches_389121, item.title))
             } })
     }
@@ -318,19 +318,22 @@ internal fun BrinkPhotoSearch(state: BrinkPhotoSearchState, search: (String) -> 
         title = { Text(stringResource(R.string.brink_p15_photo_title)) },
         text = { Text(stringResource(R.string.brink_p15_photo_body)) },
         confirmButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                if (hasCamera) TextButton(onClick = {
+            BrinkConnectedRow(if (hasCamera) 2 else 1) { index, segment ->
+                if (hasCamera && index == 0) FilledTonalButton(onClick = {
                     state.choosing = false
                     // A temporary photo in the share cache (the only FileProvider root); deleted once read.
                     val file = File(File(app.cacheDir, "shares").apply { mkdirs() }, "search-photo.jpg")
                     captureFile = file
                     runCatching { camera.launch(FileProvider.getUriForFile(app, app.packageName + ".shares", file)) }
                         .onFailure { captureFile = null; state.failure = R.string.brink_p15_photo_unreadable }
-                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p15_photo_take)) }
-                TextButton(onClick = {
+                }, modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                    Text(stringResource(R.string.brink_p15_photo_take))
+                } else FilledTonalButton(onClick = {
                     state.choosing = false
                     picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p15_photo_choose)) }
+                }, modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                    Text(stringResource(R.string.brink_p15_photo_choose))
+                }
             }
         },
         dismissButton = { TextButton(onClick = { state.choosing = false }, shapes = ButtonDefaults.shapes()) {

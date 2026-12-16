@@ -153,17 +153,17 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
         BrinkAlertDialog(onDismissRequest = { confirmReplace = null },
             title = { Text(stringResource(R.string.brink_queue_history_replace_title)) },
             text = { Text(stringResource(R.string.brink_queue_history_replace_description)) },
-            confirmButton = { TextButton(enabled = enabled && !busy, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled && !busy, onClick = {
                 confirmReplace = null
                 feedback(BrinkHaptic.Confirm)
                 onRestore(ready, BrinkQueueHistoryAction.Replace)
                 onDismiss()
             }) { Text(stringResource(R.string.brink_queue_history_replace)) } },
-            dismissButton = { TextButton(onClick = { confirmReplace = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmReplace = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false }, title = { Text(stringResource(R.string.brink_ui_clear_queue_history_dc8880)) },
         text = { Text(stringResource(R.string.brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c)) },
-        confirmButton = { TextButton(enabled = enabled && !busy, onClick = {
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled && !busy, onClick = {
             confirmClear = false
             val generation = page?.generation ?: return@TextButton
             val epoch = BrinkStorage.restoreEpoch()
@@ -177,5 +177,5 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                 catch (_: Exception) { failure = true }
                 finally { busy = false }
             }
-        }) { Text(stringResource(R.string.brink_ui_clear_history_496121)) } }, dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        }) { Text(stringResource(R.string.brink_ui_clear_history_496121)) } }, dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

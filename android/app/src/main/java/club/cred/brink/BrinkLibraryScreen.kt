@@ -351,14 +351,14 @@ internal fun LibraryScreen(
             title = { Text(stringResource(R.string.brink_library_delete_named_folder, delete.name)) },
             text = { Text(stringResource(R.string.brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                     model.deleteFolder(delete.saved.id)
                     deleting = null
                     if (editor == delete.key) editor = null
                 }) { Text(stringResource(R.string.brink_ui_delete_folder_39f35f)) }
             },
             dismissButton = {
-                TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { deleting = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
             })
     }
 }

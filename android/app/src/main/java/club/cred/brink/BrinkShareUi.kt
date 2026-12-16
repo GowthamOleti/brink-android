@@ -111,7 +111,7 @@ internal fun BrinkShareCardEditor(card: BrinkCardContent, sharing: Boolean,
         val image = preview?.getOrNull()
         Box(Modifier.fillMaxWidth().height(244.dp), contentAlignment = Alignment.Center) {
             if (image != null) Image(image.asImageBitmap(), stringResource(R.string.brink_card_preview), Modifier.fillMaxSize())
-            else if (preview?.isFailure == true) TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_card_retry_preview)) }
+            else if (preview?.isFailure == true) TextButton(onClick = { retry++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_card_retry_preview)) }
             else Text(stringResource(R.string.brink_card_preparing), style = MaterialTheme.typography.bodyMedium)
         }
         BrinkSettingsChoice(stringResource(R.string.brink_card_style), style, BrinkCardStyle.entries,
@@ -154,25 +154,28 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
                     Text(label)
                     Text(BrinkShareLinks.clock(time), style = MaterialTheme.typography.titleMedium)
                 }
-                Row(Modifier.align(Alignment.CenterVertically)) {
-                    listOf(-10_000L, -1_000L, 1_000L, 10_000L).forEach { delta ->
-                        TextButton(onClick = { onChange(delta) }) {
-                            Text(stringResource(if (delta > 0) R.string.brink_ui2_seconds_later else R.string.brink_ui2_seconds_earlier, kotlin.math.abs(delta) / 1000))
-                        }
+                val steps = listOf(-10_000L, -1_000L, 1_000L, 10_000L)
+                BrinkConnectedRow(steps.size, Modifier.align(Alignment.CenterVertically), scrollable = true) { index, segment ->
+                    val delta = steps[index]
+                    FilledTonalButton(onClick = { onChange(delta) }, modifier = segment.modifier,
+                        shapes = segment.buttonShapes, interactionSource = segment.source,
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.space100)) {
+                        Text(stringResource(if (delta > 0) R.string.brink_ui2_seconds_later else R.string.brink_ui2_seconds_earlier,
+                            kotlin.math.abs(delta) / 1000), Modifier.wrapContentWidth(unbounded = true))
                     }
                 }
             }
         }
         Adjust(stringResource(R.string.brink_ui2_clip_start), start) { set(start + it, end) }
         Adjust(stringResource(R.string.brink_ui2_clip_end), end) { set(start, end + it) }
-        if (state.current?.id == episode.id) TextButton(onClick = { val now = live.value; set(now, now + (end - start)) }) { Text(stringResource(R.string.brink_ui_start_at_current_position_58cf3d)) }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+        if (state.current?.id == episode.id) TextButton(shapes = ButtonDefaults.shapes(), onClick = { val now = live.value; set(now, now + (end - start)) }) { Text(stringResource(R.string.brink_ui_start_at_current_position_58cf3d)) }
+        BrinkConnectedRow(2) { index, segment ->
             val previewLabel = when (preview) {
                 BrinkClipPreviewState.Preparing -> R.string.brink_clip_cancel_preview
                 BrinkClipPreviewState.Playing -> R.string.brink_clip_stop_preview
                 else -> R.string.brink_ui_preview_324b13
             }
-            OutlinedButton(onClick = {
+            if (index == 0) FilledTonalButton(modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes, onClick = {
                 if (preview.active) model.stopClipPreview()
                 else model.previewClip(episode, start, end) { preview = it }
             }) {
@@ -183,24 +186,32 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
                 }
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(previewLabel))
+            } else Button(onClick = { model.exportClip(episode, start, end); dismiss() }, enabled = !state.sharing,
+                modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                Text(stringResource(R.string.brink_ui_share_audio_f3a243))
             }
-            FilledTonalButton(onClick = { model.exportClip(episode, start, end); dismiss() }, enabled = !state.sharing, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_share_audio_f3a243)) }
         }
         if (preview == BrinkClipPreviewState.Preparing || preview == BrinkClipPreviewState.Failed) {
             Text(stringResource(if (preview == BrinkClipPreviewState.Failed) R.string.brink_clip_preview_failed else R.string.brink_card_preparing),
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
         }
         Text(stringResource(R.string.brink_ui_card_and_video_format_a46170), style = MaterialTheme.typography.labelLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            BrinkCardFormat.entries.forEach { option ->
-                FilterChip(selected = format == option, onClick = { format = option }, label = { Text(brinkUiLabel(option.label)) }, shapes = FilterChipDefaults.shapes())
+        BrinkSegmentedChoices(BrinkCardFormat.entries, format, scrollable = true,
+            label = { brinkUiLabel(it.label) }) { format = it }
+        val exports = listOf(R.string.brink_ui_share_video_401c5c, R.string.brink_ui_share_link_712a48, R.string.brink_ui_share_card_61f132)
+        BrinkConnectedRow(exports.size, scrollable = true) { index, segment ->
+            val export = exports[index]
+            FilledTonalButton(onClick = {
+                when (export) {
+                    R.string.brink_ui_share_video_401c5c -> model.exportVideoClip(episode, start, end, format)
+                    R.string.brink_ui_share_link_712a48 -> model.shareEpisode(episode, start, end)
+                    else -> model.shareCard(episode, format, "${BrinkShareLinks.clock(start)} – ${BrinkShareLinks.clock(end)}", start, end)
+                }
+                dismiss()
+            }, enabled = !state.sharing || export == R.string.brink_ui_share_link_712a48,
+                modifier = segment.modifier, interactionSource = segment.source, shapes = segment.buttonShapes) {
+                Text(stringResource(export), Modifier.wrapContentWidth(unbounded = true))
             }
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            TextButton(onClick = { model.exportVideoClip(episode, start, end, format); dismiss() }, enabled = !state.sharing) { Text(stringResource(R.string.brink_ui_share_video_401c5c)) }
-            TextButton(onClick = { model.shareEpisode(episode, start, end); dismiss() }) { Text(stringResource(R.string.brink_ui_share_link_712a48)) }
-            TextButton(onClick = { model.shareCard(episode, format, "${BrinkShareLinks.clock(start)} – ${BrinkShareLinks.clock(end)}", start, end); dismiss() },
-                enabled = !state.sharing) { Text(stringResource(R.string.brink_ui_share_card_61f132)) }
         }
         Text(stringResource(R.string.brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3), style = MaterialTheme.typography.bodySmall)
     }

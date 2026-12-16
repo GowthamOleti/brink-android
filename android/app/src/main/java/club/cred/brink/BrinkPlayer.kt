@@ -711,6 +711,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             }
                             if (readingTranscript) {
                                 FilledTonalIconToggleButton(
+                                    shapes = IconButtonDefaults.toggleableShapes(),
                                     checked = showReadingShortcuts,
                                     onCheckedChange = { haptic(false); showReadingShortcuts = it },
                                     colors = IconButtonDefaults.filledTonalIconToggleButtonColors(

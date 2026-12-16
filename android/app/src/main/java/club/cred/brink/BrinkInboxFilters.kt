@@ -67,7 +67,7 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
                 placeholder = { Text(stringResource(R.string.brink_p15_inbox_search)) },
                 leadingIcon = { Icon(BrinkSymbols.Search, null) },
                 trailingIcon = if (searchQuery.isEmpty()) null else ({
-                    IconButton(onClick = { search("") }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
+                    IconButton(shapes = IconButtonDefaults.shapes(), onClick = { search("") }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
                 }),
                 shape = CircleShape,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),

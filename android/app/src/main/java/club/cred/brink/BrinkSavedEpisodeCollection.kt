@@ -187,7 +187,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                     })
             }
             if ((ready?.total ?: 0) > episodes.size) item {
-                TextButton(onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(if (limit < 1000) stringResource(R.string.brink_label_load_more_of, episodes.size, ready?.total ?: 0)
                         else androidx.compose.ui.res.pluralStringResource(R.plurals.brink_ui2_showing_first_episodes, 1000, 1000))

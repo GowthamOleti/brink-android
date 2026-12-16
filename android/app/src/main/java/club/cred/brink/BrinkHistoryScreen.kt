@@ -125,18 +125,18 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
     if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false },
         title = { Text(stringResource(R.string.brink_ui_clear_listening_history_5076df)) },
         text = { Text(stringResource(R.string.brink_ui_removes_the_list_of_episodes_you_ve_play_ce59e9)) },
-        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
-        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     confirmRemove?.let { chosen ->
         BrinkAlertDialog(onDismissRequest = { confirmRemove = null },
             title = { Text(pluralStringResource(R.plurals.brink_p15_history_remove_title, chosen.size, chosen.size)) },
             text = { Text(stringResource(R.string.brink_p15_history_remove_detail)) },
-            confirmButton = { TextButton(onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                 confirmRemove = null
                 model.removeFromHistory(chosen)
                 selection.clear()
             }) { Text(pluralStringResource(R.plurals.brink_p15_history_remove_confirm, chosen.size, chosen.size)) } },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmRemove = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     BrinkPushedPage(stringResource(R.string.brink_ui_listening_history_bd9991), onBack, Modifier.imePadding(),
         actions = actions, pinTopInset = true) { listModifier ->

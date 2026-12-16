@@ -132,7 +132,7 @@ anonymous device id and its FCM token, then uploads the feeds of followed shows,
 password feeds are left out (`BrinkLinkedPrivacy`, `BrinkFeedCredentials`) and stay on the hourly on-device
 check. A push carries only the feed that changed: `BrinkPushAlerts` refreshes that show through
 `BrinkShowUpdates.check`, so the alert, its buttons and its ledger are the same as the hourly pass and
-neither can alert twice. The hourly pass remains the fallback. TV, Automotive and XR builds have no Firebase.
+neither can alert twice. The hourly pass remains the fallback. TV, Automotive and Wear OS reuse the Firebase configuration for remote playback wake only. XR does not use Firebase.
 
 Setup:
 
@@ -140,7 +140,11 @@ Setup:
    downloaded file as `android/app/google-services.json`. The Gradle plugin is applied only when the file
    exists; without it the app builds, registers nowhere and uses the hourly check alone.
 2. On the worker, set `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL` and `FCM_PRIVATE_KEY_PEM` from a Firebase
-   service-account key, then deploy it.
+   service-account key, then deploy it. Keep this key outside the repository. Only the notifications Worker needs it.
+3. Build the phone, TV, Automotive and watch clients with the same Firebase configuration. Open each
+   installed client once while signed in. In Devices, a registered peer should show Standby when its
+   last active screen or player closes. Test Wake device and Wake and play on a real pair.
+   Check both high-priority delivery and notification fallback. No polling fallback is used for handoff.
 
 ### Backup and restore behavior
 

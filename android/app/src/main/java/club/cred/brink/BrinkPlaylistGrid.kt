@@ -605,32 +605,32 @@ internal fun BrinkPlaylistGrid(
             title = { Text(if (ids.isEmpty()) title else pluralStringResource(R.plurals.brink_p15_download_n_title, ids.size, ids.size)) },
             text = { Text(stringResource(if (ids.isEmpty()) R.string.brink_p15_nothing_to_download else R.string.brink_p15_download_n_body)) },
             confirmButton = {
-                if (ids.isEmpty()) TextButton(onClick = { downloadRequest = null }) { Text(stringResource(R.string.brink_p15_reorder_done)) }
-                else TextButton(enabled = writable, onClick = {
+                if (ids.isEmpty()) TextButton(shapes = ButtonDefaults.shapes(), onClick = { downloadRequest = null }) { Text(stringResource(R.string.brink_p15_reorder_done)) }
+                else TextButton(shapes = ButtonDefaults.shapes(), enabled = writable, onClick = {
                     feedback(BrinkHaptic.Confirm); downloadRequest = null
                     model.bulkEpisodes(ids, BrinkBulkAction.Download)
                 }) { Text(stringResource(R.string.brink_p15_download_all)) }
             },
-            dismissButton = if (ids.isEmpty()) null else ({ TextButton(onClick = { downloadRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } }))
+            dismissButton = if (ids.isEmpty()) null else ({ TextButton(shapes = ButtonDefaults.shapes(), onClick = { downloadRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } }))
     }
     deleteRequest?.let { key ->
         val name = folders.firstOrNull { it.key == key }?.title
             ?: state.smartPlaylists.firstOrNull { "smart:${it.id}" == key }?.name ?: state.playlists.firstOrNull { "manual:${it.id}" == key }?.name.orEmpty()
         BrinkAlertDialog(onDismissRequest = { deleteRequest = null }, title = { Text(stringResource(R.string.brink_label_delete, name)) },
-            confirmButton = { TextButton(enabled = writable, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = writable, onClick = {
                 feedback(BrinkHaptic.Confirm); deleteRequest = null
                 if (key.startsWith("smart:")) model.deleteSmartPlaylist(key.removePrefix("smart:")) else model.deletePlaylist(key.removePrefix("manual:"))
             }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } },
-            dismissButton = { TextButton(onClick = { deleteRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { deleteRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     if (deletingAll) BrinkAlertDialog(onDismissRequest = { deletingAll = false },
         title = { Text(stringResource(R.string.brink_p15_delete_all_playlists_title)) },
         text = { Text(stringResource(R.string.brink_p15_delete_all_playlists_body)) },
-        confirmButton = { TextButton(enabled = writable, onClick = {
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = writable, onClick = {
             feedback(BrinkHaptic.Confirm); deletingAll = false; reordering = false
             model.deleteAllPlaylists()
         }) { Text(stringResource(R.string.brink_p15_delete_all_playlists)) } },
-        dismissButton = { TextButton(onClick = { deletingAll = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { deletingAll = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 /**

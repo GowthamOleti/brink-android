@@ -176,7 +176,7 @@ internal fun BrinkDiscoverEpisodePoster(
                     }
                     if (play != null) {
                         val label = stringResource(if (playing) R.string.brink_ui_pause_48f9cd else R.string.brink_ui_play_9507b9, row.title)
-                        FilledTonalIconButton(onClick = play, modifier = Modifier.size(48.dp)
+                        FilledTonalIconButton(shapes = IconButtonDefaults.shapes(), onClick = play, modifier = Modifier.size(48.dp)
                             .semantics { contentDescription = label },
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                 containerColor = ink, contentColor = surface)

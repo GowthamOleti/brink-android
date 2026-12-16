@@ -1,4 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
+
+import androidx.compose.material3.IconButtonDefaults
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -117,7 +121,7 @@ internal fun BrinkShowSearchField(query: String, change: (String) -> Unit, close
             placeholder = { Text(stringResource(R.string.brink_p15_search_this_podcast)) }, singleLine = true,
             leadingIcon = { Icon(BrinkSymbols.Search, null) }, shape = CircleShape,
             trailingIcon = if (query.isEmpty()) null else ({
-                IconButton(onClick = { change("") }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_p15_clear_search)) }
+                IconButton(shapes = IconButtonDefaults.shapes(), onClick = { change("") }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_p15_clear_search)) }
             }),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }))

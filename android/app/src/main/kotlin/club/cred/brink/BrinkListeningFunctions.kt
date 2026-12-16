@@ -36,6 +36,10 @@ data class BrinkFunctionEpisode(
     val title: String,
     /** The podcast title. */
     val podcast: String,
+    /** Publication date as displayed in Brink, or empty when unknown. */
+    val date: String,
+    /** Episode length in seconds, or zero when unknown. */
+    val durationSeconds: Long,
 )
 
 /** A page of matching podcast episodes from Brink. */
@@ -58,10 +62,7 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun searchEpisodes(query: String, offset: Int = 0): BrinkFunctionSearchPage {
-        val term = query.trim()
-        if (term.isEmpty() || term.length > 200 || term.any(Char::isISOControl) || offset < 0) {
-            throw AppFunctionInvalidArgumentException("Enter a podcast or episode title and a valid search offset.")
-        }
+        val term = searchTerm(query, offset)
         return readLibrary { task ->
             val matches = ArrayList<BrinkFunctionEpisode>(PAGE_SIZE)
             var next = offset
@@ -82,6 +83,47 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
             }
             BrinkFunctionSearchPage(matches, next)
         }
+    }
+
+    private fun searchTerm(query: String, offset: Int): String {
+        val term = query.trim()
+        if (term.isEmpty() || term.length > 200 || term.any(Char::isISOControl) || offset < 0) {
+            throw AppFunctionInvalidArgumentException("Enter a podcast or episode title and a valid search offset.")
+        }
+        return term
+    }
+
+    /**
+     * Find the latest dated release for each matching podcast in the local library. Excludes future releases.
+     * @param query Full or partial podcast name, up to 200 characters.
+     * @param offset Start at zero. Continue with nextOffset even if a page is empty.
+     * @return Up to ten latest episodes, one per matching show. Ask which show if ambiguous.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun searchLatestEpisodes(query: String, offset: Int = 0): BrinkFunctionSearchPage {
+        val term = searchTerm(query, offset)
+        return readLibrary { task ->
+            if (!BrinkCatalogStore.isPresent(this)) return@readLibrary BrinkFunctionSearchPage(emptyList(), 0)
+            val now = System.currentTimeMillis()
+            assistantLatestPage(BrinkCatalogStore.showIds(this), offset, PAGE_SIZE) { id ->
+                task.ensureActive()
+                val title = BrinkCatalogStore.header(this, id).getString("title")
+                if (!title.contains(term, ignoreCase = true)) null
+                else BrinkCatalogStore.latestEligiblePreview(this, id, now, { task.ensureActive() },
+                    BrinkEpisodeLaunchIntents::validId)?.asFunctionEpisode()
+            }
+        }
+    }
+
+    /** Read the current episode, playing state, position, length and speed from the Brink player. */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun getPlaybackStatus(): BrinkFunctionPlayback = withController { controller ->
+        val id = currentPodcastId(controller)
+        val episode = requireEpisode(id)
+        if (currentPodcastId(controller) != id) throw AppFunctionAppUnknownException("The episode changed. Try again.")
+        BrinkFunctionPlayback(episode, controller.isPlaying, controller.currentPosition.coerceAtLeast(0) / 1000,
+            controller.duration.takeIf { it > 0 }?.div(1000) ?: episode.durationSeconds,
+            controller.playbackParameters.speed.toDouble())
     }
 
     /**
@@ -117,6 +159,13 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun addEpisodeToUpNext(episodeId: String) = queueEpisode(episodeId, BrinkEpisodeCommand.PlayLast)
+
+    /**
+     * Remove one waiting episode from Up Next without stopping playback or deleting downloads.
+     * @param episodeId Exact ID of the requested waiting episode from getUpNext.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun removeEpisodeFromUpNext(episodeId: String) = queueEpisode(episodeId, BrinkEpisodeCommand.RemoveQueued)
 
     /**
      * Queue a podcast episode for offline listening using Brink's download and network preferences.
@@ -175,11 +224,41 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
         controller.seekBack()
     }
 
+    /**
+     * Seek within the selected episode without starting playback. Use zero to rewind to the beginning.
+     * @param seconds Absolute position in whole seconds, from 0 to 360000.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun seekToPosition(seconds: Int) {
+        if (seconds !in 0..360_000) throw AppFunctionInvalidArgumentException("Choose a position between 0 and 360000 seconds.")
+        withController { controller ->
+            val epoch = BrinkStorage.restoreEpoch()
+            val id = currentPodcastId(controller)
+            requireEpisode(id)
+            sendEpisodeCommand(controller, BrinkEpisodeCommand.Seek, id, epoch, seconds * 1000L)
+        }
+    }
+
+    /**
+     * Temporarily change the current playback speed without changing saved show or app preferences.
+     * @param speed Playback multiplier between 0.5 and 5. Use 1 for normal speed.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun setPlaybackSpeed(speed: Double) {
+        if (speed !in 0.5..5.0) throw AppFunctionInvalidArgumentException("Choose a speed between 0.5 and 5.")
+        withController { controller ->
+            requirePlayerCommand(controller, Player.COMMAND_SET_SPEED_AND_PITCH)
+            controller.setPlaybackSpeed(speed.toFloat())
+        }
+    }
+
+    private fun currentPodcastId(controller: MediaController) = controller.currentMediaItem?.mediaId
+        ?: throw AppFunctionElementNotFoundException("No podcast episode is selected in Brink.")
+
     /** Save a Brink bookmark at the current playback position in the selected podcast episode. */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun bookmarkCurrentPosition() = withController { controller ->
-        val id = controller.currentMediaItem?.mediaId
-            ?: throw AppFunctionElementNotFoundException("No podcast episode is selected in Brink.")
+        val id = currentPodcastId(controller)
         val epoch = BrinkStorage.restoreEpoch()
         requireEpisode(id)
         sendEpisodeCommand(controller, BrinkEpisodeCommand.Bookmark, id, epoch)
@@ -191,13 +270,37 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun setSleepTimer(minutes: Int) {
-        if (minutes !in 1..240) throw AppFunctionInvalidArgumentException("Choose between 1 and 240 minutes.")
+        startTimer(minutes, BrinkSleepStore::startMinutes)
+    }
+
+    /**
+     * Stop playback at an episode boundary, counting the current episode as one.
+     * @param episodes Number of episodes from 1 to 240. Use 1 for the end of this episode.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun stopAfterEpisodes(episodes: Int = 1) = startTimer(episodes, BrinkSleepStore::startEpisodes)
+
+    /**
+     * Stop playback at a chapter boundary in a chaptered podcast.
+     * @param chapters Number of chapters from 1 to 240, including the current chapter.
+     */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun stopAfterChapters(chapters: Int = 1) = startTimer(chapters, BrinkSleepStore::startChapters)
+
+    private suspend fun startTimer(count: Int, start: (android.content.Context, Int) -> Unit) {
+        if (count !in 1..240) throw AppFunctionInvalidArgumentException("Choose a value between 1 and 240.")
         mutateLibrary(BrinkStorage.restoreEpoch()) {
             if (BrinkPlaybackStore(this).existingSnapshot()?.currentId == null) {
                 throw AppFunctionElementNotFoundException("Select an episode in Brink before setting a sleep timer.")
             }
-            BrinkSleepStore.startMinutes(this, minutes)
+            start(this, count)
         }
+    }
+
+    /** Check whether a sleep timer is set and how much time or how many episodes or chapters remain. */
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
+    suspend fun getSleepTimer(): BrinkFunctionTimer = readLibrary {
+        BrinkSleepStore.snapshot(this).functionTimer(System.currentTimeMillis())
     }
 
     /** Cancel Brink's sleep timer and keep the current playback state. */
@@ -212,7 +315,7 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
     private fun findEpisode(id: String) = BrinkCatalogStore.preview(this, id)?.asFunctionEpisode()
 
     private fun Episode.asFunctionEpisode(): BrinkFunctionEpisode? =
-        if (showId != "local-files" && BrinkEpisodeLaunchIntents.validId(id)) BrinkFunctionEpisode(id, title.take(200), showTitle.take(160)) else null
+        if (showId != "local-files" && BrinkEpisodeLaunchIntents.validId(id)) BrinkFunctionEpisode(id, title.take(200), showTitle.take(160), date.take(64), durationSeconds.coerceAtLeast(0)) else null
 
     private suspend fun queueEpisode(id: String, command: BrinkEpisodeCommand) {
         val epoch = BrinkStorage.restoreEpoch()
@@ -222,9 +325,9 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
         }
     }
 
-    private suspend fun sendEpisodeCommand(controller: MediaController, command: BrinkEpisodeCommand, id: String, epoch: Long) {
+    private suspend fun sendEpisodeCommand(controller: MediaController, command: BrinkEpisodeCommand, id: String, epoch: Long, positionMs: Long? = null) {
         val result = controller.sendCustomCommand(BrinkEpisodeCommands.command,
-            BrinkEpisodeCommands.args(command, id, epoch)).awaitFunction()
+            BrinkEpisodeCommands.args(command, id, epoch, positionMs)).awaitFunction()
         if (result.resultCode != SessionResult.RESULT_SUCCESS) {
             throw AppFunctionAppUnknownException("Brink could not complete this episode action. Check the app and try again.")
         }
@@ -256,7 +359,7 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
         if (result == null) throw AppFunctionAppUnknownException("Brink is restoring its library. Try again shortly.")
     }
 
-    private suspend fun withController(command: suspend (MediaController) -> Unit) = appFunction {
+    private suspend fun <T> withController(command: suspend (MediaController) -> T): T = appFunction {
         val lease = connections.acquire() ?: throw AppFunctionAppUnknownException("Brink is handling another media control. Try again shortly.")
         try {
             withContext(Dispatchers.Main.immediate) {

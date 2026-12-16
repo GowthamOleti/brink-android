@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.ui.res.pluralStringResource
@@ -158,11 +160,11 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                     candidates.size, candidates.size, show.title) +
                     (if (candidates.size == BrinkShowQueuePolicy.MAX) "\n\n" + stringResource(R.string.brink_p15_queue_unplayed_capped) else "")
             }) },
-            confirmButton = { TextButton(enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
                 feedback(BrinkHaptic.Confirm); confirmation = null
                 model.bulkEpisodes(candidates.orEmpty(), if (queueNext) BrinkBulkAction.PlayNext else BrinkBulkAction.PlayLast)
             }) { Text(stringResource(if (queueNext) R.string.brink_ui_play_next_994ffa else R.string.brink_ui_play_last_2b8d5b)) } },
-            dismissButton = { TextButton(onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         return
     }
     if (confirmation == "download") {
@@ -176,10 +178,10 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                 else -> pluralStringResource(if (candidates.size == BrinkShowDownloadAllPolicy.MAX) R.plurals.brink_ui_save_the_newest_unplayed_episodes_of_for_14a6fc
                     else R.plurals.brink_ui_save_the_newest_unplayed_episodes_of_for_cd4e5b, candidates.size, candidates.size, show.title)
             }) },
-            confirmButton = { TextButton(enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
                 feedback(BrinkHaptic.Confirm); confirmation = null; model.bulkEpisodes(candidates.orEmpty(), BrinkBulkAction.Download)
             }) { Text(stringResource(R.string.brink_ui_download_d6eafe)) } },
-            dismissButton = { TextButton(onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         return
     }
     confirmation?.let { action ->
@@ -188,11 +190,11 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
             title = { Text(stringResource(if (archive) R.string.brink_ui_archive_all_played_episodes_cf8b45 else R.string.brink_ui_mark_all_episodes_as_listened_f54808)) },
             text = { Text(stringResource(if (archive) R.string.brink_ui_archive_every_played_episode_in_s_saved_3802b7
                 else R.string.brink_ui_mark_every_episode_in_s_saved_catalogue_a77c89, show.title)) },
-            confirmButton = { TextButton(enabled = enabled && hasEpisodes, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled && hasEpisodes, onClick = {
                 feedback(BrinkHaptic.Confirm); confirmation = null
                 if (archive) model.archiveShow(show.id, true, playedOnly = true) else model.markAllListened(show.id)
             }) { Text(stringResource(if (archive) R.string.brink_ui_archive_played_episodes_1f3ea4 else R.string.brink_ui_mark_all_as_listened_e87d2b)) } },
-            dismissButton = { TextButton(onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

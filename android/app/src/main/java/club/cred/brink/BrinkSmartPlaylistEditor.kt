@@ -504,7 +504,7 @@ private fun SmartShowPicker(shows: List<Show>, selected: Set<String>, limits: Ma
                 } },
                 onClick = { feedback(BrinkHaptic.Selection); change(toggle(selected, show.id)) },
                 trailingContent = { Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    if (checked || selected.isEmpty()) IconButton(onClick = { limitShowId = show.id }) {
+                    if (checked || selected.isEmpty()) IconButton(shapes = IconButtonDefaults.shapes(), onClick = { limitShowId = show.id }) {
                         Icon(BrinkSymbols.Tune, stringResource(R.string.brink_p15_show_episode_limit, show.title))
                     }
                     Checkbox(checked, onCheckedChange = null)

@@ -469,7 +469,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     })
             }
             if (!loading && visibleCount < total && visibleCount < BrinkSmartPlaylistEngine.MAX_RESULTS) item {
-                TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + BrinkSmartPlaylistEngine.PAGE_SIZE).coerceAtMost(BrinkSmartPlaylistEngine.MAX_RESULTS) },
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + BrinkSmartPlaylistEngine.PAGE_SIZE).coerceAtMost(BrinkSmartPlaylistEngine.MAX_RESULTS) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_label_load_more_of_shown, rows.size, total))
                 }
@@ -507,15 +507,15 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }, onDismiss = { creating = false; editingSmart = false })
     if (renaming && manual != null) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_playlist_b89f2c)) },
         text = { OutlinedTextField(value = rename, onValueChange = { rename = it.take(80) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }, shape = brinkInputShape()) },
-        confirmButton = { TextButton(enabled = rename.isNotBlank(), onClick = { feedback(BrinkHaptic.Confirm); model.renamePlaylist(manual.id, rename); renaming = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
-        dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = rename.isNotBlank(), onClick = { feedback(BrinkHaptic.Confirm); model.renamePlaylist(manual.id, rename); renaming = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (deleting && hasSelection) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_label_delete, smart?.name ?: manual?.name.orEmpty())) },
         text = { Text(stringResource(R.string.brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393)) },
-        confirmButton = { TextButton(onClick = {
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = {
             feedback(BrinkHaptic.Confirm)
             if (smart != null) model.deleteSmartPlaylist(smart.id) else manual?.let { model.deletePlaylist(it.id) }
             selected = null; deleting = false
-        }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } }, dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } }, dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (sortSheet && hasSelection) BrinkPlaybackModalSheet(stringResource(R.string.brink_p15_playlist_sort_by),
         onDismiss = { sortSheet = false }, headerIcon = BrinkSymbols.Sort, itemSpacing = ListItemDefaults.SegmentedGap) { dismiss ->
         val options = BrinkPlaylistViewSort.entries
@@ -571,21 +571,21 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
             title = { Text(pluralStringResource(if (archiving) R.plurals.brink_p15_archive_n_title else R.plurals.brink_p15_unarchive_n_title, batch.size, batch.size)) },
             text = { Text(listOfNotNull(stringResource(R.string.brink_p15_archive_n_body).takeIf { archiving },
                 stringResource(R.string.brink_p15_bulk_first_100).takeIf { ids.size > batch.size }).joinToString(" ")) },
-            confirmButton = { TextButton(enabled = writable && batch.isNotEmpty(), onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = writable && batch.isNotEmpty(), onClick = {
                 feedback(BrinkHaptic.Confirm); archiveRequest = null
                 model.bulkEpisodes(batch, if (archiving) BrinkBulkAction.Archive else BrinkBulkAction.Unarchive)
             }) { Text(stringResource(if (archiving) R.string.brink_p15_archive_all else R.string.brink_p15_unarchive_all)) } },
-            dismissButton = { TextButton(onClick = { archiveRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { archiveRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     removeRequest?.let { ids ->
         BrinkAlertDialog(onDismissRequest = { removeRequest = null },
             title = { Text(pluralStringResource(R.plurals.brink_p15_remove_n_title, ids.size, ids.size)) },
             text = { Text(stringResource(R.string.brink_p15_remove_n_body)) },
-            confirmButton = { TextButton(enabled = writable && manual != null, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = writable && manual != null, onClick = {
                 feedback(BrinkHaptic.Confirm); removeRequest = null
                 manual?.let { model.removeFromPlaylist(it.id, ids) }; selection.clear()
             }) { Text(stringResource(R.string.brink_ui_remove_e96390)) } },
-            dismissButton = { TextButton(onClick = { removeRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { removeRequest = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
     pendingPlayback?.let { request ->
         // iPhone 12-12: Play next and Play last add only the missing episodes and keep the queue; replacing is the
@@ -603,13 +603,13 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 }
             },
             confirmButton = { Column(horizontalAlignment = Alignment.End) {
-                TextButton(enabled = missing.isNotEmpty(), onClick = { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.PlayNext); pendingPlayback = null }) {
+                TextButton(shapes = ButtonDefaults.shapes(), enabled = missing.isNotEmpty(), onClick = { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.PlayNext); pendingPlayback = null }) {
                     Text(stringResource(R.string.brink_ui_play_next_994ffa)) }
-                TextButton(enabled = missing.isNotEmpty(), onClick = { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.PlayLast); pendingPlayback = null }) {
+                TextButton(shapes = ButtonDefaults.shapes(), enabled = missing.isNotEmpty(), onClick = { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.PlayLast); pendingPlayback = null }) {
                     Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) }
-                TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids, request.source); pendingPlayback = null }) {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids, request.source); pendingPlayback = null }) {
                     Text(stringResource(R.string.brink_p12_replace_and_play)) }
-                TextButton(onClick = { pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) }
             } })
     }
 }

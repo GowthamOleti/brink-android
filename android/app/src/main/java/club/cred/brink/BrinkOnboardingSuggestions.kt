@@ -203,7 +203,7 @@ internal fun OnboardingSuggestions(
                             unfocusedIndicatorColor = Color.Transparent,
                         ),
                         trailingIcon = if (query.isBlank()) null else { {
-                            IconButton(onClick = { query = "" }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_clear_search)) }
+                            IconButton(shapes = IconButtonDefaults.shapes(), onClick = { query = "" }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_clear_search)) }
                         } })
                 }
                 if (query.trim().length >= 2) {

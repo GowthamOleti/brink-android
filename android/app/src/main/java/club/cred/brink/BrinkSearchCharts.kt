@@ -243,7 +243,7 @@ internal fun LazyListScope.brinkSearchCharts(
                     BrinkDiscoverTrendingEpisodes(region, preview.genre, shelf.rows, offline, actions, label, null, mix = true)
                 } else if (!offline && shelf == null) BrinkDiscoverRowSkeletons(2)
                 else if (!offline && shelf?.failed == true) BrinkChartStatus(R.string.brink_ui_online_results_unavailable_d85aa9, retry)
-                TextButton(onClick = { onCategory(preview) }, modifier = Modifier.padding(horizontal = BrinkSpacing.space100)) {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { onCategory(preview) }, modifier = Modifier.padding(horizontal = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_p15_explore_category, label))
                     Spacer(Modifier.width(BrinkSpacing.space100))
                     Icon(BrinkSymbols.ArrowForward, null)
@@ -920,7 +920,7 @@ private fun BrinkEpisodePairs(title: String, rows: List<BrinkRemoteEpisode>, act
         .heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f).semantics { heading() },
             style = MaterialTheme.typography.titleLarge.brinkDiscoverDisplay(FontWeight.Bold))
-        if (mix && pages.size > 1) TextButton(onClick = {
+        if (mix && pages.size > 1) TextButton(shapes = ButtonDefaults.shapes(), onClick = {
             feedback(BrinkHaptic.Selection)
             val next = (pager.currentPage + 1) % pages.size
             scope.launch {

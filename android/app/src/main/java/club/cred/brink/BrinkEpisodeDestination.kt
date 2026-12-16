@@ -319,8 +319,8 @@ private fun BrinkLinkedClip(episode: Episode, start: Long, end: Long, connected:
     if (confirm) BrinkAlertDialog(onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.brink_ui_stream_on_mobile_data_ffaa83)) },
         text = { Text(stringResource(R.string.brink_label_isn_t_downloaded_streaming_uses_mobile_data, episode.title)) },
-        confirmButton = { TextButton(onClick = { confirm = false; playClip() }) { Text(stringResource(R.string.brink_ui_stream_1eec30)) } },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirm = false; playClip() }) { Text(stringResource(R.string.brink_ui_stream_1eec30)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable

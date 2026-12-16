@@ -114,7 +114,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
                         }
                     }
                     if (visible < filtered.size) item {
-                        TextButton(onClick = { visible = (visible + 80).coerceAtMost(filtered.size) }, modifier = Modifier.fillMaxWidth()) {
+                        TextButton(shapes = ButtonDefaults.shapes(), onClick = { visible = (visible + 80).coerceAtMost(filtered.size) }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.brink_ui_show_more_podcasts_ee5d0b))
                         }
                     }

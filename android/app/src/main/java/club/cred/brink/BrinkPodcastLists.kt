@@ -289,7 +289,7 @@ internal fun BrinkIncomingPodcastList(uri: Uri, state: BrinkState, model: BrinkV
                 ?: stringResource(R.string.brink_ui_reading_podcast_list_c573de))
             if (feeds?.size?.let { it > 100 } == true) Text(stringResource(R.string.brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9))
         } },
-        confirmButton = { TextButton(onClick = { feeds?.let { model.importSubscriptionList(it); onDismiss() } },
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { feeds?.let { model.importSubscriptionList(it); onDismiss() } },
             enabled = feeds != null && state.loaded && !state.restoring && !state.loadFailed) { Text(stringResource(R.string.brink_ui_import_2cff9b)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

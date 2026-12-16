@@ -2,6 +2,8 @@
 
 package club.cred.brink
 
+import androidx.compose.material3.ButtonDefaults
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -142,7 +144,7 @@ private fun BrinkLanguagePicker(
                         Text(stringResource(R.string.brink_ui_no_results_a43619), Modifier.padding(vertical = BrinkSpacing.space150))
                     }
                 }
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
                     Text(stringResource(R.string.brink_ui_cancel_19766e))
                 }
             }

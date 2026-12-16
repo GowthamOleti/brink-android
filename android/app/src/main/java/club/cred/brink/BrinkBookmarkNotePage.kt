@@ -550,7 +550,7 @@ internal fun BrinkViewModel.bookmarkNoteExtras(episode: Episode?, positionMs: Lo
 private fun BrinkPassagePicker(bookmark: Bookmark, existing: String, applyQuote: (String) -> Unit) {
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
     var open by remember(bookmark) { mutableStateOf(false) }
-    TextButton(onClick = { open = true }, modifier = Modifier.padding(horizontal = BrinkSpacing.space200)) {
+    TextButton(shapes = ButtonDefaults.shapes(), onClick = { open = true }, modifier = Modifier.padding(horizontal = BrinkSpacing.space200)) {
         Text(stringResource(R.string.brink_choose_passage))
     }
     if (!open) return
@@ -575,10 +575,10 @@ private fun BrinkPassagePicker(bookmark: Bookmark, existing: String, applyQuote:
             }
         },
         confirmButton = {
-            if (value != null && value.text.isNotBlank()) Button(enabled = selected.isNotBlank(), onClick = {
+            if (value != null && value.text.isNotBlank()) Button(shapes = ButtonDefaults.shapes(), enabled = selected.isNotBlank(), onClick = {
                 applyQuote(selected)
                 open = false
             }) { Text(stringResource(R.string.brink_use_passage)) }
         },
-        dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { open = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

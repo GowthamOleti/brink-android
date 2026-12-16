@@ -316,15 +316,15 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
         }
         if (editingPhoto) BrinkAlertDialog(onDismissRequest = { editingPhoto = false },
             title = { Text(stringResource(R.string.brink_profile_edit_photo)) },
-            confirmButton = { TextButton(enabled = photoEnabled, onClick = choosePhoto) { Text(stringResource(R.string.brink_profile_choose_photo)) } },
-            dismissButton = { TextButton(enabled = photoEnabled, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = photoEnabled, onClick = choosePhoto) { Text(stringResource(R.string.brink_profile_choose_photo)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = photoEnabled, onClick = {
                 editingPhoto = false
                 extras.updatePhoto(null) { model.message(photoFailed) }
             }) { Text(stringResource(R.string.brink_profile_remove_photo)) } })
         if (signOut) BrinkAlertDialog(onDismissRequest = { signOut = false }, title = { Text(stringResource(R.string.brink_ui_sign_out_of_google_c2f02a)) },
             text = { Text(stringResource(R.string.brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff)) },
-            confirmButton = { TextButton(onClick = { haptic(true); signOut = false; accounts.signOut() }) { Text(stringResource(R.string.brink_ui_sign_out_48f0d3)) } },
-            dismissButton = { TextButton(onClick = { signOut = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { haptic(true); signOut = false; accounts.signOut() }) { Text(stringResource(R.string.brink_ui_sign_out_48f0d3)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { signOut = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         if (deleting) BrinkAccountDeletionDialog(google?.email, appleState.signedIn, account.busy || applePending,
             onDismiss = { deleting = false }) { deleteGoogle, deleteApple ->
             deleting = false
@@ -334,8 +334,8 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
         }
         if (editing) BrinkAlertDialog(onDismissRequest = { editing = false }, title = { Text(stringResource(R.string.brink_ui_your_name_2c6b2e)) },
             text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }, shape = brinkInputShape()) },
-            confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
-            dismissButton = { TextButton(onClick = { editing = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { editing = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

@@ -141,7 +141,7 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
                         if (result?.isFailure == true) {
                             Column(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.space400), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(stringResource(R.string.brink_stats_load_failed))
-                                TextButton(onClick = { refresh++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                                TextButton(shapes = ButtonDefaults.shapes(), onClick = { refresh++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                             }
                         } else BrinkStatsSkeleton()
                     }
@@ -208,11 +208,11 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
         title = { Text(stringResource(R.string.brink_ui_reset_listening_stats_a6dc4f)) },
         text = { Text(stringResource(R.string.brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de)) },
         confirmButton = {
-            TextButton(enabled = enabled, onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) {
+            TextButton(shapes = ButtonDefaults.shapes(), enabled = enabled, onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) {
                 Text(stringResource(R.string.brink_ui_reset_daee76))
             }
         },
-        dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmReset = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable

@@ -174,26 +174,24 @@ private fun BrinkCrisisReach(line: BrinkCrisisLine) {
     val context = LocalContext.current
     val callLabel = stringResource(R.string.brink_p15_crisis_call_number, line.number)
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-            Button(onClick = { BrinkCrisisSupport.open(context, line.callUri, dial = true) },
-                modifier = Modifier.weight(1f).semantics { contentDescription = callLabel }, shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.Default.Call, null, Modifier.size(18.dp)); Spacer(Modifier.width(BrinkSpacing.space100))
+        val sms = line.textUri
+        val message = sms ?: line.whatsAppUri
+        BrinkConnectedRow(if (message == null) 1 else 2) { index, segment ->
+            if (index == 0 || message == null) Button(onClick = { BrinkCrisisSupport.open(context, line.callUri, dial = true) },
+                modifier = segment.modifier.semantics { contentDescription = callLabel },
+                shapes = segment.buttonShapes, interactionSource = segment.source) {
+                Icon(Icons.Default.Call, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(BrinkSpacing.space100))
                 Text(stringResource(R.string.brink_p15_crisis_call))
-            }
-            line.textUri?.let { uri ->
-                val label = stringResource(R.string.brink_p15_crisis_message_number, line.number)
-                FilledTonalButton(onClick = { BrinkCrisisSupport.open(context, uri) },
-                    modifier = Modifier.weight(1f).semantics { contentDescription = label }, shapes = ButtonDefaults.shapes()) {
-                    Icon(Icons.AutoMirrored.Filled.Chat, null, Modifier.size(18.dp)); Spacer(Modifier.width(BrinkSpacing.space100))
-                    Text(stringResource(R.string.brink_p15_crisis_message))
-                }
-            }
-            line.whatsAppUri?.let { uri ->
-                val label = stringResource(R.string.brink_p15_crisis_whatsapp_number, line.number)
-                FilledTonalButton(onClick = { BrinkCrisisSupport.open(context, uri) },
-                    modifier = Modifier.weight(1f).semantics { contentDescription = label }, shapes = ButtonDefaults.shapes()) {
-                    Icon(Icons.AutoMirrored.Filled.Chat, null, Modifier.size(18.dp)); Spacer(Modifier.width(BrinkSpacing.space100))
-                    Text(stringResource(R.string.brink_p15_crisis_whatsapp))
+            } else {
+                val label = stringResource(if (sms != null) R.string.brink_p15_crisis_message_number
+                    else R.string.brink_p15_crisis_whatsapp_number, line.number)
+                FilledTonalButton(onClick = { BrinkCrisisSupport.open(context, message) },
+                    modifier = segment.modifier.semantics { contentDescription = label },
+                    shapes = segment.buttonShapes, interactionSource = segment.source) {
+                    Icon(Icons.AutoMirrored.Filled.Chat, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(BrinkSpacing.space100))
+                    Text(stringResource(if (sms != null) R.string.brink_p15_crisis_message else R.string.brink_p15_crisis_whatsapp))
                 }
             }
         }

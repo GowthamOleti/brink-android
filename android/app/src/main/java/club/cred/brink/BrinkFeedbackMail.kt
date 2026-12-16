@@ -1,4 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
+
+import androidx.compose.material3.ButtonDefaults
 
 import androidx.core.net.toUri
 
@@ -166,12 +170,12 @@ internal fun BrinkShakeToSendFeedback(onSend: () -> Unit) {
         title = { Text(stringResource(R.string.brink_feedback_shake_title)) },
         text = { Text(stringResource(R.string.brink_feedback_shake_body)) },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                 asking = false
                 feedback(BrinkHaptic.Press)
                 onSend()
             }) { Text(stringResource(R.string.brink_feedback_send)) }
         },
-        dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.brink_ui_not_now_a0e63d)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { asking = false }) { Text(stringResource(R.string.brink_ui_not_now_a0e63d)) } },
     )
 }

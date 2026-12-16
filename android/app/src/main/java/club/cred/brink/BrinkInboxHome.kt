@@ -488,11 +488,11 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         if (eligible.isEmpty()) LaunchedEffect(ids) { archiveRequest = null }
         else BrinkAlertDialog(onDismissRequest = { archiveRequest = null },
             title = { Text(stringResource(R.string.brink_label_archive_episodes, eligible.size)) },
-            confirmButton = { TextButton(onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                 archiveRequest = null
                 model.archiveFromInbox(eligible, protectStarted = true)
             }) { Text(stringResource(R.string.brink_ui_archive_66f480)) } },
-            dismissButton = { TextButton(onClick = { archiveRequest = null }) { Text(stringResource(R.string.brink_onboarding_cancel)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { archiveRequest = null }) { Text(stringResource(R.string.brink_onboarding_cancel)) } })
     }
     val pullState = rememberPullToRefreshState()
     val feedback = LocalBrinkFeedback.current
@@ -702,7 +702,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     episodeItems(group.episodes.size)
                 }
                 if (visibleCount < rowCount) item(key = "inbox-more", contentType = "inbox-more") {
-                    TextButton(onClick = { haptic(false); visibleCount = BrinkEpisodePaging.next(visibleCount, rowCount) }, modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { haptic(false); visibleCount = BrinkEpisodePaging.next(visibleCount, rowCount) }, modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
                         Text(stringResource(R.string.brink_label_load_more_releases_of, visibleCount, rowCount))
                     }
                 } else if (!smallLibrary) item(key = "inbox-end", contentType = "inbox-end") {

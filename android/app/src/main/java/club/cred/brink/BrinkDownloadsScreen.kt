@@ -277,7 +277,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
             if (visibleCount < entries.size) item {
-                TextButton(onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_label_load_more))
                 }
@@ -330,7 +330,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { choosingFilter = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { choosingFilter = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
     )
     if (managing) BrinkBottomSheet(stringResource(R.string.brink_ui_manage_downloads_db077d), { managing = false }, headerIcon = BrinkSymbols.Download) {
         BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
@@ -389,10 +389,10 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 })
                 Text("$summary $detail")
             },
-            confirmButton = { TextButton(enabled = count > 0 && readable && !state.bulkWorking, onClick = {
+            confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), enabled = count > 0 && readable && !state.bulkWorking, onClick = {
                 feedback(BrinkHaptic.Confirm); management = null; model.manageDownloads(action, keepLiked = keepsLiked)
             }) { Text(brinkDownloadManagementLabel(action)) } },
-            dismissButton = { TextButton(onClick = { management = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { management = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

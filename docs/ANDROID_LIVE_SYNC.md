@@ -16,7 +16,11 @@ Save playback and library edits to local storage first. Linked library sends bou
 
 ## Devices and remote control
 
-Open Devices from the player’s More menu or Profile on phone, the Devices shelf on TV Home, Library on a compatible car host, or Devices on the watch. Android Auto uses its phone’s player. Automotive runs a separate player. The car exposes commands through Media3 item actions for hosts that support them. Device discovery requires an active signed-in session and a running player service. An offline device cannot be woken or controlled.
+Open Devices from the player’s More menu or Profile on phone, the Devices shelf on TV Home, Library on a compatible car host, or Devices on the watch. Android Auto uses its phone’s player. Automotive runs a separate player. The car exposes commands through Media3 item actions for hosts that support them. A signed-in device with Firebase configured can appear in Standby after the last screen or player closes. Android Auto shares the phone registration. A device must have network access to receive the request.
+
+**Wake device** opens a short remote-control window without starting playback. **Wake and play on** continues the transfer when the target reconnects. The signed-in destination checks a one-use request ID, its installation proof, current account and expiry. The high-priority push carries no playback command or media data. It starts a visible, bounded foreground service that binds Media3 and opens the authenticated channel. When Android downgrades delivery or refuses that foreground start, tapping the notification can connect while the request is still fresh if notifications are allowed. The temporary service exits after playback takes over or within 32 seconds.
+
+Push cannot power on hardware or reliably reach a force-stopped, offline, unsupported or restricted device. No background socket, polling task or durable offline playback command is scheduled. If the target does not confirm readiness, playback continues at the source.
 
 The live socket negotiates the remote protocol before sending any playback state. The roster contains temporary IDs, platform and model names, and playback state for public episodes. A destination resolves an existing resume digest against its own library. It never starts a media URL supplied by a remote command. Private episodes and phone-only copies do not advertise a title or transferable key. The older direct phone/watch download controls remain independent.
 

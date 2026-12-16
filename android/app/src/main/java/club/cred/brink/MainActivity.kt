@@ -1,4 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
+
+import androidx.compose.material3.ButtonDefaults
 
 import android.app.PictureInPictureParams
 import android.content.Intent
@@ -96,10 +100,10 @@ class MainActivity : ComponentActivity() {
                         ) {
                             androidx.compose.material3.Text(getString(R.string.brink_closed_beta_ended), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
                             androidx.compose.material3.Text(getString(R.string.brink_closed_beta_update))
-                            androidx.compose.material3.Button(onClick = { openBrinkLink(this@MainActivity, "https://play.google.com/store/apps/details?id=com.brinkpod.app") }) {
+                            androidx.compose.material3.Button(shapes = ButtonDefaults.shapes(), onClick = { openBrinkLink(this@MainActivity, "https://play.google.com/store/apps/details?id=com.brinkpod.app") }) {
                                 androidx.compose.material3.Text(getString(R.string.brink_closed_beta_open_play))
                             }
-                            androidx.compose.material3.TextButton(onClick = { export.launch("Brink Library.json") }) {
+                            androidx.compose.material3.TextButton(shapes = ButtonDefaults.shapes(), onClick = { export.launch("Brink Library.json") }) {
                                 androidx.compose.material3.Text(getString(R.string.brink_closed_beta_export))
                             }
                         }
