@@ -7,6 +7,11 @@
 - The user will perform simulator and UI testing manually. Leave those checks to the user unless they explicitly ask for them in a later request.
 - Keep implementation work focused; report that simulator/UI verification was not run when summarizing relevant changes.
 
+## Android checkout and installs
+
+- Keep Android changes together in the main checkout unless the user asks for another worktree.
+- Build locally with `:app:assembleDev`. Only install when requested. Run `android/install-dev.py` with `ANDROID_SERIAL` set to the target phone so concurrent sessions skip overlapping installs.
+
 ## Android performance baseline
 
 - Treat entry-level, low-memory Android phones as a release requirement. Do not assume Pixel-class hardware.

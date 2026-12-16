@@ -186,6 +186,14 @@ The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/A
 
 For everyday use on a phone, install the `dev` build rather than `debug`. A debuggable app can't be compiled ahead of time, so a debug install runs from the APK: about 1 s to cold start and 12–35% janky Inbox frames on a Pixel 7. `dev` uses the same code and signing but isn't debuggable. It cold starts in about 0.2 s, and Inbox scrolling is under 1% janky once compiled, about 2% before. It installs over debug and keeps the library. Use `debug` only for the debugger, Layout Inspector or `run-as`.
 
+From this directory, use one command for phone updates on macOS or Linux. Set `ANDROID_SERIAL` to the phone shown by `adb devices`. The script skips overlapping requests, installs in place and compiles the profile. For a local APK without a phone update, run `./gradlew :app:assembleDev`.
+
+```sh
+ANDROID_SERIAL="YOUR_PHONE_SERIAL" ./install-dev.py
+```
+
+The script runs these steps with the selected device.
+
 ```sh
 ./gradlew :app:installDev
 adb shell am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE -n club.cred.brink/androidx.profileinstaller.ProfileInstallReceiver
