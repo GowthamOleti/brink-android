@@ -42,6 +42,12 @@ class BrinkFeedValidatorsTest {
     }
     @After fun finish() { BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db") }
 
+    @Test fun normalizingAFeedPreservesEncodedPathAndQueryDelimiters() {
+        val repository = BrinkRepository(context)
+        assertEquals("https://example.org/folder%2Fpart?token=one%26two%3Dthree",
+            repository.normalizedFeedUrl("http://example.org:80/folder%2Fpart?token=one%26two%3Dthree#fragment"))
+    }
+
     @Test fun apacheCompressedTagIsSentWithItsUncompressedTag() {
         assertEquals("\"18fb6-65f9d6fdec62e-gzip\", \"18fb6-65f9d6fdec62e\"", BrinkFeedValidators.ifNoneMatch("\"18fb6-65f9d6fdec62e-gzip\""))
         assertEquals("W/\"abc-gzip\", W/\"abc\"", BrinkFeedValidators.ifNoneMatch("W/\"abc-gzip\""))

@@ -107,6 +107,17 @@ class BrinkPublisherVideoTest {
         }
     }
 
+    @Test fun audioOnlySwitchSurvivesAnAlternateFailingBeforeItReportsTracks() {
+        val episode = BrinkFeedParser.parse(rss("""
+            <p:alternateEnclosure type="application/x-mpegURL"><p:source uri="$video"/></p:alternateEnclosure>
+        """), show).episodes.single()
+        assertTrue(BrinkPublisherVideo.canSwitchAudioOnly(episode, Tracks.EMPTY, playingAlternate = true, audioOnly = false))
+        assertTrue(BrinkPublisherVideo.canSwitchAudioOnly(episode, Tracks.EMPTY, playingAlternate = false, audioOnly = true))
+        assertFalse(BrinkPublisherVideo.canSwitchAudioOnly(episode, Tracks.EMPTY, playingAlternate = false, audioOnly = false))
+        assertFalse(BrinkPublisherVideo.canSwitchAudioOnly(episode.copy(publisherHlsUrl = null), Tracks.EMPTY,
+            playingAlternate = false, audioOnly = true))
+    }
+
     @Test fun audioOnlySwitchRequiresBothSupportedTracksEvenWhenVideoIsUnselected() {
         fun group(id: String, mime: String, selected: Boolean, support: Int = C.FORMAT_HANDLED) = Tracks.Group(
             TrackGroup(id, Format.Builder().setSampleMimeType(mime).build()),

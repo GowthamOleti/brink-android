@@ -557,23 +557,10 @@ object BrinkFeedParser {
                 language = BrinkFeedMetadata.language(values["language"].orEmpty()).ifEmpty { original.language })
         }
     }
-    internal fun opmlFeedUrl(value: String): String? = value.trim().takeIf {
-        it.startsWith("https://", ignoreCase = true) || it.startsWith("http://", ignoreCase = true)
+    internal fun opmlFeedUrl(value: String): String? = value.trim().takeIf { url ->
+        BrinkFeedIdentity.key(url) != null && java.net.URI(url).userInfo == null
     }
 
     fun parseOpml(xml: String): List<String> = parseOpml(StringReader(xml))
-    fun parseOpml(reader: Reader): List<String> {
-        val urls = linkedSetOf<String>()
-        var depth = 0
-        read(reader, object : DefaultHandler() {
-            override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
-                depth++
-                val tag = name(localName, qName)
-                if (depth == 1) brinkRequire(tag == "opml", R.string.brink_ui2_opml_invalid_file)
-                if (tag == "outline") opmlFeedUrl(attributes.attr("xmlUrl"))?.let(urls::add)
-            }
-            override fun endElement(uri: String?, localName: String?, qName: String?) { depth-- }
-        })
-        return urls.toList()
-    }
+    fun parseOpml(reader: Reader): List<String> = BrinkImportFiles.readOpml(reader).urls
 }

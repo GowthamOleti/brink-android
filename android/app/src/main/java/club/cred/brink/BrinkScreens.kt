@@ -503,7 +503,15 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item(key = "search-episodes-title", contentType = "heading") { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
         if (activeFilter != SearchResultsFilter.Shows) items(episodes, key = { "episode:" + it.id }, contentType = { "episode-row" }) { episode ->
             Column(Modifier.brinkAnimateItem(this)) {
-                EpisodeRow(episode, state, { playResult(episode) }, { openShow(episode.showId) }, { model.enqueue(episode) }, { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) }, model = model)
+                EpisodeRow(episode, state, { playResult(episode) }, { openShow(episode.showId) },
+                    { model.enqueue(episode) }, { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) },
+                    model = model, openDetails = openEpisode?.let { open ->
+                        {
+                            model.recordSearch(query)
+                            focus.clearFocus()
+                            leaveSearch { open(episode.id) }
+                        }
+                    })
                 BrinkSearchNotesExcerpt(episode.title, episode.description, highlight)
             }
         }

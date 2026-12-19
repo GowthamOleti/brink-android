@@ -38,7 +38,8 @@ data class RestorePreview(val shows: Int, val episodes: Int, val bookmarks: Int,
     val createdAt: Long, val recovery: Boolean = false, val fromIphone: Boolean = false, val followed: Int = -1)
 
 data class BrinkSubscriptionImportProgress(val total: Int = 0, val processed: Int = 0, val added: Int = 0,
-    val alreadyFollowed: Int = 0, val failed: Int = 0, val running: Boolean = false)
+    val alreadyFollowed: Int = 0, val failed: Int = 0, val running: Boolean = false,
+    val duplicates: Int = 0, val invalid: Int = 0)
 
 /** Durable app state; publisher and directory responses enrich the same catalog as saved items. */
 data class BrinkState(
@@ -1341,7 +1342,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val video = if (!effective.videoAsAudio && localPlayback)
             BrinkPublisherVideo.surfaceSize(tracks, player.videoSize) else VideoSize.UNKNOWN
         val canSwitchVideoToAudio = localPlayback && currentId != null &&
-            BrinkPublisherVideo.supportsAudioOnlySwitch(tracks)
+            BrinkPublisherVideo.canSwitchAudioOnly(current, tracks,
+                player.currentMediaItem?.mediaMetadata?.extras?.getBoolean(BrinkPublisherVideo.ITEM_ALTERNATE) == true,
+                effective.videoAsAudio)
         updatePlaybackPosition()
         mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying, playbackRequested = BrinkPlaybackActionPolicy.shouldPause(player.isPlaying, player.playWhenReady, player.playerError != null, player.playbackState == Player.STATE_ENDED),
             buffering = player.playbackState == Player.STATE_BUFFERING, videoWidth = video.width, videoHeight = video.height,
@@ -4559,9 +4562,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         prepared = null // ownership moved to the confirmation preview
                     } finally { withContext(Dispatchers.IO + NonCancellable) { prepared?.close() } }
                 } else {
-                    val urls = withContext(Dispatchers.IO) { BrinkImportFiles.opml(incoming) }
-                    brinkRequire(urls.isNotEmpty(), R.string.brink_ui2_opml_no_feeds)
-                    followFeeds(urls)
+                    val feeds = withContext(Dispatchers.IO) { BrinkImportFiles.readOpml(incoming, checkActive = { coroutine.ensureActive() }) }
+                    brinkRequire(feeds.urls.isNotEmpty() || feeds.skipped.total > 0, R.string.brink_ui2_opml_no_feeds)
+                    followFeeds(feeds.urls, feeds.skipped)
                 }
             } finally { withContext(Dispatchers.IO + NonCancellable) { incomingFile?.delete() } }
         }
@@ -4574,19 +4577,19 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     internal fun readOnboardingOpml(uri: Uri) = startOnboardingImport(BrinkOnboardingImport.Reading) {
         val context = getApplication<Application>()
         val titles = mutableMapOf<String, String>()
-        val urls = withContext(Dispatchers.IO) {
+        val feeds = withContext(Dispatchers.IO) {
             val coroutine = currentCoroutineContext()
             val file = context.contentResolver.openInputStream(uri)?.use { input ->
                 BrinkImportFiles.copy(context, input) { coroutine.ensureActive() }
             } ?: brinkFail(R.string.brink_ui2_file_unopened)
             try {
-                BrinkImportFiles.opml(file, checkActive = { coroutine.ensureActive() }) { url, title ->
+                BrinkImportFiles.readOpml(file, checkActive = { coroutine.ensureActive() }) { url, title ->
                     if (title.isNotEmpty()) titles[url] = title
                 }
             } finally { file.delete() }
         }
-        brinkRequire(urls.isNotEmpty(), R.string.brink_ui2_opml_no_feeds)
-        BrinkOnboardingImport.Review(urls, titles)
+        brinkRequire(feeds.urls.isNotEmpty() || feeds.skipped.total > 0, R.string.brink_ui2_opml_no_feeds)
+        BrinkOnboardingImport.Review(feeds.urls, titles, feeds.skipped)
     }
 
     internal fun readOnboardingScreenshots(images: List<Uri>, language: BrinkOnboardingLanguage) = startOnboardingImport(BrinkOnboardingImport.ReadingScreenshots) {
@@ -4604,12 +4607,15 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         BrinkOnboardingImport.ReviewScreenshots(result)
     }
 
-    internal fun saveOnboardingFollows(urls: List<String>, kind: BrinkOnboardingImportKind) =
+    internal fun saveOnboardingFollows(urls: List<String>, kind: BrinkOnboardingImportKind) {
+        val skipped = (mutableOnboardingImport.value as? BrinkOnboardingImport.Review)?.skipped
+            ?.takeIf { kind == BrinkOnboardingImportKind.Opml } ?: BrinkOpmlSkips()
         startOnboardingImport(BrinkOnboardingImport.Applying(kind)) {
             val current = mutableState.value
             brinkCheck(current.loaded && !current.restoring && !current.loadFailed, R.string.brink_ui2_library_not_ready)
-            BrinkOnboardingImport.Done(kind, followFeeds(urls))
+            BrinkOnboardingImport.Done(kind, followFeeds(urls, skipped))
         }
+    }
 
     private fun startOnboardingImport(stage: BrinkOnboardingImport, action: suspend () -> BrinkOnboardingImport) {
         if (onboardingImportJob?.isCompleted == false) return
@@ -4666,13 +4672,15 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun cancelSubscriptionImport() { subscriptionImportJob?.cancel() }
-    private suspend fun followFeeds(urls: List<String>): BrinkSubscriptionImportProgress {
-        require(urls.isNotEmpty() && urls.size <= 10_000)
+    private suspend fun followFeeds(urls: List<String>, skipped: BrinkOpmlSkips = BrinkOpmlSkips()): BrinkSubscriptionImportProgress {
+        val total = urls.size + skipped.total
+        require(total in 1..10_000)
         val task = currentCoroutineContext()[Job]
         brinkCheck(subscriptionImportJob?.isActive != true, R.string.brink_ui2_import_running)
         subscriptionImportJob = task
         val epoch = BrinkStorage.restoreEpoch()
-        var progress = BrinkSubscriptionImportProgress(total = urls.size, running = true)
+        var progress = BrinkSubscriptionImportProgress(total = total, processed = skipped.total, running = true,
+            duplicates = skipped.duplicates, invalid = skipped.invalid)
         mutableState.update { it.copy(subscriptionImport = progress) }
         try {
             // URL → ID only. Do not scan/normalize every saved show on the main thread per feed. Keyed by feed
@@ -4685,15 +4693,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             // feed at a time, each follow rewriting the whole follow list, a 500-show file took over 20 minutes.
             // A batch commits before more than ~2 s of fetched shows can be lost to process death, and
             // reimporting skips feeds already followed.
-            val pending = ArrayList<String>()
+            val pending = LinkedHashSet<String>()
             var savedAt = android.os.SystemClock.elapsedRealtime()
             suspend fun savePending() {
                 if (pending.isEmpty()) return
                 val ids = pending.toList(); pending.clear()
                 withContext(NonCancellable) {
                     readBackgroundCatalogUpdates()
-                    check(followMany(ids).awaitDurably() != null)
-                    progress = progress.copy(added = progress.added + ids.size)
+                    val newFollows = ids.filterNot(mutableState.value.followed::contains)
+                    if (newFollows.isNotEmpty()) check(followMany(newFollows).awaitDurably() != null)
+                    progress = progress.copy(added = progress.added + newFollows.size,
+                        alreadyFollowed = progress.alreadyFollowed + ids.size - newFollows.size)
                     mutableState.update { it.copy(subscriptionImport = progress) }
                 }
                 savedAt = android.os.SystemClock.elapsedRealtime()
@@ -4706,8 +4716,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         val feed = repository.normalizedFeedUrl(url)
                         val oldId = BrinkFeedIdentity.key(feed)?.let(knownByFeed::get)
                         when {
+                            !claimed.add(BrinkFeedIdentity.key(feed) ?: feed) -> BrinkFeedImport.Duplicate
                             oldId != null && oldId in mutableState.value.followed -> BrinkFeedImport.AlreadyFollowed
-                            !claimed.add(BrinkFeedIdentity.key(feed) ?: feed) -> BrinkFeedImport.AlreadyFollowed // The file lists this feed twice.
                             else -> BrinkFeedImport.Fetched((oldId?.let { id -> mutableState.value.shows.firstOrNull { it.id == id } }
                                 ?: repository.addFeed(feed, refreshExisting = false)).id)
                         }
@@ -4718,7 +4728,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     progress = when (result) {
                         BrinkFeedImport.AlreadyFollowed -> progress.copy(processed = progress.processed + 1, alreadyFollowed = progress.alreadyFollowed + 1)
                         BrinkFeedImport.Unavailable -> progress.copy(processed = progress.processed + 1, failed = progress.failed + 1)
-                        is BrinkFeedImport.Fetched -> { pending += result.showId; progress.copy(processed = progress.processed + 1) }
+                        BrinkFeedImport.Duplicate -> progress.copy(processed = progress.processed + 1, duplicates = progress.duplicates + 1)
+                        is BrinkFeedImport.Fetched -> if (pending.add(result.showId)) progress.copy(processed = progress.processed + 1)
+                            else progress.copy(processed = progress.processed + 1, duplicates = progress.duplicates + 1)
                     }
                     mutableState.update { it.copy(subscriptionImport = progress) }
                     if (pending.size >= 16 || android.os.SystemClock.elapsedRealtime() - savedAt >= 2_000) savePending()
@@ -4728,17 +4740,19 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) savePending()
             }
             message(BrinkNotice.plural(R.plurals.brink_msg_followed_podcasts_f6c5a5, progress.added) + BrinkNotice.plural(R.plurals.brink_msg_already_followed_96bea3, progress.alreadyFollowed) +
-                BrinkNotice.plural(R.plurals.brink_msg_unavailable_4680f3, progress.failed).takeIf { progress.failed > 0 })
+                BrinkNotice.plural(R.plurals.brink_msg_unavailable_4680f3, progress.failed).takeIf { progress.failed > 0 } +
+                BrinkNotice.text(R.string.brink_opml_duplicates_skipped, progress.duplicates).takeIf { progress.duplicates > 0 } +
+                BrinkNotice.text(R.string.brink_opml_invalid_skipped, progress.invalid).takeIf { progress.invalid > 0 })
         } finally {
             if (subscriptionImportJob === task) subscriptionImportJob = null
             if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(subscriptionImport = progress.copy(running = false)) }
         }
         return progress.copy(running = false)
     }
-    internal fun importSubscriptionList(urls: List<String>) {
+    internal fun importSubscriptionList(urls: List<String>, skipped: BrinkOpmlSkips = BrinkOpmlSkips()) {
         if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
         require(urls.size in 1..10_000 && urls.distinct().size == urls.size)
-        work { followFeeds(urls) }
+        work { followFeeds(urls, skipped) }
     }
     /**
      * Follow All from a "Share shows" link: the batch import path, then optionally a new folder of the link's shows
@@ -4759,9 +4773,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun importOpmlUrl(url: String) { work {
-        val urls = repository.opmlFeeds(url)
-        brinkRequire(urls.isNotEmpty(), R.string.brink_ui2_link_no_feeds)
-        followFeeds(urls)
+        val feeds = repository.opmlFeeds(url)
+        brinkRequire(feeds.urls.isNotEmpty() || feeds.skipped.total > 0, R.string.brink_ui2_link_no_feeds)
+        followFeeds(feeds.urls, feeds.skipped)
     } }
     /** Replace the imported-files show; removes it when the last file goes. Same lock and save path as mergeShows. */
     private suspend fun replaceLocalFiles(onCommitted: () -> Unit = {}, transform: (List<Episode>) -> List<Episode>) {

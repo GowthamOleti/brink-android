@@ -78,4 +78,6 @@
         <item quantity="one">Import %d podcast</item>
         <item quantity="other">Import %d podcasts</item>
     </plurals>
+    <string name="brink_opml_duplicates_skipped">Duplicate feeds skipped: %1$d</string>
+    <string name="brink_opml_invalid_skipped">Invalid or unsupported feeds skipped: %1$d</string>
 </resources>

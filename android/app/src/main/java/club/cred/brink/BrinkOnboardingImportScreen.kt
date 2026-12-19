@@ -295,6 +295,7 @@ private fun OnboardingOpmlReview(stage: BrinkOnboardingImport.Review, ready: Boo
             item {
                 OnboardingHeading(stringResource(R.string.brink_onboarding_review),
                     pluralStringResource(R.plurals.brink_onboarding_review_count, stage.urls.size, stage.urls.size))
+                BrinkOpmlSkippedSummary(stage.skipped.duplicates, stage.skipped.invalid)
             }
             itemsIndexed(stage.urls, key = { index, _ -> index }) { index, url ->
                 val title = stage.titles[url]

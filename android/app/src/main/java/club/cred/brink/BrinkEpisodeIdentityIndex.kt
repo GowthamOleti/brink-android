@@ -131,25 +131,16 @@ internal class BrinkEpisodeIdentityIndex private constructor(
                 if (directory != null && workspaceName.matches(directory.name)) directory.deleteRecursively()
             } finally { directory?.let { activeDirectories.remove(it.absolutePath) } }
         }
-        fun buildSaved(context: Context, showId: String, includeRecent: Boolean = true,
-            checkActive: () -> Unit = {}): BrinkEpisodeIdentityIndex {
+        fun buildSaved(context: Context, showId: String, checkActive: () -> Unit,
+            checkSource: () -> Unit): BrinkEpisodeIdentityIndex {
             check(Looper.myLooper() != Looper.getMainLooper()) { "Episode identity indexing must run off main" }
             val app = context.applicationContext
-            val epoch = BrinkStorage.restoreEpoch()
-            val revision = BrinkStorage.playbackRevision().library
-            fun current() {
-                checkActive()
-                check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && revision == BrinkStorage.playbackRevision().library) {
-                    "The saved library changed during podcast refresh"
-                }
-            }
-            current()
-            val header = BrinkCatalogStore.header(app, showId)
-            val recent = if (includeRecent) BrinkCatalogStore.showPreviewPage(app, showId, 0, 128).episodes else emptyList()
-            current()
-            val original = BrinkCatalogCodec.show(header, recent)
-            val pages = BrinkCatalogStore.browseKeys(app, showId, ::current).map { Identity(it.id, it.audio, it.guid) }.chunked(128)
-            return buildIdentities(app.cacheDir, original, pages, checkActive, ::current, DISK_BYTES, METADATA_CHARS)
+            checkSource()
+            val original = BrinkCatalogCodec.show(BrinkCatalogStore.header(app, showId), emptyList())
+            // The refresh owns its show's version guard. A concurrent refresh of a different show
+            // must not invalidate these identities while a restored library refills.
+            val pages = BrinkCatalogStore.browseKeys(app, showId, checkSource).map { Identity(it.id, it.audio, it.guid) }.chunked(128)
+            return buildIdentities(app.cacheDir, original, pages, checkActive, checkSource, DISK_BYTES, METADATA_CHARS)
         }
         internal fun build(directory: File, original: Show, pages: Sequence<List<Episode>>, checkActive: () -> Unit = {},
             checkSource: () -> Unit = {}, maxDiskBytes: Long = DISK_BYTES, maxMetadataChars: Int = METADATA_CHARS): BrinkEpisodeIdentityIndex =

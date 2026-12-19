@@ -126,6 +126,7 @@ internal fun BrinkPodcastImportSection(state: BrinkState, model: BrinkViewModel,
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Text(stringResource(R.string.brink_onboarding_import_progress, progress.processed, progress.total) + " · " +
                 stringResource(R.string.brink_onboarding_import_summary, progress.added, progress.alreadyFollowed, progress.failed))
+            BrinkOpmlSkippedSummary(progress.duplicates, progress.invalid)
             if (progress.running) {
                 BrinkLinearProgress(Modifier.fillMaxWidth()) { if (progress.total > 0) progress.processed.toFloat() / progress.total else 0f }
                 TextButton(onClick = model::cancelSubscriptionImport, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_label_stop_import)) }

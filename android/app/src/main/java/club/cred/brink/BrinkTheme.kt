@@ -173,9 +173,14 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val feedback: (BrinkHaptic) -> Unit = remember(view) { { event -> if (hapticsEnabled) view.brinkFeedback(event) } }
     val confirmFeedback: (Boolean) -> Unit = remember(feedback) { { confirm -> feedback(if (confirm) BrinkHaptic.Confirm else BrinkHaptic.Press) } }
     val systemWeight = if (android.os.Build.VERSION.SDK_INT >= 31) LocalConfiguration.current.fontWeightAdjustment else 0
-    val typography = if (brinkNeedsBoldTypography(experience.boldText, systemWeight)) BrinkBoldTypography else BrinkAppTypography
+    val systemBold = brinkSystemBold(systemWeight)
+    val typography = when {
+        systemBold -> BrinkSystemBoldTypography
+        brinkNeedsBoldTypography(experience.boldText, systemWeight) -> BrinkBoldTypography
+        else -> BrinkAppTypography
+    }
     CompositionLocalProvider(LocalBrinkAssistiveNavigation provides rememberAssistiveNavigation(),
-        LocalBrinkExperience provides experienceState,
+        LocalBrinkExperience provides experienceState, LocalBrinkSystemBold provides systemBold,
         LocalBrinkSystemMotionOff provides systemMotionOff, LocalHapticFeedback provides materialFeedback, LocalBrinkFeedback provides feedback,
         LocalBrinkReleaseTime provides rememberReleaseTimeFormatter(java.time.ZoneId.systemDefault()),
         LocalBrinkDarkTheme provides dark, LocalBrinkEpisodeArtwork provides artwork, LocalBrinkArtworkGeneration provides state.artworkGeneration,
@@ -219,6 +224,7 @@ private fun lerpMonochromeColors(light: ColorScheme, dark: ColorScheme, fraction
 )
 
 private val BrinkBoldTypography by lazy { brinkTypography(bold = true) }
+private val BrinkSystemBoldTypography by lazy { brinkTypography(systemBold = true) }
 private val BrinkAppTypography = brinkTypography()
 internal val BrinkAppShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
