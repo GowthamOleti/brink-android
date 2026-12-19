@@ -1,0 +1,16 @@
+GPL-3.0-only adaptations for Brink, 17 December 2026. See GPL-3.0.txt.
+
+AA-AuralListen Podcatcher, Rainer Wingel and contributors
+https://github.com/RainerWingel/AA-AuralListen-Podcatcher/tree/172a313f0e3ed63af358d29b92a935952a69190f
+lib/data/hot_sources.dart and lib/data/feed/rss_parser.dart
+Translated the completion-window rules and topic parser to Kotlin for Brink's bounded previews.
+
+Podcini.A, Xilin Jia and contributors
+https://github.com/XilinJia/Podcini.A/tree/3d016d61edea2e12565393e46b7f4520343bd372
+app/src/main/kotlin/ac/mdiq/podcini/automation/TimerHandler.kt and storage/model/Episode.kt
+Adapted exact alarm scheduling and repeat-time arithmetic to Brink playback and bookmark reviews.
+
+ListenTogether contributors
+https://gitlab.com/listentogether/app/-/tree/78a126ff878e2d94f57acb130c49ea63b3158dc6
+src/listening/state.ts and src/player/audio_element_player.ts
+Adapted the playback state and time projection to a single episode, with speed and clock correction.

@@ -27,6 +27,10 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
     var sources by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
     val files = remember(sources) { listOf(
         "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
+        "GlassCast notices" to "licenses/glasscast/NOTICE.txt",
+        "Podcast tools notices" to "licenses/podcast-tools/NOTICE.txt",
+        "Podcast tools (GPL 3.0)" to "licenses/podcast-tools/GPL-3.0.txt",
+        "GlassCast (GPL 3.0)" to "licenses/glasscast/GPL-3.0.txt",
         "Google Sans Flex" to "licenses/google-sans/OFL.txt",
         "Material Symbols (Apache 2.0)" to "licenses/material-symbols/LICENSE.txt",
         "Haze (Apache 2.0)" to "licenses/haze/LICENSE.txt",
