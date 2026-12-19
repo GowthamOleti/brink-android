@@ -1,0 +1,9 @@
+<resources>
+    <string name="brink_audio_output">Audio output</string>
+    <string name="brink_output_switcher">Choose audio output</string>
+    <string name="brink_output_switcher_unavailable">Open the output switcher from Android’s media controls.</string>
+    <string name="brink_output_suggestions">Suggest frequent devices</string>
+    <string name="brink_output_suggestions_detail">Allow Nearby devices to suggest headphones and speakers in Android’s output switcher. Listening counts stay on this device. Turning this off clears them.</string>
+    <string name="brink_output_permission">Allow Nearby devices</string>
+    <string name="brink_output_permission_detail">Suggestions are paused. Enable Nearby devices in app permissions to resume.</string>
+</resources>

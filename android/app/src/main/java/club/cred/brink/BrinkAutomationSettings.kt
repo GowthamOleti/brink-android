@@ -25,6 +25,9 @@ internal fun BrinkReleaseAlertSettingsSection(state: BrinkState, model: BrinkVie
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) model.updatePlaybackSettings { it.copy(releaseDigest = true) } else blocked = true
     }
+    val livePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) model.updatePlaybackSettings { it.copy(liveAlerts = true) } else blocked = true
+    }
     fun openAppNotifications() {
         runCatching { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
             .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -34,6 +37,16 @@ internal fun BrinkReleaseAlertSettingsSection(state: BrinkState, model: BrinkVie
             settings.releaseAlerts, enabled,
             leading = { BrinkSettingsGlyph(BrinkSymbols.NotificationsActive, MaterialShapes.Cookie9Sided, 1) },
         ) { value -> model.updatePlaybackSettings { it.copy(releaseAlerts = value) } }
+        BrinkSettingsSwitch(stringResource(R.string.brink_livealerts),
+            stringResource(if (settings.releaseAlerts) R.string.brink_livealerts_help else R.string.brink_livealerts_disabled),
+            settings.liveAlerts, enabled && settings.releaseAlerts,
+            leading = { BrinkSettingsGlyph(BrinkSymbols.GraphicEq, MaterialShapes.Sunny, 3) },
+        ) { value ->
+            if (value && Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                livePermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else model.updatePlaybackSettings { it.copy(liveAlerts = value) }
+        }
         BrinkSettingsSwitch(stringResource(R.string.brink_p15_au_badge), stringResource(R.string.brink_p15_au_badge_help),
             settings.releaseBadge, enabled && settings.releaseAlerts,
             leading = { BrinkSettingsGlyph(BrinkSymbols.Notifications, MaterialShapes.Clover4Leaf, 2) },

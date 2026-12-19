@@ -43,7 +43,7 @@ internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, afterCarousel: Bo
         top = if (afterCarousel) BrinkSpacing.space400 else BrinkSpacing.space100), contentPadding = PaddingValues(0.dp),
         shapes = ButtonDefaults.shapes()) {
         Text(stringResource(R.string.brink_ui_continue_listening_7d9d58), Modifier.weight(1f, fill = false),
-            style = MaterialTheme.typography.headlineSmallEmphasized, color = MaterialTheme.colorScheme.onSurface)
+            style = MaterialTheme.typography.brinkEditorialChapter, color = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.width(BrinkSpacing.space50))
         Icon(BrinkSymbols.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface)
     }
@@ -145,6 +145,31 @@ private fun BrinkContinueCard(episode: Episode, showArtwork: String, cover: andr
 }
 
 @Composable
+private fun BrinkContinuePageCard(episode: Episode, state: BrinkState, model: BrinkViewModel, open: (String) -> Unit,
+    show: (String) -> Unit, play: (Episode) -> Unit, modifier: Modifier) {
+    val feedback = LocalBrinkFeedback.current
+    var menu by remember { mutableStateOf(false) }
+    val actions = BrinkContinueCardActions(episode, open, play)
+    val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
+    val remaining = if (duration > (state.resumes[episode.id]?.positionMs ?: 0L)) BrinkQueueListeningTime.remaining(
+        BrinkQueueDuration(episode.id, episode.showId, duration), state.resumes, emptySet(),
+        state.playbackSettings.speed, state.showPreferences, state.playbackSettings.adjustRemainingTime) else null
+    BrinkFeedEpisodeCard(episode, state, BrinkArtworkSurface.Home, onOpen = actions::openDetails,
+        onShow = { show(episode.showId) }, modifier = modifier, useShowFallback = true, enabled = !state.restoring,
+        metadata = remaining?.let { stringResource(R.string.brink_queue_row_time_left, brinkDuration(it)) },
+        onContextMenu = { menu = true }) { colors ->
+        Box(contentAlignment = Alignment.BottomEnd) {
+            MaterialTheme(colorScheme = colors) {
+                BrinkEpisodeButtons(episode, state, model, actions::resumePlayback,
+                    playLabel = stringResource(R.string.brink_ui_resume_b3bd0b),
+                    onMore = { feedback(BrinkHaptic.Press); menu = true })
+            }
+            if (menu) Box { BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show) }
+        }
+    }
+}
+
+@Composable
 internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit,
     open: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
     // Seeded with the last list, so returning from an episode keeps the scroll position.
@@ -176,19 +201,7 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
                 icon = BrinkSymbols.PauseCircleOutline, centerInList = true)
         }
         if (episodes != null) items(count, key = { episodes[it].id }, contentType = { "resume" }) {
-            val episode = episodes[it]
-            var menu by remember { mutableStateOf(false) }
-            BrinkFeedEpisodeCard(episode, state, BrinkArtworkSurface.Home, onOpen = { open(episode.id) },
-                onShow = { show(episode.showId) }, modifier = Modifier.padding(horizontal = BrinkSpacing.space200), pastelArtwork = true,
-                onContextMenu = { menu = true },
-                trailing = {
-                    Box {
-                        BrinkMoreButton(stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),
-                            MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer,
-                            onClick = { menu = true })
-                        BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
-                    }
-                }, footer = { BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = stringResource(R.string.brink_ui_resume_b3bd0b), showQueue = false, height = 48.dp) })
+            BrinkContinuePageCard(episodes[it], state, model, open, show, play, Modifier.padding(horizontal = BrinkSpacing.space200))
         }
     }
     }
@@ -199,17 +212,18 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
 private fun BrinkContinueEpisodeMenu(expanded: Boolean, close: () -> Unit, episode: Episode, state: BrinkState,
     model: BrinkViewModel, open: (String) -> Unit, show: (String) -> Unit) {
     val editable = state.loaded && !state.loadFailed && !state.restoring && !state.bulkWorking
-    BrinkEpisodePopup(expanded, close = close) {
+    if (!expanded) return
+    val showArtwork = state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty()
+    val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home).ifBlank { showArtwork }
+    BrinkEpisodePopup(true, episode, url, showArtwork, close = close) {
         buildList {
             add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistPlay) { close(); model.enqueue(episode, true) })
             add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistAdd) { close(); model.enqueue(episode) })
-            add(BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200), enabled = editable, icon = BrinkSymbols.PlaylistAdd) { close(); model.requestPlaylist(episode.id) })
+            add(brinkPlaylistMenuEntry(episode.id, state, model, close))
             // iPhone Continue Listening cards also offer Like, Download and Share.
             val liked = episode.id in state.liked
             add(BrinkMenuEntry(stringResource(if (liked) R.string.brink_ui_unlike_e4fc40 else R.string.brink_ui_like_c7e02c), enabled = editable, icon = if (liked) BrinkSymbols.Favorite else BrinkSymbols.FavoriteBorder) { close(); model.like(episode.id) })
-            val saved = state.downloads.containsKey(episode.id)
-            if (saved) add(BrinkMenuEntry(stringResource(R.string.brink_ui_remove_download_147742), enabled = editable, icon = BrinkSymbols.Check) { close(); model.removeDownload(episode.id) })
-            else if (BrinkPublisherVideo.canDownload(episode)) add(BrinkMenuEntry(stringResource(R.string.brink_ui_download_d6eafe), enabled = editable && state.connected, icon = BrinkSymbols.Download) { close(); model.download(episode) })
+            brinkEpisodeDownloadMenuEntry(episode, state, model, close)?.let { add(it) }
             if (episode.link.startsWith("https://") || episode.audio.startsWith("https://"))
                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_share_29887a), icon = BrinkSymbols.Share) { close(); model.shareEpisode(episode, null) })
             add(BrinkMenuEntry(brinkUiLabel("Mark played"), enabled = editable, icon = BrinkSymbols.DoneAll) { close(); model.markCompleted(episode.id) })

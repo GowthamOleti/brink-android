@@ -288,7 +288,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     BrinkSettingsSection(brinkUiLabel("Your Library"), bottomSpacing = 0.dp, nativeSegments = true) {
                         val size = BrinkProfileSection.entries.size + 2
                         ProfileLink("Devices", BrinkSymbols.Headphones, 3, enabled = enabled,
-                            subtitle = "Control playback or switch devices", shapes = ListItemDefaults.segmentedShapes(0, size)) { devicesOpen = true }
+                            shapes = ListItemDefaults.segmentedShapes(0, size)) { devicesOpen = true }
                         ProfileLink(stringResource(R.string.brink_inbox_expected_releases), BrinkSymbols.CalendarToday, 2, enabled = enabled,
                             shape = MaterialShapes.Cookie4Sided, shapes = ListItemDefaults.segmentedShapes(1, size), onClick = onExpectedReleases)
                         BrinkProfileSection.entries.forEachIndexed { index, section ->

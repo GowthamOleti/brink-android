@@ -1,3 +1,4 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -5,8 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -50,20 +53,28 @@ internal fun brinkProgressStep(positionMs: Long, durationMs: Long, steps: Int): 
 
 /** Native determinate Material progress; seeking remains a Slider in the full player. */
 @Composable
-internal fun BrinkListeningProgress(positionMs: Long, durationMs: Long, modifier: Modifier = Modifier) {
-    BrinkListeningProgress({ positionMs }, durationMs, modifier)
+internal fun BrinkListeningProgress(positionMs: Long, durationMs: Long, modifier: Modifier = Modifier, active: Boolean = false) {
+    BrinkListeningProgress({ positionMs }, durationMs, modifier, active)
 }
 
 /** [positionMs] is read while drawing, so a ticking position redraws without recomposing. */
 @Composable
-internal fun BrinkListeningProgress(positionMs: () -> Long, durationMs: Long, modifier: Modifier = Modifier) {
+internal fun BrinkListeningProgress(positionMs: () -> Long, durationMs: Long, modifier: Modifier = Modifier, active: Boolean = false) {
     if (durationMs <= 0) return
     val progressLabel = stringResource(R.string.brink_episode_listening_progress)
     val step = remember(positionMs, durationMs) {
         derivedStateOf { brinkProgressStep(positionMs(), durationMs, BrinkBarProgressSteps) }
     }
-    LinearProgressIndicator(progress = { step.value },
-        modifier = modifier.fillMaxWidth().semantics { contentDescription = progressLabel })
+    if (rememberBrinkDeviceProfile().decorativeEffects) {
+        LinearWavyProgressIndicator(
+            progress = { step.value },
+            modifier = modifier.fillMaxWidth().semantics { contentDescription = progressLabel },
+            waveSpeed = if (active) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp,
+        )
+    } else {
+        LinearProgressIndicator(progress = { step.value },
+            modifier = modifier.fillMaxWidth().semantics { contentDescription = progressLabel })
+    }
 }
 
 @Composable
@@ -80,7 +91,7 @@ internal fun EpisodeListeningProgress(current: Boolean, completed: Boolean, dura
     if (current && !completed) {
         val live = LocalBrinkPlaybackPosition.current
         val started by remember(live) { derivedStateOf { live.value > 0 } }
-        if (started) BrinkListeningProgress({ live.value }, durationMs, modifier)
+        if (started) BrinkListeningProgress({ live.value }, durationMs, modifier, active = true)
         return
     }
     val position = if (completed) durationMs else resumePositionMs
@@ -109,11 +120,20 @@ internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifie
             val step = remember(position, ui.durationMs) {
                 derivedStateOf { brinkProgressStep(position(), ui.durationMs, BrinkBarProgressSteps) }
             }
-            LinearProgressIndicator(
-                progress = { step.value },
-                modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = progressLabel },
-                trackColor = MaterialTheme.colorScheme.secondaryContainer, gapSize = 0.dp, drawStopIndicator = {},
-            )
+            if (rememberBrinkDeviceProfile().decorativeEffects) {
+                LinearWavyProgressIndicator(
+                    progress = { step.value },
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = progressLabel },
+                    trackColor = MaterialTheme.colorScheme.secondaryContainer,
+                    waveSpeed = if (ui.active) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp,
+                )
+            } else {
+                LinearProgressIndicator(
+                    progress = { step.value },
+                    modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = progressLabel },
+                    trackColor = MaterialTheme.colorScheme.secondaryContainer, gapSize = 0.dp, drawStopIndicator = {},
+                )
+            }
         }
     }
 }

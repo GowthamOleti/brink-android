@@ -13,6 +13,7 @@ internal fun BrinkDevicesSheet(close: () -> Unit) {
     val devices by BrinkDevices.state.collectAsStateWithLifecycle()
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
         BrinkPlaybackModalSheet("Devices", close, headerIcon = BrinkSymbols.Headphones, itemSpacing = BrinkSpacing.space200) {
+            if (android.os.Build.VERSION.SDK_INT >= 37) item { BrinkOutputSettings(enabled = true, showSwitcher = true) }
             if (devices.message.isNotEmpty()) item { Text(devices.message) }
             if (devices.peers.size < 2) item {
                 Text("Open Brink on another device signed in to the same account.", style = MaterialTheme.typography.bodyMedium)
