@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import club.cred.brink.BrinkSpacing
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumnItemScope
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumnScope
@@ -62,12 +63,12 @@ internal fun ListScreen(edgeButton: (@Composable BoxScope.() -> Unit)? = null, c
     val indicator: @Composable BoxScope.() -> Unit = { if (!capturingScroll) ScrollIndicator(state) }
     if (edgeButton != null) {
         ScreenScaffold(scrollState = state, edgeButton = edgeButton, scrollIndicator = indicator) { padding ->
-            TransformingLazyColumn(state = state, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(4.dp),
+            TransformingLazyColumn(state = state, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
                 modifier = Modifier.fillMaxWidth(), content = content)
         }
     } else {
         ScreenScaffold(scrollState = state, scrollIndicator = indicator) { padding ->
-            TransformingLazyColumn(state = state, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(4.dp),
+            TransformingLazyColumn(state = state, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50),
                 modifier = Modifier.fillMaxWidth(), content = content)
         }
     }
@@ -113,7 +114,10 @@ internal fun WatchCatalogRow(title: String, detail: String? = null, icon: Int? =
     val label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit =
         { Text(title, maxLines = if (BrinkWatchScreen.large()) 3 else 2, overflow = TextOverflow.Ellipsis) }
     val secondary: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = detail?.takeIf(String::isNotBlank)?.let {
-        { Text(it, maxLines = detailLines, overflow = TextOverflow.Ellipsis) }
+        {
+            val lines = if (BrinkWatchScreen.large()) maxOf(2, detailLines) else detailLines
+            Text(it, maxLines = lines, overflow = TextOverflow.Ellipsis)
+        }
     }
     if (primary) Button(onClick = onClick, enabled = enabled, transformation = transformation, modifier = modifier,
         icon = iconSlot, label = label, secondaryLabel = secondary)

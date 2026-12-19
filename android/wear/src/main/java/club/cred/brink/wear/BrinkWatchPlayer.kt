@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import club.cred.brink.BrinkSpacing
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -113,7 +114,7 @@ internal fun BrinkWatchNowPlaying(
             if (durationMs > 0) CircularProgressIndicator(
                 progress = { (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) },
                 // Leave the bottom arc open for the edge button.
-                modifier = Modifier.fillMaxSize().padding(2.dp), strokeWidth = 4.dp,
+                modifier = Modifier.fillMaxSize().padding(BrinkSpacing.space25), strokeWidth = 4.dp,
                 startAngle = 135f, endAngle = 405f, enabled = enabled,
             )
             Column(
@@ -129,9 +130,9 @@ internal fun BrinkWatchNowPlaying(
                         textAlign = TextAlign.Center, maxLines = if (large) 2 else 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth())
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(BrinkSpacing.space75))
                 BrinkWatchTransport(pauses, enabled, if (large) 56.dp else 48.dp, onBack, onToggle, onForward)
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(BrinkSpacing.space50))
                 Text(playbackTime(positionMs, durationMs), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }

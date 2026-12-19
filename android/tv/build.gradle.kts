@@ -55,6 +55,8 @@ android {
         buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
         buildConfigField("boolean", "APPLE_SIGN_IN_ENABLED", "false")
         buildConfigField("boolean", "LIBRARY_CLOUD_AUTOMATION_ENABLED", "true")
+        // The optional Play beta deadline applies only to the phone artifact.
+        buildConfigField("long", "CLOSED_BETA_UNTIL_MS", "0L")
 
     }
 
@@ -106,6 +108,7 @@ dependencies {
     implementation(libs.google.identity)
     implementation(libs.mlkit.text)
     implementation(libs.mlkit.speech)
+    implementation(libs.mlkit.prompt)
     implementation(libs.coroutines.play)
     // Keep in step with :app's dependencies: the shared sources compile against all of them.
     implementation(libs.work.runtime)

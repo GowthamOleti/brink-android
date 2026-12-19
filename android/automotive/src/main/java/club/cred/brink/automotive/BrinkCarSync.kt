@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import club.cred.brink.BrinkSpacing
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import club.cred.brink.BrinkAccountViewModel
@@ -65,7 +65,7 @@ internal fun BrinkCarSync(model: BrinkViewModel) {
     val phase by BrinkGoogleSync.status.collectAsStateWithLifecycle()
     val signIn = rememberBrinkGoogleSignIn("automotive-settings")
     val ready = !account.busy && !storage.busy
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         item { CarMessage(stringResource(R.string.brink_car_sync_description)) }
         account.account?.let { user -> item { Text(user.email, style = MaterialTheme.typography.titleLarge) } }
         when {

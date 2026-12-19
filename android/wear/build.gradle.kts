@@ -19,6 +19,7 @@ if (wakeConfig.exists()) {
 android {
     sourceSets.getByName("main").java.srcDir("../app/src/wake/java")
     sourceSets.getByName("main").java.srcDir("../app/src/main/java/club/cred/brink/queue")
+    sourceSets.getByName("main").java.srcDir("../app/src/main/java/club/cred/brink/spacing")
     namespace = "club.cred.brink.wear"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }

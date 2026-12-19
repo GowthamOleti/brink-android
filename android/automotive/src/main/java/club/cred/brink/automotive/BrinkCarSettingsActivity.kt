@@ -111,8 +111,8 @@ internal fun CarSettings(model: BrinkViewModel, state: BrinkState) {
         Row(Modifier.fillMaxSize()) {
             if (wide || showMenu) {
                 val navigation = if (wide) Modifier.width(292.dp) else Modifier.fillMaxWidth()
-                LazyColumn(navigation.fillMaxHeight().selectableGroup(), contentPadding = PaddingValues(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                LazyColumn(navigation.fillMaxHeight().selectableGroup(), contentPadding = PaddingValues(BrinkSpacing.space250),
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
                     item { Text(stringResource(R.string.brink_car_settings_label), style = MaterialTheme.typography.headlineLargeEmphasized) }
                     item {
                         BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
@@ -121,7 +121,7 @@ internal fun CarSettings(model: BrinkViewModel, state: BrinkState) {
                                 Box(Modifier.fillMaxWidth().heightIn(min = CarRow)
                                     .background(if (selected) accent else MaterialTheme.colorScheme.surfaceContainer)
                                     .selectable(selected, role = Role.Tab) { section = entry; showMenu = false }
-                                    .padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {
+                                    .padding(horizontal = BrinkSpacing.space300), contentAlignment = Alignment.CenterStart) {
                                     Text(stringResource(entry.label), style = MaterialTheme.typography.titleLargeEmphasized,
                                         color = if (selected) onAccent else MaterialTheme.colorScheme.onSurface)
                                 }
@@ -130,7 +130,7 @@ internal fun CarSettings(model: BrinkViewModel, state: BrinkState) {
                     }
                 }
             }
-            if (wide || !showMenu) Column(Modifier.weight(1f).fillMaxHeight().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (wide || !showMenu) Column(Modifier.weight(1f).fillMaxHeight().padding(BrinkSpacing.space250), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
                 if (!wide) TextButton(onClick = { showMenu = true }, modifier = Modifier.heightIn(min = 76.dp)) {
                     Text(stringResource(R.string.brink_car_settings_label), style = MaterialTheme.typography.titleMedium)
                 }
@@ -180,7 +180,7 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
     val rows = if (showingSearch) state.searchShows else state.discoveryShows
     if (importOpen) {
         BackHandler { importOpen = false }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
             item {
                 OutlinedTextField(importLink, { importLink = it.take(2048) }, Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.brink_car_opml_link)) }, singleLine = true,
@@ -190,7 +190,7 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
                 val cancel = { importOpen = false }
                 val startImport = { model.importOpmlUrl(importLink.trim()); Unit }
                 val canImport = importLink.trim().startsWith("https://", ignoreCase = true) && !state.subscriptionImport.running
-                ButtonGroup(horizontalArrangement = Arrangement.spacedBy(2.dp), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
+                ButtonGroup(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
                     customItem(buttonGroupContent = {
                         FilledTonalButton(onClick = cancel, modifier = Modifier.heightIn(min = 76.dp),
                             shapes = ButtonDefaults.shapes(ButtonGroupDefaults.connectedLeadingButtonShape, ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
@@ -215,7 +215,7 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
         }
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         OutlinedTextField(query, { query = it; model.searchRemote(it); if (it.trim().length < 2) model.loadDiscover() }, Modifier.fillMaxWidth(),
             trailingIcon = if (query.isEmpty()) null else ({
                 TextButton(onClick = { query = ""; model.searchRemote(""); model.loadDiscover() }) {
@@ -233,7 +233,7 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
             rows.isEmpty() -> CarMessage(if (showingSearch) stringResource(R.string.brink_car_search_no_results, query.trim())
                 else stringResource(R.string.brink_car_search_prompt))
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             if (!showingSearch) item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     items(listOf(R.string.brink_ui_news_34c808, R.string.brink_ui_comedy_11381a,
@@ -262,15 +262,15 @@ private fun AddPodcasts(model: BrinkViewModel, state: BrinkState) {
 @Composable
 private fun YourPodcasts(model: BrinkViewModel, state: BrinkState) {
     val followed = remember(state.shows, state.followed) { state.shows.filter { it.id in state.followed }.sortedBy { it.title.lowercase() } }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
             Text(pluralStringResource(R.plurals.brink_msg_followed_podcasts_f6c5a5, followed.size, followed.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             FilledTonalButton(onClick = { model.refreshLibrary() }, enabled = !state.refreshing, modifier = Modifier.heightIn(min = CarRow)) {
                 Text(stringResource(if (state.refreshing) R.string.brink_ui_refreshing_961411 else R.string.brink_car_refresh_episodes), style = MaterialTheme.typography.titleMedium)
             }
         }
         if (followed.isEmpty()) CarMessage(stringResource(R.string.brink_car_library_empty))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             items(followed, key = { it.id }) { show -> ShowRow(show, followed = true, onToggle = { model.follow(show.id) }) }
         }
     }
@@ -279,8 +279,8 @@ private fun YourPodcasts(model: BrinkViewModel, state: BrinkState) {
 @Composable
 private fun ShowRow(show: Show, followed: Boolean, onToggle: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = CarRow).clip(RoundedCornerShape(20.dp))
-        .background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        .background(MaterialTheme.colorScheme.surfaceContainer).padding(BrinkSpacing.space150),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         AsyncImage(model = show.artworkUrl.ifBlank { null } ?: show.artwork, contentDescription = null, contentScale = ContentScale.Crop,
             modifier = Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh))
         Column(Modifier.weight(1f)) {
@@ -295,14 +295,14 @@ private fun ShowRow(show: Show, followed: Boolean, onToggle: () -> Unit) {
 
 @Composable
 private fun <T> ChoiceRow(title: String, options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
         Text(title, style = MaterialTheme.typography.titleLarge)
-        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             options.forEach { option ->
                 val active = option == selected
                 Box(Modifier.heightIn(min = 76.dp).widthIn(min = 96.dp).clip(RoundedCornerShape(38.dp))
                     .background(if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .selectable(active, role = Role.RadioButton) { onSelect(option) }.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
+                    .selectable(active, role = Role.RadioButton) { onSelect(option) }.padding(horizontal = BrinkSpacing.space250), contentAlignment = Alignment.Center) {
                     Text(label(option), style = MaterialTheme.typography.titleMedium,
                         color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
                 }
@@ -315,7 +315,7 @@ private fun <T> ChoiceRow(title: String, options: List<T>, selected: T, label: (
 private fun SwitchRow(title: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = CarRow).clip(RoundedCornerShape(20.dp))
         .background(MaterialTheme.colorScheme.surfaceContainer).toggleable(checked, role = Role.Switch, onValueChange = onChange)
-        .padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        .padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space150), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleLarge)
             Text(detail, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -333,7 +333,7 @@ private fun PlaybackOptions(model: BrinkViewModel, state: BrinkState) {
     val locale = LocalConfiguration.current.locales[0]
     val speedFormat = remember(locale) { NumberFormat.getNumberInstance(locale).apply { minimumFractionDigits = 0; maximumFractionDigits = 1 } }
     val secondsLabel: (Int) -> String = { resources.getString(R.string.brink_playback_seconds, it) }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
         item { ChoiceRow(stringResource(R.string.brink_ui_skip_back_2876c1), skips, settings.skipBackSeconds, secondsLabel) { value -> model.updatePlaybackSettings { it.copy(skipBackSeconds = value) } } }
         item { ChoiceRow(stringResource(R.string.brink_ui_skip_forward_328404), skips, settings.skipForwardSeconds, secondsLabel) { value -> model.updatePlaybackSettings { it.copy(skipForwardSeconds = value) } } }
         item { ChoiceRow(stringResource(R.string.brink_car_speed), listOf(.8f, 1f, 1.2f, 1.5f, 2f), settings.speed,
@@ -353,7 +353,7 @@ private fun PlaybackOptions(model: BrinkViewModel, state: BrinkState) {
 
 @Composable
 private fun DownloadOptions(model: BrinkViewModel, state: BrinkState) {
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
         item { SwitchRow(stringResource(R.string.brink_car_metered_downloads), stringResource(R.string.brink_car_metered_downloads_detail), state.meteredDownloads) { model.meteredDownloads(it) } }
         item { CarMessage(stringResource(R.string.brink_car_downloads_note)) }
     }
@@ -388,7 +388,7 @@ private fun CarAbout() {
             text = try { withContext(Dispatchers.IO) { context.assets.open(document.second).bufferedReader().use { it.readText() } } }
             catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { loadFailed }
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
             item { OutlinedButton(onClick = { open = null }, modifier = Modifier.heightIn(min = 76.dp)) { Text(stringResource(R.string.brink_ui_back_76900f), style = MaterialTheme.typography.titleMedium) } }
             item { Text(document.first, style = MaterialTheme.typography.headlineSmall) }
             item { text?.let { Text(it, style = MaterialTheme.typography.bodyLarge, fontFamily = if (document.second.endsWith(".kt.txt")) FontFamily.Monospace else null) } ?: CircularProgressIndicator() }
@@ -397,14 +397,14 @@ private fun CarAbout() {
     }
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
     val licenses = carLicenses()
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         item { Text(stringResource(R.string.brink_car_about_version, version), style = MaterialTheme.typography.titleLarge) }
         item { CarMessage(stringResource(R.string.brink_car_about_guest)) }
-        item { Text(stringResource(R.string.brink_car_open_source_licences), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp)) }
+        item { Text(stringResource(R.string.brink_car_open_source_licences), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = BrinkSpacing.space200)) }
         items(licenses + sources, key = { it.second }) { entry ->
             Box(Modifier.fillMaxWidth().heightIn(min = CarRow).clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainer).clickable(role = Role.Button) { open = entry }
-                .padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {
+                .padding(horizontal = BrinkSpacing.space300), contentAlignment = Alignment.CenterStart) {
                 Text(entry.first, style = MaterialTheme.typography.titleLarge)
             }
         }

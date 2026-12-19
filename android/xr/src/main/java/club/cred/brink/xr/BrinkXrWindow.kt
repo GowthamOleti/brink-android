@@ -50,6 +50,11 @@ import androidx.xr.compose.subspace.layout.resizable
 import androidx.xr.compose.subspace.layout.width
 import androidx.xr.compose.unit.DpVolumeOffset
 import androidx.xr.compose.unit.DpVolumeSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.xr.compose.spatial.SpatialElevation
+import androidx.xr.compose.spatial.SpatialElevationLevel
+import club.cred.brink.BrinkSpacing
 import club.cred.brink.BrinkLayout
 import club.cred.brink.BrinkSpatialChrome
 import club.cred.brink.LocalBrinkSpatialChrome
@@ -66,8 +71,8 @@ private val PanelWidth = 1024.dp
 private val PanelHeight = 720.dp
 // Below 600 dp the shell drops to the phone's bottom toolbar, which has no orbiter form.
 private val PanelMinimum = DpVolumeSize(600.dp, 480.dp, 0.dp)
-private val OrbiterOffset = 24.dp
-private val RailSpacing = 20.dp
+private val OrbiterOffset = BrinkSpacing.space300
+private val RailSpacing = BrinkSpacing.space250
 private val RailWidth = 96.dp
 private val XrIconTarget = 56.dp
 private val PillShape = SpatialRoundedCornerShape(CornerSize(percent = 50))
@@ -83,7 +88,8 @@ internal fun BrinkXrWindow(content: @Composable () -> Unit) {
     val app = remember { movableContentOf { latest() } }
     val fullSpace = remember {
         BrinkSpatialChrome(navigation = { selected, onSelect -> BrinkXrNavigationRail(selected, onSelect, orbiting = true) },
-            player = { player -> BrinkXrPlayerOrbiter(player) })
+            player = { player -> BrinkXrPlayerOrbiter(player) },
+            feedback = { message -> SpatialElevation(SpatialElevationLevel.Level2, message) })
     }
     val homeSpace = remember {
         BrinkSpatialChrome(navigation = { selected, onSelect -> BrinkXrNavigationRail(selected, onSelect, orbiting = false) },
@@ -105,7 +111,8 @@ internal fun BrinkXrWindow(content: @Composable () -> Unit) {
 @Composable
 private fun BrinkXrNavigationRail(selected: Int, onSelect: (Int) -> Unit, orbiting: Boolean) {
     val rail: @Composable () -> Unit = {
-        Column(Modifier.padding(if (orbiting) 0.dp else 12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        Column(Modifier.verticalScroll(rememberScrollState())
+            .padding(if (orbiting) BrinkSpacing.space0 else BrinkSpacing.space150), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(RailSpacing)) {
             BrinkXrSpaceToggle()
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
