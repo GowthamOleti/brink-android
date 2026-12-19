@@ -1,0 +1,43 @@
+fr|À chaque podcast/ses couleurs.|Écoutez/à votre rythme.|Rangez vos podcasts/par dossier.|Les notes de l’épisode/en un coup d’œil.|Choisissez la suite/de votre écoute.
+de|Jeder Podcast/in seinen Farben.|Hör in deinem/eigenen Tempo.|Ordne deine Podcasts/in Ordnern.|Alle Infos/zur Folge im Blick.|Du bestimmst, was/als Nächstes läuft.
+it|A ogni podcast/i suoi colori.|Ascolta/al tuo ritmo.|Organizza i podcast/in cartelle.|Le note dell’episodio/in primo piano.|Scegli cosa/ascoltare dopo.
+es|Cada podcast/con sus colores.|Escucha/a tu ritmo.|Organiza tus podcasts/en carpetas.|Las notas del episodio/a primera vista.|Elige qué/escuchar después.
+pt|Cada podcast/com suas cores.|Ouça no/seu ritmo.|Organize seus podcasts/em pastas.|As notas do episódio/em destaque.|Escolha o que/ouvir a seguir.
+pt-PT|Cada podcast/com as suas cores.|Ouve ao/teu ritmo.|Organiza os podcasts/em pastas.|As notas do episódio/em destaque.|Escolhe o que/ouvir a seguir.
+nl|Elke podcast in/zijn eigen kleuren.|Luister in/je eigen tempo.|Orden je podcasts/in mappen.|Afleveringsnotities/in één oogopslag.|Kies wat je/hierna wilt horen.
+sv|Varje podd i/sina egna färger.|Lyssna i/din egen takt.|Ordna dina poddar/i mappar.|Avsnittsinfo/vid första ögonkastet.|Välj vad du vill/lyssna på härnäst.
+da|Hver podcast i/sine egne farver.|Lyt i/dit eget tempo.|Sortér dine podcasts/i mapper.|Se afsnittets noter/med det samme.|Vælg, hvad du vil/høre bagefter.
+fi|Jokaisella podcastilla/omat värinsä.|Kuuntele/omaan tahtiisi.|Järjestä podcastit/kansioihin.|Jakson tiedot/yhdellä silmäyksellä.|Valitse seuraava/kuunneltava.
+no|Hver podkast i/sine egne farger.|Lytt i/ditt eget tempo.|Sorter podkastene/i mapper.|Episodenotater/lett tilgjengelig.|Velg hva du vil/høre etterpå.
+pl|Każdy podcast/we własnych barwach.|Słuchaj/we własnym tempie.|Uporządkuj podcasty/w folderach.|Notatki z odcinka/pod ręką.|Wybierz, czego/posłuchasz potem.
+cs|Každý podcast/ve svých barvách.|Poslouchejte/vlastním tempem.|Uspořádejte podcasty/do složek.|Poznámky k epizodě/na dosah.|Vyberte si, co si/pustíte dál.
+sk|Každý podcast/vo svojich farbách.|Počúvajte/vlastným tempom.|Usporiadajte podcasty/do priečinkov.|Poznámky k epizóde/poruke.|Vyberte si, čo si/pustíte ďalej.
+hu|Minden podcast/a saját színeiben.|Hallgasd/a saját tempódban.|Rendezd mappákba/a podcastjaidat.|Az epizód jegyzetei/egy helyen.|Válaszd ki, mi/szóljon ezután.
+ro|Fiecare podcast/în culorile sale.|Ascultă/în ritmul tău.|Grupează podcasturile/în dosare.|Notele episodului/la îndemână.|Alege ce/asculți în continuare.
+el|Κάθε podcast με/τα δικά του χρώματα.|Άκου με/τον ρυθμό σου.|Οργάνωσε τα podcast/σε φακέλους.|Οι σημειώσεις με/μια ματιά.|Διάλεξε τι θα/ακούσεις μετά.
+tr|Her podcast/kendi renklerinde.|Kendi hızında/dinle.|Podcast’lerini/klasörlere ayır.|Bölüm notları/elinin altında.|Sırada ne/dinleyeceğini seç.
+ru|У каждого подкаста/свои цвета.|Слушайте/в своём темпе.|Разложите подкасты/по папкам.|Описание выпуска/всегда под рукой.|Выбирайте, что/слушать дальше.
+uk|У кожного подкасту/свої кольори.|Слухайте/у власному темпі.|Розкладіть подкасти/по папках.|Опис епізоду/завжди під рукою.|Вибирайте, що/слухати далі.
+bg|Всеки подкаст/в своите цветове.|Слушай със/свое темпо.|Подреди подкастите/в папки.|Бележките към епизода/са ти подръка.|Избери какво/да слушаш после.
+hr|Svaki podcast/u svojim bojama.|Slušaj/svojim tempom.|Razvrstaj podcaste/u mape.|Bilješke o epizodi/na dohvat ruke.|Odaberi što ćeš/slušati sljedeće.
+sl|Vsak podkast/v svojih barvah.|Poslušaj/v svojem ritmu.|Razvrsti podkaste/v mape.|Opombe o epizodi/vedno pri roki.|Izberi, kaj boš/poslušal v nadaljevanju.
+lt|Kiekviena tinklalaidė/savais atspalviais.|Klausykis/savo tempu.|Susistemink tinklalaides/aplankuose.|Epizodo pastabos/visada po ranka.|Pasirink, ko/klausysiesi toliau.
+lv|Katram raidierakstam/savas krāsas.|Klausies/savā tempā.|Sakārto raidierakstus/mapēs.|Epizodes piezīmes/vienmēr pa rokai.|Izvēlies, ko/klausīties tālāk.
+et|Igal taskuhäälingul/omad värvid.|Kuula/omas tempos.|Jaga taskuhäälingud/kaustadesse.|Osa märkmed/alati käepärast.|Vali, mida/järgmiseks kuulata.
+sr|Сваки подкаст/у својим бојама.|Слушај/својим темпом.|Разврстај подкасте/у фасцикле.|Белешке о епизоди/увек при руци.|Изабери шта ћеш/слушати следеће.
+ja|番組ごとに変わる、/彩り豊かなデザイン。|自分のペースで/楽しもう。|お気に入りの番組を/フォルダで整理。|エピソードの詳細を/ひと目で確認。|次に聴くのは、/どのエピソード？
+ko|팟캐스트마다/고유한 색감으로.|내 속도에 맞춰/들어 보세요.|폴더로 깔끔하게/팟캐스트 정리하기.|에피소드 정보를/한눈에 확인하세요.|다음에 들을/에피소드를 골라 보세요.
+zh|每档播客，/都有自己的色彩。|按自己的节奏，/自在收听。|用文件夹整理/喜爱的播客。|单集详情，/一目了然。|下一集听什么，/由你决定。
+zh-TW|每個節目，/都有自己的色彩。|跟著自己的節奏，/自在收聽。|用資料夾整理/喜愛的節目。|單集資訊，/一目瞭然。|下一集聽什麼，/由你決定。
+hi|हर पॉडकास्ट/अपने रंग में।|अपनी रफ़्तार से/सुनें।|पॉडकास्ट को फ़ोल्डर में/व्यवस्थित करें।|एपिसोड की जानकारी/एक नज़र में।|चुनें कि आगे/क्या सुनना है।
+id|Setiap podcast punya/warna tersendiri.|Dengarkan/sesuai ritmemu.|Atur podcastmu/dalam folder.|Catatan episode/sekilas saja.|Pilih yang ingin/kamu dengar berikutnya.
+ms|Setiap podcast ada/warnanya sendiri.|Dengar mengikut/rentak anda.|Susun podcast/dalam folder.|Nota episod/sepintas lalu.|Pilih episod/untuk didengar nanti.
+th|แต่ละพอดแคสต์/มีสีสันของตัวเอง|ฟังได้ตาม/จังหวะของคุณ|จัดพอดแคสต์/ไว้ในโฟลเดอร์|ดูรายละเอียดตอน/ได้ในพริบตา|เลือกตอนที่คุณ/อยากฟังต่อ
+vi|Mỗi podcast/một sắc màu riêng.|Nghe theo/nhịp của bạn.|Sắp xếp podcast/vào thư mục.|Xem nhanh/ghi chú của tập.|Chọn tập bạn/muốn nghe tiếp.
+fil|Bawat podcast, may/sariling kulay.|Makinig sa/sarili mong bilis.|Ayusin ang mga podcast/sa mga folder.|Mga tala ng episode/sa isang tingin.|Piliin ang susunod/mong pakikinggan.
+ar|لكل بودكاست/ألوانه الخاصة.|استمع بالسرعة/التي تناسبك.|رتّب برامجك/في مجلدات.|ملاحظات الحلقة/في لمحة.|اختر ما تريد/سماعه لاحقًا.
+iw|לכל פודקאסט/צבעים משלו.|להאזין/בקצב שלך.|לסדר פודקאסטים/בתיקיות.|פרטי הפרק/במבט אחד.|לבחור מה/לשמוע אחר כך.
+ca|Cada pòdcast/amb els seus colors.|Escolta/al teu ritme.|Organitza els pòdcasts/en carpetes.|Les notes de l’episodi/a primer cop d’ull.|Tria què vols/escoltar després.
+is|Hvert hlaðvarp/í sínum litum.|Hlustaðu/á þínum hraða.|Raðaðu hlaðvörpum/í möppur.|Upplýsingar um þáttinn/við höndina.|Veldu hvað þú/vilt heyra næst.
+sq|Çdo podkast/me ngjyrat e veta.|Dëgjo/me ritmin tënd.|Organizo podkastet/në dosje.|Shënimet e episodit/me një shikim.|Zgjidh çfarë/do të dëgjosh më pas.
+mk|Секој поткаст/во свои бои.|Слушај со/свое темпо.|Подреди ги поткастите/во папки.|Белешки за епизодата/на дофат.|Избери што/ќе слушаш следно.

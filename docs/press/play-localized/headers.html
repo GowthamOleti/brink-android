@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brink · 21 country headers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3f1;color:#201d1c;font:14px system-ui;padding:14px 2vw}header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between}h1{margin:0;font-size:clamp(19px,2vw,32px);letter-spacing:-.045em}a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}nav button,footer button{border-radius:30px;background:#242120;color:white;padding:7px 14px}main{display:grid;gap:10px 14px;margin:16px auto 0;grid-template-columns:repeat(var(--cols,3),1fr)}main button{text-align:left;font-weight:600;line-height:20px;min-width:0}img{width:100%;height:auto;display:block;box-shadow:0 1px 4px #2617081c}main button:hover img{outline:2px solid #fa5722}main button span{color:#827a73;font-size:11px;margin-left:6px}dialog{border:0;padding:12px;background:#fff;border-radius:12px;width:min(1048px,95vw,160vh)}dialog::backdrop{background:#121110ce}footer{margin-top:12px}footer strong{margin-right:auto}body.large main{grid-template-columns:repeat(auto-fit,minmax(min(100%,385px),1fr));max-width:none}@media(max-width:680px){main{grid-template-columns:repeat(2,1fr);gap:9px}main button{font-size:12px}nav{font-size:12px}main button span{display:none}}
+</style><header><h1>Brink · 21 country headers</h1><nav><a href="countries.html">Regional screenshots</a><a href="Brink-21-headers.zip" download>Download all</a><button id="size">Larger grid</button></nav></header><main><button data-id="jp" data-name="Japan"><img width="1024" height="500" src="country/jp/Brink-jp-covers.jpg?v=icon" alt="Japan header">Japan<span>JP</span></button>
+<button data-id="kr" data-name="South Korea"><img width="1024" height="500" src="country/kr/Brink-kr-covers.jpg?v=icon" alt="South Korea header">South Korea<span>KR</span></button>
+<button data-id="cn" data-name="China"><img width="1024" height="500" src="country/cn/Brink-cn-covers.jpg?v=white" alt="China header">China<span>CN</span></button>
+<button data-id="hk" data-name="Hong Kong"><img width="1024" height="500" src="country/hk/Brink-hk-covers.jpg?v=icon" alt="Hong Kong header">Hong Kong<span>HK</span></button>
+<button data-id="tw" data-name="Taiwan"><img width="1024" height="500" src="country/tw/Brink-tw-covers.jpg?v=icon" alt="Taiwan header">Taiwan<span>TW</span></button>
+<button data-id="kh" data-name="Cambodia"><img width="1024" height="500" src="country/kh/Brink-kh-covers.jpg?v=icon" alt="Cambodia header">Cambodia<span>KH</span></button>
+<button data-id="th" data-name="Thailand"><img width="1024" height="500" src="country/th/Brink-th-covers.jpg?v=icon" alt="Thailand header">Thailand<span>TH</span></button>
+<button data-id="sa" data-name="Saudi Arabia"><img width="1024" height="500" src="country/sa/Brink-sa-covers.jpg?v=icon" alt="Saudi Arabia header">Saudi Arabia<span>SA</span></button>
+<button data-id="mx" data-name="Mexico"><img width="1024" height="500" src="country/mx/Brink-mx-covers.jpg?v=icon" alt="Mexico header">Mexico<span>MX</span></button>
+<button data-id="la" data-name="Laos"><img width="1024" height="500" src="country/la/Brink-la-covers.jpg?v=icon" alt="Laos header">Laos<span>LA</span></button>
+<button data-id="br" data-name="Brazil"><img width="1024" height="500" src="country/br/Brink-br-covers.jpg?v=icon" alt="Brazil header">Brazil<span>BR</span></button>
+<button data-id="id" data-name="Indonesia"><img width="1024" height="500" src="country/id/Brink-id-covers.jpg?v=icon" alt="Indonesia header">Indonesia<span>ID</span></button>
+<button data-id="tr" data-name="Turkey"><img width="1024" height="500" src="country/tr/Brink-tr-covers.jpg?v=icon" alt="Turkey header">Turkey<span>TR</span></button>
+<button data-id="vn" data-name="Vietnam"><img width="1024" height="500" src="country/vn/Brink-vn-covers.jpg?v=icon" alt="Vietnam header">Vietnam<span>VN</span></button>
+<button data-id="fr" data-name="France"><img width="1024" height="500" src="country/fr/Brink-fr-covers.jpg?v=icon" alt="France header">France<span>FR</span></button>
+<button data-id="de" data-name="Germany"><img width="1024" height="500" src="country/de/Brink-de-covers.jpg?v=icon" alt="Germany header">Germany<span>DE</span></button>
+<button data-id="it" data-name="Italy"><img width="1024" height="500" src="country/it/Brink-it-covers.jpg?v=icon" alt="Italy header">Italy<span>IT</span></button>
+<button data-id="es" data-name="Spain"><img width="1024" height="500" src="country/es/Brink-es-covers.jpg?v=icon" alt="Spain header">Spain<span>ES</span></button>
+<button data-id="pl" data-name="Poland"><img width="1024" height="500" src="country/pl/Brink-pl-covers.jpg?v=icon" alt="Poland header">Poland<span>PL</span></button>
+<button data-id="eg" data-name="Egypt"><img width="1024" height="500" src="country/eg/Brink-eg-covers.jpg?v=icon" alt="Egypt header">Egypt<span>EG</span></button>
+<button data-id="co" data-name="Colombia"><img width="1024" height="500" src="country/co/Brink-co-covers.jpg?v=icon" alt="Colombia header">Colombia<span>CO</span></button>
+</main><dialog><img alt=""><footer><strong></strong><a>View screenshots</a><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></footer></dialog>
+<script>
+const q=s=>document.querySelector(s),grid=q('main'),items=[...grid.children],modal=q('dialog')
+function fit(){grid.style.maxWidth='';if(innerWidth<=680||document.body.classList.contains('large'))return
+let w=0,n=0;for(let col=3;col<=10;col++){let rows=Math.ceil(items.length/col),width=Math.min((innerWidth*.96-14*(col-1))/col,((innerHeight-grid.getBoundingClientRect().top+scrollY-20+10)/rows-30)*2.048);if(width>w){w=width;n=col}}
+grid.style.setProperty('--cols',n||5);if(w>0)grid.style.maxWidth=(w*n+14*(n-1))+'px'}
+onresize=fit;fit();q('#size').onclick=e=>{e.target.textContent=document.body.classList.toggle('large')?'Fit all 21':'Larger grid';fit()}
+let index=0;function show(i){index=(i+items.length)%items.length;let b=items[index];q('dialog img').src=b.firstChild.src;q('dialog img').alt=b.firstChild.alt;q('strong').textContent=b.dataset.name+' · '+(index+1)+' / '+items.length;q('footer a').href='countries.html#'+b.dataset.id;if(!modal.open)modal.showModal()}
+items.forEach((b,i)=>b.onclick=()=>show(i));q('#close').onclick=()=>modal.close();q('#next').onclick=()=>show(index+1);q('#prev').onclick=()=>show(index-1);modal.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+</script></html>

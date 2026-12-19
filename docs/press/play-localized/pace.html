@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brink · Install targets</title>
+<style>body{font:17px/1.5 system-ui;margin:5vw auto;padding:0 5vw;max-width:810px;color:#241917;background:#fffaf4}a{color:inherit}h1{font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.05em}article{display:flex;flex-wrap:wrap;gap:24px}label{flex:1 1 120px}input{font:inherit;width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:2px solid #34170e;font-weight:600;padding:8px 0}output{display:block;background:#ff5524;padding:24px;border-radius:18px;margin:28px 0;font-weight:600}b{display:block;font-size:38px;letter-spacing:-.04em}table{width:100%;border-collapse:collapse}td,th{padding:10px 4px;text-align:right;border-bottom:1px solid #dacbc6}td:first-child,th:first-child{text-align:left}small{display:block;margin-top:20px}</style>
+<a href="index.html">← Brink gallery</a><h1>10,000 a month.<br>100,000 in six.</h1><p>Plan for first-time installers from Google Play. Change the example inputs to see the traffic needed. No live data or tracking.</p>
+<article><label>Public month<input id="m" type="number" min="1" max="6" value="1"></label><label>Installs this month<input id="n" type="number" min="0" value="0"></label><label>Days left<input id="d" type="number" min="1" max="31" value="30"></label><label>Conversion %<input id="c" type="number" min="0.01" max="100" step="0.01" value="25"></label></article><output aria-live="polite"></output>
+<table><thead><tr><th>Month</th><th>Goal</th><th>Total</th><th>Visitors</th></tr></thead><tbody></tbody></table>
+<small>Visitors are rounded up. The plan assumes the same conversion rate across months. Total is the cumulative goal. Count only visits that can convert and use matching dates and sources for installs and visitors.</small>
+<script>
+const goals=[10000,12000,15000,18000,21000,24000],fmt=x=>Math.ceil(x).toLocaleString('en-US'),inputs=[...document.querySelectorAll('input')],o=document.querySelector('output'),body=document.querySelector('tbody')
+function update(){
+const [m,n,d,c]=inputs.map(i=>i.valueAsNumber)
+if(inputs.some(i=>!i.validity.valid||!i.value)){o.textContent='Enter a month from 1 to 6, nonnegative installs, 1–31 days and conversion above 0% up to 100%.';body.innerHTML='';return}
+const gap=Math.max(goals[m-1]-n,0),floor=Math.max(10000-n,0)
+o.innerHTML='<b>'+fmt(gap/d)+' installs/day</b>'+fmt(gap*100/c)+' more listing visitors to hit the month '+m+' goal. '+(floor?fmt(floor)+' more installs to reach the monthly floor.':'Monthly floor reached.')
+let total=0
+body.innerHTML=goals.map((g,i)=>'<tr '+(m===i+1?'style="font-weight:750"':'')+'><td>'+(i+1)+'</td><td>'+fmt(g)+'</td><td>'+fmt(total+=g)+'</td><td>'+fmt(g*100/c)+'</td></tr>').join('')
+}
+document.addEventListener('input',update);update()
+</script></html>
