@@ -44,6 +44,14 @@ internal object BrinkPublisherVideo {
     fun canFallBack(episode: Episode, failedUrl: String): Boolean =
         canDownload(episode) && episode.audio.startsWith("https://", true) && episode.audio != failedUrl
 
+    /** Check availability, not selection: the video track remains switchable when audio-only is on. */
+    fun supportsAudioOnlySwitch(tracks: Tracks): Boolean {
+        fun hasSupportedTrack(type: Int) = tracks.groups.any { group ->
+            group.type == type && (0 until group.length).any { index -> group.isTrackSupported(index) }
+        }
+        return hasSupportedTrack(C.TRACK_TYPE_VIDEO) && hasSupportedTrack(C.TRACK_TYPE_AUDIO)
+    }
+
     /** Mount the video surface before the decoder can report the first rendered frame's size. */
     @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
     fun surfaceSize(tracks: Tracks, rendered: VideoSize): VideoSize {

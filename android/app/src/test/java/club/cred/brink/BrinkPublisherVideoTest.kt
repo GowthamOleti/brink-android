@@ -107,6 +107,23 @@ class BrinkPublisherVideoTest {
         }
     }
 
+    @Test fun audioOnlySwitchRequiresBothSupportedTracksEvenWhenVideoIsUnselected() {
+        fun group(id: String, mime: String, selected: Boolean, support: Int = C.FORMAT_HANDLED) = Tracks.Group(
+            TrackGroup(id, Format.Builder().setSampleMimeType(mime).build()),
+            false, intArrayOf(support), booleanArrayOf(selected),
+        )
+        val audio = group("audio", MimeTypes.AUDIO_AAC, true)
+        val video = group("video", MimeTypes.VIDEO_H264, true)
+        val disabledVideo = group("video", MimeTypes.VIDEO_H264, false)
+        assertTrue(BrinkPublisherVideo.supportsAudioOnlySwitch(Tracks(listOf(audio, video))))
+        assertTrue(BrinkPublisherVideo.supportsAudioOnlySwitch(Tracks(listOf(audio, disabledVideo))))
+        assertFalse(BrinkPublisherVideo.supportsAudioOnlySwitch(Tracks(listOf(audio))))
+        assertFalse(BrinkPublisherVideo.supportsAudioOnlySwitch(Tracks(listOf(video))))
+        assertFalse(BrinkPublisherVideo.supportsAudioOnlySwitch(Tracks(listOf(
+            audio, group("video", MimeTypes.VIDEO_H264, false, C.FORMAT_UNSUPPORTED_SUBTYPE),
+        ))))
+    }
+
     @Test fun selectedVideoTrackCanAttachTheSurfaceBeforeAnyFrameRenders() {
         fun tracks(format: Format, selected: Boolean = true) = Tracks(listOf(
             Tracks.Group(TrackGroup("video", format), false, intArrayOf(C.FORMAT_HANDLED), booleanArrayOf(selected))

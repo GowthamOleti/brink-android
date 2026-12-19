@@ -182,9 +182,9 @@ internal class BrinkAutoPlaySelector(context: Context) {
                 val display = BrinkShowDisplayStore.effective(app, source.id).settings
                 val membership = BrinkShowEpisodeQueryContext(completed, archived, liked,
                     progress.resumes.filterValues { it.positionMs > 0 }.keys, downloadRows.keys)
-                return BrinkShowEpisodeQueries.nextEpisode(display, membership, currentId,
-                    readPreviewPage = { offset, limit -> BrinkCatalogStore.showPreviewPage(app, source.id, offset, limit) }, checkActive)
-                    ?.let { BrinkCatalogStore.preview(app, it.id) }
+                return BrinkShowEpisodeQueries.nextEpisodeId(display, membership, currentId,
+                    BrinkCatalogStore.browseKeys(app, source.id, checkActive), checkActive)
+                    ?.let { BrinkCatalogStore.preview(app, it) }
             }
             is BrinkAutoPlaySource.Playlist -> {
                 val rows = JSONArray(native.getString("playlists", "[]"))

@@ -37,6 +37,7 @@ internal class BrinkMediaSourceResolver(
     private val authorize: (String) -> String? = { null },
     /** Episode ID and whether it now plays from a local copy. Loader thread; must be cheap. */
     private val onResolved: (String, Boolean) -> Unit = { _, _ -> },
+    private val onCopy: (String, OfflineDownload?) -> Unit = { _, _ -> },
     private val readable: (Uri) -> Boolean,
 ) : ResolvingDataSource.Resolver {
     override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
@@ -49,6 +50,7 @@ internal class BrinkMediaSourceResolver(
         val resolved = BrinkMediaSourcePolicy.resolve(url, id, copy) { location ->
             try { readable(location.toUri()) } catch (_: Exception) { false }
         }
+        try { onCopy(id, copy?.takeIf { resolved != url }) } catch (_: Exception) {}
         report(id, resolved != url)
         // withUri preserves byte position/length, request headers, flags and the episode cache key.
         val spec = if (resolved == url) dataSpec else dataSpec.withUri(resolved.toUri())
@@ -64,6 +66,7 @@ internal class BrinkMediaSourceResolver(
         private const val VERIFIED_COPY_TTL_MS = 5_000L
 
         fun factory(context: Context, downloads: Lazy<BrinkDownloads>,
+            onCopy: (String, OfflineDownload?) -> Unit = { _, _ -> },
             onResolved: (String, Boolean) -> Unit = { _, _ -> }): MediaSource.Factory {
             val app = context.applicationContext
             val verifiedCopies = java.util.concurrent.ConcurrentHashMap<String, VerifiedCopy>()
@@ -89,6 +92,7 @@ internal class BrinkMediaSourceResolver(
                     }
                 },
                 onResolved = onResolved,
+                onCopy = onCopy,
                 readable = { uri ->
                     val uriString = uri.toString()
                     val now = android.os.SystemClock.elapsedRealtime()

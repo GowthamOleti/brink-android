@@ -58,14 +58,34 @@ internal class BrinkSleepTimerController(
     private val tick = object : Runnable {
         override fun run() {
             if (!valid() || !value.active) return
-            if (value.mode == BrinkSleepMode.Time) {
-                val remaining = elapsedDeadline - SystemClock.elapsedRealtime()
-                if (remaining <= 0) { finish(); return }
-                if (remaining <= PocketCastsSleepTimerPolicy.FADE_MS) {
-                    handler.removeCallbacks(fade); handler.post(fade)
+            when (value.mode) {
+                BrinkSleepMode.Time -> {
+                    val remaining = elapsedDeadline - SystemClock.elapsedRealtime()
+                    if (remaining <= 0) { finish(); return }
+                    if (remaining <= PocketCastsSleepTimerPolicy.FADE_MS) {
+                        handler.removeCallbacks(fade); handler.post(fade)
+                        return
+                    }
+                    handler.postDelayed(this, (remaining - PocketCastsSleepTimerPolicy.FADE_MS).coerceAtLeast(100))
                 }
-            } else if (value.mode == BrinkSleepMode.Chapters && player.isPlaying) checkChapter()
-            handler.postDelayed(this, 1_000)
+                BrinkSleepMode.Chapters -> {
+                    if (!player.isPlaying) return
+                    checkChapter()
+                    if (valid() && value.active && value.mode == BrinkSleepMode.Chapters && player.isPlaying) {
+                        handler.postDelayed(this, 1_000)
+                    }
+                }
+                BrinkSleepMode.Episodes, BrinkSleepMode.Off -> Unit
+            }
+        }
+    }
+    private fun scheduleTick() {
+        handler.removeCallbacks(tick)
+        if (!value.active) return
+        when (value.mode) {
+            BrinkSleepMode.Time -> handler.post(tick)
+            BrinkSleepMode.Chapters -> if (player.isPlaying) handler.post(tick)
+            BrinkSleepMode.Episodes, BrinkSleepMode.Off -> Unit
         }
     }
     private fun valid(): Boolean {
@@ -104,7 +124,7 @@ internal class BrinkSleepTimerController(
         value = next
         notification.update(next, elapsedDeadline)
         if (value.active) {
-            handler.removeCallbacks(tick); handler.post(tick)
+            scheduleTick()
             if (value.mode == BrinkSleepMode.Chapters && chapterTimeline == null && chapterJob?.isActive != true) loadChapters()
         } else stopResources()
         updateShake()
@@ -113,6 +133,7 @@ internal class BrinkSleepTimerController(
         if (!valid()) return
         if (player.currentPosition < 1_000) lastCompletedId = null
         if (value.mode == BrinkSleepMode.Time && elapsedDeadline <= SystemClock.elapsedRealtime()) finish(pauseOutput = false)
+        else if (value.active && value.mode == BrinkSleepMode.Chapters) scheduleTick()
         val currentId = player.currentMediaItem?.mediaId
         if (settings.autoRestart && PocketCastsSleepTimerPolicy.canAutoRestart(value, System.currentTimeMillis(), currentId)) {
             val generation = value.generation

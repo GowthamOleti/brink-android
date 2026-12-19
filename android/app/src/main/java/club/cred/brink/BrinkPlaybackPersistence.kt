@@ -65,6 +65,7 @@ internal class BrinkPlaybackPersistence(context: Context,
         require(position == null || captured == null) { "A timeline save already includes its playhead" }
         return enqueue {
             val result = mutate(epoch, receipt) {
+                if (captured == null && receipt == null && !publishProgress) BrinkStorage.suppressSyncForCheckpoint()
                 position?.let { check(playback.savePosition(it.episodeId, it.positionMs)) { "Playback timeline must be saved before its playhead" } }
                 update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs, checkpoint = true, publishCheckpoint = publishProgress) }
                 captured?.let { saveSnapshot(it, receipt, epoch) }

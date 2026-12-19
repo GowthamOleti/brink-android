@@ -56,6 +56,7 @@ data class BrinkPlaybackSettings(
     val videoAsAudio: Boolean = false,
     /** Jump past chapters the publisher labels as ads (see [BrinkPublisherAdPolicy]). */
     val skipPublisherAds: Boolean = false,
+    val skipRepeatedAds: Boolean = false,
     /** iPhone "Mark as Played": seconds left at which a listened episode counts as finished; 0 is "At the end". */
     val completionWindowSeconds: Int = BrinkCompletionWindow.DEFAULT_SECONDS,
     /** iPhone "Rewind on Resume" amounts in seconds for a short pause, 30 minutes or more, and more than a day. */
@@ -89,6 +90,9 @@ data class BrinkPlaybackSettings(
     val keepPlayedInUpNext: Boolean = false,
     /** iPhone Up Next "Selection Toolbar": up to three actions on the bar, the rest in More. */
     val upNextToolbar: BrinkUpNextToolbarLayout = BrinkUpNextToolbarLayout.Standard,
+    val flipToPause: Boolean = false,
+    val autoBookmarks: Boolean = false,
+    val liveAlerts: Boolean = false,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
@@ -139,7 +143,7 @@ internal fun BrinkShowPreferences.withPlaybackEdits(before: BrinkShowPreferences
 }
 
 /** Reads an already committed small preference snapshot; save on the ordered persistence writer. */
-class BrinkPlaybackSettingsStore(context: Context) {
+class BrinkPlaybackSettingsStore(private val context: Context) {
     private val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")
     fun snapshot(): BrinkPlaybackSettings {
         val speed = preferences.getFloat("speed", 1f).takeIf { it.isFinite() && it in .5f..5f } ?: 1f
@@ -172,6 +176,7 @@ class BrinkPlaybackSettingsStore(context: Context) {
             BrinkOrderedChoices.decode(preferences.getString("newEpisodeActions", null), BrinkNewEpisodeAction.defaultSelection).take(BrinkNewEpisodeAction.MAX),
             preferences.getBoolean("warnBeforeStreaming", false), preferences.getBoolean("videoAsAudio", false),
             preferences.getBoolean("skipPublisherAds", false),
+            preferences.getBoolean("skipRepeatedAds", false),
             preferences.getInt("completionWindowSeconds", BrinkCompletionWindow.DEFAULT_SECONDS)
                 .takeIf { it in BrinkCompletionWindow.OPTIONS } ?: BrinkCompletionWindow.DEFAULT_SECONDS,
             rewind("resumeRewindShortSeconds", BrinkResumeRewind.DEFAULT_SHORT),
@@ -185,11 +190,15 @@ class BrinkPlaybackSettingsStore(context: Context) {
             preferences.getBoolean("lockScreenScrub", true), preferences.getBoolean("legacyBluetooth", false),
             preferences.getBoolean("bedtimeReminder", true), preferences.getBoolean("adSkipChime", true), preferences.getBoolean("hidePlayedArchived", true),
             keepPlayedInUpNext = preferences.getBoolean(BrinkKeptPlayed.SETTING, false),
+            flipToPause = preferences.getBoolean("flipToPause", false),
+            autoBookmarks = preferences.getBoolean("autoBookmarks", false),
+            liveAlerts = preferences.getBoolean("liveAlerts", false),
             upNextToolbar = BrinkUpNextToolbarLayout.decode(preferences.getString("upNextToolbar", null), preferences.getString("upNextToolbarMore", null)))
     }
     private fun rewind(key: String, fallback: Int) = preferences.getInt(key, fallback).takeIf { it in BrinkResumeRewind.OPTIONS } ?: fallback
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
+        val changed = preferences.getBoolean("skipRepeatedAds", false) != value.skipRepeatedAds
         check(preferences.commitChanges { putFloat("speed", value.speed).putBoolean("skipSilence", value.skipSilence)
             .putString("trimMode", value.trimMode.name).putBoolean("volumeBoost", value.volumeBoost)
             .putString("headphonePrevious", value.headphonePrevious.name).putString("headphoneNext", value.headphoneNext.name)
@@ -209,11 +218,14 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putString("newEpisodeActions", BrinkOrderedChoices.encode(value.newEpisodeActions))
             .putBoolean("warnBeforeStreaming", value.warnBeforeStreaming).putBoolean("videoAsAudio", value.videoAsAudio)
             .putBoolean("skipPublisherAds", value.skipPublisherAds)
+            .putBoolean("skipRepeatedAds", value.skipRepeatedAds)
             .putInt("completionWindowSeconds", value.completionWindowSeconds)
             .putInt("resumeRewindShortSeconds", value.resumeRewindShortSeconds)
             .putInt("resumeRewindLongerSeconds", value.resumeRewindLongerSeconds)
             .putInt("resumeRewindDaySeconds", value.resumeRewindDaySeconds)
             .putBoolean("oneTapBookmark", value.oneTapBookmark)
+            .putBoolean("flipToPause", value.flipToPause).putBoolean("autoBookmarks", value.autoBookmarks)
+            .putBoolean("liveAlerts", value.liveAlerts)
             .putBoolean("swipeEdgeMarksPlayed", value.swipeEdgeMarksPlayed)
             .putBoolean("releaseAlerts", value.releaseAlerts).putBoolean("releaseBadge", value.releaseBadge)
             .putBoolean("releaseBadgeCount", value.releaseBadgeCount).putBoolean("releaseDigest", value.releaseDigest)
@@ -223,6 +235,7 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putBoolean(BrinkKeptPlayed.SETTING, value.keepPlayedInUpNext)
             .putString("upNextToolbar", BrinkOrderedChoices.encode(value.upNextToolbar.shown))
             .putString("upNextToolbarMore", BrinkOrderedChoices.encode(value.upNextToolbar.more)) }) { "Playback settings could not be saved" }
+        if (changed) BrinkAdPrintWorker.schedule(context.applicationContext)
     }
 }
 

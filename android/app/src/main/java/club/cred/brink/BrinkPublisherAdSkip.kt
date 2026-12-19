@@ -37,16 +37,20 @@ internal data class BrinkAdSpan(val start: Long, val end: Long)
  * Automatic jumps for one playing item. Each ad is skipped once, so it plays after Undo or a seek back into it.
  * Chapters the listener cleared in the Chapters sheet are left to that skip.
  */
-internal class BrinkPublisherAdAutoSkip(private val spans: List<BrinkAdSpan>) {
-    private val skipped = HashSet<Long>()
+internal class BrinkPublisherAdAutoSkip(
+    private val spans: List<BrinkAdSpan>,
+    // Both detectors can recognize the same break with slightly different boundaries.
+    private val skipped: MutableList<BrinkAdSpan> = mutableListOf(),
+) {
+    private fun alreadySkipped(span: BrinkAdSpan) = skipped.any { it.start < span.end && span.start < it.end }
     val isEmpty get() = spans.isEmpty()
     /** The ad to jump past at [position], once each, and not in its last second, where a jump saves nothing. */
     fun take(position: Long, cleared: Set<Long>): BrinkAdSpan? =
         spans.firstOrNull { position >= it.start && position < it.end - 1_000 && it.start !in cleared }
-            ?.takeIf { skipped.add(it.start) }
+            ?.takeUnless(::alreadySkipped)?.also { skipped.add(it) }
     /** Media time until the next ad still to skip starts (0 inside one), or null when none is left ahead. */
     fun untilNext(position: Long, cleared: Set<Long>): Long? =
-        spans.filter { it.start !in skipped && it.start !in cleared && position < it.end - 1_000 }
+        spans.filter { !alreadySkipped(it) && it.start !in cleared && position < it.end - 1_000 }
             .minOfOrNull { (it.start - position).coerceAtLeast(0) }
 }
 

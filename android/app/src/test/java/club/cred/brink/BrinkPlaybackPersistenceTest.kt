@@ -181,6 +181,22 @@ class BrinkPlaybackPersistenceTest {
         assertNotEquals(BrinkStorage.playbackRevision().library, plan.revision.library)
     }
 
+    @Test fun periodicCheckpointUpdatesResumeWithoutBumpingGoogleSyncRevision() {
+        val (writer, _) = writer()
+        val library = BrinkStorage.restoreEpoch()
+        // Seed history head so the periodic checkpoint doesn't publish a new history item.
+        assertTrue(writer.checkpoint(library, PlaybackProgressUpdate("A", 21_000, 1_000), null,
+            position = PlaybackPositionUpdate("A", 21_000), publishProgress = true).get(5, TimeUnit.SECONDS))
+        val revisionAfterSeed = BrinkStorage.googleSyncState(context).revision
+        assertTrue(writer.checkpoint(library, PlaybackProgressUpdate("A", 25_000, 4_000), null,
+            position = PlaybackPositionUpdate("A", 25_000), publishProgress = false).get(5, TimeUnit.SECONDS))
+        assertEquals(revisionAfterSeed, BrinkStorage.googleSyncState(context).revision)
+        assertEquals(25_000L, BrinkProgress(context).position("A"))
+        assertTrue(writer.checkpoint(library, PlaybackProgressUpdate("A", 29_000, 4_000), null,
+            position = PlaybackPositionUpdate("A", 29_000), publishProgress = true).get(5, TimeUnit.SECONDS))
+        assertEquals(revisionAfterSeed + 1, BrinkStorage.googleSyncState(context).revision)
+    }
+
     @Test fun shutdownDrainsTheFinalCheckpointInsteadOfCancellingIt() {
         val (writer, executor) = writer()
         val entered = CountDownLatch(1)

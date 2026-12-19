@@ -539,7 +539,8 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
         }
         // In phone landscape even a single field can fill the space above the keyboard.
         val typing = compactHeight && WindowInsets.isImeVisible
-        Column(Modifier.fillMaxWidth().then(height)) {
+        Column(Modifier.fillMaxWidth().then(height).brinkSheetResize()
+            .brinkPageArrival(destination = onBack != null, back = onBack == null)) {
             if (!typing) BrinkSheetHeader(title, dismiss, headerIcon = headerIcon, onBack = onBack)
             val density = LocalDensity.current
             var actionsHeight by remember(floatingActions != null) { mutableIntStateOf(0) }
