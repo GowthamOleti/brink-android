@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint"
+    android:id="@+id/widget_search" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/brink_widget_surface_pill"
+    android:paddingStart="@dimen/brink_space_200" android:paddingEnd="@dimen/brink_space_200">
+    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no"
+        android:tint="@color/brink_widget_ink" android:src="@drawable/brink_shortcut_search" />
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/brink_space_100" android:maxLines="1" android:ellipsize="end"
+        android:text="@string/brink_onboarding_search" android:textColor="@color/brink_widget_ink"
+        android:fontFamily="@font/brink_widget_display" android:textSize="17sp" />
+    <ImageView android:layout_width="26dp" android:layout_height="24dp" android:importantForAccessibility="no"
+        android:src="@drawable/brink_widget_signal" />
+</LinearLayout>

@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="@dimen/brink_space_100"
+    android:background="@drawable/brink_widget_key">
+    <ImageButton android:id="@+id/widget_go_resume" android:layout_width="60dp"
+        android:layout_height="match_parent" android:padding="@dimen/brink_space_100"
+        android:scaleType="fitCenter" android:background="@drawable/brink_widget_play"
+        android:src="@drawable/brink_shortcut_play" android:tint="@color/brink_widget_accent_ink"
+        android:contentDescription="@string/brink_ui_resume_b3bd0b" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/brink_space_75" android:orientation="vertical">
+        <include layout="@layout/brink_widget_search" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:orientation="horizontal" android:layout_marginTop="@dimen/brink_space_50">
+            <ImageButton android:id="@+id/widget_go_inbox" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:padding="@dimen/brink_space_125" android:scaleType="fitCenter"
+                android:background="@drawable/brink_widget_start" android:backgroundTint="@color/brink_widget_surface" android:src="@drawable/brink_widget_inbox"
+                android:tint="@color/brink_widget_ink" android:contentDescription="@string/brink_nav_inbox" />
+            <ImageButton android:id="@+id/widget_go_queue" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:layout_marginStart="@dimen/brink_space_25" android:padding="@dimen/brink_space_125" android:scaleType="fitCenter"
+                android:background="@drawable/brink_widget_middle" android:backgroundTint="@color/brink_widget_surface" android:src="@drawable/brink_shortcut_up_next"
+                android:tint="@color/brink_widget_ink" android:contentDescription="@string/brink_ui_up_next_f9730e" />
+            <ImageButton android:id="@+id/widget_go_downloads" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="match_parent" android:layout_marginStart="@dimen/brink_space_25" android:padding="@dimen/brink_space_125" android:scaleType="fitCenter"
+                android:background="@drawable/brink_widget_end" android:backgroundTint="@color/brink_widget_surface" android:src="@drawable/brink_shortcut_downloads"
+                android:tint="@color/brink_widget_ink" android:contentDescription="@string/brink_ui_downloads_d5fdc1" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

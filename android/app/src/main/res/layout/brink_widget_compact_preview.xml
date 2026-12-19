@@ -1,7 +1,21 @@
-<!-- Widget picker preview (Android 12+): the live layout in a sample artwork palette. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="2dp">
- <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" android:rotation="-8" android:scaleType="fitCenter" android:src="@drawable/brink_widget_preview_art" android:contentDescription="@string/brink_ui_open_brink_e18465" />
- <FrameLayout android:id="@+id/widget_play_halo" android:layout_width="62dp" android:layout_height="62dp" android:layout_gravity="bottom|end" android:background="@drawable/brink_widget_halo" android:backgroundTint="@color/brink_widget_preview_surface">
-  <ImageButton android:id="@+id/widget_play" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="center" android:padding="14dp" android:scaleType="fitCenter" android:background="@drawable/brink_widget_play_cookie" android:src="@drawable/brink_widget_play_icon" android:backgroundTint="@color/brink_widget_preview_accent" android:tint="@color/brink_widget_preview_on_accent" android:contentDescription="@string/brink_ui_play_podcast_94aeb8" />
- </FrameLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="60dp"
+    android:layout_height="60dp"
+    android:background="@drawable/brink_widget_card_bg">
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:src="@drawable/brink_widget_play" />
+
+    <ImageView
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:src="@drawable/brink_widget_play_icon"
+        android:tint="@color/brink_widget_accent_ink" />
 </FrameLayout>

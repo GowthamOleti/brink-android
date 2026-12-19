@@ -1,0 +1,61 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint"
+    android:id="@+id/widget_recent" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="@dimen/brink_space_100" android:background="@drawable/brink_widget_surface">
+    <TextView android:id="@+id/widget_recent_heading" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/brink_space_100" android:layout_marginTop="@dimen/brink_space_50" android:includeFontPadding="false"
+        android:maxLines="1" android:text="@string/brink_ui_recently_played_71592f" android:textColor="@color/brink_widget_ink"
+        android:fontFamily="@font/brink_widget_display" android:textSize="18sp" android:ellipsize="end" />
+    <TextView android:id="@+id/widget_recent_empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_weight="1" android:minHeight="48dp" android:fontFamily="@font/brink_widget_display" android:textSize="17sp" android:layout_marginTop="@dimen/brink_space_100" android:gravity="center"
+        android:text="@string/brink_onboarding_search" android:visibility="gone" android:textColor="@color/brink_widget_muted"
+        android:background="@drawable/brink_widget_key" />
+    <LinearLayout android:id="@+id/widget_recent_tiles" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="@dimen/brink_space_100" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/widget_recent_0" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:background="@drawable/brink_widget_tile" android:clipToOutline="true">
+            <ImageView android:id="@+id/widget_cover_0" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="centerCrop" android:src="@drawable/brink_category_arts" />
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_margin="@dimen/brink_space_75"
+                android:importantForAccessibility="no" android:background="@drawable/brink_widget_halo"
+                android:backgroundTint="#CC101010" android:tint="#FFFFFF" android:src="@drawable/brink_widget_play_icon" />
+            <TextView android:id="@+id/widget_caption_0" android:text="@string/widget_sample_arts"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:paddingHorizontal="@dimen/brink_space_100" android:paddingTop="@dimen/brink_space_250"
+                android:paddingBottom="@dimen/brink_space_100" android:background="@drawable/brink_widget_caption"
+                android:includeFontPadding="false" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" android:textColor="#FFFFFF"
+                android:fontFamily="@font/brink_widget_display" android:importantForAccessibility="no" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/widget_recent_1" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="@dimen/brink_space_50"
+            android:background="@drawable/brink_widget_tile" android:clipToOutline="true">
+            <ImageView android:id="@+id/widget_cover_1" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="centerCrop" android:src="@drawable/brink_category_science" />
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_margin="@dimen/brink_space_75"
+                android:importantForAccessibility="no" android:background="@drawable/brink_widget_halo"
+                android:backgroundTint="#CC101010" android:tint="#FFFFFF" android:src="@drawable/brink_widget_play_icon" />
+            <TextView android:id="@+id/widget_caption_1" android:text="@string/widget_sample_science"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:paddingHorizontal="@dimen/brink_space_100" android:paddingTop="@dimen/brink_space_250"
+                android:paddingBottom="@dimen/brink_space_100" android:background="@drawable/brink_widget_caption"
+                android:includeFontPadding="false" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" android:textColor="#FFFFFF"
+                android:fontFamily="@font/brink_widget_display" android:importantForAccessibility="no" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/widget_recent_2" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="@dimen/brink_space_50"
+            android:background="@drawable/brink_widget_tile" android:clipToOutline="true">
+            <ImageView android:id="@+id/widget_cover_2" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="centerCrop" android:src="@drawable/brink_widget_preview_art" />
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_margin="@dimen/brink_space_75"
+                android:importantForAccessibility="no" android:background="@drawable/brink_widget_halo"
+                android:backgroundTint="#CC101010" android:tint="#FFFFFF" android:src="@drawable/brink_widget_play_icon" />
+            <TextView android:id="@+id/widget_caption_2" android:text="@string/widget_sample_episode"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:paddingHorizontal="@dimen/brink_space_100" android:paddingTop="@dimen/brink_space_250"
+                android:paddingBottom="@dimen/brink_space_100" android:background="@drawable/brink_widget_caption"
+                android:includeFontPadding="false" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" android:textColor="#FFFFFF"
+                android:fontFamily="@font/brink_widget_display" android:importantForAccessibility="no" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

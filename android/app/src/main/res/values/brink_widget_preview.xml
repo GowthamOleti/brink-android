@@ -3,4 +3,8 @@
     <color name="brink_widget_preview_surface">#FCE4D3</color><color name="brink_widget_preview_container">#F1CBB1</color>
     <color name="brink_widget_preview_accent">#A84A12</color><color name="brink_widget_preview_on_accent">#FFFFFF</color>
     <color name="brink_widget_preview_ink">#1A1310</color><color name="brink_widget_preview_muted">#6B4F40</color>
+    <string name="widget_sample_show" translatable="false">Brink Radio</string>
+    <string name="widget_sample_episode" translatable="false">The sound of home</string>
+    <string name="widget_sample_arts" translatable="false">Studio visits</string>
+    <string name="widget_sample_science" translatable="false">Deep space</string>
 </resources>
