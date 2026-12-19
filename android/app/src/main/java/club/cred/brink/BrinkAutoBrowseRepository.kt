@@ -397,24 +397,32 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         var predicate: (Episode) -> Boolean = { Policy.visible(it.id in progress.completed, it.id in archived) }
         when (n.kind) {
             "recent", "upnext", "liked", "history", "manual", "downloads" -> {
-                val ids = when (n.kind) {
-                    "recent" -> Policy.recent(BrinkPlaybackStore(app).snapshot().currentId)
-                    "upnext" -> requireNotNull(queue).let { Policy.upNext(it.currentId, it.queue) }
-                    // Newest first, as on the phone. These sorted by episode ID, a hash: effectively random.
-                    "liked" -> native.getStringSet("liked", emptySet()).orEmpty().asSequence().take(2_000)
-                        .mapNotNull { id -> BrinkCatalogStore.preview(app, id)?.let { id to it.publishedAt } }
-                        .sortedWith(compareByDescending<Pair<String, Long>> { it.second }.thenBy { it.first }).map { it.first }.toList()
-                    "history" -> progress.history.map { it.episodeId }
-                    "manual" -> manual().firstOrNull { it.id == n.id }?.episodeIds.orEmpty()
-                    else -> BrinkDownloads(app).snapshot().values.filter { it.status == DownloadManager.STATUS_SUCCESSFUL }
-                        .sortedByDescending { it.downloadId }.map { it.episodeId }
+                if (n.kind == "liked") {
+                    val likedIds = native.getStringSet("liked", emptySet()).orEmpty().take(2_000)
+                    val sorted = BrinkCatalogStore.previews(app, likedIds).filterNotNull()
+                        .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
+                    total = sorted.size
+                    val slice = sorted.drop(n.offset).take(128)
+                    sourceOffsets = slice.withIndex().associate { it.value.id to n.offset + it.index + 1 }
+                    rows = slice
+                    next = n.offset + slice.size
+                    predicate = { true }
+                } else {
+                    val ids = when (n.kind) {
+                        "recent" -> Policy.recent(BrinkPlaybackStore(app).snapshot().currentId)
+                        "upnext" -> requireNotNull(queue).let { Policy.upNext(it.currentId, it.queue) }
+                        "history" -> progress.history.map { it.episodeId }
+                        "manual" -> manual().firstOrNull { it.id == n.id }?.episodeIds.orEmpty()
+                        else -> BrinkDownloads(app).snapshot().values.filter { it.status == DownloadManager.STATUS_SUCCESSFUL }
+                            .sortedByDescending { it.downloadId }.map { it.episodeId }
+                    }
+                    total = ids.size
+                    val slice = ids.asSequence().drop(n.offset).take(128).toList()
+                    sourceOffsets = slice.withIndex().associate { it.value to n.offset + it.index + 1 }
+                    rows = BrinkCatalogStore.previews(app, slice).filterNotNull()
+                    next = n.offset + slice.size
+                    if (n.kind != "manual") predicate = { true }
                 }
-                total = ids.size
-                val slice = ids.asSequence().drop(n.offset).take(128).toList()
-                sourceOffsets = slice.withIndex().associate { it.value to n.offset + it.index + 1 }
-                rows = slice.mapNotNull { BrinkCatalogStore.preview(app, it) }
-                next = n.offset + slice.size
-                if (n.kind != "manual") predicate = { true }
             }
             "show", "files" -> {
                 val page = BrinkCatalogStore.showPreviewPage(app, if (n.kind == "files") "local-files" else n.id, n.offset, 128)

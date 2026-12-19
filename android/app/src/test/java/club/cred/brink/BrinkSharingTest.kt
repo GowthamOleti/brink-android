@@ -53,6 +53,16 @@ class BrinkSharingTest {
         assertEquals("1:02:03", BrinkShareLinks.clock(3_723_000))
     }
 
+    @Test fun episodeSharePrefersBrinkEvenWithAPublisherPage() = kotlinx.coroutines.runBlocking {
+        val item = episode.copy(link = "https://example.com/episode")
+        val text = BrinkShareLinks.shortShareText(RuntimeEnvironment.getApplication(), item)
+        val url = Uri.parse(text.lines().last())
+        assertEquals("trybrink.app", url.host)
+        assertFalse(text.contains(item.link))
+        val opened = BrinkShareLinks.parse(Uri.parse("brink://podcast?d=${url.lastPathSegment}"))
+        assertEquals(BrinkShareLinks.Request(item.feedUrl, item.guid, item.audio, 0), opened)
+    }
+
     @Test fun webLinksMatchTheIphoneTokenFormat() {
         val art = episode.copy(artworkUrl = "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/aa/bb/cc/600x600bb.jpg")
         val expected = BrinkWebShareLinks.Payload("https://example.com/feed.xml", "The Show", "",

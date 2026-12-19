@@ -28,7 +28,6 @@ import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
@@ -86,7 +85,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         CompositionLocalProvider(LocalBrinkPlusPaywall provides openPlusPaywall) {
         mainUi.SaveableStateProvider("main") {
-        state.current?.let { BrinkPlayerChapterLoader(it, state, model) }
+        state.current?.let { episode ->
+            BrinkPlayerChapterLoader(episode, model)
+            LaunchedEffect(episode.id, episode.chaptersUrl) {
+                BrinkConnectivity.networkRestored.collect { model.ensureChapters(episode, reconnected = true) }
+            }
+        }
         val chapterArtwork = rememberPlayerChapterArtworkUrl(state.current, state)
         val playbackPalette = state.current?.let {
             rememberStripPalette(it.artwork, chapterArtwork ?: brinkEpisodeArtwork(it, BrinkArtworkSurface.Player), cacheOnly = true, holdKey = it.id)
@@ -114,8 +118,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val homeBackdrop = if (rememberBrinkDeviceProfile().decorativeEffects) rememberBrinkHomeBackdropState() else null
         val backdropBlur = rememberBrinkBackdropBlurState()
-        CompositionLocalProvider(LocalBrinkHomeBackdrop provides homeBackdrop, LocalBrinkBackdropBlur provides backdropBlur) {
+        val posterLaunch = remember { BrinkPosterLaunch() }
+        CompositionLocalProvider(LocalBrinkPosterLaunch provides posterLaunch, LocalBrinkHomeBackdrop provides homeBackdrop, LocalBrinkBackdropBlur provides backdropBlur) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
+        var chartGenre by rememberSaveable { mutableStateOf<Int?>(null) }
+        var browsingNetworks by rememberSaveable { mutableStateOf(false) }
+        var networkId by rememberSaveable { mutableStateOf<String?>(null) }
         var searchReturnTab by rememberSaveable { mutableIntStateOf(0) }
         var desktopSearchRequest by remember { mutableStateOf<Any?>(null) }
         var showId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -153,6 +161,10 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
+        val pullSpring = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+        val playerPull = remember(state.current?.id, pullSpring) {
+            BrinkPlayerPull(pullSpring) { player = false; zoomFromMiniPlayer = false }
+        }
         // The strip's cover entrance plays once per episode; rotation or a remount of the strip does not replay it.
         var stripRevealedEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
         LaunchedEffect(state.current?.id, state.connected) {
@@ -160,7 +172,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         // The player is drawn in this window over the page (see BrinkFullScreen inWindow): it owns the bars,
         // and the page underneath leaves the accessibility tree and keyboard focus while it is shown.
-        val playerCovering = player && state.current != null
+        val playerCovering = (player || playerPull.active) && state.current != null
         LaunchedEffect(Unit) { if (BrinkTab.primary.none { it.id == tab }) tab = BrinkTab.Search.id }
         // "Open Brink to": applied once per process start, and only while the app is still on its default page,
         // so a shortcut, a notification or a restored page wins.
@@ -185,13 +197,16 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             profile -> "profile"
             show != null -> "show:${show.id}"
             collectionRoute != null -> collectionRoute
+            chartGenre != null -> "chart:$chartGenre"
+            tab == BrinkTab.Search.id && networkId != null -> "network:$networkId"
+            tab == BrinkTab.Search.id && browsingNetworks -> "networks"
             else -> "tab:$tab"
         }
         val expectedReleases = scheduleOrigin == baseRoute
         val route = if (expectedReleases) "schedule" else baseRoute
         val showingShow = route.startsWith("show:")
         val coverShows = !rememberBrinkDeviceProfile().constrained
-        val pageUnderShow = collectionRoute ?: "tab:$tab"
+        val pageUnderShow = collectionRoute ?: chartGenre?.let { "chart:$it" } ?: "tab:$tab"
         val overlayShow = route.takeIf { coverShows && showingShow && scheduleOrigin == null && pageUnderShow == "tab:0" }
         val smallLibrary = BrinkLibraryPolicy.hasFewFollowedShows(state.followed)
         val activeHomeBackdrop = homeBackdrop?.takeIf { (route == "tab:0" || overlayShow != null) && state.loaded && !smallLibrary }
@@ -205,6 +220,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept()
         }
         fun showEpisode(id: String, visit: String = java.util.UUID.randomUUID().toString(), handoffPosition: Long? = null) {
+            posterLaunch.source = posterLaunch.pending
+            posterLaunch.pending = null
             episodeVisit = visit
             episodeHandoffPosition = handoffPosition
             episodeId = id
@@ -242,6 +259,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         LaunchedEffect(state.loaded, state.restoring, state.catalogVersion, state.followed, state.archived,
             state.completed, state.librarySettings.inbox) {
             BrinkHomeWidgets.refresh(widgetContext)
+            BrinkRecentWidgets.refresh(widgetContext)
         }
         LaunchedEffect(launchRequest?.token, state.loaded, state.connected, state.restoring, state.loadFailed) {
             val request = launchRequest ?: return@LaunchedEffect
@@ -249,6 +267,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             if (!state.loaded || state.restoring) return@LaunchedEffect
             if ((request.target == BrinkShortcutTarget.Resume || request.target is BrinkShortcutTarget.WidgetPlay) && !state.connected) return@LaunchedEffect
             if (state.loadFailed) { backup = true; return@LaunchedEffect }
+            chartGenre = null
+            browsingNetworks = false
+            networkId = null
             backup = false; settings = false; profile = false; showId = null; episodeId = null; collection = null; scheduleOrigin = null
             collectionFromProfile = false
             player = false; zoomFromMiniPlayer = false
@@ -258,7 +279,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 is BrinkShortcutTarget.WidgetPlay -> {
                     tab = 0
                     model.episodePreview(target.id)?.let { episode ->
-                        if (episode.showId in state.followed && episode.id !in state.archived && episode.id !in state.completed) {
+                        val eligible = if (target.recent) state.history.any { it.episodeId == episode.id }
+                        else episode.showId in state.followed && episode.id !in state.archived && episode.id !in state.completed
+                        if (eligible) {
                             model.play(episode)
                         }
                     }
@@ -309,6 +332,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     profile = collectionFromProfile
                     collectionFromProfile = false
                 }
+                chartGenre != null -> chartGenre = null
+                tab == BrinkTab.Search.id && networkId != null -> networkId = null
+                tab == BrinkTab.Search.id && browsingNetworks -> browsingNetworks = false
                 tab == 3 -> tab = searchReturnTab
                 else -> tab = 0
             }
@@ -316,7 +342,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val pageScope = rememberCoroutineScope()
         val backSettle = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         PredictiveBackHandler(!playerCovering && episodeId == null &&
-            (backup || expectedReleases || profile || settings || showId != null || collection != null || tab != 0)) { events ->
+            (backup || expectedReleases || profile || settings || showId != null || collection != null || chartGenre != null || tab != 0)) { events ->
             // Back during a pending episode open only cancels it, so the page does not preview leaving.
             val stay = model.openingEpisode
             val animate = !stay && (kotlin.coroutines.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) > 0f
@@ -414,6 +440,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 if (collectionFromProfile) { showId = null; collection = null; collectionFromProfile = false }
                 profile = true
             } else {
+                chartGenre = null
+                browsingNetworks = false
+                networkId = null
                 if (index == 3 && tab != 3) searchReturnTab = tab
                 tab = index; showId = null; collection = null; profile = false; collectionFromProfile = false
                 if (alreadyOnSearch) desktopSearchRequest = Any()
@@ -438,6 +467,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         BrinkAdaptiveShell(selectedTab, onSelectTab, hideNavigation = route.startsWith("show:")) { layout ->
         val window = brinkWindowSizeDp()
+        val book = layout.showBook
+        val showControls = if (book == null) Modifier else Modifier.padding(start = (book.first + book.gap).dp)
         val stripEpisode = state.current?.takeIf {
             state.loaded && brinkUsesPlayerStrip(state.librarySettings.bottomPlayerStyle, layout.navigation,
                 window.width, window.height, folded = LocalBrinkFoldingFeature.current != null,
@@ -512,8 +543,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     )
                 }
             },
-            snackbarHost = { BrinkSnackbarHost(snackbar) },
-            bottomBar = { Box(Modifier.fillMaxWidth().then(if (layout.navigation != BrinkNavigation.Bottom)
+            snackbarHost = { BrinkSnackbarHost(snackbar, showControls) },
+            bottomBar = { CompositionLocalProvider(LocalPlayerPull provides playerPull) { Box(showControls.fillMaxWidth().then(if (layout.navigation != BrinkNavigation.Bottom)
                 Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier),
                 contentAlignment = Alignment.BottomCenter) {
                 val artwork: @Composable () -> Unit = {
@@ -525,25 +556,26 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             onClick = { openShow(episode.showId) }, holdPreviousArtwork = true) }
                     }
                 }
+                val audioZoom = state.playbackSettings.videoAsAudio ||
+                    (state.current?.let(BrinkMediaTypePolicy::isVideo) == false && state.videoWidth == 0 && state.videoHeight == 0)
                 val open: () -> Unit = {
                     model.cancelEpisodeResolution()
                     haptic(false)
                     // SurfaceView video is composed independently of the rounded zoom layer.
-                    zoomFromMiniPlayer = state.playbackSettings.videoAsAudio ||
-                        (state.current?.let(BrinkMediaTypePolicy::isVideo) == false && state.videoWidth == 0 && state.videoHeight == 0)
+                    zoomFromMiniPlayer = audioZoom
                     player = true
                 }
                 val playPause: () -> Unit = { haptic(false); model.togglePlayback() }
-                val skip: () -> Unit = { haptic(false); model.skip(state.skipForwardSeconds) }
-                val queue: () -> Unit = { onSelectTab(1) }
                 val more: () -> Unit = { haptic(true); miniMenu = true }
                 val classicBase = playbackColors ?: MaterialTheme.colorScheme
-                val playerColors = remember(classicBase) {
-                    val playFill = brinkPlayerTransportFill(lerp(classicBase.primary, Color.White, .72f))
-                    val secondary = brinkPlayerButtonPalette(classicBase.background)
-                    classicBase.copy(primary = playFill, onPrimary = brinkPlayerPlayInk(playFill),
-                        secondaryContainer = secondary.fill, onSecondaryContainer = secondary.ink)
+                val playerColors = remember(classicBase, playbackPalette?.dominant) {
+                    val playFill = BrinkArtworkTones.miniPlayerFill(classicBase.surfaceContainerHigh,
+                        playbackPalette?.dominant ?: classicBase.primary, classicBase.primary)
+                    classicBase.copy(primary = playFill, onPrimary = BrinkArtworkTones.ink(playFill))
                 }
+                val pullGesture = playerPull.gesture(Modifier,
+                    audioZoom && rememberBrinkDeviceProfile().decorativeEffects && LocalBrinkSpatialChrome.current == null,
+                    open)
                 if (layout.navigation == BrinkNavigation.Bottom) {
                     val strip: (@Composable () -> Unit)? = if (stripEpisode == null) null else {
                         {
@@ -555,32 +587,32 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             BrinkPlayerStrip(stripEpisode, state, model, playColor = playColor,
                                 glowColor = playbackPalette?.dominant?.takeUnless { playerCovering || miniMenu || episodeId != null },
                                 artworkUrl = chapterArtwork ?: originalArt, fallbackArtworkUrl = originalArt,
-                                modifier = with(playerZoomAnchor) { Modifier.zoomAnchor() }, revealedEpisodeId = stripRevealedEpisodeId,
+                                modifier = with(playerZoomAnchor) { pullGesture.zoomAnchor() }, revealedEpisodeId = stripRevealedEpisodeId,
                                 onRevealed = { stripRevealedEpisodeId = it }, onOpen = open, onMore = more)
                         }
                     }
                     BrinkBottomPlayerLayout(strip, onNavigationCovered = { stripCoversNavigation = it }) {
                         BrinkBottomChrome(state = bottomChrome, placement = checkNotNull(chromePlacement), selectedTab = tab, modifier = Modifier.widthIn(max = BrinkLayout.CHROME_MAX),
                             onSelectTab = onSelectTab, episode = state.current.takeIf { stripEpisode == null }, playing = state.playing,
-                            buffering = state.buffering, queueCount = state.queue.size, skipForwardSeconds = state.skipForwardSeconds,
-                            playerColors = playerColors, playerZoomAnchor = playerZoomAnchor, artwork = artwork, onOpen = open,
-                            onPlayPause = playPause, onSkipForward = skip, onQueue = queue, onMore = more, onClose = model::endPlayback,
+                            buffering = state.buffering,
+                            playerColors = playerColors, playerZoomAnchor = playerZoomAnchor, pullGesture = pullGesture, artwork = artwork, onOpen = open,
+                            onPlayPause = playPause, onMore = more, onClose = model::endPlayback,
                             showNavigation = showNavigation, dockedToPlayerStrip = strip != null)
                     }
                 } else state.current?.let { episode ->
                     val miniPlayer: @Composable () -> Unit = {
                         MaterialTheme(colorScheme = playerColors) {
-                            PocketMiniPlayer(episode.title, episode.showTitle, state.playing, state.buffering, state.queue.size,
+                            PocketMiniPlayer(episode.title, episode.showTitle, state.playing, state.buffering,
                                 artwork = artwork, modifier = Modifier.widthIn(max = BrinkLayout.CHROME_MAX).navigationBarsPadding(),
-                                zoomAnchor = with(playerZoomAnchor) { Modifier.zoomAnchor() }.queueDropTarget(),
-                                skipForwardSeconds = state.skipForwardSeconds, onOpen = open, onPlayPause = playPause,
-                                onSkipForward = skip, onQueue = queue, onLongPress = more, onClose = model::endPlayback)
+                                zoomAnchor = with(playerZoomAnchor) { pullGesture.zoomAnchor() }.queueDropTarget(),
+                                onOpen = open, onPlayPause = playPause,
+                                onLongPress = more, onClose = model::endPlayback)
                         }
                     }
                     val spatialChrome = LocalBrinkSpatialChrome.current
                     if (spatialChrome != null) spatialChrome.player(miniPlayer) else miniPlayer()
                 }
-            } },
+            } } },
         ) { padding ->
             // Keep the viewport edge-to-edge. Scroll containers use the measured control
             // stack as trailing content padding so their final items clear the overlays.
@@ -600,30 +632,39 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 val pageTopInset = rememberHeldWhile(frozen, topInset)
                 val pageBottomInset = rememberHeldWhile(frozen, maxOf(bottomInset, padding.calculateBottomPadding()))
                 // Keep the outgoing page's button still when navigation resets the bar to expanded.
-                val createButtonDrop: () -> androidx.compose.ui.unit.Dp = remember(frozen, chromePlacement) {
+                val measuredChrome = pageBottomInset - bottomInset
+                val createButtonDrop: () -> androidx.compose.ui.unit.Dp = remember(frozen, chromePlacement, measuredChrome) {
                     if (frozen) {
-                        val held = chromePlacement?.createButtonDrop() ?: BrinkSpacing.space0
+                        val held = chromePlacement?.createButtonDrop(measuredChrome) ?: BrinkSpacing.space0
                         ({ held })
-                    } else ({ chromePlacement?.createButtonDrop() ?: BrinkSpacing.space0 })
+                    } else ({ chromePlacement?.createButtonDrop(measuredChrome) ?: BrinkSpacing.space0 })
                 }
                 DisposableEffect(destination) { onDispose { backPreview.retire(destination) } }
                 CompositionLocalProvider(LocalBrinkPageTopInset provides pageTopInset,
                     LocalBrinkPageBottomInset provides pageBottomInset,
                     LocalBrinkCreateButtonDrop provides createButtonDrop) {
-                val maxWidth = when {
+                val widthCap = when {
+                    book != null && destination.startsWith("show:") -> androidx.compose.ui.unit.Dp.Infinity
                     smallLibrary && destination == "tab:0" -> BrinkLayout.READABLE_MAX
                     destination == "tab:0" -> BrinkLayout.HOME_MAX
                     destination == "tab:2" || destination == BrinkTab.Playlists.route -> BrinkLayout.LIBRARY_MAX
                     destination == "settings" -> BrinkLayout.SETTINGS_MAX
-                    destination.startsWith("show:") -> BrinkLayout.LIBRARY_MAX
+                    destination.startsWith("show:") || destination.startsWith("network:") ||
+                        destination.startsWith("chart:") || destination == "networks" -> BrinkLayout.LIBRARY_MAX
                     else -> BrinkLayout.READABLE_MAX
                 }
                 val topFade = if (state.loaded && !destination.startsWith("show:") && destination != "tab:0")
                     Modifier.brinkPageTopFade(topInset) { pageColor } else Modifier
                 // Tab pages scroll under the status bar with no floating bar of their own, so they blur there.
-                val statusBlur = if (state.loaded && destination.startsWith("tab:")) Modifier.brinkStatusBarBlur(topInset) else Modifier
-                Box(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade).then(statusBlur),
-                    contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
+                val statusBlur = if (state.loaded && (destination.startsWith("tab:") ||
+                    (tab == 0 && destination.startsWith("chart:")))) Modifier.brinkStatusBarBlur(topInset) else Modifier
+                BoxWithConstraints(Modifier.fillMaxSize().brinkBackPreview(backPreview, destination).then(topFade).then(statusBlur),
+                    contentAlignment = Alignment.TopCenter) {
+                    val margin = if (destination.startsWith("show:")) BrinkSpacing.space0
+                        else BrinkAdaptivePolicy.widthClass(maxWidth.value).extraMargin
+                    val pageWidth = minOf(widthCap, maxWidth - margin * 2)
+                    val pageHeight = maxHeight
+                    Box(Modifier.padding(horizontal = margin).brinkReadableWidth(widthCap)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
                     { model.cancelEpisodeResolution(); haptic(false); if (!profile) profileOpening++; profile = true }
                 } else null
@@ -637,6 +678,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         onImport = { import.launch(arrayOf("application/json", "application/octet-stream")) })
                     destination == "settings" -> key(settingsCategory) {
                         SettingsScreen(state, model, onBack = ::back, initialCategory = settingsCategory, onBackup = { backup = true },
+                            openMix = { onSelectTab(BrinkTab.UpNext.id) },
                             onImportOpml = pickOpml,
                             onRestore = { import.launch(arrayOf("application/json", "application/octet-stream")) })
                     }
@@ -646,7 +688,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         key(scheduleOpening, releases.schedule?.day) {
                             BrinkExpectedReleasesPage(releases, state.followed.isNotEmpty(), onBack = ::back,
                                 openShow = ::openShowReturningToProfile, openEpisode = ::openEpisode, play = play,
-                                enqueue = { episode, next -> model.enqueue(episode, next) })
+                                enqueue = { episode, next -> model.enqueue(episode, next) },
+                                playlistEntry = { id, close -> brinkPlaylistMenuEntry(id, state, model, close) })
                         }
                     }
                     destination == "profile" -> ProfileScreen(state, model, onImportOpml = pickOpml,
@@ -665,19 +708,21 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         if (liveTheme != null) pageTheme.value = liveTheme
                         val artworkTheme = liveTheme ?: pageTheme.value
                             ?: rememberEdgeArtworkTheme(destinationShow.artwork, destinationShow.artworkUrl, holdKey = destinationShow.id)
-                        val colors = artworkTheme.colors
-                        CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme.top) { MaterialTheme(colorScheme = colors) {
-                            Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
-                                key(destinationShow.id) {
-                                    ShowScreen(destinationShow, state, model, openShow = ::openShow,
-                                        onBack = ::back, onToolbarScrolled = { scrolled ->
-                                            if (showId == destinationShow.id) showToolbarScrolled = scrolled
-                                        }, onOpenEpisode = ::openEpisode) {
-                                            playFrom(it, BrinkAutoPlaySource.Show(destinationShow.id))
-                                        }
+                        BrinkArtworkTheme(artworkTheme) { shown ->
+                            val colors = shown.colors
+                            CompositionLocalProvider(LocalBrinkCoverTop provides shown.top) {
+                                Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
+                                    key(destinationShow.id) {
+                                        ShowScreen(destinationShow, state, model, book, openShow = ::openShow,
+                                            onBack = ::back, onToolbarScrolled = { scrolled ->
+                                                if (showId == destinationShow.id) showToolbarScrolled = scrolled
+                                            }, onOpenEpisode = ::openEpisode) {
+                                                playFrom(it, BrinkAutoPlaySource.Show(destinationShow.id))
+                                            }
+                                    }
                                 }
                             }
-                        } }
+                        }
                     }
                     destination.startsWith("collection:") -> destination.removePrefix("collection:").let { name ->
                         CollectionScreen(name, state, model, { playFrom(it, BrinkAutoPlaySource.forCollection(name)) }, ::openShow,
@@ -703,7 +748,26 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     }, ::openShow, discover = { onSelectTab(3) }, profile = openProfile,
                         openPlaylists = { playlistsOpening++; onSelectTab(BrinkTab.Playlists.id) },
                         openSettings = { category -> settingsCategory = category.name; settings = true })
+                    destination.startsWith("chart:") -> {
+                        val category = destination.removePrefix("chart:").toIntOrNull()?.let(BrinkPodcastCharts::category)
+                        if (category != null) BrinkCategoryChartPage(category, state.librarySettings.storefront(), model,
+                            rememberDiscoverActions(state, model, { openDirectoryShow(it.id, it) }, play) { row ->
+                                model.openRemoteEpisode(row) { showEpisode(it) }
+                            }, ::back, home = state.takeIf { tab == 0 })
+                        else LaunchedEffect(destination) { chartGenre = null }
+                    }
+                    destination == "networks" -> BrinkNetworkDirectory(back = ::back, open = { networkId = it })
+                    destination.startsWith("network:") -> {
+                        val network = BrinkPodcastNetworks.network(destination.removePrefix("network:"))
+                        if (network != null) BrinkNetworkPage(network, state.librarySettings.storefront(),
+                            rememberDiscoverActions(state, model, { openDirectoryShow(it.id, it) }, play), ::back)
+                        else LaunchedEffect(destination) { networkId = null }
+                    }
                     destination == "tab:3" -> SearchScreen(state, model, play, ::openShow,
+                        inlineProfile = pageWidth >= 400.dp,
+                        docked = BrinkAdaptivePolicy.dockSearch(pageWidth.value, pageHeight.value),
+                        openCategoryChart = { chartGenre = it.genre },
+                        openNetwork = { networkId = it }, openNetworks = { browsingNetworks = true },
                         interests = extraState.topics, openChartShow = { openDirectoryShow(it.id, it) },
                         openRemoteEpisode = { row ->
                             model.openRemoteEpisode(row) { showEpisode(it) }
@@ -715,6 +779,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     else -> HomeScreen(state, model, play, ::openShow, { onSelectTab(3) }, ::openEpisode, snackbar,
                         playerEpisodeId = state.current?.id?.takeIf { playerCovering && !leaving && episodeId == null },
                         openProfile = openProfile, releaseSchedule = releaseSchedule,
+                        interests = extraState.topics, openGenre = { model.cancelEpisodeResolution(); haptic(false); chartGenre = it },
                         openSchedule = { haptic(false); openSchedule("tab:0") },
                         openContinueListening = {
                             model.cancelEpisodeResolution(); haptic(false)
@@ -741,7 +806,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val destinationVisit = episodeVisit
         if (destinationEpisode != null && !state.restoring && !state.loadFailed) key(destinationEpisode, destinationVisit) {
             BrinkEpisodeDestination(destinationEpisode, state, model,
-                handoffPosition = episodeHandoffPosition, snackbar = snackbar,
+                handoffPosition = episodeHandoffPosition, snackbar = snackbar, poster = posterLaunch.source,
                 onClose = { if (episodeVisit == destinationVisit) episodeId = null },
                 onShow = { if (episodeVisit == destinationVisit) {
                     val under = showId.takeUnless { profile }
@@ -761,13 +826,14 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         if (playerCovering) {
             val current = requireNotNull(state.current)
             val originalArt = brinkEpisodeArtwork(current, BrinkArtworkSurface.Player)
-            val artworkTheme = rememberEdgeArtworkTheme(current.artwork, chapterArtwork ?: originalArt, originalArt, player = true, holdKey = current.id)
-            MaterialTheme(colorScheme = artworkTheme.colors) {
-                CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme.top) {
+            val targetTheme = rememberEdgeArtworkTheme(current.artwork, chapterArtwork ?: originalArt, originalArt, player = true, holdKey = current.id)
+            BrinkArtworkTheme(targetTheme) { artworkTheme ->
+                CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme.top, LocalPlayerPull provides playerPull) {
                     BrinkFullScreen(
+                        pull = playerPull,
                         onDismiss = { player = false; zoomFromMiniPlayer = false },
                         spanFold = true, inWindow = true, paneTitle = current.title,
-                        zoomFrom = if (zoomFromMiniPlayer) { { playerZoomAnchor.bounds(bottomChrome.compact) } } else null,
+                        zoomFrom = if (zoomFromMiniPlayer || playerPull.active) { { playerZoomAnchor.bounds(bottomChrome.compact) } } else null,
                     ) { dismiss ->
                         Box(Modifier.fillMaxSize()) {
                             PlayerScreen(state, model, playColor = artworkTheme.playColor, onClose = dismiss,
@@ -788,8 +854,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 buffering = youTube.buffering, durationMs = youTube.durationMs, speed = youTube.speed,
                 playbackError = null, videoWidth = 0, videoHeight = 0)
             val originalArt = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player)
-            val artworkTheme = rememberEdgeArtworkTheme(episode.artwork, originalArt, originalArt, player = true, holdKey = episode.id)
-            MaterialTheme(colorScheme = artworkTheme.colors) {
+            val targetTheme = rememberEdgeArtworkTheme(episode.artwork, originalArt, originalArt, player = true, holdKey = episode.id)
+            BrinkArtworkTheme(targetTheme) { artworkTheme ->
                 CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme.top,
                     LocalBrinkPlaybackPosition provides youTube.position) {
                     BrinkFullScreen(onDismiss = model::closeYouTube, spanFold = true, inWindow = true, paneTitle = episode.title) { dismiss ->

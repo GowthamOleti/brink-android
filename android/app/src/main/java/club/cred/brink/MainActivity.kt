@@ -37,6 +37,7 @@ import androidx.window.layout.WindowInfoTracker
 class MainActivity : ComponentActivity() {
     private val desktopShortcuts = BrinkDesktopShortcuts()
     private var pendingLaunch by mutableStateOf<BrinkShortcutRequest?>(null)
+    private var pendingLive by mutableStateOf(false)
     private var pendingImport by mutableStateOf<android.net.Uri?>(null)
     /** An opened "Share shows" link (trybrink.app/list#…); the list lives in the link itself. */
     private var pendingShowList by mutableStateOf<String?>(null)
@@ -67,6 +68,7 @@ class MainActivity : ComponentActivity() {
         BrinkAppLanguages.migrateLegacySelection(this)
         pendingLaunch = if (savedInstanceState == null) parseLaunch(intent)
             else BrinkLaunchRequestState.restore(savedInstanceState)
+        pendingLive = savedInstanceState?.getBoolean("brink.live") ?: (intent.action == BrinkLiveAlerts.OPEN)
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
         pendingShowList = if (savedInstanceState == null) BrinkIncomingShowLists.parse(intent)
@@ -126,6 +128,9 @@ class MainActivity : ComponentActivity() {
                 BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
                     if (pendingLaunch?.token == consumed) pendingLaunch = null
                 }
+                if (pendingLive) androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
+                    BrinkRadioSheet(model, state, fromNotification = true) { pendingLive = false }
+                }
                 pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(BRINK_DARK_MODE_AVAILABLE && androidx.compose.foundation.isSystemInDarkTheme())) {
                     BrinkIncomingPodcastList(uri, state, model) { pendingImport = null }
                 } }
@@ -164,6 +169,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.action == BrinkLiveAlerts.OPEN) pendingLive = true
         pendingLaunch = parseLaunch(intent)
         pendingImport = BrinkIncomingPodcastLists.parse(intent)
         BrinkIncomingShowLists.parse(intent)?.let { pendingShowList = it }
@@ -220,6 +226,7 @@ class MainActivity : ComponentActivity() {
         pictureInPicture = isInPictureInPictureMode
     }
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("brink.live", pendingLive)
         pendingImport?.let { outState.putString("brink.pendingOpml", it.toString()) }
         pendingShowList?.let { outState.putString("brink.pendingShowList", it) }
         BrinkLaunchRequestState.save(this, outState, pendingLaunch)

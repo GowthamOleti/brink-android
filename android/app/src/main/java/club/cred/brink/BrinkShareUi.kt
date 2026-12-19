@@ -23,18 +23,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
+internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkViewModel, together: Boolean = false, onDismiss: () -> Unit) {
     val current = state.current?.id == episode.id
     // Read the live position once per page, not every tick: a ticking value would re-encode the QR code each second.
     val live = LocalBrinkPlaybackPosition.current
-    var page by rememberSaveable(episode.id) { mutableStateOf("menu") }
+    var page by rememberSaveable(episode.id) { mutableStateOf(if (together) "together" else "menu") }
+    // Keep the host outside the lazy item. Layout and keyboard changes can dispose a row.
+    val room = if (page == "together") rememberBrinkRoom(episode, state, model) else null
     val position = remember(episode.id, page, current) { if (current) live.value else 0L }
     val feedback = LocalBrinkFeedback.current
-    BrinkPlaybackModalSheet(stringResource(when (page) { "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
+    BrinkPlaybackModalSheet(stringResource(when (page) { "together" -> R.string.brink_together; "card" -> R.string.brink_ui_share_card_61f132; "qr" -> R.string.brink_ui_qr_code_2c24d3
         "clip" -> R.string.brink_ui_create_clip_6cc23f; else -> R.string.brink_ui_share_episode_5a0321 }), onDismiss, headerIcon = BrinkSymbols.Share,
         // Back from the card, QR or clip page returns to the share options; it closed the whole sheet.
         onBack = { page = "menu" }.takeIf { page != "menu" }) { dismiss ->
         when (page) {
+            "together" -> item("together") { if (room != null) BrinkTogetherPage(episode, state, model, room) }
             "card" -> item { BrinkShareCardEditor(BrinkCardContent(episode), state.sharing) { format, caption, style ->
                 model.shareCard(episode, format, caption, style = style); dismiss()
             } }
@@ -59,7 +62,7 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
                         }
                     }
                     Text(when {
-                        !link.startsWith("brink://") -> stringResource(R.string.brink_ui2_qr_scan_publisher)
+                        !link.startsWith("https://${BrinkWebShareLinks.HOST}/p/") -> stringResource(R.string.brink_ui2_qr_scan_publisher)
                         position > 0 -> stringResource(R.string.brink_ui2_qr_scan_brink_at, BrinkShareLinks.clock(position))
                         else -> stringResource(R.string.brink_ui2_qr_scan_brink)
                     }, style = MaterialTheme.typography.bodyMedium)
@@ -69,7 +72,8 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
             }
             "clip" -> item { BrinkClipEditor(episode, state, model, dismiss) }
             else -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_share_29887a)) {
-                BrinkSettingsAction(stringResource(R.string.brink_ui_episode_link_e94fca), stringResource(R.string.brink_ui_publisher_link_and_a_brink_link_9893c8), BrinkSymbols.Link, true) { model.shareEpisode(episode, null); dismiss() }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_episode_link_e94fca), stringResource(R.string.brink_ui_share_link_712a48), BrinkSymbols.Link, true) { model.shareEpisode(episode, null); dismiss() }
+                BrinkSettingsAction(stringResource(R.string.brink_together), stringResource(R.string.brink_room_help), BrinkSymbols.Share, true) { page = "together" }
                 if (current && position > 0) BrinkSettingsAction(stringResource(R.string.brink_label_link_at, BrinkShareLinks.clock(position)), stringResource(R.string.brink_ui_opens_at_this_moment_in_brink_2b17ab), BrinkSymbols.Schedule, true) {
                     model.shareEpisode(episode, position); dismiss() }
                 BrinkSettingsAction(stringResource(R.string.brink_ui_share_card_61f132), stringResource(R.string.brink_ui_square_story_or_landscape_image_571258), BrinkSymbols.Image, !state.sharing) { page = "card" }

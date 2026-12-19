@@ -108,7 +108,7 @@ internal object BrinkReviewPrompt {
         BrinkPersistenceExecutor.submit {
             val prefs = BrinkStorage.preferences(app, "brink-native")
             val installed = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).firstInstallTime }.getOrDefault(System.currentTimeMillis())
-            val ok = shouldAsk(BrinkProgress(app).snapshot().completed.size, installed, prefs.getLong(KEY, 0), System.currentTimeMillis())
+            val ok = shouldAsk(BrinkProgress(app).completedIds().size, installed, prefs.getLong(KEY, 0), System.currentTimeMillis())
             if (ok) prefs.commitChanges { putLong(KEY, System.currentTimeMillis()) }
             ok
         }.whenComplete { ok, _ ->
