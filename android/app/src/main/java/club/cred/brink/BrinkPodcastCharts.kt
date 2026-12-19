@@ -7,6 +7,15 @@ internal data class BrinkRankedShow(val rank: Int, val show: Show)
 
 internal data class BrinkChartCategory(val genre: Int, val name: String)
 
+internal class BrinkHomeExclusions(shows: List<Show>, private val followed: Set<String>) {
+    private val feeds = shows.asSequence().filter { it.id in followed }
+        .mapNotNull { BrinkFeedIdentity.key(it.feedUrl) }.toHashSet()
+
+    fun excludes(feed: String) = BrinkFeedIdentity.key(feed) in feeds
+    fun recommendations(rows: List<BrinkRankedShow>) =
+        rows.filterNot { it.show.id in followed || excludes(it.show.feedUrl) }
+}
+
 internal object BrinkPodcastCharts {
     private const val LikedShelfLimit = 3
 
@@ -63,16 +72,13 @@ internal object BrinkPodcastCharts {
     /** Pocket Casts' featured pills when the listener has picked no interests. */
     private val popularPills = listOf(1303, 1489, 1488, 1324, 1321, 1545, 1512, 1318, 1487, 1533)
 
+    fun homeGenres(interests: Set<String>) = categories(interests).take(5)
+
     fun mainCategories(): List<BrinkChartCategory> = mainCategories.map { (genre, name) -> BrinkChartCategory(genre, name) }
 
     /** Interest shelves first, then popular categories, capped like Pocket Casts' featured pill row. */
     fun pills(shelves: List<BrinkChartCategory>, limit: Int = 10): List<BrinkChartCategory> =
         (shelves + popularPills.map { BrinkChartCategory(it, mainCategories.getValue(it)) }).distinctBy { it.genre }.take(limit)
-
-    /** Keep the first five interests and fill any gaps with a mix of broad and narrower topics. */
-    fun discoveryTopics(interests: List<BrinkChartCategory>): List<BrinkChartCategory> =
-        (interests + listOf(1533, 1303, 1487, 1310, 1402).mapNotNull(::category))
-            .distinctBy { it.genre }.take(5)
 
     /** Large-list shelves: the listener's categories, or three popular ones so a fresh install still browses. */
     fun shelves(interestCategories: List<BrinkChartCategory>): List<BrinkChartCategory> =

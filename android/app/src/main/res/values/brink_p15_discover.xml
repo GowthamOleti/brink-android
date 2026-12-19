@@ -59,4 +59,23 @@
     <string name="brink_p15_network_pushkin">Malcolm Gladwell and friends, rethinking everything.</string>
     <string name="brink_p15_network_ted">Ideas worth spreading, now in your ears.</string>
     <string name="brink_p15_network_iheart">The shows everyone’s talking about.</string>
+    <string name="brink_shows_for_you">Shows for You</string>
+    <string name="brink_genre_description">Explore %1$s through fresh episodes and shows climbing the charts in %2$s.</string>
+    <string name="brink_genre_tech">Go inside the labs and teams building the next generation of devices and software. Hear engineers, critics and everyday users debate which inventions actually make life easier.</string>
+    <string name="brink_genre_design">Why does one chair feel just right while another sits empty? Meet the designers who obsess over the shape of a handle, the sound of a button and the way a city street flows.</string>
+    <string name="brink_genre_management">Go behind closed doors with people who lead teams and build products. Hear how they make tough calls, handle disagreements and help a good idea survive a crowded meeting.</string>
+    <string name="brink_genre_crime">Follow the trail from the first missing detail to the evidence that changes a case. Hear from reporters, investigators and families still searching for answers years later.</string>
+    <string name="brink_genre_business">What happens between a pitch and a profitable company? Founders and reporters trace the bets, rivalries and unexpected turns that build household names or bring them down.</string>
+    <string name="brink_genre_science">Travel from the floor of the ocean to the edges of the universe. Researchers explain how they test bold ideas, what surprised them and which questions still keep them awake.</string>
+    <string name="brink_genre_investing">Look beyond the daily swings in the market. Investors and analysts unpack company earnings, explain how they weigh risk and revisit the decisions that changed their portfolios.</string>
+    <string name="brink_genre_politics">Follow a proposal from the campaign trail to the negotiating table. Reporters and policy experts explain who has a say, what is at stake and how decisions play out in daily life.</string>
+    <string name="brink_genre_news">Catch up on the headlines, then stay with a story long enough to understand it. Local correspondents and international newsrooms bring context and voices from the scene.</string>
+    <string name="brink_genre_health">Explore the everyday habits behind sleep, movement and mental wellbeing. Listen to clinicians, researchers and people sharing what it takes to make changes that last.</string>
+    <string name="brink_genre_sports">Relive the turning point of a match with the people who saw it up close. Players, coaches and fans break down the tactics, the rivalries and the moments behind the score.</string>
+    <string name="brink_genre_film">Go behind the camera with the people who make your favourite films and series. Revisit a classic, pick apart a season finale or find a new release for your weekend watchlist.</string>
+    <string name="brink_genre_comedy">Drop into a stand-up set, an improvised scene or a conversation between friends that goes wildly off script. Hear comedians try out new material and tell stories from the road.</string>
+    <string name="brink_genre_gaming">Meet the people making the worlds you play in. From indie experiments to sprawling adventures, hear developers and players talk through new releases and revisit old favourites.</string>
+    <string name="brink_genre_history">Walk through a turning point in history in the company of people who were there. Historians use letters, recordings and forgotten archives to piece together how events unfolded.</string>
+    <string name="brink_genre_music">Hear how a song takes shape, from a rough voice memo to the final mix. Artists and producers pull apart familiar tracks and introduce the scenes and sounds that inspired them.</string>
+    <string name="brink_genre_culture">Listen to personal stories about family, identity and belonging. Writers and documentarians explore how the places we live and the traditions we inherit shape our relationships.</string>
 </resources>

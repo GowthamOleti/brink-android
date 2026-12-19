@@ -4,6 +4,24 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class BrinkPodcastChartsTest {
+    @Test fun homeFoldersUseOnlySelectedGenresUpToFive() {
+        val genres = BrinkPodcastCharts.homeGenres(setOf("Tech", "Cybersecurity", "Design", "Gaming"))
+        assertEquals(listOf(1318, 1402, 1509), genres.map { it.genre })
+        assertEquals(0, BrinkPodcastCharts.homeGenres(emptySet()).size)
+        assertEquals(5, BrinkPodcastCharts.homeGenres(BrinkOnboardingPolicy.allTopics.map { it.name }.toSet()).size)
+    }
+
+    @Test fun recommendationsExcludeFollowedIdsAndAlternateFeedUrls() {
+        val saved = show("1", "feed")
+        val other = show("2", "other")
+        val filter = BrinkHomeExclusions(listOf(saved, other), setOf(saved.id))
+        val chart = listOf(show("1", "new"), show("3", "feed/"), other)
+            .mapIndexed { index, show -> BrinkRankedShow(index + 1, show) }
+        assertEquals(listOf(chart.last()), filter.recommendations(chart))
+        assertEquals(true, filter.excludes("http://EXAMPLE.com/feed/"))
+        assertEquals(false, filter.excludes(other.feedUrl))
+    }
+
     @Test fun rankingSurvivesUnorderedLookupMissingMetadataAndDuplicateFeeds() {
         val ranks = BrinkPodcastCharts.legacyRanks("""
             {"feed":{"entry":[
