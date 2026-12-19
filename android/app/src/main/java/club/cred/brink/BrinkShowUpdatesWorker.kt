@@ -15,6 +15,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -55,8 +59,14 @@ internal object BrinkShowReleasePolicy {
             (previous?.watermark == watermark && previous.saturated)
         return BrinkReleaseLedger(watermark, boundaryIds.take(32), saturated) to releases
     }
-    fun batch(ids: List<String>, cursor: Int): List<String> = if (ids.isEmpty()) emptyList() else
-        List(minOf(4, ids.size)) { ids[(cursor.mod(ids.size) + it) % ids.size] }
+    fun batch(ids: List<String>, cursor: Int, size: Int = 4): List<String> = if (ids.isEmpty()) emptyList() else
+        List(minOf(size, ids.size)) { ids[(cursor.mod(ids.size) + it) % ids.size] }
+    /**
+     * Shows refreshed per pass and how many at once. Every followed show alerts, so four an hour left a
+     * 60-show library a day behind. Low-memory phones parse one feed at a time and take smaller passes.
+     */
+    fun passSize(constrained: Boolean): Int = if (constrained) 12 else 30
+    fun passParallelism(constrained: Boolean): Int = if (constrained) 1 else 3
 }
 
 /** Followed shows alert for new releases unless their bell is off. Alerts never queue, download or archive automatically; buttons act only when tapped. */
@@ -118,8 +128,9 @@ internal object BrinkShowUpdates {
         if (pending.size > BASELINE_BATCH) BrinkPersistenceExecutor.submit { reconcile(context) }
         val manager = WorkManager.getInstance(context)
         if (ids.isEmpty()) manager.cancelUniqueWork(WORK)
-        else manager.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<BrinkShowUpdatesWorker>(1, TimeUnit.HOURS)
+        // UPDATE keeps the running schedule but lets an app update change the interval.
+        else manager.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<BrinkShowUpdatesWorker>(30, TimeUnit.MINUTES)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build()).build())
     }
     private fun notificationsAllowed(context: Context): Boolean {
@@ -182,25 +193,27 @@ internal object BrinkShowUpdates {
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!notificationsAllowed(context)) return@withContext ListenableWorker.Result.success()
         val epoch = BrinkStorage.restoreEpoch()
+        val constrained = BrinkDeviceProfile.from(context).constrained
         val selected = BrinkPersistenceExecutor.submit {
             if (BrinkStorage.restoring) emptyList() else {
                 val ids = active(context)
                 val cursor = ledgers(context).getInt("cursor", 0)
-                val batch = BrinkShowReleasePolicy.batch(ids, cursor)
+                val batch = BrinkShowReleasePolicy.batch(ids, cursor, BrinkShowReleasePolicy.passSize(constrained))
                 check(ledgers(context).commitChanges { putInt("cursor", if (ids.isEmpty()) 0 else (cursor.mod(ids.size) + batch.size) % ids.size) })
                 batch
             }
         }.get()
         val repository = BrinkRepository(context)
         val progress = BrinkRefreshNotifications.begin(context, selected.size, BrinkLibrarySettingsStore(context).snapshot().notifyRefresh)
-        try { for (id in selected) {
+        val slots = Semaphore(BrinkShowReleasePolicy.passParallelism(constrained))
+        try { coroutineScope { selected.forEach { id -> launch { slots.withPermit {
             ensureActive()
-            if (!notificationsAllowed(context)) break
+            if (!notificationsAllowed(context)) return@withPermit
             try { check(context, repository, id, epoch) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* One unavailable publisher must not starve the next opted-in show. */ }
-            finally { progress?.advance() }
-        } } finally { progress?.close() }
+            finally { progress?.let { synchronized(it) { it.advance() } } }
+        } } } } } finally { progress?.close() }
         ListenableWorker.Result.success()
     }
 }

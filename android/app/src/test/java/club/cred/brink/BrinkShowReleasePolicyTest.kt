@@ -49,4 +49,14 @@ class BrinkShowReleasePolicyTest {
         assertEquals(listOf("only"), BrinkShowReleasePolicy.batch(listOf("only"), 3))
         assertTrue(BrinkShowReleasePolicy.batch(emptyList(), 1).isEmpty())
     }
+    @Test fun alertPassesCoverALibraryWithinHoursAndStaySmallOnLowMemoryPhones() {
+        val ids = (0 until 70).map(Int::toString)
+        val size = BrinkShowReleasePolicy.passSize(constrained = false)
+        // Three half-hour passes reach every one of 70 shows.
+        val seen = (0 until 3).flatMap { BrinkShowReleasePolicy.batch(ids, it * size, size) }.toSet()
+        assertEquals(ids.toSet(), seen)
+        assertEquals(ids.take(5), BrinkShowReleasePolicy.batch(ids.take(5), 0, size))
+        assertTrue(BrinkShowReleasePolicy.passSize(constrained = true) < size)
+        assertEquals(1, BrinkShowReleasePolicy.passParallelism(constrained = true))
+    }
 }
