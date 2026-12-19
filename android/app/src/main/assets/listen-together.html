@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- GPL-3.0-only. Playback projection adapted from ListenTogether, 2026-12-17. See assets/licenses/podcast-tools/NOTICE.txt. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Listen together · Brink</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fafafa;--ink:#171717;--tone:#ededed;--secondary:#505050}
+@media(prefers-color-scheme:dark){:root{--paper:#111;--ink:#fafafa;--tone:#262626;--secondary:#ccc}}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh}
+main{padding:1.5rem;width:min(100%,34rem);min-width:0}
+header{display:flex;gap:.75rem;align-items:center;font-size:1.125rem;font-weight:650}
+svg{width:3rem;height:3rem;flex:none;color:var(--paper);background:var(--ink);border-radius:40%}
+h1{line-height:1.12;font-size:clamp(1.75rem,6vw,2.5rem);letter-spacing:-.035em;overflow-wrap:anywhere;margin:2rem 0 1rem}
+p{color:var(--secondary);min-height:3em}
+button{width:100%;border:0;border-radius:3rem;background:var(--ink);color:var(--paper);font:inherit;font-weight:650;padding:1rem;cursor:pointer}
+button:active{border-radius:1rem}button:disabled{opacity:.5;cursor:default}
+section{border-radius:1.5rem;background:var(--tone);padding:1rem 1.25rem;margin:1.5rem 0;display:flex;align-items:center;gap:1rem}
+progress{flex:1;min-width:0;height:.75rem;accent-color:var(--ink)}
+small{font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+<main><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 21v6m6-13v20m6-24v28m6-21v14m6-10v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Brink · Listen together</header>
+<h1 id="title">Connecting…</h1>
+<p id="status" role="status">The host controls playback. Your browser streams the episode directly from the publisher.</p>
+<section><progress aria-label="Episode progress" id="bar" value="0"></progress><small id="time">0:00</small></section>
+<button disabled id="join">Join listening</button><audio preload="none"></audio>
+</main>
+<script>
+const audio=document.querySelector('audio'),button=document.querySelector('#join'),label=document.querySelector('#status');
+let state, joined=false, closed=false, failures=0, received=0;
+function target(s,elapsed){return Math.max(0,s.audioTime+(s.paused?0:elapsed*s.playbackRate/1000))}
+function sync(){
+ if(!joined||!state||closed||failures>=3)return;
+ const t=target(state,performance.now()-received);
+ if(audio.readyState>=1 && Math.abs(audio.currentTime-t)>.85) audio.currentTime=Math.min(t,audio.duration||t);
+ audio.playbackRate=state.playbackRate;
+ if(state.paused){audio.pause();label.textContent='Waiting for the host to play.'}
+ else{
+   label.textContent='Listening together';
+   if(audio.paused)audio.play().catch(e=>{if(e.name==='AbortError'||closed)return;joined=false;button.textContent='Tap to resume';label.textContent='Playback blocked or unavailable. Tap to retry.'})
+ }
+}
+button.onclick=()=>{
+ joined=!joined;button.textContent=joined?'Leave session':'Join listening';
+ if(!joined){audio.pause();label.textContent='You left the session.';return}
+ if(!audio.src)audio.src=state.url;
+ if(state.paused)audio.load();
+ sync()
+};
+audio.onloadedmetadata=sync;
+audio.ontimeupdate=()=>{const p=Math.floor(audio.currentTime);document.querySelector('#time').textContent=Math.floor(p/60)+':'+String(p%60).padStart(2,'0');if(Number.isFinite(audio.duration))document.querySelector('#bar').value=p/audio.duration};
+async function poll(){
+ const sent=performance.now(), controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),4500);
+ try{
+  const res=await fetch('state',{cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error('unavailable');
+  const next=await res.json();
+  if(new URL(next.url).protocol!=='https:'||(state&&state.url!==next.url))throw Error('changed');
+  failures=0;state=next;received=performance.now()-(performance.now()-sent)/2-Math.min(10000,next.age||0);
+  document.querySelector('#title').textContent=state.title;button.disabled=false;sync()
+ }catch{
+  if(++failures>=3){audio.pause();button.disabled=true;label.textContent='Host disconnected. Waiting to reconnect…'}
+  if(failures>=10){closed=true;label.textContent='Session ended. Ask the host for a new invitation.';return}
+ }finally{clearTimeout(timeout)}
+ setTimeout(poll,1000)
+}
+poll()
+</script></html>
