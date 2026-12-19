@@ -50,6 +50,7 @@ internal fun brinkSearchLink(query: String): BrinkSearchLink? {
 }
 
 private const val TICKER_HOLD_MS = 2_600L
+private const val TICKER_ROUNDS = 2
 
 /**
  * The empty search field's placeholder, flipping through what the field takes: "Search for shows", "Add RSS link",
@@ -64,9 +65,11 @@ internal fun BrinkSearchTicker(modifier: Modifier = Modifier) {
     val rolls = rememberBrinkDeviceProfile().decorativeEffects
     var index by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
-        while (true) {
+        // Two rounds, then it rests on "Search for shows". Rolling for as long as Discover stayed open drew frames
+        // every 2.6 s, each one re-recording the bottom bar's blur of the page.
+        while (index < phrases.size * TICKER_ROUNDS) {
             delay(TICKER_HOLD_MS)
-            index = (index + 1) % phrases.size
+            index++
         }
     }
     AnimatedContent(targetState = index, modifier = modifier.clearAndSetSemantics { contentDescription = spoken },
