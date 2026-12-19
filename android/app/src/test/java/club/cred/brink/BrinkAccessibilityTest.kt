@@ -52,6 +52,24 @@ class BrinkAccessibilityTest {
         assertTrue(brinkNeedsBoldTypography(true, android.content.res.Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED))
     }
 
+    @Test fun systemBoldUsesASeparateFontCacheWithoutIncreasingStyleWeight() {
+        assertFalse(brinkSystemBold(0))
+        assertFalse(brinkSystemBold(-100))
+        assertFalse(brinkSystemBold(android.content.res.Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED))
+        assertTrue(brinkSystemBold(300))
+
+        val normal = brinkTypography()
+        val systemBold = brinkTypography(systemBold = true)
+        for ((before, after) in listOf(normal.bodyMedium to systemBold.bodyMedium,
+            normal.titleSmallEmphasized to systemBold.titleSmallEmphasized)) {
+            assertEquals(before.fontWeight, after.fontWeight)
+            assertEquals(before.fontSize, after.fontSize)
+            assertEquals(before.lineHeight, after.lineHeight)
+            assertNotEquals(before.fontFamily, after.fontFamily)
+        }
+        assertEquals(normal.bodyMedium.fontFamily, brinkTypography().bodyMedium.fontFamily)
+    }
+
     @Test fun heavierTypePreservesSizeAndLineHeight() {
         val normal = brinkTypography()
         val bold = brinkTypography(bold = true)

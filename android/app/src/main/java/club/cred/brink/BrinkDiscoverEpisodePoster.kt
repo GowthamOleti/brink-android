@@ -75,7 +75,8 @@ private fun BrinkChartNumeral(rank: String, leading: Dp, overlap: Dp, artwork: C
     val ink = remember(artwork, scheme) {
         artwork?.let { BrinkArtworkTones.actionFill(scheme.background, it, 3f) } ?: scheme.onSurface
     }
-    val face by LocalFontFamilyResolver.current.resolve(brinkFlexFamily(BrinkOpticalTier.Display, emphasized = true), FontWeight.Black)
+    val family = brinkFlexFamily(BrinkOpticalTier.Display, emphasized = true, systemBold = LocalBrinkSystemBold.current)
+    val face by LocalFontFamilyResolver.current.resolve(family, FontWeight.Black)
     Spacer(Modifier.width(leading + overlap).height(RankedCardHeight).drawWithCache {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = face as Typeface

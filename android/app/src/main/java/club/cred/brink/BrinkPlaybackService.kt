@@ -128,6 +128,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var pauseRecordLoaded = false
     private var autoPlayJob: Job? = null
     private var publisherFallbackJob: Job? = null
+    private var publisherAudioModeJob: Job? = null
     private var cacheRequestedId: String? = null
     private val wholeEpisodeCacheStart = Runnable(::requestWholeEpisodeCache)
     private var mediaButtonsKey: String? = null
@@ -422,7 +423,11 @@ class BrinkPlaybackService : MediaLibraryService() {
             "autoBookmarks", "flipToPause" -> syncListeningTools()
             "cacheWholeEpisode" -> scheduleWholeEpisodeCache()
             "mediaActionsVisible", "mediaActions", "skipButtonsInNotification", "liked", "skipBackSeconds", "skipForwardSeconds" -> refreshMediaButtons()
-            "lockScreenArtwork", "videoAsAudio" -> applyEffects()
+            "lockScreenArtwork" -> applyEffects()
+            "videoAsAudio" -> {
+                applyEffects()
+                updatePublisherAudioMode()
+            }
             "skipPublisherAds", "skipRepeatedAds" -> loadPublisherAds(force = true)
             "lockScreenScrub" -> session?.let { libraryCallback?.refreshNotificationCommands(it) }
             "legacyBluetooth" -> applyEffects()
@@ -1702,6 +1707,43 @@ class BrinkPlaybackService : MediaLibraryService() {
         if (!BrinkAudioCachePolicy.remote(uri) || BrinkPublisherVideo.isHls(uri.toString(), source.mimeType.orEmpty())) return
         cacheRequestedId = item.mediaId
         BrinkWholeEpisodeCache.request(this, item.mediaId, uri.toString())
+    }
+
+    private fun updatePublisherAudioMode() {
+        publisherAudioModeJob?.cancel()
+        val player = engine ?: return
+        if (closing || advancing || BrinkStorage.restoring ||
+            player.deviceInfo.playbackType != androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL) return
+        val item = player.currentMediaItem ?: return
+        val uri = item.localConfiguration?.uri ?: return
+        if (!BrinkAudioCachePolicy.remote(uri)) return
+        val audioOnly = effectivePlaybackSettings().videoAsAudio
+        val wasAlternate = item.mediaMetadata.extras?.getBoolean(BrinkPublisherVideo.ITEM_ALTERNATE) == true
+        if (wasAlternate != audioOnly) return
+        val epoch = BrinkStorage.restoreEpoch()
+        val timeline = timelineSerial
+        val transition = transitionSerial
+        val intent = playIntentSerial
+        publisherAudioModeJob = serviceScope.launch {
+            val replacement = try { resolveEpisode(item.mediaId, allowVideo = !audioOnly)?.first }
+                catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) { null } ?: return@launch
+            val isAlternate = replacement.mediaMetadata.extras?.getBoolean(BrinkPublisherVideo.ITEM_ALTERNATE) == true
+            if (isAlternate == wasAlternate || replacement.localConfiguration?.uri == uri ||
+                closing || advancing || BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() ||
+                timeline != timelineSerial || transition != transitionSerial || intent != playIntentSerial ||
+                player.currentMediaItem?.mediaId != item.mediaId || player.currentMediaItem?.localConfiguration?.uri != uri ||
+                audioOnly != effectivePlaybackSettings().videoAsAudio ||
+                player.deviceInfo.playbackType != androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL) return@launch
+
+            // Keep the queue and continue from the latest position, even if the user sought during the read.
+            val index = player.currentMediaItemIndex
+            val position = player.currentPosition.coerceAtLeast(0)
+            val prepared = player.playbackState != Player.STATE_IDLE || player.playerError != null || player.playWhenReady
+            player.replaceMediaItem(index, replacement)
+            player.seekTo(index, position)
+            if (prepared) player.prepare()
+        }
     }
 
     private fun recoverPublisherAudio(player: Player, error: androidx.media3.common.PlaybackException) {

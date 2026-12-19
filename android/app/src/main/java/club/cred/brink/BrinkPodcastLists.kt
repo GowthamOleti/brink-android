@@ -273,23 +273,28 @@ internal fun BrinkIncomingPodcastList(uri: Uri, state: BrinkState, model: BrinkV
     val context = LocalContext.current.applicationContext
     val resources = androidx.compose.ui.platform.LocalResources.current
     var error by remember(uri) { mutableStateOf<String?>(null) }
-    val feeds by produceState<List<String>?>(null, uri) {
+    val feeds by produceState<BrinkOpmlRead?>(null, uri) {
         try { value = withContext(Dispatchers.IO) {
             val task = currentCoroutineContext()
             val file = context.contentResolver.openInputStream(uri)?.use { BrinkImportFiles.copy(context, it) { task.ensureActive() } }
                 ?: brinkFail(R.string.brink_ui2_podcast_list_unopened)
-            try { BrinkImportFiles.opml(file).also { brinkRequire(it.isNotEmpty(), R.string.brink_ui2_podcast_list_no_feeds) } }
+            try {
+                BrinkImportFiles.readOpml(file, checkActive = { task.ensureActive() }).also {
+                    brinkRequire(it.urls.isNotEmpty() || it.skipped.total > 0, R.string.brink_ui2_podcast_list_no_feeds)
+                }
+            }
             finally { file.delete() }
         } } catch (cancelled: CancellationException) { throw cancelled }
         catch (failure: Exception) { error = failure.userMessage(context)?.take(160) ?: resources.getString(R.string.brink_ui_this_podcast_list_could_not_load_568fe8) }
     }
     BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_import_podcast_list_c8ef5c)) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-            Text(error ?: feeds?.let { pluralStringResource(R.plurals.brink_ui_follow_podcasts_from_this_file_your_exis_13566b, it.size, it.size) }
-                ?: stringResource(R.string.brink_ui_reading_podcast_list_c573de))
-            if (feeds?.size?.let { it > 100 } == true) Text(stringResource(R.string.brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9))
+            Text(error ?: feeds?.let {
+                pluralStringResource(R.plurals.brink_ui_follow_podcasts_from_this_file_your_exis_13566b, it.urls.size, it.urls.size)
+            } ?: stringResource(R.string.brink_ui_reading_podcast_list_c573de))
+            feeds?.let { BrinkOpmlSkippedSummary(it.skipped.duplicates, it.skipped.invalid) }
         } },
-        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { feeds?.let { model.importSubscriptionList(it); onDismiss() } },
-            enabled = feeds != null && state.loaded && !state.restoring && !state.loadFailed) { Text(stringResource(R.string.brink_ui_import_2cff9b)) } },
+        confirmButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { feeds?.let { model.importSubscriptionList(it.urls, it.skipped); onDismiss() } },
+            enabled = feeds?.urls?.isNotEmpty() == true && state.loaded && !state.restoring && !state.loadFailed) { Text(stringResource(R.string.brink_ui_import_2cff9b)) } },
         dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

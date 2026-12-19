@@ -6,6 +6,18 @@ import java.io.File
 import kotlinx.coroutines.CancellationException
 
 class BrinkOnboardingPolicyTest {
+    @Test fun feedOutlinesMissingTheirUrlCountAsInvalidButFoldersDoNot() {
+        val xml = """
+            <opml><body><outline text="A folder">
+                <outline text="Missing RSS URL" type="RSS"/>
+                <outline text="Missing Atom URL" type="atom"/>
+            </outline></body></opml>
+        """.trimIndent()
+        val parsed = BrinkImportFiles.readOpml(xml.reader())
+        assertEquals(emptyList<String>(), parsed.urls)
+        assertEquals(BrinkOpmlSkips(duplicates = 0, invalid = 2), parsed.skipped)
+    }
+
     private val policy = BrinkOnboardingPolicy
 
     @Test fun englishKeepsDefaultTopicsAndOtherLanguagesChangeTilesAndSkippedSuggestions() {
@@ -147,6 +159,7 @@ class BrinkOnboardingPolicyTest {
                 <outline text="Second" xmlUrl="  https://second.example/rss  "/>
                 <outline text="Duplicate" xmlUrl="https://second.example/rss"/>
                 <outline text="Local file" xmlUrl="file:///not-a-feed"/>
+                <outline text="Malformed HTTP URL" xmlUrl="https:///missing-host"/>
             </outline></body></opml>
         """.trimIndent()
         val expected = listOf("HTTPS://first.example/rss?one=1&two=2", "https://second.example/rss")
@@ -154,7 +167,10 @@ class BrinkOnboardingPolicyTest {
         try {
             fixture.writeText(xml)
             val titles = mutableMapOf<String, String>()
-            assertEquals(expected, BrinkImportFiles.opml(fixture) { url, title -> titles[url] = title })
+            val read = BrinkImportFiles.readOpml(fixture) { url, title -> titles[url] = title }
+            assertEquals(expected, read.urls)
+            assertEquals(BrinkOpmlSkips(duplicates = 1, invalid = 2), read.skipped)
+            assertEquals(read, BrinkImportFiles.readOpml(xml.reader()))
             assertEquals(mapOf(expected[0] to "First", expected[1] to "Second"), titles)
             assertEquals(expected, BrinkFeedParser.parseOpml(xml))
 

@@ -125,7 +125,7 @@ internal sealed interface BrinkOnboardingImport {
     data object Idle : BrinkOnboardingImport
     data object Reading : BrinkOnboardingImport
     data object ReadingScreenshots : BrinkOnboardingImport
-    data class Review(val urls: List<String>, val titles: Map<String, String>) : BrinkOnboardingImport
+    data class Review(val urls: List<String>, val titles: Map<String, String>, val skipped: BrinkOpmlSkips = BrinkOpmlSkips()) : BrinkOnboardingImport
     data class ReviewScreenshots(val result: BrinkScreenshotReview) : BrinkOnboardingImport
     data class Applying(val kind: BrinkOnboardingImportKind) : BrinkOnboardingImport
     data class Done(val kind: BrinkOnboardingImportKind, val progress: BrinkSubscriptionImportProgress) : BrinkOnboardingImport

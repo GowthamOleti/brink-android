@@ -44,6 +44,10 @@ internal object BrinkPublisherVideo {
     fun canFallBack(episode: Episode, failedUrl: String): Boolean =
         canDownload(episode) && episode.audio.startsWith("https://", true) && episode.audio != failedUrl
 
+    fun canSwitchAudioOnly(episode: Episode?, tracks: Tracks, playingAlternate: Boolean, audioOnly: Boolean): Boolean =
+        (episode != null && alternate(episode, preferVideo = true, hasOfflineCopy = false) != null &&
+            (playingAlternate || audioOnly)) || supportsAudioOnlySwitch(tracks)
+
     /** Check availability, not selection: the video track remains switchable when audio-only is on. */
     fun supportsAudioOnlySwitch(tracks: Tracks): Boolean {
         fun hasSupportedTrack(type: Int) = tracks.groups.any { group ->

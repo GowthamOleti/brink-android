@@ -28,7 +28,8 @@ class BrinkRepository(context: Context) {
         val uri = URI(raw.trim())
         brinkRequire(uri.scheme.equals("https", true) || uri.scheme.equals("http", true), R.string.brink_ui2_feed_url_scheme)
         brinkRequire(!uri.host.isNullOrBlank() && uri.userInfo == null, R.string.brink_ui2_feed_url_invalid)
-        return URI("https", null, uri.host, if (uri.port == 80) -1 else uri.port, uri.path, uri.query, null).toASCIIString()
+        val origin = URI("https", null, uri.host, if (uri.port == 80) -1 else uri.port, null, null, null)
+        return URI(origin.toString() + uri.rawPath + uri.rawQuery?.let { "?$it" }.orEmpty()).toASCIIString()
     }
     private fun fetch(raw: String, register: (HttpURLConnection) -> Unit = {}): String =
         readResponse(raw, register) { connection ->
@@ -295,7 +296,7 @@ class BrinkRepository(context: Context) {
                 accepted = now
             }
         }
-        val identity = lazy { BrinkEpisodeIdentityIndex.buildSaved(app, showId, includeRecent = false, checkActive = ::checkCurrent) }
+        val identity = lazy { BrinkEpisodeIdentityIndex.buildSaved(app, showId, checkActive, ::checkCurrent) }
         // Metadata-only automation (release alerts, auto-queue) appends only unsaved entries, so an entry
         // matching a saved ID never needs its body. Dropping those keeps hourly workers, which share the
         // process with playback, from holding a whole feed's text in memory.
@@ -353,8 +354,12 @@ class BrinkRepository(context: Context) {
         runCatching { https(feedUrl) }.getOrNull()?.let { BrinkRemoteEpisodes.expectedId(it, guid, audio) }
 
     /** Pocket Casts "Import OPML from URL": bounded download, then the same OPML parser as file import. */
-    suspend fun opmlFeeds(url: String): List<String> = cancellablePublisherRequest { register ->
-        BrinkFeedParser.parseOpml(fetch(url, register))
+    internal suspend fun opmlFeeds(url: String): BrinkOpmlRead {
+        val task = kotlinx.coroutines.currentCoroutineContext()
+        return cancellablePublisherRequest { register ->
+            val xml = fetch(url, register)
+            BrinkImportFiles.readOpml(xml.reader(), checkActive = { task.ensureActive() })
+        }
     }
     /**
      * The saved show for a feed however its link is spelled, a followed copy first. An exact URL match let a feed

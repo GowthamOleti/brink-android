@@ -54,6 +54,7 @@ internal suspend fun <T, R> forEachOrderedBounded(items: Iterable<T>, parallel: 
 internal sealed interface BrinkFeedImport {
     data class Fetched(val showId: String) : BrinkFeedImport
     data object AlreadyFollowed : BrinkFeedImport
+    data object Duplicate : BrinkFeedImport
     data object Unavailable : BrinkFeedImport
 }
 

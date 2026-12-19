@@ -9,6 +9,12 @@ import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.helpers.DefaultHandler
 
+internal data class BrinkOpmlSkips(val duplicates: Int = 0, val invalid: Int = 0) {
+    val total: Int get() = duplicates + invalid
+}
+
+internal data class BrinkOpmlRead(val urls: List<String>, val skipped: BrinkOpmlSkips)
+
 /** Incoming bytes are spooled before inspection. Neither malformed JSON nor OPML becomes a whole string. */
 internal object BrinkImportFiles {
     fun copy(context: Context, input: InputStream, checkActive: () -> Unit): File {
@@ -21,9 +27,18 @@ internal object BrinkImportFiles {
         do { char = input.read() } while (char >= 0 && (char.toChar().isWhitespace() || char == 0xFEFF))
         char == '{'.code
     }
-    fun opml(file: File, checkActive: () -> Unit = {}, onSubscription: ((url: String, title: String) -> Unit)? = null): List<String> {
+    fun opml(file: File, checkActive: () -> Unit = {}, onSubscription: ((url: String, title: String) -> Unit)? = null): List<String> =
+        readOpml(file, checkActive, onSubscription).urls
+
+    fun readOpml(file: File, checkActive: () -> Unit = {}, onSubscription: ((url: String, title: String) -> Unit)? = null): BrinkOpmlRead =
+        file.bufferedReader().use { readOpml(it, checkActive, onSubscription) }
+
+    fun readOpml(source: Reader, checkActive: () -> Unit = {}, onSubscription: ((url: String, title: String) -> Unit)? = null): BrinkOpmlRead {
         val urls = linkedSetOf<String>()
-        var root = false; var characters = 0L
+        var duplicates = 0
+        var invalid = 0
+        var root = false
+        var characters = 0L
         val factory = SAXParserFactory.newInstance().apply {
             isNamespaceAware = true
             runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
@@ -31,27 +46,36 @@ internal object BrinkImportFiles {
             // The lexical reader rejects declarations even on Android SAX implementations
             // without Xerces's nonstandard disallow-doctype feature.
         }
-        file.bufferedReader().use { source ->
-            factory.newSAXParser().parse(InputSource(XmlTagGuard(source, checkActive)), object : DefaultHandler() {
-                override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
-                    val tag = localName?.takeIf { it.isNotBlank() } ?: qName.orEmpty()
-                    if (!root) { brinkRequire(tag.equals("opml", true), R.string.brink_ui2_opml_invalid_file); root = true }
-                    if (!tag.equals("outline", true)) return
-                    val url = attributes.getValue("xmlUrl")?.let(BrinkFeedParser::opmlFeedUrl) ?: return
-                    require(url.length <= 20_000) { "An OPML feed URL is too long" }
-                    val added = urls.add(url)
-                    if (added) characters += url.length
-                    brinkRequire(urls.size <= 10_000 && characters <= BrinkBackupJson.MAX_ENTITY_CHARS, R.string.brink_ui2_opml_import_too_large)
-                    if (added && onSubscription != null) {
-                        val title = sequenceOf(attributes.getValue("title"), attributes.getValue("text"))
-                            .filterNotNull().firstOrNull { it.isNotBlank() }.orEmpty().trim().take(160)
-                        onSubscription(url, title)
+        factory.newSAXParser().parse(InputSource(XmlTagGuard(source, checkActive)), object : DefaultHandler() {
+            override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
+                val tag = localName?.takeIf { it.isNotBlank() } ?: qName.orEmpty()
+                if (!root) { brinkRequire(tag.equals("opml", true), R.string.brink_ui2_opml_invalid_file); root = true }
+                if (!tag.equals("outline", true)) return
+                val raw = (0 until attributes.length).firstNotNullOfOrNull { index ->
+                    attributes.getValue(index).takeIf {
+                        (attributes.getLocalName(index).ifBlank { attributes.getQName(index) }).equals("xmlUrl", true)
                     }
                 }
-            })
-        }
+                val kind = attributes.getValue("type")
+                if (raw == null && !kind.equals("rss", true) && !kind.equals("atom", true)) return
+                characters += raw?.length ?: 0
+                val url = raw?.takeIf { it.length <= 20_000 }?.let(BrinkFeedParser::opmlFeedUrl)
+                val added = when {
+                    url == null -> { invalid++; false }
+                    urls.add(url) -> true
+                    else -> { duplicates++; false }
+                }
+                brinkRequire(urls.size + duplicates + invalid <= 10_000 && characters <= BrinkBackupJson.MAX_ENTITY_CHARS,
+                    R.string.brink_ui2_opml_import_too_large)
+                if (added && url != null && onSubscription != null) {
+                    val title = sequenceOf(attributes.getValue("title"), attributes.getValue("text"))
+                        .filterNotNull().firstOrNull { it.isNotBlank() }.orEmpty().trim().take(160)
+                    onSubscription(url, title)
+                }
+            }
+        })
         brinkRequire(root, R.string.brink_ui2_opml_invalid_file)
-        return urls.toList()
+        return BrinkOpmlRead(urls.toList(), BrinkOpmlSkips(duplicates, invalid))
     }
     private class XmlTagGuard(private val source: Reader, private val checkActive: () -> Unit) : Reader() {
         private var inTag = false; private var length = 0; private var quote: Char? = null

@@ -176,15 +176,8 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                 EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                     { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) }, model = model, selection = selection,
                     modifier = Modifier.brinkAnimateItem(this),
-                    openDetails = if (liked) ({ openEpisode(episode.id) }) else null,
-                    preferPlayback = liked, tapSurface = BrinkEpisodeTapSurface.Library,
-                    extraMenu = if (title != "Files") null else { dismiss ->
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
-                            leadingIcon = { Icon(BrinkSymbols.Info, contentDescription = null) },
-                            onClick = { dismiss(); openEpisode(episode.id) },
-                        )
-                    })
+                    openDetails = { openEpisode(episode.id) },
+                    preferPlayback = liked, tapSurface = BrinkEpisodeTapSurface.Library)
             }
             if ((ready?.total ?: 0) > episodes.size) item {
                 TextButton(shapes = ButtonDefaults.shapes(), onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,

@@ -655,12 +655,19 @@ internal fun OnboardingImportProgress(title: String, progress: BrinkSubscription
                 Text(stringResource(R.string.brink_onboarding_import_progress, progress.processed, progress.total))
                 Text(stringResource(R.string.brink_onboarding_import_summary, progress.added, progress.alreadyFollowed, progress.failed),
                     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                BrinkOpmlSkippedSummary(progress.duplicates, progress.invalid)
             } else BrinkLinearProgress(Modifier.fillMaxWidth())
         }
         OnboardingActions { OutlinedButton(onClick = cancel, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.brink_onboarding_cancel))
         } }
     }
+}
+
+@Composable
+internal fun BrinkOpmlSkippedSummary(duplicates: Int, invalid: Int) {
+    if (duplicates > 0) Text(stringResource(R.string.brink_opml_duplicates_skipped, duplicates))
+    if (invalid > 0) Text(stringResource(R.string.brink_opml_invalid_skipped, invalid))
 }
 
 @Composable
