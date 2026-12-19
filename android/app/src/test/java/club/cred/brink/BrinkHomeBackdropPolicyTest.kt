@@ -5,6 +5,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkHomeBackdropPolicyTest {
+    @Test fun titleContrastCanDifferFromStatusIconsOnDarkArtwork() {
+        fun darkInk(y: Float, dark: Boolean) = BrinkHomeBackdropPolicy.darkInk(
+            BrinkHomeBackdropPolicy.topColor(Color(0xFF658B72), dark, if (dark) Color.Black else Color.White,
+                y, 800f, 140f))
+        assertTrue(darkInk(0f, true))
+        assertFalse(darkInk(100f, true))
+        assertTrue(darkInk(100f, false))
+    }
+
     private val first = Color(0xFF3366CC)
     private val second = Color(0xFFCC3366)
     private val standIn = Color(0xFF66CC33)

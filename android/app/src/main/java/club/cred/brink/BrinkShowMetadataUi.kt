@@ -4,8 +4,6 @@ package club.cred.brink
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Place
@@ -44,12 +42,12 @@ internal fun BrinkShowSeasonPill(seasons: List<BrinkShowSeason>, selected: Int?,
                     Icon(BrinkSymbols.ExpandMore, null, Modifier.size(18.dp))
                 }
             }, artwork = true)
-        DropdownMenu(open, { open = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_seasons_all)) },
+        BrinkMoreMenu(open, { open = false }) {
+            BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_seasons_all)) },
                 trailingIcon = if (selected == null) ({ Icon(BrinkSymbols.Check, null) }) else null,
                 onClick = { open = false; if (selected != null) { feedback(BrinkHaptic.Selection); select(null) } })
             seasons.forEach { season ->
-                DropdownMenuItem(text = { BrinkTwoLineMenuText(stringResource(R.string.brink_p15_season_number, season.number),
+                BrinkMoreItem(text = { BrinkTwoLineMenuText(stringResource(R.string.brink_p15_season_number, season.number),
                     pluralStringResource(R.plurals.brink_p15_season_episodes, season.count, season.count)) },
                     trailingIcon = if (selected == season.number) ({ Icon(BrinkSymbols.Check, null) }) else null,
                     onClick = { open = false; if (selected != season.number) { feedback(BrinkHaptic.Selection); select(season.number) } })
@@ -112,15 +110,15 @@ internal fun BrinkPersonStack(persons: List<BrinkPerson>, modifier: Modifier = M
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Box(Modifier.width((24 + 16 * (minOf(shown.size, 3) - 1)).dp)) {
                 shown.take(3).forEachIndexed { index, person ->
-                    Box(Modifier.padding(start = (16 * index).dp)) { BrinkPersonAvatar(person, 24.dp) }
+                    Box(Modifier.padding(start = BrinkSpacing.space200 * index)) { BrinkPersonAvatar(person, 24.dp) }
                 }
             }
             Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = textAlign)
         }
-        DropdownMenu(open, { open = false }) {
+        BrinkMoreMenu(open, { open = false }) {
             persons.forEach { person ->
-                DropdownMenuItem(text = { BrinkTwoLineMenuText(person.name, brinkPersonRole(person.role)) },
+                BrinkMoreItem(text = { BrinkTwoLineMenuText(person.name, brinkPersonRole(person.role)) },
                     leadingIcon = { BrinkPersonAvatar(person, 32.dp) },
                     trailingIcon = if (person.href.isNotBlank()) ({ Icon(BrinkSymbols.OpenInNew, null) }) else null,
                     enabled = person.href.isNotBlank(),
@@ -146,11 +144,11 @@ internal fun BrinkSupportShowButton(funding: List<BrinkFunding>, modifier: Modif
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.brink_p15_support_show))
         }
-        DropdownMenu(open, { open = false }) {
+        BrinkMoreMenu(open, { open = false }) {
             Text(stringResource(R.string.brink_p15_support_choose), Modifier.padding(horizontal = BrinkSpacing.space200,
                 vertical = BrinkSpacing.space100), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             funding.forEach { link ->
-                DropdownMenuItem(text = { Text(link.label.ifBlank { brinkLinkHost(link.url) }, maxLines = 2) },
+                BrinkMoreItem(text = { Text(link.label.ifBlank { brinkLinkHost(link.url) }, maxLines = 2) },
                     trailingIcon = { Icon(BrinkSymbols.OpenInNew, null) },
                     onClick = { open = false; feedback(BrinkHaptic.Press); openBrinkLink(context, link.url) })
             }
@@ -223,121 +221,35 @@ internal fun rememberBrinkEpisodeCredits(episode: Episode): BrinkEpisodeCredits?
     return credits?.takeIf { it.persons.isNotEmpty() || it.location.isNotBlank() }
 }
 
-/** iPhone EpisodePageCredits: everyone on the episode with their role, and where it was recorded. */
 @Composable
 internal fun BrinkEpisodeCreditsSection(credits: BrinkEpisodeCredits, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val feedback = LocalBrinkFeedback.current
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
-        Text(stringResource(R.string.brink_p15_credits), Modifier.semantics { heading() }.padding(bottom = BrinkSpacing.space50),
-            style = MaterialTheme.typography.titleMediumEmphasized)
-        credits.persons.forEach { person ->
-            val colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
-            if (person.href.isNotBlank()) ListItem(content = { Text(person.name) }, supportingContent = { Text(brinkPersonRole(person.role)) },
-                leadingContent = { BrinkPersonAvatar(person, 40.dp) }, trailingContent = { Icon(BrinkSymbols.OpenInNew, null) },
-                onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, person.href) }, colors = colors)
-            else ListItem(content = { Text(person.name) }, supportingContent = { Text(brinkPersonRole(person.role)) },
-                leadingContent = { BrinkPersonAvatar(person, 40.dp) }, colors = colors)
-        }
-        if (credits.location.isNotBlank()) ListItem(content = { Text(stringResource(R.string.brink_p15_recorded_at, credits.location)) },
-            leadingContent = { Icon(Icons.Outlined.Place, null) },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
-    }
-}
-
-private sealed interface TranscriptExcerptState {
-    data object Idle : TranscriptExcerptState
-    data object Loading : TranscriptExcerptState
-    data object Failed : TranscriptExcerptState
-    data class Ready(val cues: List<TranscriptCue>) : TranscriptExcerptState
-}
-
-/**
- * iPhone's transcript excerpt on the episode page. A transcript already saved on the phone shows at once; otherwise
- * nothing is fetched until "Show transcript" is tapped. The cues live only while this page is open.
- */
-@Composable
-internal fun BrinkEpisodeTranscriptExcerpt(episode: Episode, connected: Boolean, onSeek: (Long) -> Unit, modifier: Modifier = Modifier) {
-    if (episode.transcriptUrls.none { it.isNotBlank() }) return
-    val context = LocalContext.current.applicationContext
-    val feedback = LocalBrinkFeedback.current
-    var request by remember(episode.id) { mutableIntStateOf(0) }
-    var full by remember(episode.id) { mutableStateOf(false) }
-    val transcript by produceState<TranscriptExcerptState>(TranscriptExcerptState.Idle, episode.id, request) {
-        val repository = BrinkRepository(context)
-        val cached = withContext(Dispatchers.IO) {
-            runCatching { brinkCachedTranscript(context, episode.id) }.getOrNull().orEmpty()
-        }
-        if (cached.isNotEmpty()) { value = TranscriptExcerptState.Ready(cached); return@produceState }
-        if (request == 0) { value = TranscriptExcerptState.Idle; return@produceState }
-        value = TranscriptExcerptState.Loading
-        value = try { TranscriptExcerptState.Ready(repository.transcript(episode)) }
-            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { TranscriptExcerptState.Failed }
-    }
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-        Column(Modifier.padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                Icon(BrinkSymbols.Subtitles, null)
-                Text(stringResource(R.string.brink_p15_transcript), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized)
-            }
-            when (val ready = transcript) {
-                TranscriptExcerptState.Idle -> FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); request++ },
-                    enabled = connected, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p15_show_transcript)) }
-                TranscriptExcerptState.Loading -> BrinkTextSkeleton(paragraphs = 1)
-                TranscriptExcerptState.Failed -> {
-                    Text(stringResource(R.string.brink_p15_transcript_failed), style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = { request++ }, enabled = connected, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
-                }
-                is TranscriptExcerptState.Ready -> {
-                    val excerpt = remember(ready.cues) { brinkTranscriptExcerpt(ready.cues) }
-                    Text(excerpt.ifBlank { stringResource(R.string.brink_p15_transcript_empty) }, style = MaterialTheme.typography.bodyLarge,
-                        maxLines = 5, overflow = TextOverflow.Ellipsis)
-                    if (ready.cues.isNotEmpty()) FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); full = true },
-                        shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p15_read_full_transcript)) }
-                    if (full) BrinkTranscriptReader(episode.title, ready.cues, onSeek = { position -> full = false; onSeek(position) }) { full = false }
+    val container = MaterialTheme.colorScheme.surfaceContainerHigh
+    val colors = ListItemDefaults.colors(containerColor = container)
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+        Text(stringResource(R.string.brink_p15_credits), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLargeEmphasized)
+        BrinkSegmentedColumn(containerColor = container, gap = BrinkSpacing.space25) {
+            credits.persons.forEach { person ->
+                val name: @Composable () -> Unit = { Text(person.name, style = MaterialTheme.typography.titleMediumEmphasized) }
+                val role: @Composable () -> Unit = { Text(brinkPersonRole(person.role)) }
+                val avatar: @Composable () -> Unit = { BrinkPersonAvatar(person, 40.dp) }
+                if (person.href.isNotBlank()) {
+                    ListItem(content = name, supportingContent = role, leadingContent = avatar, colors = colors,
+                        trailingContent = { Icon(BrinkSymbols.OpenInNew, null, Modifier.size(20.dp)) },
+                        onClick = { feedback(BrinkHaptic.Press); openBrinkLink(context, person.href) })
+                } else {
+                    ListItem(content = name, supportingContent = role, leadingContent = avatar, colors = colors)
                 }
             }
-        }
-    }
-}
-
-/** The transcript the player already saved for [episodeId], without touching the network. */
-private fun brinkCachedTranscript(context: android.content.Context, episodeId: String): List<TranscriptCue> {
-    val file = java.io.File(context.cacheDir, "transcript-v2-${BrinkFeedParser.stableId(episodeId)}.json")
-    return if (!file.exists()) emptyList() else BrinkRepository.parseTranscript(BrinkTranscriptCache.read(file))
-}
-
-/** The first few lines, about 320 characters, joined as prose. */
-internal fun brinkTranscriptExcerpt(cues: List<TranscriptCue>): String {
-    val text = StringBuilder()
-    for (cue in cues) {
-        val line = cue.text.trim()
-        if (line.isEmpty()) continue
-        if (text.isNotEmpty()) text.append(' ')
-        text.append(line)
-        if (text.length >= 320) break
-    }
-    return text.toString().take(400)
-}
-
-@Composable
-private fun BrinkTranscriptReader(title: String, cues: List<TranscriptCue>, onSeek: (Long) -> Unit, onDismiss: () -> Unit) {
-    val feedback = LocalBrinkFeedback.current
-    val timed = remember(cues) { !BrinkTranscriptSources.untimed(cues) }
-    BrinkSheet(onDismiss) { close ->
-        BrinkSheetHeader(stringResource(R.string.brink_p15_transcript), close, headerIcon = BrinkSymbols.Subtitles, subtitle = title)
-        LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = BrinkSpacing.space300, end = BrinkSpacing.space300,
-            bottom = BrinkSpacing.space400), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-            itemsIndexed(cues, key = { index, _ -> index }) { _, cue ->
-                Row(Modifier.fillMaxWidth().then(if (timed) Modifier.clickable(role = Role.Button) {
-                    feedback(BrinkHaptic.Press); onSeek(cue.startMs)
-                } else Modifier), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
-                    if (timed) Text(BrinkShareLinks.clock(cue.startMs), style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(56.dp))
-                    Text(cue.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                }
+            if (credits.location.isNotBlank()) {
+                ListItem(content = { Text(stringResource(R.string.brink_p15_recorded_at, credits.location)) },
+                    leadingContent = {
+                        Surface(Modifier.size(40.dp), shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+                            Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Place, null) }
+                        }
+                    }, colors = colors)
             }
         }
     }

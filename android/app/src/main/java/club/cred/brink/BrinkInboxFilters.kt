@@ -1,6 +1,9 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.layout.*
@@ -9,10 +12,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -94,7 +97,7 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
                     feedback(BrinkHaptic.Press); menu = true
                 },
             )) {
-                DropdownMenu(menu, onDismissRequest = { menu = false }) {
+                BrinkMoreMenu(menu, onDismissRequest = { menu = false }) {
                     Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), style = MaterialTheme.typography.labelLarge)
                     for (option in BrinkInboxSort.entries) {
                         InboxMenuOption(option.label, option == settings.sort) { menu = false; sort(option) }
@@ -105,33 +108,36 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
                         InboxMenuOption(option.label, option == refinement) { menu = false; refine(option) }
                     }
                     HorizontalDivider()
-                    DropdownMenuItem({ Text(stringResource(R.string.brink_label_select_episodes)) }, enabled = canSelect, onClick = { menu = false; selectEpisodes() })
-                    DropdownMenuItem({ Text(stringResource(R.string.brink_inbox_expected_releases)) },
+                    BrinkMoreItem({ Text(stringResource(R.string.brink_label_select_episodes)) }, enabled = canSelect, onClick = { menu = false; selectEpisodes() })
+                    BrinkMoreItem({ Text(stringResource(R.string.brink_inbox_expected_releases)) },
                         leadingIcon = { Icon(BrinkSymbols.CalendarToday, null) }, onClick = { menu = false; openSchedule() })
-                    DropdownMenuItem({ Text(stringResource(R.string.brink_label_customize_inbox)) }, onClick = { menu = false; customize() })
+                    BrinkMoreItem({ Text(stringResource(R.string.brink_label_customize_inbox)) }, onClick = { menu = false; customize() })
                 }
             }
         }
         if (refinement != BrinkInboxRefinement.All) item(key = "refinement") {
             InboxFilterPill(brinkUiLabel(refinement.label), selected = true) { refine(BrinkInboxRefinement.All) }
         }
-        items(scopes, key = { "scope-${it.name}" }) { option ->
-            val count = counts[option]
-            val label = brinkUiLabel(option.label)
-            var pillMenu by remember { mutableStateOf(false) }
-            Box {
-                InboxFilterPill(if (count == null) label else "$label · $count", option == scope,
-                    onLongClick = { feedback(BrinkHaptic.Press); pillMenu = true }) { selectScope(option) }
-                // Long-press a pill: move it first, hide it, or open the Inbox on it next time.
-                DropdownMenu(pillMenu, onDismissRequest = { pillMenu = false }) {
-                    if (scopes.firstOrNull() != option) DropdownMenuItem({ Text(stringResource(R.string.brink_p15_pill_show_first)) },
-                        leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.PushPin, null) }, onClick = { pillMenu = false; showFirst(option) })
-                    DropdownMenuItem({ Text(stringResource(R.string.brink_p15_pill_open_here)) },
-                        leadingIcon = { Icon(BrinkSymbols.Inbox, null) },
-                        trailingIcon = if (settings.defaultScope == option) ({ Icon(BrinkSymbols.Check, null) }) else null,
-                        onClick = { pillMenu = false; openHere(option) })
-                    if (option != BrinkInboxScope.All) DropdownMenuItem({ Text(stringResource(R.string.brink_p15_pill_hide)) },
-                        leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.VisibilityOff, null) }, onClick = { pillMenu = false; hideScope(option) })
+        item(key = "scopes") {
+            BrinkConnectedRow(scopes.size, Modifier.selectableGroup(), weight = { 0f }) { index, segment ->
+                val option = scopes[index]
+                val count = counts[option]
+                val label = brinkUiLabel(option.label)
+                var pillMenu by remember(option) { mutableStateOf(false) }
+                Box(segment.modifier, propagateMinConstraints = true) {
+                    InboxFilterPill(if (count == null) label else "$label · $count", option == scope, segment = segment,
+                        onLongClick = { feedback(BrinkHaptic.Press); pillMenu = true }) { selectScope(option) }
+                    // Long-press a pill: move it first, hide it, or open the Inbox on it next time.
+                    if (pillMenu) BrinkMoreMenu(true, onDismissRequest = { pillMenu = false }) {
+                        if (scopes.firstOrNull() != option) BrinkMoreItem({ Text(stringResource(R.string.brink_p15_pill_show_first)) },
+                            leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.PushPin, null) }, onClick = { pillMenu = false; showFirst(option) })
+                        BrinkMoreItem({ Text(stringResource(R.string.brink_p15_pill_open_here)) },
+                            leadingIcon = { Icon(BrinkSymbols.Inbox, null) },
+                            trailingIcon = if (settings.defaultScope == option) ({ Icon(BrinkSymbols.Check, null) }) else null,
+                            onClick = { pillMenu = false; openHere(option) })
+                        if (option != BrinkInboxScope.All) BrinkMoreItem({ Text(stringResource(R.string.brink_p15_pill_hide)) },
+                            leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.VisibilityOff, null) }, onClick = { pillMenu = false; hideScope(option) })
+                    }
                 }
             }
         }
@@ -143,7 +149,7 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
 }
 
 @Composable
-private fun InboxFilterPill(label: String, selected: Boolean, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+private fun InboxFilterPill(label: String, selected: Boolean, segment: BrinkSegment? = null, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val options = stringResource(R.string.brink_ui_options_for_b3ccb2, label)
     val longPress = if (onLongClick == null) Modifier else Modifier.semantics {
         onLongClick(options) { onLongClick(); true }
@@ -162,8 +168,9 @@ private fun InboxFilterPill(label: String, selected: Boolean, onLongClick: (() -
             }
         }
     }
-    BrinkSelectionChip(selected, onClick, modifier = longPress, label = { Text(label, style = MaterialTheme.typography.labelLargeEmphasized) },
-        shapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp).copy(
+    BrinkSelectionChip(selected, onClick, modifier = longPress, interactionSource = segment?.source,
+        label = { Text(label, Modifier.wrapContentWidth(unbounded = true), style = MaterialTheme.typography.labelLargeEmphasized) },
+        shapes = segment?.shapes ?: FilledTonalToggleButtonDefaults.shapesFor(40.dp).copy(
             shape = CircleShape, pressedShape = MaterialTheme.shapes.small, checkedShape = MaterialTheme.shapes.medium,
         ))
 }
@@ -196,10 +203,33 @@ internal fun brinkCarouselSourceLabel(source: BrinkCarouselSource): String = str
     BrinkCarouselSource.Starred -> R.string.brink_p15_carousel_starred
 })
 
-private enum class InboxSettingsTab(val title: Int) {
-    Episodes(R.string.brink_ui_episodes_83f972),
-    Home(R.string.brink_ui_home_3a7869),
-    Filters(R.string.brink_label_filters),
+private enum class InboxPage(val title: Int, val icon: ImageVector) {
+    Home(R.string.brink_p15_home_layout, BrinkSymbols.Dashboard),
+    Cards(R.string.brink_settings_episode_cards, BrinkSymbols.ViewAgenda),
+    Order(R.string.brink_podcast_settings_sort_group, BrinkSymbols.Sort),
+    Releases(R.string.brink_settings_release_window, BrinkSymbols.CalendarToday),
+    Filters(R.string.brink_label_filters, BrinkSymbols.FilterList),
+    Hidden(R.string.brink_ui_hidden_shows_5710d5, BrinkSymbols.Podcasts),
+}
+
+@Composable
+private fun InboxPage.summary(settings: BrinkInboxSettings): String {
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    return when (this) {
+        InboxPage.Home -> listOfNotNull(
+            stringResource(if (settings.simpleMode) R.string.brink_p15_home_simple else R.string.brink_p15_home_standard),
+            if (settings.carouselVisible) stringResource(R.string.brink_settings_carousel) else null,
+            if (settings.showContinueListening) stringResource(R.string.brink_ui_continue_listening_7d9d58) else null,
+            if (settings.nextReleaseVisible) stringResource(R.string.brink_p15_expected_card) else null,
+        ).joinToString(" · ")
+        InboxPage.Cards -> stringResource(if (settings.compact) R.string.brink_ui_compact_1df39a else R.string.brink_p15_home_standard)
+        InboxPage.Order -> brinkUiLabel(settings.grouping.label) + " · " + brinkUiLabel(settings.sort.label)
+        InboxPage.Releases -> resources.getQuantityString(R.plurals.brink_ui_last_days_ecb83f, settings.windowDays, settings.windowDays) +
+            " · " + if (settings.dailyReleaseLimit == BrinkInboxDailyLimit.Unlimited) stringResource(R.string.brink_ui_no_limit_10850b)
+            else stringResource(R.string.brink_inbox_releases_per_day, settings.dailyReleaseLimit.count)
+        InboxPage.Filters -> stringResource(R.string.brink_settings_filter_start) + " · " + brinkUiLabel(settings.defaultScope.label)
+        InboxPage.Hidden -> stringResource(R.string.brink_settings_hidden_help)
+    }
 }
 
 @Composable
@@ -207,29 +237,37 @@ internal fun BrinkCustomizeInbox(settings: BrinkInboxSettings, shows: List<Show>
     counts: Map<BrinkInboxScope, Int>, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit,
     showLimits: (() -> Unit)? = null, limitedShows: Int = 0, dismiss: () -> Unit) {
     val hidden = rememberBrinkHiddenInboxShows(shows, settings.hiddenShows)
-    var tab by rememberSaveable { mutableStateOf(InboxSettingsTab.Episodes) }
-    val lists = InboxSettingsTab.entries.map { rememberLazyListState() }
-    val feedback = LocalBrinkFeedback.current
+    var page by rememberSaveable { mutableStateOf<InboxPage?>(null) }
+    val back = { page = null }
     BrinkSheet(dismiss) { close ->
-        BrinkSheetHeader(stringResource(R.string.brink_label_customize_inbox), close, headerIcon = BrinkSymbols.Tune)
-        PrimaryTabRow(selectedTabIndex = tab.ordinal, containerColor = Color.Transparent) {
-            InboxSettingsTab.entries.forEach { page ->
-                Tab(selected = tab == page, onClick = {
-                    if (tab != page) {
-                        feedback(BrinkHaptic.Selection)
-                        tab = page
+        BackHandler(page != null, onBack = back)
+        if (page == InboxPage.Hidden && hidden.isEmpty()) LaunchedEffect(Unit) { back() }
+        BrinkSubpageTransition(page, depth = { if (it == null) 0 else 1 },
+            modifier = Modifier.fillMaxWidth().weight(1f, fill = false), label = "Customize Inbox", resize = true) { current ->
+            Column(Modifier.fillMaxWidth().brinkSheetResize()) {
+                BrinkSheetHeader(stringResource(R.string.brink_label_customize_inbox), close,
+                    headerIcon = BrinkSymbols.Tune, onBack = if (current == null) null else back)
+                CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
+                    LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false),
+                        contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                            top = BrinkSpacing.space100, bottom = BrinkSpacing.space300)) {
+                        when (current) {
+                            null -> {
+                                val pages = InboxPage.entries.filter { it != InboxPage.Hidden || hidden.isNotEmpty() }
+                                itemsIndexed(pages, key = { _, entry -> entry.name }) { index, entry ->
+                                    BrinkSettingsDestination(stringResource(entry.title), entry.summary(settings), entry.icon,
+                                        index % 5, ListItemDefaults.segmentedShapes(index, pages.size)) { page = entry }
+                                    if (index < pages.lastIndex) Spacer(Modifier.height(ListItemDefaults.SegmentedGap))
+                                }
+                            }
+                            InboxPage.Home -> item { BrinkHomeSectionsSettings(settings, update) }
+                            InboxPage.Cards -> inboxCards(settings, update)
+                            InboxPage.Order -> inboxOrder(settings, update)
+                            InboxPage.Releases -> inboxReleases(settings, update, showLimits, limitedShows)
+                            InboxPage.Filters -> inboxFilterControls(settings, counts, update)
+                            InboxPage.Hidden -> inboxHiddenShows(hidden, update)
+                        }
                     }
-                }, text = { Text(stringResource(page.title), style = MaterialTheme.typography.titleSmallEmphasized) })
-            }
-        }
-        CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), state = lists[tab.ordinal],
-                contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-                    top = BrinkSpacing.space250, bottom = BrinkSpacing.space300)) {
-                when (tab) {
-                    InboxSettingsTab.Episodes -> brinkInboxEpisodes(settings, update, showLimits, limitedShows)
-                    InboxSettingsTab.Home -> item("inbox-home") { BrinkHomeSectionsSettings(settings, update) }
-                    InboxSettingsTab.Filters -> brinkInboxFilters(settings, hidden, counts, update)
                 }
             }
         }
@@ -245,6 +283,12 @@ internal fun rememberBrinkHiddenInboxShows(shows: List<Show>, hidden: Set<String
 
 internal fun LazyListScope.brinkInboxEpisodes(settings: BrinkInboxSettings,
     update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit, showLimits: (() -> Unit)?, limitedShows: Int) {
+    inboxOrder(settings, update)
+    inboxCards(settings, update)
+    inboxReleases(settings, update, showLimits, limitedShows)
+}
+
+private fun LazyListScope.inboxOrder(settings: BrinkInboxSettings, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
     item(key = "inbox-layout") {
         BrinkSettingsSection(stringResource(R.string.brink_settings_episode_order),
             stringResource(R.string.brink_settings_episode_order_help), icon = BrinkSymbols.Sort) {
@@ -257,9 +301,16 @@ internal fun LazyListScope.brinkInboxEpisodes(settings: BrinkInboxSettings,
             }
         }
     }
+}
+
+private fun LazyListScope.inboxCards(settings: BrinkInboxSettings, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
     item(key = "inbox-cards") {
         BrinkCompactCardsSetting(settings.compact, enabled = true) { compact -> update { it.copy(compact = compact) } }
     }
+}
+
+private fun LazyListScope.inboxReleases(settings: BrinkInboxSettings,
+    update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit, showLimits: (() -> Unit)?, limitedShows: Int) {
     item(key = "inbox-releases") {
         val resources = androidx.compose.ui.platform.LocalResources.current
         BrinkSettingsSection(stringResource(R.string.brink_settings_release_window),
@@ -280,6 +331,12 @@ internal fun LazyListScope.brinkInboxEpisodes(settings: BrinkInboxSettings,
 
 internal fun LazyListScope.brinkInboxFilters(settings: BrinkInboxSettings, hidden: List<Pair<String, String>>,
     counts: Map<BrinkInboxScope, Int>, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
+    inboxFilterControls(settings, counts, update)
+    inboxHiddenShows(hidden, update)
+}
+
+private fun LazyListScope.inboxFilterControls(settings: BrinkInboxSettings, counts: Map<BrinkInboxScope, Int>,
+    update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
     item(key = "inbox-filters") {
         BrinkSettingsSection(stringResource(R.string.brink_settings_inbox_filters),
             stringResource(R.string.brink_settings_filters_help), icon = BrinkSymbols.FilterList) {
@@ -315,6 +372,10 @@ internal fun LazyListScope.brinkInboxFilters(settings: BrinkInboxSettings, hidde
             }
         }
     }
+}
+
+private fun LazyListScope.inboxHiddenShows(hidden: List<Pair<String, String>>,
+    update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
     if (hidden.isNotEmpty()) item(key = "inbox-hidden-title") {
         Box(Modifier.padding(bottom = BrinkSpacing.space150)) {
             BrinkSettingsHeading(stringResource(R.string.brink_ui_hidden_shows_5710d5),
@@ -377,33 +438,45 @@ internal fun BrinkInboxDailyOverflowRow(
 
 @Composable
 private fun InboxMenuOption(label: String, selected: Boolean, onClick: () -> Unit) {
-    DropdownMenuItem(text = { Text(brinkUiLabel(label)) }, onClick = onClick,
+    BrinkMoreItem(text = { Text(brinkUiLabel(label)) }, onClick = onClick,
         trailingIcon = if (selected) ({ Icon(BrinkSymbols.Check, null) }) else null)
 }
 
 @Composable
-internal fun BrinkInboxGroupHeading(label: String, count: Int, olderCount: Int, first: Boolean,
+internal fun BrinkInboxGroupHeading(groupId: String, label: String, count: Int, olderCount: Int, first: Boolean,
     enabled: Boolean, archiveGroup: () -> Unit, archiveOlder: () -> Unit, archivable: Int, literal: Boolean = false,
-    collapsed: Boolean = false, toggle: (() -> Unit)? = null) {
+    collapsed: Boolean = false, toggle: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     var menu by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     // Grouped by show, the heading is the show's title: a show called "News" stayed "News", not the translated word.
     val heading = if (literal) label else brinkUiLabel(label)
     val stateLabel = stringResource(if (collapsed) R.string.brink_p15_group_collapsed else R.string.brink_p15_group_expanded)
-    Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-        top = if (first) 0.dp else BrinkSpacing.space200),
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (collapsed) -90f else 0f,
+        animationSpec = if (rememberBrinkDeviceProfile().decorativeEffects) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
+        label = "Inbox group chevron",
+    )
+    Row(modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+        top = if (first) 0.dp else BrinkSpacing.space300, bottom = BrinkSpacing.space100),
         verticalAlignment = Alignment.CenterVertically) {
         // Tap a heading to fold or unfold its episodes (per visit, as on iPhone).
         Row(Modifier.weight(1f).clip(MaterialTheme.shapes.small)
             .then(if (toggle == null) Modifier else Modifier.clickable(enabled = enabled) { feedback(BrinkHaptic.Selection); toggle() })
             .semantics { heading(); if (toggle != null) stateDescription = stateLabel },
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-            Text("$heading · $count", Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleLargeEmphasized)
-            if (toggle != null) Icon(if (collapsed) BrinkSymbols.ExpandMore else BrinkSymbols.ExpandLess, null,
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+            Text(heading, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.brinkEditorialChapter)
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant) {
+                Text(count.toString(),
+                    Modifier.padding(horizontal = BrinkSpacing.space100, vertical = BrinkSpacing.space25),
+                    style = MaterialTheme.typography.labelMediumEmphasized.brinkTabular())
+            }
+            if (toggle != null) Icon(BrinkSymbols.ExpandMore, null,
+                Modifier.graphicsLayer { rotationZ = chevronRotation },
                 tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (archivable > 0) Box {
-            BrinkMoreButton(stringResource(R.string.brink_ui_actions_for_cf6f1b, heading), enabled = enabled) { menu = true }
+            BrinkInboxSectionMoreButton(groupId, stringResource(R.string.brink_ui_actions_for_cf6f1b, heading), enabled) { menu = true }
             BrinkMoreMenu(menu, onDismissRequest = { menu = false }) {
                 BrinkMoreItem(text = { Text(stringResource(R.string.brink_label_archive_all, archivable)) }, onClick = { menu = false; archiveGroup() })
                 if (olderCount > archivable) {
@@ -557,9 +630,9 @@ internal fun BrinkInboxShowLimitsSheet(shows: List<Show>, overrides: Map<String,
                         trailingContent = { Icon(BrinkSymbols.ExpandMore, null) }, enabled = enabled,
                         onClick = { feedback(BrinkHaptic.Press); open = true },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
-                    DropdownMenu(open, { open = false }) {
+                    BrinkMoreMenu(open, { open = false }) {
                         (listOf<BrinkInboxDailyLimit?>(null) + BrinkInboxDailyLimit.entries).forEach { option ->
-                            DropdownMenuItem(text = { Text(if (option == null) resources.getString(R.string.brink_collection_count_and_detail,
+                            BrinkMoreItem(text = { Text(if (option == null) resources.getString(R.string.brink_collection_count_and_detail,
                                 resources.getString(R.string.brink_ui_use_app_default_b42026), limitLabel(defaultLimit)) else limitLabel(option)) },
                                 trailingIcon = if (option == override) ({ Icon(BrinkSymbols.Check, null) }) else null,
                                 onClick = { open = false; if (option != override) { feedback(BrinkHaptic.Selection); setLimit(show.id, option) } })

@@ -203,7 +203,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
 
 /** Show Settings opened from outside the show page (the player's More sheet), with the same alert permission flow. */
 @Composable
-internal fun BrinkShowSettingsHost(show: Show, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
+internal fun BrinkShowSettingsHost(show: Show, state: BrinkState, model: BrinkViewModel, startPage: PodcastSettingsPage? = null, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val resources = androidx.compose.ui.platform.LocalResources.current
     val preferences = state.showPreferences[show.id] ?: BrinkShowPreferences()
@@ -227,7 +227,7 @@ internal fun BrinkShowSettingsHost(show: Show, state: BrinkState, model: BrinkVi
         enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed,
         displayVersion = state.showDisplayVersion, autoQueueVersion = state.autoQueueVersion, followed = show.id in state.followed,
         defaultDailyLimit = state.librarySettings.inbox.dailyReleaseLimit,
-        smartPlaylists = state.smartPlaylists, followedShows = state.followed, snackbar = snackbar, onDismiss = onDismiss)
+        smartPlaylists = state.smartPlaylists, followedShows = state.followed, snackbar = snackbar, startPage = startPage, onDismiss = onDismiss)
 }
 
 /** Matches BrinkIconActionGroup's four-button width so following never changes the row's footprint. */
@@ -239,8 +239,9 @@ private fun FollowMorphSlot(width: Dp, gap: Dp, alpha: Float, content: @Composab
     Box(Modifier.width(width).fillMaxHeight().clipToBounds().padding(start = gap).alpha(alpha), contentAlignment = Alignment.CenterStart) { content() }
 }
 
-private enum class PodcastSettingsPage(val title: Int, val summary: Int, val icon: ImageVector) {
+internal enum class PodcastSettingsPage(val title: Int, val summary: Int, val icon: ImageVector) {
     Playback(R.string.brink_ui_playback_2db1db, R.string.brink_podcast_settings_playback_summary, BrinkSymbols.Tune),
+    Alarm(R.string.brink_alarm, R.string.brink_alarm_help, BrinkSymbols.Schedule),
     Downloads(R.string.brink_ui_downloads_d5fdc1, R.string.brink_podcast_settings_downloads_summary, BrinkSymbols.Download),
     Archive(R.string.brink_ui_auto_archive_eca6b8, R.string.brink_podcast_settings_archive_summary, BrinkSymbols.Archive),
     EpisodeList(R.string.brink_podcast_settings_episode_list, R.string.brink_podcast_settings_display_summary, BrinkSymbols.ViewList),
@@ -266,6 +267,7 @@ private fun BrinkShowSettingsSheet(
     smartPlaylists: List<BrinkSmartPlaylist>,
     followedShows: Set<String>,
     snackbar: SnackbarHostState,
+    startPage: PodcastSettingsPage? = null,
     onDismiss: () -> Unit,
 ) {
     val feedback = LocalBrinkFeedback.current
@@ -273,7 +275,7 @@ private fun BrinkShowSettingsSheet(
     val resources = androidx.compose.ui.platform.LocalResources.current
     val pinScope = rememberCoroutineScope()
     var pinning by remember { mutableStateOf(false) }
-    var page by rememberSaveable(show.id) { mutableStateOf<PodcastSettingsPage?>(null) }
+    var page by rememberSaveable(show.id) { mutableStateOf(startPage) }
     val overviewState = rememberLazyListState()
     val selected = page
     val listState = if (selected == null) overviewState else key(selected) { rememberLazyListState() }
@@ -290,7 +292,7 @@ private fun BrinkShowSettingsSheet(
             BrinkPlaybackModalSheet(
                 stringResource(selected?.title ?: R.string.brink_podcast_settings_title),
                 onDismiss,
-                headerIcon = BrinkSymbols.Settings,
+                headerIcon = selected?.icon ?: BrinkSymbols.Settings,
                 itemSpacing = if (selected == PodcastSettingsPage.Playlists) BrinkSpacing.space50 else BrinkSpacing.space200,
                 listState = listState,
                 onBack = back.takeIf { selected != null },
@@ -323,13 +325,15 @@ private fun BrinkShowSettingsSheet(
                             BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
                                 BrinkSettingsSwitch(
                                     stringResource(R.string.brink_podcast_settings_alerts), "",
-                                    alerts, enabled, notifications,
+                                    alerts, enabled, leading = { BrinkSettingsGlyph(BrinkSymbols.NotificationsActive, MaterialShapes.Gem, 2) },
+                                    change = notifications,
                                 )
                             }
                         }
                         item("pages") {
                             BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
                                 PodcastSettingsPage.entries.forEach { destination ->
+                                    if (destination == PodcastSettingsPage.Alarm && BrinkYouTubeFeedUrl.isFeedUrl(show.feedUrl)) return@forEach
                                     if (destination != PodcastSettingsPage.Playlists || smartPlaylists.isNotEmpty()) {
                                         BrinkPodcastSettingsPageRow(destination) {
                                             feedback(BrinkHaptic.Press)
@@ -369,6 +373,9 @@ private fun BrinkShowSettingsSheet(
                                 }
                             }
                         }
+                    }
+                    PodcastSettingsPage.Alarm -> item("podcast-alarm") {
+                        BrinkShowAlarmPage(show, model, enabled)
                     }
                     PodcastSettingsPage.Playback -> {
                         brinkPodcastPlaybackSections(preferences, global, enabled, ::update)
@@ -475,9 +482,10 @@ private fun BrinkShowSettingsSheet(
 
 @Composable
 private fun BrinkPodcastSettingsPageRow(page: PodcastSettingsPage, onClick: () -> Unit) {
-    val (fill, ink) = brinkPastelPair(page.ordinal)
+    val (fill, ink) = brinkPastelPair(if (page == PodcastSettingsPage.Alarm) 4 else page.ordinal)
     val shape = when (page) {
         PodcastSettingsPage.Playback -> MaterialShapes.Cookie4Sided
+        PodcastSettingsPage.Alarm -> MaterialShapes.Sunny
         PodcastSettingsPage.Downloads -> MaterialShapes.Square
         PodcastSettingsPage.Archive -> MaterialShapes.Gem
         PodcastSettingsPage.EpisodeList -> MaterialShapes.Circle
@@ -485,7 +493,7 @@ private fun BrinkPodcastSettingsPageRow(page: PodcastSettingsPage, onClick: () -
         PodcastSettingsPage.Playlists -> MaterialShapes.Clover4Leaf
     }
     ListItem(
-        content = { Text(stringResource(page.title)) },
+        content = { Text(stringResource(page.title), style = MaterialTheme.typography.titleMediumEmphasized) },
         supportingContent = { Text(stringResource(page.summary)) },
         leadingContent = { BrinkShapedIcon(page.icon, shape, fill, ink, size = 40.dp) },
         trailingContent = { Icon(BrinkSymbols.KeyboardArrowRight, null) },

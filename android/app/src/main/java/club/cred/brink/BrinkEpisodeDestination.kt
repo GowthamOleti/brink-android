@@ -62,7 +62,7 @@ private data class EpisodeDestinationRead(val id: String, val epoch: Long, val r
 @Composable
 internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: BrinkViewModel,
     onClose: () -> Unit, onShow: (String) -> Unit, onLibrary: () -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit,
-    handoffPosition: Long? = null, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
+    handoffPosition: Long? = null, poster: androidx.compose.ui.geometry.Rect? = null, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
     val context = LocalContext.current.applicationContext
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
@@ -111,7 +111,7 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val statusColor = artworkTheme?.top.takeUnless { scrolled }
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
-            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false,
+            BrinkFullScreen(onDismiss = onClose, zoomFrom = poster?.let { bounds -> { bounds } }, statusBarColor = statusColor, showTopFade = false,
                 detailPane = true, paneTitle = episode?.title ?: pending?.row?.title) { dismiss ->
                 val latestDismiss by rememberUpdatedState(dismiss)
                 val canSwipeDown = episode != null || pending != null
@@ -261,20 +261,22 @@ private fun BrinkPendingEpisodePage(pending: BrinkPendingEpisode, listState: Laz
                 if (!pending.failed) BrinkTextSkeleton(paragraphs = if (row.summary.isBlank()) 2 else 1)
             }
         }
-        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(
+        val topInset = LocalBrinkPageTopInset.current
+        val extension = rememberArtworkExtension(wide, row.artworkUrl)
+        LazyColumn(Modifier.fillMaxSize().brinkProgressiveTopBlur(listState, topInset + EpisodeToolbarHeight), state = listState, contentPadding = PaddingValues(
             bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
         )) {
-            stickyHeader(key = "episode-toolbar") {
-                BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current, scrolled = scrolled)
-            }
+            item(key = "episode-top-extension") { BrinkStretchedTop(topInset + EpisodeToolbarHeight, extension) }
             item(key = "episode-header") {
                 BrinkArtworkDetailHeader(R.drawable.brink_podcast_placeholder, row.artworkUrl, showPlaceholder = true,
+                    extensionImage = extension,
+                    artworkMotion = Modifier.brinkArtworkParallax(listState, topInset + EpisodeToolbarHeight, separateExtension = true),
                     wideAlignment = Alignment.Top) { modifier, sideBySide ->
                     Column(modifier) {
                         Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                             if (row.showTitle.isNotBlank()) Text(row.showTitle, style = MaterialTheme.typography.labelLargeEmphasized,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(row.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized)
+                            Text(row.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.brinkEpisodeTitle)
                             if (metadata.isNotEmpty()) Text(metadata, style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -288,6 +290,8 @@ private fun BrinkPendingEpisodePage(pending: BrinkPendingEpisode, listState: Laz
                 }
             }
         }
+        BrinkProgressiveTopScrim(listState, topInset + EpisodeToolbarHeight)
+        BrinkArtworkDetailToolbar(onBack = onBack, topInset = topInset, scrolled = scrolled, transparent = true)
     }
 }
 
@@ -327,6 +331,7 @@ private fun BrinkLinkedClip(episode: Episode, start: Long, end: Long, connected:
 private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: LazyListState, scrolled: Boolean,
     state: BrinkState, model: BrinkViewModel, dismiss: () -> Unit,
     show: (String) -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit, handoffPosition: Long?) {
+    var draftPosition by rememberSaveable(episode.id) { mutableStateOf<Long?>(null) }
     var bookmarks by rememberSaveable(episode.id) { mutableStateOf(false) }
     var shareSheet by rememberSaveable(episode.id) { mutableStateOf(false) }
     val openShow = { show(episode.showId); dismiss() }
@@ -334,7 +339,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
     val feedback = LocalBrinkFeedback.current
     // Up Next actions (Play next/last, Move, Remove) sit in the More menu's own group: BrinkEpisodePageActions.
     val shortcuts = brinkEpisodeShortcuts(episode, onShare = { model.shareEpisode(episode, null) },
-        onShareSheet = { shareSheet = true }, onBookmarks = { bookmarks = true })
+        onShareSheet = { shareSheet = true }, onBookmarks = {
+            draftPosition = model.bookmarkPosition(episode.id)
+            if (draftPosition == null) bookmarks = true
+        })
     val credits = rememberBrinkEpisodeCredits(episode)
     val controls = buildList {
         val playing = state.current?.id == episode.id && state.playing
@@ -378,23 +386,45 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
         val wide = brinkArtworkDetailCoverWidth(maxWidth, brinkWindowSizeDp().height.dp, LocalDensity.current.fontScale) != null
         val notes: @Composable () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space300)) {
-                // iPhone order: transcript excerpt, then credits, above the notes.
-                BrinkEpisodeTranscriptExcerpt(episode, state.connected, onSeek = { position -> if (state.connected) startAt(position) })
                 credits?.let { BrinkEpisodeCreditsSection(it) }
                 BrinkShowNotes(episode) { position -> if (state.connected) startAt(position) }
             }
         }
         val topInset = LocalBrinkPageTopInset.current
+        val extension = rememberArtworkExtension(wide, artworkUrl)
         LazyColumn(Modifier.fillMaxSize().brinkProgressiveTopBlur(listState, topInset + EpisodeToolbarHeight),
             state = listState, contentPadding = PaddingValues(
             bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space300,
         )) {
-            item(key = "episode-top-extension") { BrinkArtworkTopExtension(topInset + EpisodeToolbarHeight) }
+            item(key = "episode-top-extension") { BrinkStretchedTop(topInset + EpisodeToolbarHeight, extension) }
             item(key = "episode-header") {
                 BrinkArtworkDetailHeader(episode.artwork, artworkUrl, onArtworkClick = openShow, showPlaceholder = true,
+                    extensionImage = extension,
+                    artworkMotion = Modifier.brinkArtworkParallax(listState, topInset + EpisodeToolbarHeight, separateExtension = true),
                     wideAlignment = Alignment.Top) { modifier, sideBySide ->
                     Column(modifier) {
                         BrinkEpisodeIdentity(episode, openShow, credits?.persons.orEmpty())
+                        if (possibleRerun(episode, BrinkEpisodeRowUi.from(episode, state, true), model)) {
+                            Surface(Modifier.fillMaxWidth().padding(top = BrinkSpacing.space200),
+                                shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                                Column(Modifier.padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                                        Icon(BrinkSymbols.History, null)
+                                        Text(stringResource(R.string.brink_possible_rerun), style = MaterialTheme.typography.titleMediumEmphasized)
+                                    }
+                                    Text(stringResource(R.string.brink_rerun_explanation), style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    BrinkConnectedRow(2) { i, part ->
+                                        FilledTonalButton(onClick = {
+                                            if (i == 0) model.markCompleted(episode.id) else model.reruns.dismiss(episode.id)
+                                        }, shapes = part.buttonShapes, interactionSource = part.source, modifier = part.modifier.heightIn(min = 48.dp),
+                                            contentPadding = PaddingValues(BrinkSpacing.space100)) {
+                                            Text(stringResource(if (i == 0) R.string.brink_ui_mark_played_ec3643 else R.string.brink_not_rerun))
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         val link = state.linkStart?.takeIf { it.episodeId == episode.id && handoffPosition == null }
                         val start = handoffPosition ?: link?.startMs
                         if (link?.endMs != null && BrinkPublisherVideo.canDownload(episode)) {
@@ -421,6 +451,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
         BrinkArtworkDetailToolbar(onBack = dismiss, topInset = topInset, scrolled = scrolled, transparent = true) {
             BrinkEpisodePageActions(episode, state, model, shortcuts, detailControls = controls)
         }
+    }
+    draftPosition?.let { start ->
+        BrinkBookmarkMomentSheet(episode, state, model, start, onDismiss = { draftPosition = null },
+            onBrowse = { draftPosition = null; bookmarks = true })
     }
     if (bookmarks) BrinkPlayerBookmarkSheet(episode, state, model, playerContext = false) { bookmarks = false }
     if (shareSheet) BrinkShareSheet(episode, state, model) { shareSheet = false }
@@ -461,7 +495,7 @@ private fun BrinkEpisodeIdentity(episode: Episode, openShow: () -> Unit, persons
                 }),
             )
         }
-        Text(episode.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized)
+        Text(episode.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.brinkEpisodeTitle)
         if (metadata.isNotEmpty()) {
             Text(metadata, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

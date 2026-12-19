@@ -42,6 +42,13 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     }
     private val itemSizes = HashMap<Int, Int>()
     internal var statusColor by mutableStateOf(initialCanvas)
+    var darkHeaderInk by mutableStateOf(BrinkHomeBackdropPolicy.darkInk(initialCanvas))
+    // The header and gradient scroll together. Sample the centre of the first item in content coordinates.
+    internal fun headerCenterPx(): Float {
+        val info = list?.layoutInfo ?: return 0f
+        val header = info.visibleItemsInfo.firstOrNull { it.key == "home-header" } ?: return 0f
+        return info.beforeContentPadding + header.size / 2f
+    }
     val darkStatusIcons by derivedStateOf { BrinkHomeBackdropPolicy.darkInk(statusColor) }
 
     fun attach(listState: LazyListState) {
@@ -133,6 +140,12 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
                 val offset = state.scrollOffsetPx()
                 BrinkHomeBackdropPolicy.topColor(state.displayedColor(), darkTheme, canvasColor, offset, heightPx, extension)
             }.collect { state.statusColor = it }
+        }
+        LaunchedEffect(state, darkTheme, canvasColor, heightPx) {
+            snapshotFlow {
+                BrinkHomeBackdropPolicy.darkInk(BrinkHomeBackdropPolicy.topColor(state.displayedColor(),
+                    darkTheme, canvasColor, state.headerCenterPx(), heightPx, extension))
+            }.collect { state.darkHeaderInk = it }
         }
         // Keep shader and contrast sampling geometry identical in short landscape windows.
         // The outer viewport clips this finite, top-aligned layer to the visible Home page.

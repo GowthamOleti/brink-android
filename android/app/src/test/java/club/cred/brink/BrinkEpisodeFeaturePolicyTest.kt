@@ -43,6 +43,17 @@ class BrinkEpisodeFeaturePolicyTest {
             BrinkState(transcriptEpisodeId = current.id, transcriptError = R.string.brink_ui2_transcript_failed, transcript = emptyList())))
     }
 
+    @Test fun chaptersReloadOnChangedFeedLinkOrReconnectAfterFailure() {
+        val current = episode().copy(chaptersUrl = "https://example.invalid/new.json")
+        val loaded = BrinkState(chaptersEpisodeId = current.id)
+        val failed = loaded.copy(chaptersError = R.string.brink_ui2_chapters_failed)
+        assertTrue(shouldLoadChapters(current, loaded, "", false))
+        assertFalse(shouldLoadChapters(current, loaded, current.chaptersUrl, true))
+        assertFalse(shouldLoadChapters(current, failed, current.chaptersUrl, false))
+        assertTrue(shouldLoadChapters(current, failed, current.chaptersUrl, true))
+        assertFalse(shouldLoadChapters(current, failed.copy(chaptersLoading = true), current.chaptersUrl, true))
+    }
+
     @Test fun chaptersSupportInlineParsedAndDeclaredRemoteSourcesWithoutLeakingOtherEpisodeData() {
         val current = episode()
         assertFalse(BrinkPlayerFeatureAvailability.chapters(current, BrinkState()))

@@ -20,6 +20,13 @@ internal data class BrinkShowEpisodePresentation(
     val hasMore: Boolean get() = visibleCount < total
 }
 
+private class ShowWindow(
+    val key: String,
+    val display: BrinkShowDisplaySettings,
+    val index: BrinkShowEpisodeQueries.BrowseIndex,
+    val previews: BrinkShowPreviewWindow,
+)
+
 /** The list keeps its stable keys while only nearby pages hold decoded previews. */
 @Composable
 internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, state: BrinkState, model: BrinkViewModel,
@@ -64,48 +71,45 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, stat
     var visibleLimit by rememberSaveable(show.id, filter, season) {
         mutableIntStateOf(BrinkEpisodePaging.PAGE_SIZE)
     }
-    // Returning to a show (Back from a show it recommended) started from no index: the first frame had
-    // no episode rows, so the saved scroll position could not be restored and the page opened at the top.
-    var index by remember(show.id, epoch, filter, display, season) {
-        mutableStateOf(memory?.takeIf { it.display == display }?.index)
+    // Keep the last committed rows until the next filter has real cards to lay out. The key
+    // travels with its index so leaving during a query cannot cache rows under another filter.
+    val pageSize = BrinkEpisodePaging.PAGE_SIZE
+    var shown by remember(show.id, epoch) {
+        mutableStateOf(memory?.let { ShowWindow(memoryKey, it.display, it.index, BrinkShowPreviewWindow(it.previews)) })
     }
-    var error by remember(show.id, epoch, filter, display, season) { mutableStateOf<Int?>(null) }
-    LaunchedEffect(show.id, state.catalogVersion, state.restoring, epoch, filter, display, membership, refresh, season) {
+    var error by remember(memoryKey, display) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(memoryKey, state.catalogVersion, state.restoring, display, membership, refresh) {
         val settings = display ?: return@LaunchedEffect
         val members = membership ?: return@LaunchedEffect
         error = null
         try {
             val query = BrinkShowEpisodeQuery(filter.key, settings, UUID.randomUUID().toString(), season)
-            index = model.indexShowEpisodes(show.id, query, members)
+            val next = model.indexShowEpisodes(show.id, query, members)
+            val old = shown
+            val changing = old != null && (old.key != memoryKey || old.display != settings)
+            val first = if (changing && next.count > 0)
+                model.showEpisodePreviews(show.id, next, 0, minOf(pageSize, next.count)) else null
+            val previews = BrinkShowPreviewWindow(old?.previews?.retained().orEmpty())
+            if (first != null) previews.pages[0] = previews.reuse(first)
+            shown = ShowWindow(memoryKey, settings, next, previews)
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { error = R.string.brink_ui2_episodes_failed }
     }
+    val committed = shown
+    DisposableEffect(committed) {
+        onDispose {
+            if (committed != null && epoch == BrinkStorage.restoreEpoch()) {
+                BrinkShowPageMemory.put(committed.key, BrinkShowPageMemory.Page(
+                    committed.display, committed.index, committed.previews.retained()))
+            }
+        }
+    }
+    val activeWindow = committed?.takeIf { error == null || it.key == memoryKey && it.display == display }
+    val index = activeWindow?.index
     val total = index?.count ?: 0
     val visible = minOf(visibleLimit, total)
-    val pageSize = BrinkEpisodePaging.PAGE_SIZE
-    // An index rebuild (the refresh just after opening a show, any catalog revision, mark played,
-    // archive) used to start from empty pages, so every visible row flashed to a blank placeholder
-    // and the list jumped while previews reloaded. The new window keeps the previous window's
-    // previews by ID until its own pages arrive; it holds at most two windows of previews.
-    val windows = remember(show.id, epoch, filter, display, season) {
-        arrayOfNulls<BrinkShowPreviewWindow>(1).also { held ->
-            memory?.takeIf { it.display == display && it.index === index }?.let { held[0] = BrinkShowPreviewWindow(it.previews) }
-        }
-    }
-    val window = remember(index) {
-        val previous = windows[0]
-        BrinkShowPreviewWindow(previous?.retained().orEmpty()).also { windows[0] = it }
-    }
+    val window = activeWindow?.previews ?: remember { BrinkShowPreviewWindow() }
     val loadedPages = window.pages
-    val latestDisplay by rememberUpdatedState(display)
-    DisposableEffect(memoryKey) {
-        onDispose {
-            val settings = latestDisplay
-            val held = windows[0]
-            val active = index
-            if (settings != null && active != null && held != null) BrinkShowPageMemory.put(memoryKey, BrinkShowPageMemory.Page(settings, active, held.retained()))
-        }
-    }
     var pageError by remember(index) { mutableStateOf<Int?>(null) }
     LaunchedEffect(index, visible, listState, firstEpisodeRow, refresh) {
         val active = index ?: return@LaunchedEffect

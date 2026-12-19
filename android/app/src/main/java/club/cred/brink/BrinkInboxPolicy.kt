@@ -216,6 +216,17 @@ internal object BrinkInboxPolicy {
     fun carouselEligible(id: String, completed: Set<String>, archived: Set<String>) =
         id !in completed && id !in archived
 
+    /** Follow new arrivals at the front without pulling a listener away from a later card. */
+    fun updatedCarouselAnchor(previous: List<Episode>, next: List<Episode>, centered: String?,
+        source: BrinkCarouselSource): String? {
+        if (source == BrinkCarouselSource.UpNext || next.isEmpty()) return centered
+        val before = previous.maxByOrNull { it.publishedAt }
+        if (centered != null && centered != previous.firstOrNull()?.id && centered != before?.id &&
+            next.any { it.id == centered }) return centered
+        val newest = next.maxBy { it.publishedAt }
+        return if (before == null || newest.publishedAt > before.publishedAt) newest.id else centered
+    }
+
     fun carouselSelectionIndex(ids: List<String>, playerEpisodeId: String?, centeredId: String?, currentItem: Int): Int? {
         if (ids.isEmpty()) return null
         val playerIndex = ids.indexOf(playerEpisodeId)
@@ -343,5 +354,55 @@ internal object BrinkInboxPolicy {
             InboxDayGroup(date.toString(), label, rows)
         }
         return groups + if (earlier.isNotEmpty()) listOf(InboxDayGroup("earlier", "Earlier releases", earlier)) else emptyList()
+    }
+}
+
+/** Rotate a small batch across visits, even when a publisher fails. Times use elapsed realtime. */
+internal class BrinkHomeReleaseChecks {
+    private val attempted = mutableMapOf<String, Long>()
+    private var cursor = 0
+    private var lastBatch: Long? = null
+
+    fun clear() {
+        attempted.clear()
+        cursor = 0
+        lastBatch = null
+    }
+
+    // A cancelled Home visit can leave some selected feeds untouched.
+    fun recordAttempt(id: String, now: Long) {
+        attempted[id] = now
+    }
+
+    fun take(state: BrinkState, refreshed: Map<String, Long>, now: Long, metered: Boolean): List<String> {
+        if (state.shows.isEmpty() || lastBatch?.let { now - it < 60_000L } == true) return emptyList()
+        val interval = if (metered) 900_000L else 300_000L
+        val limit = if (metered) 2 else 6
+        attempted.keys.retainAll(state.followed)
+        val batch = ArrayList<String>(limit)
+        repeat(state.shows.size) {
+            cursor %= state.shows.size
+            val show = state.shows[cursor++]
+            if (show.feedUrl.isBlank() || !eligible(state, show.id)) return@repeat
+            val last = maxOf(attempted[show.id] ?: -interval, refreshed[show.id] ?: -interval)
+            if (now - last >= interval) {
+                lastBatch = now
+                batch.add(show.id)
+                if (batch.size == limit) return batch
+            }
+        }
+        return batch
+    }
+
+    companion object {
+        fun enabled(state: BrinkState): Boolean {
+            val inbox = state.librarySettings.inbox
+            return state.loaded && !state.restoring && !state.loadFailed && !state.refreshing &&
+                state.librarySettings.backgroundRefresh && inbox.carouselVisible && inbox.carouselSource != BrinkCarouselSource.UpNext
+        }
+
+        fun eligible(state: BrinkState, id: String): Boolean =
+            enabled(state) && id != "local-files" && id in state.followed &&
+                id !in state.librarySettings.inbox.hiddenShows && id !in state.loadingShows
     }
 }
