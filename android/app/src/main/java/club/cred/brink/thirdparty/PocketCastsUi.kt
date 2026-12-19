@@ -21,44 +21,44 @@
  */
 package club.cred.brink.thirdparty
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
+import club.cred.brink.rememberBrinkDeviceProfile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import club.cred.brink.BrinkSymbols
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import club.cred.brink.BrinkBottomSheet
+import club.cred.brink.PlayerPiece
+import club.cred.brink.playerPiece
 import club.cred.brink.BrinkChromeHeight
 import club.cred.brink.BrinkChromeInset
 import club.cred.brink.BrinkSpacing
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
-import kotlin.math.roundToInt
 import club.cred.brink.BrinkChangingText
 import club.cred.brink.BrinkPlaybackGlyph
 import club.cred.brink.BrinkControlLoadingIndicator
 import club.cred.brink.R
-import club.cred.brink.rememberBrinkConnectedPlayPauseShape
+import club.cred.brink.rememberPlayerTransportShape
 import club.cred.brink.brinkFrostedSurface
 import club.cred.brink.brinkFloatingContainerColor
 import androidx.compose.ui.graphics.Color
@@ -174,13 +174,12 @@ internal fun PocketPlayerControls(playing: Boolean, buffering: Boolean, enabled:
     }
 }
 
-/** Compose adaptation of MiniPlayer's artwork, transport and Up Next action. */
+/** The bottom mini-player keeps one transport button in both expanded and compact layouts. */
 @Composable
 internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean, buffering: Boolean,
-    queueCount: Int, artwork: @Composable () -> Unit,
-    modifier: Modifier = Modifier, compact: Boolean = false, collapse: () -> Float = { 0f }, inset: Boolean = true, enabled: Boolean = true,
-    skipForwardSeconds: Int = 30,
-    onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit,
+    artwork: @Composable () -> Unit,
+    modifier: Modifier = Modifier, inset: Boolean = true, enabled: Boolean = true,
+    onOpen: () -> Unit, onPlayPause: () -> Unit,
     onLongPress: (() -> Unit)? = null, zoomAnchor: Modifier = Modifier, onClose: (() -> Unit)? = null) {
     val tint = MaterialTheme.colorScheme.surfaceContainerHigh
     val moreActions = stringResource(R.string.brink_strip_more_actions)
@@ -205,102 +204,33 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             }) {
         Row(Modifier.fillMaxWidth().height(BrinkChromeHeight).padding(horizontal = BrinkSpacing.space125),
             verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp).graphicsLayer {
-                val scale = 1f - collapse() * (14f / 44f)
-                scaleX = scale
-                scaleY = scale
-            }) { artwork() }
-            Column(Modifier.weight(1f).padding(horizontal = BrinkSpacing.space100)) {
+            Box(Modifier.size(44.dp).playerPiece(PlayerPiece.Cover)) { artwork() }
+            Column(Modifier.weight(1f).padding(horizontal = BrinkSpacing.space100).playerPiece(PlayerPiece.Title)) {
                 BrinkChangingText(title, MaterialTheme.typography.labelLarge)
-                if (!compact) Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.layout { measurable, constraints ->
-                        val line = measurable.measure(constraints)
-                        layout(line.width, (line.height * (1f - collapse())).roundToInt()) {
-                            line.placeRelativeWithLayer(0, 0) { alpha = (1f - 2f * collapse()).coerceAtLeast(0f) }
-                        }
-                    })
+                Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            PocketMiniTransportGroup(playing, buffering, queueCount, compact, enabled,
-                onPlayPause, onSkipForward, onQueue, skipForwardSeconds, collapse)
-        }
-    }
-}
-
-/** Connected native group for both mini placements. Android retains 48dp touch targets;
- * the compact placement deliberately omits Up Next, matching the inline iOS accessory. */
-@Composable
-private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queueCount: Int,
-    compact: Boolean, enabled: Boolean, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit,
-    skipForwardSeconds: Int, collapse: () -> Float) {
-    val count = if (compact) 2 else 3
-    val sources = remember { List(3) { MutableInteractionSource() } }
-    val queueLabel = stringResource(R.string.brink_ui_open_up_next_560237)
-    val episodeCount = pluralStringResource(R.plurals.brink_queue_episodes, queueCount, queueCount)
-    val loadingLabel = stringResource(R.string.brink_strip_loading)
-    val labels = listOf(stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61),
-        stringResource(R.string.brink_strip_skip_forward, skipForwardSeconds), "$queueLabel, $episodeCount")
-    val callbacks = listOf(onPlayPause, onSkipForward, onQueue)
-    // Keep each transport at its native width. Slide the queue action out through the end
-    // of the group, then drop it from focus traversal when the motion has settled.
-    val group = Modifier.clipToBounds().layout { measurable, constraints ->
-        val full = 148.dp.roundToPx()
-        val pair = 98.dp.roundToPx()
-        val width = (full - (full - pair) * collapse()).roundToInt().coerceAtMost(constraints.maxWidth)
-        val measured = if (compact) pair else full
-        val buttons = measurable.measure(constraints.copy(minWidth = measured, maxWidth = measured))
-        layout(width, buttons.height) { buttons.placeRelative(0, 0) }
-    }
-    ButtonGroup(modifier = group,
-        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
-        repeat(count) { index ->
-            customItem(buttonGroupContent = {
-                val modifier = Modifier.weight(1f).fillMaxWidth().height(48.dp).animateWidth(sources[index], 4.dp)
-                    .then(if (index == 2) Modifier.graphicsLayer { alpha = (1f - 2f * collapse()).coerceAtLeast(0f) } else Modifier)
+            val label = stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_436e61)
+            val loading = stringResource(R.string.brink_strip_loading)
+            val spin = if (playing && !buffering && enabled && rememberBrinkDeviceProfile().decorativeEffects) {
+                rememberInfiniteTransition(label = "Mini player").animateFloat(
+                    0f, 360f, infiniteRepeatable(tween(12_000, easing = LinearEasing)), label = "Playing shape")
+            } else null
+            FilledIconButton(
+                onClick = onPlayPause, enabled = enabled, shape = rememberPlayerTransportShape(playing, mini = true),
+                modifier = Modifier.size(48.dp).playerPiece(PlayerPiece.Transport)
+                    .then(if (spin == null) Modifier else Modifier.graphicsLayer { rotationZ = spin.value })
                     .semantics {
-                        contentDescription = labels[index]
-                        if (index == 0 && buffering) stateDescription = loadingLabel
-                    }
-                val content: @Composable () -> Unit = {
-                    when (index) {
-                        0 -> if (buffering) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onPrimary, size = 28.dp)
-                            else BrinkPlaybackGlyph(playing)
-                        1 -> if (skipForwardSeconds == 30) Icon(Icons.Default.Forward30, null)
-                            else Text("${skipForwardSeconds}s", style = MaterialTheme.typography.labelMedium)
-                        else -> BadgedBox(badge = { if (queueCount > 0) Badge { Text(queueCount.coerceAtMost(99).toString()) } }) {
-                            Icon(BrinkSymbols.UpNext, null)
-                        }
-                    }
-                }
-                if (index == 0) {
-                    val isPressed by sources[index].collectIsPressedAsState()
-                    val playPauseShape = rememberBrinkConnectedPlayPauseShape(playing = playing, pressed = isPressed, height = 48.dp)
-                    FilledIconButton(onClick = callbacks[index], enabled = enabled, modifier = modifier,
-                        shapes = IconButtonDefaults.shapes(shape = playPauseShape, pressedShape = playPauseShape),
-                        interactionSource = sources[index], content = content)
-                }
-                else if (index == 1) PocketMiniSkipButton(modifier, collapse, sources[index], enabled, onSkipForward, content)
-                else FilledTonalIconButton(onClick = onQueue, enabled = enabled, modifier = modifier,
-                    shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                    interactionSource = sources[index], content = content)
-            }, menuContent = { menu ->
-                DropdownMenuItem(text = { Text(labels[index]) }, enabled = enabled,
-                    onClick = { menu.dismiss(); callbacks[index]() })
-            })
+                        contentDescription = label
+                        if (buffering) stateDescription = loading
+                    },
+            ) {
+                if (buffering) BrinkControlLoadingIndicator(LocalContentColor.current, size = 28.dp)
+                else if (spin == null) BrinkPlaybackGlyph(playing, size = 28.dp)
+                else Box(Modifier.graphicsLayer { rotationZ = -spin.value }) { BrinkPlaybackGlyph(playing, size = 28.dp) }
+            }
         }
     }
-}
-
-/** Use the transport's progress directly. An independent shape animation would lag on reversal. */
-@Composable
-private fun PocketMiniSkipButton(modifier: Modifier, collapse: () -> Float, source: MutableInteractionSource,
-    enabled: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
-    val end = androidx.compose.ui.unit.lerp(8.dp, 24.dp, collapse())
-    FilledTonalIconButton(onClick = onClick, enabled = enabled, modifier = modifier,
-        shape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = end, bottomEnd = end),
-        interactionSource = source, content = content)
 }
 
 /** Adapted from PodcastHeader, PodcastControls and PodcastDetails. */

@@ -67,15 +67,13 @@ internal fun brinkChromeTabCenter(expanded: Float, diameter: Float, fraction: Fl
 internal fun brinkChromePlayerBottom(expanded: Float, collapsed: Float, progress: Float): Float =
     expanded - progress * progress * progress * brinkBottomChromeTravel(expanded, collapsed)
 
-// The bar contracts horizontally first. With an inline player the scaffold releases its
-// extra row at rest, so that row must no longer be subtracted from the measured inset.
-internal fun brinkCreateButtonDrop(progress: Float, inlinePlayer: Boolean, reserveExpanded: Boolean,
+// Scaffold can release the inline player row a frame after the spring settles.
+// Offset against the same measured inset used for padding, even on a quick reversal.
+internal fun brinkCreateButtonDrop(progress: Float, inlinePlayer: Boolean, measuredChrome: Float,
     tabHeight: Float, playerHeight: Float): Float {
-    val travel = when {
-        !inlinePlayer -> tabHeight
-        reserveExpanded -> playerHeight
-        else -> 0f
-    }
     val t = progress.coerceIn(0f, 1f)
-    return t * t * t * travel
+    val descent = t * t * t
+    if (!inlinePlayer) return descent * tabHeight
+    val reserved = (measuredChrome - tabHeight).coerceIn(0f, playerHeight)
+    return reserved - (1f - descent) * playerHeight
 }

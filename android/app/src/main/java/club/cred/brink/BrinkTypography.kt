@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.sp
 
 /*
  * Google Sans Flex is one variable font file (axes: wght 1–1000, opsz 1–144, wdth 25–151,
@@ -41,8 +42,10 @@ private class BrinkFlexFont(override val weight: FontWeight, axes: String) :
     val settings = "'wght' ${weight.weight}, $axes"
 
     private object Loader : TypefaceLoader {
+        @Volatile private var baseTypeface: Typeface? = null
+
         override fun loadBlocking(context: Context, font: AndroidFont): Typeface {
-            val base = context.resources.getFont(R.font.google_sans_flex)
+            val base = baseTypeface ?: context.resources.getFont(R.font.google_sans_flex).also { baseTypeface = it }
             val paint = Paint()
             paint.typeface = base
             paint.fontVariationSettings = (font as BrinkFlexFont).settings
@@ -73,18 +76,40 @@ internal val BrinkGoogleSans: FontFamily = BrinkFlexFamilies.getValue(BrinkOptic
 internal fun brinkFlexFamily(tier: BrinkOpticalTier, emphasized: Boolean = false): FontFamily =
     BrinkFlexFamilies.getValue(tier to emphasized)
 
+/** Preserve each surface's type size and any stronger accessibility weight. */
+private fun TextStyle.episodeTitleWeight() =
+    copy(fontWeight = maxOf(FontWeight.SemiBold, fontWeight ?: FontWeight.Normal))
+
+internal val Typography.brinkEpisodeTitle: TextStyle
+    get() = headlineSmallEmphasized.episodeTitleWeight()
+
+internal val Typography.brinkCarouselEpisodeTitle: TextStyle
+    get() = titleLargeEmphasized.episodeTitleWeight()
+
 /** One more expressive cut of the bundled font, used for the yearly recap’s display value. */
 private val BrinkRecapDisplayFamily = brinkFlexFamily("'wdth' 90, 'slnt' -7, 'opsz' 52, 'ROND' 100")
 
 internal fun TextStyle.brinkRecapDisplay(): TextStyle = copy(fontFamily = BrinkRecapDisplayFamily, fontWeight = FontWeight.W800)
 
 /**
- * Discover's section headings use Medium and chart rank numerals use SemiBold.
+ * Discover headings use a narrower cut. Chart ranks use the rounded, emphasized display family.
  */
 private val BrinkDiscoverDisplayFamily = brinkFlexFamily("'wdth' 92, 'opsz' 32, 'ROND' 24")
 
 internal fun TextStyle.brinkDiscoverDisplay(weight: FontWeight = FontWeight.Medium): TextStyle =
     copy(fontFamily = BrinkDiscoverDisplayFamily, fontWeight = weight)
+
+/** Editorial masthead and chapter cuts: condensed, rounded, expressive optical size. */
+private val BrinkEditorialMastheadFamily = brinkFlexFamily("'wdth' 95, 'opsz' 36, 'ROND' 100")
+
+internal val Typography.brinkEditorialMasthead: TextStyle
+    get() = displaySmallEmphasized.copy(fontFamily = BrinkEditorialMastheadFamily, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+
+internal val Typography.brinkEditorialEyebrow: TextStyle
+    get() = labelSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp)
+
+internal val Typography.brinkEditorialChapter: TextStyle
+    get() = headlineSmallEmphasized.copy(fontFamily = BrinkEditorialMastheadFamily, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp)
 
 /** Tabular (monospaced) figures, which M3 asks for on values that change often, such as playback clocks. */
 internal fun TextStyle.brinkTabular(): TextStyle = copy(fontFeatureSettings = "tnum")

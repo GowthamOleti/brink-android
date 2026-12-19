@@ -51,9 +51,9 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
                 Text(brinkUiLabel(sort.label))
                 Icon(BrinkSymbols.ArrowDropDown, null, Modifier.size(ButtonDefaults.IconSize))
             }
-            DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-                BrinkBookmarkSort.withinEpisode.forEach { option ->
-                    DropdownMenuItem(
+            if (expanded) BrinkMoreMenu(true, onDismissRequest = { expanded = false }) {
+                BrinkBookmarkSort.withinEpisode.forEachIndexed { index, option ->
+                    BrinkMenuChoice(index, BrinkBookmarkSort.withinEpisode.size, option == sort,
                         text = { Text(brinkUiLabel(option.label)) },
                         onClick = {
                             expanded = false
@@ -62,7 +62,6 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
                                 onSort(option)
                             }
                         },
-                        trailingIcon = if (option == sort) ({ Icon(BrinkSymbols.Check, null) }) else null,
                     )
                 }
             }
@@ -80,6 +79,7 @@ internal fun BrinkBookmarkCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onShare: () -> Unit,
+    playlistEntry: @Composable (() -> Unit) -> BrinkMenuEntry,
     modifier: Modifier = Modifier,
     showEpisode: Boolean = false,
     stackEpisodeActions: Boolean = false,
@@ -103,6 +103,7 @@ internal fun BrinkBookmarkCard(
                     leadingIcon = { Icon(BrinkSymbols.Share, null) }, enabled = writable,
                     onClick = { menu = false; feedback(BrinkHaptic.Press); onShare() })
             }
+            BrinkBookmarkPlaylistItem(playlistEntry { menu = false })
             if (onOpenEpisode != null) {
                 BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
                     leadingIcon = { Icon(BrinkSymbols.Notes, null) },
@@ -163,6 +164,10 @@ internal fun BrinkBookmarkCard(
             } else if (episode == null) {
                 Text(stringResource(R.string.brink_ui_episode_unavailable_76c9fe),
                     Modifier.padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.titleMediumEmphasized)
+            }
+            if (bookmark.title.isNotBlank()) {
+                Text(bookmark.title, Modifier.padding(horizontal = BrinkSpacing.space50),
+                    style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (bookmark.note.isNotBlank()) {
                 Text(bookmark.note, Modifier.padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.bodyMedium,
@@ -227,4 +232,11 @@ internal fun BrinkBookmarkDeleteDialog(bookmark: Bookmark, writable: Boolean, on
             }
         },
     )
+}
+
+
+@Composable
+internal fun BrinkBookmarkPlaylistItem(entry: BrinkMenuEntry) {
+    BrinkMoreItem(text = { Text(entry.label) }, enabled = entry.enabled, onClick = entry.onClick,
+        leadingIcon = { Icon(entry.icon ?: BrinkSymbols.PlaylistAdd, null) })
 }

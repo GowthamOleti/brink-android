@@ -16,7 +16,8 @@ internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheB
     /** Settings › Appearance › Reduce animations, or the system's Remove animations. Memory choices ignore it. */
     val reduceMotion: Boolean = false) {
     val decorativeEffects: Boolean get() = !constrained && !reduceMotion
-    /** Page slides, item placement and press morphs: off on low-RAM phones and when motion is reduced. */
+    val simpleNavigation: Boolean get() = constrained && !reduceMotion
+    /** Item placement and press morphs stay off on low-RAM phones and when motion is reduced. */
     val calmMotion: Boolean get() = constrained || reduceMotion
 
     companion object {

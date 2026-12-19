@@ -53,7 +53,8 @@ internal class BrinkNavDirectionPolicy(initialRoute: String? = null) {
         ?.removePrefix("tab:")?.toIntOrNull()?.let { BrinkTab.fromId(it)?.ordinal ?: it }
     private fun depth(route: String): Int = when {
         route.startsWith("tab:") -> 0
-        route.startsWith("collection:") || route == "profile" -> 1
+        route.startsWith("collection:") || route.startsWith("chart:") ||
+            route.startsWith("network:") || route == "networks" || route == "profile" -> 1
         route.startsWith("show:") || route == "settings" || route == "schedule" -> 2
         else -> 3
     }

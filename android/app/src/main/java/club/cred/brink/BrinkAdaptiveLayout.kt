@@ -22,12 +22,34 @@ internal data class BrinkShellLayout(
     val navigationWidth: Float = 0f,
     val gap: Float = 0f,
     val paneInsets: BrinkPaneInsets = BrinkPaneInsets(),
+    val showBook: BrinkFoldSplit? = null,
 )
 
 internal enum class BrinkPlayerLayout { Stacked, CompactLandscape, ReadingPane, Book, Tabletop }
 
+/** Window classes choose navigation. Pane constraints still decide what fits inside each destination. */
+internal enum class BrinkWidthClass(val extraMargin: androidx.compose.ui.unit.Dp) {
+    Compact(BrinkSpacing.space0),
+    Medium(BrinkSpacing.space100),
+    Expanded(BrinkSpacing.space100),
+    Large(BrinkSpacing.space200),
+    ExtraLarge(BrinkSpacing.space300),
+}
+
 internal object BrinkAdaptivePolicy {
+    fun widthClass(width: Float): BrinkWidthClass = when {
+        width >= 1600f -> BrinkWidthClass.ExtraLarge
+        width >= 1200f -> BrinkWidthClass.Large
+        width >= 840f -> BrinkWidthClass.Expanded
+        width >= 600f -> BrinkWidthClass.Medium
+        else -> BrinkWidthClass.Compact
+    }
+
+    fun dockSearch(width: Float, height: Float): Boolean =
+        widthClass(width) >= BrinkWidthClass.Medium && height >= 480f
+
     const val COMPACT_RAIL_WIDTH = 64f
+    private const val TWO_PANE_WIDTH = 680f
     /** Measured inside the shell; sidebar and hinge have already consumed their width. */
     fun settingsTwoPane(contentWidth: Float, contentHeight: Float): Boolean =
         contentWidth >= 760f && contentHeight >= 480f
@@ -65,30 +87,39 @@ internal object BrinkAdaptivePolicy {
      */
     fun showSplit(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkFoldSplit? {
         val split = fold?.split(width, height, rtl)
-        if (split != null) return split.takeIf { fold.vertical && it.first >= 300f && it.second >= 300f && height >= 440f }
-        if (width < 680f || height < 480f) return null
+        if (split != null) return split.takeIf { fold.vertical && it.fitsShow(height) }
+        if (width < TWO_PANE_WIDTH || height < 480f) return null
         val first = (width * .46f).coerceIn(320f, 520f)
         return BrinkFoldSplit(first, 0f, width - first)
     }
 
+    private fun BrinkFoldSplit.fitsShow(height: Float) = minOf(first, second) >= 300f && height >= 440f
+
     /** [hideNavigation] gives a page that holds its own back control (a show) the whole window, as phones do. */
-    fun shell(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean, hideNavigation: Boolean = false): BrinkShellLayout {
+    fun shell(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean, hideNavigation: Boolean = false,
+        safeStart: Float = 0f, safeEnd: Float = 0f): BrinkShellLayout {
         val split = fold?.split(width, height, rtl)
         if (hideNavigation) {
-            return BrinkShellLayout(BrinkNavigation.Bottom,
-                paneInsets = if (fold?.vertical == true) BrinkPaneInsets() else singlePane(width, height, fold, rtl))
+            // Resolve physical hinge coordinates before Scaffold consumes cutouts or caps page width.
+            if (fold?.vertical == true && split != null) {
+                val book = split.copy(first = split.first - safeStart, second = split.second - safeEnd)
+                if (book.fitsShow(height)) return BrinkShellLayout(BrinkNavigation.Bottom,
+                    paneInsets = BrinkPaneInsets(start = safeStart, end = safeEnd), showBook = book)
+            }
+            return BrinkShellLayout(BrinkNavigation.Bottom, paneInsets = singlePane(width, height, fold, rtl))
         }
         if (fold?.vertical == true && split != null && split.first >= 220f && split.second >= 300f && height >= 320f) {
             return BrinkShellLayout(BrinkNavigation.Sidebar, split.first, split.gap)
         }
         val pane = singlePane(width, height, fold, rtl)
-        val usableWidth = width - pane.start - pane.end
+        val widthClass = widthClass(width - pane.start - pane.end -
+            (safeStart - pane.start).coerceAtLeast(0f) - (safeEnd - pane.end).coerceAtLeast(0f))
         val usableHeight = height - pane.top - pane.bottom
         // Tab pages get the sidebar from an unfolded book up; show pages pass [hideNavigation] and use the window.
         return when {
-            usableWidth >= 840f && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Sidebar, 232f, paneInsets = pane)
-            usableWidth >= 600f && usableHeight in 240f..<480f -> BrinkShellLayout(BrinkNavigation.Rail, COMPACT_RAIL_WIDTH, paneInsets = pane)
-            usableWidth >= 600f && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Rail, 96f, paneInsets = pane)
+            widthClass >= BrinkWidthClass.Expanded && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Sidebar, 232f, paneInsets = pane)
+            widthClass >= BrinkWidthClass.Medium && usableHeight in 240f..<480f -> BrinkShellLayout(BrinkNavigation.Rail, COMPACT_RAIL_WIDTH, paneInsets = pane)
+            widthClass >= BrinkWidthClass.Medium && usableHeight >= 480f -> BrinkShellLayout(BrinkNavigation.Rail, 96f, paneInsets = pane)
             else -> BrinkShellLayout(BrinkNavigation.Bottom, paneInsets = pane)
         }
     }
@@ -102,7 +133,7 @@ internal object BrinkAdaptivePolicy {
                 val pane = singlePane(width, height, fold, rtl)
                 player(width - pane.start - pane.end, height - pane.top - pane.bottom, null, rtl)
             }
-            width >= 720f && height >= 500f -> BrinkPlayerLayout.ReadingPane
+            width >= TWO_PANE_WIDTH && height >= 500f -> BrinkPlayerLayout.ReadingPane
             width >= 540f && width > height * 1.25f -> BrinkPlayerLayout.CompactLandscape
             else -> BrinkPlayerLayout.Stacked
         }

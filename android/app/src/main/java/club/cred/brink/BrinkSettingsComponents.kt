@@ -172,7 +172,7 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, leading: (@Compo
     }
     val displayed = if (ruler.currentPage == initialPage) value else BrinkSpeedScale.speed(ruler.currentPage)
     val speedLabel = brinkPlaybackSpeedLabel(displayed)
-    Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space200)) {
+    Column(Modifier.fillMaxWidth().brinkSettingsTarget(label).padding(BrinkSpacing.space200)) {
         BrinkSettingsValueHeader(label, speedLabel, MaterialTheme.typography.headlineSmallEmphasized, leading)
         BrinkSpeedRuler(ruler, label, speedLabel, enabled, change)
         Spacer(Modifier.height(BrinkSpacing.space50))
@@ -284,7 +284,7 @@ private fun BrinkSliderStopLabels(labels: List<String>, fractions: List<Float>, 
         }
     }, modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) { measurables, constraints ->
         val width = constraints.maxWidth
-        val gap = 4.dp.roundToPx()
+        val gap = BrinkSpacing.space50.roundToPx()
         // Edge labels sit inside the track, so a middle label may use two thirds of the distance between stops.
         val slot = if (labels.size > 2) 2 * width / (3 * (labels.size - 1)) - gap else width / 2 - gap
         val placeables = measurables.map { it.measure(Constraints(maxWidth = slot.coerceAtLeast(0))) }

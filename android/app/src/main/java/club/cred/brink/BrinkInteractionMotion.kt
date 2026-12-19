@@ -52,9 +52,10 @@ internal fun BrinkChangingText(
     alignment: Alignment = Alignment.CenterStart,
     maxLines: Int = 1,
     order: Long? = null,
+    onLines: ((Int) -> Unit)? = null,
 ) {
     if (rememberBrinkDeviceProfile().calmMotion) {
-        Text(text, modifier, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+        Text(text, modifier, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, onTextLayout = { onLines?.invoke(it.lineCount) })
         return
     }
     val motion = MaterialTheme.motionScheme
@@ -69,6 +70,7 @@ internal fun BrinkChangingText(
             .using(SizeTransform(clip = true) { _, _ -> snap() })
     }, label = "Changing text") { value ->
         Text(value.text, Modifier.semantics { if (value.text != text) hideFromAccessibility() },
+            onTextLayout = { if (value.text == text) onLines?.invoke(it.lineCount) },
             style = style.copy(textMotion = TextMotion.Animated), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -84,7 +86,8 @@ private val PauseGlyph = floatArrayOf(6f, 5f, 10f, 5f, 10f, 19f, 6f, 19f,
 internal fun BrinkPlaybackGlyph(playing: Boolean, size: Dp = 24.dp) {
     val ink = LocalContentColor.current
     val progress by animateFloatAsState(if (playing) 1f else 0f,
-        MaterialTheme.motionScheme.defaultEffectsSpec(), label = "Play pause glyph")
+        if (rememberBrinkDeviceProfile().calmMotion) snap() else MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "Play pause glyph")
     val path = remember { Path() }
     Canvas(Modifier.size(size)) {
         val fraction = progress.coerceIn(0f, 1f)

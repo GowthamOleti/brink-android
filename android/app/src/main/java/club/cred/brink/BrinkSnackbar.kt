@@ -70,33 +70,37 @@ internal fun BrinkSnackbarHost(state: SnackbarHostState, modifier: Modifier = Mo
         val label = data.visuals.actionLabel
         val shape = MaterialTheme.shapes.extraLarge
         val download = if (data.visuals is BrinkDownloadSnackbarVisuals) brinkDownloadSnackbarColors(colors.inverseSurface) else null
-        Snackbar(
-            modifier = Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100)
-                .then(if (download == null) Modifier else Modifier.border(1.dp, download.outline, shape)),
-            shape = shape,
-            containerColor = download?.container ?: colors.inverseSurface,
-            contentColor = download?.ink ?: colors.inverseOnSurface,
-            actionOnNewLine = largeText,
-            action = label?.let {
-                {
-                    FilledTonalButton(
-                        onClick = data::performAction,
-                        shapes = ButtonDefaults.shapes(),
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = colors.inversePrimary,
-                            contentColor = colors.inverseSurface,
-                        ),
-                    ) { Text(it, style = MaterialTheme.typography.labelLargeEmphasized) }
-                }
-            },
-            dismissAction = if (data.visuals.withDismissAction) ({
-                IconButton(onClick = data::dismiss, shapes = IconButtonDefaults.shapes(),
-                    colors = IconButtonDefaults.iconButtonColors(contentColor = colors.inverseOnSurface)) {
-                    Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_dismiss))
-                }
-            }) else null,
-        ) {
-            Text(data.visuals.message, style = MaterialTheme.typography.bodyMediumEmphasized)
+        val message: @Composable () -> Unit = {
+            Snackbar(
+                modifier = Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space100)
+                    .then(if (download == null) Modifier else Modifier.border(1.dp, download.outline, shape)),
+                shape = shape,
+                containerColor = download?.container ?: colors.inverseSurface,
+                contentColor = download?.ink ?: colors.inverseOnSurface,
+                actionOnNewLine = largeText,
+                action = label?.let {
+                    {
+                        FilledTonalButton(
+                            onClick = data::performAction,
+                            shapes = ButtonDefaults.shapes(),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = colors.inversePrimary,
+                                contentColor = colors.inverseSurface,
+                            ),
+                        ) { Text(it, style = MaterialTheme.typography.labelLargeEmphasized) }
+                    }
+                },
+                dismissAction = if (data.visuals.withDismissAction) ({
+                    IconButton(onClick = data::dismiss, shapes = IconButtonDefaults.shapes(),
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = colors.inverseOnSurface)) {
+                        Icon(BrinkSymbols.Close, stringResource(R.string.brink_onboarding_dismiss))
+                    }
+                }) else null,
+            ) {
+                Text(data.visuals.message, style = MaterialTheme.typography.bodyMediumEmphasized)
+            }
         }
+        val spatial = LocalBrinkSpatialChrome.current
+        if (spatial == null) message() else spatial.feedback(message)
     }
 }

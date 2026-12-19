@@ -38,8 +38,7 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 
 /**
- * Material 3 Expressive shape roles. Library polygons are only used in square slots, where they
- * keep their proportions; buttons whose width follows a connected button group morph corners instead.
+ * Material 3 Expressive shapes for artwork, badges and controls.
  */
 internal object BrinkShapes {
     val Avatar: RoundedPolygon get() = MaterialShapes.Cookie4Sided
@@ -137,7 +136,9 @@ internal fun BrinkShapedIcon(
  */
 @Composable
 internal fun rememberBrinkPlayPauseShape(playing: Boolean, pressed: Boolean, height: Dp): Shape {
-    val corner by animateDpAsState(playPauseOuterCorner(playing, pressed, height),
+    val target = playPauseOuterCorner(playing, pressed, height)
+    if (rememberBrinkDeviceProfile().calmMotion) return remember(target) { RoundedCornerShape(target) }
+    val corner by animateDpAsState(target,
         MaterialTheme.motionScheme.fastSpatialSpec(), label = "brinkPlayPauseCorner")
     return remember(corner) { RoundedCornerShape(corner) }
 }
@@ -148,9 +149,16 @@ internal fun rememberBrinkPlayPauseShape(playing: Boolean, pressed: Boolean, hei
  */
 @Composable
 internal fun rememberBrinkConnectedPlayPauseShape(playing: Boolean, pressed: Boolean, height: Dp): Shape {
+    val targetOuter = playPauseOuterCorner(playing, pressed, height)
+    val targetInner = if (pressed) 4.dp else 8.dp
+    if (rememberBrinkDeviceProfile().calmMotion) {
+        return remember(targetOuter, targetInner) {
+            RoundedCornerShape(topStart = targetOuter, bottomStart = targetOuter, topEnd = targetInner, bottomEnd = targetInner)
+        }
+    }
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
-    val outer by animateDpAsState(playPauseOuterCorner(playing, pressed, height), spec, label = "brinkPlayPauseOuter")
-    val inner by animateDpAsState(if (pressed) 4.dp else 8.dp, spec, label = "brinkPlayPauseInner")
+    val outer by animateDpAsState(targetOuter, spec, label = "brinkPlayPauseOuter")
+    val inner by animateDpAsState(targetInner, spec, label = "brinkPlayPauseInner")
     return remember(outer, inner) {
         RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner)
     }
@@ -163,6 +171,35 @@ internal fun rememberBrinkCenterPlayPauseShape(playing: Boolean): Shape {
     if (!rememberBrinkDeviceProfile().decorativeEffects) return RoundedCornerShape(target)
     val corner by animateDpAsState(target, MaterialTheme.motionScheme.fastSpatialSpec(), label = "brinkCenterPlayPause")
     return remember(corner) { RoundedCornerShape(corner) }
+}
+
+@Composable
+internal fun rememberPlayerTransportShape(playing: Boolean, mini: Boolean = false): Shape {
+    val play = if (mini) MaterialShapes.Cookie4Sided else MaterialShapes.Cookie9Sided
+    val pause = if (mini) MaterialShapes.Cookie9Sided else MaterialShapes.Cookie4Sided
+    if (rememberBrinkDeviceProfile().calmMotion) return (if (playing) pause else play).toShape()
+    val morph = remember(play, pause) { Morph(play, pause) }
+    val fraction by androidx.compose.animation.core.animateFloatAsState(
+        if (playing) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "Player transport shape")
+    return remember(morph, fraction) { BrinkMorphShape(morph, fraction) }
+}
+
+/** Keep a section's silhouette stable as counts change or other sections collapse. */
+@Composable
+internal fun BrinkInboxSectionMoreButton(groupId: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    val polygon = when (groupId.hashCode().mod(6)) {
+        0 -> MaterialShapes.Cookie9Sided
+        1 -> MaterialShapes.Clover4Leaf
+        2 -> MaterialShapes.Gem
+        3 -> MaterialShapes.Cookie6Sided
+        4 -> MaterialShapes.Flower
+        else -> MaterialShapes.PuffyDiamond
+    }
+    FilledTonalIconButton(
+        onClick = { feedback(BrinkHaptic.Press); onClick() }, enabled = enabled,
+        modifier = Modifier.size(48.dp), shape = polygon.toShape(),
+    ) { Icon(BrinkSymbols.MoreHoriz, label) }
 }
 
 private fun playPauseOuterCorner(playing: Boolean, pressed: Boolean, height: Dp): Dp = when {
@@ -178,7 +215,7 @@ internal fun BrinkControlLoadingIndicator(color: Color, modifier: Modifier = Mod
     else LoadingIndicator(modifier.size(size), color = color)
 }
 
-/** Standalone overflow controls use one silhouette. Connected groups keep their joined corners. */
+/** Shared overflow control for non-episode menus. */
 @Composable
 internal fun BrinkMoreButton(
     contentDescription: String,

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ColorScheme
@@ -42,6 +43,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -84,6 +86,7 @@ internal fun BrinkPageHeader(
     inlineActionsMinWidth: Dp = 0.dp,
     groupActions: List<BrinkIconAction> = emptyList(),
     groupMenu: @Composable () -> Unit = {},
+    eyebrow: String? = null,
     actions: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -91,10 +94,23 @@ internal fun BrinkPageHeader(
         val minInlineWidth = maxOf(inlineActionsMinWidth, if (actions != null || groupActions.isNotEmpty()) 280.dp else 248.dp)
         val profileLabel = stringResource(R.string.brink_ui_profile_d696a3)
         val stackActions = hasControls && (maxWidth < minInlineWidth || LocalDensity.current.fontScale >= 1.4f)
-        val headline = MaterialTheme.typography.headlineMediumEmphasized
+        val headline = if (LocalDensity.current.fontScale < 1.4f) MaterialTheme.typography.brinkEditorialMasthead
+            else MaterialTheme.typography.headlineMediumEmphasized
         val titleStyle = headline.copy(fontWeight = maxOf(FontWeight.SemiBold, headline.fontWeight ?: FontWeight.Normal))
+        val locale = LocalConfiguration.current.locales[0]
         val titleContent: @Composable (Modifier) -> Unit = { titleModifier ->
-            Text(title, titleModifier.semantics { heading() }, style = titleStyle)
+            Column(titleModifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
+                if (!eyebrow.isNullOrBlank()) {
+                    Text(
+                        eyebrow.uppercase(locale),
+                        style = MaterialTheme.typography.brinkEditorialEyebrow,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Text(title, Modifier.semantics { heading() }, style = titleStyle)
+            }
         }
         val controlColor = brinkHeaderControlColor()
         val controls: @Composable () -> Unit = {
@@ -105,11 +121,7 @@ internal fun BrinkPageHeader(
                     else groupActions + BrinkIconAction(BrinkSymbols.Person, profileLabel, onClick = onProfile)
                 BrinkIconActionGroup(grouped, menuAnchor = groupActions.lastIndex, containerColor = controlColor, lastMenu = groupMenu)
             } else if (onProfile != null) {
-                FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp),
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = controlColor,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer)) {
-                    Icon(BrinkSymbols.Person, stringResource(R.string.brink_ui_profile_d696a3))
-                }
+                BrinkProfileButton(onProfile)
             }
         }
         if (stackActions) {
@@ -143,7 +155,7 @@ internal fun brinkChromeControlColor(colors: ColorScheme): Color =
 private fun brinkHeaderControlColor(): Color = brinkChromeControlColor(MaterialTheme.colorScheme)
 
 @Composable
-internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: Dp = 12.dp,
+internal fun BrinkDetailTopBar(title: String, onBack: () -> Unit, edgePadding: Dp = BrinkSpacing.space150,
     floating: Boolean = false, actions: @Composable RowScope.() -> Unit = {}) {
     CenterAlignedTopAppBar(
         // A floating bar draws no container: the page scrolls beneath it with a progressive blur behind the buttons.
@@ -175,6 +187,8 @@ internal fun BrinkPushedPage(
     showBar: Boolean = true,
     actions: (@Composable () -> Unit)? = null,
     pinTopInset: Boolean = false,
+    subtitle: String? = null,
+    large: Boolean = false,
     content: @Composable (Modifier) -> Unit,
 ) {
     if (!showBar) {
@@ -184,22 +198,49 @@ internal fun BrinkPushedPage(
     val topInset = LocalBrinkPageTopInset.current
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val background = MaterialTheme.colorScheme.background
+    val barModifier = if (pinTopInset) Modifier.padding(top = topInset) else Modifier
+    val barTitle: @Composable () -> Unit = {
+        Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+    val barSubtitle: (@Composable () -> Unit)? = subtitle?.let {
+        { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    }
+    val barNav: @Composable () -> Unit = {
+        onBack?.let { Row(Modifier.padding(start = BrinkSpacing.space50)) { BrinkPageBack(it) } }
+    }
+    val barActions: @Composable RowScope.() -> Unit = {
+        if (actions != null) Row(Modifier.padding(end = BrinkSpacing.space100),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
+            verticalAlignment = Alignment.CenterVertically) { actions() }
+    }
+    val barInsets = WindowInsets(top = if (pinTopInset) 0.dp else topInset)
+    // Monochrome chrome: the bar stays the page colour when collapsed, so the status-bar fade still matches it.
+    val barColors = TopAppBarDefaults.topAppBarColors(containerColor = background, scrolledContainerColor = background)
     Column(modifier.fillMaxSize()) {
-        MediumFlexibleTopAppBar(
-            // Keep the page controls out of the system bar independently of the collapsing layout.
-            modifier = if (pinTopInset) Modifier.padding(top = topInset) else Modifier,
-            title = { Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
-            navigationIcon = { onBack?.let { Row(Modifier.padding(start = BrinkSpacing.space50)) { BrinkPageBack(it) } } },
-            actions = {
-                if (actions != null) Row(Modifier.padding(end = BrinkSpacing.space100),
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
-                    verticalAlignment = Alignment.CenterVertically) { actions() }
-            },
-            windowInsets = WindowInsets(top = if (pinTopInset) 0.dp else topInset),
-            // Monochrome chrome: the bar stays the page colour when collapsed, so the status-bar fade still matches it.
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = background, scrolledContainerColor = background),
-            scrollBehavior = scroll,
-        )
+        if (large) {
+            LargeFlexibleTopAppBar(
+                modifier = barModifier,
+                title = barTitle,
+                subtitle = barSubtitle,
+                navigationIcon = barNav,
+                actions = barActions,
+                windowInsets = barInsets,
+                colors = barColors,
+                scrollBehavior = scroll,
+            )
+        } else {
+            MediumFlexibleTopAppBar(
+                // Keep the page controls out of the system bar independently of the collapsing layout.
+                modifier = barModifier,
+                title = barTitle,
+                subtitle = barSubtitle,
+                navigationIcon = barNav,
+                actions = barActions,
+                windowInsets = barInsets,
+                colors = barColors,
+                scrollBehavior = scroll,
+            )
+        }
         CompositionLocalProvider(LocalBrinkPageTopInset provides 0.dp) {
             content(Modifier.weight(1f).nestedScroll(scroll.nestedScrollConnection))
         }
@@ -207,7 +248,7 @@ internal fun BrinkPushedPage(
 }
 
 @Composable
-private fun BrinkPageBack(onBack: () -> Unit) {
+internal fun BrinkPageBack(onBack: () -> Unit) {
     FilledTonalIconButton(onClick = onBack, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
         Icon(BrinkSymbols.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
     }
@@ -240,4 +281,13 @@ internal fun BrinkPageSearchField(query: String, placeholder: String, modifier: 
             unfocusedIndicatorColor = Color.Transparent,
         ),
     )
+}
+
+@Composable
+internal fun BrinkProfileButton(onProfile: () -> Unit) {
+    FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp),
+        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = brinkHeaderControlColor(),
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer)) {
+        Icon(BrinkSymbols.Person, stringResource(R.string.brink_ui_profile_d696a3))
+    }
 }

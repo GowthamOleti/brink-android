@@ -87,7 +87,7 @@ internal fun brinkNeighbourPastels(preferred: List<Int>): List<Int> {
 internal fun BrinkSegmentedColumn(
     containerColor: Color,
     modifier: Modifier = Modifier,
-    gap: Dp = 2.dp,
+    gap: Dp = BrinkSpacing.space25,
     outerCorner: Dp = 24.dp,
     innerCorner: Dp = 4.dp,
     content: @Composable ColumnScope.() -> Unit

@@ -105,9 +105,12 @@ internal val BrinkPodcastTileCornerRadius = 12.dp
 internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp, artworkUrl: String = "",
     elevation: Dp = 0.dp, contentScale: ContentScale = ContentScale.Crop, onClick: (() -> Unit)? = null, label: String = stringResource(R.string.brink_ui_open_podcast_show_de0ada), cornerRadius: Dp = 8.dp, fallbackArtworkUrl: String = "",
     blendInto: Color? = null, decodeSizePx: Int? = null, imageAlignment: Alignment = Alignment.Center,
-    showPlaceholder: Boolean = false, sampleColorsFromImage: Boolean = false, holdPreviousArtwork: Boolean = false) {
+    showPlaceholder: Boolean = false, sampleColorsFromImage: Boolean = false, holdPreviousArtwork: Boolean = false,
+    cachedPreviewUrl: String = "", onSampledCover: ((android.graphics.Bitmap?) -> Unit)? = null) {
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val effectiveDecodeSizePx = decodeSizePx ?: if (modifier === Modifier) with(density) { size.roundToPx().coerceAtLeast(1) } else null
     val artworkGeneration = LocalBrinkArtworkGeneration.current
     val sourceKey = remember(artwork, artworkUrl) { BrinkArtworkLoadSignals.key(artwork, artworkUrl) }
     // With [holdPreviousArtwork], the image this Cover last showed stays up while a replacement URL loads.
@@ -154,10 +157,10 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
             if (artworkUrl.isBlank() || showFallback) {
                 val fallbackUrl = fallbackArtworkUrl.takeIf { showFallback && !fallbackFailed && it.isNotBlank() && it != artworkUrl }
                 val fallbackData = fallbackUrl ?: artwork
-                val fallbackModel = remember(context, fallbackData, decodeSizePx, sampleColorsFromImage) {
-                    if (decodeSizePx == null && !sampleColorsFromImage) fallbackData
+                val fallbackModel = remember(context, fallbackData, effectiveDecodeSizePx, sampleColorsFromImage) {
+                    if (effectiveDecodeSizePx == null && !sampleColorsFromImage) fallbackData
                     else ImageRequest.Builder(context).data(fallbackData).apply {
-                        if (decodeSizePx != null) size(decodeSizePx)
+                        if (effectiveDecodeSizePx != null) size(effectiveDecodeSizePx)
                         if (sampleColorsFromImage) allowHardware(false)
                     }.build()
                 }
@@ -168,6 +171,7 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
                             is AsyncImagePainter.State.Error -> fallbackFailed = true
                             is AsyncImagePainter.State.Success -> if (fallbackUrl != null || sampleColorsFromImage) {
                                 val bitmap = if (sampleColorsFromImage) (imageState.result.image as? BitmapImage)?.bitmap else null
+                                onSampledCover?.invoke(if (fallbackUrl != null) bitmap else null)
                                 BrinkArtworkLoadSignals.loaded(BrinkArtworkLoadSignals.key(artwork, fallbackUrl.orEmpty()),
                                     imageState.result.memoryCacheKey, bitmap, artworkGeneration)
                                 if (sampleColorsFromImage && fallbackUrl == null && artworkUrl.isNotBlank()) {
@@ -178,11 +182,27 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
                         }
                     })
             }
+            // Give memory hits the first frame. A slow header can use the smaller Library
+            // copy, and episode rows can use the show cover without another network request.
+            if (cachedPreviewUrl.isNotBlank() && (loading || failed) && !(showFallback && fallbackArtworkUrl.isNotBlank())) {
+                var preview by remember(cachedPreviewUrl) { mutableStateOf(false) }
+                LaunchedEffect(cachedPreviewUrl) { delay(32L); preview = true }
+                if (preview) {
+                    val previewModel = remember(context, cachedPreviewUrl, effectiveDecodeSizePx) {
+                        ImageRequest.Builder(context).data(cachedPreviewUrl)
+                            .size(minOf(effectiveDecodeSizePx ?: BrinkArtworkSizing.LIBRARY_BUCKET, BrinkArtworkSizing.LIBRARY_BUCKET))
+                            .networkCachePolicy(CachePolicy.DISABLED).diskCachePolicy(CachePolicy.READ_ONLY)
+                            .memoryCachePolicy(CachePolicy.READ_ONLY).build()
+                    }
+                    AsyncImage(model = previewModel, contentDescription = null, alignment = imageAlignment,
+                        contentScale = contentScale, modifier = Modifier.matchParentSize())
+                }
+            }
             if (artworkUrl.isNotBlank()) {
                 key(request) {
-                    val model = remember(context, sourceKey, decodeSizePx, sampleColorsFromImage) {
+                    val model = remember(context, sourceKey, effectiveDecodeSizePx, sampleColorsFromImage) {
                         ImageRequest.Builder(context).data(artworkUrl).apply {
-                            if (decodeSizePx != null) size(decodeSizePx)
+                            if (effectiveDecodeSizePx != null) size(effectiveDecodeSizePx)
                             if (sampleColorsFromImage) allowHardware(false)
                             (BrinkArtworkLoadSignals.placeholder(sourceKey) ?: previousImage[0]?.takeIf { holdPreviousArtwork })
                                 ?.let { placeholderMemoryCacheKey(it) }
@@ -199,7 +219,9 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
                                 is AsyncImagePainter.State.Success -> {
                                     loading = false; failed = false; showFallback = false
                                     imageState.result.memoryCacheKey?.let { previousImage[0] = it }
-                                    val bitmap = if (sampleColorsFromImage) (imageState.result.image as? BitmapImage)?.bitmap else null
+                                    val loadedBitmap = (imageState.result.image as? BitmapImage)?.bitmap
+                                    onSampledCover?.invoke(loadedBitmap)
+                                    val bitmap = loadedBitmap.takeIf { sampleColorsFromImage }
                                     BrinkArtworkLoadSignals.loaded(sourceKey, imageState.result.memoryCacheKey, bitmap, artworkGeneration)
                                 }
                                 is AsyncImagePainter.State.Error -> {
@@ -268,14 +290,19 @@ internal fun SectionHeading(title: String, subtitle: String? = null, action: (()
     }
 }
 
+internal fun brinkShowRowArtwork(show: String, episode: String, preferEpisode: Boolean): String =
+    if (preferEpisode) episode.ifBlank { show } else show.ifBlank { episode }
+
 @Composable
 internal fun BrinkShowEpisodeItem(episode: Episode, state: State<BrinkState>, model: BrinkViewModel,
-    selection: BrinkEpisodeSelection, artworkUrl: String, openDetails: (String) -> Unit, play: (Episode) -> Unit) {
+    selection: BrinkEpisodeSelection, showArtworkUrl: String, episodeArtwork: Boolean, openDetails: (String) -> Unit, play: (Episode) -> Unit) {
     val presentation by remember(episode, state) {
         derivedStateOf(structuralEqualityPolicy()) { BrinkEpisodeRowUi.from(episode, state.value, true) }
     }
+    val artworkUrl = brinkShowRowArtwork(showArtworkUrl, episode.artworkUrl, episodeArtwork)
     EpisodeRow(episode, presentation, { play(episode) }, {}, { model.enqueue(episode) }, { model.like(episode.id) },
-        { model.requestPlaylist(episode.id) }, model, selection, null, artworkUrl, openDetails = { openDetails(episode.id) }, showPage = true)
+        { model.requestPlaylist(episode.id) }, model, selection, null, artworkUrl, openDetails = { openDetails(episode.id) },
+        showPage = true, showFallbackUrl = showArtworkUrl.takeUnless { it == artworkUrl }.orEmpty())
 }
 
 @Composable
@@ -284,6 +311,7 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     onPlaylist: (() -> Unit)? = null, model: BrinkViewModel? = null, selection: BrinkEpisodeSelection? = null,
     durationLabel: String? = null, primaryPlayLabel: String? = null,
     openDetails: (() -> Unit)? = null, preferPlayback: Boolean = false,
+    showPlayedLabel: Boolean = true,
     statusLabel: String? = null, showDownloadMenuAction: Boolean = true,
     extraFooter: @Composable () -> Unit = {},
     extraMenu: (@Composable (() -> Unit) -> Unit)? = null,
@@ -291,7 +319,7 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     EpisodeRow(episode, BrinkEpisodeRowUi.from(episode, state, model != null), onPlay, onShow, onQueue, onLike,
         onPlaylist, model, selection, durationLabel, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists),
         openDetails = openDetails, preferPlayback = preferPlayback, modifier = modifier, horizontalPadding = horizontalPadding,
-        primaryPlayLabel = primaryPlayLabel, statusLabel = statusLabel,
+        primaryPlayLabel = primaryPlayLabel, statusLabel = statusLabel, showPlayedLabel = showPlayedLabel,
         showDownloadMenuAction = showDownloadMenuAction, extraFooter = extraFooter, extraMenu = extraMenu,
         tapSurface = tapSurface)
 }
@@ -302,8 +330,9 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     selection: BrinkEpisodeSelection?, durationLabel: String?, artworkUrl: String,
     modifier: Modifier = Modifier, horizontalPadding: Dp = BrinkSpacing.space200, openDetails: (() -> Unit)? = null,
     primaryPlayLabel: String? = null, statusLabel: String? = null,
+    showPlayedLabel: Boolean = true,
     showDownloadMenuAction: Boolean = true, extraMenu: (@Composable (() -> Unit) -> Unit)? = null,
-    showPage: Boolean = false, preferPlayback: Boolean = false,
+    showPage: Boolean = false, showFallbackUrl: String = "", preferPlayback: Boolean = false,
     extraFooter: @Composable () -> Unit = {}, tapSurface: BrinkEpisodeTapSurface = BrinkEpisodeTapSurface.Other) {
     // Settings › General › Tap an episode title. Details keeps the existing open-details behaviour.
     val titleTap = rememberBrinkEpisodeTap(episode, tapSurface, ui.downloadStatus, model, onPlay)
@@ -315,7 +344,9 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     val selected = selectionMode && episode.id in selection!!.ids
     val selectionEnabled = ui.editable
     val draggable = model != null && !selectionMode && selectionEnabled && !ui.archived && canDragToQueue(episode)
-    val rowModifier = modifier.padding(horizontal = horizontalPadding, vertical = BrinkSpacing.space50)
+    val origin = rememberEpisodeOrigin()
+    val activate: () -> Unit = titleTap ?: openDetails?.let { details -> { origin.open(details) } } ?: onPlay
+    val rowModifier = modifier.padding(horizontal = horizontalPadding, vertical = BrinkSpacing.space50).then(origin.modifier)
         .then(if (!draggable) Modifier else Modifier.dragToQueue(episode, selection?.let { owner -> { owner.start(episode.id) } }))
     val feedback = LocalBrinkFeedback.current
     fun selectEpisode() { if (selectionEnabled) { feedback(BrinkHaptic.Selection); selection?.toggle(episode.id) } }
@@ -395,8 +426,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     }
     // Show pages keep the compact row and don't sample a pastel per row; the feed cards elsewhere do.
     val colors = if (showPage) MaterialTheme.colorScheme else {
-        val sampled = rememberInboxButtonColors(episode.artwork, artworkUrl)
-        remember(sampled) { brinkSoftPastelColors(sampled) }
+        rememberEpisodeCardColors(episode.artwork, artworkUrl)
     }
     val height = 56.dp
     val playToggle = primary == PocketCastsEpisodeRowAction.Play || primary == PocketCastsEpisodeRowAction.Pause
@@ -408,7 +438,8 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             else -> model.episodeRowAction(episode, onPlay)
         }
     }
-    val status = statusLabel ?: when {
+    val rerun = possibleRerun(episode, ui, model)
+    val baseStatus = statusLabel ?: when {
         ui.archived -> stringResource(R.string.brink_ui_archived_eddc81) + " · $sourcedMetadata"
         active && ui.playing -> stringResource(R.string.brink_ui_playing_298c39) + " · $sourcedMetadata"
         downloadStatus == DownloadManager.STATUS_RUNNING -> stringResource(R.string.brink_ui_downloading_9b4592) + " · $sourcedMetadata"
@@ -419,6 +450,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         ui.queued -> stringResource(R.string.brink_ui_up_next_f9730e) + " · $sourcedMetadata"
         else -> sourcedMetadata
     }
+    val status = if (rerun) stringResource(R.string.brink_possible_rerun) + " · " + baseStatus else baseStatus
     val menuContent: @Composable () -> Unit = {
         val download = ui.downloadStatus
         // Playback keeps the copies of the playing and waiting episodes; offering Remove there only
@@ -479,6 +511,10 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                     haptic(true); menu = false
                     if (download == null || download == DownloadManager.STATUS_FAILED) model.download(episode) else model.removeDownload(episode.id)
                 })
+                if (rerun) add(BrinkMenuEntry(stringResource(R.string.brink_not_rerun), selectionEnabled, icon = BrinkSymbols.Close) {
+                    menu = false
+                    model.reruns.dismiss(episode.id)
+                })
                 add(BrinkMenuEntry(stringResource(if (ui.completed) R.string.brink_ui_mark_unplayed_03a2dc else R.string.brink_ui_mark_played_ec3643),
                     selectionEnabled, icon = if (ui.completed) BrinkSymbols.RemoveDone else BrinkSymbols.DoneAll) { haptic(true); menu = false; model.markCompleted(episode.id) })
             }
@@ -490,13 +526,15 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                 else R.string.brink_ui_add_to_playlist_5d0200), selectionEnabled, icon = if (inPlaylist) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd) {
                 haptic(false); menu = false; onPlaylist() })
             if (openDetails != null && !selectionMode) add(BrinkMenuEntry(stringResource(R.string.brink_ui_episode_info_fe6624), icon = BrinkSymbols.Info) {
-                haptic(false); menu = false; openDetails() })
+                haptic(false); menu = false; origin.open(openDetails) })
             if (model != null && (episode.link.startsWith("https://") || episode.audio.startsWith("https://")))
                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_share_episode_5a0321), icon = BrinkSymbols.Share) { haptic(false); menu = false; model.shareEpisode(episode, null) })
             if (!showPage) add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), icon = BrinkSymbols.Podcasts) { haptic(false); menu = false; onShow() })
         }
-        BrinkGroupedMenu(menu, { menu = false }, listOf(listen, status, elsewhere),
-            header = extraMenu?.let { extra -> { extra { menu = false } } })
+        BrinkEpisodeMenuTheme(episode.artwork, artworkUrl) {
+            BrinkGroupedMenu(menu, { menu = false }, listOf(listen, status, elsewhere),
+                header = extraMenu?.let { extra -> { extra { menu = false } } })
+        }
     }
     val showPrimaryLabel = primaryPlayLabel ?: stringResource(when (primary) {
         PocketCastsEpisodeRowAction.Play -> R.string.brink_ui_play_9507b9
@@ -506,21 +544,21 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         PocketCastsEpisodeRowAction.Download -> R.string.brink_ui_download_77eb17
         PocketCastsEpisodeRowAction.CancelDownload -> R.string.brink_ui_cancel_download_929897
     }, episode.title)
+    val primaryIcon = when (primary) {
+        PocketCastsEpisodeRowAction.Play -> BrinkSymbols.PlayArrow
+        PocketCastsEpisodeRowAction.Pause -> BrinkSymbols.Pause
+        PocketCastsEpisodeRowAction.RetryPlayback -> BrinkSymbols.Refresh
+        PocketCastsEpisodeRowAction.MarkUnplayed -> BrinkSymbols.CheckCircle
+        PocketCastsEpisodeRowAction.Download -> BrinkSymbols.Download
+        PocketCastsEpisodeRowAction.CancelDownload -> BrinkSymbols.Close
+    }
     val compactAction: @Composable () -> Unit = {
-        val icon = when (primary) {
-            PocketCastsEpisodeRowAction.Play -> BrinkSymbols.PlayArrow
-            PocketCastsEpisodeRowAction.Pause -> BrinkSymbols.Pause
-            PocketCastsEpisodeRowAction.RetryPlayback -> BrinkSymbols.Refresh
-            PocketCastsEpisodeRowAction.MarkUnplayed -> BrinkSymbols.CheckCircle
-            PocketCastsEpisodeRowAction.Download -> BrinkSymbols.Download
-            PocketCastsEpisodeRowAction.CancelDownload -> BrinkSymbols.Close
-        }
         val tint = rememberEpisodePlayTint(episode.artwork, artworkUrl, MaterialTheme.colorScheme.surface)
         Box {
             BrinkCompactEpisodeAction(episode, primary == PocketCastsEpisodeRowAction.Pause, primaryEnabled,
                 tint, onClick = { haptic(false); onPrimary() },
                 onOptions = if (selectionEnabled) ({ haptic(true); menu = true }) else null,
-                icon = icon, label = showPrimaryLabel)
+                icon = primaryIcon, label = showPrimaryLabel)
             if (menu) menuContent()
         }
     }
@@ -546,7 +584,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             role = if (selectionMode) Role.Checkbox else Role.Button
             if (selectionMode) toggleableState = ToggleableState(selected)
             if (!rowEnabled) disabled()
-            onClick { if (!rowEnabled) false else { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() }; true } }
+            onClick { if (!rowEnabled) false else { if (selectionMode) selectEpisode() else { haptic(false); activate() }; true } }
             selection?.takeIf { selectionEnabled && !selectionMode }?.let { owner ->
                 onLongClick(selectLabel) { feedback(BrinkHaptic.Selection); owner.start(episode.id); true }
             }
@@ -584,11 +622,12 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                             if (selectionMode && episode.id in owner.order) rangeMenu = true else owner.start(episode.id)
                         }
                     } },
-                    onClick = { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() } },
+                    onClick = { if (selectionMode) selectEpisode() else { haptic(false); activate() } },
                     artwork = {
                         val decodeSize = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.roundToPx().coerceIn(1, 224) }
                         // Show-page rows follow the show's cover, which swaps once the feed loads: keep the old one up meanwhile.
                         Cover(episode.artwork, size = 56.dp, artworkUrl = artworkUrl, decodeSizePx = decodeSize,
+                            fallbackArtworkUrl = showFallbackUrl, cachedPreviewUrl = showFallbackUrl,
                             showPlaceholder = true, holdPreviousArtwork = true, sampleColorsFromImage = playControl,
                             onClick = if (selectionMode) ::selectEpisode else null,
                             label = if (selectionMode) stringResource(R.string.brink_ui_select_0fc8ec, episode.title)
@@ -603,10 +642,10 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                         else compactAction()
                     })
             }
-            if (selection != null && rangeMenu && selectionMode) DropdownMenu(true, { rangeMenu = false }) {
+            if (selection != null && rangeMenu && selectionMode) BrinkMoreMenu(true, { rangeMenu = false }) {
                 listOf(true, false).forEach { above ->
                     val all = selection.rangeSelected(episode.id, above)
-                    DropdownMenuItem(text = { Text(brinkSelectionRangeLabel(rowResources, above, all)) }, onClick = {
+                    BrinkMoreItem(text = { Text(brinkSelectionRangeLabel(rowResources, above, all)) }, onClick = {
                         feedback(BrinkHaptic.Selection); rangeMenu = false; selection.selectRange(episode.id, above, !all)
                     })
                 }
@@ -623,54 +662,37 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray,
             shape = MaterialTheme.shapes.extraLarge) {
             BrinkFeedEpisodeCard(episode.title, episode.showTitle, episode.artwork, artworkUrl,
-                onOpen = { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() } },
+                onOpen = { if (selectionMode) selectEpisode() else { haptic(false); activate() } },
                 onShow = onShow.takeUnless { selectionMode || showPage },
-                description = episode.description, compact = ui.compact, metadata = status,
+                description = episode.description, publishedAt = episode.publishedAt, fallbackDate = episode.date,
+                compact = ui.compact, metadata = status,
                 enabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected),
-                palette = colors.takeUnless { LocalBrinkDarkTheme.current }, holdArtwork = showPage,
+                palette = colors, holdArtwork = showPage,
                 onLongPress = selection?.takeUnless { draggable }?.let { { if (selectionEnabled) { feedback(BrinkHaptic.Selection); it.start(episode.id) } } },
                 onContextMenu = if (selectionMode || !selectionEnabled) null else ({ haptic(false); menu = true }),
                 trailing = {
                     if (selectionMode) Checkbox(checked = selected, onCheckedChange = { selectEpisode() }, enabled = selectionEnabled)
                     else if (ui.compact) MaterialTheme(colorScheme = colors) { compactAction() }
-                    else Box {
-                        BrinkMoreButton(stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title),
-                            colors.primaryContainer, colors.onPrimaryContainer,
-                            onClick = { menu = true }, enabled = selectionEnabled)
-                        if (menu) menuContent()
-                    }
                 },
-                progress = {
-                    if (showPage) BrinkShowListeningProgress(ui)
-                    else EpisodeListeningProgress(ui.active, ui.completed, ui.durationMs, ui.resumePositionMs)
-                },
+                progress = { EpisodeListeningProgress(ui.active, ui.completed, ui.durationMs, ui.resumePositionMs) },
             ) {
-                if (!selectionMode) MaterialTheme(colorScheme = colors) {
-                    if (!ui.compact && playToggle && model != null) {
+                if (!selectionMode) {
+                    if (!ui.compact) MaterialTheme(colorScheme = colors) {
                         BrinkEpisodeButtonsContent(episode, active = primary == PocketCastsEpisodeRowAction.Pause,
-                            current = active, queued = ui.queued, downloadStatus = downloadStatus, connected = primaryEnabled,
-                            model = model, play = onPrimary, playLabel = primaryLabel, showQueue = true,
-                            height = height, showDownload = showDownloadMenuAction, artwork = artworkUrl,
-                            editable = selectionEnabled, onQueue = { model.episodeQueueSwipe(episode) })
-                    } else if (!ui.compact) {
-                        val icon = when (primary) {
-                            PocketCastsEpisodeRowAction.Play -> BrinkSymbols.PlayArrow
-                            PocketCastsEpisodeRowAction.Pause -> BrinkSymbols.Pause
-                            PocketCastsEpisodeRowAction.RetryPlayback -> BrinkSymbols.Refresh
-                            PocketCastsEpisodeRowAction.MarkUnplayed -> BrinkSymbols.CheckCircle
-                            PocketCastsEpisodeRowAction.Download -> BrinkSymbols.Download
-                            PocketCastsEpisodeRowAction.CancelDownload -> BrinkSymbols.Close
-                        }
-                        BrinkIconActionGroup(listOf(BrinkIconAction(icon, primaryLabel, primaryEnabled) {
-                            haptic(false); onPrimary()
-                        }), modifier = Modifier.fillMaxWidth(), primaryText = primaryLabel, height = height)
+                            queued = ui.queued, primaryEnabled = primaryEnabled, play = onPrimary,
+                            playLabel = primaryLabel, showQueue = !active, height = height, artwork = artworkUrl,
+                            editable = selectionEnabled, queueEnabled = selectionEnabled && ui.connected,
+                            onQueue = { if (model != null) model.episodeQueueSwipe(episode) else onQueue() },
+                            onMore = { feedback(BrinkHaptic.Press); menu = true },
+                            primaryIcon = if (playToggle) null else primaryIcon)
                     }
-                    if (ui.completed) Text(stringResource(R.string.brink_ui_played_900b1e),
+                    if (showPlayedLabel && ui.completed) Text(stringResource(R.string.brink_ui_played_900b1e),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     extraFooter()
                 }
             }
         }
+        if (menu && !selectionMode && !ui.compact) Box(Modifier.align(Alignment.BottomEnd)) { menuContent() }
     }
 }
 

@@ -2,7 +2,7 @@
 package club.cred.brink
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -16,6 +16,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 
+internal val LocalBrinkReleaseTime = staticCompositionLocalOf {
+    java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).withZone(java.time.ZoneId.systemDefault())
+}
 internal val LocalBrinkHaptic = staticCompositionLocalOf<(Boolean) -> Unit> { {} }
 /** Effective dark mode after the listener's System/Light/Dark choice. */
 internal val LocalBrinkDarkTheme = staticCompositionLocalOf { false }
@@ -125,14 +128,17 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val view = LocalView.current
     val systemDark = isSystemInDarkTheme()
     val dark = brinkResolveDarkTheme(state.librarySettings.theme, systemDark)
-    val experience by rememberBrinkExperience()
+    val experienceState = rememberBrinkExperience()
+    val experience = experienceState.value
     SideEffect { BrinkContrast.increased = experience.highContrast }
     val contrast = BrinkContrast.level
     val systemMotionOff = rememberSystemMotionOff()
-    val animateTheme = !systemMotionOff && rememberBrinkDeviceProfile().decorativeEffects
+    val baseProfile = remember(view) { BrinkDeviceProfile.from(view.context.applicationContext) }
+    val animateTheme = !systemMotionOff && !experience.reduceAnimations && !baseProfile.constrained
+    val motion = brinkMotionScheme(animateTheme)
     val darkFraction by animateFloatAsState(
         targetValue = if (dark) 1f else 0f,
-        animationSpec = tween(durationMillis = if (animateTheme) 320 else 0),
+        animationSpec = if (animateTheme) motion.slowEffectsSpec() else snap(),
         label = "Theme fade",
     )
     // Once settled at 0f or 1f, return the shared singleton scheme so idle recompositions stay zero-cost.
@@ -143,8 +149,6 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
             else -> lerpMonochromeColors(monochromeColors(false), monochromeColors(true), darkFraction)
         }
     }
-    // Use expressive springs for direct manipulation, keeping slower sheet and page transitions settled.
-    val motion = if (animateTheme) BrinkControlMotion else BrinkStandardMotion
     val surfaces = state.librarySettings.episodeArtwork
     // A library refresh replaces every Show instance but rarely changes artwork. Keep the previous map (and so
     // the resolver lambda below) when its content is equal: a new lambda invalidates every artwork reader.
@@ -171,7 +175,9 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val systemWeight = if (android.os.Build.VERSION.SDK_INT >= 31) LocalConfiguration.current.fontWeightAdjustment else 0
     val typography = if (brinkNeedsBoldTypography(experience.boldText, systemWeight)) BrinkBoldTypography else BrinkAppTypography
     CompositionLocalProvider(LocalBrinkAssistiveNavigation provides rememberAssistiveNavigation(),
+        LocalBrinkExperience provides experienceState,
         LocalBrinkSystemMotionOff provides systemMotionOff, LocalHapticFeedback provides materialFeedback, LocalBrinkFeedback provides feedback,
+        LocalBrinkReleaseTime provides rememberReleaseTimeFormatter(java.time.ZoneId.systemDefault()),
         LocalBrinkDarkTheme provides dark, LocalBrinkEpisodeArtwork provides artwork, LocalBrinkArtworkGeneration provides state.artworkGeneration,
         LocalBrinkHaptic provides confirmFeedback, LocalBrinkPlaybackPosition provides playbackPosition) {
         MaterialExpressiveTheme(colorScheme = colors, motionScheme = motion, typography = typography,
@@ -214,10 +220,19 @@ private fun lerpMonochromeColors(light: ColorScheme, dark: ColorScheme, fraction
 
 private val BrinkBoldTypography by lazy { brinkTypography(bold = true) }
 private val BrinkAppTypography = brinkTypography()
-private val BrinkAppShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))
+internal val BrinkAppShapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    largeIncreased = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+    extraLargeIncreased = RoundedCornerShape(32.dp),
+    extraExtraLarge = RoundedCornerShape(48.dp),
+)
+internal fun brinkMotionScheme(decorativeEffects: Boolean): MotionScheme =
+    if (decorativeEffects) BrinkExpressiveMotion else BrinkStandardMotion
+
 private val BrinkStandardMotion = MotionScheme.standard()
 
-private object BrinkControlMotion : MotionScheme by BrinkStandardMotion {
-    private val expressive = MotionScheme.expressive()
-    override fun <T> fastSpatialSpec() = expressive.fastSpatialSpec<T>()
-}
+private val BrinkExpressiveMotion = MotionScheme.expressive()

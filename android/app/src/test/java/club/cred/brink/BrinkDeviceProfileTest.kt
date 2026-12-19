@@ -4,6 +4,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkDeviceProfileTest {
+    @Test fun simpleSlidesOnlyOnConstrainedDevicesWithMotionEnabled() {
+        val small = BrinkDeviceProfile.forMemory(true, 128)
+        assertTrue(small.simpleNavigation)
+        assertFalse(small.decorativeEffects)
+        assertFalse(small.copy(reduceMotion = true).simpleNavigation)
+        assertFalse(small.copy(constrained = false).simpleNavigation)
+    }
+
     @Test fun budgetScalesDownWithSmallHeaps() {
         for (heap in listOf(16, 32, 64, 128, 256, 512)) {
             val profile = BrinkDeviceProfile.forMemory(false, heap)

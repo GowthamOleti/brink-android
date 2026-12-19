@@ -16,6 +16,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -26,7 +30,7 @@ internal fun BrinkAlertDialog(onDismissRequest: () -> Unit, confirmButton: @Comp
     dismissButton: (@Composable () -> Unit)? = null, title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null) {
     if (LocalBrinkFoldingFeature.current == null) {
-        AlertDialog(onDismissRequest = onDismissRequest, confirmButton = confirmButton, dismissButton = dismissButton,
+        AlertDialog(modifier = Modifier.dialogArrival(), onDismissRequest = onDismissRequest, confirmButton = confirmButton, dismissButton = dismissButton,
             title = title, text = text, properties = DialogProperties(blurBehindRadius = brinkWindowBlurBehindRadius()))
         return
     }
@@ -56,7 +60,7 @@ internal fun BrinkDialog(onDismissRequest: () -> Unit, dismissOnClickOutside: Bo
     val blurBehind = if (folded) 0.dp else brinkWindowBlurBehindRadius()
     Dialog(onDismissRequest, properties = DialogProperties(dismissOnClickOutside = dismissOnClickOutside && !folded,
         usePlatformDefaultWidth = !folded, decorFitsSystemWindows = !folded, blurBehindRadius = blurBehind)) {
-        if (!folded) content()
+        if (!folded) Box(Modifier.dialogArrival()) { content() }
         else Box(Modifier.fillMaxSize()) {
             if (dismissOnClickOutside) Box(Modifier.matchParentSize().pointerInput(Unit) {
                 detectTapGestures { latestDismiss() }
@@ -66,6 +70,24 @@ internal fun BrinkDialog(onDismissRequest: () -> Unit, dismissOnClickOutside: Bo
                     content()
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun Modifier.dialogArrival(): Modifier {
+    val profile = rememberBrinkDeviceProfile()
+    if (profile.reduceMotion) return this
+    val progress = remember { Animatable(0f) }
+    val spec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    LaunchedEffect(progress) { progress.animateTo(1f, spec) }
+    return graphicsLayer {
+        val remaining = 1f - progress.value
+        alpha = (progress.value * 1.6f).coerceIn(0f, 1f)
+        if (profile.simpleNavigation) translationY = remaining * 16.dp.toPx()
+        else {
+            scaleX = 1f - remaining * .06f
+            scaleY = scaleX
         }
     }
 }

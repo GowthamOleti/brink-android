@@ -29,6 +29,15 @@ class BrinkFontResolutionTest {
         }
     }
 
+    @Test fun episodeTitleUsesSemiboldWithoutWeakeningAccessibilityBold() {
+        val regular = brinkTypography()
+        assertEquals(regular.headlineSmallEmphasized.copy(fontWeight = FontWeight.SemiBold), regular.brinkEpisodeTitle)
+        assertEquals(regular.titleLargeEmphasized.copy(fontWeight = FontWeight.SemiBold), regular.brinkCarouselEpisodeTitle)
+        val bold = brinkTypography(bold = true)
+        assertEquals(bold.headlineSmallEmphasized, bold.brinkEpisodeTitle)
+        assertEquals(bold.titleLargeEmphasized, bold.brinkCarouselEpisodeTitle)
+    }
+
     @Suppress("DEPRECATION")
     @Test fun androidWeightAdjustmentReachesTheVariableFontOnce() {
         val app = RuntimeEnvironment.getApplication()

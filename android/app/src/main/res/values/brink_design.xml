@@ -62,6 +62,9 @@
     <string name="brink_history_more">Load more · %1$d of %2$d</string>
     <string name="brink_queue_search">Search Up Next</string>
     <string name="brink_queue_hide_search">Hide search</string>
+    <string name="brink_queue_finish_in">Maximum listening time at your speed</string>
+    <string name="brink_queue_minutes">%1$d min</string>
+    <string name="brink_queue_fit_empty">Try a longer time or clear the search. Episodes with unknown lengths are hidden.</string>
     <string name="brink_queue_search_hint">Search Up Next</string>
     <string name="brink_queue_searching">Searching Up Next…</string>
     <string name="brink_queue_search_count">Matching episodes: %1$d/%2$d</string>
