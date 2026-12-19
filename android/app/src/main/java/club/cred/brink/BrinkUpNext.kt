@@ -124,6 +124,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     openInbox: (() -> Unit)? = null, openProfile: (() -> Unit)? = null, onBack: (() -> Unit)? = null,
     openUpNextSettings: (() -> Unit)? = null, inPlayerSheet: Boolean = false) {
     val isRoot = openInbox != null
+    val compactCards = !isRoot && !inPlayerSheet
     val context = LocalContext.current.applicationContext
     var sortVisible by rememberSaveable { mutableStateOf(false) }
     var searchOpen by rememberSaveable { mutableStateOf(false) }
@@ -507,7 +508,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 val loading = readyMetadata == null || id !in readyMetadata.requested
                 if (loading) {
                     if (selection.active && !isRoot) BrinkRowSkeletons(count = 1, episode = true)
-                    else BrinkFeedSkeleton(compact = !isRoot, count = 1, horizontal = if (isRoot) 0.dp else pageGutter)
+                    else BrinkFeedSkeleton(compact = compactCards, count = 1, horizontal = if (isRoot) 0.dp else pageGutter)
                 } else ListItem(content = { Text(stringResource(R.string.brink_ui_episode_unavailable_76c9fe)) },
                     supportingContent = { Text(stringResource(if (readyMetadata?.failed == true) R.string.brink_ui_details_could_not_load_try_again_34eebc
                         else R.string.brink_ui_this_saved_queue_entry_is_no_longer_in_y_409a4b)) },
@@ -631,7 +632,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     val selecting = selection.active
                     BrinkFeedEpisodeCard(episode, state, surface = BrinkArtworkSurface.UpNext,
                         onOpen = if (selecting) ({ selection.toggle(episode.id) }) else open,
-                        compact = !isRoot,
+                        compact = compactCards,
                         showDescription = true,
                         metadata = when {
                             !online && state.downloads[episode.id]?.status != android.app.DownloadManager.STATUS_SUCCESSFUL -> notDownloadedNote
@@ -643,7 +644,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         modifier = if (selecting || filtering) Modifier else moveModifier, enabled = selecting || enabled,
                         trailing = {
                             if (selecting) Checkbox(episode.id in selection.ids, onCheckedChange = null)
-                            else if (!isRoot) Box {
+                            else if (compactCards) Box {
                                     val playing = state.current?.id == episode.id && state.playing
                                     val tint = rememberEpisodePlayTint(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext), MaterialTheme.colorScheme.surface)
                                     BrinkCompactEpisodeAction(episode, playing, state.connected, tint,
@@ -659,7 +660,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                     stringResource(R.string.brink_mix_remove, episode.title), enabled) {
                                     model.removeQueued(episode.id)
                                 }) { delta -> model.moveQueue(episode.id, delta) }
-                        } else if (!selecting && isRoot) MaterialTheme(colorScheme = colors) {
+                        } else if (!selecting && !compactCards) MaterialTheme(colorScheme = colors) {
                             val label = if (remaining == null) brinkUiLabel("Play") else {
                                 stringResource(R.string.brink_queue_play_time, brinkDuration(remaining))
                             }
@@ -731,7 +732,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 icon = BrinkSymbols.UpNext, style = BrinkEmptyStyle.Queue, compact = !isRoot,
                 centerInList = isRoot,
                 action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), BrinkSymbols.Podcasts, open) } })
-            else if (!state.loadFailed) BrinkFeedSkeleton(compact = !isRoot, horizontal = if (isRoot) 0.dp else pageGutter)
+            else if (!state.loadFailed) BrinkFeedSkeleton(compact = compactCards, horizontal = if (isRoot) 0.dp else pageGutter)
         }
     }
     }

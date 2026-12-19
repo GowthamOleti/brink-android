@@ -654,7 +654,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         else BrinkAdaptivePolicy.widthClass(maxWidth.value).extraMargin
                     val pageWidth = minOf(widthCap, maxWidth - margin * 2)
                     val pageHeight = maxHeight
-                    Box(Modifier.brinkPageMargins(margin).brinkReadableWidth(widthCap)) {
+                    Box(Modifier.padding(horizontal = margin).brinkReadableWidth(widthCap)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
                     { model.cancelEpisodeResolution(); haptic(false); if (!profile) profileOpening++; profile = true }
                 } else null

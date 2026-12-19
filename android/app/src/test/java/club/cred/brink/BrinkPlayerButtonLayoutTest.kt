@@ -7,26 +7,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkPlayerButtonLayoutTest {
-    @Test fun playerShortcutsKeepShareAfterSleep() {
-        assertEquals(listOf("Close", "Notes", "Queue", "Output", "More"), BrinkPlayerButtonLayout.top(castAvailable = true).map { it.name })
-        assertEquals(listOf("Close", "Notes", "Queue", "More"), BrinkPlayerButtonLayout.top(castAvailable = false).map { it.name })
+    @Test fun transportKeepsPlayBetweenTheSkipButtons() {
         assertEquals(listOf("Back", "Play", "Forward"), BrinkPlayerButtonLayout.transport.map { it.name })
-        assertEquals(listOf("Like", "Speed", "Bookmark", "Sleep", "Share", "Transcript"),
-            BrinkPlayerButtonLayout.availableShortcuts(transcript = true).map { it.name })
-    }
-
-    @Test fun shortcutsRespectEpisodeAvailability() {
-        val shortcuts = BrinkPlayerButtonLayout.availableShortcuts(transcript = false, share = false)
-        assertEquals(listOf("Like", "Speed", "Bookmark", "Sleep"), shortcuts.map { it.name })
-        assertEquals(BrinkPlayerButton.Share, BrinkPlayerButtonLayout.availableShortcuts(transcript = false).last())
     }
 
     @Test fun connectedGroupsRoundOnlyTheirOuterEdges() {
-        val groups = listOf(BrinkPlayerButtonLayout.top(true), BrinkPlayerButtonLayout.top(false), BrinkPlayerButtonLayout.transport)
-        groups.forEach { group ->
-            assertEquals(BrinkPlayerGroupPosition.Leading, brinkPlayerGroupPosition(0, group.size))
-            assertEquals(BrinkPlayerGroupPosition.Middle, brinkPlayerGroupPosition(1, group.size))
-            assertEquals(BrinkPlayerGroupPosition.Trailing, brinkPlayerGroupPosition(group.lastIndex, group.size))
+        assertEquals(BrinkPlayerGroupPosition.Only, brinkPlayerGroupPosition(0, 1))
+        for (count in 2..5) {
+            assertEquals(BrinkPlayerGroupPosition.Leading, brinkPlayerGroupPosition(0, count))
+            for (index in 1 until count - 1) {
+                assertEquals(BrinkPlayerGroupPosition.Middle, brinkPlayerGroupPosition(index, count))
+            }
+            assertEquals(BrinkPlayerGroupPosition.Trailing, brinkPlayerGroupPosition(count - 1, count))
         }
     }
 
@@ -132,33 +124,22 @@ class BrinkPlayerButtonLayoutTest {
     }
 
     @Test fun artworkReservesTitleSpaceOnlyWhenTheTitleIsBesideIt() {
-        assertEquals(240f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
+        assertEquals(212f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
         assertEquals(344f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = false))
-        assertEquals(180f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
+        assertEquals(170f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
         assertEquals(72f, brinkStackedArtworkHeight(320f, 180f, 2f, titleInArtwork = true))
     }
 
-    @Test fun transportKeepsAWeightierCenterAndRoomForPressMotion() {
+    @Test fun transportFitsThreeMatchingButtonsAndProtectsTouchTargets() {
         for (compact in listOf(true, false)) {
             val sizing = brinkTransportSizing(compact)
-            val segments = sizing.segments(sizing.widthDp.dp, 2.dp)
-            assertEquals(sizing.heightDp.dp, segments.skip)
-            assertTrue(segments.play > segments.skip)
-            assertEquals(8.dp, segments.compression)
-            assertTrue(sizing.playGlyphDp > sizing.skipGlyphDp)
-        }
-    }
-
-    @Test fun transportCompressionProtectsTouchTargetsAcrossWindowWidths() {
-        for (compact in listOf(true, false)) {
-            val sizing = brinkTransportSizing(compact)
-            for (width in 148..400) {
-                val segments = sizing.segments(width.dp, 2.dp)
-                assertEquals(minOf(width, sizing.widthDp).dp, segments.skip * 2 + segments.play + 4.dp)
-                assertTrue(segments.play >= segments.skip)
-                assertTrue(segments.skip - segments.compression >= 48.dp)
+            val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
+            for (width in 164..600) {
+                val diameter = sizing.diameter(width.dp, gap)
+                assertTrue(diameter >= 48.dp)
+                assertTrue(diameter * 3 + gap * 2 <= width.dp)
             }
-            assertEquals(0.dp, sizing.segments(148.dp, 2.dp).compression)
+            assertEquals(if (compact) 56.dp else 72.dp, sizing.diameter(360.dp, gap))
         }
     }
 

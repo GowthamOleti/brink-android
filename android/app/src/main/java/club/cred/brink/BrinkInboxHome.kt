@@ -796,20 +796,22 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
         }
     }
     val motion = MaterialTheme.motionScheme
+    // Each snap position includes its own leading space. The viewport stays edge-to-edge
+    // so an outgoing poster can move through that space during a swipe.
+    val itemWidth = geometry.width.dp + HeroInset
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalUncontainedCarousel(
             state = carouselState,
-            itemWidth = geometry.width.dp,
+            itemWidth = itemWidth,
             itemSpacing = HeroGap,
             flingBehavior = CarouselDefaults.singleAdvanceFlingBehavior(carouselState),
-            // Let cards scroll through the first card's inset all the way to the screen edge.
-            contentPadding = PaddingValues(start = HeroInset),
-            modifier = Modifier.widthIn(max = geometry.width.dp * hero.size + HeroGap * (hero.size - 1))
+            modifier = Modifier.widthIn(max = itemWidth * hero.size + HeroGap * (hero.size - 1))
                 .fillMaxWidth(),
         ) { page ->
             val episode = hero[Math.floorMod(page, hero.size)]
             key(episode.id, page) {
-                InboxHero(episode, state, model, Modifier.maskClip(MaterialTheme.shapes.extraLarge), geometry, Math.floorMod(page, hero.size),
+                InboxHero(episode, state, model, Modifier.maskClip(MaterialTheme.shapes.extraLarge).padding(start = HeroInset),
+                    geometry, Math.floorMod(page, hero.size),
                     showArtworkUrl = showArtworkById[episode.showId].orEmpty(),
                     openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) })
             }

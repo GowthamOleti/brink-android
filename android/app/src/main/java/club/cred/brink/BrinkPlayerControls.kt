@@ -2,9 +2,14 @@
 package club.cred.brink
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -36,26 +41,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
 
-internal enum class BrinkPlayerButton {
-    Close, Notes, Queue, Output, More,
-    Back, Play, Forward,
-    Like, Speed, Bookmark, Sleep, Share, Transcript,
-}
+internal enum class BrinkPlayerButton { Back, Play, Forward }
 
 internal object BrinkPlayerButtonLayout {
-    private val topRow = listOf(BrinkPlayerButton.Close, BrinkPlayerButton.Notes, BrinkPlayerButton.Queue, BrinkPlayerButton.Output, BrinkPlayerButton.More)
-    /** Output is the Cast control, so it only appears where Cast is available. */
-    fun top(castAvailable: Boolean) = if (castAvailable) topRow else topRow - BrinkPlayerButton.Output
     val transport = listOf(BrinkPlayerButton.Back, BrinkPlayerButton.Play, BrinkPlayerButton.Forward)
-    private val shortcuts = listOf(BrinkPlayerButton.Like, BrinkPlayerButton.Speed, BrinkPlayerButton.Bookmark, BrinkPlayerButton.Sleep, BrinkPlayerButton.Share, BrinkPlayerButton.Transcript)
-
-    fun availableShortcuts(transcript: Boolean, share: Boolean = true) = shortcuts.filter {
-        when (it) {
-            BrinkPlayerButton.Transcript -> transcript
-            BrinkPlayerButton.Share -> share
-            else -> true
-        }
-    }
 
     fun extraArtworkTopSpacing(compact: Boolean, video: Boolean) = if (compact || video) 8 else 0
 }
@@ -135,22 +124,14 @@ internal fun brinkPlayerControlColors(surface: Color, accent: Color): BrinkPlaye
     return BrinkPlayerControlColors(secondary, progress, track)
 }
 
-internal data class BrinkTransportSizing(val widthDp: Int, val heightDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
-    // Keep the centre twice as wide when space permits, then protect all three touch targets.
-    fun segments(availableWidth: Dp, gap: Dp): BrinkTransportSegments {
-        val usable = (minOf(availableWidth, widthDp.dp) - gap * 2).coerceAtLeast(144.dp)
-        val skip = (usable / 4).coerceIn(48.dp, heightDp.dp)
-        return BrinkTransportSegments(skip, usable - skip * 2)
-    }
-}
-
-internal data class BrinkTransportSegments(val skip: Dp, val play: Dp) {
-    val compression get() = (skip - 48.dp).coerceIn(0.dp, 8.dp)
+internal data class BrinkTransportSizing(val sizeDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
+    fun diameter(availableWidth: Dp, gap: Dp): Dp =
+        ((availableWidth - gap * 2) / 3).coerceIn(48.dp, sizeDp.dp)
 }
 
 internal fun brinkTransportSizing(compact: Boolean) = when {
-    compact -> BrinkTransportSizing(252, 62, 36, 42)
-    else -> BrinkTransportSizing(336, 82, 42, 50)
+    compact -> BrinkTransportSizing(56, 28, 32)
+    else -> BrinkTransportSizing(72, 32, 36)
 }
 
 internal data class BrinkPlayerVerticalSpacing(val artworkTrimDp: Int, val titleGapDp: Int)
@@ -159,7 +140,9 @@ internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean): Brink
     BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8, titleGapDp = 8)
 
 internal fun brinkStackedArtworkHeight(widthDp: Float, bodyHeightDp: Float, fontScale: Float, titleInArtwork: Boolean): Float {
-    val clearance = if (titleInArtwork) 120f * fontScale.coerceAtLeast(1f) else BrinkSpacing.space200.value
+    // Leave room for three title lines, the show link and the list's trailing inset.
+    val clearance = if (titleInArtwork) 84f * fontScale.coerceAtLeast(1f) + 48f + BrinkSpacing.space200.value
+        else BrinkSpacing.space200.value
     val artworkSpace = (bodyHeightDp - clearance).coerceAtLeast(72f)
     return minOf(widthDp, 500f, artworkSpace)
 }
@@ -218,7 +201,6 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     shortcuts: @Composable (openSpeed: () -> Unit, openSleep: () -> Unit) -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val transport = BrinkPlayerButtonLayout.transport
-    val sources = remember { List(transport.size) { MutableInteractionSource() } }
     val animate = rememberBrinkDeviceProfile().decorativeEffects
     var speedMenu by rememberSaveable { mutableStateOf(false) }
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
@@ -250,70 +232,63 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     }
     val openSpeed = { effectsShowId = state.current?.showId; effectsShowTitle = state.current?.showTitle; speedMenu = true }
     val openSleep = { sleepMenu = true }
-    shortcuts(openSpeed, openSleep)
     // Playback controls and the progress bar follow the timeline, so they stay left-to-right in Arabic and Hebrew
-    // (Material and Apple bidirectionality guidance); the shortcuts row above still mirrors.
+    // (Material and Apple bidirectionality guidance); the shortcuts row below still mirrors.
     val pageDirection = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     scrubber()
     BoxWithConstraints(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
         top = (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) + transportOffset), contentAlignment = Alignment.Center) {
-        val gap = BrinkSpacing.space25
-        val segments = sizing.segments(maxWidth, gap)
-        ButtonGroup(modifier = Modifier.widthIn(max = sizing.widthDp.dp).fillMaxWidth(),
-            overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = state.connected) },
-            horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
-            transport.forEachIndexed { index, button ->
-                customItem(buttonGroupContent = {
-                    val label = labelFor(button)
-                    val playingButton = button == BrinkPlayerButton.Play
-                    val interaction = sources[index]
-                    val motion = if (animate && segments.compression > 0.dp)
-                        Modifier.animateWidth(interaction, compressionLimit = segments.compression) else Modifier
-                    val weight = if (playingButton) segments.play.value else segments.skip.value
-                    val dimensions = Modifier.fillMaxWidth().height(if (playingButton) sizing.heightDp.dp else segments.skip)
-                    val buttonModifier = dimensions.semantics {
-                        contentDescription = label
-                        if (playingButton && state.buffering) stateDescription = loadingLabel
-                    }
-                    Box(Modifier.weight(weight).then(motion)) {
-                        if (playingButton) {
-                            val resting = rememberBrinkCenterPlayPauseShape(state.playing)
-                            val pressed = if (animate) brinkPlayerGroupShapes(index, transport.size).second else resting
-                            FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
-                                modifier = buttonModifier, interactionSource = interaction,
-                                shapes = IconButtonDefaults.shapes(shape = resting, pressedShape = pressed),
-                                colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
-                                BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
-                                    loadingSize = if (compact) 28.dp else 36.dp)
-                            }
-                        } else {
-                            val forward = button == BrinkPlayerButton.Forward
-                            val seconds = if (forward) state.skipForwardSeconds else state.skipBackSeconds
-                            var spins by remember { mutableIntStateOf(0) }
-                            val skip: @Composable (Modifier) -> Unit = { anchor ->
-                                FilledTonalIconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
-                                    modifier = buttonModifier.then(anchor), interactionSource = interaction, shape = CircleShape, colors = secondaryColors) {
-                                    BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp, spins)
-                                }
-                            }
-                            // The long-press actions menu is page content, so it keeps the page's direction.
-                            if (forward) CompositionLocalProvider(LocalLayoutDirection provides pageDirection) {
-                                BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed) { anchor ->
-                                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { skip(anchor) }
-                                }
-                            } else skip(Modifier)
+        val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
+        val diameter = sizing.diameter(maxWidth, gap)
+        Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+            transport.forEach { button ->
+                val label = labelFor(button)
+                val playingButton = button == BrinkPlayerButton.Play
+                val buttonModifier = Modifier.size(diameter).semantics {
+                    contentDescription = label
+                    if (playingButton && state.buffering) stateDescription = loadingLabel
+                }
+                if (playingButton) {
+                    val rotating = state.playing && !state.buffering && state.connected && animate
+                    val turn = if (rotating) rememberInfiniteTransition(label = "Playback").animateFloat(
+                        initialValue = 0f, targetValue = 360f,
+                        animationSpec = infiniteRepeatable(tween(16000, easing = LinearEasing)),
+                        label = "Playback rotation",
+                    ) else null
+                    val shape = if (state.playing) MaterialShapes.Cookie9Sided.toShape() else RoundedCornerShape(28)
+                    FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
+                        modifier = buttonModifier.graphicsLayer { rotationZ = turn?.value ?: 0f },
+                        shape = shape,
+                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
+                        // Counter-rotate the glyph so only the silhouette moves.
+                        Box(Modifier.graphicsLayer { rotationZ = -(turn?.value ?: 0f) }) {
+                            BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
+                                loadingSize = if (compact) 24.dp else 30.dp)
                         }
                     }
-                }, menuContent = { menu ->
-                    DropdownMenuItem(text = { Text(labelFor(button)) }, enabled = state.connected, onClick = {
-                        menu.dismiss(); perform(button)
-                    })
-                })
+                } else {
+                    val forward = button == BrinkPlayerButton.Forward
+                    val seconds = if (forward) state.skipForwardSeconds else state.skipBackSeconds
+                    var spins by remember { mutableIntStateOf(0) }
+                    val skip: @Composable (Modifier) -> Unit = { anchor ->
+                        FilledTonalIconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
+                            modifier = buttonModifier.then(anchor), shape = CircleShape, colors = secondaryColors) {
+                            BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp, spins)
+                        }
+                    }
+                    // The long-press actions menu is page content, so it keeps the page's direction.
+                    if (forward) CompositionLocalProvider(LocalLayoutDirection provides pageDirection) {
+                        BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed) { anchor ->
+                            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { skip(anchor) }
+                        }
+                    } else skip(Modifier)
+                }
             }
         }
     }
     }
+    shortcuts(openSpeed, openSleep)
     if (speedMenu) CompositionLocalProvider(LocalBrinkPlayerSelectedTones provides BrinkPlayerButtonPalette(playFill, playInk)) {
         BrinkPlaybackSettingsSheet(global = state.playbackSettings,
             showId = effectsShowId, showTitle = effectsShowTitle,

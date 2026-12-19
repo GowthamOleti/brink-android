@@ -6,6 +6,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Notes
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloat
@@ -15,23 +16,18 @@ import androidx.compose.animation.core.updateTransition
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -145,6 +141,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             transcriptVisible = true
         }
     }
+    val hasChapters = hasPlayerChapters(episode, state)
     val chaptersAvailable = BrinkPlayerFeatureAvailability.chapters(episode, state)
     LaunchedEffect(episode.id, chaptersAvailable) {
         if (!chaptersAvailable) chaptersVisible = false
@@ -161,8 +158,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     val progressBackground = MaterialTheme.colorScheme.background
     val progressAccent = MaterialTheme.colorScheme.primary
     val controlColors = remember(progressBackground, progressAccent) { brinkPlayerControlColors(progressBackground, progressAccent) }
-    // An on shortcut (liked, sleep timer, transcript) wears the play/pause colour and ink.
-    val selectedShortcutTones = remember(playColor) { BrinkPlayerButtonPalette(playColor, brinkPlayerPlayInk(playColor)) }
     val download = state.downloads[episode.id]
     var shelfSheet by rememberSaveable(episode.id) { mutableStateOf(false) }
     var showSettingsSheet by rememberSaveable(episode.id) { mutableStateOf(false) }
@@ -204,13 +199,13 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         BrinkShelfItem.MarkPlayed -> brinkUiLabel(context, if (episode.id in state.completed) "Mark unplayed" else shortcut.label)
         else -> brinkUiLabel(context, shortcut.label)
     }
-    fun shelfIcon(shortcut: BrinkShelfItem): androidx.compose.ui.graphics.vector.ImageVector? = when (shortcut) {
+    fun shelfIcon(shortcut: BrinkShelfItem): androidx.compose.ui.graphics.vector.ImageVector = when (shortcut) {
         BrinkShelfItem.Like -> if (episode.id in state.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder
         BrinkShelfItem.Bookmark -> if (hasBookmarks) Icons.Default.Bookmark else Icons.Default.BookmarkBorder
         BrinkShelfItem.Transcript -> Icons.Default.Subtitles
         BrinkShelfItem.Chapters -> Icons.Default.Segment
         BrinkShelfItem.UpNext -> BrinkSymbols.UpNext
-        BrinkShelfItem.Notes -> Icons.Default.Notes
+        BrinkShelfItem.Notes -> Icons.AutoMirrored.Filled.Notes
         BrinkShelfItem.Download -> if (download?.status == android.app.DownloadManager.STATUS_SUCCESSFUL)
             Icons.Default.Check else Icons.Default.Download
         BrinkShelfItem.Share -> Icons.Default.Share
@@ -263,7 +258,31 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val hidden = BrinkShelfItem.entries.filterNot { it in primary || it in shown }
         val extra = (shown + hidden).filter(::shelfAvailable)
         val settingsShow = state.shows.firstOrNull { it.id == episode.showId }
-        // As on iPhone, the show's own settings and playback settings lead the sheet: both work offline.
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_episode_actions_5fdaa4)) {
+            BrinkSettingsAction(stringResource(if (inlineNotes) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_show_notes_448a56), "", Icons.AutoMirrored.Filled.Notes) {
+                dismiss(); openNotes()
+            }
+            BrinkSettingsAction(stringResource(if (transcriptVisible) R.string.brink_ui_hide_transcript_53025e else R.string.brink_ui_transcript_721164), "", Icons.Default.Subtitles) {
+                dismiss(); runShelf(BrinkShelfItem.Transcript)
+            }
+            BrinkSettingsAction(shelfLabel(BrinkShelfItem.Like), "", shelfIcon(BrinkShelfItem.Like)) {
+                dismiss(); runShelf(BrinkShelfItem.Like)
+            }
+            BrinkSettingsAction(shelfLabel(BrinkShelfItem.Bookmark), "", shelfIcon(BrinkShelfItem.Bookmark)) {
+                dismiss(); runShelf(BrinkShelfItem.Bookmark)
+            }
+            if (state.playbackSettings.oneTapBookmark) BrinkSettingsAction(bookmarkNoteLabel, "", Icons.Default.BookmarkBorder) {
+                dismiss(); openBookmarkDraft()
+            }
+        } }
+        if (castAvailable) item {
+            Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.brink_ui_cast_60745a), style = MaterialTheme.typography.titleMedium)
+                BrinkCastButton(Modifier.size(48.dp), CircleShape,
+                    BrinkPlayerButtonPalette(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface))
+            }
+        }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883)) {
             if (youTubeEmbed == null && state.current?.id == episode.id && state.canSwitchVideoToAudio) {
                 BrinkSettingsSwitch(
@@ -274,7 +293,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     leading = { Icon(BrinkSymbols.Headphones, contentDescription = null) },
                 ) { enabled -> model.setPlayerVideoAsAudio(episode.id, enabled) }
             }
-            BrinkSettingsAction("Devices", "Control playback or switch devices", BrinkSymbols.Headphones) {
+            BrinkSettingsAction("Devices", "", BrinkSymbols.Headphones) {
                 dismiss(); devicesOpen = true
             }
             if (settingsShow != null && settingsShow.id != "local-files") BrinkSettingsAction(stringResource(R.string.brink_ui_show_settings_1be61d), "", Icons.Default.Tune) {
@@ -285,17 +304,13 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             }
         } }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_more_actions_f8d46c)) {
-            BrinkSettingsAction(stringResource(R.string.brink_ui_transcript_721164), "", Icons.Default.Subtitles) {
-                dismiss()
-                runShelf(BrinkShelfItem.Transcript)
-            }
             BrinkSettingsAction(stringResource(R.string.brink_ask), stringResource(R.string.brink_ask_hint), Icons.Default.AutoAwesome) {
                 dismiss(); askOpen = true
             }
             BrinkSettingsAction(stringResource(R.string.brink_ui_episode_actions_5fdaa4), "", BrinkSymbols.MoreHoriz, enabled = canOpenEpisodeActions) {
                 queuedEpisodeActions = true; dismiss()
             }
-            extra.forEach { shortcut -> BrinkSettingsAction(shelfLabel(shortcut), "", shelfIcon(shortcut) ?: BrinkSymbols.MoreHoriz) {
+            extra.forEach { shortcut -> BrinkSettingsAction(shelfLabel(shortcut), "", shelfIcon(shortcut)) {
                 feedback(BrinkHaptic.Press); dismiss(); runShelf(shortcut)
             } }
         } }
@@ -305,7 +320,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 val label = brinkUiLabel(shortcut.label)
                 val prioritizeLabel = stringResource(R.string.brink_player_move_to_top_of_more, label)
                 ListItem(headlineContent = { Text(label) },
-                    leadingContent = { shelfIcon(shortcut)?.let { Icon(it, null) } },
+                    leadingContent = { Icon(shelfIcon(shortcut), null) },
                     trailingContent = { Row(verticalAlignment = Alignment.CenterVertically) {
                         if (visible) {
                             BrinkSheetOrderButtons(label, shown.indexOf(shortcut), shown.lastIndex, true) { offset ->
@@ -332,7 +347,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             enabled = state.loaded && !state.restoring && !state.loadFailed,
             onApply = model::applyPlaybackSettings, onDismiss = { playbackSettingsSheet = false })
     }
-    val hasChapters = hasPlayerChapters(episode, state)
     if (!hasChapters) BrinkPlayerChapterLoader(episode, state, model)
     BoxWithConstraints(modifier) {
         val viewportHeight = maxHeight
@@ -340,28 +354,12 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             (layout == BrinkPlayerLayout.Book && maxHeight < 540.dp)
         val stacked = layout == BrinkPlayerLayout.Stacked
         val readingTranscript = stacked && transcriptVisible
-        var showReadingShortcuts by remember(episode.id, readingTranscript) { mutableStateOf(false) }
         val stackedAudio = stacked && !showVideo
         val extension = rememberArtworkExtension(!stackedAudio || transcriptVisible,
             brinkEpisodeArtwork(displayedArtwork, BrinkArtworkSurface.Player))
         val chapterInControls = stackedAudio && hasChapters
-        // Move space from below the transport to above the scrubber without growing the stack.
-        val scrubberOffset = if (chapterInControls) BrinkSpacing.space100 else 0.dp
-        val transportOffset = when {
-            readingTranscript -> BrinkSpacing.space0
-            stackedAudio -> BrinkSpacing.space200
-            stacked -> BrinkSpacing.space100
-            else -> 0.dp
-        }
-        val chapterControlsLift = when {
-            chapterInControls -> BrinkSpacing.space300
-            stacked && hasChapters -> BrinkSpacing.space200
-            else -> 0.dp
-        }
+        val transportOffset = if (compact || readingTranscript) BrinkSpacing.space0 else BrinkSpacing.space100
         val spacing = brinkPlayerVerticalSpacing(compact, showVideo)
-        val shortcutBottomGap = if (readingTranscript) BrinkSpacing.space0 else (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) +
-            (if (hasChapters) BrinkSpacing.space100 else 0.dp) +
-            (if (stackedAudio) BrinkSpacing.space100 else 0.dp) + scrubberOffset
         val paneArtworkLimit = when (layout) {
             BrinkPlayerLayout.ReadingPane, BrinkPlayerLayout.Book -> {
                 val paneWidth = split?.second?.dp ?: minOf(maxWidth, 1200.dp) / 2
@@ -371,7 +369,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             BrinkPlayerLayout.CompactLandscape -> minOf(208.dp, maxHeight * .70f)
             BrinkPlayerLayout.Stacked -> maxWidth
         }
-        val shortcuts = BrinkPlayerButtonLayout.availableShortcuts(transcriptShortcutAvailable, shareAvailable)
         val controls: @Composable () -> Unit = {
             val seekState = rememberSliderState()
             var seekPosition by remember(episode.id) { mutableStateOf<Long?>(null) }
@@ -526,66 +523,32 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 })
                             PlayerTimeLabels(seekPosition, knownDuration, state.speed, state.playbackSettings)
                         }
-                    }) shortcuts@{ openSpeed, openSleep ->
-                    if (readingTranscript && !showReadingShortcuts) return@shortcuts
-                    LazyRow(
-                        Modifier.fillMaxWidth().padding(bottom = shortcutBottomGap),
-                        contentPadding = PaddingValues(horizontal = BrinkSpacing.space200),
-                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
-                    ) {
-                        items(shortcuts, key = { it.name }) { button ->
-                            val label = when (button) {
-                                BrinkPlayerButton.Like -> shelfLabel(BrinkShelfItem.Like)
-                                BrinkPlayerButton.Speed -> brinkPlaybackSpeedLabel(state.speed)
-                                BrinkPlayerButton.Bookmark -> stringResource(R.string.brink_ui_bookmarks_96316f)
-                                BrinkPlayerButton.Sleep -> stringResource(if (state.sleepTimer.active) R.string.brink_ui_sleep_timer_active_0540e4 else R.string.brink_ui_sleep_timer_e90613)
-                                BrinkPlayerButton.Share -> brinkUiLabel(BrinkShelfItem.Share.label)
-                                else -> if (transcriptVisible) stringResource(R.string.brink_ui_hide_transcript_53025e) else brinkUiLabel(BrinkShelfItem.Transcript.label)
+                    }) { openSpeed, openSleep ->
+                    val ink = BrinkArtworkTones.ink(progressBackground)
+                    val speedDescription = stringResource(R.string.brink_player_speed_description, state.speed)
+                    Row(Modifier.widthIn(max = 360.dp).fillMaxWidth()
+                        .padding(top = if (compact || readingTranscript) BrinkSpacing.space50 else BrinkSpacing.space200),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            TextButton(onClick = { feedback(BrinkHaptic.Press); openSpeed() },
+                                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = speedDescription },
+                                contentPadding = PaddingValues(horizontal = BrinkSpacing.space50)) {
+                                Text(brinkPlaybackSpeedLabel(state.speed), color = ink, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                             }
-                            val icon = when (button) {
-                                BrinkPlayerButton.Like -> shelfIcon(BrinkShelfItem.Like)
-                                BrinkPlayerButton.Speed -> Icons.Default.Speed
-                                BrinkPlayerButton.Bookmark -> shelfIcon(BrinkShelfItem.Bookmark)
-                                BrinkPlayerButton.Sleep -> if (state.sleepTimer.active) Icons.Default.Bedtime else Icons.Default.BedtimeOff
-                                BrinkPlayerButton.Share -> Icons.Default.Share
-                                else -> Icons.Default.Subtitles
+                        }
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            val active = state.sleepTimer.active
+                            FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); openSleep() },
+                                modifier = Modifier.size(48.dp), colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                    containerColor = if (active) playColor else Color.Transparent,
+                                    contentColor = if (active) brinkPlayerPlayInk(playColor) else ink)) {
+                                Icon(Icons.Default.Bedtime, stringResource(if (active) R.string.brink_ui_sleep_timer_active_0540e4 else R.string.brink_ui_sleep_timer_e90613))
                             }
-                            val speedDescription = if (button == BrinkPlayerButton.Speed) {
-                                stringResource(R.string.brink_player_speed_description, state.speed)
-                            } else null
-                            // Shortcuts with an on state are toggle buttons; the rest are plain actions.
-                            val checked = when (button) {
-                                BrinkPlayerButton.Like -> episode.id in state.liked
-                                BrinkPlayerButton.Sleep -> state.sleepTimer.active
-                                BrinkPlayerButton.Transcript -> transcriptVisible
-                                else -> null
+                        }
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            IconButton(onClick = { feedback(BrinkHaptic.Press); panel = "Up Next" }) {
+                                Icon(BrinkSymbols.UpNext, shelfLabel(BrinkShelfItem.UpNext), tint = ink)
                             }
-                            BrinkPlayerShortcutPill(
-                                label = brinkUiLabel(label),
-                                icon = icon,
-                                tones = controlColors.secondary,
-                                selectedTones = selectedShortcutTones,
-                                checked = checked,
-                                // The sleep shortcut opens its sheet rather than switching anything itself.
-                                toggleHaptics = button != BrinkPlayerButton.Sleep,
-                                onClick = {
-                                    when (button) {
-                                        BrinkPlayerButton.Like -> runShelf(BrinkShelfItem.Like)
-                                        BrinkPlayerButton.Speed -> openSpeed()
-                                        BrinkPlayerButton.Bookmark -> runShelf(BrinkShelfItem.Bookmark)
-                                        BrinkPlayerButton.Sleep -> openSleep()
-                                        BrinkPlayerButton.Share -> shareEpisode()
-                                        else -> runShelf(BrinkShelfItem.Transcript)
-                                    }
-                                },
-                                onLongClick = if (button == BrinkPlayerButton.Bookmark && state.playbackSettings.oneTapBookmark) ({
-                                    feedback(BrinkHaptic.Press); openBookmarkDraft()
-                                }) else null,
-                                longClickLabel = bookmarkNoteLabel,
-                                modifier = if (speedDescription != null) Modifier.semantics {
-                                    contentDescription = speedDescription
-                                } else Modifier,
-                            )
                         }
                     }
                 }
@@ -617,26 +580,34 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                         if (hasChapters) BrinkChapterNavigation(episode, state, model, controlColors)
                         else {
-                            val distinctShowTitle = episode.showTitle.takeUnless { it.equals(episode.title, ignoreCase = true) }.orEmpty()
-                            if (distinctShowTitle.isNotBlank()) {
-                                Box(
-                                    Modifier.clickable(role = Role.Button) { onShow(episode.showId) }
-                                        .heightIn(min = 40.dp).padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
-                                            top = BrinkSpacing.space100, bottom = BrinkSpacing.space50),
-                                    contentAlignment = Alignment.BottomCenter,
-                                ) {
-                                    Text(distinctShowTitle, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            val liked = episode.id in state.liked
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                // Mirror the Like target so both labels sit on the player's centerline.
+                                val likeSize = 48.dp
+                                Spacer(Modifier.width(likeSize))
+                                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    BrinkChangingText(episode.title,
+                                        style = MaterialTheme.typography.titleLargeEmphasized.copy(textAlign = TextAlign.Center),
+                                        alignment = Alignment.Center,
+                                        modifier = Modifier.clickable(role = Role.Button,
+                                            onClickLabel = stringResource(R.string.brink_ui_show_notes_448a56)) { openNotes() },
+                                        maxLines = if (stacked && !compact) 3 else 2)
+                                    if (episode.showTitle.isNotBlank() && !episode.showTitle.equals(episode.title, ignoreCase = true)) {
+                                        Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onShow(episode.showId) },
+                                            contentAlignment = Alignment.Center) {
+                                            Text(episode.showTitle, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        }
+                                    }
+                                }
+                                IconToggleButton(modifier = Modifier.size(likeSize), checked = liked, onCheckedChange = {
+                                    feedback(if (it) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
+                                    runShelf(BrinkShelfItem.Like)
+                                }) {
+                                    Icon(shelfIcon(BrinkShelfItem.Like), shelfLabel(BrinkShelfItem.Like),
+                                        tint = BrinkArtworkTones.ink(progressBackground))
                                 }
                             }
-                            val titleStyle = MaterialTheme.typography.titleLargeEmphasized
-                            BrinkChangingText(episode.title,
-                                style = titleStyle.copy(
-                                    textAlign = TextAlign.Center,
-                                    fontSize = if (stacked) titleStyle.fontSize * .91f else titleStyle.fontSize,
-                                    lineHeight = if (stacked) titleStyle.lineHeight * .93f else titleStyle.lineHeight,
-                                ),
-                                alignment = Alignment.Center, maxLines = 2)
                         }
                     }
                 }
@@ -671,8 +642,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val artworkChrome = if (!stacked || transcriptVisible) playerBackground else coverTop ?: playerBackground
         val horizontalInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
         val controlsScroll = rememberScrollState()
-        val controlsBottomClearance = if (readingTranscript) BrinkSpacing.space100 else (if (compact) BrinkSpacing.space300 else BrinkSpacing.space400 + BrinkSpacing.space100) -
-            transportOffset + chapterControlsLift - scrubberOffset
+        val controlsBottomClearance = if (compact || readingTranscript) BrinkSpacing.space100 else BrinkSpacing.space200
         Scaffold(
             modifier = Modifier.playerCollapse(onClose),
             containerColor = playerBackground, contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -696,7 +666,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             Box(Modifier.brinkReadableWidth(640.dp)) { BrinkStretchedTop(barHeight, extension) }
                         }
                     }
-                    BoxWithConstraints(Modifier.fillMaxWidth().padding(bookInset).consumeWindowInsets(bookInset)
+                    Box(Modifier.fillMaxWidth().padding(bookInset).consumeWindowInsets(bookInset)
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                         .padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), contentAlignment = Alignment.Center) {
                         if (transcriptVisible) {
@@ -705,34 +675,26 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 PlayerDockIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_hide_transcript_53025e), topPalette) {
                                     haptic(false); transcriptVisible = false
                                 }
-                                Row(Modifier.weight(1f, fill = readingTranscript).clickable(role = Role.Button) { haptic(false); onShow(episode.showId) },
+                                Row(Modifier.weight(1f).clickable(role = Role.Button) { haptic(false); onShow(episode.showId) },
                                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                                     if (separateShowArtwork && show != null) Cover(show.artwork, artworkUrl = show.artworkUrl, size = 32.dp)
                                     Text(episode.showTitle, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                if (readingTranscript) {
-                                    FilledTonalIconToggleButton(
-                                        shapes = IconButtonDefaults.toggleableShapes(),
-                                        checked = showReadingShortcuts,
-                                        onCheckedChange = { haptic(false); showReadingShortcuts = it },
-                                        colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
-                                            containerColor = topPalette.fill, contentColor = topPalette.ink,
-                                            checkedContainerColor = selectedShortcutTones.fill, checkedContentColor = selectedShortcutTones.ink),
-                                    ) {
-                                        Icon(if (showReadingShortcuts) Icons.Default.Close else BrinkSymbols.MoreHoriz,
-                                            stringResource(R.string.brink_ui_more_d47d7c), Modifier.size(22.dp))
-                                    }
+                                PlayerDockIcon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_more_d47d7c), topPalette) {
+                                    haptic(false); shelfSheet = true
                                 }
                             }
                         } else {
-                            val targetWidth = maxWidth.coerceIn(296.dp, 432.dp)
-                            val host = if (maxWidth < targetWidth) Modifier.horizontalScroll(rememberScrollState()) else Modifier
-                            Box(host) {
-                                BrinkPlayerTopGroup(targetWidth, topPalette, castAvailable,
-                                    close = { haptic(false); onClose() },
-                                    notesVisible = inlineNotes, notes = { haptic(false); openNotes() },
-                                    queue = { haptic(false); panel = "Up Next" },
-                                    more = { haptic(false); shelfSheet = true })
+                            val ink = BrinkArtworkTones.ink(chrome)
+                            Row(Modifier.widthIn(max = 640.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                IconButton(onClick = { haptic(false); if (inlineNotes) openNotes() else onClose() }) {
+                                    Icon(if (inlineNotes) Icons.AutoMirrored.Filled.ArrowBack else Icons.Default.KeyboardArrowDown,
+                                        stringResource(if (inlineNotes) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_close_player_df6a15),
+                                        Modifier.size(28.dp), tint = ink)
+                                }
+                                IconButton(onClick = { haptic(false); shelfSheet = true }) {
+                                    Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_more_d47d7c), tint = ink)
+                                }
                             }
                         }
                     }
@@ -833,65 +795,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun BrinkPlayerTopGroup(width: androidx.compose.ui.unit.Dp, tones: BrinkPlayerButtonPalette, castAvailable: Boolean,
-    close: () -> Unit, notesVisible: Boolean, notes: () -> Unit, queue: () -> Unit, more: () -> Unit) {
-    // Output is the native Cast control; without Cast there is nothing to pick, so the slot is left out.
-    val group = remember(castAvailable) { BrinkPlayerButtonLayout.top(castAvailable) }
-    val sources = remember(group.size) { List(group.size) { MutableInteractionSource() } }
-    val closeLabel = stringResource(R.string.brink_ui_close_player_df6a15)
-    val notesLabel = stringResource(if (notesVisible) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_show_notes_448a56)
-    val queueLabel = stringResource(R.string.brink_ui_up_next_f9730e)
-    val castLabel = stringResource(R.string.brink_ui_cast_60745a)
-    val moreLabel = stringResource(R.string.brink_ui_more_d47d7c)
-    fun label(button: BrinkPlayerButton) = when (button) {
-        BrinkPlayerButton.Close -> closeLabel
-        BrinkPlayerButton.Notes -> notesLabel
-        BrinkPlayerButton.Queue -> queueLabel
-        BrinkPlayerButton.Output -> castLabel
-        else -> moreLabel
-    }
-    fun action(button: BrinkPlayerButton): () -> Unit = when (button) {
-        BrinkPlayerButton.Close -> close
-        BrinkPlayerButton.Notes -> notes
-        BrinkPlayerButton.Queue -> queue
-        else -> more
-    }
-    val iconColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
-    val textColors = ButtonDefaults.filledTonalButtonColors(containerColor = tones.fill, contentColor = tones.ink)
-    val animate = rememberBrinkDeviceProfile().decorativeEffects
-    ButtonGroup(modifier = Modifier.width(width), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
-        group.forEachIndexed { index, button -> customItem(buttonGroupContent = {
-            val interaction = sources[index]
-            val (shape, pressedShape) = brinkPlayerGroupShapes(index, group.size)
-            val modifier = Modifier.fillMaxWidth().height(48.dp)
-            val motion = if (animate) Modifier.animateWidth(interaction, 3.dp) else Modifier
-            Box(Modifier.weight(if (button == BrinkPlayerButton.Queue) 2f else 1f).then(motion)) {
-                if (button == BrinkPlayerButton.Output) BrinkCastButton(modifier, shape, tones)
-                else if (button == BrinkPlayerButton.Queue) FilledTonalButton(onClick = action(button), modifier = modifier,
-                    colors = textColors, interactionSource = interaction, shapes = ButtonDefaults.shapes(shape = shape, pressedShape = pressedShape),
-                    contentPadding = PaddingValues(horizontal = BrinkSpacing.space50)) {
-                    Text(label(button), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                else FilledTonalIconButton(onClick = action(button), modifier = modifier, colors = iconColors,
-                    interactionSource = interaction, shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape)) {
-                    val icon = when (button) {
-                        BrinkPlayerButton.Close -> Icons.Default.KeyboardArrowDown
-                        BrinkPlayerButton.Notes -> if (notesVisible) Icons.Default.Close else Icons.Default.Info
-                        else -> BrinkSymbols.MoreHoriz
-                    }
-                    Icon(icon, label(button), Modifier.size(22.dp))
-                }
-            }
-        }, menuContent = { menu ->
-            // The top row scrolls on unusually narrow windows, so the native Cast control stays mounted and never overflows.
-            if (button != BrinkPlayerButton.Output) DropdownMenuItem(text = { Text(label(button)) },
-                onClick = { menu.dismiss(); action(button)() })
-        }) }
     }
 }
 
@@ -1009,56 +912,4 @@ private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Flo
         Text(labels.first, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular())
         Text(labels.second, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular(), textAlign = TextAlign.End)
     }
-}
-
-@Composable
-private fun BrinkPlayerShortcutPill(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector?,
-    tones: BrinkPlayerButtonPalette, selectedTones: BrinkPlayerButtonPalette, checked: Boolean?, onClick: () -> Unit, modifier: Modifier = Modifier,
-    toggleHaptics: Boolean = true, onLongClick: (() -> Unit)? = null, longClickLabel: String? = null) {
-    val feedback = LocalBrinkFeedback.current
-    val currentLongClick by rememberUpdatedState(onLongClick)
-    // A held press runs [onLongClick]; its release is consumed first so the button's own click does not follow.
-    val modifier = if (onLongClick == null) modifier else modifier.semantics {
-        onLongClick(longClickLabel) { currentLongClick?.invoke(); true }
-    }.pointerInput(Unit) {
-        awaitEachGesture {
-            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            val released = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                waitForUpOrCancellation(PointerEventPass.Initial)
-            }
-            if (released != null) return@awaitEachGesture
-            currentLongClick?.invoke()
-            do {
-                val event = awaitPointerEvent(PointerEventPass.Initial)
-                event.changes.forEach { it.consume() }
-            } while (event.changes.any { it.pressed })
-        }
-    }
-    val height = ButtonDefaults.MinHeight
-    val padding = ButtonDefaults.contentPaddingFor(height, icon != null)
-    val content: @Composable RowScope.() -> Unit = {
-        if (icon != null) {
-            Icon(icon, null, Modifier.size(ButtonDefaults.iconSizeFor(height)))
-            Spacer(Modifier.width(ButtonDefaults.iconSpacingFor(height)))
-        }
-        Text(label, style = ButtonDefaults.textStyleFor(height), maxLines = 1)
-    }
-    val sized = modifier.heightIn(min = height)
-    if (checked == null) FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, modifier = sized,
-        shapes = ButtonDefaults.shapesFor(height),
-        colors = ButtonDefaults.filledTonalButtonColors(containerColor = tones.fill, contentColor = tones.ink),
-        contentPadding = padding, content = content)
-    else FilledTonalToggleButton(checked = checked,
-        onCheckedChange = {
-            feedback(when {
-                !toggleHaptics -> BrinkHaptic.Press
-                checked -> BrinkHaptic.ToggleOff
-                else -> BrinkHaptic.ToggleOn
-            })
-            onClick()
-        },
-        modifier = sized, shapes = ToggleButtonDefaults.shapesFor(height),
-        colors = FilledTonalToggleButtonDefaults.colors(containerColor = tones.fill, contentColor = tones.ink,
-            checkedContainerColor = selectedTones.fill, checkedContentColor = selectedTones.ink),
-        contentPadding = padding, content = content)
 }

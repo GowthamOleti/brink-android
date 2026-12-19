@@ -42,17 +42,15 @@ internal fun BrinkNetworkLogo(network: BrinkPodcastNetwork, modifier: Modifier, 
         BrinkNetworkShapes[(BrinkNetworkIndexById[network.id] ?: 0) % BrinkNetworkShapes.size]
     }.toShape()
     val colors = MaterialTheme.colorScheme
-    val background = when (network.logo) {
-        null -> colors.surfaceContainerHighest
-        R.drawable.brink_network_rte_radio_1, R.drawable.brink_network_arte_radio -> Color.Black
-        else -> Color.White
-    }
+    val background = network.logo?.let(::brinkNetworkColor) ?: colors.surfaceContainerHighest
     val outlined = if (LocalBrinkDarkTheme.current) modifier
         else modifier.border(1.dp, Color.Black.copy(alpha = .12f), shape)
-    Box(outlined.background(background, shape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+    Box(outlined.clip(shape).background(background).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
         if (network.logo != null) {
             Image(painterResource(network.logo), contentDescription = null,
-                modifier = if (banner) Modifier.fillMaxSize().padding(BrinkSpacing.space150) else Modifier.fillMaxSize(.66f))
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                modifier = if (banner) Modifier.fillMaxSize().padding(BrinkSpacing.space150)
+                    else Modifier.fillMaxWidth(.68f).fillMaxHeight(.54f))
         } else {
             val initials = remember(network.name) {
                 val words = network.name.removePrefix("The ").split(' ')
