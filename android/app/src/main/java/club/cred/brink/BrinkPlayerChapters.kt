@@ -111,7 +111,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
         TextButton(onClick = { feedback(BrinkHaptic.Press); sheet = true }, modifier = Modifier.weight(1f)
             .semantics { stateDescription = chapterState }, shapes = ButtonDefaults.shapes()) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-                BrinkChangingText(title, modifier = Modifier.playerPiece(PlayerPiece.Title, expanded = true),
+                BrinkChangingText(title,
                     style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center),
                     alignment = Alignment.Center, maxLines = 2, order = progress.index.toLong())
                 Text(when {

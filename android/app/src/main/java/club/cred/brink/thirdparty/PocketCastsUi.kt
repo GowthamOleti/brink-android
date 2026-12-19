@@ -221,9 +221,9 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
                 modifier = Modifier.size(48.dp).playerPiece(PlayerPiece.Transport)
                     .then(if (spin == null) Modifier else Modifier.graphicsLayer { rotationZ = spin.value })
                     .semantics {
-                    contentDescription = label
-                    if (buffering) stateDescription = loading
-                },
+                        contentDescription = label
+                        if (buffering) stateDescription = loading
+                    },
             ) {
                 if (buffering) BrinkControlLoadingIndicator(LocalContentColor.current, size = 28.dp)
                 else if (spin == null) BrinkPlaybackGlyph(playing, size = 28.dp)

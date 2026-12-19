@@ -30,6 +30,47 @@ class BrinkPlayerPullTest {
         assertEquals(screen, brinkPullFrame(mini, screen, 1.2f))
     }
 
+    @Test fun thumbnailStaysInsideMovingPanelAndLandsExactlyAtEitherWidth() {
+        val screen = Rect(0f, 0f, 400f, 900f)
+        val cover = Rect(0f, 100f, 400f, 500f)
+        for (bar in listOf(Rect(16f, 730f, 384f, 794f), Rect(88f, 802f, 384f, 866f))) {
+            val thumb = Rect(bar.left + 10f, bar.top + 10f, bar.left + 54f, bar.top + 54f)
+            var last = thumb
+            for (step in 0..100) {
+                val progress = step / 100f
+                val frame = brinkPullFrame(bar, screen, progress)
+                val rect = brinkPullCover(thumb, cover, frame, screen.size, progress)
+                assertEquals(rect.width, rect.height, .001f)
+                assertTrue(rect.left >= frame.left && rect.right <= frame.right)
+                assertTrue(rect.top >= frame.top && rect.bottom <= frame.bottom)
+                assertTrue(rect.top <= last.top + .001f)
+                assertTrue(rect.width >= last.width - .001f)
+                if (step <= 6) assertEquals(thumb, rect)
+                if (step >= 45) assertEquals(frame.top + frame.height * 100f / 900f, rect.top, .001f)
+                last = rect
+            }
+            assertEquals(cover, last)
+        }
+    }
+
+    @Test fun pullingDownAndReversingUsesTheSameCoverPath() {
+        val screen = Rect(0f, 0f, 400f, 800f)
+        val bar = Rect(20f, 660f, 380f, 724f)
+        val thumb = Rect(30f, 670f, 74f, 714f)
+        val cover = Rect(0f, 90f, 400f, 390f)
+        val pull = BrinkPlayerPull(spring) { fail("Unexpected dismissal") }
+        pull.miniBounds = bar
+        assertTrue(pull.beginCollapse())
+        fun at(distance: Float): Rect {
+            pull.collapseTo(distance)
+            return brinkPullCover(thumb, cover, brinkPullFrame(bar, screen, pull.fraction), screen.size, pull.fraction)
+        }
+        val midway = at(.72f)
+        assertEquals(thumb, at(1f))
+        assertEquals(midway, at(.72f))
+        assertEquals(cover, at(0f))
+    }
+
     @Test fun listKeepsItsScrollUntilTheTopAndCanReverseThePull() = runBlocking {
         val pull = BrinkPlayerPull(spring) { fail("Unexpected close") }
         pull.miniBounds = Rect(30f, 710f, 370f, 760f)

@@ -260,7 +260,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
         top = (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) + transportOffset), contentAlignment = Alignment.Center) {
         val gap = BrinkSpacing.space25
         val segments = sizing.segments(maxWidth, gap)
-        ButtonGroup(modifier = Modifier.widthIn(max = sizing.widthDp.dp).fillMaxWidth().playerPiece(PlayerPiece.Transport, expanded = true),
+        ButtonGroup(modifier = Modifier.widthIn(max = sizing.widthDp.dp).fillMaxWidth(),
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = state.connected) },
             horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
             transport.forEachIndexed { index, button ->

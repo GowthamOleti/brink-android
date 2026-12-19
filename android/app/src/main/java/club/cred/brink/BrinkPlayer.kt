@@ -630,7 +630,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 }
                             }
                             val titleStyle = MaterialTheme.typography.titleLargeEmphasized
-                            BrinkChangingText(episode.title, modifier = Modifier.playerPiece(PlayerPiece.Title, expanded = true),
+                            BrinkChangingText(episode.title,
                                 style = titleStyle.copy(
                                     textAlign = TextAlign.Center,
                                     fontSize = if (stacked) titleStyle.fontSize * .91f else titleStyle.fontSize,

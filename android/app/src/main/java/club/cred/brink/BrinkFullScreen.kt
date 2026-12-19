@@ -190,7 +190,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                         pull?.active == true -> {
                             // The full player owns the pointer stream throughout a downward drag.
                             val input = if (pull.collapsing) Modifier else Modifier.blockChromeInput()
-                            input.graphicsLayer { alpha = ((pull.fraction - .24f) / .65f).coerceIn(.01f, 1f) }
+                            input.graphicsLayer { alpha = brinkPullEase(pull.fraction, .28f, .74f).coerceAtLeast(.01f) }
                         }
                         openingBounds == null -> Modifier
                         else -> Modifier.brinkPlayerZoom({ zoomBounds }, { origin }, {

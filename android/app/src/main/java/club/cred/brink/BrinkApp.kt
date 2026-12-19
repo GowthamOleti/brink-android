@@ -155,7 +155,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
-        val pullSpring = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+        val pullSpring = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
         val playerPull = remember(state.current?.id, pullSpring) {
             BrinkPlayerPull(pullSpring) { player = false; zoomFromMiniPlayer = false }
         }
