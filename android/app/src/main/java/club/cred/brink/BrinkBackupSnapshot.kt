@@ -156,9 +156,13 @@ internal object BrinkBackupSnapshot {
                 }
                 writer.name("episodes").beginArray()
                 try {
-                    BrinkCatalogStore.forEachOwnedEpisode(context, id) { episode ->
+                    BrinkCatalogStore.forEachOwnedEpisode(
+                        context,
+                        id,
+                        include = { episodeId -> if (id == "local-files") episodeId in audio else episodes == null || episodeId in episodes },
+                    ) { episode ->
                         checkCurrent()
-                        if (id != "local-files") { if (episodes == null || episode.optString("id") in episodes) writeEpisode(writer, episode, kept) }
+                        if (id != "local-files") writeEpisode(writer, episode, kept)
                         else audio[episode.getString("id")]?.let { reference ->
                             BrinkBackupJson.writeValue(writer, reference.portable(episode))
                         }
@@ -293,8 +297,7 @@ internal object BrinkBackupSnapshot {
             .put("shows", JSONObject().apply { s.showRetention.filterKeys { it in showIds }.forEach { (id, value) ->
                 put(id, JSONObject().put("played", value.played?.name ?: JSONObject.NULL).put("inactive", value.inactive?.name ?: JSONObject.NULL).put("episodeLimit", value.episodeLimit))
             } }).put("entries", JSONArray().apply { s.archived.filter { it in episodeIds }.forEach { put(JSONObject().put("id", it).put("archived", true).put("excludeLimit", false)) } })
-        val bookmarks = JSONArray().apply { s.bookmarks.filter { it.episodeId in episodeIds }.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)
-            .apply { if (it.excerpt.isNotEmpty()) put("excerpt", it.excerpt) }) } }
+        val bookmarks = JSONArray().apply { s.bookmarks.filter { it.episodeId in episodeIds }.forEach { put(it.toJson()) } }
         val playlists = JSONArray().apply { s.playlists.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds.filter { id -> id in episodeIds }))) } }
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
             .put("catalog", JSONArray().apply { shows.forEach { put(BrinkRepository.writeShow(it)) } }).put("liked", JSONArray(s.liked.filter { it in episodeIds })).put("followed", JSONArray(s.followed.filter { it in showIds }))

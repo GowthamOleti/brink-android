@@ -78,7 +78,7 @@ internal fun LazyGridScope.libraryFolderRows(
 ) {
     items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" },
         span = { GridItemSpan(maxLineSpan) }, contentType = { "folder-row" }) { row ->
-        Row(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.space250), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
+        Row(Modifier.brinkAnimateGridItem(this).fillMaxWidth().padding(bottom = BrinkSpacing.space250), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)) {
             repeat(columns) { column ->
                 val folder = folders.getOrNull(row * columns + column)
                 if (folder == null) Spacer(Modifier.weight(1f))
@@ -218,7 +218,7 @@ internal fun BrinkFolderTile(
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
             Text(title, style = MaterialTheme.typography.titleMediumEmphasized,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge,
+            if (subtitle.isNotEmpty()) Text(subtitle, color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (actions != null) BrinkMoreMenu(menu, onDismissRequest = { menu = false }) {

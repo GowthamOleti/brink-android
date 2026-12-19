@@ -382,6 +382,38 @@ class BrinkCatalogStoreTest {
         assertTrue(BrinkCatalogStore.lastSaveWrittenRows <= 3)
     }
 
+    @Test fun addReleasesAndRemoveLocalEpisodesStayOnSingleShowSlot() {
+        val other = Show("other", "Other", "Publisher", "News", "About", R.drawable.vergecast,
+            listOf(episode("other-1").copy(showId = "other")), "https://example.com/other")
+        val localShow = Show("local-files", "Files", "Local", "Files", "", R.drawable.vergecast,
+            listOf(episode("local-1").copy(showId = "local-files"), episode("local-2").copy(showId = "local-files")), "")
+        val initial = show(listOf(episode("existing-1")))
+        BrinkCatalogStore.save(context, listOf(initial, other, localShow))
+        val before = BrinkCatalogStore.fullReplacements
+        BrinkCatalogStore.addReleases(context, initial.copy(episodes = listOf(episode("existing-1"), episode("added-1"))))
+        assertEquals(before, BrinkCatalogStore.fullReplacements)
+        assertEquals(setOf("existing-1", "added-1"), BrinkCatalogStore.episodeIds(context, "show").toSet())
+        assertEquals(listOf("other-1"), BrinkCatalogStore.episodeIds(context, "other").toList())
+        BrinkCatalogStore.removeLocalEpisodes(context, setOf("local-1"))
+        assertEquals(before, BrinkCatalogStore.fullReplacements)
+        assertEquals(listOf("local-2"), BrinkCatalogStore.episodeIds(context, "local-files").toList())
+        assertNull(BrinkCatalogStore.episode(context, "local-1"))
+        assertEquals(listOf("other-1"), BrinkCatalogStore.episodeIds(context, "other").toList())
+    }
+
+    @Test fun forEachOwnedEpisodeSkipsExcludedIdsBeforeReadingRecords() {
+        val kept = episode("kept")
+        val skipped = episode("skipped")
+        BrinkCatalogStore.save(context, listOf(show(listOf(kept, skipped))))
+        // Corrupt the excluded episode's index so any read or JSON parse would throw.
+        BrinkStorage.write(context, "catalog-v3/index/" + BrinkDigests.sha256Hex("skipped"), "not-json")
+        val visited = mutableListOf<String>()
+        BrinkCatalogStore.forEachOwnedEpisode(context, "show", include = { it == "kept" }) {
+            visited += it.getString("id")
+        }
+        assertEquals(listOf("kept"), visited)
+    }
+
     @Test fun oversizedLegacyEntityFailsClosedBeforeBuildingAnUnboundedJsonToken() {
         val input = File(context.filesDir, "catalog-v2.json")
         input.bufferedWriter().use { output ->

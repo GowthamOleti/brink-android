@@ -34,6 +34,8 @@ class BrinkDownloads(private val context: Context) {
         private const val LEFTOVER_AGE_MS = 24L * 60 * 60 * 1000
         private val OWNED_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PAUSED, DownloadManager.STATUS_SUCCESSFUL)
+        private data class VerifiedOwner(val gen: Long, val epoch: Long, val writes: Long, val owner: String)
+        private var verifiedOwner: VerifiedOwner? = null
     }
     private val manager = context.applicationContext.getSystemService(DownloadManager::class.java)
     private val prefs = BrinkStorage.preferences(context, "brink-downloads")
@@ -60,13 +62,24 @@ class BrinkDownloads(private val context: Context) {
         }
         ownerToken = owner
         legacy = BrinkLegacyDownloadRecovery(context, enqueuePrefs, manager, owner)
-        BrinkStorage.transaction(context) {
-            val previous = BrinkStorage.read(context, "download-owner")
-            if (previous != null && previous != owner) {
-                check(prefs.commitChanges { remove("ids").remove("automatic").remove("pending").remove("sources") })
-                BrinkDownloadCopyStore.clearForOwnerChange(context)
+        val gen = BrinkStorage.databaseGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        val ownerWrites = BrinkStorage.downloadOwnerWriteCount
+        val verified = synchronized(operationLock) {
+            verifiedOwner?.let { it.gen == gen && it.epoch == epoch && it.writes == ownerWrites && it.owner == owner } == true
+        }
+        if (!verified) {
+            BrinkStorage.transaction(context) {
+                val previous = BrinkStorage.read(context, "download-owner")
+                if (previous != null && previous != owner) {
+                    check(prefs.commitChanges { remove("ids").remove("automatic").remove("pending").remove("sources") })
+                    BrinkDownloadCopyStore.clearForOwnerChange(context)
+                }
+                if (previous != owner) BrinkStorage.write(context, "download-owner", owner)
             }
-            if (previous != owner) BrinkStorage.write(context, "download-owner", owner)
+            synchronized(operationLock) {
+                verifiedOwner = VerifiedOwner(BrinkStorage.databaseGeneration, BrinkStorage.restoreEpoch(), BrinkStorage.downloadOwnerWriteCount, owner)
+            }
         }
     }
 
@@ -78,6 +91,15 @@ class BrinkDownloads(private val context: Context) {
             val json = JSONObject(raw)
             json.keys().asSequence().associateWith { json.getLong(it) }
         }.getOrDefault(emptyMap()).also { ownedIds = raw to it }
+    }
+
+    internal fun recentForAdDetection(): List<String> {
+        val recent = java.util.PriorityQueue<Map.Entry<String, Long>>(compareBy { it.value })
+        for (entry in ids().entries) {
+            recent.add(entry)
+            if (recent.size > 24) recent.poll()
+        }
+        return recent.sortedByDescending { it.value }.map { it.key }
     }
 
     fun snapshot(): Map<String, OfflineDownload> {
@@ -582,17 +604,32 @@ class BrinkDownloads(private val context: Context) {
         true
     } }
     private fun removeOwned(episodeId: String) {
+        val currentIds = ids()
+        val downloadId = currentIds[episodeId]
         val existing = lookup(episodeId)
-        if (existing?.recoveredFile == true || ids()[episodeId] == -2L) {
+        if (existing?.recoveredFile == true || downloadId == -2L) {
             brinkCheck(BrinkDownloadCopyStore.removeFile(context, episodeId, ownerToken), R.string.brink_ui2_download_file_changed)
         } else BrinkDownloadCopyStore.forget(context, episodeId, ownerToken)
-        val pending = pendingRecords().apply { remove(episodeId) }
-        val sources = sources().apply { remove(episodeId) }
-        check(prefs.commitChanges { putString("pending", pending.toString()).putString("sources", sources.toString()) })
-        ids()[episodeId]?.takeIf { it >= 0 }?.let { manager.remove(it) }
-        val automatic = automaticRecords().apply { remove(episodeId) }
-        check(prefs.commitChanges { putString("ids", JSONObject(ids() - episodeId).toString())
-            .putString("automatic", automatic.toString()) })
+        val pending = pendingRecords()
+        val sources = sources()
+        val pendingChanged = pending.remove(episodeId) != null
+        val sourcesChanged = sources.remove(episodeId) != null
+        if (pendingChanged || sourcesChanged) {
+            check(prefs.commitChanges {
+                if (pendingChanged) putString("pending", pending.toString())
+                if (sourcesChanged) putString("sources", sources.toString())
+            })
+        }
+        downloadId?.takeIf { it >= 0 }?.let { manager.remove(it) }
+        val automatic = automaticRecords()
+        val idChanged = episodeId in currentIds
+        val automaticChanged = automatic.remove(episodeId) != null
+        if (idChanged || automaticChanged) {
+            check(prefs.commitChanges {
+                if (idChanged) putString("ids", JSONObject(currentIds - episodeId).toString())
+                if (automaticChanged) putString("automatic", automatic.toString())
+            })
+        }
     }
     internal fun automaticRecords(): JSONObject = JSONObject(prefs.getString("automatic", "{}")!!)
     internal fun automaticIds(): Set<String> {

@@ -129,6 +129,12 @@ object BrinkFeedParser {
         return (parts.fold(0.0) { total, part -> total * 60 + (part.toDoubleOrNull() ?: 0.0) } * 1000).toLong().coerceAtLeast(0)
     }
     private fun isoDate(raw: String) = Instant.parse(raw).toEpochMilli()
+    // Some Podcasting 2.0 examples use a compact UTC offset such as -0600.
+    private fun broadcastTime(raw: String): Long {
+        val offset = raw.takeLast(5)
+        return date(if (offset.length == 5 && offset[0] in "+-" && offset.drop(1).all(Char::isDigit))
+            raw.dropLast(2) + ":" + raw.takeLast(2) else raw)
+    }
     private fun rfcDate(raw: String) = ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()
     /** RSS dates are RFC 1123 and Atom dates ISO 8601 ("2026-11-26T…"). Try the likely format first so a
      * typical RSS item does not throw and fill a stack trace before the right parser runs. */
@@ -272,6 +278,10 @@ object BrinkFeedParser {
         }
     }
     private class Item(val depth: Int) {
+        var live = false
+        var start = 0L
+        var end = 0L
+        var liveSource = ""
         val values = linkedMapOf<String, String>()
         var directEnclosure = ""
         var directMime = ""
@@ -298,6 +308,7 @@ object BrinkFeedParser {
         private var root = ""
         private var channelDepth = -1
         private var item: Item? = null
+        private val broadcasts = mutableListOf<BrinkBroadcast>()
         private var capture: Capture? = null
         private val values = linkedMapOf<String, String>()
         private val genres = linkedMapOf<String, String>()
@@ -335,6 +346,13 @@ object BrinkFeedParser {
             }
             if (root == "rss" && depth == 2 && tag == "channel") channelDepth = 2
             if (channelDepth > 0 && depth == channelDepth + 1 && (tag == "item" || tag == "entry")) item = Item(depth)
+            if (channelDepth > 0 && depth == channelDepth + 1 && tag == "liveitem" && uri in podcastNamespaces) {
+                item = Item(depth).apply {
+                    live = attrs.attr("status").equals("live", ignoreCase = true)
+                    start = broadcastTime(attrs.attr("start"))
+                    end = broadcastTime(attrs.attr("end"))
+                }
+            }
             val current = item
             val active = capture
             if (active != null && depth > active.depth) {
@@ -355,6 +373,9 @@ object BrinkFeedParser {
                 if (depth == current.alternateDepth + 1 && tag == "source" &&
                     uri == BrinkPublisherVideo.NAMESPACE && current.publisherHlsUrl == null) {
                     val type = attrs.attr("contentType").ifBlank { attrs.attr("contenttype") }.ifBlank { current.alternateType }
+                    if (current.live && current.liveSource.isBlank() && (type.startsWith("audio/") || type.contains("mpegurl", true))) {
+                        current.liveSource = attrs.attr("uri")
+                    }
                     if (BrinkMediaTypePolicy.normalize(type) == BrinkPublisherVideo.HLS_TYPE) {
                         current.publisherHlsUrl = BrinkPublisherVideo.httpsUrl(attrs.attr("uri"))
                     }
@@ -469,6 +490,18 @@ object BrinkFeedParser {
             if (depth == itunesCategoryDepth) itunesCategoryDepth = -1
             if (depth == publisherDepth) publisherDepth = -1
             item?.let { if (depth == it.alternateDepth) { it.alternateDepth = -1; it.alternateType = "" } }
+            if (item?.depth == depth && tag == "liveitem") {
+                val stream = checkNotNull(item)
+                if (stream.live && broadcasts.size < 4) {
+                    val url = listOf(stream.directEnclosure, stream.liveSource).firstOrNull(BrinkStreams::valid)
+                    if (url != null) {
+                        val title = clean(stream.values["title"].orEmpty()).take(180).ifBlank { original.title }
+                        val key = stream.values["guid"].orEmpty().ifBlank { url + "|" + stream.start }
+                        broadcasts += BrinkBroadcast(stableId(original.id + "|" + key), title, url, stream.start, stream.end)
+                    }
+                }
+                item = null
+            }
             if (item?.depth == depth && (tag == "item" || tag == "entry")) {
                 finish(requireNotNull(item)); item = null
             }
@@ -520,6 +553,7 @@ object BrinkFeedParser {
                 persons = BrinkFeedMetadata.ordered(showPersons).ifEmpty { original.persons },
                 funding = showFunding.toList().ifEmpty { original.funding },
                 explicit = BrinkFeedMetadata.explicit(values["itunes:explicit"]) ?: original.explicit,
+                liveBroadcasts = broadcasts.toList(),
                 language = BrinkFeedMetadata.language(values["language"].orEmpty()).ifEmpty { original.language })
         }
     }

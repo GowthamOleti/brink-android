@@ -125,8 +125,9 @@ internal fun BrinkLibraryHeader(
                 }
             }
     }
+    val libraryEyebrow = followedCount.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.brink_library_podcast_count, it, it) }
     BrinkPageHeader(stringResource(R.string.brink_ui_library_dc20b3), onProfile = onProfile,
-        groupActions = actions, groupMenu = controls)
+        groupActions = actions, groupMenu = controls, eyebrow = libraryEyebrow)
 }
 
 @Composable

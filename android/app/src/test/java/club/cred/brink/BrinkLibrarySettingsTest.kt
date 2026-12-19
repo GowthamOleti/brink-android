@@ -69,10 +69,11 @@ class BrinkLibrarySettingsTest {
         }
     }
 
-    @Test fun bottomPlayerDefaultsToTheStripAndPersistsClassic() {
-        assertEquals(BrinkBottomPlayerStyle.Strip, BrinkLibrarySettingsCodec.decode(JSONObject()).bottomPlayerStyle)
-        val classic = BrinkLibrarySettings(bottomPlayerStyle = BrinkBottomPlayerStyle.Classic)
-        assertEquals(classic, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(classic)))
+    @Test fun bottomPlayerDefaultsToClassicAndPersistsStrip() {
+        assertEquals(BrinkBottomPlayerStyle.Classic, BrinkLibrarySettings().bottomPlayerStyle)
+        assertEquals(BrinkBottomPlayerStyle.Classic, BrinkLibrarySettingsCodec.decode(JSONObject()).bottomPlayerStyle)
+        val strip = BrinkLibrarySettings(bottomPlayerStyle = BrinkBottomPlayerStyle.Strip)
+        assertEquals(strip, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(strip)))
     }
 
     @Test fun openingViewPersistsAndExistingLayoutSurvivesWithoutTheNewField() {

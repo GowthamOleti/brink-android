@@ -385,10 +385,11 @@ internal object BrinkCatalogStore {
      * URL) stores the same episode IDs under both shows, but each ID resolves to the show its index names. Backups
      * write only that copy, so the restore's one-show-per-episode check passes.
      */
-    fun forEachOwnedEpisode(context: Context, showId: String, action: (JSONObject) -> Unit) {
+    fun forEachOwnedEpisode(context: Context, showId: String, include: (String) -> Boolean = { true }, action: (JSONObject) -> Unit) {
         val slot = document(context, showKey(showId)).getString("slot")
         val owners = HashMap<String, JSONObject?>()
         episodeIds(context, showId).forEach { id ->
+            if (!include(id)) return@forEach
             val index = BrinkStorage.read(context, indexKey(id))?.let(::JSONObject)
             val owner = index?.optString("showId")?.takeIf { index.optString("id") == id && it.isNotEmpty() && it != showId }
             val elsewhere = owner != null && owners.getOrPut(owner) {
@@ -548,18 +549,21 @@ internal object BrinkCatalogStore {
         // The writer reuses this slot's pages. Capture only the old IDs before writing into them.
         val existing = episodeIds(context, showId).onEach { checkCurrent() }.toList()
         val allShows = showIds(context)
-        replace(context) { writer ->
-            allShows.forEach { id ->
+        fun writeShowReleases(writer: ReplacementWriter, slot: String) {
+            val target = writer.beginShow(slot)
+            append(target, additions)
+            for (episodeId in existing) {
                 checkCurrent()
-                if (id != showId) writer.keepShow(id)
-                else {
-                    val target = writer.beginShow(stored.getString("slot"))
-                    append(target, additions)
-                    for (episodeId in existing) {
-                        checkCurrent()
-                        target.keepEpisode(episodeId)
-                    }
-                    target.finish(stored.getJSONObject("header"))
+                target.keepEpisode(episodeId)
+            }
+            target.finish(stored.getJSONObject("header"))
+        }
+        if (!updateExistingShowSlot(context, showId, allShows, ::writeShowReleases)) {
+            replace(context) { writer ->
+                allShows.forEach { id ->
+                    checkCurrent()
+                    if (id != showId) writer.keepShow(id)
+                    else writeShowReleases(writer, stored.getString("slot"))
                 }
             }
         }
@@ -613,6 +617,27 @@ internal object BrinkCatalogStore {
      * library paid it once per show. Older episodes are retained on this path, so only the show's own rows can fall out
      * of use. Returns false (nothing written) when the saved catalogue is not in a state this path can trust.
      */
+    private fun updateExistingShowSlot(
+        context: Context,
+        showId: String,
+        ids: List<String>,
+        write: (ReplacementWriter, String) -> Unit,
+    ): Boolean {
+        if (!singleShowUpdates) return false
+        val manifest = JSONObject(BrinkStorage.read(context, ROOT) ?: return false)
+        if (manifest.optInt("retentionVersion") != 1 || manifest.optInt("showCount", -1) != ids.size) return false
+        val stored = document(context, showKey(showId))
+        val slot = stored.getString("slot")
+        if (!BrinkStorage.catalogMembershipSealed(context, slot, stored.getString("idVersion"))) return false
+        val writer = ReplacementWriter(context)
+        BrinkStorage.beginCatalogSlotUpdate(context, slot)
+        write(writer, slot)
+        writer.finishOne(manifest, ids)
+        BrinkStorage.collectCatalogSlotGarbage(context, slot)
+        cached = null
+        return true
+    }
+
     private fun updateOneShow(context: Context, show: Show, ids: List<String>, hasEpisodes: Boolean,
         write: (ReplacementWriter, String?) -> Unit): Boolean {
         val manifest = JSONObject(BrinkStorage.read(context, ROOT) ?: return false)
@@ -691,16 +716,20 @@ internal object BrinkCatalogStore {
         if (ids.isEmpty() || !containsShow(context, "local-files")) return@transaction
         val source = document(context, showKey("local-files"))
         val slot = source.getString("slot")
-        replace(context) { writer ->
-            showIds(context).forEach { id ->
-                if (id != "local-files") writer.keepShow(id)
-                else {
-                    val target = writer.beginShow(slot)
-                    episodeIds(context, id).forEach { episodeId ->
-                        if (episodeId !in ids) target.keepEpisode(episodeId)
-                    }
-                    // Keep an empty Files collection as a valid catalogue node; no user data is synthesized.
-                    target.finish(source.getJSONObject("header"))
+        val allShows = showIds(context)
+        fun writeLocalShow(writer: ReplacementWriter, localSlot: String) {
+            val target = writer.beginShow(localSlot)
+            episodeIds(context, "local-files").forEach { episodeId ->
+                if (episodeId !in ids) target.keepEpisode(episodeId)
+            }
+            // Keep an empty Files collection as a valid catalogue node; no user data is synthesized.
+            target.finish(source.getJSONObject("header"))
+        }
+        if (!updateExistingShowSlot(context, "local-files", allShows, ::writeLocalShow)) {
+            replace(context) { writer ->
+                allShows.forEach { id ->
+                    if (id != "local-files") writer.keepShow(id)
+                    else writeLocalShow(writer, slot)
                 }
             }
         }

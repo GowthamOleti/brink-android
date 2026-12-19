@@ -7,7 +7,7 @@ import java.io.File
 
 class BrinkPlaybackSettingsBackupTest {
     @Test fun newSettingsRoundTripWithStrengthHeadphoneChoicesAndGlobalSkipIntervals() {
-        val original = BrinkPlaybackSettings(speed = 5f, trimMode = BrinkTrimMode.Maximum, volumeBoost = true,
+        val original = BrinkPlaybackSettings(speed = 5f, autoBookmarks = true, flipToPause = true, liveAlerts = true, skipRepeatedAds = true, trimMode = BrinkTrimMode.Maximum, volumeBoost = true,
             headphonePrevious = BrinkHeadphoneAction.AddBookmark, headphoneNext = BrinkHeadphoneAction.SkipBack,
             bookmarkConfirmationSound = false, skipBackSeconds = 15, skipForwardSeconds = 45)
         assertEquals(original, BrinkPlaybackSettingsBackupCodec.decode(BrinkPlaybackSettingsBackupCodec.encode(original)))

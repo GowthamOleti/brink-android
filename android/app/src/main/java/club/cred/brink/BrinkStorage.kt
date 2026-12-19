@@ -47,6 +47,8 @@ internal object BrinkStorage {
     private var transactionActive = false
     /** Set when a sync apply has written the merged version's edit times; its writes are not new edits. */
     private var editTimesReplaced = false
+    /** Set by periodic playing checkpoints so playhead-only ticks don't bump sync state or trigger uploads. */
+    private var checkpointSyncSuppressed = false
     /** Fields a store named as edited in this transaction, beyond what its record names imply. */
     private val markedFields = linkedSetOf<String>()
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
@@ -144,6 +146,7 @@ internal object BrinkStorage {
     fun initialize(context: Context) = synchronized(lock) { database(context); Unit }
     /** Changes whenever the database is reopened (tests, restores that replace the file). */
     @Volatile var databaseGeneration = 0L
+    @Volatile var downloadOwnerWriteCount = 0L
         private set
     /** A row write must not invalidate the decoded legacy preference document. */
     internal fun <T> progressTables(context: Context, write: Boolean, publish: Boolean = write,
@@ -484,7 +487,10 @@ internal object BrinkStorage {
             else database(context).delete("records", "name >= ? AND name < ? AND value = ?", range + folderId)
         if (deleted > 0) writtenRecords.add(prefix)
     }
-    fun write(context: Context, name: String, value: String) = transaction(context) { put(database(context), name, value) }
+    fun write(context: Context, name: String, value: String) = transaction(context) {
+        put(database(context), name, value)
+        if (name == "download-owner") downloadOwnerWriteCount++
+    }
     fun <T> transaction(context: Context, action: () -> T): T = synchronized(lock) {
         val db = database(context)
         if (db.inTransaction()) return@synchronized action()
@@ -498,6 +504,10 @@ internal object BrinkStorage {
         try {
             val result = action()
             googleChanged = googleSyncChanges()
+            if (googleChanged && checkpointSyncSuppressed &&
+                writtenRecords.all { it == "progress-rows" || it == "playback-position" }) {
+                googleChanged = false
+            }
             if (googleChanged) db.execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
             if (googleChanged && !editTimesReplaced) stampEdits(db, editedFields(), System.currentTimeMillis())
             db.setTransactionSuccessful()
@@ -528,6 +538,7 @@ internal object BrinkStorage {
                 rollbackActions.clear()
                 changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
                 editTimesReplaced = false
+                checkpointSyncSuppressed = false
                 markedFields.clear()
             }
         }
@@ -593,6 +604,12 @@ internal object BrinkStorage {
     internal fun markEdited(field: String) {
         check(transactionActive) { "An edited field needs a transaction" }
         markedFields += field
+    }
+
+    /** Suppresses Google Sync revision/edit bumps for a position-only periodic playback checkpoint. */
+    internal fun suppressSyncForCheckpoint() {
+        check(transactionActive) { "Checkpoint sync suppression needs a transaction" }
+        checkpointSyncSuppressed = true
     }
 
     /**

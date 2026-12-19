@@ -35,4 +35,8 @@ class BrinkPerformanceGuardsTest {
         assertEquals(expected, publishedAt("2026-10-21T10:00:00Z"))
         assertEquals(0L, publishedAt("not a date"))
     }
+
+    @Test fun posterSummaryPlainTextFastPathNormalizesWhitespace() {
+        assertEquals("Hello world from Brink", BrinkEpisodePosterSummary("  Hello\n\tworld   from Brink  "))
+    }
 }

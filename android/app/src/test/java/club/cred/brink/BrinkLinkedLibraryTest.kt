@@ -288,6 +288,20 @@ class BrinkLinkedLibraryTest {
         pass { apply(page(3, change("bookmark", key, "upsert", "note-1", moment)), JSONArray()) }
         pass { apply(page(4, change("bookmark", key, "upsert", "note-2", moment.put("note", "Edited"))), JSONArray()) }
         assertEquals(listOf(Bookmark(episodeId, 2000, "Edited")), BrinkBookmarksStore(context).snapshot())
+        val store = BrinkBookmarksStore(context)
+        pass { apply(page(5, change("bookmark", key, "upsert", "note-3", moment.put("clipSeconds", 0))), JSONArray()) }
+        assertEquals(0, store.snapshot().single().clipSeconds)
+        moment.remove("clipSeconds")
+        pass { apply(page(6, change("bookmark", key, "upsert", "note-4", moment.put("note", "Legacy edit"))), JSONArray()) }
+        assertEquals(Bookmark(episodeId, 2000, "Legacy edit", clipSeconds = 0), store.snapshot().single())
+        pass { apply(page(7, change("bookmark", key, "upsert", "note-5", moment.put("clipSeconds", 120))), JSONArray()) }
+        assertEquals(120, store.snapshot().single().clipSeconds)
+        store.edit(store.snapshot().single(), "Android edit")
+        val outgoing = pass { capture(); pending() }
+        val edit = (0 until outgoing.length()).map { outgoing.getJSONObject(it) }
+            .single { it.getString("entityID") == key }.getJSONObject("payload")
+        assertEquals("Android edit", edit.getString("note"))
+        assertEquals(120, edit.getInt("clipSeconds"))
     }
 
     @Test fun aMalformedPageDoesNotAdvanceOrApplyItsEarlierRows() {

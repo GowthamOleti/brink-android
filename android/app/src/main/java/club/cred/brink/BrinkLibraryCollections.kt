@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
@@ -19,6 +21,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -128,10 +131,7 @@ internal fun BrinkCollectionHero(
     enabled: Boolean,
     onPlay: (() -> Unit)?,
     onPlayLater: (() -> Unit)?,
-    backdrop: RoundedPolygon = MaterialShapes.SoftBurst,
-    backdropColor: Color? = null,
-    accent: Pair<Color, Color>? = null,
-    coverSide: Dp = 160.dp,
+    accent: Pair<Color, Color> = brinkPastelPair(0),
     /** iPhone's Up Next menu on the second button: Play next and Play last, plus Remove when any are queued. */
     upNext: BrinkCollectionUpNext? = null,
     /** Shown under the summary (iPhone "Up to 1h total" on a smart playlist with a time budget). */
@@ -144,8 +144,7 @@ internal fun BrinkCollectionHero(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space300),
         ) {
-            BrinkCollectionArtworkFan(artwork, icon, Modifier.weight(.42f).height(240.dp), side = coverSide, backdrop = backdrop,
-                backdropColor = backdropColor ?: accent?.first)
+            BrinkCollectionArtworkFan(artwork, icon, Modifier.weight(.42f).height(240.dp), accent)
             Column(Modifier.weight(.58f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
                 BrinkCollectionHeroText(title, category, summary, overline, icon, accent, Alignment.Start, TextAlign.Start)
                 if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent, upNext)
@@ -155,8 +154,7 @@ internal fun BrinkCollectionHero(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
         ) {
-            BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop,
-                backdropColor = backdropColor ?: accent?.first)
+            BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), accent)
             BrinkCollectionHeroText(title, category, summary, overline, icon, accent, Alignment.CenterHorizontally, TextAlign.Center)
             if (onPlay != null) BrinkCollectionHeroActions(artwork.firstOrNull(), playLabel, enabled, onPlay, onPlayLater, accent, upNext)
         }
@@ -168,16 +166,15 @@ internal class BrinkCollectionUpNext(val playNext: () -> Unit, val playLast: () 
 
 @Composable
 private fun BrinkCollectionHeroText(title: String, category: String, summary: String, overline: String?, icon: ImageVector,
-    accent: Pair<Color, Color>?, alignment: Alignment.Horizontal, textAlign: TextAlign) {
+    accent: Pair<Color, Color>, alignment: Alignment.Horizontal, textAlign: TextAlign) {
         Column(horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-            if (accent != null) Surface(shape = CircleShape, color = accent.first, contentColor = accent.second) {
+            Surface(shape = CircleShape, color = accent.first, contentColor = accent.second) {
                 Row(Modifier.padding(horizontal = BrinkSpacing.space150, vertical = BrinkSpacing.space75), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
                     Icon(icon, null, Modifier.size(16.dp))
                     Text(category, style = MaterialTheme.typography.labelMediumEmphasized, textAlign = TextAlign.Center)
                 }
-            } else Text(category, style = MaterialTheme.typography.labelMediumEmphasized,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = textAlign)
+            }
             Text(title, Modifier.semantics { heading() },
                 style = MaterialTheme.typography.headlineLargeEmphasized, textAlign = textAlign)
             Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -190,17 +187,17 @@ private fun BrinkCollectionHeroText(title: String, category: String, summary: St
 /** Play and Add to Up Next as one connected M3 Expressive group; the pressed button widens and its neighbour gives way. */
 @Composable
 private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enabled: Boolean, onPlay: () -> Unit,
-    onPlayLater: (() -> Unit)?, accent: Pair<Color, Color>?, upNext: BrinkCollectionUpNext? = null) {
+    onPlayLater: (() -> Unit)?, accent: Pair<Color, Color>, upNext: BrinkCollectionUpNext? = null) {
     val feedback = LocalBrinkFeedback.current
     var upNextMenu by remember { mutableStateOf(false) }
     val upNextItems: @Composable () -> Unit = {
-        if (upNext != null) DropdownMenu(upNextMenu, { upNextMenu = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
+        if (upNext != null) BrinkMoreMenu(upNextMenu, { upNextMenu = false }) {
+            BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
                 leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, onClick = { upNextMenu = false; upNext.playNext() })
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
+            BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
                 leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, onClick = { upNextMenu = false; upNext.playLast() })
             upNext.remove?.let { remove ->
-                DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) },
+                BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) },
                     leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, null) }, onClick = { upNextMenu = false; remove() })
             }
         }
@@ -210,8 +207,7 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
         rememberEpisodePlayTint(it.artwork, brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists), surface)
     } ?: MaterialTheme.colorScheme.primary
     val playColors = ButtonDefaults.buttonColors(containerColor = playFill, contentColor = BrinkArtworkTones.ink(playFill))
-    val laterColors = if (accent == null) ButtonDefaults.filledTonalButtonColors()
-        else ButtonDefaults.filledTonalButtonColors(containerColor = accent.first, contentColor = accent.second)
+    val laterColors = ButtonDefaults.filledTonalButtonColors(containerColor = accent.first, contentColor = accent.second)
     val sources = remember { List(2) { MutableInteractionSource() } }
     val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
     val pressed by sources[0].collectIsPressedAsState()
@@ -246,6 +242,49 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
     val padding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight, hasStartIcon = true)
     val labelStyle = MaterialTheme.typography.labelLargeEmphasized
     val fit = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = labelStyle.fontSize, stepSize = .5.sp)
+    if (upNext != null) {
+        val chevronRotation by animateFloatAsState(
+            targetValue = if (upNextMenu) 180f else 0f,
+            animationSpec = if (animateWidths) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
+            label = "Up next split chevron",
+        )
+        SplitButtonLayout(
+            modifier = Modifier.widthIn(max = 440.dp),
+            leadingButton = {
+                SplitButtonDefaults.LeadingButton(
+                    onClick = play,
+                    enabled = enabled,
+                    colors = playColors,
+                    shapes = SplitButtonDefaults.leadingButtonShapesFor(height),
+                    contentPadding = padding,
+                ) {
+                    Icon(BrinkSymbols.PlayArrow, null, Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(playLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
+                }
+            },
+            trailingButton = {
+                Box {
+                    SplitButtonDefaults.TrailingButton(
+                        checked = upNextMenu,
+                        onCheckedChange = { feedback(BrinkHaptic.Press); upNextMenu = it },
+                        enabled = enabled,
+                        colors = laterColors,
+                        shapes = SplitButtonDefaults.trailingButtonShapesFor(height),
+                    ) {
+                        Icon(
+                            BrinkSymbols.KeyboardArrowDown,
+                            laterLabel,
+                            Modifier.size(SplitButtonDefaults.TrailingIconSize)
+                                .graphicsLayer { rotationZ = chevronRotation },
+                        )
+                    }
+                    upNextItems()
+                }
+            },
+        )
+        return
+    }
     ButtonGroup(
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
         modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth(),
@@ -263,7 +302,7 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
                 Text(playLabel, style = labelStyle, maxLines = 1, autoSize = fit, overflow = TextOverflow.Ellipsis)
             }
         }, menuContent = { menu ->
-            DropdownMenuItem(text = { Text(playLabel) }, enabled = enabled, onClick = { menu.dismiss(); play() })
+            BrinkMoreItem(text = { Text(playLabel) }, enabled = enabled, onClick = { menu.dismiss(); play() })
         })
         customItem(buttonGroupContent = {
             Box(Modifier.weight(1f).then(if (animateWidths) Modifier.animateWidth(sources[1], 4.dp) else Modifier)) {
@@ -278,14 +317,14 @@ private fun BrinkCollectionHeroActions(lead: Episode?, playLabel: String, enable
                 upNextItems()
             }
         }, menuContent = { menu ->
-            DropdownMenuItem(text = { Text(laterLabel) }, enabled = enabled, onClick = { menu.dismiss(); later() })
+            BrinkMoreItem(text = { Text(laterLabel) }, enabled = enabled, onClick = { menu.dismiss(); later() })
         })
     }
 }
 
 @Composable
-internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVector, modifier: Modifier, side: Dp,
-    backdrop: RoundedPolygon = MaterialShapes.SoftBurst, backdropColor: Color? = null) {
+private fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVector, modifier: Modifier,
+    accent: Pair<Color, Color>) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val artworkFor = LocalBrinkEpisodeArtwork.current
     val artwork = remember(episodes, decorative, artworkFor) {
@@ -294,29 +333,30 @@ internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVecto
             .distinct().take(if (decorative) 3 else 1).toList()
     }
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val tile = minOf(side, maxWidth * .65f, maxHeight * .78f)
-        if (artwork.isEmpty()) {
-            val fill = backdropColor ?: MaterialTheme.colorScheme.surfaceContainer
-            BrinkShapedIcon(icon, if (backdropColor != null) backdrop else MaterialShapes.Cookie4Sided, fill,
-                if (backdropColor != null) BrinkArtworkTones.ink(fill) else MaterialTheme.colorScheme.onSurfaceVariant,
-                size = tile.coerceAtMost(96.dp))
-        } else {
-            // A coloured backdrop frames the stack, as on the Library cards, so it fills the fan's height.
-            if (decorative) BrinkShapedBadge(backdrop, backdropColor ?: MaterialTheme.colorScheme.surfaceContainer,
-                size = if (backdropColor != null) minOf(maxWidth, maxHeight) else minOf(tile * 1.4f, maxWidth, maxHeight)) {}
-            val slots = if (decorative) List(3) { artwork.getOrElse(it) { artwork.first() } } else artwork
-            val decodeSize = with(LocalDensity.current) { tile.roundToPx().coerceIn(1, if (decorative) 384 else 224) }
-            slots.forEachIndexed { index, (drawable, url) ->
-                val transform = when {
-                    slots.size == 1 -> Modifier
-                    index == 0 -> Modifier.offset(x = tile * -.20f, y = tile * -.08f).rotate(-12f)
-                    index == 1 -> Modifier.offset(x = tile * .18f, y = tile * -.02f).rotate(10f)
-                    else -> Modifier.offset(y = tile * .08f).rotate(-3f)
+        val diameter = minOf(maxWidth, maxHeight)
+        val tile = diameter * .62f
+        val corner = tile * .14f
+        val decodeSize = with(LocalDensity.current) { tile.roundToPx().coerceIn(1, if (decorative) 384 else 224) }
+        BrinkShapedBadge(MaterialShapes.Cookie9Sided, accent.first, size = diameter) {}
+        // Paint the lead cover last. Missing covers use tonal sheets, including on low-memory devices.
+        for (index in 2 downTo 0) {
+            val transform = when (index) {
+                2 -> Modifier.offset(x = -tile * .23f, y = -tile * .04f).rotate(-12f)
+                1 -> Modifier.offset(x = tile * .23f, y = -tile * .04f).rotate(12f)
+                else -> Modifier.offset(y = tile * .06f)
+            }
+            val cover = artwork.getOrNull(index)
+            if (cover != null) {
+                Cover(cover.first, transform, size = tile, artworkUrl = cover.second,
+                    cornerRadius = corner, decodeSizePx = decodeSize, sampleColorsFromImage = index == 0)
+            } else {
+                val fill = androidx.compose.ui.graphics.lerp(accent.first, accent.second, index * .15f)
+                Surface(transform.size(tile), shape = androidx.compose.foundation.shape.RoundedCornerShape(corner),
+                    color = if (index == 0) MaterialTheme.colorScheme.surfaceContainerHigh else fill) {
+                    if (index == 0) Box(contentAlignment = Alignment.Center) {
+                        Icon(icon, null, Modifier.size(tile * .42f))
+                    }
                 }
-                val corner = tile * .13f
-                Cover(drawable, transform, size = tile, artworkUrl = url,
-                    cornerRadius = corner, decodeSizePx = decodeSize,
-                    sampleColorsFromImage = index == 0)
             }
         }
     }

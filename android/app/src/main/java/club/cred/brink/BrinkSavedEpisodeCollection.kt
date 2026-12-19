@@ -142,7 +142,6 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                         queueIds.filter { it in state.queueSet }.takeIf { it.isNotEmpty() }?.let { queued ->
                             { model.bulkEpisodes(queued, BrinkBulkAction.RemoveFromQueue) }
                         }),
-                    backdrop = BrinkLibraryCollection.Liked.shape,
                     // The blush of the Liked card in Library, behind the covers and on the badge and Up Next button.
                     accent = brinkPastelPair(BrinkLibraryCollection.Liked.accent),
                 )
@@ -176,6 +175,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             items(episodes, key = { it.id }) { episode ->
                 EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                     { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) }, model = model, selection = selection,
+                    modifier = Modifier.brinkAnimateItem(this),
                     openDetails = if (liked) ({ openEpisode(episode.id) }) else null,
                     preferPlayback = liked, tapSurface = BrinkEpisodeTapSurface.Library,
                     extraMenu = if (title != "Files") null else { dismiss ->

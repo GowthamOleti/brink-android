@@ -74,6 +74,12 @@ class BrinkStorageDataTest {
         assertFalse(BrinkStreamingPolicy.warn("file:///data/user/0/club.cred.brink/files/audio/a.audio", metered = true))
         assertTrue(BrinkImportGuide.validLink("https://example.com/subscriptions.opml"))
         assertFalse(BrinkImportGuide.validLink("content://com.android.providers/opml"))
-        assertTrue(BrinkImportGuide.apps.any { it.first == "Spotify" })
+    }
+
+    @Test fun importGuideLinksOnlyAndroidApps() {
+        val linked = BrinkImportGuide.apps.filter { it.packageName != null }
+        assertEquals(listOf("Pocket Casts", "Spotify", "Podcast Addict", "AntennaPod", "Castbox",
+            "YouTube Music / Google Podcasts"), linked.map { it.name })
+        assertEquals("com.google.android.apps.youtube.music", linked.last().packageName)
     }
 }

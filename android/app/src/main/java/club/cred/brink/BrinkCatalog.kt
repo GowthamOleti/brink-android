@@ -22,6 +22,8 @@ data class Show(
     val explicit: Boolean? = null,
     /** The channel's language tag, e.g. "en-us". */
     val language: String = "",
+    /** Transient feed state only. Streams never enter the episode archive. */
+    val liveBroadcasts: List<BrinkBroadcast> = emptyList(),
 )
 
 /** A host, guest or other credit from podcast:person. [href] and [image] are https or blank. */
@@ -73,18 +75,19 @@ data class Playlist(val id: String, val name: String, val episodeIds: List<Strin
 /** [excerpt] is an optional transcript passage saved with the moment (Pocket Casts transcript bookmarks). */
 /** [title] is the row headline once set (iPhone bookmark titles); [createdAt] is 0 for bookmarks saved before it was kept. */
 data class Bookmark(val episodeId: String, val positionMs: Long, val note: String = "", val excerpt: String = "",
-    val title: String = "", val createdAt: Long = 0) {
+    val title: String = "", val createdAt: Long = 0, val clipSeconds: Int = 30) {
     internal fun toJson(): org.json.JSONObject = org.json.JSONObject().put("episode", episodeId).put("position", positionMs).put("note", note)
         .apply {
             if (excerpt.isNotEmpty()) put("excerpt", excerpt)
             if (title.isNotEmpty()) put("title", title)
             if (createdAt > 0) put("createdAt", createdAt)
+            if (clipSeconds != 30) put("clipSeconds", clipSeconds)
         }
     internal companion object {
         const val TITLE_MAX = 200
         fun fromJson(row: org.json.JSONObject): Bookmark = Bookmark(row.getString("episode"), row.getLong("position"),
             row.optString("note"), row.optString("excerpt"), row.optString("title").take(TITLE_MAX),
-            row.optLong("createdAt").coerceAtLeast(0))
+            row.optLong("createdAt").coerceAtLeast(0), row.optInt("clipSeconds", 30).coerceIn(0, 300))
     }
 }
 
