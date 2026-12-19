@@ -9,7 +9,7 @@ import java.lang.ref.WeakReference
 internal object BrinkArtworkLoadSignals {
     private data class DisplayedArtwork(val bitmap: WeakReference<Bitmap>, val generation: Int)
     private val consumers = mutableMapOf<String, MutableSet<MutableIntState>>()
-    private val imageKeys = LinkedHashMap<String, MemoryCache.Key>(96, .75f, true)
+    private val imageKeys = LinkedHashMap<String, MemoryCache.Key>(256, .75f, true)
     private val displayed = LinkedHashMap<String, DisplayedArtwork>(96, .75f, true)
 
     fun key(resource: Int, url: String): String = "$resource|$url"
@@ -22,7 +22,7 @@ internal object BrinkArtworkLoadSignals {
     fun loaded(key: String, imageKey: MemoryCache.Key? = null, bitmap: Bitmap? = null, generation: Int = 0) {
         if (imageKey != null) {
             imageKeys[key] = imageKey
-            if (imageKeys.size > 96) imageKeys.remove(imageKeys.keys.first())
+            if (imageKeys.size > 256) imageKeys.remove(imageKeys.keys.first())
         }
         if (bitmap != null && bitmap.config != Bitmap.Config.HARDWARE) {
             // Borrow the displayed bitmap without adding another owner outside Coil.

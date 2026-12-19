@@ -3,6 +3,12 @@ package club.cred.brink
 import androidx.compose.ui.graphics.Color
 import kotlin.math.abs
 
+/** Match the adjacent surfaces at the seams and leave the middle 90% of the cover untouched. */
+internal fun brinkCoverEdgeStops(top: Color, bottom: Color) = arrayOf(
+    0f to top, .025f to top.copy(alpha = .35f), .05f to top.copy(alpha = 0f),
+    .95f to bottom.copy(alpha = 0f), .975f to bottom.copy(alpha = .35f), 1f to bottom,
+)
+
 /** Edge samples use the uncropped cover, not the dominant title or center color. */
 internal object BrinkArtworkEdgeSample {
     data class Edges(val top: Color?, val bottom: Color?)

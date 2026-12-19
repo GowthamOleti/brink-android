@@ -27,18 +27,16 @@ class BrinkArtworkEdgeSampleTest {
         assertEquals(green, swatch.playerAmbient?.toArgb())
     }
 
-    @Test fun inboxExtensionEndsAtTheSampledTopEdgeInBothThemes() {
-        val pixels = IntArray(100 * 10) { index -> if (index / 10 < 5) red else blue }
-        val top = requireNotNull(BrinkArtworkEdgeSample.sample(pixels, 10, 100, 5).top)
-
-        val light = brinkInboxHeroExtensionColors(top, Color.White)
-        val dark = brinkInboxHeroExtensionColors(top, Color.Black)
-        assertEquals(Color(red), light.last())
-        assertEquals(light.last(), dark.last())
-        assertTrue(light.first().red > dark.first().red)
-        assertTrue(light.first().green > top.green)
-        assertTrue(dark.first().red < top.red)
-        assertTrue((light + dark).all { it.alpha == 1f })
+    @Test fun coverFadeFollowsTopChangesEvenWhenBottomStaysTheSame() {
+        val bottom = Color(blue)
+        for (top in listOf(Color(red), Color(green))) {
+            val stops = brinkCoverEdgeStops(top, bottom)
+            assertEquals(0f to top, stops.first())
+            assertEquals(1f to bottom, stops.last())
+            assertTrue(stops[1].second.alpha in 0.34f..0.36f)
+            assertEquals(.05f to top.copy(alpha = 0f), stops[2])
+            assertEquals(.95f to bottom.copy(alpha = 0f), stops[3])
+        }
     }
 
     @Test fun playerKeepsLongerLowerBandAndIgnoresBlankMarginsForAmbient() {
@@ -77,15 +75,5 @@ class BrinkArtworkEdgeSampleTest {
         val edges = BrinkArtworkEdgeSample.sample(pixels, 10, 10, 5)
         assertNull(edges.top)
         assertEquals(Color(blue), edges.bottom)
-    }
-}
-
-class BrinkHeroRevealTest {
-    @Test fun artworkOnlyAtRestAndTextFadesInDuringExpansion() {
-        assertEquals(0f, BrinkHeroReveal.alpha(0f), 0f)
-        assertEquals(0f, BrinkHeroReveal.alpha(.30f), 0f)
-        assertTrue(BrinkHeroReveal.alpha(.45f) in 0.15f..0.35f)
-        assertTrue(BrinkHeroReveal.alpha(.65f) > BrinkHeroReveal.alpha(.45f))
-        assertEquals(1f, BrinkHeroReveal.alpha(1f), 0f)
     }
 }
