@@ -52,9 +52,10 @@ internal fun BrinkChangingText(
     alignment: Alignment = Alignment.CenterStart,
     maxLines: Int = 1,
     order: Long? = null,
+    onLines: ((Int) -> Unit)? = null,
 ) {
     if (rememberBrinkDeviceProfile().calmMotion) {
-        Text(text, modifier, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+        Text(text, modifier, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, onTextLayout = { onLines?.invoke(it.lineCount) })
         return
     }
     val motion = MaterialTheme.motionScheme
@@ -69,6 +70,7 @@ internal fun BrinkChangingText(
             .using(SizeTransform(clip = true) { _, _ -> snap() })
     }, label = "Changing text") { value ->
         Text(value.text, Modifier.semantics { if (value.text != text) hideFromAccessibility() },
+            onTextLayout = { if (value.text == text) onLines?.invoke(it.lineCount) },
             style = style.copy(textMotion = TextMotion.Animated), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }

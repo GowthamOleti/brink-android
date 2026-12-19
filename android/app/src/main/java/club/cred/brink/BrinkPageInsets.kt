@@ -21,9 +21,10 @@ internal fun brinkPageContentPadding(
     top: Dp = BrinkSpacing.space100,
     bottom: Dp = BrinkSpacing.space300,
     additionalBottom: Dp = 0.dp,
+    bottomInset: Dp = LocalBrinkPageBottomInset.current,
 ): PaddingValues = PaddingValues(
     start = horizontal,
     top = LocalBrinkPageTopInset.current + top,
     end = horizontal,
-    bottom = LocalBrinkPageBottomInset.current + additionalBottom + bottom,
+    bottom = bottomInset + additionalBottom + bottom,
 )

@@ -113,7 +113,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val homeBackdrop = if (rememberBrinkDeviceProfile().decorativeEffects) rememberBrinkHomeBackdropState() else null
         val backdropBlur = rememberBrinkBackdropBlurState()
-        CompositionLocalProvider(LocalBrinkHomeBackdrop provides homeBackdrop, LocalBrinkBackdropBlur provides backdropBlur) {
+        val posterLaunch = remember { BrinkPosterLaunch() }
+        CompositionLocalProvider(LocalBrinkPosterLaunch provides posterLaunch, LocalBrinkHomeBackdrop provides homeBackdrop, LocalBrinkBackdropBlur provides backdropBlur) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var chartGenre by rememberSaveable { mutableStateOf<Int?>(null) }
         var browsingNetworks by rememberSaveable { mutableStateOf(false) }
@@ -155,7 +156,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
-        val pullSpring = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+        val pullSpring = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
         val playerPull = remember(state.current?.id, pullSpring) {
             BrinkPlayerPull(pullSpring) { player = false; zoomFromMiniPlayer = false }
         }
@@ -214,6 +215,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept()
         }
         fun showEpisode(id: String, visit: String = java.util.UUID.randomUUID().toString(), handoffPosition: Long? = null) {
+            posterLaunch.source = posterLaunch.pending
+            posterLaunch.pending = null
             episodeVisit = visit
             episodeHandoffPosition = handoffPosition
             episodeId = id
@@ -567,7 +570,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 }
                 val pullGesture = playerPull.gesture(Modifier,
                     audioZoom && rememberBrinkDeviceProfile().decorativeEffects && LocalBrinkSpatialChrome.current == null,
-                    if (stripEpisode != null) Color.Black else playerColors.surfaceContainerHigh, open)
+                    open)
                 if (layout.navigation == BrinkNavigation.Bottom) {
                     val strip: (@Composable () -> Unit)? = if (stripEpisode == null) null else {
                         {
@@ -678,7 +681,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         key(scheduleOpening, releases.schedule?.day) {
                             BrinkExpectedReleasesPage(releases, state.followed.isNotEmpty(), onBack = ::back,
                                 openShow = ::openShowReturningToProfile, openEpisode = ::openEpisode, play = play,
-                                enqueue = { episode, next -> model.enqueue(episode, next) })
+                                enqueue = { episode, next -> model.enqueue(episode, next) },
+                                playlistEntry = { id, close -> brinkPlaylistMenuEntry(id, state, model, close) })
                         }
                     }
                     destination == "profile" -> ProfileScreen(state, model, onImportOpml = pickOpml,
@@ -792,7 +796,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val destinationVisit = episodeVisit
         if (destinationEpisode != null && !state.restoring && !state.loadFailed) key(destinationEpisode, destinationVisit) {
             BrinkEpisodeDestination(destinationEpisode, state, model,
-                handoffPosition = episodeHandoffPosition, snackbar = snackbar,
+                handoffPosition = episodeHandoffPosition, snackbar = snackbar, poster = posterLaunch.source,
                 onClose = { if (episodeVisit == destinationVisit) episodeId = null },
                 onShow = { if (episodeVisit == destinationVisit) {
                     val under = showId.takeUnless { profile }

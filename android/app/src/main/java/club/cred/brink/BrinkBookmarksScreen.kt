@@ -446,6 +446,7 @@ internal fun BrinkBookmarksScreen(
                             onDelete = { deleting = bookmark },
                             onMove = { moving = bookmark },
                             onShare = shareBookmark,
+                            onPlaylist = { model.requestPlaylist(it) },
                             onOpenEpisode = openDetails,
                             onOpenShow = openPodcast,
                             modifier = Modifier.brinkAnimateItem(this),
@@ -590,6 +591,7 @@ private fun BrinkLibraryBookmarkRow(
     onDelete: () -> Unit,
     onMove: () -> Unit,
     onShare: () -> Unit,
+    onPlaylist: (String) -> Unit,
     onOpenEpisode: (() -> Unit)?,
     onOpenShow: (() -> Unit)?,
 ) {
@@ -683,6 +685,9 @@ private fun BrinkLibraryBookmarkRow(
             BrinkMoreItem(text = { Text(detailsLabel) }, onClick = { menu = false; onOpen() })
             if (onOpenEpisode != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
                 onClick = { menu = false; onOpenEpisode() })
+            if (episode != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) },
+                enabled = writable, leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) },
+                onClick = { menu = false; onPlaylist(episode.id) })
             if (onOpenShow != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
                 onClick = { menu = false; onOpenShow() })
             if (shareAvailable) BrinkMoreItem(text = { Text(shareLabel) }, onClick = { menu = false; onShare() })

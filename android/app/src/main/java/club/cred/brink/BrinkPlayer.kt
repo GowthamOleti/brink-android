@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Notes
 
@@ -180,7 +181,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         BrinkShelfItem.Download -> downloadable && !keptForPlayback
         BrinkShelfItem.Share -> shareAvailable
         BrinkShelfItem.MarkPlayed -> state.current?.id == episode.id && state.connected
-        BrinkShelfItem.Playlist -> episode.showId != "local-files" && state.loaded && !state.restoring
+        BrinkShelfItem.Playlist -> state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking
         BrinkShelfItem.Website -> episode.link.startsWith("https://") || episode.link.startsWith("http://")
         else -> true
     }
@@ -275,14 +276,6 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 dismiss(); openBookmarkDraft()
             }
         } }
-        if (castAvailable) item {
-            Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200),
-                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.brink_ui_cast_60745a), style = MaterialTheme.typography.titleMedium)
-                BrinkCastButton(Modifier.size(48.dp), CircleShape,
-                    BrinkPlayerButtonPalette(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface))
-            }
-        }
         item { BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883)) {
             if (youTubeEmbed == null && state.current?.id == episode.id && state.canSwitchVideoToAudio) {
                 BrinkSettingsSwitch(
@@ -293,6 +286,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     leading = { Icon(BrinkSymbols.Headphones, contentDescription = null) },
                 ) { enabled -> model.setPlayerVideoAsAudio(episode.id, enabled) }
             }
+            if (castAvailable) BrinkCastAction()
             BrinkSettingsAction("Devices", "", BrinkSymbols.Headphones) {
                 dismiss(); devicesOpen = true
             }
@@ -358,8 +352,12 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val extension = rememberArtworkExtension(!stackedAudio || transcriptVisible,
             brinkEpisodeArtwork(displayedArtwork, BrinkArtworkSurface.Player))
         val chapterInControls = stackedAudio && hasChapters
-        val transportOffset = if (compact || readingTranscript) BrinkSpacing.space0 else BrinkSpacing.space100
-        val spacing = brinkPlayerVerticalSpacing(compact, showVideo)
+        var singleLine by remember(episode.title) { mutableStateOf(false) }
+        // Borrow part of the unused second line while keeping the transport anchored.
+        val timelineLift = if (singleLine && stackedAudio && !compact && !hasChapters &&
+            !transcriptVisible && !inlineNotes) 14.dp else 0.dp
+        val transportOffset = if (compact || readingTranscript) BrinkSpacing.space0 else BrinkSpacing.space100 + timelineLift
+        val spacing = brinkPlayerVerticalSpacing(compact, showVideo, stackedAudio)
         val paneArtworkLimit = when (layout) {
             BrinkPlayerLayout.ReadingPane, BrinkPlayerLayout.Book -> {
                 val paneWidth = split?.second?.dp ?: minOf(maxWidth, 1200.dp) / 2
@@ -390,7 +388,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 snapshotFlow { ((seekPosition ?: livePosition.value) / latestDuration).coerceIn(0f, 1f) }
                     .collect { seekState.value = it }
             }
-            Column(Modifier.fillMaxWidth().padding(top = if (readingTranscript) BrinkSpacing.space0 else BrinkSpacing.space100),
+            Column(Modifier.fillMaxWidth().padding(top = if (readingTranscript || (stackedAudio && !chapterInControls)) BrinkSpacing.space0 else BrinkSpacing.space100),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 if (chapterInControls && !inlineNotes && !transcriptVisible) {
                     BrinkChapterNavigation(episode, state, model, controlColors,
@@ -424,7 +422,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         }
                     }
                 }
-                BrinkPlayerControls(state, model, controlColors.secondary, playColor, compact = compact || readingTranscript,
+                BrinkPlayerControls(state, model, playColor, compact = compact || readingTranscript,
                     transportOffset = transportOffset, openEpisodeActions = openEpisodeActions,
                     onEpisodeActionsRequestConsumed = { openEpisodeActions = false }, scrubber = {
                         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = BrinkSpacing.space200)) {
@@ -546,6 +544,15 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             }
                         }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            val liked = episode.id in state.liked
+                            IconToggleButton(modifier = Modifier.size(48.dp), checked = liked, onCheckedChange = {
+                                feedback(if (it) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
+                                runShelf(BrinkShelfItem.Like)
+                            }) {
+                                Icon(shelfIcon(BrinkShelfItem.Like), shelfLabel(BrinkShelfItem.Like), tint = ink)
+                            }
+                        }
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                             IconButton(onClick = { feedback(BrinkHaptic.Press); panel = "Up Next" }) {
                                 Icon(BrinkSymbols.UpNext, shelfLabel(BrinkShelfItem.UpNext), tint = ink)
                             }
@@ -559,13 +566,13 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val artworkDetails: @Composable (Modifier, PaddingValues) -> Unit = { modifier, insets ->
             if (!readingPane && reader != null) BrinkPlayerTranscript(episode, state, model, reader, modifier.padding(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()))
             else BoxWithConstraints(modifier) {
-                val artworkLimit = if (stacked) brinkStackedArtworkHeight(maxWidth.value, maxHeight.value - spacing.artworkTrimDp,
+                val artworkLimit = if (stacked) brinkStackedArtworkHeight(maxWidth.value, maxHeight.value + timelineLift.value - spacing.artworkTrimDp,
                     LocalDensity.current.fontScale, titleInArtwork = !chapterInControls).dp
                 // Side-by-side panes: leave room for the show label and a two-line title under the artwork.
                 else if (readingPane) minOf(paneArtworkLimit, maxHeight - (96f * LocalDensity.current.fontScale + 56f).dp).coerceAtLeast(100.dp)
                 else paneArtworkLimit
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = insets.calculateTopPadding() + BrinkPlayerButtonLayout.extraArtworkTopSpacing(compact, showVideo).dp,
-                bottom = insets.calculateBottomPadding() + BrinkSpacing.space200),
+                bottom = insets.calculateBottomPadding() + (if (stackedAudio && !chapterInControls) BrinkSpacing.space50 else BrinkSpacing.space200)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 // A YouTube video sits in the middle of the space above the controls rather than at its top.
                 verticalArrangement = Arrangement.spacedBy(if (hasChapters) BrinkSpacing.space50 else spacing.titleGapDp.dp,
@@ -573,41 +580,38 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                 item(key = "artwork") {
                     if (youTubeEmbed != null) youTubeEmbed(if (compact) Modifier.widthIn(max = 320.dp) else Modifier)
                     else if (showVideo) BrinkVideoSurface(state, model, compact = compact)
-                    else PlayerArtwork(model, displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player), edgeToEdge = stacked, extension = extension, playing = state.playing) { onShow(episode.showId) }
+                    else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        PlayerArtwork(model, displayedArtwork, artworkLimit, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player),
+                            edgeToEdge = stacked, extension = extension, playing = state.playing) { onShow(episode.showId) }
+                        if (stacked) BrinkArtworkBottomExtension(extension)
+                    }
                 }
                 if (!chapterInControls) item(key = "title") {
                     Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200), horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+                        verticalArrangement = Arrangement.spacedBy(if (stackedAudio) BrinkSpacing.space0 else BrinkSpacing.space50)) {
                         if (hasChapters) BrinkChapterNavigation(episode, state, model, controlColors)
                         else {
-                            val liked = episode.id in state.liked
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                // Mirror the Like target so both labels sit on the player's centerline.
-                                val likeSize = 48.dp
-                                Spacer(Modifier.width(likeSize))
-                                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    BrinkChangingText(episode.title,
-                                        style = MaterialTheme.typography.titleLargeEmphasized.copy(textAlign = TextAlign.Center),
-                                        alignment = Alignment.Center,
-                                        modifier = Modifier.clickable(role = Role.Button,
-                                            onClickLabel = stringResource(R.string.brink_ui_show_notes_448a56)) { openNotes() },
-                                        maxLines = if (stacked && !compact) 3 else 2)
-                                    if (episode.showTitle.isNotBlank() && !episode.showTitle.equals(episode.title, ignoreCase = true)) {
-                                        Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onShow(episode.showId) },
-                                            contentAlignment = Alignment.Center) {
-                                            Text(episode.showTitle, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        }
-                                    }
-                                }
-                                IconToggleButton(modifier = Modifier.size(likeSize), checked = liked, onCheckedChange = {
-                                    feedback(if (it) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
-                                    runShelf(BrinkShelfItem.Like)
-                                }) {
-                                    Icon(shelfIcon(BrinkShelfItem.Like), shelfLabel(BrinkShelfItem.Like),
-                                        tint = BrinkArtworkTones.ink(progressBackground))
+                            if (episode.showTitle.isNotBlank() && !episode.showTitle.equals(episode.title, ignoreCase = true)) {
+                                Row(
+                                    Modifier.heightIn(min = 32.dp).clickable(role = Role.Button,
+                                        onClickLabel = stringResource(R.string.brink_ui_open_416b51, episode.showTitle)) { onShow(episode.showId) },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
+                                ) {
+                                    Text(episode.showTitle, modifier = Modifier.weight(1f, fill = false),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(18.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
+                            BrinkChangingText(episode.title,
+                                style = MaterialTheme.typography.titleLargeEmphasized.copy(textAlign = TextAlign.Center),
+                                alignment = Alignment.Center,
+                                modifier = Modifier.clickable(role = Role.Button,
+                                    onClickLabel = stringResource(R.string.brink_ui_show_notes_448a56)) { openNotes() },
+                                maxLines = 2, onLines = { singleLine = it == 1 })
                         }
                     }
                 }
@@ -642,7 +646,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         val artworkChrome = if (!stacked || transcriptVisible) playerBackground else coverTop ?: playerBackground
         val horizontalInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
         val controlsScroll = rememberScrollState()
-        val controlsBottomClearance = if (compact || readingTranscript) BrinkSpacing.space100 else BrinkSpacing.space200
+        val controlsBottomClearance = if (compact || readingTranscript) BrinkSpacing.space100 else BrinkSpacing.space400
         Scaffold(
             modifier = Modifier.playerCollapse(onClose),
             containerColor = playerBackground, contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -663,12 +667,21 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         BoxWithConstraints(Modifier.matchParentSize().windowInsetsPadding(horizontalInsets)
                             .graphicsLayer { alpha = (1f - notesProgress).coerceIn(0f, 1f) }, contentAlignment = Alignment.TopCenter) {
                             val barHeight = maxHeight
-                            Box(Modifier.brinkReadableWidth(640.dp)) { BrinkStretchedTop(barHeight, extension) }
+                            Box(Modifier.brinkReadableWidth(640.dp)) {
+                                BrinkStretchedTop(barHeight, extension)
+                                Spacer(Modifier.matchParentSize().background(Brush.verticalGradient(
+                                    0f to artworkChrome.copy(alpha = .84f),
+                                    .50f to artworkChrome.copy(alpha = .52f),
+                                    .90f to artworkChrome.copy(alpha = 0f),
+                                )))
+                            }
                         }
                     }
                     Box(Modifier.fillMaxWidth().padding(bookInset).consumeWindowInsets(bookInset)
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                        .padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50), contentAlignment = Alignment.Center) {
+                        .padding(horizontal = BrinkSpacing.space200,
+                            vertical = if (stackedAudio && !transcriptVisible && !inlineNotes) BrinkSpacing.space0 else BrinkSpacing.space50),
+                        contentAlignment = Alignment.Center) {
                         if (transcriptVisible) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
@@ -861,10 +874,20 @@ private fun PlayerArtwork(model: BrinkViewModel, episode: Episode, maximum: andr
         if (edgeToEdge) {
             val page = MaterialTheme.colorScheme.background
             val image = extension?.image
-            if (image != null) BrinkArtworkStrip(image, maximum * .10f, extension.aspect, fadeIntoCover = true)
+            if (image != null) {
+                BrinkArtworkStrip(image, maximum * .115f, extension.aspect, fadeIntoCover = true)
+            }
             val top = if (image == null) LocalBrinkCoverTop.current ?: page else Color.Transparent
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                0f to top, .12f to top.copy(alpha = 0f), .89f to page.copy(alpha = 0f), 1f to page,
+            val bottom = if (image != null) BrinkPlayerEdgeOpacity else 1f
+            Spacer(Modifier.matchParentSize().background(Brush.verticalGradient(
+                0f to top,
+                .025f to top.copy(alpha = top.alpha * .42f),
+                .06f to top.copy(alpha = 0f),
+                .78f to page.copy(alpha = 0f),
+                .84f to page.copy(alpha = .06f),
+                .91f to page.copy(alpha = bottom * .38f),
+                .97f to page.copy(alpha = bottom * .8f),
+                1f to page.copy(alpha = bottom),
             )))
         }
         if (model.holdSpeed.heldEpisode == id) {

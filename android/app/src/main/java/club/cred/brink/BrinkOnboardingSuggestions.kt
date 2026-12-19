@@ -172,9 +172,10 @@ internal fun OnboardingSuggestions(
     val chart = selectedTopics.firstOrNull { it.name == seeAll }
     val suggestionsScroll = rememberLazyListState()
     Box(Modifier.fillMaxSize()) {
+        val simpleNavigation = rememberBrinkDeviceProfile().simpleNavigation
         val pageMotion = brinkPageMotion()
         AnimatedContent(chart, Modifier.fillMaxSize(), label = "See all", transitionSpec = {
-            brinkPageSlide(pageMotion, if (targetState != null) slide else -slide)
+            if (simpleNavigation) brinkSimplePage(if (targetState != null) slide else -slide) else brinkPageSlide(pageMotion, if (targetState != null) slide else -slide)
         }) { topic ->
             if (topic != null) {
                 OnboardingTopicChart(model, language, choices.indexOf(topic), topic, shelves[topic.name].orEmpty(), followed, selected, enabled,

@@ -12,6 +12,27 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 
 @Composable
+private fun playlistAction(id: String, state: BrinkState, model: BrinkViewModel): BrinkIconAction {
+    val member = state.playlists.any { id in it.episodeIds }
+    val feedback = LocalBrinkFeedback.current
+    return BrinkIconAction(if (member) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd,
+        stringResource(if (member) R.string.brink_p12_manage_playlists else R.string.brink_ui_add_to_playlist_5d0200),
+        state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking) {
+        feedback(BrinkHaptic.Press)
+        model.requestPlaylist(id)
+    }
+}
+
+@Composable
+internal fun brinkPlaylistMenuEntry(id: String, state: BrinkState, model: BrinkViewModel, close: () -> Unit): BrinkMenuEntry {
+    val action = playlistAction(id, state, model)
+    return BrinkMenuEntry(action.label, action.enabled, icon = action.icon) {
+        close()
+        action.onClick()
+    }
+}
+
+@Composable
 internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model: BrinkViewModel,
     shortcuts: List<BrinkIconAction>, detailControls: List<BrinkIconAction>) {
     val archived = episode.id in state.archived
@@ -25,7 +46,6 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     val current = state.current?.id == episode.id
     val liked = episode.id in state.liked
     val played = episode.id in state.completed
-    val inPlaylist = state.playlists.any { episode.id in it.episodeIds }
     val queueIndex = state.queue.indexOf(episode.id)
     // iPhone's More order: Share, Watch video, Like, Archive, Playlists, the Up Next set, Mark played.
     // The playing episode can't be archived: confirming used to end in "0 episodes updated; 1 skipped".
@@ -47,10 +67,7 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
             feedback(BrinkHaptic.Confirm)
             if (archived) model.setArchived(listOf(episode.id), false) else model.archiveFromInbox(listOf(episode.id))
         })
-        add(BrinkIconAction(if (inPlaylist) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd,
-            if (inPlaylist) stringResource(R.string.brink_p12_manage_playlists) else "Add to playlist", writable) {
-            feedback(BrinkHaptic.Press); model.requestPlaylist(episode.id)
-        })
+        add(playlistAction(episode.id, state, model))
         // A queued episode moves within Up Next or leaves it; the playing one cannot be queued behind itself.
         if (queueIndex >= 0) {
             if (queueIndex > 0) add(BrinkIconAction(BrinkSymbols.VerticalAlignTop, "Move to top", writable) {
@@ -91,6 +108,7 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         if (uri != null) model.setFileArtwork(episode.id, uri)
     }
     val actions = listOf(
+        playlistAction(episode.id, state, model),
         BrinkIconAction(BrinkSymbols.Edit, "Rename file", writable) { feedback(BrinkHaptic.Press); title = episode.title; renaming = true },
         BrinkIconAction(BrinkSymbols.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
         BrinkIconAction(BrinkSymbols.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },

@@ -275,10 +275,11 @@ internal fun OnboardingScreen(
                         // The error row below takes the bottom inset while it shows.
                         val pageInsets = if (errorText == null) Modifier
                             else Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                        val simpleNavigation = rememberBrinkDeviceProfile().simpleNavigation
                         val pageMotion = brinkPageMotion()
                         AnimatedContent(displayPage, Modifier.weight(1f).fillMaxWidth().then(pageInsets), label = "Onboarding page", transitionSpec = {
                             val direction = (if (targetState > initialState) 1 else -1) * (if (rtl) -1 else 1)
-                            brinkPageSlide(pageMotion, direction * offset)
+                            if (simpleNavigation) brinkSimplePage(direction) else brinkPageSlide(pageMotion, direction * offset)
                         }) { shown ->
                             // Each page keeps to the safe area below the floating back button, except the two pickers, which
                             // scroll edge to edge under the system bars and the back button and pad themselves.

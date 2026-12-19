@@ -62,7 +62,7 @@ private data class EpisodeDestinationRead(val id: String, val epoch: Long, val r
 @Composable
 internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: BrinkViewModel,
     onClose: () -> Unit, onShow: (String) -> Unit, onLibrary: () -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit,
-    handoffPosition: Long? = null, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
+    handoffPosition: Long? = null, poster: androidx.compose.ui.geometry.Rect? = null, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
     val context = LocalContext.current.applicationContext
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
@@ -111,7 +111,7 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
     val statusColor = artworkTheme?.top.takeUnless { scrolled }
     CompositionLocalProvider(LocalBrinkCoverTop provides artworkTheme?.top) {
         MaterialTheme(colorScheme = colors) {
-            BrinkFullScreen(onDismiss = onClose, statusBarColor = statusColor, showTopFade = false,
+            BrinkFullScreen(onDismiss = onClose, zoomFrom = poster?.let { bounds -> { bounds } }, statusBarColor = statusColor, showTopFade = false,
                 detailPane = true, paneTitle = episode?.title ?: pending?.row?.title) { dismiss ->
                 val latestDismiss by rememberUpdatedState(dismiss)
                 val canSwipeDown = episode != null || pending != null

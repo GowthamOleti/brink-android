@@ -18,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -184,18 +185,28 @@ internal fun LibraryScreen(
         val emptyHeight = maxHeight * .64f
         val folderColumns = if (fontScale >= 1.5f) 1 else ((available + 16.dp) / 150.dp).toInt().coerceIn(1, 5)
         val showAdd = openFolder == null && !state.restoring && state.loaded && !state.loadFailed
+        // The empty illustration must stay above the floating bar and system navigation
+        // as it scrolls into view. Move the chrome inset from content padding to the viewport.
+        val emptyFolders = openFolder == null && followed.isEmpty() && presentation == BrinkLibraryPresentation.Folders
+        val bottomChrome = LocalBrinkPageBottomInset.current
+        val viewportClearance = if (emptyFolders) bottomChrome else 0.dp
+        val listChrome = bottomChrome - viewportClearance
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
-            modifier = Modifier.fillMaxSize().brinkVelocityRate().imePadding().libraryPinch(
-                scroll, anchorMoves, layout, available.value, enabled = columns > 1 && state.loaded && !state.restoring && !state.loadFailed,
-            ) { next ->
-                if (openFolder != null) folderLayout = next
-                else model.updateLibrarySettings { it.copy(layout = next) }
-                feedback(BrinkHaptic.Selection)
-            },
+            modifier = Modifier.fillMaxSize().brinkVelocityRate().imePadding()
+                .then(if (emptyFolders) Modifier.padding(bottom = viewportClearance).clipToBounds() else Modifier)
+                .libraryPinch(
+                    scroll, anchorMoves, layout, available.value,
+                    enabled = columns > 1 && state.loaded && !state.restoring && !state.loadFailed,
+                ) { next ->
+                    if (openFolder != null) folderLayout = next
+                    else model.updateLibrarySettings { it.copy(layout = next) }
+                    feedback(BrinkHaptic.Selection)
+                },
             state = scroll,
             contentPadding = brinkPageContentPadding(horizontal = gutter,
-                additionalBottom = if (showAdd) BrinkCreateButtonClearance else BrinkSpacing.space0),
+                additionalBottom = if (showAdd) BrinkCreateButtonClearance else BrinkSpacing.space0,
+                bottomInset = listChrome),
             horizontalArrangement = Arrangement.spacedBy(tileGap),
             verticalArrangement = Arrangement.spacedBy(tileGap),
         ) {
@@ -265,9 +276,12 @@ internal fun LibraryScreen(
                 }
                 when {
                     followed.isEmpty() -> fullLineItem("no-follows") {
-                        EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows), icon = BrinkSymbols.LibraryMusic,
-                            modifier = Modifier.heightIn(min = emptyHeight), centerInList = true) {
-                            BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), BrinkSymbols.Search, discover)
+                        val height = if (emptyFolders) Modifier else Modifier.heightIn(min = emptyHeight)
+                        CompositionLocalProvider(LocalBrinkPageBottomInset provides listChrome) {
+                            EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows),
+                                icon = BrinkSymbols.LibraryMusic, modifier = height, centerInList = true) {
+                                BrinkEmptyAction(stringResource(R.string.brink_ui_find_podcasts_6701cc), BrinkSymbols.Search, discover)
+                            }
                         }
                     }
                     !searching && matchingShows.isEmpty() && hidden.isNotEmpty() -> fullLineItem("caught-up") {

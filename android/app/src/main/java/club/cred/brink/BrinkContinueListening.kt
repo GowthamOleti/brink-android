@@ -219,7 +219,7 @@ private fun BrinkContinueEpisodeMenu(expanded: Boolean, close: () -> Unit, episo
         buildList {
             add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistPlay) { close(); model.enqueue(episode, true) })
             add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), enabled = editable && state.connected, icon = BrinkSymbols.PlaylistAdd) { close(); model.enqueue(episode) })
-            add(BrinkMenuEntry(stringResource(R.string.brink_ui_add_to_playlist_5d0200), enabled = editable, icon = BrinkSymbols.PlaylistAdd) { close(); model.requestPlaylist(episode.id) })
+            add(brinkPlaylistMenuEntry(episode.id, state, model, close))
             // iPhone Continue Listening cards also offer Like, Download and Share.
             val liked = episode.id in state.liked
             add(BrinkMenuEntry(stringResource(if (liked) R.string.brink_ui_unlike_e4fc40 else R.string.brink_ui_like_c7e02c), enabled = editable, icon = if (liked) BrinkSymbols.Favorite else BrinkSymbols.FavoriteBorder) { close(); model.like(episode.id) })

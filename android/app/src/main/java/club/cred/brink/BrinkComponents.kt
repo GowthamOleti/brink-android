@@ -344,7 +344,9 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     val selected = selectionMode && episode.id in selection!!.ids
     val selectionEnabled = ui.editable
     val draggable = model != null && !selectionMode && selectionEnabled && !ui.archived && canDragToQueue(episode)
-    val rowModifier = modifier.padding(horizontal = horizontalPadding, vertical = BrinkSpacing.space50)
+    val origin = rememberEpisodeOrigin()
+    val activate: () -> Unit = titleTap ?: openDetails?.let { details -> { origin.open(details) } } ?: onPlay
+    val rowModifier = modifier.padding(horizontal = horizontalPadding, vertical = BrinkSpacing.space50).then(origin.modifier)
         .then(if (!draggable) Modifier else Modifier.dragToQueue(episode, selection?.let { owner -> { owner.start(episode.id) } }))
     val feedback = LocalBrinkFeedback.current
     fun selectEpisode() { if (selectionEnabled) { feedback(BrinkHaptic.Selection); selection?.toggle(episode.id) } }
@@ -524,7 +526,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                 else R.string.brink_ui_add_to_playlist_5d0200), selectionEnabled, icon = if (inPlaylist) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd) {
                 haptic(false); menu = false; onPlaylist() })
             if (openDetails != null && !selectionMode) add(BrinkMenuEntry(stringResource(R.string.brink_ui_episode_info_fe6624), icon = BrinkSymbols.Info) {
-                haptic(false); menu = false; openDetails() })
+                haptic(false); menu = false; origin.open(openDetails) })
             if (model != null && (episode.link.startsWith("https://") || episode.audio.startsWith("https://")))
                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_share_episode_5a0321), icon = BrinkSymbols.Share) { haptic(false); menu = false; model.shareEpisode(episode, null) })
             if (!showPage) add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), icon = BrinkSymbols.Podcasts) { haptic(false); menu = false; onShow() })
@@ -582,7 +584,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             role = if (selectionMode) Role.Checkbox else Role.Button
             if (selectionMode) toggleableState = ToggleableState(selected)
             if (!rowEnabled) disabled()
-            onClick { if (!rowEnabled) false else { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() }; true } }
+            onClick { if (!rowEnabled) false else { if (selectionMode) selectEpisode() else { haptic(false); activate() }; true } }
             selection?.takeIf { selectionEnabled && !selectionMode }?.let { owner ->
                 onLongClick(selectLabel) { feedback(BrinkHaptic.Selection); owner.start(episode.id); true }
             }
@@ -620,7 +622,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                             if (selectionMode && episode.id in owner.order) rangeMenu = true else owner.start(episode.id)
                         }
                     } },
-                    onClick = { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() } },
+                    onClick = { if (selectionMode) selectEpisode() else { haptic(false); activate() } },
                     artwork = {
                         val decodeSize = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.roundToPx().coerceIn(1, 224) }
                         // Show-page rows follow the show's cover, which swaps once the feed loads: keep the old one up meanwhile.
@@ -660,7 +662,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray,
             shape = MaterialTheme.shapes.extraLarge) {
             BrinkFeedEpisodeCard(episode.title, episode.showTitle, episode.artwork, artworkUrl,
-                onOpen = { if (selectionMode) selectEpisode() else { haptic(false); (titleTap ?: openDetails ?: onPlay)() } },
+                onOpen = { if (selectionMode) selectEpisode() else { haptic(false); activate() } },
                 onShow = onShow.takeUnless { selectionMode || showPage },
                 description = episode.description, publishedAt = episode.publishedAt, fallbackDate = episode.date,
                 compact = ui.compact, metadata = status,

@@ -64,12 +64,40 @@ internal fun BrinkArtworkStrip(image: ImageBitmap, height: Dp, aspect: Float = 1
             onDrawWithContent { drawContent(); drawRect(mask, blendMode = BlendMode.DstIn) }
         }
     Spacer(Modifier.fillMaxWidth().height(height).then(effect).blur(20.dp).drawWithCache {
-        // Both sides of the seam must blur the same row. Sampling deeper into the
-        // cover here would change the blur colour abruptly at the join.
+        // Sample the same row on both sides of the join.
         val source = IntSize(crop.width, 1)
         val target = IntSize(size.width.toInt(), size.height.toInt())
         onDrawBehind {
             drawImage(image, srcOffset = offset, srcSize = source, dstSize = target, filterQuality = FilterQuality.None)
+        }
+    })
+}
+
+internal fun brinkArtworkBottomRow(imageHeight: Int, cropHeight: Int): Int =
+    (imageHeight - cropHeight) / 2 + cropHeight - 1
+
+// The overlay and the continuation meet at the same opacity.
+internal const val BrinkPlayerEdgeOpacity = .8f
+
+/** A continuation of the cover's last row that occupies its own space below the artwork. */
+@Composable
+internal fun BrinkArtworkBottomExtension(extension: ArtworkExtension?) {
+    val height = BrinkSpacing.space200
+    val image = extension?.image
+    if (image == null) {
+        Spacer(Modifier.height(height))
+        return
+    }
+    val crop = brinkTopCrop(image.width, image.height, extension.aspect)
+    val edge = IntOffset((image.width - crop.width) / 2, brinkArtworkBottomRow(image.height, crop.height))
+    val page = MaterialTheme.colorScheme.background
+    Spacer(Modifier.fillMaxWidth().height(height).blur(radiusX = BrinkSpacing.space100, radiusY = 1.dp).drawWithCache {
+        val source = IntSize(crop.width, 1)
+        val target = IntSize(size.width.toInt(), size.height.toInt())
+        val shade = Brush.verticalGradient(listOf(page.copy(alpha = BrinkPlayerEdgeOpacity), page))
+        onDrawBehind {
+            drawImage(image, srcOffset = edge, srcSize = source, dstSize = target, filterQuality = FilterQuality.None)
+            drawRect(shade)
         }
     })
 }

@@ -176,9 +176,10 @@ internal fun BrinkEpisodePoster(
     val feedback = LocalBrinkFeedback.current
     val shape = MaterialTheme.shapes.extraLarge
     val height = brinkPosterHeight(side, geometry.overlap.dp)
-    Box(modifier.width(side).height(height)
+    val origin = rememberEpisodeOrigin()
+    Box(modifier.width(side).height(height).then(origin.modifier)
         .clip(shape).background(surface)
-        .combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = { feedback(BrinkHaptic.Selection); open() })) {
+        .combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = { feedback(BrinkHaptic.Selection); origin.open(open) })) {
         Cover(artwork, size = side, artworkUrl = artworkUrl, fallbackArtworkUrl = fallbackUrl, cornerRadius = 0.dp,
             blendInto = surface, showPlaceholder = true, sampleColorsFromImage = true, onSampledCover = extension?.onCover)
         extension?.image?.let { image ->

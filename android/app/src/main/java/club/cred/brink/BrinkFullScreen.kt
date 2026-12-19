@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
@@ -69,7 +68,9 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
     content: @Composable (dismiss: () -> Unit) -> Unit) {
     val visibility = remember { MutableTransitionState(pull?.active == true).apply { targetState = true } }
     var closing by remember { mutableStateOf(false) }
-    val decorative = rememberBrinkDeviceProfile().decorativeEffects
+    val profile = rememberBrinkDeviceProfile()
+    val decorative = profile.decorativeEffects
+    val simple = profile.simpleNavigation
     val openingBounds = remember { pull?.takeIf { it.active }?.start ?: zoomFrom?.takeIf { decorative }?.invoke() }
     var zoomBounds by remember { mutableStateOf(openingBounds) }
     val backPreview = remember { Animatable(0f) }
@@ -118,7 +119,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         val background = MaterialTheme.colorScheme.background
         val fold = brinkWindowFold()
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        val pane = if (detailPane && !spanFold && zoomFrom == null)
+        val pane = if (detailPane && !spanFold)
             BrinkAdaptivePolicy.detailPane(maxWidth.value, maxHeight.value, fold, rtl) else null
         if (pane != null) AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = EnterTransition.None, exit = ExitTransition.None) {
@@ -150,14 +151,16 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
             }
         } else AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = when {
+                simple -> slideInHorizontally(androidx.compose.animation.core.tween(220)) { it * forwardSign }
                 openingBounds != null -> EnterTransition.None
                 zoomFrom != null -> slideInVertically(enterSlide) { playerLiftPx } + fadeIn(enterFade)
-                else -> slideInHorizontally(enterSlide) { pageOffset } + fadeIn(enterFade)
+                else -> fadeIn(enterFade) + if (decorative) scaleIn(motion.fastSpatialSpec(), .965f) else EnterTransition.None
             },
             exit = when {
+                simple -> slideOutHorizontally(androidx.compose.animation.core.tween(190)) { it * forwardSign }
                 openingBounds != null -> ExitTransition.None
                 zoomFrom != null -> slideOutVertically(exitSlide) { playerLiftPx } + fadeOut(exitFade)
-                else -> slideOutHorizontally(exitSlide) { pageOffset } + fadeOut(exitFade)
+                else -> fadeOut(exitFade) + if (decorative) scaleOut(motion.fastSpatialSpec(), .98f) else ExitTransition.None
             }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
                 Surface(modifier, color = background) {
@@ -189,13 +192,12 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                     val layer = when {
                         pull?.active == true -> {
                             // The full player owns the pointer stream throughout a downward drag.
-                            val input = if (pull.collapsing) Modifier else Modifier.blockChromeInput()
-                            input.graphicsLayer { alpha = brinkPullEase(pull.fraction, .28f, .74f).coerceAtLeast(.01f) }
+                            if (pull.collapsing) Modifier else Modifier.blockChromeInput()
                         }
                         openingBounds == null -> Modifier
                         else -> Modifier.brinkPlayerZoom({ zoomBounds }, { origin }, {
                             progress * (1f - .32f * backPreview.value)
-                        })
+                        }, poster = detailPane)
                     }
                     page(Modifier.fillMaxSize().then(layer))
                 }

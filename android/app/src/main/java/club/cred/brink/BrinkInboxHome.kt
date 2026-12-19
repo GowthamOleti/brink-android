@@ -926,6 +926,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                             else -> BrinkSymbols.Close
                         }) { menu = false; if (canDownload) model.download(episode) else model.removeDownload(episode.id) })
                     }
+                    add(brinkPlaylistMenuEntry(episode.id, state, model) { menu = false })
                     add(BrinkMenuEntry(openShowLabel, icon = BrinkSymbols.Podcasts) { menu = false; openShow() })
                 }
             }
@@ -960,7 +961,8 @@ private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkVi
         else listOfNotNull(archiveAction, markAction)
     // Settings › General › Tap an episode title, when "Also use in Inbox, Search and shows" is on.
     val titleTap = rememberBrinkEpisodeTap(episode, BrinkEpisodeTapSurface.Other, state.downloads[episode.id]?.status, model, play)
-    Box(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) {
+    val origin = rememberEpisodeOrigin()
+    Box(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50).then(origin.modifier)) {
     BrinkEpisodeSwipe(enabled = !selecting && !state.bulkWorking && !state.restoring && state.connected,
         episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(),
         leading = queueActions, trailing = tidyActions, shape = MaterialTheme.shapes.extraLarge) {
@@ -971,7 +973,7 @@ private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkVi
                 if (possibleRerun(episode, BrinkEpisodeRowUi.from(episode, state, true), model)) stringResource(R.string.brink_possible_rerun) else null,
             ).joinToString(" · ").ifEmpty { null },
             queueDragEnabled = !selecting,
-            onOpen = { haptic(false); if (selecting) selection.toggle(episode.id) else (titleTap ?: open)() },
+            onOpen = { haptic(false); if (selecting) selection.toggle(episode.id) else if (titleTap != null) titleTap() else origin.open(open) },
             onShow = show.takeUnless { selecting }, onContextMenu = if (selecting) null else ({ menu = true }),
             trailing = {
                 if (selecting) Checkbox(episode.id in selection.ids, onCheckedChange = null)
@@ -1004,11 +1006,7 @@ private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkVi
                     if (!current) add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), icon = BrinkSymbols.PlaylistPlay) {
                         haptic(false); menu = false; model.enqueue(episode, true)
                     })
-                    val inPlaylist = state.playlists.any { episode.id in it.episodeIds }
-                    add(BrinkMenuEntry(stringResource(if (inPlaylist) R.string.brink_p12_manage_playlists else R.string.brink_ui_add_to_playlist_5d0200),
-                        icon = if (inPlaylist) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd) {
-                        haptic(false); menu = false; model.requestPlaylist(episode.id)
-                    })
+                    add(brinkPlaylistMenuEntry(episode.id, state, model) { menu = false })
                     val completed = episode.id in state.completed
                     add(BrinkMenuEntry(stringResource(if (completed) R.string.brink_ui_mark_unplayed_03a2dc else R.string.brink_ui_mark_played_ec3643),
                         icon = if (completed) BrinkSymbols.RemoveDone else BrinkSymbols.DoneAll) {

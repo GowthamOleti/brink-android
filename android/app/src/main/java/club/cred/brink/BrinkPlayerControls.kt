@@ -3,12 +3,10 @@ package club.cred.brink
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.Animatable
+import androidx.graphics.shapes.Morph
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -124,25 +122,29 @@ internal fun brinkPlayerControlColors(surface: Color, accent: Color): BrinkPlaye
     return BrinkPlayerControlColors(secondary, progress, track)
 }
 
-internal data class BrinkTransportSizing(val sizeDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
-    fun diameter(availableWidth: Dp, gap: Dp): Dp =
-        ((availableWidth - gap * 2) / 3).coerceIn(48.dp, sizeDp.dp)
+internal data class BrinkTransportSizing(val playSizeDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
+    fun playDiameter(availableWidth: Dp, gap: Dp): Dp =
+        (availableWidth - gap * 2 - 48.dp * 2).coerceIn(48.dp, playSizeDp.dp)
+
+    fun skipDiameter(availableWidth: Dp, gap: Dp): Dp =
+        ((availableWidth - gap * 2 - playDiameter(availableWidth, gap)) / 2).coerceIn(48.dp, (skipGlyphDp + 12).dp)
 }
 
 internal fun brinkTransportSizing(compact: Boolean) = when {
-    compact -> BrinkTransportSizing(56, 28, 32)
-    else -> BrinkTransportSizing(72, 32, 36)
+    compact -> BrinkTransportSizing(76, 44, 42)
+    else -> BrinkTransportSizing(120, 60, 60)
 }
 
 internal data class BrinkPlayerVerticalSpacing(val artworkTrimDp: Int, val titleGapDp: Int)
 
-internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean): BrinkPlayerVerticalSpacing =
-    BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8, titleGapDp = 8)
+internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean, stacked: Boolean = !compact): BrinkPlayerVerticalSpacing =
+    BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8,
+        titleGapDp = if (stacked && !video) 2 else 8)
 
 internal fun brinkStackedArtworkHeight(widthDp: Float, bodyHeightDp: Float, fontScale: Float, titleInArtwork: Boolean): Float {
-    // Leave room for three title lines, the show link and the list's trailing inset.
-    val clearance = if (titleInArtwork) 84f * fontScale.coerceAtLeast(1f) + 48f + BrinkSpacing.space200.value
-        else BrinkSpacing.space200.value
+    // Reserve the cover extension and trailing inset, accounting for the shorter show row below.
+    val clearance = BrinkSpacing.space200.value * 2 +
+        if (titleInArtwork) 56f * fontScale.coerceAtLeast(1f) + 24f else 0f
     val artworkSpace = (bodyHeightDp - clearance).coerceAtLeast(72f)
     return minOf(widthDp, 500f, artworkSpace)
 }
@@ -194,7 +196,41 @@ internal fun BrinkSkipGlyph(seconds: Int, forward: Boolean, size: Dp, spins: Int
 }
 
 @Composable
-internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones: BrinkPlayerButtonPalette, playColor: Color, compact: Boolean = false,
+internal fun BrinkTransportButton(
+    playing: Boolean, buffering: Boolean, enabled: Boolean, modifier: Modifier,
+    colors: IconButtonColors, onClick: () -> Unit,
+    source: androidx.compose.foundation.interaction.MutableInteractionSource? = null,
+    content: @Composable () -> Unit,
+) {
+    val animate = rememberBrinkDeviceProfile().decorativeEffects
+    val rotating = playing && !buffering && enabled && animate
+    val turn = remember { Animatable(0f) }
+    LaunchedEffect(rotating, animate) {
+        if (!animate) turn.snapTo(0f)
+        else if (rotating) {
+            val start = turn.value
+            turn.animateTo(start + 360f, infiniteRepeatable(tween(16000, easing = LinearEasing)))
+        } else {
+            // The nine lobes repeat every 40 degrees. Settle by at most half a lobe.
+            turn.snapTo(turn.value - kotlin.math.round(turn.value / 40f) * 40f)
+            turn.animateTo(0f, tween(260))
+        }
+    }
+    val shape = if (animate) {
+        val morph = remember { Morph(MaterialShapes.Square, MaterialShapes.Cookie9Sided) }
+        val progress by animateFloatAsState(if (playing) 1f else 0f,
+            MaterialTheme.motionScheme.fastSpatialSpec(), label = "Transport outline")
+        remember(morph, progress) { BrinkMorphShape(morph, progress) }
+    } else (if (playing) MaterialShapes.Cookie9Sided else MaterialShapes.Square).toShape()
+    FilledIconButton(onClick = onClick, enabled = enabled, interactionSource = source,
+        modifier = modifier.graphicsLayer { rotationZ = turn.value }, shape = shape, colors = colors) {
+        // Counter-rotate the glyph so only the silhouette moves.
+        Box(Modifier.graphicsLayer { rotationZ = -turn.value }) { content() }
+    }
+}
+
+@Composable
+internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, playColor: Color, compact: Boolean = false,
     transportOffset: Dp,
     openEpisodeActions: Boolean, onEpisodeActionsRequestConsumed: () -> Unit,
     scrubber: @Composable () -> Unit,
@@ -206,8 +242,8 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
     var effectsShowTitle by rememberSaveable { mutableStateOf<String?>(null) }
-    val secondaryColors = IconButtonDefaults.filledTonalIconButtonColors(
-        containerColor = tones.fill, contentColor = tones.ink)
+    val skipColors = IconButtonDefaults.iconButtonColors(
+        contentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.background))
     val playFill = playColor
     val playInk = brinkPlayerPlayInk(playFill)
     val sizing = brinkTransportSizing(compact)
@@ -240,40 +276,30 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     BoxWithConstraints(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
         top = (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) + transportOffset), contentAlignment = Alignment.Center) {
         val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
-        val diameter = sizing.diameter(maxWidth, gap)
+        val playDiameter = sizing.playDiameter(maxWidth, gap)
+        val skipDiameter = sizing.skipDiameter(maxWidth, gap)
         Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
             transport.forEach { button ->
                 val label = labelFor(button)
                 val playingButton = button == BrinkPlayerButton.Play
-                val buttonModifier = Modifier.size(diameter).semantics {
+                val buttonModifier = Modifier.size(if (playingButton) playDiameter else skipDiameter).semantics {
                     contentDescription = label
                     if (playingButton && state.buffering) stateDescription = loadingLabel
                 }
                 if (playingButton) {
-                    val rotating = state.playing && !state.buffering && state.connected && animate
-                    val turn = if (rotating) rememberInfiniteTransition(label = "Playback").animateFloat(
-                        initialValue = 0f, targetValue = 360f,
-                        animationSpec = infiniteRepeatable(tween(16000, easing = LinearEasing)),
-                        label = "Playback rotation",
-                    ) else null
-                    val shape = if (state.playing) MaterialShapes.Cookie9Sided.toShape() else RoundedCornerShape(28)
-                    FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
-                        modifier = buttonModifier.graphicsLayer { rotationZ = turn?.value ?: 0f },
-                        shape = shape,
-                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
-                        // Counter-rotate the glyph so only the silhouette moves.
-                        Box(Modifier.graphicsLayer { rotationZ = -(turn?.value ?: 0f) }) {
-                            BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
-                                loadingSize = if (compact) 24.dp else 30.dp)
-                        }
+                    BrinkTransportButton(state.playing, state.buffering, state.connected, buttonModifier,
+                        IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk),
+                        onClick = { perform(button) }) {
+                        BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
+                            loadingSize = if (compact) 24.dp else 30.dp)
                     }
                 } else {
                     val forward = button == BrinkPlayerButton.Forward
                     val seconds = if (forward) state.skipForwardSeconds else state.skipBackSeconds
                     var spins by remember { mutableIntStateOf(0) }
                     val skip: @Composable (Modifier) -> Unit = { anchor ->
-                        FilledTonalIconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
-                            modifier = buttonModifier.then(anchor), shape = CircleShape, colors = secondaryColors) {
+                        IconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
+                            modifier = buttonModifier.then(anchor), colors = skipColors) {
                             BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp, spins)
                         }
                     }

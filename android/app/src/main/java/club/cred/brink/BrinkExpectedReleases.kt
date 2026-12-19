@@ -444,7 +444,7 @@ private fun releaseBriefing(day: BrinkReleaseDay, offset: Int, now: ZonedDateTim
 @Composable
 internal fun BrinkExpectedReleasesPage(releases: BrinkExpectedReleaseState, hasFollows: Boolean, onBack: () -> Unit,
     openShow: (String) -> Unit, openEpisode: (String) -> Unit, play: (Episode) -> Unit,
-    enqueue: (Episode, Boolean) -> Unit) {
+    enqueue: (Episode, Boolean) -> Unit, playlistEntry: @Composable (String, () -> Unit) -> BrinkMenuEntry) {
     val schedule = releases.schedule
     BrinkPushedPage(stringResource(R.string.brink_p15_your_schedule), onBack, pinTopInset = true, large = true) { page ->
         val padding = brinkPageContentPadding(horizontal = BrinkSpacing.space200)
@@ -521,7 +521,7 @@ internal fun BrinkExpectedReleasesPage(releases: BrinkExpectedReleaseState, hasF
                 // The time marker separates two independently rounded groups.
                 fun group(rows: List<BrinkReleaseRow>, section: String) {
                     itemsIndexed(rows, key = { _, row -> "$offset:$section:${row.kind}:${row.showId}" }) { index, row ->
-                        ReleaseScheduleRow(row, moment, format, openShow, openEpisode, play, enqueue,
+                        ReleaseScheduleRow(row, moment, format, openShow, openEpisode, play, enqueue, playlistEntry,
                             ListItemDefaults.segmentedShapes(index, rows.size), if (effects) Modifier.animateItem() else Modifier)
                     }
                 }
@@ -624,7 +624,8 @@ private fun ReleaseNowDivider(time: String) {
 @Composable
 private fun ReleaseScheduleRow(row: BrinkReleaseRow, now: Instant, format: DateTimeFormatter,
     openShow: (String) -> Unit, openEpisode: (String) -> Unit, play: (Episode) -> Unit,
-    enqueue: (Episode, Boolean) -> Unit, shapes: ListItemShapes, modifier: Modifier) {
+    enqueue: (Episode, Boolean) -> Unit, playlistEntry: @Composable (String, () -> Unit) -> BrinkMenuEntry,
+    shapes: ListItemShapes, modifier: Modifier) {
     val feedback = LocalBrinkFeedback.current
     val locale = LocalConfiguration.current.locales[0]
     var menu by remember { mutableStateOf(false) }
@@ -673,13 +674,14 @@ private fun ReleaseScheduleRow(row: BrinkReleaseRow, now: Instant, format: DateT
                 style = MaterialTheme.typography.titleMediumEmphasized)
         }
         val close = { menu = false }
-        BrinkGroupedMenu(menu, close, listOf(
+        if (menu) BrinkGroupedMenu(menu, close, listOf(
             if (episode == null) emptyList() else listOf(
                 BrinkMenuEntry(stringResource(R.string.brink_ui_play_436e61), icon = BrinkSymbols.PlayArrow) { close(); play(episode) },
                 BrinkMenuEntry(stringResource(R.string.brink_ui_play_next_994ffa), icon = BrinkSymbols.PlaylistPlay) { close(); enqueue(episode, true) },
                 BrinkMenuEntry(stringResource(R.string.brink_ui_play_last_2b8d5b), icon = BrinkSymbols.PlaylistAdd) { close(); enqueue(episode, false) },
             ),
             listOfNotNull(
+                row.episodeId?.let { playlistEntry(it, close) },
                 row.episodeId?.let { id -> BrinkMenuEntry(stringResource(R.string.brink_ui_episode_info_fe6624), icon = BrinkSymbols.Info) { close(); openEpisode(id) } },
                 BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), icon = BrinkSymbols.Podcasts) { close(); openShow(row.showId) },
             ),

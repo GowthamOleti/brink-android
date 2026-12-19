@@ -104,6 +104,7 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: Bri
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val pageOffset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
     val motion = brinkPageMotion()
+    val simple = rememberBrinkDeviceProfile().simpleNavigation
     val transition = updateTransition(destination, label = "Page navigation")
     transition.AnimatedContent(modifier = modifier, contentKey = { it.route },
         transitionSpec = {
@@ -111,7 +112,8 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: Bri
             val tabSwitch = initialState.route.startsWith("tab:") && targetState.route.startsWith("tab:")
             val enterOffset = if (tabSwitch) 0 else pageOffset * direction
             val exitOffset = backPreview.exitDirection(initialState.route)?.let { it * pageOffset } ?: -enterOffset
-            if (motion == null) EnterTransition.None togetherWith ExitTransition.None
+            if (simple) brinkSimplePage(direction)
+            else if (motion == null) EnterTransition.None togetherWith ExitTransition.None
             else if (initialState.route.startsWith("show:") || targetState.route.startsWith("show:")) {
                 // Start both pages with the cover. Returning lists draw over the scaffold, so
                 // leaving the show opaque would tint their empty space until disposal.
@@ -119,7 +121,8 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, backPreview: Bri
                     else ExitTransition.KeepUntilTransitionsFinished
                 (fadeIn(brinkShowEffectsMotion(motion)) togetherWith exit)
                     .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
-            } else brinkPageSlide(motion, enterOffset, PAGE_BUILD_HOLD_MS, exitOffset)
+            } else brinkPageSlide(motion, enterOffset, if (tabSwitch) 0 else PAGE_BUILD_HOLD_MS, exitOffset,
+                returning = targetState.direction == BrinkNavDirection.Back)
         }) { page ->
         // Every page always offers the shared scope and every cover always carries its key, so the cover that was tapped
         // has a measured position before its page starts leaving. Attaching it only once the transition began left the
@@ -134,37 +137,39 @@ internal fun brinkPageMotion(): MotionScheme? =
     if (rememberBrinkDeviceProfile().calmMotion) null else MaterialTheme.motionScheme
 
 /** Timed fade-through phases keep outgoing and incoming content from competing. */
+internal fun brinkSimplePage(direction: Int): ContentTransform {
+    val sign = if (direction < 0) -1 else 1
+    val spec = tween<IntOffset>(220, easing = BrinkTransitionMotion.Emphasized)
+    return ContentTransform(slideInHorizontally(spec) { sign * it },
+        slideOutHorizontally(spec) { -sign * it }, sizeTransform = null)
+}
+
 internal object BrinkTransitionMotion {
     val Emphasized = CubicBezierEasing(.2f, 0f, 0f, 1f)
     val EmphasizedDecelerate = CubicBezierEasing(.05f, .7f, .1f, 1f)
     val EmphasizedAccelerate = CubicBezierEasing(.3f, 0f, .8f, .15f)
-    /** Long1: forward and backward between pages. */
-    const val PageMillis = 450
-    /** Medium2: top-level fade through between tabs. */
-    const val TopLevelMillis = 300
-    /** Shared axis travel. A short slide with a fade, rather than the full width. */
-    val SlideDistance = 30.dp
-    /** Fade through lets the outgoing page clear before the incoming one appears, so the two never overlap. */
-    const val FadeOutFraction = .35f
-    const val TopLevelInitialScale = .92f
+    val SlideDistance = 16.dp
 }
 
-/**
- * Forward and backward (shared axis X): both pages travel [BrinkTransitionMotion.SlideDistance] on the same spatial spring
- * while their content fades through. [offset] is the incoming page's start; the outgoing one leaves by [exitOffset].
- * An [offset] of zero is a top-level switch: a plain fade through with a slight scale on the incoming page.
- */
-internal fun brinkPageSlide(motion: MotionScheme?, offset: Int, holdMs: Int = 0, exitOffset: Int = -offset): ContentTransform {
+/** Overlap the fades so the scaffold never flashes between destinations. */
+internal fun brinkPageSlide(motion: MotionScheme?, offset: Int, holdMs: Int = 0,
+    exitOffset: Int = -offset, returning: Boolean = false): ContentTransform {
     if (motion == null) return EnterTransition.None togetherWith ExitTransition.None
     val top = offset == 0
-    val duration = if (top) BrinkTransitionMotion.TopLevelMillis else BrinkTransitionMotion.PageMillis
-    val fadeOut = (duration * BrinkTransitionMotion.FadeOutFraction).toInt()
     val outgoing = BrinkHeldSpec(motion.fastEffectsSpec<Float>(), holdMs)
-    val incoming = BrinkHeldSpec(motion.defaultEffectsSpec<Float>(), holdMs + fadeOut)
-    val slide = BrinkHeldSpec(motion.slowSpatialSpec<IntOffset>(), holdMs)
-    val enter = fadeIn(incoming) + if (top) scaleIn(BrinkHeldSpec(motion.defaultSpatialSpec(), holdMs + fadeOut), BrinkTransitionMotion.TopLevelInitialScale)
-        else slideInHorizontally(slide) { offset }
-    val exit = fadeOut(outgoing) + if (exitOffset != 0) slideOutHorizontally(slide) { exitOffset } else ExitTransition.None
+    val incoming = BrinkHeldSpec(motion.defaultEffectsSpec<Float>(), holdMs)
+    val spatial = BrinkHeldSpec(motion.fastSpatialSpec<Float>(), holdMs)
+    val travel = BrinkHeldSpec(motion.fastSpatialSpec<IntOffset>(), holdMs)
+    val enter = fadeIn(incoming) + scaleIn(spatial, when {
+        top -> .985f
+        returning -> .97f
+        else -> 1.018f
+    }) + if (top) EnterTransition.None else slideInHorizontally(travel) { offset }
+    val exit = fadeOut(outgoing) + scaleOut(spatial, when {
+        top -> .99f
+        returning -> 1.018f
+        else -> .97f
+    }) + if (exitOffset == 0) ExitTransition.None else slideOutHorizontally(travel) { exitOffset / 2 }
     return ContentTransform(targetContentEnter = enter, initialContentExit = exit,
         sizeTransform = SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
 }
@@ -248,10 +253,12 @@ internal fun <T> BrinkSubpageTransition(
     val saved = rememberSaveableStateHolder()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val motion = brinkPageMotion()
+    val simple = rememberBrinkDeviceProfile().simpleNavigation
     val offset = with(LocalDensity.current) { BrinkTransitionMotion.SlideDistance.roundToPx() }
     AnimatedContent(targetState = target, modifier = modifier, label = label, transitionSpec = {
-        val sign = (if (depth(targetState) >= depth(initialState)) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
-        val slide = brinkPageSlide(motion, offset * sign, if (resize) 0 else PAGE_BUILD_HOLD_MS)
+        val returning = depth(targetState) < depth(initialState)
+        val sign = (if (returning) BrinkNavDirection.Back else BrinkNavDirection.Forward).physicalSign(rtl)
+        val slide = if (simple) brinkSimplePage(sign) else brinkPageSlide(motion, offset * sign, if (resize) 0 else PAGE_BUILD_HOLD_MS, returning = returning)
         if (resize && motion != null) slide.using(SizeTransform(clip = true) { _, _ -> motion.defaultSpatialSpec() })
         else slide
     }) { state ->
@@ -281,6 +288,8 @@ internal fun Modifier.brinkPageArrival(destination: Any?, back: Boolean): Modifi
     }
     return graphicsLayer {
         alpha = progress.value.coerceIn(0f, 1f)
+        scaleX = 1f + (if (back) -.03f else .018f) * (1f - alpha)
+        scaleY = scaleX
         translationX = (1f - progress.value) * sign * BrinkTransitionMotion.SlideDistance.toPx()
     }
 }

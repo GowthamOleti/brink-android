@@ -545,11 +545,12 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         if (episode.id in state.completed) BrinkSwipeAction("Mark unplayed", BrinkSymbols.RemoveDone) { model.markCompleted(episode.id) }
                         else BrinkSwipeAction("Mark played", BrinkSymbols.DoneAll, dismisses = true) { model.markCompleted(episode.id) }),
                     shape = MaterialTheme.shapes.extraLarge) {
-                Column {
+                val origin = rememberEpisodeOrigin()
+                Column(origin.modifier) {
                     var menu by remember(episode.id) { mutableStateOf(false) }
                     val open = {
                         feedback(BrinkHaptic.Press)
-                        if (state.playbackSettings.upNextTapToPlay) play(episode) else openEpisode(episode.id)
+                        if (state.playbackSettings.upNextTapToPlay) play(episode) else origin.open { openEpisode(episode.id) }
                     }
                     // Read here, not inside semantics: a row the list has recycled stays attached while its Material nodes are
                     // detached, and a state read inside semantics re-runs them on the next change. With an accessibility
@@ -609,6 +610,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_episode_b717b4), enabled = readable && state.connected && !state.bulkWorking, icon = BrinkSymbols.PlayArrow) { menu = false; feedback(BrinkHaptic.Press); play(episode) })
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_episode_details_8476bd), enabled = readable, icon = BrinkSymbols.Info) { menu = false; feedback(BrinkHaptic.Press); openEpisode(episode.id) })
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), enabled = readable, icon = BrinkSymbols.Podcasts) { menu = false; feedback(BrinkHaptic.Press); show(episode.showId) })
+                                add(brinkPlaylistMenuEntry(episode.id, state, model) { menu = false })
                                 brinkEpisodeDownloadMenuEntry(episode, state, model) { menu = false }?.let { add(it) }
                                 if (!filtering && (positions[episode.id] ?: -1) > 0) {
                                     add(BrinkMenuEntry(stringResource(R.string.brink_label_move_to_top), icon = BrinkSymbols.VerticalAlignTop) { menu = false; model.moveQueuedTo(episode.id, 0) })

@@ -69,7 +69,6 @@ private class PullLayer(val layer: GraphicsLayer) {
 @Stable
 internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float>, private val onCollapsed: () -> Unit) {
     var miniBounds: Rect? = null
-    private var miniColor = Color.Black
     var collapsing by mutableStateOf(false)
         private set
     var active by mutableStateOf(false)
@@ -78,9 +77,9 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
         private set
     var start = Rect.Zero
         private set
-    private var startColor = Color.Black
     private var settle: Job? = null
-    private val mini = mutableStateMapOf<PlayerPiece, PullLayer>()
+    private val dockSpec = spring<Float>(dampingRatio = 1f, stiffness = 150f, visibilityThreshold = .002f)
+    private var miniCover by mutableStateOf<PullLayer?>(null)
     private var fullCover by mutableStateOf<PullLayer?>(null)
 
     fun reset() {
@@ -94,7 +93,6 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
     fun beginCollapse(): Boolean {
         if (active || settle?.isActive == true) return false
         start = miniBounds ?: return false
-        startColor = miniColor
         fraction = 1f
         collapsing = true
         active = true
@@ -118,9 +116,13 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
     private fun settleTo(scope: CoroutineScope, expanded: Boolean, velocity: Float, finish: () -> Unit) {
         settle?.cancel()
         settle = scope.launch {
+            // A critically damped spring needs a distance-relative velocity limit
+            // to avoid overshooting zero and being clamped on a short final flick.
+            val docking = collapsing && !expanded
+            val speed = velocity.coerceIn(-4f, 4f)
             animate(fraction, if (expanded) 1f else 0f,
-                initialVelocity = velocity.coerceIn(-4f, 4f),
-                animationSpec = settleSpec) { value, _ ->
+                initialVelocity = if (docking) speed.coerceAtLeast(-12f * fraction) else speed,
+                animationSpec = if (docking) dockSpec else settleSpec) { value, _ ->
                 fraction = value.coerceIn(0f, 1f)
             }
             finish()
@@ -130,11 +132,10 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
         }
     }
 
-    fun gesture(modifier: Modifier, animatePull: Boolean, color: Color, onOpen: () -> Unit): Modifier = modifier.composed {
+    fun gesture(modifier: Modifier, animatePull: Boolean, onOpen: () -> Unit): Modifier = modifier.composed {
         val open by rememberUpdatedState(onOpen)
         val scope = rememberCoroutineScope()
         val view = LocalView.current
-        SideEffect { miniColor = color }
         DisposableEffect(this@BrinkPlayerPull, animatePull) {
             onDispose { miniBounds = null; reset() }
         }
@@ -175,7 +176,6 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
                     val bounds = miniBounds
                     if (distance > 0f && !active && bounds != null) {
                         start = bounds
-                        startColor = miniColor
                         active = true
                     }
                     if (active) fraction = distance / travel
@@ -188,15 +188,17 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
 
     @Composable
     fun capture(modifier: Modifier, piece: PlayerPiece, expanded: Boolean): Modifier {
-        if (!active) return modifier
+        // Leave live mini controls underneath the card. Replacing captured buttons
+        // at the end of the spring would restart their nested animation layers.
+        if (!active || piece != PlayerPiece.Cover) return modifier
         val layer = rememberGraphicsLayer()
         val entry = remember(layer) { PullLayer(layer) }
         DisposableEffect(entry, piece, expanded) {
-            if (expanded) fullCover = entry else mini[piece] = entry
+            if (expanded) fullCover = entry else miniCover = entry
             onDispose {
                 if (expanded) {
                     if (fullCover === entry) fullCover = null
-                } else if (mini[piece] === entry) mini.remove(piece)
+                } else if (miniCover === entry) miniCover = null
             }
         }
         return modifier.onGloballyPositioned {
@@ -209,42 +211,53 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
         }
     }
 
+    @Composable
     fun overlay(modifier: Modifier, origin: () -> Offset, color: Color): Modifier {
         if (!active) return modifier
-        val path = Path()
-        val artworkPath = Path()
+        val page = rememberGraphicsLayer()
+        val path = remember { Path() }
+        val artworkPath = remember { Path() }
         return modifier.drawWithContent {
             val offset = origin()
             if (!offset.isFinite || size.isEmpty()) return@drawWithContent drawContent()
             val p = fraction
             val from = start.translate(-offset)
             val frame = brinkPullFrame(from, Rect(Offset.Zero, size), p)
-            val radius = from.minDimension * .5f * (1f - p)
-            path.reset()
-            path.addRoundRect(RoundRect(frame, CornerRadius(radius)))
-            clipPath(path) {
-                drawRect(brinkArtworkBlend(startColor, color, brinkPullEase(p, .04f, .62f)))
-                // Transform the whole full-player layout as one unit. Its controls never morph
-                // into the much smaller, differently shaped mini playback button.
-                val pageScale = frame.height / size.height
-                withTransform({
-                    translate(frame.center.x - size.center.x, frame.center.y - size.center.y)
-                    scale(pageScale, pageScale, size.center)
-                }) { this@drawWithContent.drawContent() }
-
-                val source = mini[PlayerPiece.Cover]
+            val pageScale = frame.height / size.height
+            val card = Rect(frame.center - size.center * pageScale, size * pageScale)
+            val radius = minOf(card.minDimension * .22f, from.minDimension * .5f * brinkPullEase(1f - p, 0f, .32f))
+            // Capture the real artwork in its full layout before applying the moving clip.
+            // The page can be completely hidden while its captured cover remains available.
+            page.record { this@drawWithContent.drawContent() }
+            // Keep the clip and page at the same aspect ratio throughout the drag.
+            page.alpha = brinkPullEase(p, .26f, .53f)
+            if (page.alpha > 0f) {
+                path.reset()
+                path.addRoundRect(RoundRect(card, CornerRadius(radius)))
+                clipPath(path) {
+                    drawRect(color, alpha = page.alpha)
+                    withTransform({
+                        translate(frame.center.x - size.center.x, frame.center.y - size.center.y)
+                        scale(pageScale, pageScale, size.center)
+                    }) { drawLayer(page) }
+                }
+            }
+            // The cover leaves the card to land at the measured mini artwork position.
+            run {
+                val source = miniCover
                 val target = fullCover
                 val a = source?.bounds?.takeUnless { it.isEmpty }?.translate(-offset)
                 val b = target?.bounds?.takeUnless { it.isEmpty }?.translate(-offset)
                 if (a != null && b != null) {
                     val rect = brinkPullCover(a, b, frame, size, p)
-                    val corner = a.minDimension * (13f / 44f) * (1f - brinkPullEase(p, .1f, .76f))
+                    val corner = a.minDimension * (12f / 44f) * (1f - brinkPullEase(p, .28f, .5f))
                     artworkPath.reset()
                     artworkPath.addRoundRect(RoundRect(rect, CornerRadius(corner)))
                     clipPath(artworkPath) {
-                        // Keep the high-resolution cover until it is almost docked.
-                        val detail = brinkPullEase(p, .02f, .13f)
-                        if (detail < 1f) drawPart(source, rect, 1f)
+                        // The full cover can be recorded before its image layer is ready.
+                        // Keep the already displayed mini artwork behind that layer through the pull.
+                        val detail = brinkPullEase(p, .08f, .28f)
+                        drawPart(source, rect, 1f, crop = true)
                         drawPart(target, rect, detail, crop = true)
                     }
                 } else if (b != null) {
@@ -252,15 +265,7 @@ internal class BrinkPlayerPull(private val settleSpec: FiniteAnimationSpec<Float
                 } else if (a != null) {
                     drawPart(source, a, 1f - brinkPullEase(p, .05f, .32f))
                 }
-                // Reveal the actual mini layout at its measured size, without squashing the
-                // title or moving the controls out of their slots on the final frame.
-                for ((piece, entry) in mini) {
-                    if (piece == PlayerPiece.Cover || entry.bounds.isEmpty) continue
-                    val stop = if (piece == PlayerPiece.Title) .12f else .32f
-                    val opacity = 1f - brinkPullEase(p, .035f, stop)
-                    val rect = entry.bounds.translate(-offset)
-                    drawPart(entry, rect, opacity)
-                }
+
             }
         }
     }

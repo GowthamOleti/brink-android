@@ -5,7 +5,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cast
+import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.toArgb
 import androidx.media3.cast.CastPlayer
 import androidx.media3.cast.DefaultMediaItemConverter
@@ -143,22 +145,32 @@ internal class BrinkCastItemConverter(private val delegate: MediaItemConverter =
     override fun toMediaItem(mediaQueueItem: MediaQueueItem): MediaItem = delegate.toMediaItem(mediaQueueItem)
 }
 
-/** Player top-bar Cast button (Media3's route picker). Hidden on phones where the Cast framework can't load. */
-@androidx.compose.runtime.Composable
-internal fun BrinkCastButton(modifier: androidx.compose.ui.Modifier, shape: androidx.compose.ui.graphics.Shape,
-    tint: BrinkPlayerButtonPalette) {
+/** Use the same action row as Devices, retaining the native chooser and connected controls. */
+@Composable
+internal fun BrinkCastAction() {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val available = androidx.compose.runtime.remember { BrinkCast.initialize(context) }
-    if (!available) return
-    androidx.compose.material3.Surface(modifier, shape = shape, color = tint.fill, contentColor = tint.ink) {
-        androidx.compose.foundation.layout.Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
-            // The route picker is an AppCompat dialog; Brink's activity theme is framework Material, so give it an AppCompat context.
-            val dark = tint.ink == androidx.compose.ui.graphics.Color.White
-            val themed: android.content.Context = androidx.compose.runtime.remember(context, dark) { android.view.ContextThemeWrapper(context,
-                if (dark) androidx.appcompat.R.style.Theme_AppCompat_NoActionBar else androidx.appcompat.R.style.Theme_AppCompat_Light_NoActionBar) }
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalContext provides themed) {
-                androidx.media3.cast.MediaRouteButton(androidx.compose.ui.Modifier.fillMaxSize(), androidx.media3.cast.rememberMediaRouteButtonState())
+    val dark = LocalBrinkDarkTheme.current
+    val themed = remember(context, dark) {
+        android.view.ContextThemeWrapper(context, if (dark) androidx.appcompat.R.style.Theme_AppCompat_NoActionBar
+            else androidx.appcompat.R.style.Theme_AppCompat_Light_NoActionBar)
+    }
+    var picker by remember { mutableStateOf<android.app.Dialog?>(null) }
+    DisposableEffect(themed) { onDispose { picker?.dismiss() } }
+    BrinkSettingsAction(androidx.compose.ui.res.stringResource(R.string.brink_ui_cast_60745a), "", Icons.Default.Cast) {
+        if (picker?.isShowing != true) {
+            val router = androidx.mediarouter.media.MediaRouter.getInstance(context)
+            val dialog = if (!router.selectedRoute.isDefaultOrBluetooth) {
+                androidx.mediarouter.app.MediaRouteControllerDialog(themed)
+            } else {
+                val receiver = BrinkCastOptionsProvider().getCastOptions(context).receiverApplicationId
+                androidx.mediarouter.app.MediaRouteChooserDialog(themed).apply {
+                    routeSelector = androidx.mediarouter.media.MediaRouteSelector.Builder()
+                        .addControlCategory(CastMediaControlIntent.categoryForCast(receiver)).build()
+                }
             }
+            picker = dialog
+            dialog.setOnDismissListener { picker = null }
+            dialog.show()
         }
     }
 }
