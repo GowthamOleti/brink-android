@@ -156,9 +156,13 @@ internal object BrinkBackupSnapshot {
                 }
                 writer.name("episodes").beginArray()
                 try {
-                    BrinkCatalogStore.forEachOwnedEpisode(context, id) { episode ->
+                    BrinkCatalogStore.forEachOwnedEpisode(
+                        context,
+                        id,
+                        include = { episodeId -> if (id == "local-files") episodeId in audio else episodes == null || episodeId in episodes },
+                    ) { episode ->
                         checkCurrent()
-                        if (id != "local-files") { if (episodes == null || episode.optString("id") in episodes) writeEpisode(writer, episode, kept) }
+                        if (id != "local-files") writeEpisode(writer, episode, kept)
                         else audio[episode.getString("id")]?.let { reference ->
                             BrinkBackupJson.writeValue(writer, reference.portable(episode))
                         }

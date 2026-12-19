@@ -54,7 +54,7 @@ class BrinkAdPrintWorker(context: Context, params: WorkerParameters) : Coroutine
                     schedule(app, id)
                     break
                 }
-                val show = BrinkPersistenceExecutor.submit { BrinkCatalogStore.episode(app, id)?.showId }.get() ?: continue
+                val show = BrinkPersistenceExecutor.submit { BrinkCatalogStore.episodeShowId(app, id) }.get() ?: continue
                 store.process(key, BrinkAdPrints.hash(show), uri)
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { android.util.Log.w("BrinkAds", "Unable to analyze a download") }
@@ -70,10 +70,15 @@ class BrinkAdPrintWorker(context: Context, params: WorkerParameters) : Coroutine
         fun schedule(context: Context, first: String? = null) {
             runCatching {
                 val manager = WorkManager.getInstance(context.applicationContext)
+                val constraints = Constraints.Builder()
+                    .setRequiresBatteryNotLow(true)
+                    .setRequiresStorageNotLow(true)
+                    .apply { if (BrinkDeviceProfile.from(context.applicationContext).constrained) setRequiresCharging(true) }
+                    .build()
                 if (!enabled(context)) manager.cancelUniqueWork(NAME)
                 else manager.enqueueUniqueWork(NAME, ExistingWorkPolicy.APPEND_OR_REPLACE,
                     OneTimeWorkRequestBuilder<BrinkAdPrintWorker>()
-                        .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build())
+                        .setConstraints(constraints)
                         .setInputData(workDataOf("first" to first)).build())
             }.onFailure { android.util.Log.w("BrinkAds", "Could not schedule audio analysis") }
         }

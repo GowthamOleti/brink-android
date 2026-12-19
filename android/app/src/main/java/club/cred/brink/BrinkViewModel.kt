@@ -777,7 +777,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             if (archived && detached && saved.currentId == null) playbackStore.detachedQueue(saved.queue - appliedIds)
             // Counts only episodes whose state changed: "5 episodes updated" for five already-unarchived ones misled.
             if (archived) {
-                for (id in safe) { downloadStore.remove(id); processed += archiveStore.archiveForMaintenance(listOf(id), System.currentTimeMillis()) }
+                for (id in safe) downloadStore.remove(id)
+                processed = archiveStore.archiveForMaintenance(safe, System.currentTimeMillis())
                 BrinkRetentionMaintenance.requestRun(getApplication())
             } else processed = archiveStore.unarchive(safe)
         }.awaitDurably()
@@ -3381,8 +3382,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+    private var requestedChapterUrl: String? = null
+
+    fun ensureChapters(episode: Episode, reconnected: Boolean = false) {
+        if (shouldLoadChapters(episode, mutableState.value, requestedChapterUrl, reconnected)) loadChapters(episode)
+    }
+
     fun loadChapters(episode: Episode) {
-        if (chapterJob?.isActive == true && mutableState.value.chaptersEpisodeId == episode.id) return
+        if (chapterJob?.isActive == true && mutableState.value.chaptersEpisodeId == episode.id &&
+            requestedChapterUrl == episode.chaptersUrl) return
+        requestedChapterUrl = episode.chaptersUrl
         val ticket = chapterGate.advance()
         chapterJob?.cancel()
         mutableState.update { it.copy(chaptersEpisodeId = episode.id, chapters = episode.chapters, chaptersLoading = true, chaptersError = null, skippedChapters = emptySet()) }

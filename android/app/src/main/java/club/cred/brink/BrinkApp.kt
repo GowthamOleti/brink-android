@@ -85,7 +85,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         }
         CompositionLocalProvider(LocalBrinkPlusPaywall provides openPlusPaywall) {
         mainUi.SaveableStateProvider("main") {
-        state.current?.let { BrinkPlayerChapterLoader(it, state, model) }
+        state.current?.let { episode ->
+            BrinkPlayerChapterLoader(episode, model)
+            LaunchedEffect(episode.id, episode.chaptersUrl) {
+                BrinkConnectivity.networkRestored.collect { model.ensureChapters(episode, reconnected = true) }
+            }
+        }
         val chapterArtwork = rememberPlayerChapterArtworkUrl(state.current, state)
         val playbackPalette = state.current?.let {
             rememberStripPalette(it.artwork, chapterArtwork ?: brinkEpisodeArtwork(it, BrinkArtworkSurface.Player), cacheOnly = true, holdKey = it.id)
@@ -627,11 +632,12 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 val pageTopInset = rememberHeldWhile(frozen, topInset)
                 val pageBottomInset = rememberHeldWhile(frozen, maxOf(bottomInset, padding.calculateBottomPadding()))
                 // Keep the outgoing page's button still when navigation resets the bar to expanded.
-                val createButtonDrop: () -> androidx.compose.ui.unit.Dp = remember(frozen, chromePlacement) {
+                val measuredChrome = pageBottomInset - bottomInset
+                val createButtonDrop: () -> androidx.compose.ui.unit.Dp = remember(frozen, chromePlacement, measuredChrome) {
                     if (frozen) {
-                        val held = chromePlacement?.createButtonDrop() ?: BrinkSpacing.space0
+                        val held = chromePlacement?.createButtonDrop(measuredChrome) ?: BrinkSpacing.space0
                         ({ held })
-                    } else ({ chromePlacement?.createButtonDrop() ?: BrinkSpacing.space0 })
+                    } else ({ chromePlacement?.createButtonDrop(measuredChrome) ?: BrinkSpacing.space0 })
                 }
                 DisposableEffect(destination) { onDispose { backPreview.retire(destination) } }
                 CompositionLocalProvider(LocalBrinkPageTopInset provides pageTopInset,

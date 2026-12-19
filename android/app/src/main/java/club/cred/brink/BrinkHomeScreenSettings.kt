@@ -37,20 +37,12 @@ internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (Int) -
                 BrinkRecentWidgets.refresh(context)
             }
         }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_compact_player_widget_e7253b), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698), BrinkSymbols.Widgets, enabled) { widget(BrinkCompactPlayerWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_wide_player_widget_78fe71), stringResource(R.string.brink_ui_more_room_for_episode_information_c51291), BrinkSymbols.ViewAgenda, enabled) { widget(BrinkWidePlayerWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_widget_record_label), stringResource(R.string.brink_widget_record_description),
-            BrinkSymbols.GraphicEq, enabled) { widget(BrinkTurntableWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_recently_played_71592f), stringResource(R.string.brink_widget_recent_description),
-            BrinkSymbols.History, enabled) { widget(BrinkRecentWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_nav_inbox), stringResource(R.string.brink_widget_inbox_description),
-            BrinkSymbols.Inbox, enabled) { widget(BrinkInboxWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_up_next_f9730e), stringResource(R.string.brink_widget_queue_description),
-            BrinkSymbols.SkipNext, enabled) { widget(BrinkUpNextWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_widget_actions_label), stringResource(R.string.brink_widget_actions_description),
-            BrinkSymbols.Widgets, enabled) { widget(BrinkQuickActionsWidgetProvider::class.java) }
-        BrinkSettingsAction(stringResource(R.string.brink_ui_search_49c266), stringResource(R.string.brink_widget_search_description),
-            BrinkSymbols.Search, enabled) { widget(BrinkSearchWidgetProvider::class.java) }
+        BrinkSettingsAction(stringResource(R.string.brink_widget_small_label), stringResource(R.string.brink_widget_description),
+            BrinkSymbols.Widgets, enabled) { widget(BrinkCompactPlayerWidgetProvider::class.java) }
+        BrinkSettingsAction(stringResource(R.string.brink_widget_medium_label), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698),
+            BrinkSymbols.ViewAgenda, enabled) { widget(BrinkWidePlayerWidgetProvider::class.java) }
+        BrinkSettingsAction(stringResource(R.string.brink_widget_large_label), stringResource(R.string.brink_widget_large_description),
+            BrinkSymbols.SkipNext, enabled) { widget(BrinkLargePlayerWidgetProvider::class.java) }
         BrinkSettingsAction(stringResource(R.string.brink_ui_resume_listening_shortcut_b66613), stringResource(R.string.brink_ui_continue_your_current_episode_203667), BrinkSymbols.PlayArrow,
             enabled && state.current != null) {
             feedback(BrinkHaptic.Press); result(BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Resume))

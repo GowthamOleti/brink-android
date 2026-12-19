@@ -90,6 +90,9 @@ internal fun BrinkPlayerBookmarkSheet(
                             onEdit = { editing = bookmark },
                             onDelete = { deleting = bookmark },
                             onShare = { model.shareBookmark(episode, bookmark) },
+                            playlistEntry = { close ->
+                                brinkPlaylistMenuEntry(episode.id, state, model) { close(); dismiss() }
+                            },
                             modifier = Modifier.brinkAnimateItem(this),
                         )
                     }

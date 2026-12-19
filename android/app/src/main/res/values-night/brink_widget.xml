@@ -1,5 +1,5 @@
 <resources>
-    <color name="brink_widget_surface">#202020</color><color name="brink_widget_ink">#FAFAFA</color>
-    <color name="brink_widget_muted">#B8B8B8</color><color name="brink_widget_button">#383838</color>
-    <color name="brink_widget_accent">#FFFFFF</color><color name="brink_widget_accent_ink">#101010</color>
+    <color name="brink_widget_surface">#292B2E</color><color name="brink_widget_ink">#FFFFFF</color>
+    <color name="brink_widget_muted">#99FFFFFF</color><color name="brink_widget_button">#333438</color>
+    <color name="brink_widget_accent">#FFFFFF</color><color name="brink_widget_accent_ink">#292B2E</color>
 </resources>

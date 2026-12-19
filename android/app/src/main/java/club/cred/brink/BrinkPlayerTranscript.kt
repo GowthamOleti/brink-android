@@ -37,8 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -155,7 +154,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         value = needsDevice && downloadedAudio != null && BrinkDeviceTranscriber.available()
     }
     val deviceRunning = deviceJob != null && deviceJob.phase !is BrinkDeviceTranscriptPhase.Done && deviceJob.phase !is BrinkDeviceTranscriptPhase.Failed
-    val deviceFinished = needsDevice && cues.isNotEmpty() && !deviceRunning && BrinkDeviceTranscriptStore.finished(context, episode.id).exists()
+    val deviceFinished by produceState(false, episode.id, needsDevice, cues.isNotEmpty(), deviceRunning, deviceJob?.revision) {
+        value = needsDevice && cues.isNotEmpty() && !deviceRunning &&
+            withContext(Dispatchers.IO) { BrinkDeviceTranscriptStore.finished(context, episode.id).exists() }
+    }
     // Publisher transcripts stay free (they are also an accessibility aid). Transcribing on device is Brink+.
     val plusPaywall = LocalBrinkPlusPaywall.current
     fun startDevice() {
@@ -538,9 +540,29 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     val device = rememberBrinkDeviceProfile()
     val blurs = device.decorativeEffects && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
     val settle: androidx.compose.animation.core.AnimationSpec<Float> = if (device.calmMotion) snap() else tween(durationMillis = 600)
-    val veil by animateFloatAsState(if (hidden) 1f else 0f, settle, label = "transcript-spoiler")
-    val veiled = if (veil <= 0f) Modifier else Modifier.graphicsLayer { alpha = 1f - veil * if (blurs) .45f else .93f }
-        .then(if (blurs) Modifier.blur(10.dp * veil, BlurredEdgeTreatment.Unbounded) else Modifier)
+    val veilState = animateFloatAsState(if (hidden) 1f else 0f, settle, label = "transcript-spoiler")
+    val blurStepCache = remember(LocalDensity.current.density, blurs) {
+        if (blurs && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            arrayOfNulls<androidx.compose.ui.graphics.RenderEffect>(11)
+        } else null
+    }
+    // Keep veil reads in the draw phase and reuse quantized RenderEffects so revealing never recomposes or allocates per frame.
+    val veiled = Modifier.graphicsLayer {
+        val v = veilState.value
+        clip = false
+        alpha = if (v <= 0f) 1f else 1f - v * if (blurs) .45f else .93f
+        if (blurs && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && blurStepCache != null) {
+            val bucket = (v * 10f).toInt().coerceIn(0, blurStepCache.lastIndex)
+            renderEffect = if (bucket > 0) {
+                blurStepCache[bucket] ?: run {
+                    val px = (bucket * density).coerceAtLeast(0.5f)
+                    android.graphics.RenderEffect.createBlurEffect(
+                        px, px, android.graphics.Shader.TileMode.CLAMP,
+                    ).asComposeRenderEffect().also { blurStepCache[bucket] = it }
+                }
+            } else null
+        }
+    }
     LaunchedEffect(layout, activeLine, activeCue) {
         val measured = layout ?: return@LaunchedEffect
         val range = if (activeLine >= 0) lines.range(activeLine) else cueRange ?: return@LaunchedEffect

@@ -604,17 +604,32 @@ class BrinkDownloads(private val context: Context) {
         true
     } }
     private fun removeOwned(episodeId: String) {
+        val currentIds = ids()
+        val downloadId = currentIds[episodeId]
         val existing = lookup(episodeId)
-        if (existing?.recoveredFile == true || ids()[episodeId] == -2L) {
+        if (existing?.recoveredFile == true || downloadId == -2L) {
             brinkCheck(BrinkDownloadCopyStore.removeFile(context, episodeId, ownerToken), R.string.brink_ui2_download_file_changed)
         } else BrinkDownloadCopyStore.forget(context, episodeId, ownerToken)
-        val pending = pendingRecords().apply { remove(episodeId) }
-        val sources = sources().apply { remove(episodeId) }
-        check(prefs.commitChanges { putString("pending", pending.toString()).putString("sources", sources.toString()) })
-        ids()[episodeId]?.takeIf { it >= 0 }?.let { manager.remove(it) }
-        val automatic = automaticRecords().apply { remove(episodeId) }
-        check(prefs.commitChanges { putString("ids", JSONObject(ids() - episodeId).toString())
-            .putString("automatic", automatic.toString()) })
+        val pending = pendingRecords()
+        val sources = sources()
+        val pendingChanged = pending.remove(episodeId) != null
+        val sourcesChanged = sources.remove(episodeId) != null
+        if (pendingChanged || sourcesChanged) {
+            check(prefs.commitChanges {
+                if (pendingChanged) putString("pending", pending.toString())
+                if (sourcesChanged) putString("sources", sources.toString())
+            })
+        }
+        downloadId?.takeIf { it >= 0 }?.let { manager.remove(it) }
+        val automatic = automaticRecords()
+        val idChanged = episodeId in currentIds
+        val automaticChanged = automatic.remove(episodeId) != null
+        if (idChanged || automaticChanged) {
+            check(prefs.commitChanges {
+                if (idChanged) putString("ids", JSONObject(currentIds - episodeId).toString())
+                if (automaticChanged) putString("automatic", automatic.toString())
+            })
+        }
     }
     internal fun automaticRecords(): JSONObject = JSONObject(prefs.getString("automatic", "{}")!!)
     internal fun automaticIds(): Set<String> {

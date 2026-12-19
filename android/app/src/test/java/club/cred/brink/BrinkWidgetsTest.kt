@@ -99,6 +99,52 @@ class BrinkWidgetsTest {
 
     @Test
     @Config(sdk = [28, 36])
+    fun pocketCastsPlayerWidgetsInflateAcrossSizesAndStates() {
+        val loaded = BrinkWidgetState(
+            episodeId = "ep-0",
+            title = "Current episode",
+            showTitle = "Brink Radio",
+            positionMs = 60_000L,
+            durationMs = 600_000L,
+            phase = BrinkWidgetPhase.Paused,
+            upcoming = (1..9).map { BrinkWidgetEpisode("ep-$it", "Up next $it", it * 60_000L) },
+        )
+        val empty = BrinkWidgetState(phase = BrinkWidgetPhase.Empty)
+
+        // Small: hides play button when empty, shows when episode loaded.
+        val smallEmpty = BrinkPlayerWidgets.views(context, 1, empty, bitmap = null, compact = true, tall = false)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals(android.view.View.GONE, smallEmpty.findViewById<android.view.View>(R.id.widget_play).visibility)
+        val smallLoaded = BrinkPlayerWidgets.views(context, 1, loaded, bitmap = null, compact = true, tall = false)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals(android.view.View.VISIBLE, smallLoaded.findViewById<android.view.View>(R.id.widget_play).visibility)
+
+        // Medium: shows controls when loaded, empty state when empty.
+        val mediumEmpty = BrinkPlayerWidgets.views(context, 2, empty, bitmap = null, compact = false, tall = false)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals(android.view.View.GONE, mediumEmpty.findViewById<android.view.View>(R.id.widget_controls).visibility)
+        assertEquals(android.view.View.VISIBLE, mediumEmpty.findViewById<android.view.View>(R.id.widget_empty).visibility)
+        val mediumLoaded = BrinkPlayerWidgets.views(context, 2, loaded, bitmap = null, compact = false, tall = false)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals(android.view.View.VISIBLE, mediumLoaded.findViewById<android.view.View>(R.id.widget_controls).visibility)
+        assertEquals(android.view.View.GONE, mediumLoaded.findViewById<android.view.View>(R.id.widget_empty).visibility)
+
+        // Large: shows header + 9 queue rows when loaded, empty Up Next when queue is empty.
+        val largeEmpty = BrinkPlayerWidgets.views(context, 3, empty, bitmap = null, compact = false, tall = true)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals(android.view.View.GONE, largeEmpty.findViewById<android.view.View>(R.id.widget_queue).visibility)
+        assertEquals(android.view.View.VISIBLE, largeEmpty.findViewById<android.view.View>(R.id.widget_queue_empty).visibility)
+        val largeLoaded = BrinkPlayerWidgets.views(context, 3, loaded, bitmap = null, compact = false, tall = true)
+            .apply(context, android.widget.FrameLayout(context))
+        assertEquals("Current episode", largeLoaded.findViewById<android.widget.TextView>(R.id.widget_title).text.toString())
+        val queue = largeLoaded.findViewById<android.widget.LinearLayout>(R.id.widget_queue)
+        assertEquals(android.view.View.VISIBLE, queue.visibility)
+        assertEquals(9, queue.childCount)
+        assertEquals(android.view.View.GONE, largeLoaded.findViewById<android.view.View>(R.id.widget_queue_empty).visibility)
+    }
+
+    @Test
+    @Config(sdk = [28, 36])
     fun tallWideWidgetInflatesInRemoteViewsHost() {
         val state = BrinkWidgetState(phase = BrinkWidgetPhase.Restoring)
         val remoteViews = BrinkPlayerWidgets.views(context, 1, state, bitmap = null, compact = false, tall = true)

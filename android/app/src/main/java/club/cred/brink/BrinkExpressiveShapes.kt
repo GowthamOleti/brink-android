@@ -136,7 +136,9 @@ internal fun BrinkShapedIcon(
  */
 @Composable
 internal fun rememberBrinkPlayPauseShape(playing: Boolean, pressed: Boolean, height: Dp): Shape {
-    val corner by animateDpAsState(playPauseOuterCorner(playing, pressed, height),
+    val target = playPauseOuterCorner(playing, pressed, height)
+    if (rememberBrinkDeviceProfile().calmMotion) return remember(target) { RoundedCornerShape(target) }
+    val corner by animateDpAsState(target,
         MaterialTheme.motionScheme.fastSpatialSpec(), label = "brinkPlayPauseCorner")
     return remember(corner) { RoundedCornerShape(corner) }
 }
@@ -147,9 +149,16 @@ internal fun rememberBrinkPlayPauseShape(playing: Boolean, pressed: Boolean, hei
  */
 @Composable
 internal fun rememberBrinkConnectedPlayPauseShape(playing: Boolean, pressed: Boolean, height: Dp): Shape {
+    val targetOuter = playPauseOuterCorner(playing, pressed, height)
+    val targetInner = if (pressed) 4.dp else 8.dp
+    if (rememberBrinkDeviceProfile().calmMotion) {
+        return remember(targetOuter, targetInner) {
+            RoundedCornerShape(topStart = targetOuter, bottomStart = targetOuter, topEnd = targetInner, bottomEnd = targetInner)
+        }
+    }
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
-    val outer by animateDpAsState(playPauseOuterCorner(playing, pressed, height), spec, label = "brinkPlayPauseOuter")
-    val inner by animateDpAsState(if (pressed) 4.dp else 8.dp, spec, label = "brinkPlayPauseInner")
+    val outer by animateDpAsState(targetOuter, spec, label = "brinkPlayPauseOuter")
+    val inner by animateDpAsState(targetInner, spec, label = "brinkPlayPauseInner")
     return remember(outer, inner) {
         RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner)
     }

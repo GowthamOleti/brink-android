@@ -184,7 +184,8 @@ internal fun LibraryScreen(
         val anchorMoves = remember(scroll) { BrinkGridAnchorMoves() }
         val emptyHeight = maxHeight * .64f
         val folderColumns = if (fontScale >= 1.5f) 1 else ((available + 16.dp) / 150.dp).toInt().coerceIn(1, 5)
-        val showAdd = openFolder == null && !state.restoring && state.loaded && !state.loadFailed
+        val showAdd = presentation == BrinkLibraryPresentation.Folders && openFolder == null &&
+            !state.restoring && state.loaded && !state.loadFailed
         // The empty illustration must stay above the floating bar and system navigation
         // as it scrolls into view. Move the chrome inset from content padding to the viewport.
         val emptyFolders = openFolder == null && followed.isEmpty() && presentation == BrinkLibraryPresentation.Folders
@@ -327,9 +328,7 @@ internal fun LibraryScreen(
             }
         }
         if (showAdd) {
-            if (presentation == BrinkLibraryPresentation.Folders) {
-                BrinkCreateButton(stringResource(R.string.brink_ui_new_folder_cf28f4)) { editor = NEW_FOLDER }
-            } else BrinkCreateButton(stringResource(R.string.brink_ui_find_podcasts_6701cc), discover)
+            BrinkCreateButton(stringResource(R.string.brink_ui_new_folder_cf28f4)) { editor = NEW_FOLDER }
         }
     }
 

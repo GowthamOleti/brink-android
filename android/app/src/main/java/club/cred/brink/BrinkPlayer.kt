@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -341,7 +342,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             enabled = state.loaded && !state.restoring && !state.loadFailed,
             onApply = model::applyPlaybackSettings, onDismiss = { playbackSettingsSheet = false })
     }
-    if (!hasChapters) BrinkPlayerChapterLoader(episode, state, model)
+    if (!hasChapters) BrinkPlayerChapterLoader(episode, model)
     BoxWithConstraints(modifier) {
         val viewportHeight = maxHeight
         val compact = layout == BrinkPlayerLayout.CompactLandscape || layout == BrinkPlayerLayout.Tabletop ||
@@ -536,11 +537,10 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                             val active = state.sleepTimer.active
-                            FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); openSleep() },
-                                modifier = Modifier.size(48.dp), colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                    containerColor = if (active) playColor else Color.Transparent,
-                                    contentColor = if (active) brinkPlayerPlayInk(playColor) else ink)) {
-                                Icon(Icons.Default.Bedtime, stringResource(if (active) R.string.brink_ui_sleep_timer_active_0540e4 else R.string.brink_ui_sleep_timer_e90613))
+                            IconButton(onClick = { feedback(BrinkHaptic.Press); openSleep() }, modifier = Modifier.size(48.dp)) {
+                                Icon(if (active) Icons.Filled.Bedtime else Icons.Outlined.Bedtime,
+                                    stringResource(if (active) R.string.brink_ui_sleep_timer_active_0540e4 else R.string.brink_ui_sleep_timer_e90613),
+                                    tint = ink)
                             }
                         }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
@@ -619,8 +619,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             }
         }
         val notesDirection = BrinkNavDirection.Forward.physicalSign(LocalLayoutDirection.current == LayoutDirection.Rtl)
-        val notesMotion = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-        val notesFade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val calmNotes = rememberBrinkDeviceProfile().calmMotion
+        val notesMotion = if (calmNotes) snap<IntOffset>() else MaterialTheme.motionScheme.defaultSpatialSpec()
+        val notesFade = if (calmNotes) snap<Float>() else MaterialTheme.motionScheme.defaultEffectsSpec()
         val notesTransition = key(layout) { updateTransition(inlineNotes, label = "Episode info") }
         val notesProgress by notesTransition.animateFloat(transitionSpec = { notesFade }, label = "Episode info header") {
             if (it) 1f else 0f

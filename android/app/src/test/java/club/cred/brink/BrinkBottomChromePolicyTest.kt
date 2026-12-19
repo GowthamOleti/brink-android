@@ -159,21 +159,24 @@ class BrinkBottomChromePolicyTest {
         val tabHeight = diameter + 16f
         for (step in 0..100) {
             val t = step / 100f
-            val drop = brinkCreateButtonDrop(t, false, true, tabHeight, 72f)
+            val drop = brinkCreateButtonDrop(t, false, tabHeight, tabHeight, 72f)
             val width = diameter + (available - diameter) * brinkChromeTabFraction(t, besidePlayer = false)
             assertTrue("t=$t", drop <= 16f || available - width >= 96f)
         }
-        assertEquals(tabHeight, brinkCreateButtonDrop(1f, false, false, tabHeight, 72f), 0f)
+        assertEquals(tabHeight, brinkCreateButtonDrop(1f, false, tabHeight, tabHeight, 72f), 0f)
     }
 
     @Test fun addButtonFollowsInlinePlayerWithoutJumpWhenScaffoldReleasesRow() {
         for (step in 0..100) {
             val t = step / 100f
-            val drop = brinkCreateButtonDrop(t, true, true, 80f, 72f)
+            val drop = brinkCreateButtonDrop(t, true, 152f, 80f, 72f)
             assertEquals(72f * t * t * t, drop, .001f)
+            // On reversal the scaffold may still report the compact height.
+            val compactDrop = brinkCreateButtonDrop(t, true, 80f, 80f, 72f)
+            assertEquals(152f - drop, 80f - compactDrop, .001f)
         }
-        val before = 152f - brinkCreateButtonDrop(1f, true, true, 80f, 72f)
-        val after = 80f - brinkCreateButtonDrop(1f, true, false, 80f, 72f)
+        val before = 152f - brinkCreateButtonDrop(1f, true, 152f, 80f, 72f)
+        val after = 80f - brinkCreateButtonDrop(1f, true, 80f, 80f, 72f)
         assertEquals(80f, before, 0f)
         assertEquals(before, after, 0f)
     }

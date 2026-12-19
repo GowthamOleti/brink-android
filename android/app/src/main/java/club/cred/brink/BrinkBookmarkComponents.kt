@@ -79,6 +79,7 @@ internal fun BrinkBookmarkCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onShare: () -> Unit,
+    playlistEntry: @Composable (() -> Unit) -> BrinkMenuEntry,
     modifier: Modifier = Modifier,
     showEpisode: Boolean = false,
     stackEpisodeActions: Boolean = false,
@@ -102,6 +103,7 @@ internal fun BrinkBookmarkCard(
                     leadingIcon = { Icon(BrinkSymbols.Share, null) }, enabled = writable,
                     onClick = { menu = false; feedback(BrinkHaptic.Press); onShare() })
             }
+            BrinkBookmarkPlaylistItem(playlistEntry { menu = false })
             if (onOpenEpisode != null) {
                 BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
                     leadingIcon = { Icon(BrinkSymbols.Notes, null) },
@@ -230,4 +232,11 @@ internal fun BrinkBookmarkDeleteDialog(bookmark: Bookmark, writable: Boolean, on
             }
         },
     )
+}
+
+
+@Composable
+internal fun BrinkBookmarkPlaylistItem(entry: BrinkMenuEntry) {
+    BrinkMoreItem(text = { Text(entry.label) }, enabled = entry.enabled, onClick = entry.onClick,
+        leadingIcon = { Icon(entry.icon ?: BrinkSymbols.PlaylistAdd, null) })
 }

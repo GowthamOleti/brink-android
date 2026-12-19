@@ -95,8 +95,8 @@ internal class BrinkChromePlacement(
     val reserveExpanded get() = !compact || transition.currentState != transition.targetState || transition.isRunning
     fun progress() = movement.value.coerceIn(0f, 1f)
 
-    fun createButtonDrop() = brinkCreateButtonDrop(
-        progress(), inlinePlayer, reserveExpanded, TabRowHeight.value, PlayerRowHeight.value,
+    fun createButtonDrop(measuredChrome: Dp) = brinkCreateButtonDrop(
+        progress(), inlinePlayer, measuredChrome.value, TabRowHeight.value, PlayerRowHeight.value,
     ).dp
 }
 

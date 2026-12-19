@@ -55,7 +55,7 @@ class BrinkRepository(context: Context) {
 
     private fun readResponse(raw: String, register: (HttpURLConnection) -> Unit, connectMs: Int = 12_000,
         readMs: Int = 18_000, range: String? = null, consume: (HttpURLConnection) -> String): String {
-        var target = https(raw)
+        var target = publisherRequestUrl(raw)
         repeat(6) {
             val connection = URI(target).toURL().openConnection() as HttpURLConnection
             connection.connectTimeout = connectMs
@@ -69,7 +69,7 @@ class BrinkRepository(context: Context) {
                 val status = connection.responseCode
                 if (status in 300..399) {
                     val location = connection.getHeaderField("Location") ?: brinkFail(R.string.brink_ui2_feed_redirect_missing)
-                    target = https(URI(target).resolve(location).toString())
+                    target = publisherRequestUrl(URI(target).resolve(location).toString())
                 } else {
                     brinkCheck(status in 200..299, R.string.brink_ui2_feed_http_status, status)
                     return consume(connection)
@@ -646,12 +646,29 @@ class BrinkRepository(context: Context) {
         internal fun writeShow(show: Show): JSONObject = BrinkCatalogCodec.legacyShow(show)
         internal fun readShow(row: JSONObject): Show = BrinkCatalogCodec.legacyShow(row)
 
+        // Rebuilding from decoded path/query changes signed URLs and escaped separators.
+        internal fun publisherRequestUrl(raw: String): String {
+            val uri = URI(raw.trim())
+            brinkRequire(uri.scheme.equals("https", true) || uri.scheme.equals("http", true), R.string.brink_ui2_feed_url_scheme)
+            brinkRequire(!uri.host.isNullOrBlank() && uri.userInfo == null, R.string.brink_ui2_feed_url_invalid)
+            val origin = URI("https", null, uri.host, if (uri.port == 80) -1 else uri.port, null, null, null)
+            return URI(origin.toString() + uri.rawPath + (uri.rawQuery?.let { "?$it" } ?: "")).toASCIIString()
+        }
+
+        private val chapterClock = Regex("""[0-9]+(?::[0-5][0-9]){1,2}(?:[.,][0-9]+)?""")
+
         internal fun parseChapters(raw: String, baseUrl: String = ""): List<Chapter> {
-            val rows = JSONObject(raw).optJSONArray("chapters") ?: JSONArray()
+            val json = raw.removePrefix("\uFEFF").trimStart()
+            val rows = if (json.startsWith("[")) JSONArray(json) else JSONObject(json).getJSONArray("chapters")
             return (0 until rows.length()).mapNotNull { index ->
                 val row = rows.optJSONObject(index) ?: return@mapNotNull null
-                val start = row.optDouble("startTime", -1.0)
-                if (!start.isFinite() || start < 0 || start > Long.MAX_VALUE / 1000.0) return@mapNotNull null
+                val key = if (row.has("startTime")) "startTime" else "start"
+                val value = row.optString(key).trim()
+                val startMs = if (chapterClock.matches(value)) BrinkFeedParser.timeMs(value) else {
+                    val seconds = row.optDouble(key, -1.0)
+                    if (!seconds.isFinite() || seconds < 0 || seconds > Long.MAX_VALUE / 1000.0) return@mapNotNull null
+                    (seconds * 1000).toLong()
+                }
                 val image = sequenceOf("img", "image", "imageUrl", "imageurl").mapNotNull { key ->
                     val value = row.opt(key)
                     val url = when (value) {
@@ -661,7 +678,7 @@ class BrinkRepository(context: Context) {
                     }
                     BrinkChapterArtworkPolicy.resolveUrl(url, baseUrl)
                 }.firstOrNull()
-                Chapter((start * 1000).toLong(), row.optString("title").ifBlank { "Chapter ${index + 1}" }, row.optString("url"), image.orEmpty())
+                Chapter(startMs, row.optString("title").ifBlank { "Chapter ${index + 1}" }, row.optString("url"), image.orEmpty())
             }.sortedBy { it.startMs }.distinctBy { it.startMs }
         }
 

@@ -66,6 +66,24 @@ internal object BrinkWidgetArt {
         return out
     }
 
+    /** Centre-cropped rounded-square artwork for pre-API-31 RemoteViews where clipToOutline is unavailable. */
+    fun rounded(source: Bitmap, cornerRadiusPx: Float): Bitmap? {
+        val size = minOf(source.width, source.height)
+        if (size <= 0) return null
+        val out = runCatching { createBitmap(size, size) }.getOrNull() ?: return null
+        val shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(android.graphics.Matrix().apply {
+                setTranslate(-(source.width - size) / 2f, -(source.height - size) / 2f)
+            })
+        }
+        val radius = cornerRadiusPx.coerceIn(0f, size / 2f)
+        Canvas(out).drawRoundRect(
+            0f, 0f, size.toFloat(), size.toFloat(), radius, radius,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader },
+        )
+        return out
+    }
+
     fun night(context: Context): Boolean =
         context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
@@ -114,30 +132,44 @@ internal object BrinkWidgetArt {
         )
     }
 
-    // Explicitly reset tints when a launcher reuses views after a cover or preference change.
+    // Explicitly reset tints when a launcher reuses views after a preference change.
+    @Suppress("UNUSED_PARAMETER")
     fun colors(context: Context, art: Bitmap?): BrinkWidgetPalette? {
         if (android.os.Build.VERSION.SDK_INT < 31) return null
         val night = night(context)
         if (BrinkWidgetColors.enabled(context)) return wallpaper(context, night)
-        return art?.let { palette(it, night) } ?: BrinkWidgetPalette(
+        return BrinkWidgetPalette(
             context.getColor(R.color.brink_widget_surface), context.getColor(R.color.brink_widget_ink),
             context.getColor(R.color.brink_widget_muted), context.getColor(R.color.brink_widget_button),
             context.getColor(R.color.brink_widget_accent), context.getColor(R.color.brink_widget_accent_ink),
         )
     }
 
-    /** Wallpaper tones for the opt-in Appearance setting (Android 12+ only). */
+    /** Wallpaper tones matching Pocket Casts' Glance theme tokens (Android 12+ only). */
     fun wallpaper(context: Context, night: Boolean): BrinkWidgetPalette? {
         if (android.os.Build.VERSION.SDK_INT < 31) return null
         fun c(id: Int) = context.getColor(id)
-        return if (night) BrinkWidgetPalette(
-            surface = c(android.R.color.system_accent2_800), ink = c(android.R.color.system_accent1_50),
-            muted = c(android.R.color.system_accent1_200), container = c(android.R.color.system_accent2_700),
-            accent = c(android.R.color.system_accent1_200), onAccent = c(android.R.color.system_accent1_900),
-        ) else BrinkWidgetPalette(
-            surface = c(android.R.color.system_accent1_100), ink = c(android.R.color.system_accent1_900),
-            muted = c(android.R.color.system_accent1_700), container = c(android.R.color.system_accent1_200),
-            accent = c(android.R.color.system_accent1_600), onAccent = c(android.R.color.system_accent1_0),
-        )
+        fun muted(color: Int) = (color and 0x00FFFFFF) or 0x99000000.toInt()
+        return if (night) {
+            val ink = c(android.R.color.system_accent2_100)
+            BrinkWidgetPalette(
+                surface = c(android.R.color.system_accent2_700),
+                ink = ink,
+                muted = muted(ink),
+                container = c(android.R.color.system_accent2_800),
+                accent = c(android.R.color.system_accent2_200),
+                onAccent = c(android.R.color.system_accent2_800),
+            )
+        } else {
+            val ink = c(android.R.color.system_accent2_900)
+            BrinkWidgetPalette(
+                surface = c(android.R.color.system_accent2_100),
+                ink = ink,
+                muted = muted(ink),
+                container = c(android.R.color.system_accent2_0),
+                accent = c(android.R.color.system_accent2_600),
+                onAccent = c(android.R.color.system_accent2_0),
+            )
+        }
     }
 }

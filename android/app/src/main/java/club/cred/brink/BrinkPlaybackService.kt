@@ -17,6 +17,8 @@ import java.util.concurrent.CompletableFuture
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
+private const val PERIODIC_CHECKPOINT_INTERVAL_MS = 10_000L
+
 /** Player access stays on main. Catalog decoding and ordered durable checkpoints never run there. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 class BrinkPlaybackService : MediaLibraryService() {
@@ -59,6 +61,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var lastPosition = 0L
     private var lastDuration = 0L
     private var lastTick = SystemClock.elapsedRealtime()
+    private var lastPeriodicCheckpointAt = 0L
     private var wasPlaying = false
     private var lastQueue: List<String> = emptyList()
     private var queueTimeline = -1L
@@ -249,7 +252,10 @@ class BrinkPlaybackService : MediaLibraryService() {
         publisherAdJob = serviceScope.launch {
             try {
                 val app = this@BrinkPlaybackService
-                val episode = BrinkPersistenceExecutor.submit { BrinkCatalogStore.episode(app, id) }.awaitResult() ?: return@launch
+                val episode = withContext(Dispatchers.IO) {
+                    if (settings.skipPublisherAds) BrinkCatalogStore.episode(app, id)
+                    else BrinkCatalogStore.preview(app, id)
+                } ?: return@launch
                 if (token != publisherAdSerial || closing || (!settings.skipRepeatedAds && episode.chapters.none { BrinkPublisherAdPolicy.marked(it.title) })) return@launch
                 publisherAdSource = PublisherAdSource(id, episode.audio, if (settings.skipPublisherAds) episode.chapters else emptyList(),
                     episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000)
@@ -383,11 +389,14 @@ class BrinkPlaybackService : MediaLibraryService() {
         // Runs every 2s only while playing. The tick after a pause still runs once, then stops;
         // pause, seek, queue and transition checkpoints come from onEvents and explicit calls.
         override fun run() {
-            engine?.takeIf { it.isPlaying && currentPlaybackSettings().autoBookmarks }?.let {
+            val playing = engine?.isPlaying == true
+            val now = SystemClock.elapsedRealtime()
+            engine?.takeIf { playing && currentPlaybackSettings().autoBookmarks }?.let {
                 captures.tick(it.currentMediaItem?.mediaId, it.currentPosition)
             }
-            checkOutro(); checkCompletionWindow(); checkpoint()
-            if (engine?.isPlaying == true) handler.postDelayed(this, 2_000)
+            checkOutro(); checkCompletionWindow()
+            if (!playing || now - lastPeriodicCheckpointAt >= PERIODIC_CHECKPOINT_INTERVAL_MS) checkpoint()
+            if (playing) handler.postDelayed(this, 2_000)
         }
     }
     private val flipPause by lazy { BrinkFlipPause(this) { engine?.takeIf { it.isPlaying }?.pause() } }
@@ -1098,7 +1107,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         } }
         explicitlyCleared = false
         lastId = id; lastQueue = queue; lastPosition = position
-        lastDuration = player.duration.coerceAtLeast(0); lastTick = now; wasPlaying = player.isPlaying
+        lastDuration = player.duration.coerceAtLeast(0); lastTick = now; lastPeriodicCheckpointAt = now; wasPlaying = player.isPlaying
         return future
     }
 

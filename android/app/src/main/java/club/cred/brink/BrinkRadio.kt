@@ -82,7 +82,10 @@ class BrinkRadioService : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
         setMediaNotificationProvider(DefaultMediaNotificationProvider.Builder(this).setNotificationId(19287).build())
-        val player = ExoPlayer.Builder(this).setAudioAttributes(AudioAttributes.DEFAULT, true)
+        val player = ExoPlayer.Builder(this)
+            .setAudioAttributes(AudioAttributes.DEFAULT, true)
+            .setLoadControl(brinkPlaybackLoadControl(BrinkDeviceProfile.from(this).constrained))
+            .setWakeMode(androidx.media3.common.C.WAKE_MODE_NETWORK)
             .setHandleAudioBecomingNoisy(true).build()
         radio = MediaSession.Builder(this, player).setId("brink-radio").build()
     }

@@ -166,17 +166,25 @@ internal class BrinkRoomHost(private val scope: CoroutineScope) {
         task = scope.launch {
             var room: BrinkRoom? = null
             try {
+                var lastPayload = ""
+                var lastSentAt = 0L
                 withTimeout(12000) {
                     withContext(Dispatchers.IO) { room = open() }
                     val host = checkNotNull(room)
                     val first = snapshot() ?: throw RoomError(R.string.brink_room_changed)
                     withContext(Dispatchers.IO) { host.update(first) }
+                    lastPayload = first
+                    lastSentAt = android.os.SystemClock.elapsedRealtime()
                     status = RoomStatus.Ready(host.invitation)
                 }
                 while (isActive) {
                     delay(900)
                     val payload = snapshot() ?: throw RoomError(R.string.brink_room_changed)
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    if (!local && payload == lastPayload && now - lastSentAt < 5_000L) continue
                     withContext(Dispatchers.IO) { room?.update(payload) }
+                    lastPayload = payload
+                    lastSentAt = android.os.SystemClock.elapsedRealtime()
                 }
             } catch (e: Exception) {
                 if (e is CancellationException && e !is TimeoutCancellationException) throw e

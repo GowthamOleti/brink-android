@@ -119,11 +119,14 @@ class BrinkEpisodeToolsTest {
     @Test fun coldAndLiveWidgetRowsAreBoundedAndExcludeCurrent() {
         save(80)
         BrinkStorage.write(app, "playback", PlaybackSnapshot("id0", listOf("id1", "id2", "id3", "id4")).json().toString())
-        assertEquals(0, BrinkWidgetStateReader.rows(160))
+        assertEquals(0, BrinkWidgetStateReader.rows(159))
+        assertEquals(1, BrinkWidgetStateReader.rows(160))
         assertEquals(3, BrinkWidgetStateReader.rows(400))
-        assertEquals(listOf("id1", "id2", "id3"), BrinkWidgetStateReader.read(app, null, rowCount = 9).upcoming.map { it.id })
+        assertEquals(BrinkWidgetStateReader.LARGE_QUEUE_LIMIT, BrinkWidgetStateReader.rows(1200))
+        assertEquals(listOf("id1", "id2", "id3", "id4"), BrinkWidgetStateReader.read(app, null, rowCount = 12).upcoming.map { it.id })
         val live = BrinkWidgetLiveState(episodeId = "id2", upcoming = listOf("id2", "id4"))
-        assertEquals(listOf(BrinkWidgetEpisode("id4", "Title 4", 80000)), BrinkWidgetStateReader.read(app, live, rowCount = 2).upcoming)
+        assertEquals(listOf(BrinkWidgetEpisode("id4", "Title 4", 80000, artworkRes = BrinkArtworkFallback.forShow("show"))),
+            BrinkWidgetStateReader.read(app, live, rowCount = 2).upcoming)
         assertTrue(BrinkWidgetStateReader.read(app, live).upcoming.isEmpty())
         assertNotEquals(BrinkWidgetIntents.target(app, 1, BrinkWidgetAction.Queue, "id1"),
             BrinkWidgetIntents.target(app, 1, BrinkWidgetAction.Queue, "id2"))

@@ -139,6 +139,14 @@ internal fun BrinkDiscoverEpisodePoster(
     }
 }
 
+private val POSTER_WHITESPACE = Regex("\\s+")
+
+internal fun BrinkEpisodePosterSummary(description: String): String {
+    val plain = if (!description.contains('<') && !description.contains('&')) description
+        else HtmlCompat.fromHtml(description, HtmlCompat.FROM_HTML_MODE_COMPACT).toString()
+    return plain.replace(POSTER_WHITESPACE, " ").trim()
+}
+
 @Composable
 internal fun BrinkEpisodePoster(
     title: String, showTitle: String, description: String, publishedAt: Long, durationMs: Long,
@@ -152,10 +160,7 @@ internal fun BrinkEpisodePoster(
     val surface = dominant ?: MaterialTheme.colorScheme.surfaceContainer
     val ink = BrinkArtworkTones.ink(surface)
     val accessibility = LocalDensity.current.fontScale >= 1.6f
-    val summary = if (accessibility) "" else remember(description) {
-        HtmlCompat.fromHtml(description, HtmlCompat.FROM_HTML_MODE_COMPACT).toString()
-            .replace(Regex("\\s+"), " ").trim()
-    }
+    val summary = if (accessibility) "" else remember(description) { BrinkEpisodePosterSummary(description) }
     val density = LocalDensity.current
     val titleStyle = MaterialTheme.typography.titleSmallEmphasized
     val measurer = rememberTextMeasurer()

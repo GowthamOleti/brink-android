@@ -6,6 +6,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -175,8 +176,10 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, onEx
         ) {
             Box(Modifier.fillMaxWidth().height(BrinkChromeHeight), contentAlignment = Alignment.CenterStart) {
                 val activeTab = destinations.firstOrNull { it.id == selected } ?: BrinkTab.Inbox
+                val calm = rememberBrinkDeviceProfile().calmMotion
+                val widthSpec = if (calm) snap<Float>() else motion.fastSpatialSpec()
                 val weights = destinations.map { tab ->
-                    animateFloatAsState(if (tab == activeTab) 1f else 0f, motion.fastSpatialSpec(), label = "${tab.label} tab width")
+                    animateFloatAsState(if (tab == activeTab) 1f else 0f, widthSpec, label = "${tab.label} tab width")
                 }
                 // A single selected glyph rides the shrinking pill all the way into the shortcut.
                 // The full-width layout stays measured while only placement and layers change.
@@ -188,8 +191,9 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, onEx
                             val active = destination == activeTab
                             val interactions = remember { MutableInteractionSource() }
                             val pressed by interactions.collectIsPressedAsState()
-                            val radius by animateDpAsState(if (pressed) 16.dp else buttonHeight / 2,
-                                motion.fastSpatialSpec(), label = "tab corners")
+                            val targetRadius = if (pressed) 16.dp else buttonHeight / 2
+                            val radius = if (calm) targetRadius else animateDpAsState(targetRadius,
+                                motion.fastSpatialSpec(), label = "tab corners").value
                             val targetFill = if (active) brinkPastelAccent(destination.id) else colors.surfaceContainerHigh
                             val fill = if (animateColor) animateColorAsState(targetFill, motion.fastEffectsSpec(),
                                 label = "tab color").value else targetFill
@@ -315,12 +319,39 @@ internal fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queue
     // Let the neighbour compress while keeping a 48 dp touch target on the 56 dp cards.
     val compression = (height - 48.dp).coerceIn(0.dp, 8.dp)
     val animateWidths = rememberBrinkDeviceProfile().decorativeEffects && compression > 0.dp
+    if (!animateWidths) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Button(onClick = playAction, enabled = primaryEnabled, shape = shape, colors = playColors,
+                interactionSource = sources[0], modifier = Modifier.weight(1f).height(height)) {
+                if (primaryIcon == null) BrinkPlaybackGlyph(active) else Icon(primaryIcon, null)
+                Spacer(Modifier.width(BrinkSpacing.space100)); Text(if (active) stringResource(R.string.brink_ui_pause_858e4b) else playLabel, maxLines = 1)
+            }
+            if (showQueue) {
+                FilledTonalIconButton(onClick = queueAction, enabled = queueEnabled,
+                    shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape),
+                    interactionSource = sources[1], modifier = Modifier.size(height)) {
+                    Icon(if (queued) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd, stringResource(if (queued) R.string.brink_ui_in_up_next_remove_from_up_next_b8a5cc else R.string.brink_ui_add_to_queue_34b25c))
+                }
+            }
+            FilledTonalIconButton(onClick = onMore, enabled = editable, interactionSource = sources[2],
+                shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
+                modifier = Modifier.size(height)) {
+                Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title))
+            }
+        }
+        return
+    }
     ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
             Button(onClick = playAction, enabled = primaryEnabled, shape = shape, colors = playColors,
                 interactionSource = sources[0], modifier = Modifier.weight(1f).height(height)
-                    .then(if (animateWidths) Modifier.animateWidth(sources[0], compressionLimit = compression) else Modifier)) {
+                    .animateWidth(sources[0], compressionLimit = compression)) {
                 if (primaryIcon == null) BrinkPlaybackGlyph(active) else Icon(primaryIcon, null)
                 Spacer(Modifier.width(BrinkSpacing.space100)); Text(if (active) stringResource(R.string.brink_ui_pause_858e4b) else playLabel, maxLines = 1)
             }
@@ -331,8 +362,7 @@ internal fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queue
             FilledTonalIconButton(onClick = queueAction, enabled = queueEnabled,
                 shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape),
                 interactionSource = sources[1],
-                modifier = Modifier.size(height)
-                    .then(if (animateWidths) Modifier.animateWidth(sources[1], compressionLimit = compression) else Modifier)) {
+                modifier = Modifier.size(height).animateWidth(sources[1], compressionLimit = compression)) {
                 Icon(if (queued) BrinkSymbols.PlaylistAddCheck else BrinkSymbols.PlaylistAdd, stringResource(if (queued) R.string.brink_ui_in_up_next_remove_from_up_next_b8a5cc else R.string.brink_ui_add_to_queue_34b25c))
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(if (queued) R.string.brink_ui_remove_from_up_next_357fcf else R.string.brink_ui_add_to_queue_34b25c)) },
@@ -342,8 +372,7 @@ internal fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queue
             FilledTonalIconButton(onClick = onMore, enabled = editable, interactionSource = sources[2],
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                     pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                modifier = Modifier.size(height)
-                    .then(if (animateWidths) Modifier.animateWidth(sources[2], compressionLimit = compression) else Modifier)) {
+                modifier = Modifier.size(height).animateWidth(sources[2], compressionLimit = compression)) {
                 Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title))
             }
         }, menuContent = { menu -> DropdownMenuItem(

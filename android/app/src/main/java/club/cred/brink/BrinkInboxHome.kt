@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.style.TextOverflow
@@ -1188,9 +1189,9 @@ internal fun BrinkFeedEpisodeCard(
     } else null
     val tinted = palette
     val target = tinted?.background ?: outer.surfaceContainerLow
-    val container = if (device.decorativeEffects) {
-        animateColorAsState(target, MaterialTheme.motionScheme.fastEffectsSpec(), label = "Feed card tint").value
-    } else target
+    val containerState = if (device.decorativeEffects) {
+        animateColorAsState(target, MaterialTheme.motionScheme.fastEffectsSpec(), label = "Feed card tint")
+    } else null
     val shape = MaterialTheme.shapes.extraLarge
     val newIndicator = if (isNew) {
         val label = stringResource(R.string.brink_label_new)
@@ -1201,10 +1202,12 @@ internal fun BrinkFeedEpisodeCard(
         }
     } else Modifier
     Card(shape = shape,
-        modifier = modifier.fillMaxWidth().clip(shape).then(newIndicator)
+        modifier = modifier.fillMaxWidth().clip(shape)
+            .then(if (containerState != null) Modifier.drawBehind { drawRect(containerState.value) } else Modifier)
+            .then(newIndicator)
             .brinkContextClick(enabled, onContextMenu)
             .combinedClickable(enabled = enabled, role = Role.Button, onClick = onOpen, onLongClick = onLongPress),
-        colors = CardDefaults.cardColors(containerColor = container,
+        colors = CardDefaults.cardColors(containerColor = if (containerState != null) Color.Transparent else target,
             contentColor = tinted?.onBackground ?: contentColorFor(outer.surfaceContainerLow))) {
       MaterialTheme(colorScheme = tinted ?: outer) {
         val largeType = LocalDensity.current.fontScale >= 1.4f

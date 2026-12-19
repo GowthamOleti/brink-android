@@ -4,6 +4,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkFeedParserTest {
+    @Test fun rssChapterLinkKeepsEscapedPathAndQueryThroughPlaybackRequest() {
+        val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title>
+            <item><title>Episode</title><enclosure url="https://example.com/audio.mp3"/>
+            <podcast:chapters url="/chapters/a%2Fb.json?key=x%26y%3Dz&amp;sig=a%2Bb%3D" type="application/json+chapters"/>
+            </item></channel></rss>"""
+        val episode = BrinkFeedParser.parse(xml, show()).episodes.single()
+        val link = BrinkChapterArtworkPolicy.resolveUrl(episode.chaptersUrl, episode.feedUrl)!!
+        assertEquals("https://example.com/chapters/a%2Fb.json?key=x%26y%3Dz&sig=a%2Bb%3D",
+            BrinkRepository.publisherRequestUrl(link))
+    }
+
+    @Test fun chapterFilesAcceptClockTimesAndIgnoreInvalidRows() {
+        val rows = """[{"startTime":"01:02:03.500"},{"start":"0:15"},{"startTime":"bad"},{"startTime":0}]"""
+        assertEquals(listOf(0L, 15000L, 3723500L), BrinkRepository.parseChapters(rows).map { it.startMs })
+        assertEquals(4L, BrinkRepository.parseChapters("\uFEFF" + """{"chapters":[{"startTime":4}]}""").single().startMs / 1000)
+    }
+
     @Test fun relativeInlineChapterImageUsesTheFeedAsItsBase() {
         val xml = """<rss xmlns:psc="http://podlove.org/simple-chapters"><channel><title>Show</title><item><title>Episode</title><enclosure url="https://example.com/audio.mp3"/><psc:chapters><psc:chapter start="00:00:00" title="Opening" image="../images/opening.jpg"/></psc:chapters></item></channel></rss>"""
         val original = Show("show", "Show", "", "", "", R.drawable.vergecast, emptyList(), "https://example.com/feeds/show.xml")

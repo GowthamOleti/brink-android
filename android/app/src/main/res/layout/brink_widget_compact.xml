@@ -1,10 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent">
-    <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:importantForAccessibility="no" android:scaleType="fitCenter" android:src="@drawable/brink_widget_art_placeholder" />
-    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center"
-        android:importantForAccessibility="no" android:src="@drawable/brink_widget_art_cookie" android:tint="#F5101010" />
-    <ImageButton android:id="@+id/widget_play" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:padding="@dimen/brink_space_125" android:scaleType="center" android:background="@null" android:tint="#FFFFFF"
-        android:src="@drawable/brink_widget_play_icon" android:contentDescription="@string/brink_ui_play_podcast_94aeb8" />
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="31"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/brink_widget_card_bg"
+    android:clipToOutline="true">
+
+    <FrameLayout
+        android:id="@+id/widget_art_placeholder"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/widget_logo_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/brink_widget_circle"
+            android:tint="@color/brink_widget_accent" />
+
+        <ImageView
+            android:id="@+id/widget_logo_fg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_launcher_monochrome"
+            android:tint="@color/brink_widget_accent_ink" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/widget_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <ImageButton
+        android:id="@+id/widget_play"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:background="@drawable/brink_widget_rounded_rect"
+        android:contentDescription="@string/brink_ui_play_podcast_94aeb8"
+        android:padding="@dimen/brink_space_100"
+        android:scaleType="fitCenter"
+        android:src="@drawable/brink_widget_play_icon" />
 </FrameLayout>
