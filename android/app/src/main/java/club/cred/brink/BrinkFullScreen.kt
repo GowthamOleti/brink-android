@@ -14,7 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloat
@@ -59,16 +59,19 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
     zoomFrom: (() -> Rect?)? = null,
+    pull: BrinkPlayerPull? = null,
     statusBarColor: Color? = null,
     showTopFade: Boolean = true,
     inWindow: Boolean = false,
     paneTitle: String? = null,
     detailPane: Boolean = false,
     content: @Composable (dismiss: () -> Unit) -> Unit) {
-    val visibility = remember { MutableTransitionState(false).apply { targetState = true } }
+    val visibility = remember { MutableTransitionState(pull?.active == true).apply { targetState = true } }
     var closing by remember { mutableStateOf(false) }
-    val decorative = rememberBrinkDeviceProfile().decorativeEffects
-    val openingBounds = remember { zoomFrom?.takeIf { decorative }?.invoke() }
+    val profile = rememberBrinkDeviceProfile()
+    val decorative = profile.decorativeEffects
+    val simple = profile.simpleNavigation
+    val openingBounds = remember { pull?.takeIf { it.active }?.start ?: zoomFrom?.takeIf { decorative }?.invoke() }
     var zoomBounds by remember { mutableStateOf(openingBounds) }
     val backPreview = remember { Animatable(0f) }
     val latestDismiss by rememberUpdatedState(onDismiss)
@@ -83,11 +86,10 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         if (closing && visibility.isIdle && !visibility.currentState) latestDismiss()
     }
     val motion = MaterialTheme.motionScheme
-    // A pushed page enters on the emphasized curve and leaves sooner, as M3 times exits.
-    val enterSlide = tween<IntOffset>(BrinkTransitionMotion.PageMillis, easing = BrinkTransitionMotion.Emphasized)
-    val enterFade = tween<Float>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedDecelerate)
-    val exitSlide = tween<IntOffset>(BrinkTransitionMotion.TopLevelMillis, easing = BrinkTransitionMotion.EmphasizedAccelerate)
-    val exitFade = tween<Float>(200, easing = BrinkTransitionMotion.EmphasizedAccelerate)
+    val enterSlide = if (decorative) motion.defaultSpatialSpec<IntOffset>() else snap()
+    val enterFade = if (decorative) motion.defaultEffectsSpec<Float>() else snap()
+    val exitSlide = if (decorative) motion.fastSpatialSpec<IntOffset>() else snap()
+    val exitFade = if (decorative) motion.fastEffectsSpec<Float>() else snap()
     val forwardSign = BrinkNavDirection.Forward.physicalSign(LocalLayoutDirection.current == LayoutDirection.Rtl)
     val bars: @Composable () -> Unit = {
         val view = LocalView.current
@@ -117,7 +119,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         val background = MaterialTheme.colorScheme.background
         val fold = brinkWindowFold()
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        val pane = if (detailPane && !spanFold && zoomFrom == null)
+        val pane = if (detailPane && !spanFold)
             BrinkAdaptivePolicy.detailPane(maxWidth.value, maxHeight.value, fold, rtl) else null
         if (pane != null) AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = EnterTransition.None, exit = ExitTransition.None) {
@@ -149,14 +151,16 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
             }
         } else AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
             enter = when {
+                simple -> slideInHorizontally(androidx.compose.animation.core.tween(220)) { it * forwardSign }
                 openingBounds != null -> EnterTransition.None
-                zoomFrom != null -> slideInVertically(motion.defaultSpatialSpec()) { playerLiftPx } + fadeIn(motion.defaultEffectsSpec())
-                else -> slideInHorizontally(enterSlide) { pageOffset } + fadeIn(enterFade)
+                zoomFrom != null -> slideInVertically(enterSlide) { playerLiftPx } + fadeIn(enterFade)
+                else -> fadeIn(enterFade) + if (decorative) scaleIn(motion.fastSpatialSpec(), .965f) else EnterTransition.None
             },
             exit = when {
+                simple -> slideOutHorizontally(androidx.compose.animation.core.tween(190)) { it * forwardSign }
                 openingBounds != null -> ExitTransition.None
-                zoomFrom != null -> slideOutVertically(motion.defaultSpatialSpec()) { playerLiftPx } + fadeOut(motion.defaultEffectsSpec())
-                else -> slideOutHorizontally(exitSlide) { pageOffset } + fadeOut(exitFade)
+                zoomFrom != null -> slideOutVertically(exitSlide) { playerLiftPx } + fadeOut(exitFade)
+                else -> fadeOut(exitFade) + if (decorative) scaleOut(motion.fastSpatialSpec(), .98f) else ExitTransition.None
             }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
                 Surface(modifier, color = background) {
@@ -176,16 +180,26 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                     }
                 }
             }
-            if (openingBounds == null) page(Modifier.fillMaxSize())
+            if (openingBounds == null && pull == null) page(Modifier.fillMaxSize())
             else {
                 val progress by transition.animateFloat(
-                    transitionSpec = { motion.slowSpatialSpec() }, label = "Player zoom"
+                    transitionSpec = { if (decorative && openingBounds != null) motion.slowSpatialSpec() else snap() },
+                    label = "Player zoom"
                 ) { if (it == EnterExitState.Visible) 1f else 0f }
                 var origin by remember { mutableStateOf(Offset.Unspecified) }
-                Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.localToScreen(Offset.Zero) }) {
-                    page(Modifier.fillMaxSize().brinkPlayerZoom({ zoomBounds }, { origin }, {
-                        progress * (1f - .32f * backPreview.value)
-                    }))
+                val viewport = Modifier.fillMaxSize().onGloballyPositioned { origin = it.localToScreen(Offset.Zero) }
+                Box(pull?.overlay(viewport, { origin }, background) ?: viewport) {
+                    val layer = when {
+                        pull?.active == true -> {
+                            // The full player owns the pointer stream throughout a downward drag.
+                            if (pull.collapsing) Modifier else Modifier.blockChromeInput()
+                        }
+                        openingBounds == null -> Modifier
+                        else -> Modifier.brinkPlayerZoom({ zoomBounds }, { origin }, {
+                            progress * (1f - .32f * backPreview.value)
+                        }, poster = detailPane)
+                    }
+                    page(Modifier.fillMaxSize().then(layer))
                 }
             }
         }
@@ -201,7 +215,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                 events.collect { event ->
                     if (preview) backPreview.snapTo(event.progress.coerceIn(0f, 1f))
                 }
-                dismiss()
+                if (pull?.active == true) pull.reset() else dismiss()
             } finally {
                 if (preview && !closing) scope.launch { backPreview.animateTo(0f, backSettle) }
             }
@@ -210,7 +224,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
         // Accessibility services re-read the whole tree as the zoom moves it; expose the player once it
         // has settled. The caller clears the page underneath, so the pane is all that remains.
-        val settled = visibility.isIdle && visibility.currentState
+        val settled = visibility.isIdle && visibility.currentState && pull?.active != true
         Box(Modifier.fillMaxSize()
             .then(if (settled) Modifier.semantics { paneTitle?.let { this.paneTitle = it } } else Modifier.clearAndSetSemantics { })
             .focusRequester(focus).focusTarget()) {

@@ -79,13 +79,13 @@ internal fun hasPlayerChapters(episode: Episode, state: BrinkState): Boolean =
 
 /** Use in the episode-title fallback branch. Navigation and sheet also guard their own loader. */
 @Composable
-internal fun BrinkPlayerChapterLoader(episode: Episode, state: BrinkState, model: BrinkViewModel) {
-    LaunchedEffect(episode.id) { if (state.chaptersEpisodeId != episode.id) model.loadChapters(episode) }
+internal fun BrinkPlayerChapterLoader(episode: Episode, model: BrinkViewModel) {
+    LaunchedEffect(episode.id, episode.chaptersUrl) { model.ensureChapters(episode) }
 }
 
 @Composable
 internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: BrinkViewModel, colors: BrinkPlayerControlColors, modifier: Modifier = Modifier) {
-    BrinkPlayerChapterLoader(episode, state, model)
+    BrinkPlayerChapterLoader(episode, model)
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)
     val timeline = remember(source, duration) { BrinkChapterTimeline(source, duration) }
@@ -155,7 +155,7 @@ private fun ChapterArrow(previous: Boolean, enabled: Boolean, progress: () -> Fl
 /** Public slot for the player's Chapters pill; the native sheet owns drag, scrim and back dismissal. */
 @Composable
 internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
-    BrinkPlayerChapterLoader(episode, state, model)
+    BrinkPlayerChapterLoader(episode, model)
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)

@@ -1,5 +1,9 @@
 package club.cred.brink
 
+internal fun shouldLoadChapters(episode: Episode, state: BrinkState, requestedUrl: String?, reconnected: Boolean): Boolean =
+    state.chaptersEpisodeId != episode.id || requestedUrl != episode.chaptersUrl ||
+        (reconnected && state.chaptersError != null && !state.chaptersLoading)
+
 /** Prepared once per chapter list/duration. Playback ticks only perform a boundary lookup. */
 internal class BrinkChapterTimeline(chapters: List<Chapter>, durationMs: Long) {
     val durationMs: Long? = durationMs.takeIf { it > 0 }

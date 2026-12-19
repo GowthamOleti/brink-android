@@ -159,7 +159,7 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
         color = plateColor, contentColor = Color.White) {
         Box {
             if (glowColor != null && !bedtime) {
-                BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, glowColor, state.playing && !state.buffering)
+                BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, rememberArtworkTransitionColor(glowColor), state.playing && !state.buffering)
             }
             BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
@@ -178,7 +178,7 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
                         val cornerRadius = 12.dp
                         val sheen = if (motion.showingSheen) with(motion) { Modifier.sheenLayer(cornerRadius) } else Modifier
                         // Within one episode a chapter image change keeps the last cover up until it loads.
-                        key(cover.episodeId) { Cover(cover.resource, modifier = sheen, size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
+                        key(cover.episodeId) { Cover(cover.resource, modifier = sheen.playerPiece(PlayerPiece.Cover), size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
                             fallbackArtworkUrl = cover.fallbackUrl, holdPreviousArtwork = true) }
                     }
                     // Rewind, play and forward follow the timeline, so they keep left-to-right order in Arabic and Hebrew.
@@ -187,7 +187,7 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
                         BrinkStripTransport(playing = state.playing, buffering = state.buffering,
                             durationMs = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(episode.durationSeconds),
                             skipBack = state.skipBackSeconds, skipForward = state.skipForwardSeconds,
-                            secondary = secondary, playColor = playColor,
+                            playColor = playColor,
                             enabled = enabled && state.connected,
                             onBack = { feedback(BrinkHaptic.Press); model.skip(-state.skipBackSeconds) },
                             onPlay = { feedback(BrinkHaptic.Press); model.togglePlayback() },
@@ -211,19 +211,19 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
 
 @Composable
 private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs: Long, skipBack: Int, skipForward: Int,
-    secondary: BrinkPlayerButtonPalette, playColor: Color, enabled: Boolean,
+    playColor: Color, enabled: Boolean,
     onBack: () -> Unit, onPlay: () -> Unit, onForward: () -> Unit) {
     val sources = remember { List(3) { MutableInteractionSource() } }
-    val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
+    val animateSkips = rememberBrinkDeviceProfile().decorativeEffects
     val buttons = BrinkPlayerButtonLayout.transport
-    val skipColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill, contentColor = secondary.ink)
-    val playFill = BrinkArtworkTones.actionFill(Color.Black, brinkPlayerTransportFill(playColor))
+    val skipColors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)
+    val playFill = BrinkArtworkTones.actionFill(Color.Black, brinkPlayerTransportFill(rememberArtworkTransitionColor(playColor)))
     val playColors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = brinkPlayerPlayInk(playFill))
     val playLabel = stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_episode_b717b4)
     val loadingLabel = stringResource(R.string.brink_strip_loading)
     val backLabel = stringResource(R.string.brink_strip_skip_back, skipBack)
     val forwardLabel = stringResource(R.string.brink_strip_skip_forward, skipForward)
-    ButtonGroup(modifier = Modifier.widthIn(max = 176.dp).fillMaxWidth(),
+    ButtonGroup(modifier = Modifier.widthIn(max = 176.dp).fillMaxWidth().playerPiece(PlayerPiece.Transport),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
         verticalAlignment = Alignment.CenterVertically,
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) }) {
@@ -243,11 +243,7 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
             }
             customItem(buttonGroupContent = {
                 val source = sources[index]
-                val (shape, pressedShape) = brinkPlayerGroupShapes(index, buttons.size)
-                val resting = if (playButton) rememberBrinkCenterPlayPauseShape(playing) else shape
-                val shapes = IconButtonDefaults.shapes(shape = resting, pressedShape = pressedShape)
-                val widthMotion = if (animateWidths) Modifier.animateWidth(source, compressionLimit = 8.dp) else Modifier
-                val modifier = Modifier.weight(1f).then(widthMotion)
+                val modifier = Modifier.weight(1f)
                     .height(48.dp).semantics {
                         contentDescription = label
                         if (playButton && buffering) stateDescription = loadingLabel
@@ -259,22 +255,23 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                     val ring = remember(elapsed, durationMs) {
                         derivedStateOf { brinkProgressStep(elapsed.value, durationMs, BrinkRingProgressSteps) }
                     }
-                    FilledIconButton(onClick = action, enabled = enabled, modifier = modifier,
-                        colors = playColors, interactionSource = source, shapes = shapes) {
-                        Box(Modifier.widthIn(max = 40.dp).aspectRatio(1f), contentAlignment = Alignment.Center) {
+                    // Keep the rotating outline square inside the wider, evenly spaced dock slot.
+                    val playModifier = modifier.wrapContentSize().size(48.dp)
+                    BrinkTransportButton(playing, buffering, enabled, playModifier, playColors, action, source) {
+                        Box(Modifier.widthIn(max = 34.dp).aspectRatio(1f), contentAlignment = Alignment.Center) {
                             val ink = LocalContentColor.current
                             if (durationMs > 0) CircularProgressIndicator(
                                 progress = { ring.value },
                                 modifier = Modifier.fillMaxSize(), color = ink, trackColor = ink.copy(alpha = .3f),
                                 strokeWidth = 2.dp, gapSize = 0.dp)
-                            BrinkTransportGlyph(playing, buffering, size = 24.dp, loadingSize = 22.dp)
+                            BrinkTransportGlyph(playing, buffering, size = 28.dp, loadingSize = 22.dp)
                         }
                     }
                 } else {
                     var spins by remember { mutableIntStateOf(0) }
-                    FilledTonalIconButton(onClick = { spins++; action() }, enabled = enabled, modifier = modifier,
-                        colors = skipColors, shapes = shapes, interactionSource = source) {
-                        BrinkSkipGlyph(seconds, forward, 28.dp, spins)
+                    IconButton(onClick = { if (animateSkips) spins++; action() }, enabled = enabled, modifier = modifier,
+                        colors = skipColors, interactionSource = source) {
+                        BrinkSkipGlyph(seconds, forward, 34.dp, spins)
                     }
                 }
             }, menuContent = { menu ->
