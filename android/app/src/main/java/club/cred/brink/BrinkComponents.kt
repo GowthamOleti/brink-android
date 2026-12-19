@@ -315,13 +315,13 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     statusLabel: String? = null, showDownloadMenuAction: Boolean = true,
     extraFooter: @Composable () -> Unit = {},
     extraMenu: (@Composable (() -> Unit) -> Unit)? = null,
-    tapSurface: BrinkEpisodeTapSurface = BrinkEpisodeTapSurface.Other) {
+    tapSurface: BrinkEpisodeTapSurface = BrinkEpisodeTapSurface.Other, compactRow: Boolean = false) {
     EpisodeRow(episode, BrinkEpisodeRowUi.from(episode, state, model != null), onPlay, onShow, onQueue, onLike,
         onPlaylist, model, selection, durationLabel, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists),
         openDetails = openDetails, preferPlayback = preferPlayback, modifier = modifier, horizontalPadding = horizontalPadding,
         primaryPlayLabel = primaryPlayLabel, statusLabel = statusLabel, showPlayedLabel = showPlayedLabel,
         showDownloadMenuAction = showDownloadMenuAction, extraFooter = extraFooter, extraMenu = extraMenu,
-        tapSurface = tapSurface)
+        tapSurface = tapSurface, compactRow = compactRow)
 }
 
 @Composable
@@ -333,7 +333,8 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     showPlayedLabel: Boolean = true,
     showDownloadMenuAction: Boolean = true, extraMenu: (@Composable (() -> Unit) -> Unit)? = null,
     showPage: Boolean = false, showFallbackUrl: String = "", preferPlayback: Boolean = false,
-    extraFooter: @Composable () -> Unit = {}, tapSurface: BrinkEpisodeTapSurface = BrinkEpisodeTapSurface.Other) {
+    extraFooter: @Composable () -> Unit = {}, tapSurface: BrinkEpisodeTapSurface = BrinkEpisodeTapSurface.Other, compactRow: Boolean = false) {
+    val compact = showPage || compactRow
     // Settings › General › Tap an episode title. Details keeps the existing open-details behaviour.
     val titleTap = rememberBrinkEpisodeTap(episode, tapSurface, ui.downloadStatus, model, onPlay)
     var menu by remember { mutableStateOf(false) }
@@ -371,7 +372,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
     }
     val downloadStatus = ui.downloadStatus
     val duration = durationLabel ?: ui.durationMs.takeIf { it > 0 }?.let(::brinkDuration) ?: stringResource(R.string.brink_ui_duration_unavailable_507978)
-    val releaseMetadata = if (showPage) {
+    val releaseMetadata = if (compact) {
         val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
         remember(episode.date, episode.publishedAt, duration, locale, episode.seasonNumber, episode.episodeNumber) {
             val date = episode.publishedAt.takeIf { it > 0 }?.let { published ->
@@ -425,7 +426,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             .plus(listOfNotNull(download, share)).take(TRAILING_SWIPE_ACTIONS)
     }
     // Show pages keep the compact row and don't sample a pastel per row; the feed cards elsewhere do.
-    val colors = if (showPage) MaterialTheme.colorScheme else {
+    val colors = if (compact) MaterialTheme.colorScheme else {
         rememberEpisodeCardColors(episode.artwork, artworkUrl)
     }
     val height = 56.dp
@@ -562,7 +563,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
             if (menu) menuContent()
         }
     }
-    if (showPage) {
+    if (compact) {
         // The compact show-page row: cover, title, a three-line status and one trailing playback control, with the
         // listening progress underneath. A long episode list stays scannable, unlike the taller feed cards.
         val playControl = !selectionMode && when (primary) {
@@ -574,6 +575,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         val rowEnabled = selectionEnabled && (selectionMode || openDetails != null || ui.connected)
         val optionsLabel = stringResource(R.string.brink_ui_options_for_b3ccb2, episode.title)
         val rowLabel = brinkShowEpisodeRowLabel(episode.title, status, ui, downloadStatus == DownloadManager.STATUS_SUCCESSFUL)
+            .let { label -> if (showPage || episode.showTitle.isBlank()) label else "${episode.showTitle}, $label" }
         val selectLabel = stringResource(R.string.brink_ui_select_episode_1060cc)
         // One accessibility node per row. A row used to expose about ten (title, status, flag icons, cover, play, more,
         // progress, swipe actions), and an accessibility service or the system's content capture walked every one of
@@ -611,10 +613,10 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                 announceActions = false) {
                 PocketEpisodeRow(
                     // Every row on a show page is that show's: its name above each title only repeated the page heading.
-                    title = episode.title, header = "", status = status,
+                    title = episode.title, header = if (showPage) "" else episode.showTitle, status = status,
                     active = active, inQueue = ui.queued, downloaded = downloadStatus == DownloadManager.STATUS_SUCCESSFUL,
                     completed = ui.completed, enabled = rowEnabled,
-                    selected = selected, statusLines = 3, showDivider = false,
+                    selected = selected, statusLines = if (showPage) 3 else 1, showDivider = false,
                     onLongClick = selection?.takeUnless { draggable }?.let { owner -> {
                         if (selectionEnabled) {
                             feedback(BrinkHaptic.Selection)
@@ -628,7 +630,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                         // Show-page rows follow the show's cover, which swaps once the feed loads: keep the old one up meanwhile.
                         Cover(episode.artwork, size = 56.dp, artworkUrl = artworkUrl, decodeSizePx = decodeSize,
                             fallbackArtworkUrl = showFallbackUrl, cachedPreviewUrl = showFallbackUrl,
-                            showPlaceholder = true, holdPreviousArtwork = true, sampleColorsFromImage = playControl,
+                            showPlaceholder = true, holdPreviousArtwork = showPage, sampleColorsFromImage = playControl,
                             onClick = if (selectionMode) ::selectEpisode else null,
                             label = if (selectionMode) stringResource(R.string.brink_ui_select_0fc8ec, episode.title)
                                 else stringResource(R.string.brink_ui_open_416b51, episode.showTitle))

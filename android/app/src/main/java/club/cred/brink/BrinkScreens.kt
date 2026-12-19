@@ -398,6 +398,10 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                         content = { Text(term, maxLines = 1) }, leadingContent = { Icon(BrinkSymbols.History, null) },
                         trailingContent = { IconButton(shapes = IconButtonDefaults.shapes(), onClick = { model.removeSearch(term) }) { Icon(BrinkSymbols.Close, stringResource(R.string.brink_ui_remove_from_recent_searches_389121, term)) } })
                 }
+            } else if (searchExpanded) item(key = "search-start") {
+                EmptyCollection(stringResource(R.string.brink_design_search_placeholder),
+                    stringResource(R.string.brink_history_search_empty), icon = BrinkSymbols.Search,
+                    style = BrinkEmptyStyle.Search, centerInList = true)
             }
             return@results
         }
@@ -521,12 +525,12 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                 }
             }
         }
-        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item(key = "search-episodes-title", contentType = "heading") { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
+        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item(key = "search-episodes-title", contentType = "heading") { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), pluralStringResource(R.plurals.brink_queue_episodes, derived.results.episodeMatches, derived.results.episodeMatches)) }
         if (activeFilter != SearchResultsFilter.Shows) items(episodes, key = { "episode:" + it.id }, contentType = { "episode-row" }) { episode ->
             Column(Modifier.brinkAnimateItem(this)) {
                 EpisodeRow(episode, state, { playResult(episode) }, { openShow(episode.showId) },
                     { model.enqueue(episode) }, { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) },
-                    model = model, openDetails = openEpisode?.let { open ->
+                    model = model, compactRow = true, horizontalPadding = BrinkSpacing.space100, openDetails = openEpisode?.let { open ->
                         {
                             model.recordSearch(query)
                             focus.clearFocus()
@@ -536,16 +540,15 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                 BrinkSearchNotesExcerpt(episode.title, episode.description, highlight)
             }
         }
-        if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty() && directoryEpisodes.isNotEmpty()) item(key = "search-directory-title", contentType = "heading") { SectionHeading(stringResource(R.string.brink_ui_episodes_from_all_podcasts_415fef), "${directoryEpisodes.size} results") }
+        if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty() && directoryEpisodes.isNotEmpty()) item(key = "search-directory-title", contentType = "heading") { SectionHeading(stringResource(R.string.brink_ui_episodes_from_all_podcasts_415fef), pluralStringResource(R.plurals.brink_queue_episodes, directoryEpisodes.size, directoryEpisodes.size)) }
         if (activeFilter != SearchResultsFilter.Shows && query.isNotEmpty()) items(directoryEpisodes, key = { "directory:" + it.feedUrl + "|" + it.guid.ifBlank { it.audio } }, contentType = { "directory-episode" }) { row ->
-            val details = row.durationMs.takeIf { it > 0 }?.let(::brinkDuration)
-            val cover = R.drawable.brink_podcast_placeholder
-            val colors = rememberEpisodeCardColors(cover, row.artworkUrl)
-            BrinkFeedEpisodeCard(row.title, row.showTitle, cover, row.artworkUrl,
-                onOpen = { feedback(BrinkHaptic.Press); openDirectoryEpisode(row) }, onShow = null,
-                modifier = Modifier.brinkAnimateItem(this).padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50),
-                publishedAt = row.publishedAt, compact = state.librarySettings.inbox.compact, metadata = details,
-                palette = colors)
+            val details = listOfNotNull(
+                row.publishedAt.takeIf { it > 0 }?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(it)) },
+                row.durationMs.takeIf { it > 0 }?.let(::brinkDuration)).joinToString(" · ")
+            // A plain row like the library's results above it; a pastel card per row sampled every cover while scrolling.
+            club.cred.brink.thirdparty.PocketEpisodeRow(title = row.title, header = row.showTitle, status = details,
+                artwork = { Cover(R.drawable.brink_podcast_placeholder, size = 56.dp, artworkUrl = row.artworkUrl) },
+                trailing = {}, onClick = { feedback(BrinkHaptic.Press); openDirectoryEpisode(row) }, showDivider = false)
         }
         brinkYouTubeDirectory(youtubeChannels, youtubeExpanded, toggleExpanded = { youtubeExpanded = !youtubeExpanded },
             open = { channel -> feedback(BrinkHaptic.Selection); putLink(channel.webUrl) })
