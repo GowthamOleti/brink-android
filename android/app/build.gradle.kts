@@ -180,6 +180,7 @@ dependencies {
     implementation(libs.mlkit.text)
     // On-device episode transcription with Gemini Nano (AICore); offered only where checkStatus allows it.
     implementation(libs.mlkit.speech)
+    implementation(libs.mlkit.prompt)
     implementation(libs.work.runtime)
     // New-episode push from the Brink notifications worker. Messaging only: no Analytics.
     implementation(libs.firebase.messaging)
