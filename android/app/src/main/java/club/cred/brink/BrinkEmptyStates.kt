@@ -135,8 +135,14 @@ private class BrinkListPlace {
     }
 }
 
-/** One swing from side to side; the sway goes back and forth for as long as the empty state is shown. */
+/** One swing from side to side. */
 private const val EmptySwayMs = 4200
+/**
+ * The sway goes back and forth this many times, then rests where it started. Swaying for as long as the state was
+ * shown cost a frame on both threads 36 times a second, and re-recorded the bottom bar's blur of the page beneath:
+ * an offline Discover page left open kept RenderThread near a full core (12-05 and 12-08 screen walks).
+ */
+internal const val EmptySwayCycles = 2
 /**
  * Pause between sway updates, about 28 a second. The slow swing looks the same at this rate as at the full frame
  * rate, and each update still costs a frame on both threads.
@@ -186,10 +192,15 @@ private fun BrinkEmptyShapes(icon: ImageVector, style: BrinkEmptyStyle, compact:
         }
         // Start mid-swing, where the shapes already rest, so the first update does not jump.
         val start = withFrameMillis { it } - EmptySwayMs / 2
+        val end = EmptySwayMs / 2 + EmptySwayCycles * EmptySwayMs * 2L
         while (true) {
-            sway.floatValue = brinkEmptySway(withFrameMillis { it } - start)
+            val elapsed = withFrameMillis { it } - start
+            if (elapsed >= end) break
+            sway.floatValue = brinkEmptySway(elapsed)
             delay(EmptySwayStepMs)
         }
+        // Whole cycles end on the starting pose, so the shapes settle without a jump.
+        sway.floatValue = brinkEmptySway(end)
     }
     val extent = if (compact) 72.dp else 120.dp
     val main = style.shape.toShape()
