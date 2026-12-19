@@ -11,6 +11,7 @@
 
 - Keep Android changes together in the main checkout unless the user asks for another worktree.
 - Build locally with `:app:assembleDev`. Only install when requested. Run `android/install-dev.py` with `ANDROID_SERIAL` set to the target phone so concurrent sessions skip overlapping installs.
+- Check `adb devices -l` before installing or launching. Whenever the target phone is connected over USB, use its USB serial for all steps, even if wireless ADB is also available.
 
 ## Android performance baseline
 
