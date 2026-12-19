@@ -13,6 +13,8 @@ internal class BrinkSpatialChrome(
     val navigation: @Composable (selected: Int, onSelect: (Int) -> Unit) -> Unit,
     /** Hosts the mini-player outside the panel. */
     val player: @Composable (content: @Composable () -> Unit) -> Unit,
+    /** Lift transient feedback above panel content only while a message is present. */
+    val feedback: @Composable (content: @Composable () -> Unit) -> Unit = { it() },
 )
 
 internal val LocalBrinkSpatialChrome = staticCompositionLocalOf<BrinkSpatialChrome?> { null }

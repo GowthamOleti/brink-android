@@ -8,6 +8,7 @@
     <string name="brink_p15_page_library">Library</string>
     <string name="brink_p15_page_search">Search</string>
     <!-- Inbox -->
+    <string name="brink_inbox_your_episodes">Your episodes</string>
     <string name="brink_p15_inbox_search">Search new episodes</string>
     <string name="brink_p15_inbox_no_matches">No matches</string>
     <string name="brink_p15_inbox_no_matches_body">Try another title, show, or phrase from an episode description.</string>

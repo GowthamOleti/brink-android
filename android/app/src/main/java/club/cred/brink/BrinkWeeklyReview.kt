@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import club.cred.brink.thirdparty.bookmarkPlaybackTimeMs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.time.Instant
@@ -31,7 +33,15 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /** iPhone KnowledgeReviewRecord: device-local and optional. */
-internal data class BrinkReviewRecord(val reviewedAt: Long? = null, val revisit: Boolean = false, val applicationNote: String = "")
+internal data class BrinkReviewRecord(val reviewedAt: Long? = null, val revisit: Boolean = false, val applicationNote: String = "",
+    val dueAt: Long? = null, val step: Int = 0) {
+    // Podcini.A repeatTime = now + interval, adapted for graduated recall. GPL-3.0-only, 2026-12-17.
+    fun graded(now: Long, remembered: Boolean): BrinkReviewRecord {
+        val days = listOf(1, 3, 7, 14, 30, 60)
+        val next = if (remembered) (step + 1).coerceIn(1, days.lastIndex) else 0
+        return copy(reviewedAt = now, revisit = false, dueAt = now + days[next] * 86_400_000L, step = next)
+    }
+}
 
 /** iPhone KnowledgeReviewPolicy, on Android's bookmarks. A moment's id is its episode and position. */
 internal object BrinkWeeklyReviewPolicy {
@@ -55,8 +65,9 @@ internal object BrinkWeeklyReviewPolicy {
         val position = ordered.withIndex().associate { id(it.value) to it.index }
         return ordered.filter { bookmark ->
             val record = records[id(bookmark)] ?: return@filter true
-            record.revisit || record.reviewedAt == null || record.reviewedAt < cutoff
+            record.revisit || (record.dueAt?.let { it <= now } ?: (record.reviewedAt == null || record.reviewedAt < cutoff))
         }.sortedWith(compareByDescending<Bookmark> { records[id(it)]?.revisit == true }
+            .thenBy { records[id(it)]?.dueAt ?: Long.MAX_VALUE }
             .thenBy { records[id(it)]?.reviewedAt ?: Long.MIN_VALUE }
             .thenBy { position.getValue(id(it)) })
             .take(limit.coerceIn(0, 50))
@@ -71,14 +82,14 @@ internal class BrinkWeeklyReviewStore(context: Context) {
         return json.keys().asSequence().associateWith { key ->
             val row = json.getJSONObject(key)
             BrinkReviewRecord(row.optLong("reviewedAt").takeIf { it > 0 }, row.optBoolean("revisit"),
-                row.optString("note").take(20_000))
+                row.optString("note").take(20_000), row.optLong("due").takeIf { it > 0 }, row.optInt("step").coerceIn(0, 5))
         }
     }
 
     fun save(id: String, record: BrinkReviewRecord): Boolean {
         val json = runCatching { JSONObject(prefs.getString("records", "{}").orEmpty()) }.getOrElse { JSONObject() }
         json.put(id, JSONObject().put("revisit", record.revisit).put("note", record.applicationNote.take(20_000))
-            .apply { record.reviewedAt?.let { put("reviewedAt", it) } })
+            .put("step", record.step).apply { record.reviewedAt?.let { put("reviewedAt", it) }; record.dueAt?.let { put("due", it) } })
         return prefs.commitChanges { putString("records", json.toString()) }
     }
 }
@@ -152,7 +163,7 @@ internal fun BrinkWeeklyReviewPage(state: BrinkState, model: BrinkViewModel, onR
     editing?.let { bookmark ->
         BrinkReviewEditor(bookmark, previews[bookmark.episodeId], records?.get(BrinkWeeklyReviewPolicy.id(bookmark)) ?: BrinkReviewRecord(),
             available = bookmark in state.bookmarks,
-            save = { record -> store.save(BrinkWeeklyReviewPolicy.id(bookmark), record).also { if (it) revision++ } },
+            save = { record -> withContext(Dispatchers.IO) { store.save(BrinkWeeklyReviewPolicy.id(bookmark), record) }.also { if (it) revision++ } },
             replay = { episode -> editing = null; onReplay(bookmark, episode) },
             dismiss = { editing = null })
     }
@@ -195,7 +206,7 @@ private fun BrinkReviewMomentRow(bookmark: Bookmark, episode: Episode?, record: 
 
 @Composable
 private fun BrinkReviewEditor(bookmark: Bookmark, episode: Episode?, record: BrinkReviewRecord, available: Boolean,
-    save: (BrinkReviewRecord) -> Boolean, replay: (Episode) -> Unit, dismiss: () -> Unit) {
+    save: suspend (BrinkReviewRecord) -> Boolean, replay: (Episode) -> Unit, dismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val id = BrinkWeeklyReviewPolicy.id(bookmark)
     var note by rememberSaveable(id) { mutableStateOf(record.applicationNote) }
@@ -208,13 +219,31 @@ private fun BrinkReviewEditor(bookmark: Bookmark, episode: Episode?, record: Bri
     var leaving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val changed = note != savedNote || revisit != savedRevisit
-    fun write(reviewed: Boolean): Boolean {
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    fun write(reviewed: Boolean, grade: Boolean? = null, done: () -> Unit) {
+        if (saving) return
+        saving = true
         val next = record.copy(applicationNote = note, revisit = revisit, reviewedAt = if (reviewed) System.currentTimeMillis() else record.reviewedAt)
-        if (!save(next)) { failed = true; return false }
-        savedNote = note; savedRevisit = revisit
-        return true
+        val saved = when {
+            grade != null -> next.graded(System.currentTimeMillis(), grade)
+            reviewed -> next.copy(dueAt = null, step = 0)
+            else -> next
+        }
+        scope.launch {
+            val ok = try { save(saved) }
+            catch (e: CancellationException) { throw e }
+            catch (_: Exception) { false }
+            saving = false
+            if (ok) {
+                savedNote = saved.applicationNote
+                savedRevisit = saved.revisit
+                leaving = true
+                done()
+            } else failed = true
+        }
     }
-    fun exit(then: () -> Unit) { if (changed && !leaving) confirmExit = then else { leaving = true; then() } }
+    fun exit(then: () -> Unit) { if (saving) return; if (changed && !leaving) confirmExit = then else { leaving = true; then() } }
     BrinkSheet(onDismiss = { exit(dismiss) }) { close ->
         BrinkSheetHeader(stringResource(R.string.brink_p15_review_moment), { exit(close) }, headerIcon = BrinkSymbols.GraphicEq)
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = BrinkSpacing.space300,
@@ -228,8 +257,6 @@ private fun BrinkReviewEditor(bookmark: Bookmark, episode: Episode?, record: Bri
             Text(stringResource(R.string.brink_p15_review_recall), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmallEmphasized)
             Text(if (bookmark.excerpt.isNotBlank()) stringResource(R.string.brink_p15_review_question_capture, title)
                 else stringResource(R.string.brink_p15_review_question, title), style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(R.string.brink_p15_review_source_ref, id), style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
                 Column(Modifier.fillMaxWidth().padding(BrinkSpacing.space150), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     TextButton(onClick = { sourceOpen = !sourceOpen }, shapes = ButtonDefaults.shapes()) {
@@ -239,6 +266,8 @@ private fun BrinkReviewEditor(bookmark: Bookmark, episode: Episode?, record: Bri
                     }
                     AnimatedVisibility(sourceOpen) {
                         Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                            Text(stringResource(R.string.brink_p15_review_source_ref, id), style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(stringResource(R.string.brink_p15_review_saved_position, reviewPosition(bookmark.positionMs)),
                                 style = MaterialTheme.typography.labelMedium)
                             if (bookmark.excerpt.isNotBlank()) Text(bookmark.excerpt, style = MaterialTheme.typography.bodyMedium)
@@ -263,23 +292,44 @@ private fun BrinkReviewEditor(bookmark: Bookmark, episode: Episode?, record: Bri
             Text(stringResource(R.string.brink_p15_review_application_help), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(note, { note = it.take(20_000) }, Modifier.fillMaxWidth().heightIn(min = 130.dp),
-                label = { Text(stringResource(R.string.brink_p15_review_application)) }, shape = brinkInputShape())
-            BrinkSettingsSwitch(stringResource(R.string.brink_p15_review_revisit), "", revisit, true) { revisit = it }
-            TextButton(onClick = { if (write(false)) close() }, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_p15_review_save_note))
+                enabled = !saving, label = { Text(stringResource(R.string.brink_p15_review_application)) }, shape = brinkInputShape())
+            if (saving) LinearProgressIndicator()
+            BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
+                BrinkSettingsSwitch(stringResource(R.string.brink_p15_review_revisit), "", revisit, !saving) { revisit = it }
             }
-            Button(onClick = { feedback(BrinkHaptic.Confirm); if (write(true)) close() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                shapes = ButtonDefaults.shapes()) {
-                Icon(BrinkSymbols.Check, null, Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(stringResource(R.string.brink_p15_review_mark_reviewed))
+            BrinkSettingsHeading(stringResource(R.string.brink_recall_prompt), record.dueAt?.let {
+                stringResource(R.string.brink_recall_due,
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())))
+            })
+            BrinkConnectedRow(2) { index, part ->
+                val remembered = index == 1
+                val due = record.graded(System.currentTimeMillis(), remembered).dueAt!!
+                val date = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(Instant.ofEpochMilli(due).atZone(ZoneId.systemDefault()))
+                FilledTonalButton(enabled = !saving, onClick = { write(true, remembered) { close() } },
+                    shapes = part.buttonShapes, interactionSource = part.source, modifier = part.modifier.heightIn(min = 64.dp),
+                    contentPadding = PaddingValues(BrinkSpacing.space100),
+                    colors = if (remembered) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(stringResource(if (remembered) R.string.brink_grade_good else R.string.brink_grade_again),
+                            style = MaterialTheme.typography.titleSmallEmphasized)
+                        Text(date, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+            BrinkConnectedRow(2) { index, part ->
+                TextButton(enabled = !saving, onClick = {
+                    if (index == 1) feedback(BrinkHaptic.Confirm)
+                    write(index == 1) { close() }
+                }, modifier = part.modifier, shapes = part.buttonShapes, interactionSource = part.source) {
+                    Text(stringResource(if (index == 0) R.string.brink_p15_review_save_note else R.string.brink_p15_review_mark_reviewed))
+                }
             }
         }
     }
     confirmExit?.let { then ->
         BrinkAlertDialog(onDismissRequest = { confirmExit = null },
             title = { Text(stringResource(R.string.brink_p15_review_save_changes)) },
-            confirmButton = { TextButton(onClick = { confirmExit = null; if (write(false)) then() }, shapes = ButtonDefaults.shapes()) {
+            confirmButton = { TextButton(onClick = { confirmExit = null; write(false) { then() } }, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.brink_p15_review_save_changes_action)) } },
             dismissButton = { Row {
                 TextButton(onClick = { confirmExit = null; leaving = true; then() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_p15_review_discard)) }

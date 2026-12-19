@@ -86,7 +86,8 @@ internal object BrinkAutoQueueStore {
     fun commitSnapshotAndAck(context: Context, snapshot: PlaybackSnapshot, generation: String, exactTokens: List<String>, epoch: Long): Boolean =
         repository(context).commitSnapshotAndAck(snapshot, generation, exactTokens, epoch)
     /** Returns a saved snapshot only. No player, service launch, prepare or autoplay. */
-    fun drainCold(context: Context, epoch: Long): ColdResult? = repository(context).drainCold(epoch)
+    fun drainCold(context: Context, epoch: Long): ColdResult? =
+        if (BrinkNamedQueues.mixActive(context)) null else repository(context).drainCold(epoch)
     fun clearForReplacement(context: Context) = repository(context).clearForReplacement()
     fun restoreRules(context: Context, value: JSONObject) = repository(context).restoreRules(decodeRules(value))
     fun portableRules(context: Context): JSONObject = encodeRules(repository(context).rules().first)

@@ -67,7 +67,7 @@ private fun BrinkClosedBetaPlusScreen(onClose: () -> Unit) {
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.surface) {
-                Button(onClick = onClose, modifier = Modifier
+                Button(onClick = onClose, shapes = ButtonDefaults.shapes(), modifier = Modifier
                     .navigationBarsPadding().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space200)
                     .heightIn(min = 52.dp).fillMaxWidth()) {
                     Text(stringResource(R.string.brink_beta_continue))
@@ -81,7 +81,7 @@ private fun BrinkClosedBetaPlusScreen(onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200)
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                IconButton(onClick = onClose) { Icon(Icons.Default.Close, stringResource(android.R.string.cancel)) }
+                IconButton(onClick = onClose, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(android.R.string.cancel)) }
             }
             Surface(shape = RoundedCornerShape(32.dp), color = hero, contentColor = ink, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(BrinkSpacing.space300), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
@@ -343,19 +343,20 @@ private fun BrinkPaywallActions(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
         val secondary = if (play.hasSubscription) manage else openAppleAccess
         if (play.configured && !largeType && secondary != null) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space25)) {
+            BrinkConnectedRow(2) { index, segment ->
+                val restoring = index == 0
                 FilledTonalButton(
-                    onClick = restore, modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    enabled = !play.refreshing && !play.checkout,
-                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
-                ) { Text(stringResource(R.string.brink_plus_restore)) }
-                FilledTonalButton(
-                    onClick = secondary,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
-                ) { Text(stringResource(if (play.hasSubscription) R.string.brink_plus_manage else R.string.brink_plus_apple_restore)) }
+                    onClick = if (restoring) restore else secondary,
+                    modifier = segment.modifier.heightIn(min = 48.dp),
+                    enabled = !restoring || (!play.refreshing && !play.checkout),
+                    interactionSource = segment.source, shapes = segment.buttonShapes,
+                ) {
+                    Text(stringResource(when {
+                        restoring -> R.string.brink_plus_restore
+                        play.hasSubscription -> R.string.brink_plus_manage
+                        else -> R.string.brink_plus_apple_restore
+                    }))
+                }
             }
         } else if (play.configured) {
             FilledTonalButton(onClick = restore, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

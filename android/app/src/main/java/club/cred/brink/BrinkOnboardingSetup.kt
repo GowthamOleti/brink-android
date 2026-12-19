@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.floor
@@ -135,7 +137,13 @@ internal fun OnboardingSetup(library: BrinkState, language: String, decorative: 
                 }.background(Color.White)) {
                     if (show.artworkUrl.isBlank()) {
                         Image(painterResource(show.artwork), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                    } else AsyncImage(show.artworkUrl, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    } else {
+                        val context = LocalContext.current
+                        val model = remember(context, show.artworkUrl) {
+                            ImageRequest.Builder(context).data(show.artworkUrl).size(BrinkArtworkSizing.LIBRARY_BUCKET).build()
+                        }
+                        AsyncImage(model, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    }
                 }
             }
             Box(Modifier.graphicsLayer {

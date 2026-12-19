@@ -84,7 +84,8 @@ private val PauseGlyph = floatArrayOf(6f, 5f, 10f, 5f, 10f, 19f, 6f, 19f,
 internal fun BrinkPlaybackGlyph(playing: Boolean, size: Dp = 24.dp) {
     val ink = LocalContentColor.current
     val progress by animateFloatAsState(if (playing) 1f else 0f,
-        MaterialTheme.motionScheme.defaultEffectsSpec(), label = "Play pause glyph")
+        if (rememberBrinkDeviceProfile().calmMotion) snap() else MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "Play pause glyph")
     val path = remember { Path() }
     Canvas(Modifier.size(size)) {
         val fraction = progress.coerceIn(0f, 1f)

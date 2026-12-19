@@ -2,8 +2,6 @@
 package club.cred.brink
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -173,26 +171,23 @@ internal fun LibraryScreen(
     val device = rememberBrinkDeviceProfile()
     val constrained = device.constrained
     val fontScale = LocalDensity.current.fontScale
-    val motion = MaterialTheme.motionScheme
     var folderLayout by rememberSaveable { mutableStateOf(BrinkLibraryLayout.SmallGrid) }
     val layout = if (openFolder != null) folderLayout else settings.layout
-    val columns = if (fontScale >= 1.5f) 1 else layout.columns
     val scroll = if (openFolder == null) rootScroll else folderScroll
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().brinkPageArrival(openFolder?.key, back = openFolder == null)) {
         val gutter = BrinkSpacing.space200
+        val available = (maxWidth - gutter * 2).coerceAtLeast(0.dp)
+        val columns = if (fontScale >= 1.5f) 1 else layout.columnsForPane(available.value)
         // Show tiles sit close together; other full-width rows keep their own spacing.
         val tileGap = if (columns == 1) BrinkSpacing.space0 else BrinkSpacing.space50
-        val available = (maxWidth - gutter * 2).coerceAtLeast(0.dp)
-        val tileWidth = (available - tileGap * (columns - 1)) / columns
-        val animatedWidth = if (columns == 1 || device.calmMotion) null else
-            animateDpAsState(tileWidth, motion.defaultSpatialSpec(), label = "Library tile width")
+        val anchorMoves = remember(scroll) { BrinkGridAnchorMoves() }
         val emptyHeight = maxHeight * .64f
         val folderColumns = if (fontScale >= 1.5f) 1 else ((available + 16.dp) / 150.dp).toInt().coerceIn(1, 5)
         val showAdd = openFolder == null && !state.restoring && state.loaded && !state.loadFailed
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
-            modifier = Modifier.fillMaxSize().imePadding().libraryPinch(
-                scroll, layout, enabled = columns > 1 && state.loaded && !state.restoring && !state.loadFailed,
+            modifier = Modifier.fillMaxSize().brinkVelocityRate().imePadding().libraryPinch(
+                scroll, anchorMoves, layout, available.value, enabled = columns > 1 && state.loaded && !state.restoring && !state.loadFailed,
             ) { next ->
                 if (openFolder != null) folderLayout = next
                 else model.updateLibrarySettings { it.copy(layout = next) }
@@ -220,11 +215,11 @@ internal fun LibraryScreen(
                         modifier = Modifier.heightIn(min = emptyHeight), centerInList = true) {
                         if (openFolder.canEdit) BrinkEmptyAction(stringResource(R.string.brink_library_edit_folder)) { editFolder(openFolder) }
                     }
-                } else libraryShowTiles(detailShows, showBadge, openShow, animatedWidth, tileWidth,
+                } else libraryShowTiles(detailShows, showBadge, openShow, anchorMoves,
                     // iPhone: long press a show in a folder to follow or unfollow it.
                     tileMenu = { podcast, dismiss ->
                         val following = podcast.id in state.followed
-                        DropdownMenuItem(text = { Text(stringResource(if (following) R.string.brink_p15_lib_unfollow else R.string.brink_p15_list_follow)) },
+                        BrinkMoreItem(text = { Text(stringResource(if (following) R.string.brink_p15_lib_unfollow else R.string.brink_p15_list_follow)) },
                             leadingIcon = { Icon(if (following) BrinkSymbols.RemoveCircleOutline else BrinkSymbols.Add, null) },
                             enabled = !state.restoring, onClick = { dismiss(); feedback(BrinkHaptic.Confirm); model.follow(podcast.id) })
                     })
@@ -296,15 +291,11 @@ internal fun LibraryScreen(
                         }
                         if (layout == BrinkLibraryLayout.List) {
                             items(matchingShows, key = { "show:${it.id}" }, contentType = { "library-row" }) { podcast ->
-                                val animation = if (constrained) Modifier else Modifier.animateItem(
-                                    fadeInSpec = motion.defaultEffectsSpec(), placementSpec = motion.defaultSpatialSpec(),
-                                    fadeOutSpec = motion.defaultEffectsSpec(),
-                                )
-                                Box(animation) {
+                                Box(Modifier.brinkAnimateGridItem(this)) {
                                     LibraryPodcastRow(podcast, showBadge, openShow)
                                 }
                             }
-                        } else libraryShowTiles(matchingShows, showBadge, openShow, animatedWidth, tileWidth)
+                        } else libraryShowTiles(matchingShows, showBadge, openShow, anchorMoves)
                     }
                     else -> fullLineItem("no-matches") {
                         EmptyCollection(stringResource(R.string.brink_library_no_matches),
@@ -398,40 +389,32 @@ private fun LibrarySectionHeading(text: String) {
     Text(text, Modifier.padding(bottom = BrinkSpacing.space100).semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
 }
 
-private fun LazyGridScope.fullLineItem(key: String, content: @Composable () -> Unit) {
-    item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
+private fun LazyGridScope.fullLineItem(key: String, contentType: Any = key, content: @Composable () -> Unit) {
+    item(key = key, span = { GridItemSpan(maxLineSpan) }, contentType = contentType) { content() }
 }
 
 private fun LazyGridScope.libraryShowTiles(
     shows: List<Show>,
     badge: @Composable (Show, Modifier) -> Unit,
     open: (String) -> Unit,
-    animatedWidth: State<Dp>?,
-    tileWidth: Dp,
+    anchorMoves: BrinkGridAnchorMoves,
     tileMenu: (@Composable (Show, dismiss: () -> Unit) -> Unit)? = null,
 ) {
     // Artwork-only tiles in a tight, even grid: no frame, no title. The title stays available to accessibility.
     items(shows, key = { "show:${it.id}" }, contentType = { "library-tile" }) { podcast ->
         var menu by remember { mutableStateOf(false) }
-        val resize = if (animatedWidth == null) Modifier else {
-            val motion = MaterialTheme.motionScheme
-            Modifier.animateItem(
-                placementSpec = null,
-                fadeInSpec = motion.defaultEffectsSpec(),
-                fadeOutSpec = motion.defaultEffectsSpec(),
-            ).libraryTileResize(animatedWidth, tileWidth)
-        }
         Box(
-            resize.fillMaxWidth().aspectRatio(1f)
+            Modifier.brinkAnimateGridItem(this, anchorMoves).fillMaxWidth().aspectRatio(1f)
                 .clip(RoundedCornerShape(BrinkPodcastTileCornerRadius))
                 .then(if (tileMenu == null) Modifier.clickable(role = Role.Button) { open(podcast.id) }
                     else Modifier.combinedClickable(role = Role.Button, onLongClick = { menu = true }) { open(podcast.id) })
                 .semantics(mergeDescendants = true) { contentDescription = podcast.title },
         ) {
             Cover(podcast.artwork, Modifier.brinkSharedShowArtwork(podcast.id).fillMaxSize(),
-                artworkUrl = podcast.artworkUrl, cornerRadius = BrinkPodcastTileCornerRadius)
+                artworkUrl = podcast.artworkUrl, cornerRadius = BrinkPodcastTileCornerRadius,
+                decodeSizePx = BrinkArtworkSizing.LIBRARY_BUCKET)
             badge(podcast, Modifier.align(Alignment.TopEnd).padding(BrinkSpacing.space75))
-            if (tileMenu != null) DropdownMenu(menu, { menu = false }) { tileMenu(podcast) { menu = false } }
+            if (tileMenu != null && menu) BrinkMoreMenu(true, { menu = false }) { tileMenu(podcast) { menu = false } }
         }
     }
 }
@@ -441,8 +424,11 @@ private fun LibraryPodcastRow(podcast: Show, badge: @Composable (Show, Modifier)
     ListItem(content = { Text(podcast.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         supportingContent = { Text(podcast.publisher, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         onClick = { open(podcast.id) },
-        leadingContent = { Cover(podcast.artwork, modifier = Modifier.brinkSharedShowArtwork(podcast.id).brinkArtworkBorder(12.dp),
-            size = 64.dp, artworkUrl = podcast.artworkUrl, cornerRadius = 10.dp) },
+        leadingContent = {
+            val decodeSizePx = with(LocalDensity.current) { 64.dp.roundToPx().coerceAtLeast(1) }
+            Cover(podcast.artwork, modifier = Modifier.brinkSharedShowArtwork(podcast.id).brinkArtworkBorder(12.dp),
+                size = 64.dp, artworkUrl = podcast.artworkUrl, cornerRadius = 10.dp, decodeSizePx = decodeSizePx)
+        },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 badge(podcast, Modifier)

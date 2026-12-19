@@ -72,7 +72,7 @@ data class BrinkLibrarySettings(
     val carShowPlayed: Boolean = false,
     val inbox: BrinkInboxSettings = BrinkInboxSettings(),
     val presentation: BrinkLibraryPresentation = BrinkLibraryPresentation.Folders,
-    val bottomPlayerStyle: BrinkBottomPlayerStyle = BrinkBottomPlayerStyle.Strip,
+    val bottomPlayerStyle: BrinkBottomPlayerStyle = BrinkBottomPlayerStyle.Classic,
     /** Palette indices keyed by the manual or smart playlist's grid key. */
     val playlistFolderColors: Map<String, Int> = emptyMap(),
     val playlistStartersInitialized: Boolean = false,
@@ -174,7 +174,7 @@ internal object BrinkLibrarySettingsCodec {
             flag("notifyRefresh", false), reminder, flag("hidePlayedPodcasts", false), flag("addImportedFilesToQueue", false),
             flag("collectDetailedStats", true), flag("carShowPlayed", false), BrinkInboxSettingsCodec.decode(obj("inbox")),
             BrinkLibraryPresentation.valueOf(text("presentation", BrinkLibraryPresentation.Folders.name)),
-            BrinkBottomPlayerStyle.valueOf(text("bottomPlayerStyle", BrinkBottomPlayerStyle.Strip.name)),
+            BrinkBottomPlayerStyle.valueOf(text("bottomPlayerStyle", BrinkBottomPlayerStyle.Classic.name)),
             obj("playlistFolderColors").let { rows -> rows.keys().asSequence().associateWith { key ->
                 (rows.get(key) as? Number)?.let { index -> index.toInt().takeIf { it.toDouble() == index.toDouble() } }
                     ?: throw IllegalArgumentException("Invalid playlist folder colour")

@@ -4,6 +4,30 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkNavDirectionPolicyTest {
+    @Test fun categoryShowAllReturnsThroughChartToDiscover() {
+        val policy = BrinkNavDirectionPolicy(BrinkTab.Search.route)
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("chart:1318"))
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("show:one"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate("chart:1318"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate(BrinkTab.Search.route))
+    }
+
+    @Test fun networkDirectoryReturnsThroughGridToDiscover() {
+        val policy = BrinkNavDirectionPolicy(BrinkTab.Search.route)
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("networks"))
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("network:ted"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate("networks"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate(BrinkTab.Search.route))
+    }
+
+    @Test fun networkIsBetweenDiscoverAndItsShows() {
+        val policy = BrinkNavDirectionPolicy(BrinkTab.Search.route)
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("network:npr"))
+        assertEquals(BrinkNavDirection.Forward, policy.navigate("show:one"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate("network:npr"))
+        assertEquals(BrinkNavDirection.Back, policy.navigate(BrinkTab.Search.route))
+    }
+
     @Test fun showReturnsThroughScheduleToEitherOrigin() {
         for (origin in listOf("tab:0", "profile")) {
             val policy = BrinkNavDirectionPolicy(origin)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- New settings copy uses the default locale until translated. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="brink_player_audio_only_scope">Applies to all video podcasts</string>
     <string name="brink_playback_audio">Speed &amp; sound</string>
     <string name="brink_playback_podcast_scope">This podcast</string>
     <string name="brink_playback_defaults_summary">Used by podcasts that follow the app defaults.</string>

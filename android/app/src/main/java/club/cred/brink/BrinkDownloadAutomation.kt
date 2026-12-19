@@ -706,6 +706,7 @@ class BrinkDownloadCompletionReceiver : BroadcastReceiver() {
                         if (redirect != null) BrinkDownloadRedirectWorker.schedule(context.applicationContext, redirect)
                         else {
                             downloads.captureCompleted(id)
+                            if (BrinkAdPrintWorker.enabled(context)) BrinkAdPrintWorker.schedule(context)
                             BrinkDownloadAutomation.noteFinishedAutomatic(context.applicationContext, downloads, id)
                         }
                     } else BrinkDownloadAutomation.scheduleQueueDrain(context.applicationContext)

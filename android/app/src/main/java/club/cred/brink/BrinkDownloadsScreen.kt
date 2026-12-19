@@ -146,7 +146,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     }
     val pagePadding = brinkPageContentPadding(additionalBottom = selection.toolbarInset())
     val listState = rememberLazyListState()
-    val hasHero = offlineQueue.isNotEmpty()
+    val hasHero = readable && !selection.active && query.isEmpty() && filter == PocketDownloadFilter.All
     val pastHero by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex >= 2 } }
     val cleanup = stringResource(R.string.brink_collection_cleanup)
     // Back and the page actions float over the list, which scrolls the full height beneath a progressive blur.
@@ -171,13 +171,14 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     }) { scroll, barHeight ->
         LazyColumn(Modifier.fillMaxSize().then(scroll), state = listState,
             contentPadding = PaddingValues(top = barHeight, bottom = pagePadding.calculateBottomPadding())) {
-            if (!selection.active) item(key = "downloads-search") {
+            if (!selection.active) item(key = "downloads-search", contentType = "downloads-search") {
                 BrinkPageSearchField(search, stringResource(R.string.brink_search_downloads),
                     Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) { search = it.take(120) }
             }
-            if (!selection.active && offlineQueue.isNotEmpty()) item(key = "downloads-hero") {
+            if (hasHero) item(key = "downloads-hero", contentType = "downloads-hero") {
                 val count = stringResource(R.string.brink_label_downloaded, offline)
-                val artwork = offlineQueue.take(8).mapNotNull(episodes::get)
+                val playable = offlineQueue.take(8).mapNotNull(episodes::get)
+                val artwork = (playable + pageIds.take(8).mapNotNull(episodes::get)).distinctBy { it.id }
                 BrinkCollectionHero(
                     title = brinkUiLabel(BrinkLibraryCollection.Downloads.title),
                     category = stringResource(R.string.brink_collection_offline),
@@ -185,22 +186,23 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                         count, Formatter.formatShortFileSize(context, bytes)) else count,
                     artwork = artwork,
                     icon = BrinkLibraryCollection.Downloads.icon,
+                    accent = brinkPastelPair(BrinkLibraryCollection.Downloads.accent),
                     playLabel = stringResource(R.string.brink_ui_play_latest_146143),
                     enabled = state.connected && !state.bulkWorking,
-                    onPlay = artwork.firstOrNull()?.let { episode -> { play(episode) } },
+                    onPlay = playable.firstOrNull()?.let { episode -> { play(episode) } },
                     onPlayLater = { model.bulkEpisodes(offlineQueue, BrinkBulkAction.PlayLast) },
                 )
             }
-            if (!selection.active && readable && query.isEmpty() && freeBytes in 0..BrinkStorageWarnings.LOW_FREE_BYTES) item(key = "low-storage") {
+            if (!selection.active && readable && query.isEmpty() && freeBytes in 0..BrinkStorageWarnings.LOW_FREE_BYTES) item(key = "low-storage", contentType = "low-storage") {
                 BrinkLowStorageBanner(freeBytes, Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) {
                     feedback(BrinkHaptic.Press); cleaning = true
                 }
             }
             // iPhone: the card is always here, opens Choose shows, and says why automatic downloads are waiting.
-            if (!selection.active && readable && query.isEmpty() && (hasHero || state.downloads.isNotEmpty())) item(key = "automatic-downloads") {
+            if (!selection.active && readable && query.isEmpty() && state.downloads.isNotEmpty()) item(key = "automatic-downloads", contentType = "automatic-downloads") {
                 BrinkAutoDownloadCard(state, Modifier.padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space50)) { choosingShows = true }
             }
-            if (!selection.active && readable && state.downloads.isNotEmpty()) item(key = "download-status") {
+            if (!selection.active && readable && state.downloads.isNotEmpty()) item(key = "download-status", contentType = "download-status") {
                 Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200),
                     horizontalArrangement = Arrangement.End) {
                     FilterChip(selected = filter != PocketDownloadFilter.All, shapes = FilterChipDefaults.shapes(),
@@ -245,7 +247,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                                 showDownloadMenuAction = false, openDetails = { openEpisode(episode.id) },
                                 preferPlayback = true, extraFooter = transferDetail, tapSurface = BrinkEpisodeTapSurface.Library,
                                 extraMenu = { dismiss -> DownloadEpisodeActions(download.episodeId, episode, presentation.phase, model,
-                                    keptForPlayback = downloaded && (state.current?.id == episode.id || episode.id in state.queue), dismiss = dismiss) },
+                                    keptForPlayback = downloaded && (state.current?.id == episode.id || episode.id in state.queueSet), dismiss = dismiss) },
                             )
                         } else {
                             val loadingEpisode = currentEpisodeRead == null || download.episodeId !in currentEpisodeRead.requested
@@ -276,18 +278,18 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     if (episode != null || selection.active) row() else BrinkCollectionEpisodeCard(row)
                 }
             }
-            if (visibleCount < entries.size) item {
+            if (visibleCount < entries.size) item(key = "downloads-more", contentType = "downloads-more") {
                 TextButton(shapes = ButtonDefaults.shapes(), onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space200, vertical = BrinkSpacing.space100)) {
                     Text(stringResource(R.string.brink_label_load_more))
                 }
             }
-            if (state.loadFailed) item {
+            if (state.loadFailed) item(key = "downloads-error", contentType = "downloads-error") {
                 Text(stringResource(R.string.brink_onboarding_error),
                     Modifier.padding(BrinkSpacing.space200))
-            } else if (!readable || (query.isNotEmpty() && matchingIds == null)) item(key = "downloads-loading") {
+            } else if (!readable || (query.isNotEmpty() && matchingIds == null)) item(key = "downloads-loading", contentType = "downloads-loading") {
                 BrinkRowSkeletons(episode = true)
-            } else if (readable && entries.isEmpty()) item(key = "downloads-empty") {
+            } else if (readable && entries.isEmpty()) item(key = "downloads-empty", contentType = "downloads-empty") {
                 when {
                     query.isNotEmpty() -> EmptyCollection(stringResource(R.string.brink_empty_downloads_search),
                         stringResource(R.string.brink_empty_search_support), icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, centerInList = true) {

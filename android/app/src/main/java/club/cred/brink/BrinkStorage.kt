@@ -144,6 +144,7 @@ internal object BrinkStorage {
     fun initialize(context: Context) = synchronized(lock) { database(context); Unit }
     /** Changes whenever the database is reopened (tests, restores that replace the file). */
     @Volatile var databaseGeneration = 0L
+    @Volatile var downloadOwnerWriteCount = 0L
         private set
     /** A row write must not invalidate the decoded legacy preference document. */
     internal fun <T> progressTables(context: Context, write: Boolean, publish: Boolean = write,
@@ -484,7 +485,10 @@ internal object BrinkStorage {
             else database(context).delete("records", "name >= ? AND name < ? AND value = ?", range + folderId)
         if (deleted > 0) writtenRecords.add(prefix)
     }
-    fun write(context: Context, name: String, value: String) = transaction(context) { put(database(context), name, value) }
+    fun write(context: Context, name: String, value: String) = transaction(context) {
+        put(database(context), name, value)
+        if (name == "download-owner") downloadOwnerWriteCount++
+    }
     fun <T> transaction(context: Context, action: () -> T): T = synchronized(lock) {
         val db = database(context)
         if (db.inTransaction()) return@synchronized action()

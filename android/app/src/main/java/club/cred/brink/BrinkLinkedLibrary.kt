@@ -370,12 +370,14 @@ internal object BrinkLinkedLibrary {
                 if (!live.add(id)) continue
                 val previous = item("bookmark", id)
                 val payload = JSONObject().put("kind", "linked-bookmark-v1").put("episode", wire)
-                    .put("positionMs", bookmark.positionMs).put("note", bookmark.note).put("excerpt", bookmark.excerpt)
+                    .put("positionMs", bookmark.positionMs).put("clipSeconds", bookmark.clipSeconds)
+                    .put("note", bookmark.note).put("excerpt", bookmark.excerpt)
                     // Android's own key: the iPhone payload's "title" is the episode title, and it ignores unknown keys.
                     .apply { if (bookmark.title.isNotEmpty()) put("bookmarkTitle", bookmark.title) }
                 val old = previous?.value?.let(::JSONObject)
                 if (old != null && old.optString("note") == bookmark.note && old.optString("excerpt") == bookmark.excerpt &&
-                    old.optString("bookmarkTitle") == bookmark.title) continue
+                    old.optString("bookmarkTitle") == bookmark.title &&
+                    old.optInt("clipSeconds", 30) == bookmark.clipSeconds) continue
                 val time = if (previous == null && seeding) SEED_TIME else editedAt("bookmarks")
                 val mutation = UUID.randomUUID().toString()
                 enqueue("bookmark", id, mutation, "upsert", time, payload)
@@ -394,7 +396,7 @@ internal object BrinkLinkedLibrary {
                 val mutation = UUID.randomUUID().toString()
                 val time = editedAt("bookmarks")
                 enqueue("bookmark", key, mutation, "delete", time,
-                    old.apply { remove("note"); remove("excerpt"); remove("bookmarkTitle") })
+                    old.apply { remove("note"); remove("excerpt"); remove("bookmarkTitle"); remove("clipSeconds") })
                 put("bookmark", key, Item(local, null, time, mutation, ""))
             }
         }
@@ -656,7 +658,8 @@ internal object BrinkLinkedLibrary {
                     if (local != null) {
                         BrinkBookmarksStore(context).applyLinked(Bookmark(local, position,
                             payload.optString("note").take(20_000), payload.optString("excerpt").take(20_000),
-                            payload.optString("bookmarkTitle").take(Bookmark.TITLE_MAX)), upsert)
+                            payload.optString("bookmarkTitle").take(Bookmark.TITLE_MAX)), upsert,
+                            payload.optInt("clipSeconds", -1).takeIf { it in 0..300 })
                     }
                     put(kind, key, Item(local, payload.toString().takeIf { upsert && local != null }, time, revision, device))
                 }

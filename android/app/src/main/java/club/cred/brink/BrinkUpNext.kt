@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -42,7 +43,7 @@ import kotlinx.coroutines.isActive
 private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false,
     val catalog: Long = -1)
 private data class QueueSearchRead(val query: String, val epoch: Long, val catalog: Long, val source: List<String>,
-    val matches: List<String>, val failed: Boolean = false)
+    val matches: List<String>, val durations: List<BrinkQueueDuration>?, val failed: Boolean = false)
 
 private data class QueueDurationsRead(val epoch: Long, val ids: Set<String>, val rows: List<BrinkQueueDuration>)
 
@@ -114,31 +115,7 @@ private fun BrinkQueueTimeSummary(state: BrinkState, pending: BrinkQueueListenin
         known < count -> stringResource(R.string.brink_queue_time_known, episodeCount, label)
         else -> stringResource(R.string.brink_queue_time_left, episodeCount, label)
     }
-    // As on iPhone, a speed-adjusted total says which speed it assumes.
-    val adjusted = known > 0 && settings.adjustRemainingTime && state.speed.isFinite() && kotlin.math.abs(state.speed - 1f) > .001f
-    Text(if (adjusted) stringResource(R.string.brink_p15_queue_at_speed, summary, brinkPlaybackSpeedLabel(state.speed)) else summary,
-        style = MaterialTheme.typography.bodySmall)
-}
-
-/** Explain shuffling and what happens when the queue ends. */
-@Composable
-private fun BrinkQueueNextNote(state: BrinkState, waiting: Int) {
-    val context = LocalContext.current
-    val settings = state.playbackSettings
-    // The saved list source is a small preference read, refreshed only when the queue or setting changes.
-    val source = remember(state.queue, state.current?.id, settings.autoPlayOnEmpty) {
-        if (settings.autoPlayOnEmpty) BrinkAutoPlaySourceStore.read(context) else BrinkAutoPlaySource.None
-    }
-    val after = stringResource(when {
-        !settings.autoPlayOnEmpty -> R.string.brink_p12_after_up_next_stops
-        source is BrinkAutoPlaySource.Show || source == BrinkAutoPlaySource.None -> R.string.brink_p12_after_up_next_show
-        else -> R.string.brink_p12_after_up_next_list
-    })
-    val tone = MaterialTheme.colorScheme.onSurfaceVariant
-    if (settings.upNextShuffle && waiting > 1) {
-        Text(stringResource(R.string.brink_p12_shuffle_next_note), color = tone, style = MaterialTheme.typography.bodySmall)
-    }
-    Text(after, color = tone, style = MaterialTheme.typography.bodySmall)
+    Text(summary, style = MaterialTheme.typography.bodySmall)
 }
 
 /** Drag previews are local; dropping commits exactly one pending-timeline move. */
@@ -154,21 +131,27 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     // Opening search from the menu is a request to type: focus the field and raise the keyboard.
     var focusSearch by remember { mutableStateOf(false) }
     val query = if (isRoot && searchOpen) searchText.trim() else ""
-    var visibleCount by rememberSaveable(query) { mutableIntStateOf(50) }
+    var minutes by rememberSaveable { mutableIntStateOf(0) }
+    val timed = isRoot && searchOpen && minutes > 0
+    var visibleCount by rememberSaveable(query, minutes) { mutableIntStateOf(50) }
     var metadataAttempt by remember { mutableIntStateOf(0) }
     var historyVisible by remember { mutableStateOf(false) }
     var clearConfirm by remember { mutableStateOf(false) }
     var markPlayedConfirm by remember { mutableStateOf(false) }
+    val queueRevision by BrinkNamedQueues.changes.collectAsState()
+    var editingMix by remember(queueRevision, searchOpen, state.queue.isEmpty()) { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(editingMix) { editingMix = false }
     var actionsOpen by remember { mutableStateOf(false) }
     var toolbarSheet by remember { mutableStateOf(false) }
-    // Row notes (iPhone 12-12): offline, a row that can't play says so; otherwise how it got into Up Next.
+    // Offline availability takes precedence over the Auto Add label.
     val online = BrinkConnectivity.online.collectAsState().value != false
-    val autoOwned = remember(state.queue) { BrinkAutoQueueOwnership.ids(context) }
+    val autoOwned by produceState(emptySet<String>(), context, state.queue) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { BrinkAutoQueueOwnership.ids(context) }
+    }
     val autoAddedNote = stringResource(R.string.brink_p12_auto_added)
-    val manualNote = stringResource(R.string.brink_p12_manually_queued)
     val notDownloadedNote = stringResource(R.string.brink_p12_not_downloaded)
-    val selection = rememberBrinkEpisodeSelection(if (query.isEmpty()) "upnext" else "upnext:$query")
-    val closeSearch = { searchOpen = false; searchText = "" }
+    val selection = rememberBrinkEpisodeSelection(if (timed) "upnext:fit:$minutes:$query" else if (query.isEmpty()) "upnext" else "upnext:$query")
+    val closeSearch = { searchOpen = false; searchText = ""; minutes = 0 }
     androidx.activity.compose.BackHandler(isRoot && searchOpen && !selection.active, onBack = closeSearch)
     LaunchedEffect(state.queue) { selection.prune(state.queue.toSet()) }
     val currentQueue by rememberUpdatedState(state.queue)
@@ -181,45 +164,57 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
     val search = remember(query) { BrinkQueueSearch(query) }
-    val searchRead by produceState<QueueSearchRead?>(null, query, state.queue, epoch, readable, state.catalogVersion, metadataAttempt) {
-        if (!readable || !search.isActive) { value = null; return@produceState }
+    val filtering = timed || search.isActive
+    val searchRead by produceState<QueueSearchRead?>(null, query, timed, state.queue, epoch, readable, state.catalogVersion, metadataAttempt) {
+        if (!readable || !filtering) { value = null; return@produceState }
         delay(180)
         try {
             val prior = value?.takeIf {
-                !it.failed && it.epoch == epoch && it.catalog == state.catalogVersion && it.source == state.queue &&
+                !it.failed && it.query.isNotBlank() && it.epoch == epoch && it.catalog == state.catalogVersion && it.source == state.queue &&
                     search.refines(BrinkQueueSearch(it.query))
             }
             value = withContext(Dispatchers.IO) {
                 val task = currentCoroutineContext()
+                val durations = if (timed) mutableListOf<BrinkQueueDuration>() else null
                 val found = buildList {
                     for (id in prior?.matches ?: state.queue) {
                         task.ensureActive()
                         check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && state.catalogVersion == BrinkStorage.playbackRevision().library)
                         val preview = BrinkCatalogStore.preview(context, id)
-                        if (preview?.let(search::matches) == true) {
-                            add(id)
-                            continue
+                        // A time-only search needs just the preview. Never load notes for it.
+                        val match = when {
+                            !search.isActive -> preview ?: continue
+                            preview != null && search.matches(preview) -> preview
+                            else -> {
+                                val episode = BrinkCatalogStore.episode(context, id) ?: continue
+                                task.ensureActive()
+                                if (!search.matches(episode.title, episode.showTitle, episode.notesHtml.ifBlank { episode.description })) continue
+                                episode
+                            }
                         }
-                        val episode = BrinkCatalogStore.episode(context, id) ?: continue
-                        task.ensureActive()
-                        if (search.matches(episode.title, episode.showTitle, episode.notesHtml.ifBlank { episode.description })) {
-                            add(id)
-                        }
+                        add(id)
+                        durations?.add(BrinkQueueDuration(id, match.showId, BrinkQueueListeningTime.duration(match.durationSeconds)))
                     }
                 }
                 check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && state.catalogVersion == BrinkStorage.playbackRevision().library)
-                QueueSearchRead(query, epoch, state.catalogVersion, state.queue, found)
+                QueueSearchRead(query, epoch, state.catalogVersion, state.queue, found, durations)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) { value = QueueSearchRead(query, epoch, state.catalogVersion, state.queue, emptyList(), failed = true) }
+        catch (_: Exception) { value = QueueSearchRead(query, epoch, state.catalogVersion, state.queue, emptyList(), if (timed) emptyList() else null, failed = true) }
     }
     val readySearch = searchRead?.takeIf {
-        readable && it.epoch == epoch && it.catalog == state.catalogVersion && it.query == query && it.source == state.queue
+        readable && it.epoch == epoch && it.catalog == state.catalogVersion && it.query == query && it.source == state.queue && (it.durations != null) == timed
     }
-    val filtered = if (search.isActive) readySearch?.matches.orEmpty() else order
+    val filtered = if (!filtering) order else remember(readySearch, minutes, state.resumes, state.completed,
+        state.playbackSettings.speed, state.showPreferences) {
+        readySearch?.durations?.let { rows ->
+            BrinkQueueListeningTime.fitting(rows, minutes, state.resumes, state.completed,
+                state.playbackSettings.speed, state.showPreferences)
+        } ?: readySearch?.matches.orEmpty()
+    }
     val renderedIds = remember(filtered, visibleCount) { filtered.take(visibleCount) }
-    LaunchedEffect(readySearch) {
-        if (readySearch != null) selection.prune(readySearch.matches.toSet())
+    LaunchedEffect(readySearch, filtered) {
+        if (readySearch != null) selection.prune(filtered.toSet())
     }
     // One index per order change; rows otherwise scan the full queue several times each.
     val positions = remember(order) { HashMap<String, Int>(order.size).apply { order.forEachIndexed { index, id -> put(id, index) } } }
@@ -267,7 +262,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val earlier = remember(kept, state.queueSet, state.current?.id, state.completed) {
         BrinkKeptPlayedPolicy.visible(kept, state.queueSet, state.current?.id, state.completed)
     }
-    val showEarlier = keepPlayed && earlier.isNotEmpty() && !search.isActive && !selection.active
+    val showEarlier = keepPlayed && earlier.isNotEmpty() && !filtering && !selection.active
     val earlierEpisodes by produceState(emptyMap<String, Episode>(), earlier, earlierOpen && showEarlier, epoch, state.catalogVersion) {
         if (!(earlierOpen && showEarlier)) { value = emptyMap(); return@produceState }
         value = try {
@@ -328,7 +323,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     }
     val pageGutter = BrinkSpacing.space200
     Column(Modifier.fillMaxSize().then(if (isRoot) Modifier.imePadding() else Modifier)) {
-    val selectionReady = !search.isActive || readySearch?.failed == false
+    val selectionReady = !filtering || readySearch?.failed == false
     if (selection.active && !selectionReady) Box(Modifier.fillMaxWidth().padding(start = pageGutter, end = pageGutter,
         top = LocalBrinkPageTopInset.current, bottom = BrinkSpacing.space100)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
@@ -350,69 +345,104 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     }) { scroll, barHeight ->
     val floatingBar = onBack != null && !selection.active
     CompositionLocalProvider(LocalBrinkPageTopInset provides if (floatingBar) barHeight else LocalBrinkPageTopInset.current) {
+    val queueActions: @Composable () -> Unit = {
+        if (order.isEmpty()) {
+            BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.History, "Queue history", readable) {
+                historyVisible = true
+            }))
+        } else {
+            val shuffle = state.playbackSettings.upNextShuffle
+            val enabled = readable && !state.bulkWorking
+            BrinkIconActionGroup(listOf(
+                BrinkIconAction(if (shuffle) BrinkSymbols.ShuffleOn else BrinkSymbols.Shuffle,
+                    stringResource(if (shuffle) R.string.brink_ui_turn_shuffle_off_3825ec else R.string.brink_ui_turn_shuffle_on_92c126),
+                    enabled && !filtering, checked = shuffle) {
+                    feedback(BrinkHaptic.Selection)
+                    model.toggleUpNextShuffle()
+                },
+                BrinkIconAction(BrinkSymbols.MoreHoriz, "Queue actions", enabled) { actionsOpen = true },
+            ), containerColor = brinkChromeControlColor(MaterialTheme.colorScheme)) {
+                BrinkMoreMenu(expanded = actionsOpen && order.isNotEmpty(), onDismissRequest = { actionsOpen = false }) {
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_sort_up_next_07c9dc)) },
+                        leadingIcon = { Icon(BrinkSymbols.Sort, null) }, enabled = !timed && search.canSort(order.size),
+                        onClick = { actionsOpen = false; sortVisible = true })
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_queue_history_4a7178)) },
+                        leadingIcon = { Icon(BrinkSymbols.History, null) },
+                        onClick = { actionsOpen = false; historyVisible = true })
+                    if (isRoot) BrinkMoreItem(
+                        text = { Text(stringResource(if (searchOpen) R.string.brink_queue_hide_search else R.string.brink_queue_search)) },
+                        leadingIcon = { Icon(BrinkSymbols.Search, null) }, onClick = {
+                            actionsOpen = false
+                            if (searchOpen) closeSearch() else { searchOpen = true; focusSearch = true }
+                        },
+                    )
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_p12_shuffle_order_once)) },
+                        leadingIcon = { Icon(BrinkSymbols.Shuffle, null) },
+                        enabled = !timed && search.canSort(order.size), onClick = {
+                            actionsOpen = false; feedback(BrinkHaptic.Selection); model.sortQueue(BrinkQueueSort.Shuffle)
+                        })
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
+                        leadingIcon = { Icon(BrinkSymbols.Checklist, null) }, enabled = filtered.isNotEmpty(), onClick = {
+                            actionsOpen = false; feedback(BrinkHaptic.Selection); selection.start()
+                        })
+                    // iPhone Up Next menu (12-13): fetch what is still waiting, or finish the whole queue.
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_download_upcoming)) },
+                        leadingIcon = { Icon(BrinkSymbols.Download, null) }, enabled = !filtering, onClick = {
+                            actionsOpen = false
+                            val missing = order.filter { id ->
+                                val status = state.downloads[id]?.status
+                                status == null || status == android.app.DownloadManager.STATUS_FAILED
+                            }
+                            if (missing.isEmpty()) model.message(R.string.brink_p15_no_upcoming_downloads)
+                            else { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.Download) }
+                        })
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_mark_up_next_played)) },
+                        leadingIcon = { Icon(BrinkSymbols.DoneAll, null) }, enabled = !filtering, onClick = {
+                            actionsOpen = false; markPlayedConfirm = true
+                        })
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_clear_up_next_c7598e)) },
+                        leadingIcon = { Icon(BrinkSymbols.ClearAll, null) }, enabled = !filtering, onClick = {
+                            actionsOpen = false; clearConfirm = true
+                        })
+                    if (openUpNextSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p12_up_next_settings)) },
+                        leadingIcon = { Icon(BrinkSymbols.Tune, null) }, onClick = {
+                            actionsOpen = false; openUpNextSettings()
+                        })
+                }
+            }
+        }
+    }
     LazyColumn(Modifier.fillMaxSize().then(if (floatingBar) scroll else Modifier), state = list,
         contentPadding = if (floatingBar) brinkPageContentPadding(horizontal = listGutter, top = 0.dp) else listPadding,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
         if (isRoot && !selection.active) item(key = "queue-page-header", contentType = "queue-page-header") {
-            val actions = buildList {
-                    if (order.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next",
-                        readable && !state.bulkWorking && search.canSort(order.size)) { sortVisible = true })
-                    add(BrinkIconAction(BrinkSymbols.History, "Queue history", readable) { historyVisible = true })
-                    if (order.isNotEmpty()) add(BrinkIconAction(BrinkSymbols.MoreHoriz, "Queue actions",
-                        readable && !state.bulkWorking) { actionsOpen = true })
+            val queueEyebrow = order.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.brink_queue_episodes, it, it) }
+            BrinkPageHeader(brinkUiLabel("Up Next"), onProfile = openProfile, eyebrow = queueEyebrow, actions = queueActions)
+        }
+        if (!selection.active && readable) item(key = "active-queue", contentType = "active-queue") {
+            Box(Modifier.padding(horizontal = if (isRoot) BrinkSpacing.space0 else pageGutter)) {
+                BrinkQueuePicker(model, state.connected && !state.bulkWorking, order.size, epoch, if (isRoot && !searchOpen) state else null,
+                    editingMix, { editingMix = it }) {
+                    editingMix = false
+                    searchText = ""
+                    minutes = 0
+                    searchOpen = false
                 }
-            BrinkPageHeader(brinkUiLabel("Up Next"), onProfile = openProfile, inlineActionsMinWidth = 344.dp,
-                groupActions = actions, groupMenu = {
-                    BrinkMoreMenu(expanded = actionsOpen && order.isNotEmpty(), onDismissRequest = { actionsOpen = false }) {
-                        BrinkMoreItem(
-                            text = { Text(stringResource(if (searchOpen) R.string.brink_queue_hide_search else R.string.brink_queue_search)) },
-                            leadingIcon = { Icon(BrinkSymbols.Search, null) }, onClick = {
-                                actionsOpen = false
-                                if (searchOpen) closeSearch() else { searchOpen = true; focusSearch = true }
-                            },
-                        )
-                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_p12_shuffle_order_once)) },
-                            leadingIcon = { Icon(BrinkSymbols.Shuffle, null) },
-                            enabled = !search.isActive && order.size > 1 && search.canSort(order.size), onClick = {
-                                actionsOpen = false; feedback(BrinkHaptic.Selection); model.sortQueue(BrinkQueueSort.Shuffle)
-                            })
-                        BrinkMoreItem(text = { Text(stringResource(if (state.playbackSettings.upNextShuffle) R.string.brink_ui_turn_shuffle_off_3825ec else R.string.brink_ui_turn_shuffle_on_92c126)) },
-                            leadingIcon = { Icon(BrinkSymbols.Shuffle, null) }, enabled = !search.isActive, onClick = {
-                                actionsOpen = false; feedback(BrinkHaptic.Selection); model.toggleUpNextShuffle()
-                            })
-                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
-                            leadingIcon = { Icon(BrinkSymbols.Checklist, null) }, enabled = filtered.isNotEmpty(), onClick = {
-                                actionsOpen = false; feedback(BrinkHaptic.Selection); selection.start()
-                            })
-                        // iPhone Up Next menu (12-13): fetch what is still waiting, or finish the whole queue.
-                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_download_upcoming)) },
-                            leadingIcon = { Icon(BrinkSymbols.Download, null) }, enabled = !search.isActive, onClick = {
-                                actionsOpen = false
-                                val missing = order.filter { id ->
-                                    val status = state.downloads[id]?.status
-                                    status == null || status == android.app.DownloadManager.STATUS_FAILED
-                                }
-                                if (missing.isEmpty()) model.message(R.string.brink_p15_no_upcoming_downloads)
-                                else { feedback(BrinkHaptic.Confirm); model.bulkEpisodes(missing, BrinkBulkAction.Download) }
-                            })
-                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_mark_up_next_played)) },
-                            leadingIcon = { Icon(BrinkSymbols.DoneAll, null) }, enabled = !search.isActive, onClick = {
-                                actionsOpen = false; markPlayedConfirm = true
-                            })
-                        BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_clear_up_next_c7598e)) },
-                            leadingIcon = { Icon(BrinkSymbols.ClearAll, null) }, enabled = !search.isActive, onClick = {
-                                actionsOpen = false; clearConfirm = true
-                            })
-                        if (openUpNextSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p12_up_next_settings)) },
-                            leadingIcon = { Icon(BrinkSymbols.Tune, null) }, onClick = {
-                                actionsOpen = false; openUpNextSettings()
-                            })
-                    }
-                })
+            }
         }
         if (isRoot && searchOpen && !selection.active) item(key = "queue-search", contentType = "queue-search") {
-            BrinkCollectionSearch(searchText, stringResource(R.string.brink_queue_search_hint), focusSearch,
-                onFocusRequested = { focusSearch = false }) { searchText = it.take(160) }
+            Column {
+                BrinkCollectionSearch(searchText, stringResource(R.string.brink_queue_search_hint), focusSearch,
+                    onFocusRequested = { focusSearch = false }) { searchText = it.take(160) }
+                Text(stringResource(R.string.brink_queue_finish_in), style = MaterialTheme.typography.labelLarge)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                    items(listOf(15, 30, 45, 60)) { limit ->
+                        FilterChip(selected = minutes == limit, onClick = {
+                            minutes = if (minutes == limit) 0 else limit
+                        }, label = { Text(stringResource(R.string.brink_queue_minutes, limit)) })
+                    }
+                }
+            }
         }
         state.current.takeUnless { isRoot }?.let { current ->
             item(key = "playing-heading", contentType = "playing-heading") {
@@ -437,10 +467,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         }
         if (isRoot && order.isNotEmpty()) item(key = "queue-summary", contentType = "queue-summary") {
             when {
-                !search.isActive -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
-                    BrinkQueueTimeSummary(state, listeningEstimate, includeCurrent = false)
-                    BrinkQueueNextNote(state, order.size)
-                }
+                !filtering -> BrinkQueueTimeSummary(state, listeningEstimate, includeCurrent = false)
                 readySearch == null -> Text(stringResource(R.string.brink_queue_searching), style = MaterialTheme.typography.bodySmall)
                 !readySearch.failed -> Text(stringResource(R.string.brink_queue_search_count, filtered.size, order.size),
                     style = MaterialTheme.typography.bodySmall)
@@ -448,7 +475,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         }
         if (!isRoot) item(key = "queue-heading", contentType = "queue-heading") {
             BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = pageGutter)) {
-                val stackActions = !selection.active && (maxWidth < 384.dp || LocalDensity.current.fontScale >= 1.4f)
+                val stackActions = !selection.active && (maxWidth < 300.dp || LocalDensity.current.fontScale >= 1.4f)
                 val title: @Composable (Modifier) -> Unit = { modifier ->
                     Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
                         Text(stringResource(R.string.brink_design_waiting), Modifier.semantics { heading() },
@@ -456,17 +483,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         BrinkQueueTimeSummary(state, listeningEstimate, includeCurrent = true)
                     }
                 }
-                val actions: @Composable () -> Unit = {
-                    if (!selection.active) BrinkIconActionGroup(listOf(
-                        BrinkIconAction(if (state.playbackSettings.upNextShuffle) BrinkSymbols.ShuffleOn else BrinkSymbols.Shuffle,
-                            stringResource(if (state.playbackSettings.upNextShuffle) R.string.brink_ui_turn_shuffle_off_3825ec else R.string.brink_ui_turn_shuffle_on_92c126),
-                            state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking,
-                            checked = state.playbackSettings.upNextShuffle) { feedback(BrinkHaptic.Selection); model.toggleUpNextShuffle() },
-                        BrinkIconAction(BrinkSymbols.Sort, "Sort Up Next", state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && order.size > 1) { sortVisible = true },
-                        BrinkIconAction(BrinkSymbols.History, "Queue history", state.loaded && !state.restoring && !state.loadFailed) { historyVisible = true },
-                        BrinkIconAction(BrinkSymbols.Checklist, "Select episodes", order.isNotEmpty() && !state.bulkWorking) { feedback(BrinkHaptic.Selection); selection.start() },
-                    ))
-                }
+                val actions: @Composable () -> Unit = { if (!selection.active) queueActions() }
                 if (stackActions) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                     title(Modifier.fillMaxWidth())
                     actions()
@@ -517,7 +534,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                             translationY = startTop + dragDistance - (current?.offset ?: startTop.toInt())
                         }
                     }.padding(horizontal = if (isRoot) 0.dp else pageGutter)) {
-                BrinkEpisodeSwipe(enabled = readable && !state.bulkWorking && dragged == null && !selection.active && !search.isActive, episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(),
+                BrinkEpisodeSwipe(enabled = readable && !state.bulkWorking && dragged == null && !selection.active && !filtering, episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(),
                     // Swipe right reorders (full swipe moves to top); swipe left tidies (full swipe removes).
                     leading = listOfNotNull(
                         if ((positions[episode.id] ?: -1) > 0) BrinkSwipeAction("Move to top", BrinkSymbols.VerticalAlignTop) { model.moveQueuedTo(episode.id, 0) } else null,
@@ -584,24 +601,25 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     val remaining = BrinkQueueListeningTime.remaining(
                         BrinkQueueDuration(episode.id, episode.showId, BrinkQueueListeningTime.duration(episode.durationSeconds)),
                         state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences,
-                        state.playbackSettings.adjustRemainingTime)
+                        timed || state.playbackSettings.adjustRemainingTime)
                     val menuContent: @Composable () -> Unit = {
-                        BrinkEpisodePopup(expanded = menu, close = { menu = false }) {
+                        BrinkEpisodePopup(menu, episode, brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext), close = { menu = false }) {
                             buildList {
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_play_episode_b717b4), enabled = readable && state.connected && !state.bulkWorking, icon = BrinkSymbols.PlayArrow) { menu = false; feedback(BrinkHaptic.Press); play(episode) })
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_episode_details_8476bd), enabled = readable, icon = BrinkSymbols.Info) { menu = false; feedback(BrinkHaptic.Press); openEpisode(episode.id) })
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_go_to_show_7a36ae), enabled = readable, icon = BrinkSymbols.Podcasts) { menu = false; feedback(BrinkHaptic.Press); show(episode.showId) })
-                                if (!search.isActive && (positions[episode.id] ?: -1) > 0) {
+                                brinkEpisodeDownloadMenuEntry(episode, state, model) { menu = false }?.let { add(it) }
+                                if (!filtering && (positions[episode.id] ?: -1) > 0) {
                                     add(BrinkMenuEntry(stringResource(R.string.brink_label_move_to_top), icon = BrinkSymbols.VerticalAlignTop) { menu = false; model.moveQueuedTo(episode.id, 0) })
                                 }
                                 // One step at a time for a mouse or keyboard, where the long-press drag isn't available.
-                                if (!search.isActive && (positions[episode.id] ?: -1) > 1) {
+                                if (!filtering && (positions[episode.id] ?: -1) > 1) {
                                     add(BrinkMenuEntry(moveEarlierLabel, icon = BrinkSymbols.ArrowUpward) { menu = false; model.moveQueue(episode.id, -1) })
                                 }
-                                if (!search.isActive && (positions[episode.id] ?: -1) in 0 until order.lastIndex - 1) {
+                                if (!filtering && (positions[episode.id] ?: -1) in 0 until order.lastIndex - 1) {
                                     add(BrinkMenuEntry(moveLaterLabel, icon = BrinkSymbols.ArrowDownward) { menu = false; model.moveQueue(episode.id, 1) })
                                 }
-                                if (!search.isActive && (positions[episode.id] ?: -1) in 0 until order.lastIndex) {
+                                if (!filtering && (positions[episode.id] ?: -1) in 0 until order.lastIndex) {
                                     add(BrinkMenuEntry(stringResource(R.string.brink_label_move_to_bottom), icon = BrinkSymbols.VerticalAlignBottom) { menu = false; model.moveQueuedTo(episode.id, order.lastIndex) })
                                 }
                                 add(BrinkMenuEntry(stringResource(R.string.brink_ui_remove_from_up_next_357fcf), icon = BrinkSymbols.RemoveCircleOutline) { menu = false; feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id) })
@@ -610,8 +628,6 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     }
                     val tapToPlay = state.playbackSettings.upNextTapToPlay
                     val enabled = readable && !state.bulkWorking && (!tapToPlay || state.connected)
-                    val artworkColors = rememberInboxButtonColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext))
-                    val colors = remember(artworkColors) { brinkSoftPastelColors(artworkColors) }
                     val selecting = selection.active
                     BrinkFeedEpisodeCard(episode, state, surface = BrinkArtworkSurface.UpNext,
                         onOpen = if (selecting) ({ selection.toggle(episode.id) }) else open,
@@ -620,34 +636,38 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         metadata = when {
                             !online && state.downloads[episode.id]?.status != android.app.DownloadManager.STATUS_SUCCESSFUL -> notDownloadedNote
                             episode.id in autoOwned -> autoAddedNote
-                            else -> manualNote
+                            else -> null
                         },
                         onShow = if (selecting || tapToPlay) null else ({ show(episode.showId) }),
                         onContextMenu = if (selecting) null else ({ menu = true }),
-                        modifier = if (selecting || search.isActive) Modifier else moveModifier, enabled = selecting || enabled,
-                        artworkColors = colors,
+                        modifier = if (selecting || filtering) Modifier else moveModifier, enabled = selecting || enabled,
                         trailing = {
                             if (selecting) Checkbox(episode.id in selection.ids, onCheckedChange = null)
-                            else Box {
-                                if (!isRoot) {
+                            else if (!isRoot) Box {
                                     val playing = state.current?.id == episode.id && state.playing
                                     val tint = rememberEpisodePlayTint(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext), MaterialTheme.colorScheme.surface)
                                     BrinkCompactEpisodeAction(episode, playing, state.connected, tint,
                                         onClick = { feedback(BrinkHaptic.Press); if (playing) model.togglePlayback() else play(episode) },
                                         onOptions = { feedback(BrinkHaptic.Press); menu = true })
-                                } else BrinkMoreButton(stringResource(R.string.brink_ui_more_options_for_3d2ec1, episode.title),
-                                    colors.primaryContainer, colors.onPrimaryContainer,
-                                    onClick = { menu = true })
                                 menuContent()
                             }
                         },
-                    ) {
-                        if (!selecting && isRoot) MaterialTheme(colorScheme = colors) {
+                    ) { colors ->
+                        if (editingMix && !selecting && position >= 0) {
+                            BrinkSheetOrderButtons(episode.title, position, lastPosition, enabled,
+                                extra = BrinkIconAction(BrinkSymbols.RemoveCircleOutline,
+                                    stringResource(R.string.brink_mix_remove, episode.title), enabled) {
+                                    model.removeQueued(episode.id)
+                                }) { delta -> model.moveQueue(episode.id, delta) }
+                        } else if (!selecting && isRoot) MaterialTheme(colorScheme = colors) {
                             val label = if (remaining == null) brinkUiLabel("Play") else {
                                 stringResource(R.string.brink_queue_play_time, brinkDuration(remaining))
                             }
-                            BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = label, showQueue = false,
-                                height = 56.dp, artworkSurface = BrinkArtworkSurface.UpNext)
+                            Box(contentAlignment = Alignment.BottomEnd) {
+                                BrinkEpisodeButtons(episode, state, model, { play(episode) }, playLabel = label, showQueue = false,
+                                    artworkSurface = BrinkArtworkSurface.UpNext, onMore = { feedback(BrinkHaptic.Press); menu = true })
+                                if (menu) Box { menuContent() }
+                            }
                         }
                     }
                 }
@@ -696,13 +716,13 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 }
             }
         }
-        if (search.isActive && readySearch != null && filtered.isEmpty() && order.isNotEmpty()) item(key = "queue-no-matches", contentType = "queue-no-matches") {
+        if (filtering && readySearch != null && filtered.isEmpty() && order.isNotEmpty()) item(key = "queue-no-matches", contentType = "queue-no-matches") {
             if (readySearch.failed) EmptyCollection(stringResource(R.string.brink_queue_search_failed), "",
                 icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, compact = !isRoot, centerInList = isRoot) {
                 BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), BrinkSymbols.Refresh) { metadataAttempt++ }
-            } else EmptyCollection(stringResource(R.string.brink_empty_queue_search), stringResource(R.string.brink_empty_search_support),
+            } else EmptyCollection(stringResource(R.string.brink_empty_queue_search), stringResource(if (timed) R.string.brink_queue_fit_empty else R.string.brink_empty_search_support),
                 icon = BrinkSymbols.Search, style = BrinkEmptyStyle.Search, compact = !isRoot, centerInList = isRoot) {
-                BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { searchText = "" }
+                BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { searchText = ""; minutes = 0 }
             }
         }
         if (order.isEmpty() && state.queue.isEmpty()) item(key = "empty-queue", contentType = "empty-queue") {

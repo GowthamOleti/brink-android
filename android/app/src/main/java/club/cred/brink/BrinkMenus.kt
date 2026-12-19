@@ -26,6 +26,7 @@ import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.DropdownMenuPopupPositionProvider
 import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -146,8 +147,45 @@ internal fun BrinkMoreMenu(expanded: Boolean, onDismissRequest: () -> Unit, cont
 }
 
 @Composable
-internal fun BrinkEpisodePopup(expanded: Boolean, close: () -> Unit, entries: @Composable () -> List<BrinkMenuEntry>) {
-    BrinkMoreMenu(expanded, close) { BrinkMenuRows(entries()) }
+internal fun BrinkEpisodeMenuTheme(resource: Int, artworkUrl: String, fallbackUrl: String = "", content: @Composable () -> Unit) {
+    val swatch = rememberCoverSwatch(resource, artworkUrl, fallbackUrl)
+    val base = monochromeColors(LocalBrinkDarkTheme.current)
+    val colors = remember(swatch, base) {
+        if (swatch == null) base else {
+            val fill = BrinkArtworkTones.dominantBackground(swatch)
+            val ink = BrinkArtworkTones.ink(fill)
+            base.copy(
+                surface = fill, surfaceContainer = fill, surfaceContainerLow = fill,
+                surfaceContainerHigh = fill, surfaceContainerHighest = fill,
+                onSurface = ink, onSurfaceVariant = ink, primary = ink,
+            )
+        }
+    }
+    MaterialTheme(colorScheme = colors, content = content)
+}
+
+@Composable
+internal fun BrinkEpisodePopup(
+    expanded: Boolean, episode: Episode, artworkUrl: String, fallbackUrl: String = "",
+    close: () -> Unit, entries: @Composable () -> List<BrinkMenuEntry>,
+) {
+    if (!expanded) return
+    BrinkEpisodeMenuTheme(episode.artwork, artworkUrl, fallbackUrl) {
+        BrinkMoreMenu(true, close) { BrinkMenuRows(entries()) }
+    }
+}
+
+/** Native selected semantics and animated end shapes for single-choice menu groups. */
+@Composable
+internal fun BrinkMenuChoice(index: Int, count: Int, selected: Boolean, text: @Composable () -> Unit, onClick: () -> Unit) {
+    SelectableDropdownMenuItem(
+        selected = selected,
+        shapes = MenuDefaults.itemShape(index, count),
+        selectedLeadingIcon = { Icon(BrinkSymbols.Check, null) },
+        text = { ProvideTextStyle(MaterialTheme.typography.titleMediumEmphasized, text) },
+        modifier = Modifier.heightIn(min = 52.dp),
+        onClick = onClick,
+    )
 }
 
 @Composable

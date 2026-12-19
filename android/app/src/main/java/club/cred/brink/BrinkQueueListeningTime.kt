@@ -6,6 +6,14 @@ internal data class BrinkQueueListeningEstimate(val remainingMs: Long = 0L, val 
 internal object BrinkQueueListeningTime {
     fun duration(seconds: Long): Long = seconds.coerceIn(0L, Long.MAX_VALUE / 1_000L) * 1_000L
 
+    /** A real listening budget always uses playback speed, independent of the player's display preference. */
+    fun fitting(rows: List<BrinkQueueDuration>, minutes: Int, resumes: Map<String, ListeningEntry>,
+        completed: Set<String>, globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>): List<String> =
+        rows.mapNotNull { row ->
+            val time = remaining(row, resumes, completed, globalSpeed, showPreferences, adjust = true)
+            row.id.takeIf { time != null && time in 1L..minutes * 60_000L }
+        }
+
     fun estimate(rows: List<BrinkQueueDuration>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
         globalSpeed: Float, showPreferences: Map<String, BrinkShowPreferences>, adjust: Boolean): BrinkQueueListeningEstimate {
         var total = 0L

@@ -91,4 +91,7 @@
     <string name="brink_strip_timer_on">Timer on</string>
     <string name="brink_strip_timer_off">Timer off</string>
     <string name="brink_strip_more_actions">More playback actions</string>
+    <string name="brink_repeat_ads">Skip repeated ads</string>
+    <string name="brink_repeat_ads_help">Compare recent downloads on this device. Repeated audio can be mistaken for ads. Tap Undo to hear what Brink skipped.</string>
+    <string name="brink_auto_ad_skipped">Skipped a possible ad</string>
 </resources>

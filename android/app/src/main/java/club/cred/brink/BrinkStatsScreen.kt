@@ -158,6 +158,7 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
                     BrinkStatsRecentActivityCard(week)
                 }
                 if (view.hasListening) item(key = "stats-heatmap") { BrinkStatsHeatmapCard(stats, view) }
+                if (view.hasListening && !thisYear) item(key = "stats-never-skip") { BrinkNeverSkipStats(state, model) }
                 if (view.genres.isNotEmpty()) item(key = "stats-genres") { BrinkStatsGenresCard(view.genres) }
                 val topShows = if (thisYear) yearly.topShows else view.shows.take(5)
                 if (topShows.isNotEmpty()) item(key = "stats-shows") {

@@ -1,0 +1,5 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/brink_widget_record" android:previewLayout="@layout/brink_widget_record_preview"
+    android:minWidth="112dp" android:minHeight="112dp" android:targetCellWidth="2" android:targetCellHeight="2"
+    android:resizeMode="none" android:widgetCategory="home_screen" android:updatePeriodMillis="0"
+    android:description="@string/brink_widget_record_description" />

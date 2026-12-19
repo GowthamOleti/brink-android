@@ -19,7 +19,7 @@ internal sealed interface BrinkShortcutTarget {
     data object Resume : BrinkShortcutTarget
     data object Player : BrinkShortcutTarget
     data object Inbox : BrinkShortcutTarget
-    data class WidgetPlay(val id: String) : BrinkShortcutTarget
+    data class WidgetPlay(val id: String, val recent: Boolean = false) : BrinkShortcutTarget
     data object UpNext : BrinkShortcutTarget
     data object Search : BrinkShortcutTarget
     data object Downloads : BrinkShortcutTarget

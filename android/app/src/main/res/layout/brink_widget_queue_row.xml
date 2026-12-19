@@ -1,8 +1,9 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/queue_widget_row" android:layout_width="match_parent" android:layout_height="48dp"
+    android:background="@drawable/brink_widget_tile" android:paddingStart="@dimen/brink_space_150"
     android:orientation="horizontal" android:gravity="center_vertical" android:foreground="?android:attr/selectableItemBackground">
     <TextView android:id="@+id/queue_widget_title" android:layout_width="0dp" android:layout_weight="1"
-        android:layout_height="wrap_content" android:fontFamily="@font/brink_widget_sans" android:textSize="14sp"
+        android:layout_height="wrap_content" android:fontFamily="@font/brink_widget_display" android:textSize="14sp" android:layout_marginEnd="@dimen/brink_space_75"
         android:textColor="@color/brink_widget_ink" android:maxLines="1" android:ellipsize="end" />
     <TextView android:id="@+id/queue_widget_remaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:fontFamily="@font/brink_widget_sans" android:textSize="12sp" android:textColor="@color/brink_widget_muted" android:maxLines="1" />

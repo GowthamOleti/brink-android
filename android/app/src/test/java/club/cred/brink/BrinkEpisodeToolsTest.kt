@@ -63,6 +63,7 @@ class BrinkEpisodeToolsTest {
             BrinkTranscriptCache.write(file, listOf(TranscriptCue(0, 500, "old"),
                 TranscriptCue(49000, 50100, "Here"), TranscriptCue(60000, 61000, "future")))
             assertEquals("Here", BrinkTranscriptCache.passage(app, bookmark))
+            assertEquals("Here future", BrinkTranscriptCache.passage(app, bookmark, bookmark.clipSeconds))
         } finally { file.delete() }
     }
 

@@ -335,6 +335,11 @@ class BrinkRepository(context: Context) {
                 refreshGenreMetadata = response == FeedResponse.Full && original.genres.isEmpty(), response = response,
                 catalogVersion = key.episodeVersion.takeUnless { includeRecent },
                 publish = publish)
+            if (fetched !== original && (commitCatalog || includeRecent) && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring) {
+                val refreshed = boundedRefresh ?: fetched
+                // A failed notification must never fail an otherwise successful catalog refresh.
+                runCatching { BrinkLiveAlerts.refresh(app, refreshed) }
+            }
             return original to (boundedRefresh ?: if (!includeRecent && fetched !== original) boundedShow(fetched) else fetched)
         } finally { if (identity.isInitialized()) identity.value.close() }
     }
@@ -571,7 +576,7 @@ class BrinkRepository(context: Context) {
         return publisher.orEmpty()
     }
 
-    private suspend fun publisherTranscript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->
+    internal suspend fun publisherTranscript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->
         val identity = BrinkFeedParser.stableId(episode.id)
         val file = File(app.cacheDir, "transcript-v2-$identity.json")
         val legacy = File(app.cacheDir, "transcript-$identity.json")

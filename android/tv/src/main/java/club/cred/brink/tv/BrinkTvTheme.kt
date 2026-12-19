@@ -192,7 +192,7 @@ internal fun TvRoundAction(icon: ImageVector, description: String, onClick: () -
 private fun Modifier.tvFocusIndication(focused: Boolean, ring: Color, onFocus: (Boolean) -> Unit): Modifier {
     val scale by animateFloatAsState(if (focused) 1.06f else 1f, label = "tv-focus-scale")
     val density = LocalDensity.current
-    val gap = with(density) { 4.dp.toPx() }
+    val gap = with(density) { BrinkSpacing.space50.toPx() }
     val stroke = with(density) { 3.dp.toPx() }
     return onFocusChanged { onFocus(it.hasFocus) }
         .graphicsLayer { scaleX = scale; scaleY = scale }

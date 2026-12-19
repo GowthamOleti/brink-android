@@ -66,9 +66,9 @@ internal class BrinkArtworkFetcher private constructor(
         if (read) cached(cache!!, anySize = !online)?.let { return it }
         // Covers cached by builds before buckets are still keyed by their URL.
         if (!online) return factory.network.create(data, options, imageLoader)?.fetch()
-        return factory.single(key) {
-            if (read) cached(cache!!, anySize = false)?.let { return@single it }
-            if (read) legacy(cache!!)?.let { return@single it }
+        return factory.singleWithWait(key) { waited ->
+            if (read && waited) cached(cache!!, anySize = false)?.let { return@singleWithWait it }
+            if (read) legacy(cache!!)?.let { return@singleWithWait it }
             try {
                 // During a fling, rows carried past cancel here, before a request is sent.
                 if (factory.flings.holding(SystemClock.uptimeMillis())) delay(BrinkArtworkFlingGuard.HOLD_MS)
@@ -200,8 +200,8 @@ internal class BrinkArtworkFetcher private constructor(
         private val running = ConcurrentHashMap<String, CompletableDeferred<Unit>>()
         internal val flings = BrinkArtworkFlingGuard()
         private val client by lazy(networkClient)
-        /** Decoding a 3000 px original takes up to ~36 MB of native memory; never fan that out. */
-        internal val decodes = BrinkArtworkShrinkGate(if (constrained) 1 else 2)
+        /** Decoding a 3000 px original with inSampleSize takes ~2-9 MB of native memory; bound concurrency. */
+        internal val decodes = BrinkArtworkShrinkGate(if (constrained) 2 else 4)
         // Created on the first fetch (an IO thread). Leftovers from a killed process are discarded.
         private val staging by lazy { File(cacheDir, "artwork-staging").apply { deleteRecursively(); mkdirs() } }
 
@@ -218,19 +218,35 @@ internal class BrinkArtworkFetcher private constructor(
         }
 
         /** One download per cover and stored bucket; concurrent requests wait, then read the cache. */
-        internal suspend fun <T> single(key: String, block: suspend () -> T): T {
+        internal suspend fun <T> single(key: String, block: suspend () -> T): T = singleWithWait(key) { block() }
+
+        /**
+         * One download per cover and stored bucket; concurrent requests wait and receive [waited] = true
+         * so callers only re-check the disk cache if another coroutine finished writing it first.
+         */
+        internal suspend fun <T> singleWithWait(key: String, block: suspend (waited: Boolean) -> T): T {
+            var waited = false
             while (true) {
                 val mine = CompletableDeferred<Unit>()
                 val other = running.putIfAbsent(key, mine)
                 if (other == null) {
                     try {
-                        return block()
+                        return block(waited)
+                    } catch (failure: Exception) {
+                        // Rows sharing a broken URL should fail together. Cancellation belongs
+                        // only to the departing row, so let a visible waiter take over then.
+                        if (failure !is CancellationException) {
+                            currentCoroutineContext().ensureActive()
+                            mine.completeExceptionally(failure)
+                        }
+                        throw failure
                     } finally {
                         running.remove(key, mine)
                         mine.complete(Unit)
                     }
                 }
                 other.await()
+                waited = true
             }
         }
     }
@@ -287,7 +303,7 @@ internal class BrinkArtworkFlingGuard(private val windowMs: Long = 1_000, privat
     }
 
     companion object {
-        const val HOLD_MS = 300L
+        const val HOLD_MS = 150L
         private const val MAX_TRACKED = 64
     }
 }
@@ -383,7 +399,7 @@ internal object BrinkArtworkDownscale {
             else Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
         if (shrunk !== decoded) decoded.recycle()
         try {
-            val transparent = shrunk.hasAlpha()
+            val transparent = hasTransparency(shrunk)
             @Suppress("DEPRECATION")
             val format = when {
                 !transparent -> Bitmap.CompressFormat.JPEG
@@ -398,6 +414,28 @@ internal object BrinkArtworkDownscale {
     }
 
     private const val QUALITY = 85
+
+    /** True only if [bitmap] has at least one pixel with alpha < 255, avoiding slow WebP encoding for opaque PNGs. */
+    internal fun hasTransparency(bitmap: Bitmap): Boolean {
+        if (!bitmap.hasAlpha()) return false
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w <= 0 || h <= 0) return false
+        if ((bitmap.getPixel(0, 0) ushr 24) < 255 ||
+            (bitmap.getPixel(w - 1, 0) ushr 24) < 255 ||
+            (bitmap.getPixel(0, h - 1) ushr 24) < 255 ||
+            (bitmap.getPixel(w - 1, h - 1) ushr 24) < 255) {
+            return true
+        }
+        val row = IntArray(w)
+        for (y in 0 until h) {
+            bitmap.getPixels(row, 0, w, 0, y, w, 1)
+            for (x in 0 until w) {
+                if ((row[x] ushr 24) < 255) return true
+            }
+        }
+        return false
+    }
 
     private fun orientationMatrix(orientation: Int) = Matrix().apply {
         when (orientation) {

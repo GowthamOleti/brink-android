@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/brink_widget_surface_pill" android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/brink_space_50" android:gravity="center_vertical">
+    <ImageView android:id="@+id/widget_art" android:layout_width="48dp" android:layout_height="48dp"
+        android:scaleType="fitCenter" android:src="@drawable/brink_widget_art_placeholder" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/brink_space_100" android:orientation="vertical">
+        <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"
+            android:fontFamily="@font/brink_widget_display" android:textSize="16sp" android:textColor="@color/brink_widget_ink" />
+        <TextView android:id="@+id/widget_detail" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"
+            android:fontFamily="@font/brink_widget_sans" android:textSize="12sp" android:textColor="@color/brink_widget_muted" />
+    </LinearLayout>
+    <ImageButton android:id="@+id/widget_play" android:layout_width="48dp" android:layout_height="48dp"
+        android:padding="@dimen/brink_space_75" android:scaleType="fitCenter"
+        android:background="@drawable/brink_widget_play" android:src="@drawable/brink_widget_play_icon"
+        android:contentDescription="@string/brink_ui_play_podcast_94aeb8" />
+</LinearLayout>

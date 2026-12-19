@@ -71,14 +71,37 @@ internal fun rememberInboxButtonColors(resource: Int, artworkUrl: String): Color
 
 /** The visible cover owns its image load; sampling never fetches and shares the row budget. */
 @Composable
-internal fun rememberCoverSwatch(resource: Int, artworkUrl: String): BrinkArtworkSwatch? =
-    key(resource, artworkUrl) { rememberArtworkSample(resource, artworkUrl, "", cacheOnly = true, cardArtwork = true) }
+internal fun rememberCoverSwatch(resource: Int, artworkUrl: String, fallbackUrl: String = ""): BrinkArtworkSwatch? =
+    key(resource, artworkUrl, fallbackUrl) { rememberArtworkSample(resource, artworkUrl, fallbackUrl, cacheOnly = true, cardArtwork = true) }
 
 /** Only the playback control gets the stronger artwork tone; the row keeps its own surface. */
 @Composable
 internal fun rememberEpisodePlayTint(resource: Int, artworkUrl: String, surface: Color): Color? {
     val swatch = rememberCoverSwatch(resource, artworkUrl)
     return remember(swatch, surface) { swatch?.let { BrinkArtworkTones.episodePlayFill(it, surface) } }
+}
+
+/** Episode cards share the existing cover sample and never fetch artwork just for a tint. */
+@Composable
+internal fun rememberEpisodeCardColors(resource: Int, url: String, fallback: String = ""): ColorScheme {
+    if (!LocalBrinkDarkTheme.current) {
+        val sampled = rememberInboxButtonColors(resource, url)
+        return remember(sampled) { brinkSoftPastelColors(sampled) }
+    }
+    val sample = rememberCoverSwatch(resource, url, fallback)
+    val base = monochromeColors(true)
+    return remember(sample, base) { brinkDarkEpisodeCardColors(sample, base) }
+}
+
+internal fun brinkDarkEpisodeCardColors(sample: BrinkArtworkSwatch?, base: ColorScheme): ColorScheme {
+    val surface = sample?.let { BrinkArtworkTones.darkEpisodeSurface(it, base.surfaceContainerLow) }
+        ?: base.surfaceContainerLow
+    val accent = sample?.let { BrinkArtworkTones.episodePlayFill(it, surface) } ?: base.primary
+    val control = sample?.let { BrinkArtworkTones.controlContainer(it.background) } ?: base.secondaryContainer
+    val ink = BrinkArtworkTones.ink(control)
+    return base.copy(surface = surface, background = surface, primary = accent, onPrimary = BrinkArtworkTones.ink(accent),
+        primaryContainer = control, onPrimaryContainer = ink, secondaryContainer = control, onSecondaryContainer = ink,
+        tertiaryContainer = control, onTertiaryContainer = ink)
 }
 
 @Composable

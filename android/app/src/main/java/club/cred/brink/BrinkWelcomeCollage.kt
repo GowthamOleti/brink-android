@@ -48,6 +48,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.min
@@ -223,8 +224,12 @@ private fun WelcomeCover(show: Show, slot: BrinkWelcomeSlot, index: Int, animate
         delay(index * 45L)
         appear.animateTo(1f, pop)
     }
+    val context = LocalContext.current
+    val model = remember(context, show.artworkUrl) {
+        ImageRequest.Builder(context).data(show.artworkUrl).size(BrinkArtworkSizing.LIBRARY_BUCKET).build()
+    }
     AsyncImage(
-        model = show.artworkUrl,
+        model = model,
         contentDescription = null,
         contentScale = ContentScale.Crop,
         onSuccess = { loaded = true },

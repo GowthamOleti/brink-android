@@ -31,4 +31,12 @@ class BrinkLibraryPinchTest {
             assertEquals(layout, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(settings)).layout)
         }
     }
+
+    @Test fun foldingKeepsTheChosenDensityAndBoundsWideGrids() {
+        fun counts(width: Float) = BrinkLibraryLayout.entries.map { it.columnsForPane(width) }
+        assertEquals(listOf(2, 3, 4, 1), counts(300f))
+        assertEquals(listOf(3, 5, 6, 1), counts(600f))
+        assertEquals(listOf(4, 6, 8, 1), counts(720f))
+        assertEquals(listOf(5, 7, 10, 1), counts(1200f))
+    }
 }

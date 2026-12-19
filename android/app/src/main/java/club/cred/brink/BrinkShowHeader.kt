@@ -5,6 +5,7 @@ package club.cred.brink
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -17,6 +18,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
@@ -36,10 +39,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun BrinkShowHeader(show: Show, onShowDetails: () -> Unit, followed: Boolean = false,
-    actions: @Composable (sideBySide: Boolean) -> Unit) {
+internal fun BrinkShowHeader(show: Show, artworkMotion: Modifier, onShowDetails: () -> Unit, followed: Boolean = false,
+    extension: ArtworkExtension? = null, actions: @Composable (sideBySide: Boolean) -> Unit) {
     BrinkArtworkDetailHeader(show.artwork, show.artworkUrl, artworkDescription = show.title,
-        showPlaceholder = true, sharedShowId = show.id) { modifier, sideBySide ->
+        showPlaceholder = true, sharedShowId = show.id, artworkMotion = artworkMotion, extensionImage = extension) { modifier, sideBySide ->
         BrinkShowIdentity(show, modifier, sideBySide, followed, onShowDetails, actions)
     }
 }
@@ -117,40 +120,45 @@ internal fun brinkArtworkDetailCoverWidth(width: Dp, height: Dp, fontScale: Floa
 @Composable
 internal fun BrinkArtworkDetailHeader(artwork: Int, artworkUrl: String, onArtworkClick: (() -> Unit)? = null,
     artworkDescription: String? = null, showPlaceholder: Boolean = false, wideAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    sharedShowId: String? = null, loadingArtwork: Boolean = false, identity: @Composable (Modifier, Boolean) -> Unit) {
+    sharedShowId: String? = null, loadingArtwork: Boolean = false, artworkMotion: Modifier = Modifier,
+    extensionImage: ArtworkExtension? = null,
+    identity: @Composable (Modifier, Boolean) -> Unit) {
     val height = brinkWindowSizeDp().height.dp
     val pageColor = MaterialTheme.colorScheme.background
     val topColor = LocalBrinkCoverTop.current ?: pageColor
     val constrained = rememberBrinkDeviceProfile().constrained
     BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val cachedPreviewUrl = if (sharedShowId != null) artworkUrl else ""
         val paneCover = brinkArtworkDetailCoverWidth(maxWidth, height, LocalDensity.current.fontScale)
         val coverWidth = paneCover ?: maxWidth
-        val decodeSizePx = if (constrained) with(LocalDensity.current) { coverWidth.roundToPx().coerceIn(1, 640) } else null
+        val decodeSizePx = with(LocalDensity.current) { coverWidth.roundToPx().coerceIn(1, if (constrained) 640 else 1024) }
         val sharedCover = if (sharedShowId == null) Modifier else Modifier.brinkSharedShowArtwork(sharedShowId,
             restingCorner = if (paneCover != null) 24.dp else 0.dp, flightCorner = 12.dp)
         if (paneCover != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.space300, vertical = BrinkSpacing.space200),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space300), verticalAlignment = wideAlignment) {
                 if (loadingArtwork) BrinkSkeletonBlock(Modifier.size(coverWidth), MaterialTheme.shapes.extraLarge, artwork = true)
-                else Cover(artwork, artworkUrl = artworkUrl, size = coverWidth, onClick = onArtworkClick,
-                    modifier = sharedCover.width(coverWidth).aspectRatio(1f), cornerRadius = 24.dp,
+                else Cover(artwork, artworkUrl = artworkUrl, cachedPreviewUrl = cachedPreviewUrl, size = coverWidth, onClick = onArtworkClick,
+                    modifier = sharedCover.width(coverWidth).aspectRatio(1f).clip(RoundedCornerShape(24.dp)).then(artworkMotion),
+                    cornerRadius = 24.dp,
                     contentScale = ContentScale.Fit, decodeSizePx = decodeSizePx, showPlaceholder = showPlaceholder,
                     holdPreviousArtwork = true)
                 identity(Modifier.weight(1f), true)
             }
         } else Column {
-            Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1f).clipToBounds()) {
                 val coverModifier = sharedCover.fillMaxSize().then(
                     if (artworkDescription == null) Modifier else Modifier.semantics { contentDescription = artworkDescription; heading() })
                 if (loadingArtwork) BrinkSkeletonBlock(Modifier.matchParentSize(), RectangleShape, artwork = true)
-                else Cover(artwork, artworkUrl = artworkUrl, modifier = coverModifier, onClick = onArtworkClick,
+                else Cover(artwork, artworkUrl = artworkUrl, cachedPreviewUrl = cachedPreviewUrl, modifier = coverModifier.then(artworkMotion), onClick = onArtworkClick,
                     size = coverWidth, cornerRadius = 0.dp, contentScale = ContentScale.Crop, decodeSizePx = decodeSizePx,
-                    showPlaceholder = showPlaceholder, holdPreviousArtwork = true)
+                    showPlaceholder = showPlaceholder, holdPreviousArtwork = true,
+                    onSampledCover = extensionImage?.onCover)
+                val image = extensionImage?.image
+                if (image != null) BrinkArtworkStrip(image, coverWidth * .10f, fadeIntoCover = true)
                 if (!loadingArtwork) Spacer(Modifier.matchParentSize().drawWithCache {
-                    val fade = Brush.verticalGradient(
-                        0f to topColor, .025f to topColor.copy(alpha = .35f), .05f to topColor.copy(alpha = 0f),
-                        .95f to pageColor.copy(alpha = 0f), .975f to pageColor.copy(alpha = .35f), 1f to pageColor,
-                    )
+                    val fade = if (image == null) Brush.verticalGradient(*brinkCoverEdgeStops(topColor, pageColor))
+                    else Brush.verticalGradient(.95f to pageColor.copy(alpha = 0f), .975f to pageColor.copy(alpha = .35f), 1f to pageColor)
                     onDrawBehind { drawRect(fade) }
                 })
             }

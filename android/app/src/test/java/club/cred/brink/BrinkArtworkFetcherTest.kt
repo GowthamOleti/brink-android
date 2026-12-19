@@ -23,6 +23,8 @@ import coil3.toUri
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -96,6 +98,41 @@ class BrinkArtworkFetcherTest {
         }
         bitmap.setHasAlpha(alpha)
         return ByteArrayOutputStream().also { bitmap.compress(format, if (noise) 100 else 70, it) }.toByteArray()
+    }
+
+    @Test fun showRowsUseThePreferredNonBlankCover() {
+        assertEquals("episode", brinkShowRowArtwork("show", "episode", true))
+        assertEquals("show", brinkShowRowArtwork("show", "episode", false))
+        assertEquals("show", brinkShowRowArtwork("show", "  ", true))
+        assertEquals("episode", brinkShowRowArtwork("", "episode", false))
+    }
+
+    @Test fun concurrentRowsShareFailureAndALaterRequestCanRetry() = runBlocking {
+        val release = CompletableDeferred<Unit>()
+        var attempts = 0
+        fun row() = async(start = CoroutineStart.UNDISPATCHED) {
+            runCatching {
+                factory.single("cover") {
+                    attempts++
+                    release.await()
+                    throw java.io.IOException("offline")
+                }
+            }.exceptionOrNull()
+        }
+        val rows = List(5) { row() }
+        release.complete(Unit)
+        rows.forEach { assertTrue(it.await() is java.io.IOException) }
+        assertEquals(1, attempts)
+        assertEquals("fresh", factory.single("cover") { "fresh" })
+    }
+
+    @Test fun visibleRowTakesOverWhenTheFirstRowLeaves() = runBlocking {
+        val first = launch(start = CoroutineStart.UNDISPATCHED) {
+            factory.single("cover") { kotlinx.coroutines.awaitCancellation() }
+        }
+        val second = async(start = CoroutineStart.UNDISPATCHED) { factory.single("cover") { "visible" } }
+        first.cancelAndJoin()
+        assertEquals("visible", second.await())
     }
 
     @Test fun originalsAreCachedOnlyAsAShrunkCopy() {
@@ -212,6 +249,31 @@ class BrinkArtworkFetcherTest {
         served[url] = 200 to image(2400, 2400, alpha = true)
         val result = fetch(url, 200)!!
         assertEquals("image/webp", result.mimeType)
+        result.source.close()
+    }
+
+    @Test fun opaqueRgbaPngsEncodeAsJpegInsteadOfWebp() {
+        val opaque = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        Canvas(opaque).drawColor(Color.rgb(40, 120, 200))
+        opaque.setHasAlpha(true)
+        assertFalse(BrinkArtworkDownscale.hasTransparency(opaque))
+
+        val interiorAlpha = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        Canvas(interiorAlpha).drawColor(Color.rgb(40, 120, 200))
+        interiorAlpha.setHasAlpha(true)
+        interiorAlpha.setPixel(32, 32, Color.argb(128, 40, 120, 200))
+        assertTrue(BrinkArtworkDownscale.hasTransparency(interiorAlpha))
+
+        val large = Bitmap.createBitmap(1600, 1600, Bitmap.Config.ARGB_8888)
+        Canvas(large).drawColor(Color.rgb(200, 40, 40))
+        for (x in 0 until 1600 step 3) for (y in 0 until 1600 step 3) {
+            large.setPixel(x, y, Color.rgb(x % 255, y % 255, 9))
+        }
+        large.setHasAlpha(true)
+        val url = "https://static.libsyn.com/p/assets/opaque-rgba.png"
+        served[url] = 200 to ByteArrayOutputStream().also { large.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        val result = fetch(url, 200)!!
+        assertEquals("image/jpeg", result.mimeType)
         result.source.close()
     }
 

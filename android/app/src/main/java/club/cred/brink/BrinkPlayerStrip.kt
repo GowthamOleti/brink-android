@@ -159,7 +159,7 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
         color = plateColor, contentColor = Color.White) {
         Box {
             if (glowColor != null && !bedtime) {
-                BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, glowColor, state.playing && !state.buffering)
+                BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, rememberArtworkTransitionColor(glowColor), state.playing && !state.buffering)
             }
             BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
@@ -178,7 +178,7 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
                         val cornerRadius = 12.dp
                         val sheen = if (motion.showingSheen) with(motion) { Modifier.sheenLayer(cornerRadius) } else Modifier
                         // Within one episode a chapter image change keeps the last cover up until it loads.
-                        key(cover.episodeId) { Cover(cover.resource, modifier = sheen, size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
+                        key(cover.episodeId) { Cover(cover.resource, modifier = sheen.playerPiece(PlayerPiece.Cover), size = 44.dp, cornerRadius = cornerRadius, artworkUrl = cover.url,
                             fallbackArtworkUrl = cover.fallbackUrl, holdPreviousArtwork = true) }
                     }
                     // Rewind, play and forward follow the timeline, so they keep left-to-right order in Arabic and Hebrew.
@@ -217,13 +217,13 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
     val animateWidths = rememberBrinkDeviceProfile().decorativeEffects
     val buttons = BrinkPlayerButtonLayout.transport
     val skipColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = secondary.fill, contentColor = secondary.ink)
-    val playFill = BrinkArtworkTones.actionFill(Color.Black, brinkPlayerTransportFill(playColor))
+    val playFill = BrinkArtworkTones.actionFill(Color.Black, brinkPlayerTransportFill(rememberArtworkTransitionColor(playColor)))
     val playColors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = brinkPlayerPlayInk(playFill))
     val playLabel = stringResource(if (playing) R.string.brink_ui_pause_858e4b else R.string.brink_ui_play_episode_b717b4)
     val loadingLabel = stringResource(R.string.brink_strip_loading)
     val backLabel = stringResource(R.string.brink_strip_skip_back, skipBack)
     val forwardLabel = stringResource(R.string.brink_strip_skip_forward, skipForward)
-    ButtonGroup(modifier = Modifier.widthIn(max = 176.dp).fillMaxWidth(),
+    ButtonGroup(modifier = Modifier.widthIn(max = 176.dp).fillMaxWidth().playerPiece(PlayerPiece.Transport),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
         verticalAlignment = Alignment.CenterVertically,
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) }) {
@@ -244,8 +244,7 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
             customItem(buttonGroupContent = {
                 val source = sources[index]
                 val (shape, pressedShape) = brinkPlayerGroupShapes(index, buttons.size)
-                val resting = if (playButton) rememberBrinkCenterPlayPauseShape(playing) else shape
-                val shapes = IconButtonDefaults.shapes(shape = resting, pressedShape = pressedShape)
+                val shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape)
                 val widthMotion = if (animateWidths) Modifier.animateWidth(source, compressionLimit = 8.dp) else Modifier
                 val modifier = Modifier.weight(1f).then(widthMotion)
                     .height(48.dp).semantics {
@@ -260,8 +259,8 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                         derivedStateOf { brinkProgressStep(elapsed.value, durationMs, BrinkRingProgressSteps) }
                     }
                     FilledIconButton(onClick = action, enabled = enabled, modifier = modifier,
-                        colors = playColors, interactionSource = source, shapes = shapes) {
-                        Box(Modifier.widthIn(max = 40.dp).aspectRatio(1f), contentAlignment = Alignment.Center) {
+                        colors = playColors, interactionSource = source, shape = rememberPlayerTransportShape(playing)) {
+                        Box(Modifier.widthIn(max = 34.dp).aspectRatio(1f), contentAlignment = Alignment.Center) {
                             val ink = LocalContentColor.current
                             if (durationMs > 0) CircularProgressIndicator(
                                 progress = { ring.value },

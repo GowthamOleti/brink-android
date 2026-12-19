@@ -119,8 +119,11 @@ internal object BrinkInstallDefaults {
     fun isFreshInstall(nativeKeys: Set<String>): Boolean = nativeKeys.all { it in startupOnly }
 }
 
+internal val LocalBrinkExperience = androidx.compose.runtime.compositionLocalOf<State<BrinkExperienceSettings>?> { null }
+
 @Composable
 internal fun rememberBrinkExperience(): State<BrinkExperienceSettings> {
+    LocalBrinkExperience.current?.let { return it }
     val context = LocalContext.current.applicationContext
     val flow = remember(context) { BrinkExperience.flow(context) }
     return flow.collectAsState()

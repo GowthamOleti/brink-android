@@ -80,10 +80,10 @@ internal fun EmptyCollection(
     } else Box(modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else BrinkSpacing.space300,
         vertical = if (compact) BrinkSpacing.space100 else BrinkSpacing.space200), contentAlignment = Alignment.Center) {
         Column(Modifier.widthIn(max = 400.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp)) {
+            verticalArrangement = Arrangement.spacedBy(if (compact) BrinkSpacing.space150 else BrinkSpacing.space250)) {
             BrinkEmptyShapes(icon, style, compact)
             Column(horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
+                verticalArrangement = Arrangement.spacedBy(if (compact) BrinkSpacing.space50 else BrinkSpacing.space100)) {
                 Text(title, Modifier.semantics { heading() }, textAlign = TextAlign.Center,
                     style = if (compact) MaterialTheme.typography.titleMediumEmphasized else MaterialTheme.typography.headlineSmallEmphasized)
                 if (message.isNotBlank()) Text(message, textAlign = TextAlign.Center,

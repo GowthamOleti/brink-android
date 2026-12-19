@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
@@ -11,10 +13,14 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- MediaRouter2 uses both grants to expose individual Bluetooth audio routes. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <queries>
+        <intent><action android:name="com.android.photopicker.core.embedded.EmbeddedService.BIND" /></intent>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
         <intent>
             <action android:name="android.intent.action.SENDTO" />
@@ -55,6 +61,10 @@
             <intent-filter><action android:name="android.app.appfunctions.AppFunctionService" /></intent-filter>
         </service>
 
+        <service android:name=".BrinkRadioService" android:exported="false" android:foregroundServiceType="mediaPlayback">
+            <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
+        </service>
+
         <!-- External media browsers connect through the Media3 session. -->
         <service tools:ignore="ExportedService" android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -72,23 +82,46 @@
         <!-- Android Auto reads cover images through this read-only provider. -->
         <provider tools:ignore="ExportedContentProvider" android:name=".BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
+        <receiver android:name=".BrinkSearchWidgetProvider" android:exported="false" android:label="@string/brink_ui_search_49c266">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_search_info" />
+        </receiver>
+        <receiver android:name=".BrinkQuickActionsWidgetProvider" android:exported="false" android:label="@string/brink_widget_actions_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_actions_info" />
+        </receiver>
+        <receiver android:name=".BrinkRecentWidgetProvider" android:exported="false" android:label="@string/brink_ui_recently_played_71592f">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_recent_info" />
+        </receiver>
+        <receiver android:name=".BrinkTurntableWidgetProvider" android:exported="false" android:label="@string/brink_widget_record_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_record_info" />
+        </receiver>
         <receiver android:name=".BrinkCompactPlayerWidgetProvider" android:exported="false" android:label="@string/brink_widget_compact_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_compact_info" />
         </receiver>
         <activity android:name=".BrinkHomeWidgetPlayActivity" android:exported="false" android:noHistory="true"
             android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay" />
-        <receiver android:name=".BrinkInboxWidgetProvider" android:exported="false" android:label="@string/brink_widget_inbox_label">
+        <receiver android:name=".BrinkInboxWidgetProvider" android:exported="false" android:label="@string/brink_nav_inbox">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_inbox_info" />
         </receiver>
-        <receiver android:name=".BrinkUpNextWidgetProvider" android:exported="false" android:label="@string/brink_widget_queue_label">
+        <receiver android:name=".BrinkUpNextWidgetProvider" android:exported="false" android:label="@string/brink_ui_up_next_f9730e">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_queue_info" />
         </receiver>
         <receiver android:name=".BrinkWidePlayerWidgetProvider" android:exported="false" android:label="@string/brink_widget_wide_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_wide_info" />
+        </receiver>
+        <receiver android:name=".BrinkPodcastAlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
         </receiver>
         <receiver android:name=".BrinkReminderClockReceiver" android:exported="false">
             <intent-filter>
@@ -180,15 +213,15 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="brink" android:host="episode" />
             </intent-filter>
-            <!-- Brink share links, shared with Brink for iPhone: trybrink.app/p/<token> and the share page's Open app button. -->
+            <!-- Only claim the host serving assetlinks.json. Android 11 and older verify all hosts together. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="trybrink.app" />
-                <data android:host="www.trybrink.app" />
                 <data android:pathPrefix="/p/" />
+                <data android:pathPrefix="/brink/p/" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -203,7 +236,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="trybrink.app" />
-                <data android:host="www.trybrink.app" />
                 <data android:path="/list" />
                 <data android:path="/list/" />
                 <data android:path="/brink/list" />

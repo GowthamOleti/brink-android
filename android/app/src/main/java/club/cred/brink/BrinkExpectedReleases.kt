@@ -370,7 +370,7 @@ internal fun BrinkNextReleaseCard(release: BrinkReleaseRow, now: ZonedDateTime, 
 
 /** Locale time ("9:00 AM" / "09:00") following the phone's 24-hour setting. */
 @Composable
-private fun rememberReleaseTimeFormatter(zone: ZoneId): DateTimeFormatter {
+internal fun rememberReleaseTimeFormatter(zone: ZoneId): DateTimeFormatter {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val use24HourTime = android.text.format.DateFormat.is24HourFormat(context)
@@ -446,7 +446,7 @@ internal fun BrinkExpectedReleasesPage(releases: BrinkExpectedReleaseState, hasF
     openShow: (String) -> Unit, openEpisode: (String) -> Unit, play: (Episode) -> Unit,
     enqueue: (Episode, Boolean) -> Unit) {
     val schedule = releases.schedule
-    BrinkPushedPage(stringResource(R.string.brink_p15_your_schedule), onBack, pinTopInset = true) { page ->
+    BrinkPushedPage(stringResource(R.string.brink_p15_your_schedule), onBack, pinTopInset = true, large = true) { page ->
         val padding = brinkPageContentPadding(horizontal = BrinkSpacing.space200)
         if (schedule == null) {
             LazyColumn(page.fillMaxWidth(), contentPadding = padding) { item {

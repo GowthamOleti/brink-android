@@ -53,6 +53,42 @@ class BrinkWidgetsTest {
         assertEquals(1, BrinkHomeWidgets.visibleRows(190, 2f))
     }
 
+    @Test fun quickActionsKeepDistinctImmutableDestinations() {
+        val routes = mapOf(
+            R.id.widget_search to BrinkShortcutTarget.Search,
+            R.id.widget_go_resume to BrinkShortcutTarget.Resume,
+            R.id.widget_go_inbox to BrinkShortcutTarget.Inbox,
+            R.id.widget_go_queue to BrinkShortcutTarget.UpNext,
+            R.id.widget_go_downloads to BrinkShortcutTarget.Downloads,
+        )
+        val pending = routes.map { (view, target) -> widgetDestination(context, view, target) }
+        assertEquals(routes.size, pending.distinct().size)
+        pending.zip(routes.values).forEach { (action, target) ->
+            val saved = Shadows.shadowOf(action)
+            assertTrue(saved.flags and PendingIntent.FLAG_IMMUTABLE != 0)
+            assertEquals(target, BrinkLauncherShortcuts.parse(saved.savedIntent)?.target)
+        }
+    }
+
+    @Test fun recentWidgetReadsBoundedHistoryAndHonorsRemoval() {
+        val progress = BrinkProgress(context)
+        assertTrue(progress.widgetHistory().isEmpty())
+        repeat(12) { progress.record("episode-$it", 1000L, 1000L) }
+        assertEquals((11 downTo 3).map { "episode-$it" }, progress.widgetHistory())
+        progress.removeFromHistory("episode-11")
+        assertEquals("episode-10", progress.widgetHistory().first())
+        progress.clearHistory()
+        assertTrue(progress.widgetHistory().isEmpty())
+    }
+
+    @Test fun recentAndInboxPlaybackGrantsAreDistinctForTheSameEpisode() {
+        val inbox = BrinkHomeWidgetPlayActivity.pending(context, "episode")
+        val recent = BrinkHomeWidgetPlayActivity.pending(context, "episode", recent = true)
+        assertNotEquals(inbox, recent)
+        assertEquals("recent", Shadows.shadowOf(recent).savedIntent.data?.authority)
+        assertEquals("play", Shadows.shadowOf(inbox).savedIntent.data?.authority)
+    }
+
     @Test fun publicInboxIntentCannotForgeWidgetPlayback() {
         val intent = BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.Inbox)
             .setComponent(android.content.ComponentName(BuildConfig.APPLICATION_ID, MainActivity::class.java.name))

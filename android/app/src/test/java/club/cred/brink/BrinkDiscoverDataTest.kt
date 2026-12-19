@@ -17,6 +17,40 @@ class BrinkDiscoverDataTest {
     private fun show(publisher: String, id: String = publisher) =
         Show(id, id, publisher, "", "", 0, emptyList(), feedUrl = "https://feeds.example.com/$id.xml")
 
+    @Test fun networkMarketsIncludeInternationalShowsWithoutRepeatingStorefronts() {
+        val ted = BrinkPodcastNetworks.network("ted")!!
+        val ivm = BrinkPodcastNetworks.network("ivm-podcasts")!!
+        assertEquals(listOf("US", "GB", "IN"), BrinkPodcastNetworks.markets(ted, "in"))
+        assertEquals(listOf("IN", "US", "GB"), BrinkPodcastNetworks.markets(ivm, "us"))
+        val shows = listOf(1L to show("TED", "a"), 1L to show("TED", "a"), 2L to show("TED", "b"))
+        assertEquals(listOf("a", "b"), BrinkPodcastNetworks.shelf(ted, shows).map { it.id })
+    }
+
+    @Test fun networkGenresCountDistinctShowsAndUsePrimaryCategories() {
+        val rows = listOf(
+            show("a").copy(category = "Design", genres = listOf("Design", "design", " Podcasts ", "Arts")),
+            show("b").copy(category = "arts"),
+            show("c").copy(category = "Technology", genres = listOf("Podcast", "")),
+        )
+        assertEquals(listOf("Arts", "Design", "Technology"), BrinkPodcastNetworks.topGenres(rows))
+        assertTrue(BrinkPodcastNetworks.topGenres(emptyList()).isEmpty())
+    }
+
+    @Test fun networkDirectoryHasUniqueRoutesAndConsistentPublisherFilters() {
+        val networks = BrinkPodcastNetworks.all
+        assertEquals(networks.size, networks.distinctBy { it.id }.size)
+        for (network in networks) {
+            assertEquals(network, BrinkPodcastNetworks.network(network.id))
+            for (alias in network.aliases) {
+                val shows = listOf(show(alias))
+                assertEquals(shows, BrinkPodcastNetworks.filter(shows, network.id))
+                assertTrue(BrinkPodcastNetworks.facets(shows).contains(network to 1))
+            }
+        }
+        assertFalse(BrinkPodcastNetworks.network("bbc")!!.matches("BBC Radio 4"))
+        assertTrue(BrinkPodcastNetworks.network("the-indian-express")!!.matches("Express Audio"))
+    }
+
     @Test fun trendingScoreBalancesChartRankAgainstFreshness() {
         // Rank 1 at 10 days: 1 × (1 − 10/21) ≈ 0.52. Rank 4 today: 0.5 × 1 = 0.5. Rank 2 at 1 day: 0.707 × 0.952 ≈ 0.67.
         val ranked = BrinkDiscoverData.score(listOf(1 to episode("a", 10.0), 4 to episode("d", 0.0), 2 to episode("b", 1.0)), now)
@@ -73,6 +107,12 @@ class BrinkDiscoverDataTest {
     @Test(expected = IllegalStateException::class)
     fun totalOutageIsNotAnEmptyChart() {
         runBlocking { BrinkDiscoverData.trendingEpisodes(chart, false, now) { error("Offline") } }
+    }
+
+    @Test fun networkGridHasStableKeysEvenWhenDirectoryIdsAreMissing() {
+        val network = BrinkPodcastNetworks.network("npr")!!
+        val shows = listOf(0L to show("NPR", "a"), 0L to show("NPR", "a"), 0L to show("NPR", "b"))
+        assertEquals(listOf("a", "b"), BrinkPodcastNetworks.shelf(network, shows).map { it.id })
     }
 
     @Test fun networkAliasesMatchLikeIphone() {

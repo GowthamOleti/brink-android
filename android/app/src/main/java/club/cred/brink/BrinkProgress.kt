@@ -52,6 +52,13 @@ class BrinkProgress(context: Context) {
     internal fun widgetPosition(id: String): Long =
         if (tablesAuthoritative()) BrinkStorage.readCommittedResume(id) ?: 0L else 0L
 
+    internal fun widgetHistory(): List<String> = BrinkStorage.transaction(app) {
+        if (!tablesAuthoritative()) emptyList()
+        else BrinkStorage.progressTables(app, write = false) { db ->
+            BrinkProgressTable.history(db, limit = 9).map { it.episodeId }
+        }
+    }
+
     fun position(id: String): Long = BrinkStorage.transaction(app) {
         currentMeta()
         if (startsFromZero(id)) 0L
@@ -85,6 +92,7 @@ class BrinkProgress(context: Context) {
                 BrinkProgressTable.record(db, entry, first)
                 BrinkProgressTable.setMeta(db, next)
             }
+            if (!first) BrinkRecentWidgets.refresh(app)
             if (statusChanged) check(prefs.commitChanges { putStringSet("completed", completedIds() + id) }) { "Listening completion could not be saved" }
             if (completed) setReplaying(id, false)
             if (!checkpoint || statusChanged || !first || SystemClock.elapsedRealtime() - lastMirrorAt >= MIRROR_INTERVAL_MS) {
@@ -180,6 +188,7 @@ class BrinkProgress(context: Context) {
                 check(prefs.commitChanges { putString("history", history).putLong("revision", nextRevision)
                     .putLong("tables", nextRevision) }) { "Listening history could not be saved" }
                 cached = null
+                BrinkRecentWidgets.refresh(app)
             }
         }
     }
@@ -198,6 +207,7 @@ class BrinkProgress(context: Context) {
                 check(prefs.commitChanges { putString("history", history).putLong("revision", nextRevision)
                     .putLong("tables", nextRevision) }) { "Listening history could not be saved" }
                 cached = null
+                BrinkRecentWidgets.refresh(app)
             }
         }
     }
@@ -257,6 +267,7 @@ class BrinkProgress(context: Context) {
             BrinkProgressTable.record(db, entry, BrinkProgressTable.historyHead(db) == id)
             BrinkProgressTable.setMeta(db, meta.copy(revision = meta.revision + 1))
         }
+        BrinkRecentWidgets.refresh(app)
         if (completed != null && completed != (id in before)) {
             check(prefs.commitChanges { putStringSet("completed", if (completed) before + id else before - id) })
         }
@@ -331,6 +342,9 @@ class BrinkProgress(context: Context) {
         if (mirrorDocument && mirror) writeDocument(next, revision)
         else if (next.completed != old.snapshot.completed) {
             check(prefs.commitChanges { putStringSet("completed", next.completed) }) { "Listening completion could not be saved" }
+        }
+        if (old.snapshot.history.take(9).map { it.episodeId } != next.history.take(9).map { it.episodeId }) {
+            BrinkRecentWidgets.refresh(app)
         }
         remember(next, revision)
     }

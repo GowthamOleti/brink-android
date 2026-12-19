@@ -33,6 +33,7 @@ google-identity = { module = "com.google.android.libraries.identity.googleid:goo
 coroutines-play = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version = "1.11.0" }
 mlkit-text = { module = "com.google.mlkit:text-recognition", version = "16.0.1" }
 mlkit-speech = { module = "com.google.mlkit:genai-speech-recognition", version = "1.0.0-beta1" }
+mlkit-prompt = { module = "com.google.mlkit:genai-prompt", version = "1.0.0" }
 work-runtime = { module = "androidx.work:work-runtime-ktx", version = "2.12.0" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging", version = "26.0.3" }
 zxing-core = { module = "com.google.zxing:core", version = "3.5.4" }

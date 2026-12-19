@@ -147,6 +147,45 @@ class BrinkInboxPolicyTest {
         assertEquals(listOf("favorite-1", "new", "weekly", "monthly") + (2..9).map { "favorite-$it" }, ranked.map { it.id })
     }
 
+    @Test fun arrivingEpisodeTakesFocusEvenWhenAnOlderFavoriteStillRanksFirst() {
+        val old = episode("old", "favorite", 1000)
+        val fresh = episode("fresh", "other", 1100)
+        val earlier = episode("earlier", "third", 800)
+        val previous = listOf(old, earlier)
+        val next = BrinkInboxPolicy.carousel(previous + fresh, emptySet(), 1100, affinity = mapOf("favorite" to 6))
+        assertEquals(listOf("old", "fresh", "earlier"), next.map { it.id })
+        fun anchor(id: String, source: BrinkCarouselSource = BrinkCarouselSource.NewEpisodes) =
+            BrinkInboxPolicy.updatedCarouselAnchor(previous, next, id, source)
+        assertEquals("fresh", anchor("old"))
+        assertEquals("fresh", anchor("old", BrinkCarouselSource.Starred))
+        assertEquals("earlier", anchor("earlier"))
+        assertEquals("old", anchor("old", BrinkCarouselSource.UpNext))
+        assertEquals(0, BrinkInboxPolicy.carouselSelectionIndex(next.map { it.id }, "old", anchor("old"), 1))
+        assertEquals("old", BrinkInboxPolicy.updatedCarouselAnchor(next, next.reversed(), "old", BrinkCarouselSource.NewEpisodes))
+    }
+
+    @Test fun foregroundChecksRotateAndRespectAvailabilityAndCooldowns() {
+        val shows = (1..10).map { Show("$it", "Show", "", "", "", 0, emptyList(), "https://example.org/$it") }
+        val state = BrinkState(loaded = true, shows = shows, followed = shows.map { it.id }.toSet() - "1",
+            loadingShows = setOf("2"), librarySettings = BrinkLibrarySettings(inbox = BrinkInboxSettings(hiddenShows = setOf("3"))))
+        val checks = BrinkHomeReleaseChecks()
+        val refreshed = mapOf("4" to 0L)
+        assertEquals(listOf("5", "6"), checks.take(state, refreshed, 0, metered = true))
+        checks.recordAttempt("5", 0)
+        // Leaving Home interrupted the second feed. Only the first gets the full cooldown.
+        assertTrue(checks.take(state, refreshed, 1000, metered = true).isEmpty())
+        val next = checks.take(state, refreshed, 60_000, metered = false)
+        assertEquals(listOf("7", "8", "9", "10", "6"), next)
+        next.forEach { checks.recordAttempt(it, 60_000) }
+        assertTrue(checks.take(state, refreshed, 120_000, metered = false).isEmpty())
+        assertEquals(listOf("4", "5"), checks.take(state, refreshed, 300_000, metered = false))
+        assertFalse(BrinkHomeReleaseChecks.eligible(state.copy(refreshing = true), "5"))
+        assertFalse(BrinkHomeReleaseChecks.eligible(state.copy(restoring = true), "5"))
+        assertFalse(BrinkHomeReleaseChecks.eligible(state.copy(librarySettings = BrinkLibrarySettings(backgroundRefresh = false)), "5"))
+        assertFalse(BrinkHomeReleaseChecks.eligible(state.copy(librarySettings = BrinkLibrarySettings(
+            inbox = BrinkInboxSettings(carouselSource = BrinkCarouselSource.UpNext))), "5"))
+    }
+
     @Test fun carouselKeepsThePlayerEpisodeCenteredAfterTheRailReorders() {
         val ids = listOf("new", "earlier", "playing")
         assertEquals(2, BrinkInboxPolicy.carouselSelectionIndex(ids, "playing", "earlier", 1))

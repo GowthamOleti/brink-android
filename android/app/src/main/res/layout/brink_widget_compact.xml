@@ -1,8 +1,10 @@
-<!-- Compact "sticker": a tilted scalloped cover floating on the wallpaper, with a cookie play button cut out of its corner
-     by a surface-coloured halo. The cookie squares off while playing (M3 Expressive selected-shape morph). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="2dp">
- <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="10dp" android:layout_marginBottom="10dp" android:rotation="-8" android:scaleType="fitCenter" android:src="@drawable/brink_widget_art_placeholder" android:contentDescription="@string/brink_ui_open_brink_e18465" />
- <FrameLayout android:id="@+id/widget_play_halo" android:layout_width="62dp" android:layout_height="62dp" android:layout_gravity="bottom|end" android:background="@drawable/brink_widget_halo">
-  <ImageButton android:id="@+id/widget_play" android:layout_width="52dp" android:layout_height="52dp" android:layout_gravity="center" android:padding="14dp" android:scaleType="fitCenter" android:background="@drawable/brink_widget_play_cookie" android:src="@drawable/brink_widget_play_icon" android:contentDescription="@string/brink_ui_play_podcast_94aeb8" />
- </FrameLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseAppTint" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitCenter" android:src="@drawable/brink_widget_art_placeholder" />
+    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center"
+        android:importantForAccessibility="no" android:src="@drawable/brink_widget_art_cookie" android:tint="#F5101010" />
+    <ImageButton android:id="@+id/widget_play" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="@dimen/brink_space_125" android:scaleType="center" android:background="@null" android:tint="#FFFFFF"
+        android:src="@drawable/brink_widget_play_icon" android:contentDescription="@string/brink_ui_play_podcast_94aeb8" />
 </FrameLayout>

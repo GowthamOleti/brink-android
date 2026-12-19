@@ -1,9 +1,13 @@
 package club.cred.brink
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
+import androidx.compose.foundation.style.Style
+import androidx.compose.foundation.style.styleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -12,6 +16,21 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.window.layout.FoldingFeature
+
+// Pages already own 16dp of inner spacing. Add only the difference outside their width cap.
+// Resolve against the actual content pane so a narrow fold or a sidebar cannot squeeze the page.
+@OptIn(ExperimentalFoundationStyleApi::class)
+@Composable
+internal fun Modifier.brinkPageMargins(margin: androidx.compose.ui.unit.Dp): Modifier {
+    if (margin == BrinkSpacing.space0) return this
+    val style = remember(margin) {
+        Style {
+            contentPaddingStart(margin)
+            contentPaddingEnd(margin)
+        }
+    }
+    return styleable(style = style)
+}
 
 internal val LocalBrinkFoldingFeature = staticCompositionLocalOf<FoldingFeature?> { null }
 
@@ -35,7 +54,10 @@ internal fun BrinkAdaptiveShell(selected: Int, onSelect: (Int) -> Unit, hideNavi
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val spatial = LocalBrinkSpatialChrome.current
-        val windowLayout = BrinkAdaptivePolicy.shell(maxWidth.value, maxHeight.value, fold, rtl, hideNavigation)
+        val safe = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues()
+        val direction = LocalLayoutDirection.current
+        val windowLayout = BrinkAdaptivePolicy.shell(maxWidth.value, maxHeight.value, fold, rtl, hideNavigation,
+            safe.calculateStartPadding(direction).value, safe.calculateEndPadding(direction).value)
         // In XR Full Space the side navigation becomes an orbiter, so the panel keeps its whole width.
         val layout = if (spatial != null && windowLayout.navigation != BrinkNavigation.Bottom)
             windowLayout.copy(navigation = BrinkNavigation.Rail, navigationWidth = 0f, gap = 0f) else windowLayout

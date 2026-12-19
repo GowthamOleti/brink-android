@@ -55,9 +55,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** The clip a bookmark's note sheet plays from its moment: the same 30 seconds as on iPhone. */
-internal const val BRINK_BOOKMARK_CLIP_MS = 30_000L
-
 /** A pause in typing this long writes the note. Each write rewrites the saved bookmarks, so it waits for a pause. */
 private const val NOTE_AUTOSAVE_MS = 2_000L
 
@@ -308,7 +305,7 @@ private fun BrinkBookmarkNoteSheetContent(
                 val clip = extras?.clip
                 if (clip != null) BrinkBookmarkClipPlayer(clip, playbackAvailable)
                 BrinkBookmarkNotePlayback(episode, playbackAvailable,
-                    onPlayClip = { feedback(BrinkHaptic.Press); onPlayClip() }.takeIf { clip == null },
+                    onPlayClip = { feedback(BrinkHaptic.Press); onPlayClip() }.takeIf { clip == null && bookmark.clipSeconds > 0 },
                     onPlayInEpisode = { feedback(BrinkHaptic.Press); save(); clip?.stop?.invoke(); onPlayInEpisode(stored); dismiss() },
                     onQueue = extras?.queue?.let { queue -> { next: Boolean -> feedback(BrinkHaptic.Confirm); queue(next) } })
             }
@@ -357,12 +354,12 @@ private fun BrinkBookmarkNoteTopBar(
             BrinkIconAction(BrinkSymbols.Folder, moveLabel, writable) { feedback(BrinkHaptic.Press); onMove() },
             BrinkIconAction(BrinkSymbols.DeleteOutline, deleteLabel, writable) { feedback(BrinkHaptic.Press); onDelete() },
         ), menuAnchor = 0) {
-            DropdownMenu(shareMenu, { shareMenu = false }) {
-                if (shareable) DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_text)) },
+            BrinkMoreMenu(shareMenu, { shareMenu = false }) {
+                if (shareable) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_share_text)) },
                     leadingIcon = { Icon(BrinkSymbols.Notes, null) }, onClick = { shareMenu = false; onShare() })
-                onShareClip?.let { share -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_clip)) },
+                onShareClip?.let { share -> BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_share_clip)) },
                     leadingIcon = { Icon(BrinkSymbols.GraphicEq, null) }, onClick = { shareMenu = false; share() }) }
-                onShareVideo?.let { share -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_p15_bm_share_video)) },
+                onShareVideo?.let { share -> BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_share_video)) },
                     leadingIcon = { Icon(Icons.Default.Movie, null) }, onClick = { shareMenu = false; share() }) }
             }
         }
@@ -458,11 +455,11 @@ private fun BrinkBookmarkNotePlayback(episode: Episode, available: Boolean, onPl
                     interactionSource = segment.source, shapes = segment.iconShapes) {
                     Icon(BrinkSymbols.UpNext, stringResource(R.string.brink_p15_bm_up_next_options), Modifier.size(ButtonDefaults.IconSize))
                 }
-                DropdownMenu(queueMenu, { queueMenu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
+                BrinkMoreMenu(queueMenu, { queueMenu = false }) {
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) },
                         leadingIcon = { Icon(BrinkSymbols.PlaylistPlay, null) }, enabled = available,
                         onClick = { queueMenu = false; onQueue(true) })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
+                    BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) },
                         leadingIcon = { Icon(BrinkSymbols.PlaylistAdd, null) }, enabled = available,
                         onClick = { queueMenu = false; onQueue(false) })
                 }
@@ -530,15 +527,17 @@ private fun BrinkBookmarkClipPlayer(clip: BrinkBookmarkClipControls, available: 
 }
 
 /** The note sheet's iPhone additions for a saved moment, all routed to the view model. */
-internal fun BrinkViewModel.bookmarkNoteExtras(episode: Episode?, positionMs: Long): BrinkBookmarkNoteExtras {
-    val end = positionMs + BRINK_BOOKMARK_CLIP_MS
+internal fun BrinkViewModel.bookmarkNoteExtras(episode: Episode?, positionMs: Long, clipSeconds: Int): BrinkBookmarkNoteExtras {
+    val source = episode?.takeIf { clipSeconds > 0 }
+    val length = clipSeconds * 1000L
+    val end = positionMs + length
     return BrinkBookmarkNoteExtras(
         saveWithTitle = { original, note, excerpt, title -> editBookmark(original, note, excerpt, title) },
         queue = episode?.let { target -> { next: Boolean -> enqueue(target, next) } },
-        shareClip = episode?.let { target -> { exportClip(target, positionMs, end) } },
-        shareVideo = episode?.let { target -> { exportVideoClip(target, positionMs, end) } },
-        clip = episode?.let { target ->
-            BrinkBookmarkClipControls(BRINK_BOOKMARK_CLIP_MS,
+        shareClip = source?.let { target -> { exportClip(target, positionMs, end) } },
+        shareVideo = source?.let { target -> { exportVideoClip(target, positionMs, end) } },
+        clip = source?.let { target ->
+            BrinkBookmarkClipControls(length,
                 start = { onState -> previewBookmarkClip(target, positionMs, end, onState) },
                 stop = { stopClipPreview() }, toggle = { toggleClipPreview() }, seek = { seekClipPreview(it) },
                 position = { clipPreviewPositionMs }, playing = { clipPreviewPlaying })
@@ -557,7 +556,7 @@ private fun BrinkPassagePicker(bookmark: Bookmark, existing: String, applyQuote:
     var field by remember(bookmark) { mutableStateOf<TextFieldValue?>(null) }
     LaunchedEffect(bookmark) {
         val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            BrinkTranscriptCache.passage(app, bookmark)
+            BrinkTranscriptCache.passage(app, bookmark, bookmark.clipSeconds)
         }
         val index = if (existing.isBlank()) -1 else text.indexOf(existing)
         field = TextFieldValue(text, if (index >= 0) TextRange(index, index + existing.length) else TextRange(0, text.length))

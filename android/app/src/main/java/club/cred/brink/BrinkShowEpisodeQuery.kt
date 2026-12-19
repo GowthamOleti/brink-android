@@ -323,6 +323,40 @@ internal object BrinkShowEpisodeQueries {
         return (after ?: first)?.first
     }
 
+    /**
+     * Same ordering contract as [nextEpisode], using compact [BrinkEpisodeBrowseKey] rows from SQLite
+     * without inflating episode preview JSON.
+     */
+    fun nextEpisodeId(
+        display: BrinkShowDisplaySettings,
+        context: BrinkShowEpisodeQueryContext,
+        currentId: String?,
+        browseKeys: Sequence<BrinkEpisodeBrowseKey>,
+        checkActive: () -> Unit = {},
+    ): String? {
+        val currentContext = if (currentId == null) context else
+            context.copy(completed = context.completed - currentId, downloaded = context.downloaded + currentId)
+        fun keyOf(row: BrinkEpisodeBrowseKey): BrinkShowEpisodeKey {
+            val grp = group(row.id, row.seasonNumber, display.grouping, currentContext)
+            val num = number(display.sort, row.publishedAt, row.durationSeconds, row.seasonNumber, row.episodeNumber)
+            val title = if (display.sort == BrinkShowEpisodeSort.Serial) serialTieBreak(row.publishedAt) else row.title
+            return BrinkShowEpisodeKey(grp, known(display.sort, num, title), num, title, row.id)
+        }
+        val rows = browseKeys.toList()
+        val currentKey = if (currentId == null) null else rows.firstOrNull { it.id == currentId }?.let(::keyOf)
+        var after: BrinkShowEpisodeKey? = null
+        var first: BrinkShowEpisodeKey? = null
+        for (row in rows) {
+            checkActive()
+            if (row.id == currentId || row.id in context.completed || row.id in context.archived) continue
+            val candidate = keyOf(row)
+            if (first == null || compare(candidate, first, display.sort) < 0) first = candidate
+            if (currentKey != null && compare(candidate, currentKey, display.sort) > 0 &&
+                (after == null || compare(candidate, after, display.sort) < 0)) after = candidate
+        }
+        return (after ?: first)?.id
+    }
+
     private fun group(episode: Episode, grouping: BrinkShowEpisodeGrouping, context: BrinkShowEpisodeQueryContext): Long =
         group(episode.id, episode.seasonNumber, grouping, context)
 

@@ -61,8 +61,8 @@ private data class ComposerPreview(val rules: BrinkSmartRules, val result: Brink
 
 @Composable
 internal fun BrinkPlaylistComposer(initial: BrinkSmartPlaylist?, state: BrinkState, model: BrinkViewModel,
-    onSave: (BrinkSmartPlaylist?, String, BrinkSmartRules?, Int?) -> Boolean, onDismiss: () -> Unit) {
-    val key = initial?.id ?: "new"
+    kind: PlaylistKind, onSave: (BrinkSmartPlaylist?, String, BrinkSmartRules?, Int?) -> Boolean, onDismiss: () -> Unit) {
+    val key = initial?.id ?: "new-$kind"
     val originalJson = rememberSaveable(key) { initial?.let { BrinkSmartPlaylistCodec.encode(it).toString() }.orEmpty() }
     val original = remember(originalJson) {
         originalJson.takeIf(String::isNotEmpty)?.let { BrinkSmartPlaylistCodec.decode(org.json.JSONObject(it)) }
@@ -86,12 +86,9 @@ internal fun BrinkPlaylistComposer(initial: BrinkSmartPlaylist?, state: BrinkSta
         BrinkPlaylistGenres.available(state.shows.filter { it.id in state.followed })
     }
     val validFolder = rules.folderId == null || state.folders.any { it.id == rules.folderId }
-    // iPhone 12-12: creating asks Manual or Smart up front (Manual by default). Switching back to Manual keeps the
-    // draft rules but ignores them; Smart needs a real narrowing rule before it can be saved.
-    var smartType by rememberSaveable(key) { mutableStateOf(initial != null) }
+    val smartType = kind == PlaylistKind.Smart
     val hasNarrowingRule = BrinkPlaylistComposerPolicy.createsSmartPlaylist(rules)
     val live = original != null || (smartType && hasNarrowingRule)
-    val showRules = original != null || smartType
     val locale = LocalConfiguration.current.locales[0]
     val suggestedNames = remember(shows, rules.showIds, rules.genres, locale) {
         val labels = when {
@@ -136,8 +133,12 @@ internal fun BrinkPlaylistComposer(initial: BrinkSmartPlaylist?, state: BrinkSta
             icon = BrinkSymbols.KeyboardArrowRight) { openRule(rule) }
     }
     BrinkPlaybackModalSheet(
-        stringResource(if (original == null) R.string.brink_ui_new_playlist_b5db70 else R.string.brink_composer_edit),
-        onDismiss, fullHeight = showRules, itemSpacing = BrinkSpacing.space200,
+        stringResource(when {
+            original != null -> R.string.brink_composer_edit
+            smartType -> R.string.brink_p12_create_smart_playlist
+            else -> R.string.brink_ui_new_playlist_b5db70
+        }),
+        onDismiss, fullHeight = smartType, itemSpacing = BrinkSpacing.space200,
         floatingActions = { dismiss ->
             BrinkSheetPrimaryButton(
                 label = stringResource(when {
@@ -157,18 +158,7 @@ internal fun BrinkPlaylistComposer(initial: BrinkSmartPlaylist?, state: BrinkSta
             BrinkCollectionFields(BrinkSymbols.PlaylistPlay, stringResource(R.string.brink_ui_playlist_name_159728),
                 name, { name = it }, color, { color = it }, suggestion = suggested)
         }
-        if (original == null) item("playlist-type") {
-            BrinkSettingsSection(stringResource(R.string.brink_p12_playlist_type),
-                subtitle = stringResource(if (smartType) R.string.brink_p12_smart_footer else R.string.brink_p12_manual_footer),
-                bottomSpacing = BrinkSpacing.space0, nativeSegments = true) {
-                BrinkPlayerSettingsSegments(
-                    labels = listOf(stringResource(R.string.brink_p12_playlist_type_manual),
-                        stringResource(R.string.brink_p12_playlist_type_smart)),
-                    selected = if (smartType) 1 else 0, enabled = { true },
-                    onSelect = { focus.clearFocus(); smartType = it == 1 }, modifier = Modifier.fillMaxWidth())
-            }
-        }
-        if (showRules) {
+        if (smartType) {
             // Keep a rule in the same place after choosing or clearing it.
             item("playlist-sources") {
                 BrinkSettingsSection(stringResource(R.string.brink_ui_library_dc20b3),
@@ -364,7 +354,7 @@ private fun ComposerDone(count: Int, dismiss: () -> Unit) {
     BrinkSheetPrimaryButton(label, true, dismiss)
 }
 
-internal fun brinkGenreIcon(genre: String): ImageVector = when (BrinkPlaylistGenres.key(genre)) {
+private fun playlistGenreIcon(genre: String): ImageVector = when (BrinkPlaylistGenres.key(genre)) {
     "arts", "design" -> BrinkSymbols.Palette
     "business", "entrepreneurship", "investing" -> Icons.Default.BusinessCenter
     "comedy", "stand-up" -> Icons.Default.TheaterComedy
@@ -415,7 +405,7 @@ private fun ComposerGenrePicker(available: List<String>, selected: Set<String>, 
             SegmentedListItem(shapes = ListItemDefaults.segmentedShapes(index + 1, found.size + 1),
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 content = { Text(genre) }, selected = existing != null, enabled = enabled,
-                leadingContent = { Icon(brinkGenreIcon(genre), null) }, onClick = {
+                leadingContent = { Icon(playlistGenreIcon(genre), null) }, onClick = {
                 change(if (existing == null) selected + genre else selected - existing)
             }, trailingContent = { Checkbox(existing != null, null, enabled = enabled) })
         }

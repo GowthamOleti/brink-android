@@ -187,12 +187,29 @@ internal object BrinkArtworkTones {
     }
     fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
     fun dominantBackground(swatch: BrinkArtworkSwatch): Color = swatch.dominant ?: showBackground(swatch)
+    fun darkEpisodeSurface(swatch: BrinkArtworkSwatch, neutralSurface: Color): Color {
+        // A plain border or page of lettering can outnumber the actual cover illustration.
+        val dominant = dominantBackground(swatch)
+        val tint = dominant.takeIf { chroma(it) >= .04f }
+            ?: swatch.playerAmbient?.takeIf { chroma(it) >= .04f }
+            ?: swatch.accent.takeIf { chroma(it) >= .04f }
+            ?: return neutralSurface
+        // Muted covers lose their hue when darkened without a saturation floor.
+        val saturation = chroma(tint) / maxOf(tint.red, tint.green, tint.blue)
+        return Color.hsv(hue(tint), saturation.coerceIn(.34f, .46f), .25f)
+    }
+
     fun carouselBackground(swatch: BrinkArtworkSwatch): Color {
         val dominant = dominantBackground(swatch)
         // White margins can win the pixel count even when the artwork has a clear color family.
         return if (chroma(dominant) < .04f && minOf(dominant.red, dominant.green, dominant.blue) >= .92f)
             swatch.background else dominant
     }
+    fun miniPlayerFill(surface: Color, dominant: Color, accent: Color): Color {
+        val color = if (chroma(dominant) >= .04f) dominant else accent
+        return actionFill(surface, color, minimumContrast = 3f)
+    }
+
     fun episodePlayFill(swatch: BrinkArtworkSwatch, surface: Color): Color =
         actionFill(surface, swatch.playerAmbient ?: swatch.accent)
 

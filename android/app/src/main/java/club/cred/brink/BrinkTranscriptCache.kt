@@ -12,7 +12,7 @@ import java.io.OutputStreamWriter
 internal object BrinkTranscriptCache {
     const val MAX_BYTES = 4L * 1024 * 1024
     /** Read cache rows lazily. The editor retains only a bounded quote, even for word-level transcripts. */
-    fun passage(context: android.content.Context, bookmark: Bookmark): String {
+    fun passage(context: android.content.Context, bookmark: Bookmark, clipSeconds: Int = 0): String {
         val identity = BrinkFeedParser.stableId(bookmark.episodeId)
         val files = listOf(File(context.cacheDir, "transcript-v2-$identity.json"),
             BrinkDeviceTranscriptStore.finished(context, bookmark.episodeId))
@@ -34,11 +34,11 @@ internal object BrinkTranscriptCache {
                                 else -> reader.skipValue()
                             }
                             reader.endObject()
-                            if (start > bookmark.positionMs + 5_000) break
+                            if (start > bookmark.positionMs + (if (clipSeconds > 0) clipSeconds * 1000L else 5_000L)) break
                             yield(TranscriptCue(start, end, text))
                         }
                     }
-                    club.cred.brink.thirdparty.PocketCastsPassage.window(cues.asIterable(), bookmark.positionMs)
+                    club.cred.brink.thirdparty.PocketCastsPassage.window(cues.asIterable(), bookmark.positionMs, clipSeconds)
                 }
             }.getOrNull()
             if (!result.isNullOrBlank()) return result

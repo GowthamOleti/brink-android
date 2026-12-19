@@ -4,7 +4,6 @@ package club.cred.brink
 
 import androidx.compose.ui.res.stringResource
 
-import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -19,8 +18,6 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && episode.showId != "local-files"
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
-    val resources = androidx.compose.ui.platform.LocalResources.current
-    val shareUrl = episode.link.ifBlank { episode.audio }
     if (episode.showId == "local-files") {
         BrinkLocalFileActions(episode, state, model, shortcuts, detailControls)
         return
@@ -34,12 +31,9 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     // The playing episode can't be archived: confirming used to end in "0 episodes updated; 1 skipped".
     // Archive works as in the Inbox and episode rows: at once, with Undo.
     val actions = buildList {
-        add(BrinkIconAction(BrinkSymbols.Share, "Share episode", shareUrl.startsWith("https://")) {
+        add(BrinkIconAction(BrinkSymbols.Share, stringResource(R.string.brink_ui_share_episode_5a0321)) {
             feedback(BrinkHaptic.Press)
-            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, "${episode.title} — ${episode.showTitle}\n$shareUrl")
-            }, resources.getString(R.string.brink_ui_share_episode_5a0321)))
+            model.shareEpisode(episode, null)
         })
         if (BrinkYouTubeFeedUrl.isWatch(episode)) add(BrinkIconAction(BrinkSymbols.OpenInNew, stringResource(R.string.brink_youtube_open)) {
             feedback(BrinkHaptic.Press); openBrinkLink(context, episode.link.takeIf { BrinkYouTubeFeedUrl.isWatchUrl(it) } ?: episode.audio)
@@ -81,7 +75,7 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
             feedback(BrinkHaptic.Confirm); model.markCompleted(episode.id)
         })
     }
-    BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
+    BrinkEpisodeActionToolbar(episode, detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
 }
 
 /** Imported files: rename, custom artwork and delete (Pocket Casts file management). */
@@ -101,7 +95,7 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         BrinkIconAction(BrinkSymbols.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
         BrinkIconAction(BrinkSymbols.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
     )
-    BrinkEpisodeActionToolbar(detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
+    BrinkEpisodeActionToolbar(episode, detailControls, actions + shortcuts, state.current?.id == episode.id && state.playing)
     if (renaming) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_file_e3526a)) },
         text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }, shape = brinkInputShape()) },
         confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
@@ -113,11 +107,11 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
 }
 
 @Composable
-private fun BrinkEpisodeActionToolbar(pinned: List<BrinkIconAction>, shortcuts: List<BrinkIconAction>, playing: Boolean) {
+private fun BrinkEpisodeActionToolbar(episode: Episode, pinned: List<BrinkIconAction>, shortcuts: List<BrinkIconAction>, playing: Boolean) {
     var menu by remember { mutableStateOf(false) }
     val actions = pinned + BrinkIconAction(BrinkSymbols.MoreHoriz, "More episode actions") { menu = true }
     BrinkIconActionGroup(actions, Modifier.padding(end = BrinkSpacing.space150), primaryPlaying = playing) {
-        BrinkEpisodePopup(menu, close = { menu = false }) {
+        BrinkEpisodePopup(menu, episode, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists), close = { menu = false }) {
             shortcuts.map { action ->
                 BrinkMenuEntry(brinkUiLabel(action.label), action.enabled, icon = action.icon) {
                     menu = false

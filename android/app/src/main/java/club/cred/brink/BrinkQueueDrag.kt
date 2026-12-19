@@ -56,7 +56,9 @@ internal fun BrinkQueueDragHost(state: BrinkState, model: BrinkViewModel, snackb
     val feedback = LocalBrinkFeedback.current
     var undo by remember { mutableStateOf<Job?>(null) }
     val playing = state.current?.id?.takeIf { state.connected && state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking }
-    val drag = remember(playing, model, context, feedback) {
+    val playingNext = stringResource(R.string.brink_msg_playing_next_b23445)
+    val undoLabel = stringResource(R.string.brink_ui_undo_39fc72)
+    val drag = remember(playing, model, context, feedback, playingNext, undoLabel) {
         playing?.let { id ->
             QueueDrag(id) { episode ->
                 val change = model.dropEpisodeNext(episode, id)
@@ -64,9 +66,7 @@ internal fun BrinkQueueDragHost(state: BrinkState, model: BrinkViewModel, snackb
                     feedback(BrinkHaptic.Confirm)
                     undo?.cancel()
                     undo = scope.launch {
-                        val result = showUndoSnackbar(snackbar, context,
-                            context.getString(R.string.brink_msg_playing_next_b23445),
-                            context.getString(R.string.brink_ui_undo_39fc72))
+                        val result = showUndoSnackbar(snackbar, context, playingNext, undoLabel)
                         if (result == SnackbarResult.ActionPerformed) model.undoEpisodeDrop(change)
                     }
                 }

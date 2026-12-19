@@ -28,6 +28,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var localEngine: ExoPlayer? = null
     private var sleepTimer: BrinkSleepTimerController? = null
     private var headphoneControls: BrinkHeadphoneControls? = null
+    private var releaseOutputSuggestions: (() -> Unit)? = null
     private val playbackSettings by lazy { BrinkPlaybackSettingsStore(this) }
     private var cachedPlaybackSettings: BrinkPlaybackSettings? = null
     private var cachedLiked: Set<String>? = null
@@ -189,6 +190,45 @@ class BrinkPlaybackService : MediaLibraryService() {
     // Publisher-marked ads skipped automatically (Settings, Playback). As with the manual jump in the Chapters sheet,
     // only the parser's inline chapters for this exact transport count, once the real duration matches the feed's.
     private class PublisherAdSource(val id: String, val audio: String, val chapters: List<Chapter>, val declaredMs: Long)
+    private val resolvedDownloads = linkedMapOf<String, OfflineDownload>()
+    private val skippedBreaks = mutableListOf<BrinkAdSpan>()
+    private var repeatedAdAuto: BrinkPublisherAdAutoSkip? = null
+    private var repeatRecord: club.cred.brink.thirdparty.glasscast.AdPrints.Record? = null
+    private var repeatJob: Job? = null
+    private var repeatCopy: OfflineDownload? = null
+
+    private fun resolvedDownload(id: String, copy: OfflineDownload?) {
+        if (closing) return
+        if (copy == null) resolvedDownloads.remove(id) else {
+            if (resolvedDownloads.size >= 64) resolvedDownloads.remove(resolvedDownloads.keys.first())
+            resolvedDownloads[id] = copy
+        }
+        if (id == publisherAdId) observeRepeatedAds()
+    }
+
+    private fun observeRepeatedAds() {
+        val copy = resolvedDownloads[publisherAdId]?.takeIf { currentPlaybackSettings().skipRepeatedAds }
+        if (copy == repeatCopy) return
+        repeatJob?.cancel()
+        repeatCopy = copy
+        repeatRecord = null
+        repeatedAdAuto = null
+        if (copy == null || closing) return
+        repeatJob = serviceScope.launch {
+            val store = BrinkAdPrints.get(applicationContext)
+            val key = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { BrinkAdPrints.key(copy) }
+            if (key !in store.results.value) BrinkAdPrintWorker.schedule(applicationContext, copy.episodeId)
+            store.results.collect { records ->
+                val record = records[key]
+                if (repeatCopy == copy && record?.ads != repeatRecord?.ads) {
+                    repeatRecord = record
+                    repeatedAdAuto = null
+                    armPublisherAds()
+                }
+            }
+        }
+    }
+
     private var publisherAdId: String? = null
     private var publisherAdSource: PublisherAdSource? = null
     private var publisherAdAuto: BrinkPublisherAdAutoSkip? = null
@@ -201,15 +241,17 @@ class BrinkPlaybackService : MediaLibraryService() {
         val token = ++publisherAdSerial
         handler.removeCallbacks(publisherAdTick)
         publisherAdJob?.cancel()
+        if (id != publisherAdId) skippedBreaks.clear()
         publisherAdId = id; publisherAdSource = null; publisherAdAuto = null
-        if (id == null || closing || !currentPlaybackSettings().skipPublisherAds) return
+        observeRepeatedAds()
+        val settings = currentPlaybackSettings()
+        if (id == null || closing || (!settings.skipPublisherAds && !settings.skipRepeatedAds)) return
         publisherAdJob = serviceScope.launch {
             try {
                 val app = this@BrinkPlaybackService
                 val episode = BrinkPersistenceExecutor.submit { BrinkCatalogStore.episode(app, id) }.awaitResult() ?: return@launch
-                // Most episodes have no ad chapter; they keep nothing and never schedule a check.
-                if (token != publisherAdSerial || closing || episode.chapters.none { BrinkPublisherAdPolicy.marked(it.title) }) return@launch
-                publisherAdSource = PublisherAdSource(id, episode.audio, episode.chapters,
+                if (token != publisherAdSerial || closing || (!settings.skipRepeatedAds && episode.chapters.none { BrinkPublisherAdPolicy.marked(it.title) })) return@launch
+                publisherAdSource = PublisherAdSource(id, episode.audio, if (settings.skipPublisherAds) episode.chapters else emptyList(),
                     episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000)
                 armPublisherAds()
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -220,7 +262,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         handler.removeCallbacks(publisherAdTick)
         if (publisherAdSource != null && engine?.isPlaying == true && !closing) handler.post(publisherAdTick)
     }
-    /** Runs only while playing an episode with ad chapters, and sleeps until the next one is near. */
+    /** Sleeps until the next eligible publisher or fingerprint match is near. */
     private fun checkPublisherAd() {
         val player = engine ?: return
         val source = publisherAdSource ?: return
@@ -233,15 +275,19 @@ class BrinkPlaybackService : MediaLibraryService() {
             val duration = player.duration
             // Duration is often unknown right after a transition.
             if (duration <= 0) { handler.postDelayed(publisherAdTick, 1_000); return }
-            BrinkPublisherAdAutoSkip(BrinkPublisherAdPolicy.spans(source.chapters, duration, source.declaredMs)).also { publisherAdAuto = it }
+            BrinkPublisherAdAutoSkip(BrinkPublisherAdPolicy.spans(source.chapters, duration, source.declaredMs), skippedBreaks).also { publisherAdAuto = it }
         }
-        if (auto.isEmpty) { publisherAdSource = null; return }
+        val detected = if (repeatRecord != null && repeatCopy?.episodeId == source.id)
+            repeatedAdAuto ?: BrinkPublisherAdAutoSkip(BrinkAdPrints.spans(repeatRecord, player.duration), skippedBreaks).also { repeatedAdAuto = it }
+        else null
+        if (auto.isEmpty && detected == null) return
         val cleared = if (chapterSkipId == source.id) chapterSkips else emptySet()
         if (!advancing && !BrinkStorage.restoring && persistenceReady && player.isCurrentMediaItemSeekable &&
             player.deviceInfo.playbackType == androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL &&
             sleepTimer?.blocksChapterJump() != true) {
             val position = player.currentPosition
-            auto.take(position, cleared)?.let { span ->
+            val publisher = auto.take(position, cleared)
+            (publisher ?: detected?.take(position, cleared))?.let { span ->
                 val epoch = BrinkStorage.restoreEpoch(); val transition = transitionSerial
                 statsRecorder?.markAutoSkip(span.end)
                 seekIntentSerial++
@@ -250,17 +296,18 @@ class BrinkPlaybackService : MediaLibraryService() {
                 if (currentPlaybackSettings().adSkipChime) BrinkBookmarkChime.play()
                 val receipt = publisherAdUndo.offer(publisherAdReceiptKey(epoch, transition, source.id, uri),
                     seekIntentSerial, position, span.end, SystemClock.elapsedRealtime(), BrinkAssistiveTiming.undoWindowMs(this@BrinkPlaybackService, 10_000))
-                announcePublisherAdSkip(source.id, receipt)
+                announcePublisherAdSkip(source.id, receipt, publisher == null)
             }
         }
-        val wait = auto.untilNext(player.currentPosition, cleared) ?: return
+        val wait = listOfNotNull(auto.untilNext(player.currentPosition, cleared),
+            detected?.untilNext(player.currentPosition, cleared)).minOrNull() ?: return
         val speed = player.playbackParameters.speed.takeIf { it > 0f } ?: 1f
         handler.postDelayed(publisherAdTick, ((wait / speed).toLong() - 200).coerceIn(250L, 5_000L))
     }
     /** Brink's own screens offer Undo. Cars, watches and the media notification are not told. */
-    private fun announcePublisherAdSkip(id: String, receipt: String) {
+    private fun announcePublisherAdSkip(id: String, receipt: String, detected: Boolean) {
         val session = session ?: return
-        val args = BrinkPublisherAdCommands.args(id, null, receipt)
+        val args = BrinkPublisherAdCommands.args(id, null, receipt).apply { putBoolean("detected", detected) }
         for (controller in session.connectedControllers) {
             if (controller.packageName == packageName && !session.isMediaNotificationController(controller))
                 session.sendCustomCommand(controller, BrinkPublisherAdCommands.skipped, args)
@@ -336,20 +383,37 @@ class BrinkPlaybackService : MediaLibraryService() {
         // Runs every 2s only while playing. The tick after a pause still runs once, then stops;
         // pause, seek, queue and transition checkpoints come from onEvents and explicit calls.
         override fun run() {
+            engine?.takeIf { it.isPlaying && currentPlaybackSettings().autoBookmarks }?.let {
+                captures.tick(it.currentMediaItem?.mediaId, it.currentPosition)
+            }
             checkOutro(); checkCompletionWindow(); checkpoint()
             if (engine?.isPlaying == true) handler.postDelayed(this, 2_000)
         }
     }
+    private val flipPause by lazy { BrinkFlipPause(this) { engine?.takeIf { it.isPlaying }?.pause() } }
+    private val captures by lazy { BrinkMomentCapture(this, serviceScope) }
+    private fun syncListeningTools() {
+        val player = engine
+        val settings = currentPlaybackSettings()
+        flipPause.watch(settings.flipToPause && player?.isPlaying == true && player.deviceInfo.playbackType == androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL)
+        when {
+            !settings.autoBookmarks || player?.currentMediaItem == null -> captures.prepare(null)
+            player.isPlaying -> captures.prepare(player.currentMediaItem?.mediaId)
+            else -> captures.pause()
+        }
+    }
+
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == null || key == "liked") cachedLiked = null
         if (key != "liked") cachedPlaybackSettings = null
         when (key) {
             "sleepTimer", "sleepSettings", "sleepUntil" -> sleepTimer?.reload()
             "skipSilence", "trimMode", "volumeBoost", "speed", "playOverNotifications", "prioritizeSeekAccuracy" -> applyEffects()
+            "autoBookmarks", "flipToPause" -> syncListeningTools()
             "cacheWholeEpisode" -> scheduleWholeEpisodeCache()
             "mediaActionsVisible", "mediaActions", "skipButtonsInNotification", "liked", "skipBackSeconds", "skipForwardSeconds" -> refreshMediaButtons()
             "lockScreenArtwork", "videoAsAudio" -> applyEffects()
-            "skipPublisherAds" -> loadPublisherAds(force = true)
+            "skipPublisherAds", "skipRepeatedAds" -> loadPublisherAds(force = true)
             "lockScreenScrub" -> session?.let { libraryCallback?.refreshNotificationCommands(it) }
             "legacyBluetooth" -> applyEffects()
             "completionWindowSeconds" -> completionWindowSeconds = null
@@ -363,11 +427,13 @@ class BrinkPlaybackService : MediaLibraryService() {
     /** Resolve history on IO, then atomically edit only the pending timeline on the service looper. */
     private fun restoreQueueHistory(args: android.os.Bundle): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         val result = com.google.common.util.concurrent.SettableFuture.create<androidx.media3.session.SessionResult>()
+        val named = args.getBoolean("named")
+        val mix = args.getStringArrayList("commute")
         val id = args.getString("entry").orEmpty()
         val generation = args.getString("generation").orEmpty()
         val epoch = args.getLong("epoch", -1)
         val action = BrinkQueueHistoryAction.entries.firstOrNull { it.name == args.getString("action") }
-        if (action == null || id.length !in 1..100 || generation.length !in 1..100 || closing || !persistenceReady || BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) {
+        if (action == null || (named && (action != BrinkQueueHistoryAction.Replace || advancing || autoQueueApplying)) || id.length !in 1..100 || generation.length !in 1..100 || closing || !persistenceReady || BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) {
             result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)); return result
         }
         val player = engine ?: run { result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)); return result }
@@ -385,12 +451,22 @@ class BrinkPlaybackService : MediaLibraryService() {
         serviceScope.launch {
             try {
                 val app = this@BrinkPlaybackService
-                val (snapshot, before) = withContext(Dispatchers.IO) {
-                    val saved = BrinkQueueHistoryStore.load(app, id, generation) ?: error("Queue history is no longer available")
-                    saved to (livePending ?: BrinkPlaybackStore(app).snapshot().queue)
+                val (savedIds, before) = withContext(Dispatchers.IO) {
+                    val outgoing = livePending ?: BrinkPlaybackStore(app).snapshot().queue
+                    val saved = when {
+                        mix != null -> {
+                            require(named && id == BrinkNamedQueues.COMMUTE)
+                            BrinkNamedQueues.validateMix(mix, current, outgoing)
+                            check(BrinkNamedQueues.parkedBeforeMix(app).none { it in mix })
+                            mix
+                        }
+                        named -> BrinkNamedQueues.read(app, generation, id)
+                        else -> BrinkQueueHistoryStore.load(app, id, generation)?.pendingIds ?: error("Queue history is no longer available")
+                    }
+                    saved to outgoing
                 }
                 val addMissing = action == BrinkQueueHistoryAction.AddMissing
-                val candidates = BrinkQueueHistoryPolicy.missing(snapshot.pendingIds, if (addMissing) before else emptyList(), current)
+                val candidates = BrinkQueueHistoryPolicy.missing(savedIds, if (addMissing) before else emptyList(), current)
                 val items = ArrayList<androidx.media3.common.MediaItem>()
                 val resolver = BrinkAutoBrowseRepository(app)
                 val progress = withContext(Dispatchers.IO) { BrinkProgress(app).snapshot() }
@@ -412,6 +488,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                 }
                 check(stillCurrent()) { "Queue changed" }
                 val resolvedIds = items.map { it.mediaId }
+                if (mix != null) check(resolvedIds == mix && mix.none { it in progress.completed })
                 if (!addMissing && candidates.isNotEmpty() && resolvedIds.isEmpty()) {
                     result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE,
                         android.os.Bundle().apply { putString("message", applicationContext.getString(R.string.brink_ui2_saved_episodes_gone)) }))
@@ -423,27 +500,62 @@ class BrinkPlaybackService : MediaLibraryService() {
                     return@launch
                 }
                 val accepted = BrinkPersistenceExecutor.submit {
-                    if (!BrinkQueueHistoryStore.isCurrent(app, generation, epoch)) false to false else {
+                    if (named) {
+                        val index = BrinkNamedQueues.index(app)
+                        if (mix != null) index.withCommute(app.getString(R.string.brink_commute))
+                        (index.revision == generation) to true
+                    } else if (!BrinkQueueHistoryStore.isCurrent(app, generation, epoch)) false to false else {
                         val capture = BrinkQueueHistoryStore.capture(app, "Before restoring queue", before, epoch, expectedGeneration = generation)
                         BrinkQueueHistoryStore.isCurrent(app, generation, epoch) to
                             (capture != BrinkQueueHistoryCapture.Failed && capture != BrinkQueueHistoryCapture.TooLarge)
                     }
                 }.awaitResult()
                 check(accepted.first && stillCurrent()) { "Queue changed" }
-                if (current == null) {
-                    val written = BrinkPersistenceExecutor.mutate(this@BrinkPlaybackService, epoch) {
-                        check(BrinkQueueHistoryStore.isCurrent(this@BrinkPlaybackService, generation, epoch))
-                        check(BrinkQueueHistoryStore.invalidationSerial() == historySerial && BrinkStorage.playbackRevision().playback == coldRevision)
-                        check(playIntentSerial == intent && libraryCallback?.generation == request)
-                        check(BrinkPlaybackStore(this@BrinkPlaybackService).snapshot().currentId == null)
-                        BrinkPlaybackStore(app).detachedQueue(if (addMissing) before + resolvedIds else resolvedIds)
-                    }.awaitResult()
-                    check(written != null && !closing && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring) { "Queue changed" }
-                } else {
-                    val start = player.currentMediaItemIndex + 1
-                    if (addMissing) player.addMediaItems(items)
-                    else player.replaceMediaItems(start, player.mediaItemCount, items)
-                    checkpoint()
+                // A commute replaces the entire player timeline. Never put the interrupted episode or
+                // the outgoing queue behind it. The checkpoint parks that queue in the same transaction.
+                val swap = when {
+                    mix != null -> BrinkNamedQueues.Swap(generation, epoch, id, mix.first(), before, mix.drop(1), newMix = true)
+                    named -> BrinkNamedQueues.Swap(generation, epoch, id, current, before, resolvedIds)
+                    else -> null
+                }
+                if (swap != null) {
+                    check(!advancing && !autoQueueApplying)
+                    BrinkNamedQueues.arm(swap)
+                }
+                try {
+                    if (mix != null) {
+                        val show = showSettings[items.first().mediaMetadata.extras?.getString("brink.showId")]
+                        val resume = progress.resumes[mix.first()]?.positionMs ?: 0L
+                        val start = BrinkShowPlaybackPolicy.initialPosition(resume, show?.skipIntroSeconds ?: 0)
+                        player.setMediaItems(items, 0, start)
+                        val playbackIntent = playIntentSerial
+                        check(checkpoint(force = true)?.awaitResult() == true)
+                        check(!closing && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring &&
+                            playIntentSerial == playbackIntent && player.currentMediaItem?.mediaId == mix.first() &&
+                            pendingQueue(player, mix.first()) == mix.drop(1))
+                        startSessionPlayback(player, explicitStart = true)
+                    } else if (current == null) {
+                        val written = BrinkPersistenceExecutor.mutate(this@BrinkPlaybackService, epoch) {
+                            if (named) check(BrinkNamedQueues.index(app).revision == generation)
+                            else check(BrinkQueueHistoryStore.isCurrent(this@BrinkPlaybackService, generation, epoch))
+                            check(BrinkQueueHistoryStore.invalidationSerial() == historySerial && BrinkStorage.playbackRevision().playback == coldRevision)
+                            check(playIntentSerial == intent && libraryCallback?.generation == request)
+                            check(BrinkPlaybackStore(this@BrinkPlaybackService).snapshot().currentId == null)
+                            BrinkPlaybackStore(app).detachedQueue(if (addMissing) before + resolvedIds else resolvedIds)
+                        }.awaitResult()
+                        check(written != null && !closing && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring) { "Queue changed" }
+                    } else {
+                        val start = player.currentMediaItemIndex + 1
+                        if (addMissing) player.addMediaItems(items)
+                        else player.replaceMediaItems(start, player.mediaItemCount, items)
+                        if (named) check(checkpoint(force = true)?.awaitResult() == true) else checkpoint()
+                    }
+                    if (named) check(BrinkPersistenceExecutor.submit { BrinkNamedQueues.index(app).active == id }.awaitResult())
+                } finally {
+                    if (swap != null) {
+                        BrinkNamedQueues.disarm(swap)
+                        if (id != BrinkNamedQueues.COMMUTE) scheduleAutoQueueDrain()
+                    }
                 }
                 // A restored episode is back in Up Next, as Play next / Play last unarchive one. A snapshot taken before
                 // an archive used to bring the episode back while it stayed archived.
@@ -753,6 +865,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             val receipt = autoQueueReceipts.capture(epoch)
             val loaded = BrinkPersistenceExecutor.submit {
                 BrinkStorage.transaction(this) {
+                    if (BrinkNamedQueues.mixActive(this)) return@transaction null
                     val state = BrinkAutoQueueStore.state(this)
                     val batch = BrinkAutoQueueStore.readBatch(this)
                     val applied = receipt?.takeIf { it.generation == state.generation }?.tokens.orEmpty().toHashSet()
@@ -776,7 +889,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                         sources.archive.getLong("revision", 0), BrinkStorage.playbackRevision().progress, BrinkStorage.playbackRevision().playback,
                         BrinkStorage.playbackRevision().library)
                 }
-            }.awaitResult()
+            }.awaitResult() ?: return
             fun currentOwner() = !closing && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
                 owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
             if (!currentOwner() || advancing || player.currentMediaItem?.mediaId != current ||
@@ -1642,6 +1755,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                 val app = this@BrinkPlaybackService
                 val chosen = BrinkPersistenceExecutor.submit {
                     BrinkStorage.transaction(app) {
+                        if (BrinkNamedQueues.mixActive(app)) return@transaction null
                         val source = BrinkAutoPlaySourceStore.read(app)
                         val episode = BrinkAutoPlaySelector(app).next(source, finishedId) { task.ensureActive() } ?: return@transaction null
                         val progress = BrinkProgress(app).snapshot()
@@ -1726,7 +1840,8 @@ class BrinkPlaybackService : MediaLibraryService() {
         }
         val constrained = BrinkDeviceProfile.from(this).constrained
         val local = ExoPlayer.Builder(this, renderers)
-            .setMediaSourceFactory(BrinkMediaSourceResolver.factory(this, downloadSources) { id, isLocal ->
+            .setMediaSourceFactory(BrinkMediaSourceResolver.factory(this, downloadSources,
+                onCopy = { id, copy -> handler.post { resolvedDownload(id, copy) } }) { id, isLocal ->
                 sourceKinds.record(id, isLocal); handler.post(::applyWakeMode)
             })
             .setLoadControl(brinkPlaybackLoadControl(constrained))
@@ -1746,6 +1861,14 @@ class BrinkPlaybackService : MediaLibraryService() {
         }
         val player = BrinkCast.player(this, local)
         engine = player
+        if (android.os.Build.VERSION.SDK_INT >= 37) serviceScope.launch {
+            val prefs = BrinkOutputHistory.preferences(applicationContext)
+            if (!closing) {
+                val suggestions = BrinkOutputSuggestions(applicationContext, player, serviceScope, prefs)
+                releaseOutputSuggestions = suggestions::release
+                suggestions.start()
+            }
+        }
         serviceScope.launch { watchMeteredPlayback(player) }
         alwaysFocus = BrinkAlwaysPlayFocus(this, local, handler)
         statsRecorder = BrinkListeningStatsRecorder(this, player, handler)
@@ -1768,8 +1891,14 @@ class BrinkPlaybackService : MediaLibraryService() {
                 }
                 super.pause()
             }
-            override fun getSeekBackIncrement(): Long = effectivePlaybackSettings().skipBackSeconds * 1000L
-            override fun getSeekForwardIncrement(): Long = effectivePlaybackSettings().skipForwardSeconds * 1000L
+            override fun getSeekBackIncrement(): Long {
+                val show = currentShowSettings()
+                return (if (show.hasCustomSkipIntervals) show.skipBackSeconds else currentPlaybackSettings().skipBackSeconds) * 1000L
+            }
+            override fun getSeekForwardIncrement(): Long {
+                val show = currentShowSettings()
+                return (if (show.hasCustomSkipIntervals) show.skipForwardSeconds else currentPlaybackSettings().skipForwardSeconds) * 1000L
+            }
             override fun seekBack() { seekTo((player.currentPosition - seekBackIncrement).coerceAtLeast(0)) }
             override fun seekForward() {
                 val target = player.currentPosition.coerceAtLeast(0) + seekForwardIncrement
@@ -1919,9 +2048,11 @@ class BrinkPlaybackService : MediaLibraryService() {
             }
             // Once audio is actually playing, an ending is a real one: never pull it back 30 s.
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                syncListeningTools()
                 if (isPlaying && player.currentPosition > 0) resumeClampId = null
             }
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
+                syncListeningTools()
                 autoPlayJob?.cancel(); autoPlayJob = null
                 applyWakeMode()
                 loadChapterSkips()
@@ -2031,6 +2162,8 @@ class BrinkPlaybackService : MediaLibraryService() {
             })
     }
     override fun onDestroy() {
+        flipPause.watch(false)
+        captures.prepare(null)
         session?.player?.let(BrinkDevices::detach)
         if (BrinkLinkedLibrary.service.get() === this) BrinkLinkedLibrary.service.clear()
         if (engine == null && BrinkClosedBeta.expired()) {
@@ -2043,6 +2176,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         if (cacheRequestedId != null) BrinkWholeEpisodeCache.cancel(this)
         BrinkPlayerWidgets.serviceStopped(this, engine?.let(::widgetState))
         sleepTimer?.close(); sleepTimer = null
+        releaseOutputSuggestions?.invoke(); releaseOutputSuggestions = null
         headphoneControls?.release(); headphoneControls = null
         alwaysFocus?.release(); alwaysFocus = null
         statsRecorder?.release(); statsRecorder = null

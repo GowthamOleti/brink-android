@@ -1,0 +1,12 @@
+<resources>
+    <!-- RemoteViews equivalents of BrinkSpacing in BrinkDesignTokens.kt. -->
+    <dimen name="brink_space_25">2dp</dimen>
+    <dimen name="brink_space_50">4dp</dimen>
+    <dimen name="brink_space_75">6dp</dimen>
+    <dimen name="brink_space_100">8dp</dimen>
+    <dimen name="brink_space_125">10dp</dimen>
+    <dimen name="brink_space_150">12dp</dimen>
+    <dimen name="brink_space_200">16dp</dimen>
+    <dimen name="brink_space_250">20dp</dimen>
+    <dimen name="brink_space_300">24dp</dimen>
+</resources>

@@ -164,22 +164,42 @@ internal fun BrinkCompactEpisodeAction(episode: Episode, playing: Boolean, enabl
     }
 }
 
-private val BrinkCreateButtonSize = 96.dp
+private val BrinkCreateButtonSize = 56.dp
 internal val BrinkCreateButtonClearance = BrinkCreateButtonSize + BrinkSpacing.space200
+
+@Composable
+internal fun BoxScope.brinkCreateButtonPlacement(): Modifier {
+    val drop = LocalBrinkCreateButtonDrop.current
+    return Modifier.align(Alignment.BottomEnd)
+        .padding(bottom = LocalBrinkPageBottomInset.current)
+        .offset { IntOffset(0, drop().roundToPx()) }
+}
 
 @Composable
 internal fun BoxScope.BrinkCreateButton(label: String, onCreate: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    val drop = LocalBrinkCreateButtonDrop.current
-    LargeFloatingActionButton(
-        onClick = { feedback(BrinkHaptic.Press); onCreate() },
-        modifier = Modifier.align(Alignment.BottomEnd)
-            .padding(end = BrinkSpacing.space200, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.space200)
-            .offset { IntOffset(0, drop().roundToPx()) }
-            .size(BrinkCreateButtonSize),
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
-    ) { Icon(BrinkSymbols.Add, label, Modifier.size(FloatingActionButtonDefaults.LargeIconSize)) }
+    // Match the end and bottom insets that Material's FloatingActionButtonMenu adds internally.
+    val placement = brinkCreateButtonPlacement().padding(end = BrinkSpacing.space200, bottom = BrinkSpacing.space200)
+    BrinkCreateFab(label, modifier = placement, onClick = { feedback(BrinkHaptic.Press); onCreate() })
+}
+
+@Composable
+internal fun BrinkCreateFab(label: String, modifier: Modifier = Modifier, expanded: Boolean = false, onClick: () -> Unit) {
+    val symbol = if (expanded) BrinkSymbols.Close else BrinkSymbols.Add
+    val colors = MaterialTheme.colorScheme
+    if (brinkWindowSizeDp().width >= 600) {
+        ExtendedFloatingActionButton(
+            onClick = onClick, modifier = modifier,
+            containerColor = colors.primary, contentColor = colors.onPrimary,
+            icon = { Icon(symbol, null) },
+            text = { Text(label, style = MaterialTheme.typography.labelLargeEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        )
+    } else {
+        FloatingActionButton(
+            onClick = onClick, modifier = modifier.size(BrinkCreateButtonSize),
+            containerColor = colors.primary, contentColor = colors.onPrimary,
+        ) { Icon(symbol, label) }
+    }
 }
 
 /** The button and its group slot must observe the same press, including when a menu wraps the button. */

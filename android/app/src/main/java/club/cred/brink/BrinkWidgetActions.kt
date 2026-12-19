@@ -80,6 +80,12 @@ class BrinkWidgetActionReceiver : BroadcastReceiver() {
         if (action == BrinkWidgetAction.Queue || action == BrinkWidgetAction.Resume) {
             if (target.isNullOrBlank() || intent.getLongExtra("epoch", -1) != BrinkStorage.restoreEpoch()) {
                 BrinkPlayerWidgets.refresh(context)
+                if (action == BrinkWidgetAction.Queue) {
+                    // Launchers retain old queue intents across a post-restore process restart.
+                    val pending = goAsync()
+                    try { BrinkHomeWidgets.refresh(context) { pending.finish() } }
+                    catch (_: RuntimeException) { pending.finish() }
+                }
                 return
             }
         }

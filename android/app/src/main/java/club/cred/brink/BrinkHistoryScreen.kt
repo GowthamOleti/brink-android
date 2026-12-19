@@ -4,8 +4,9 @@ package club.cred.brink
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,10 +27,11 @@ import java.time.format.DateTimeFormatter
 
 private const val HISTORY_PAGE_SIZE = 50
 private data class BrinkHistoryRequest(val query: String, val filter: BrinkHistoryFilter, val sort: BrinkHistorySort)
-private data class BrinkHistoryPage(val request: BrinkHistoryRequest, val episodes: List<Episode>, val total: Int, val hasMore: Boolean)
+private data class BrinkHistoryPage(val request: BrinkHistoryRequest, val episodes: List<Episode>, val total: Int, val limit: Int)
 
 @Composable
-internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, onBack: (() -> Unit)?) {
+internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
+    openEpisode: (String) -> Unit, onBack: (() -> Unit)?) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var search by rememberSaveable { mutableStateOf("") }
     val query = search.trim()
@@ -68,7 +70,7 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     BrinkHistoryPolicy.order(entries.filter { it.episodeId in keys }, sort, keys, today, zone, locale)
                 }
                 val rows = batchedPreviews(app, ordered.take(limit), check).toList()
-                BrinkHistoryPage(request, rows, ordered.size, ordered.size > limit)
+                BrinkHistoryPage(request, rows, ordered.size, limit)
             })
             loading = false
         } catch (cancelled: CancellationException) { throw cancelled }
@@ -78,10 +80,11 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
         }
     }
     val ready = page?.takeIf { it.request == request && readable }
-    val episodes = remember(ready, ids) {
+    val displayed = ready ?: page?.takeIf { readable && !failed && it.request.query == query }
+    val episodes = remember(displayed, ids) {
         // The last cached page may still be on-screen while the new page loads.
         val currentIds = ids.toHashSet()
-        ready?.episodes.orEmpty().filter { it.id in currentIds }
+        displayed?.episodes.orEmpty().filter { it.id in currentIds }
     }
     val shownIds = remember(episodes) { episodes.map { it.id } }
     val selection = rememberBrinkEpisodeSelection("saved:History:$query:$filter")
@@ -94,7 +97,28 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
     val monthFormat = remember(locale) {
         DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMMyyyy"), locale)
     }
-    val count = remember(ids.size, locale) { NumberFormat.getIntegerInstance(locale).format(ids.size) }
+    val listState = rememberLazyListState()
+    var previousRequest by remember { mutableStateOf(request) }
+    LaunchedEffect(request) {
+        if (previousRequest != request) {
+            previousRequest = request
+            listState.scrollToItem(0)
+        }
+    }
+    val more = ready != null && ready.total > ready.limit
+    LaunchedEffect(ready, failed, limit) {
+        if (failed || ready == null || !more || ready.limit != limit) return@LaunchedEffect
+        snapshotFlow {
+            val info = listState.layoutInfo
+            BrinkEpisodePaging.nearEnd(info.visibleItemsInfo.lastOrNull()?.index ?: -1, info.totalItemsCount)
+        }.collect { nearEnd ->
+            if (nearEnd) limit = (ready.limit + HISTORY_PAGE_SIZE).coerceAtMost(ready.total)
+        }
+    }
+    val unrendered = if (ready == null) 0 else (ready.total - ready.limit).coerceAtLeast(0)
+    val title = stringResource(R.string.brink_ui_listening_history_bd9991)
+    val hasHero = episodes.isNotEmpty() && !selection.active && query.isEmpty() && filter == BrinkHistoryFilter.All
+    val pastHero by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
 
     // History couldn't be cleared at all; nothing called clearHistory.
     var confirmClear by remember { mutableStateOf(false) }
@@ -110,10 +134,9 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
             BrinkIconAction(BrinkSymbols.Checklist, stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking && episodes.isNotEmpty()) { selection.start() },
             BrinkIconAction(BrinkSymbols.DeleteSweep, stringResource(R.string.brink_ui_clear_history_496121), !state.bulkWorking && !state.restoring) { confirmClear = true }),
             menuAnchor = 0) {
-            DropdownMenu(sortMenu, { sortMenu = false }) {
-                BrinkHistorySort.entries.forEach { option ->
-                    DropdownMenuItem(text = { Text(sortLabels.getValue(option)) },
-                        trailingIcon = if (option == sort) ({ Icon(BrinkSymbols.Check, null) }) else null,
+            BrinkMoreMenu(sortMenu, { sortMenu = false }) {
+                BrinkHistorySort.entries.forEachIndexed { index, option ->
+                    BrinkMenuChoice(index, BrinkHistorySort.entries.size, option == sort, text = { Text(sortLabels.getValue(option)) },
                         onClick = {
                             sortMenu = false
                             if (option != sort) { sort = option; BrinkHistoryPolicy.saveSort(context, option) }
@@ -138,16 +161,28 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
             }) { Text(pluralStringResource(R.plurals.brink_p15_history_remove_confirm, chosen.size, chosen.size)) } },
             dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirmRemove = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
-    BrinkPushedPage(stringResource(R.string.brink_ui_listening_history_bd9991), onBack, Modifier.imePadding(),
-        actions = actions, pinTopInset = true) { listModifier ->
-    Box(listModifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.space200,
-            additionalBottom = selection.toolbarInset())) {
+    val padding = brinkPageContentPadding(additionalBottom = selection.toolbarInset())
+    BrinkFloatingTopBarPage(rememberBrinkScrollEdge(listState), Modifier.fillMaxSize().imePadding(), bar = {
+        Column {
+            BrinkCollectionTopBar(if (hasHero && !pastHero) "" else title, onBack) { actions?.invoke() }
+            if (episodes.isNotEmpty()) LinearProgressIndicator(
+                progress = { listState.historyProgress(unrendered) },
+                modifier = Modifier.fillMaxWidth().height(4.dp),
+                color = MaterialTheme.colorScheme.onSurface,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            )
+        }
+    }) { scroll, barHeight ->
+        LazyColumn(Modifier.fillMaxSize().then(scroll), state = listState,
+            contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                top = barHeight + BrinkSpacing.space100, bottom = padding.calculateBottomPadding())) {
             if (!selection.active) {
-                if (ids.isNotEmpty()) item(key = "history-summary") {
-                    BrinkListeningHero(stringResource(R.string.brink_history_episodes), count, caption = null,
-                        BrinkSymbols.History, MaterialShapes.Cookie6Sided, accent = 2,
-                        modifier = Modifier.padding(bottom = BrinkSpacing.space200))
+                if (hasHero) item(key = "history-summary") {
+                    BrinkCollectionHero(title = title, category = stringResource(R.string.brink_ui_recently_played_71592f),
+                        summary = pluralStringResource(R.plurals.brink_queue_episodes, ids.size, ids.size),
+                        artwork = episodes.take(8), icon = BrinkLibraryCollection.History.icon,
+                        accent = brinkPastelPair(BrinkLibraryCollection.History.accent),
+                        playLabel = "", enabled = false, onPlay = null, onPlayLater = null)
                 }
                 item(key = "history-search") {
                     Box(Modifier.padding(bottom = BrinkSpacing.space100)) {
@@ -158,7 +193,7 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     BrinkHistoryFilterRow(filter, counts, locale, Modifier.padding(bottom = BrinkSpacing.space100)) { filter = it }
                 }
             }
-            if (ready == null && !failed) item(key = "history-loading") {
+            if (ready == null && episodes.isEmpty() && !failed) item(key = "history-loading") {
                 BrinkRowSkeletons(episode = true)
             } else if (ready != null && episodes.isEmpty() && !failed) item(key = "history-empty") {
                 when {
@@ -190,17 +225,14 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     val played = episode.id in state.completed
                     val percent = if (played) null else BrinkHistoryPolicy.percentListened(
                         state.resumes[episode.id]?.positionMs ?: 0L, episode.durationSeconds)
-                    val status = when {
-                        played -> stringResource(R.string.brink_p15_history_played)
-                        percent != null -> stringResource(R.string.brink_p15_history_percent_listened, percent)
-                        else -> null
-                    }
+                    val status = percent?.let { stringResource(R.string.brink_p15_history_percent_listened, it) }
                     EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                         { model.like(episode.id) }, onPlaylist = { model.requestPlaylist(episode.id) }, model = model, selection = selection,
                         modifier = Modifier.brinkAnimateItem(this), horizontalPadding = BrinkSpacing.space0,
-                        statusLabel = status, tapSurface = BrinkEpisodeTapSurface.Library,
+                        openDetails = { openEpisode(episode.id) }, preferPlayback = true,
+                        statusLabel = status, showPlayedLabel = false, tapSurface = BrinkEpisodeTapSurface.Library,
                         extraMenu = { dismiss ->
-                            DropdownMenuItem(
+                            BrinkMoreItem(
                                 text = { Text(stringResource(R.string.brink_remove_from_listening_history)) },
                                 leadingIcon = { Icon(BrinkSymbols.RemoveCircleOutline, contentDescription = null) },
                                 enabled = !state.restoring && !state.loadFailed,
@@ -213,11 +245,9 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                 EmptyCollection(stringResource(R.string.brink_history_search_failed), "", icon = BrinkSymbols.History, centerInList = true) {
                     BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087)) { retry++ }
                 }
-            } else if (ready?.hasMore == true) item(key = "history-more") {
-                FilledTonalButton(onClick = { limit += HISTORY_PAGE_SIZE }, enabled = !loading, shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth().padding(top = BrinkSpacing.space200)) {
-                    if (loading) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.primary, size = 24.dp)
-                    else Text(stringResource(R.string.brink_history_more, episodes.size, ready.total))
+            } else if (more && loading) item(key = "history-more") {
+                Box(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.space200), contentAlignment = Alignment.Center) {
+                    BrinkControlLoadingIndicator(MaterialTheme.colorScheme.primary, size = 24.dp)
                 }
             }
         }
@@ -225,8 +255,22 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
             if (chosen.isNotEmpty()) confirmRemove = chosen
         })
     }
-    }
 }
+
+// Count fractions of rows so a tall stack and a short date heading each advance smoothly.
+private fun LazyListState.historyProgress(unrendered: Int): Float {
+    val info = layoutInfo
+    val first = info.visibleItemsInfo.firstOrNull() ?: return 0f
+    val last = info.visibleItemsInfo.last()
+    val above = (info.viewportStartOffset - first.offset).toFloat() / first.size.coerceAtLeast(1)
+    val below = (last.offset + last.size - info.viewportEndOffset).toFloat() / last.size.coerceAtLeast(1)
+    val passed = if (canScrollBackward) first.index + above.coerceIn(0f, 1f) else 0f
+    val remaining = if (canScrollForward) info.totalItemsCount - last.index - 1 + below.coerceIn(0f, 1f) else 0f
+    return historyScrollProgress(passed, remaining, unrendered)
+}
+
+internal fun historyScrollProgress(passed: Float, remaining: Float, unrendered: Int): Float =
+    if (passed <= 0f) 0f else passed / (passed + remaining + unrendered)
 
 /** All / In progress / Played as one M3 Expressive connected group, each with its count. */
 @Composable

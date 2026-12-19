@@ -20,13 +20,19 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         val profile = BrinkDeviceProfile.from(context)
         // One client (and connection pool) for both fetchers, created on the first network fetch. Sized
         // remote covers go through BrinkArtworkFetcher; unsized requests keep Coil's network fetcher.
-        // Like iOS ImagePipeline source limits: a constrained phone fetches at most 3 covers at once (2 per host),
-        // so a fast scroll doesn't queue dozens of decodes and sockets. Other phones keep 6 (OkHttp's 5 per host).
+        // Network I/O streams into staging files with small buffers while decode/shrink parallelism remains
+        // bounded by BrinkArtworkShrinkGate, so higher request concurrency fills visible grids without memory spikes.
         val client = lazy {
-            OkHttpClient.Builder().dispatcher(okhttp3.Dispatcher().apply {
-                maxRequests = if (profile.constrained) 3 else 6
-                maxRequestsPerHost = if (profile.constrained) 2 else 5
-            }).build()
+            OkHttpClient.Builder()
+                .dispatcher(okhttp3.Dispatcher().apply {
+                    maxRequests = if (profile.constrained) 8 else 16
+                    maxRequestsPerHost = if (profile.constrained) 4 else 6
+                })
+                .connectionPool(okhttp3.ConnectionPool(if (profile.constrained) 8 else 16, 5, java.util.concurrent.TimeUnit.MINUTES))
+                .connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
+                .readTimeout(12, java.util.concurrent.TimeUnit.SECONDS)
+                .callTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
+                .build()
         }
         val network = OkHttpNetworkFetcherFactory(callFactory = { client.value })
         return ImageLoader.Builder(context)

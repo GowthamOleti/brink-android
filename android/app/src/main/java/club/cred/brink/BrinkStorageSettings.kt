@@ -5,7 +5,12 @@ package club.cred.brink
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
+import android.content.Intent
 import android.text.format.Formatter
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.platform.LocalDensity
@@ -156,6 +161,7 @@ private fun BrinkImportGuideSheet(enabled: Boolean, onDismiss: () -> Unit, choos
     chooseFile: () -> Unit, useLink: () -> Unit) {
     var expandedApp by rememberSaveable { mutableStateOf<String?>(null) }
     val feedback = LocalBrinkFeedback.current
+    val context = LocalContext.current
     val apps = BrinkImportGuide.apps
     // Keep the whole sheet scrollable when a fixed footer would crowd out instructions.
     val inlineActions = brinkWindowSizeDp().height < 600 || LocalDensity.current.fontScale >= 1.4f
@@ -164,7 +170,7 @@ private fun BrinkImportGuideSheet(enabled: Boolean, onDismiss: () -> Unit, choos
     // once on expansion, never when a previously expanded row scrolls back into view.
     LaunchedEffect(expandedApp) {
         val selected = expandedApp ?: return@LaunchedEffect
-        val index = apps.indexOfFirst { it.first == selected }
+        val index = apps.indexOfFirst { it.name == selected }
         if (index >= 0) list.animateScrollToItem(index + if (inlineActions) 2 else 1)
     }
     val actions: @Composable () -> Unit = {
@@ -201,26 +207,46 @@ private fun BrinkImportGuideSheet(enabled: Boolean, onDismiss: () -> Unit, choos
         if (inlineActions) item(key = "actions") {
             Box(Modifier.padding(bottom = BrinkSpacing.space200)) { actions() }
         }
-        apps.forEachIndexed { index, (app, steps) ->
+        apps.forEachIndexed { index, (app, steps, packageName) ->
             item(key = app) {
                 val expanded = expandedApp == app
                 val description = stringResource(if (expanded) R.string.brink_p15_group_expanded else R.string.brink_p15_group_collapsed)
-                SegmentedListItem(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
-                        .semantics { stateDescription = description },
-                    shapes = ListItemDefaults.segmentedShapes(index, apps.size),
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    content = { Text(brinkUiLabel(app), style = MaterialTheme.typography.titleMediumEmphasized) },
-                    supportingContent = if (!expanded) null else ({
-                        Text(stringResource(steps), Modifier.padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space100),
-                            style = MaterialTheme.typography.bodyLarge)
-                    }),
-                    trailingContent = { Icon(if (expanded) BrinkSymbols.ExpandLess else BrinkSymbols.ExpandMore, null) },
-                    onClick = {
-                        feedback(BrinkHaptic.Selection)
-                        expandedApp = if (expanded) null else app
-                    },
-                )
+                val toggle = {
+                    feedback(BrinkHaptic.Selection)
+                    expandedApp = if (expanded) null else app
+                }
+                val top = if (index == 0) 24.dp else 4.dp
+                val bottom = if (index == apps.lastIndex) 24.dp else 4.dp
+                Surface(shape = RoundedCornerShape(top, top, bottom, bottom),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                    Column(Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1f).clickable {
+                                if (packageName == null) toggle() else {
+                                    val url = "https://play.google.com/store/apps/details?id=$packageName"
+                                    val intent = Intent(Intent.ACTION_VIEW, url.toUri()).setPackage("com.android.vending")
+                                    runCatching { context.startActivity(intent) }.onFailure { openBrinkLink(context, url) }
+                                }
+                            }.heightIn(min = 64.dp).padding(start = BrinkSpacing.space200,
+                                top = BrinkSpacing.space150, bottom = BrinkSpacing.space150),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
+                                Text(brinkUiLabel(app), Modifier.weight(1f, fill = false),
+                                    style = MaterialTheme.typography.titleMediumEmphasized)
+                                if (packageName != null) Icon(BrinkSymbols.OpenInNew, "Google Play", Modifier.size(18.dp))
+                            }
+                            IconButton(onClick = toggle, modifier = Modifier.padding(end = BrinkSpacing.space100)
+                                .semantics { stateDescription = description }) {
+                                Icon(if (expanded) BrinkSymbols.ExpandLess else BrinkSymbols.ExpandMore, brinkUiLabel(app))
+                            }
+                        }
+                        if (expanded) {
+                            Text(stringResource(steps), Modifier.padding(horizontal = BrinkSpacing.space200)
+                                .padding(bottom = BrinkSpacing.space200), style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
             }
         }
     }
@@ -408,16 +434,16 @@ private fun BrinkLeftoverFilesAction(model: BrinkViewModel, enabled: Boolean, re
 
 internal object BrinkImportGuide {
     fun validLink(raw: String): Boolean = raw.startsWith("https://", true) || raw.startsWith("http://", true)
-    /** Instructions only; Brink never signs in to other services. */
-    val apps: List<Pair<String, Int>> = listOf(
-        "Pocket Casts" to R.string.brink_ui_profile_settings_import_export_export_po_45626e,
-        "Apple Podcasts" to R.string.brink_ui_apple_podcasts_has_no_opml_export_on_a_m_baae77,
-        "Spotify" to R.string.brink_ui_spotify_doesn_t_export_podcast_lists_and_352e11,
-        "Overcast" to R.string.brink_ui_settings_export_opml_save_the_file_and_c_5f76e2,
-        "Podcast Addict" to R.string.brink_ui_settings_backup_restore_opml_export_choo_4b061c,
-        "AntennaPod" to R.string.brink_ui_settings_import_export_opml_export_choos_3649b3,
-        "Castbox" to R.string.brink_ui_personal_settings_export_opml_or_import_64fd71,
-        "YouTube Music / Google Podcasts" to R.string.brink_ui_google_podcasts_exports_were_offered_bef_fdf1fe,
-        "Any other app" to R.string.brink_ui_look_for_export_opml_or_backup_in_its_se_d21864,
+    data class App(val name: String, val steps: Int, val packageName: String? = null)
+    val apps = listOf(
+        App("Pocket Casts", R.string.brink_ui_profile_settings_import_export_export_po_45626e, "au.com.shiftyjelly.pocketcasts"),
+        App("Apple Podcasts", R.string.brink_ui_apple_podcasts_has_no_opml_export_on_a_m_baae77),
+        App("Spotify", R.string.brink_ui_spotify_doesn_t_export_podcast_lists_and_352e11, "com.spotify.music"),
+        App("Overcast", R.string.brink_ui_settings_export_opml_save_the_file_and_c_5f76e2),
+        App("Podcast Addict", R.string.brink_ui_settings_backup_restore_opml_export_choo_4b061c, "com.bambuna.podcastaddict"),
+        App("AntennaPod", R.string.brink_ui_settings_import_export_opml_export_choos_3649b3, "de.danoeh.antennapod"),
+        App("Castbox", R.string.brink_ui_personal_settings_export_opml_or_import_64fd71, "fm.castbox.audiobook.radio.podcast"),
+        App("YouTube Music / Google Podcasts", R.string.brink_ui_google_podcasts_exports_were_offered_bef_fdf1fe, "com.google.android.apps.youtube.music"),
+        App("Any other app", R.string.brink_ui_look_for_export_opml_or_backup_in_its_se_d21864),
     )
 }

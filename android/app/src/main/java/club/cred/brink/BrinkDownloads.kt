@@ -34,6 +34,8 @@ class BrinkDownloads(private val context: Context) {
         private const val LEFTOVER_AGE_MS = 24L * 60 * 60 * 1000
         private val OWNED_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PAUSED, DownloadManager.STATUS_SUCCESSFUL)
+        private data class VerifiedOwner(val gen: Long, val epoch: Long, val writes: Long, val owner: String)
+        private var verifiedOwner: VerifiedOwner? = null
     }
     private val manager = context.applicationContext.getSystemService(DownloadManager::class.java)
     private val prefs = BrinkStorage.preferences(context, "brink-downloads")
@@ -60,13 +62,24 @@ class BrinkDownloads(private val context: Context) {
         }
         ownerToken = owner
         legacy = BrinkLegacyDownloadRecovery(context, enqueuePrefs, manager, owner)
-        BrinkStorage.transaction(context) {
-            val previous = BrinkStorage.read(context, "download-owner")
-            if (previous != null && previous != owner) {
-                check(prefs.commitChanges { remove("ids").remove("automatic").remove("pending").remove("sources") })
-                BrinkDownloadCopyStore.clearForOwnerChange(context)
+        val gen = BrinkStorage.databaseGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        val ownerWrites = BrinkStorage.downloadOwnerWriteCount
+        val verified = synchronized(operationLock) {
+            verifiedOwner?.let { it.gen == gen && it.epoch == epoch && it.writes == ownerWrites && it.owner == owner } == true
+        }
+        if (!verified) {
+            BrinkStorage.transaction(context) {
+                val previous = BrinkStorage.read(context, "download-owner")
+                if (previous != null && previous != owner) {
+                    check(prefs.commitChanges { remove("ids").remove("automatic").remove("pending").remove("sources") })
+                    BrinkDownloadCopyStore.clearForOwnerChange(context)
+                }
+                if (previous != owner) BrinkStorage.write(context, "download-owner", owner)
             }
-            if (previous != owner) BrinkStorage.write(context, "download-owner", owner)
+            synchronized(operationLock) {
+                verifiedOwner = VerifiedOwner(BrinkStorage.databaseGeneration, BrinkStorage.restoreEpoch(), BrinkStorage.downloadOwnerWriteCount, owner)
+            }
         }
     }
 
@@ -78,6 +91,15 @@ class BrinkDownloads(private val context: Context) {
             val json = JSONObject(raw)
             json.keys().asSequence().associateWith { json.getLong(it) }
         }.getOrDefault(emptyMap()).also { ownedIds = raw to it }
+    }
+
+    internal fun recentForAdDetection(): List<String> {
+        val recent = java.util.PriorityQueue<Map.Entry<String, Long>>(compareBy { it.value })
+        for (entry in ids().entries) {
+            recent.add(entry)
+            if (recent.size > 24) recent.poll()
+        }
+        return recent.sortedByDescending { it.value }.map { it.key }
     }
 
     fun snapshot(): Map<String, OfflineDownload> {

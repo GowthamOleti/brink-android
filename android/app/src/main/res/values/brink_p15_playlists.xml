@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- iPhone playlist parity (15 Dec): rules, page view, card menu, suggestions. English only for now. -->
 <resources>
+    <string name="brink_first_playlist">Your first playlist</string>
+    <string name="brink_road_trip">Road Trip</string>
+    <string name="brink_road_trip_tip">Make a Manual playlist with a comedy opener, a long interview and a mystery for the drive home.</string>
+    <string name="brink_morning_briefing">Morning Briefing</string>
+    <string name="brink_morning_briefing_tip">Use a Smart playlist for news episodes under 20 minutes from the past week.</string>
+    <string name="brink_weekend_catch_up">Weekend Catch-Up</string>
+    <string name="brink_weekend_catch_up_tip">Collect unfinished episodes from your favorite shows in one Smart playlist.</string>
+
     <!-- Smart rules -->
     <string name="brink_p15_playlist_length">Playlist length</string>
     <string name="brink_p15_playlist_length_help">Set the total time for the whole playlist. Brink skips episodes that don’t fit or have no known length.</string>

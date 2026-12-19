@@ -51,9 +51,9 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
                 Text(brinkUiLabel(sort.label))
                 Icon(BrinkSymbols.ArrowDropDown, null, Modifier.size(ButtonDefaults.IconSize))
             }
-            DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-                BrinkBookmarkSort.withinEpisode.forEach { option ->
-                    DropdownMenuItem(
+            if (expanded) BrinkMoreMenu(true, onDismissRequest = { expanded = false }) {
+                BrinkBookmarkSort.withinEpisode.forEachIndexed { index, option ->
+                    BrinkMenuChoice(index, BrinkBookmarkSort.withinEpisode.size, option == sort,
                         text = { Text(brinkUiLabel(option.label)) },
                         onClick = {
                             expanded = false
@@ -62,7 +62,6 @@ internal fun BrinkBookmarkListHeading(count: Int, sort: BrinkBookmarkSort, onSor
                                 onSort(option)
                             }
                         },
-                        trailingIcon = if (option == sort) ({ Icon(BrinkSymbols.Check, null) }) else null,
                     )
                 }
             }
@@ -163,6 +162,10 @@ internal fun BrinkBookmarkCard(
             } else if (episode == null) {
                 Text(stringResource(R.string.brink_ui_episode_unavailable_76c9fe),
                     Modifier.padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.titleMediumEmphasized)
+            }
+            if (bookmark.title.isNotBlank()) {
+                Text(bookmark.title, Modifier.padding(horizontal = BrinkSpacing.space50),
+                    style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (bookmark.note.isNotBlank()) {
                 Text(bookmark.note, Modifier.padding(horizontal = BrinkSpacing.space50), style = MaterialTheme.typography.bodyMedium,

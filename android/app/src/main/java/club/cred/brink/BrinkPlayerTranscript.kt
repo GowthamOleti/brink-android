@@ -84,14 +84,21 @@ private data class TranscriptSearchBounds(val match: BrinkTranscriptMatch, val t
 private const val TRANSCRIPT_LEAD_MS = 80L
 private fun transcriptTime(positionMs: Long) = if (positionMs < 0) -1L else positionMs + TRANSCRIPT_LEAD_MS
 
-/** Inline reading view: publisher-timed passages, not fabricated word-level alignment. */
-@Composable
-internal fun BrinkPlayerTranscript(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier = Modifier, contentInsets: PaddingValues = PaddingValues(0.dp)) {
-    key(episode.id) { PlayerTranscriptReading(episode, state, model, modifier, contentInsets) }
-}
+/** Keep the reader's position and search when it moves between artwork and a separate pane. */
+internal class BrinkTranscriptReaderState(
+    val deviceJob: BrinkDeviceTranscriptJob?,
+    val needsDevice: Boolean,
+    val cues: List<TranscriptCue>,
+    val document: BrinkTranscriptDocument?,
+    val list: androidx.compose.foundation.lazy.LazyListState,
+    val searchOpen: MutableState<Boolean>,
+    val searchQuery: MutableState<String>,
+    val following: MutableState<Boolean>,
+    val matchIndex: MutableIntState,
+)
 
 @Composable
-private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, contentInsets: PaddingValues) {
+internal fun rememberTranscriptReaderState(episode: Episode, state: BrinkState, model: BrinkViewModel): BrinkTranscriptReaderState {
     val matching = state.transcriptEpisodeId == episode.id
     val publisherCues = if (matching) state.transcript else emptyList()
     val context = LocalContext.current
@@ -104,27 +111,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             BrinkDeviceTranscriptStore.read(context, episode.id).ifEmpty { BrinkDeviceTranscriptStore.progress(context, episode.id)?.cues.orEmpty() }
         }
     }
-    val downloadedAudio = state.downloads[episode.id]?.takeIf { it.status == DownloadManager.STATUS_SUCCESSFUL }?.localUri
-    val deviceAvailable by produceState(false, needsDevice, downloadedAudio) {
-        value = needsDevice && downloadedAudio != null && BrinkDeviceTranscriber.available()
-    }
-    val deviceRunning = deviceJob != null && deviceJob.phase !is BrinkDeviceTranscriptPhase.Done && deviceJob.phase !is BrinkDeviceTranscriptPhase.Failed
-    val deviceFinished = deviceCues.isNotEmpty() && !deviceRunning && BrinkDeviceTranscriptStore.finished(context, episode.id).exists()
-    // Publisher transcripts stay free (they are also an accessibility aid). Transcribing on device is Brink+.
-    val plusPaywall = LocalBrinkPlusPaywall.current
-    fun startDevice() {
-        if (!brinkPlusAllows(plusPaywall, BrinkPlusFeature.Transcripts)) return
-        val uri = downloadedAudio ?: return
-        val file = BrinkDownloadCopyStore.fileForUri(context, episode.id, uri) ?: return
-        BrinkDeviceTranscriber.start(context, episode.id, file)
-    }
     val cues = publisherCues.ifEmpty { if (needsDevice) deviceCues else emptyList() }
-    val onDevice = publisherCues.isEmpty() && cues.isNotEmpty()
-    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
-    // Settings › Transcripts: Brink+ settings, as on iPhone.
-    val readingSettings by rememberBrinkTranscriptSettings()
-    val plusUnlocked = rememberBrinkPlusUnlocked()
-    val hideExplicit = plusUnlocked && readingSettings.hideExplicitWords
     LaunchedEffect(episode.id, episode.transcriptUrls) {
         if (!matching || cues.isEmpty()) model.loadTranscript(episode)
     }
@@ -137,9 +124,55 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     // produceState keeps its previous value while restarting. Never show a document belonging
     // to the prior cue list, including while a retry replaces this episode's transcript.
     val ready = remember(document, cues) { document?.takeIf { it.source == cues } }
+    val manual = rememberBrinkExperience().value.manualTranscript || LocalBrinkAssistiveNavigation.current
+    val list = rememberLazyListState()
+    val open = rememberSaveable { mutableStateOf(false) }
+    val query = rememberSaveable { mutableStateOf("") }
+    val follow = rememberSaveable(manual) { mutableStateOf(!manual) }
+    val matchIndex = remember(ready) { mutableIntStateOf(0) }
+    return remember(deviceJob, needsDevice, cues, ready, list, open, query, follow) {
+        BrinkTranscriptReaderState(deviceJob, needsDevice, cues, ready, list, open, query, follow, matchIndex)
+    }
+}
+
+@Composable
+internal fun BrinkPlayerTranscript(episode: Episode, state: BrinkState, model: BrinkViewModel,
+    reader: BrinkTranscriptReaderState, modifier: Modifier, contentInsets: PaddingValues = PaddingValues(0.dp)) {
+    key(episode.id) { PlayerTranscriptReading(episode, state, model, reader, modifier, contentInsets) }
+}
+
+@Composable
+private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: BrinkViewModel,
+    reader: BrinkTranscriptReaderState, modifier: Modifier, contentInsets: PaddingValues) {
+    val matching = state.transcriptEpisodeId == episode.id
+    val context = LocalContext.current
+    val deviceJob = reader.deviceJob
+    val needsDevice = reader.needsDevice
+    val cues = reader.cues
+    val ready = reader.document
+    val downloadedAudio = state.downloads[episode.id]?.takeIf { it.status == DownloadManager.STATUS_SUCCESSFUL }?.localUri
+    val deviceAvailable by produceState(false, needsDevice, downloadedAudio) {
+        value = needsDevice && downloadedAudio != null && BrinkDeviceTranscriber.available()
+    }
+    val deviceRunning = deviceJob != null && deviceJob.phase !is BrinkDeviceTranscriptPhase.Done && deviceJob.phase !is BrinkDeviceTranscriptPhase.Failed
+    val deviceFinished = needsDevice && cues.isNotEmpty() && !deviceRunning && BrinkDeviceTranscriptStore.finished(context, episode.id).exists()
+    // Publisher transcripts stay free (they are also an accessibility aid). Transcribing on device is Brink+.
+    val plusPaywall = LocalBrinkPlusPaywall.current
+    fun startDevice() {
+        if (!brinkPlusAllows(plusPaywall, BrinkPlusFeature.Transcripts)) return
+        val uri = downloadedAudio ?: return
+        val file = BrinkDownloadCopyStore.fileForUri(context, episode.id, uri) ?: return
+        BrinkDeviceTranscriber.start(context, episode.id, file)
+    }
+    val onDevice = needsDevice && cues.isNotEmpty()
+    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
+    // Settings › Transcripts: Brink+ settings, as on iPhone.
+    val readingSettings by rememberBrinkTranscriptSettings()
+    val plusUnlocked = rememberBrinkPlusUnlocked()
+    val hideExplicit = plusUnlocked && readingSettings.hideExplicitWords
     var searchHeaderHeight by remember { mutableIntStateOf(0) }
-    var searchOpen by rememberSaveable { mutableStateOf(false) }
-    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var searchOpen by reader.searchOpen
+    var searchQuery by reader.searchQuery
     val normalizedQuery = BrinkTranscriptSearch.query(if (searchOpen) searchQuery else "")
     val searchResult by produceState<BrinkTranscriptSearchResult?>(null, ready, normalizedQuery) {
         value = null
@@ -153,7 +186,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     }
     // A cancelled query must never expose the previous document's match count or offsets.
     val found = searchResult?.takeIf { it.document === ready && it.query == normalizedQuery }
-    var matchIndex by remember(normalizedQuery, ready) { mutableIntStateOf(0) }
+    var matchIndex by reader.matchIndex
     val selectedMatch = found?.matches?.getOrNull(matchIndex)
     val matchesByParagraph = remember(found) { found?.matches.orEmpty().groupBy { it.paragraph } }
     var searchBounds by remember(selectedMatch) { mutableStateOf<TranscriptSearchBounds?>(null) }
@@ -181,10 +214,9 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val activeLine by remember(ready) { derivedStateOf { ready?.lines?.activeAt(transcriptTime(playhead.longValue)) ?: -1 } }
     val activeCue by remember(ready) { derivedStateOf { ready?.highlightedCueAt(transcriptTime(playhead.longValue)) ?: -1 } }
     val activeParagraph = ready?.let { if (activeLine >= 0) it.lines.paragraph(activeLine) else it.paragraphForCue(activeCue) } ?: -1
-    val list = rememberLazyListState()
-    val manual = rememberBrinkExperience().value.manualTranscript || LocalBrinkAssistiveNavigation.current
+    val list = reader.list
     val calm = rememberBrinkDeviceProfile().calmMotion
-    var following by rememberSaveable(episode.id, manual) { mutableStateOf(!manual) }
+    var following by reader.following
     var autoScrolls by remember { mutableIntStateOf(0) }
     var focusBounds by remember { mutableStateOf<TranscriptFocusBounds?>(null) }
     val marginPx = with(LocalDensity.current) { BrinkSpacing.space200.roundToPx() }
@@ -248,7 +280,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         } finally { autoScrolls-- }
     }
     Box(modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+        LazyColumn(Modifier.fillMaxSize().brinkVelocityRate(), state = list, contentPadding = PaddingValues(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
             top = contentInsets.calculateTopPadding() + BrinkSpacing.space50,
             bottom = contentInsets.calculateBottomPadding() + BrinkSpacing.space900),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
@@ -318,6 +350,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 ), Modifier.padding(end = BrinkSpacing.space100))
                                 FilledTonalIconButton(onClick = {
                                     feedback(BrinkHaptic.Press)
+                                    matchIndex = 0
                                     searchOpen = !searchOpen
                                     if (!searchOpen) searchQuery = ""
                                 }, shapes = IconButtonDefaults.shapes()) {
@@ -325,12 +358,13 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                         stringResource(if (searchOpen) R.string.brink_ui2_transcript_search_close else R.string.brink_ui2_transcript_search))
                                 }
                             }
+                            if (!searchOpen && !deviceRunning) BrinkBooks(episode, cues, model::seek)
                             if (searchOpen) {
                                 OutlinedTextField(value = searchQuery,
-                                    onValueChange = { searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
+                                    onValueChange = { matchIndex = 0; searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
                                     label = { Text(stringResource(R.string.brink_ui_find_in_transcript_8e56ce)) }, singleLine = true,
                                     modifier = Modifier.fillMaxWidth(), leadingIcon = { Icon(Icons.Default.Search, null) },
-                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } }, shape = brinkInputShape())
+                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { matchIndex = 0; searchQuery = "" }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } }, shape = brinkInputShape())
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
@@ -392,7 +426,8 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             .background(Brush.verticalGradient(listOf(background.copy(alpha = 0f), background))))
         val motion = MaterialTheme.motionScheme
         AnimatedVisibility(visible = !following && ready?.timed == true && activeParagraph >= 0,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = contentInsets.calculateBottomPadding() + 16.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
+                bottom = contentInsets.calculateBottomPadding() + BrinkSpacing.space200),
             enter = if (calm) androidx.compose.animation.EnterTransition.None else slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.fastEffectsSpec()),
             exit = if (calm) androidx.compose.animation.ExitTransition.None else slideOutVertically(motion.fastSpatialSpec()) { it / 2 } + fadeOut(motion.fastEffectsSpec()),
         ) {

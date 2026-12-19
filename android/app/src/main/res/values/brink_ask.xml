@@ -1,0 +1,22 @@
+<resources>
+    <string name="brink_ask">Ask Brink</string>
+    <string name="brink_ask_hint">Ask about this episode</string>
+    <string name="brink_ask_summary">Summarize this episode</string>
+    <string name="brink_ask_topics">What are the main takeaways?</string>
+    <string name="brink_ask_clear">Clear chat</string>
+    <string name="brink_ask_missing">Ask Brink needs a readable transcript for this episode.</string>
+    <string name="brink_ask_local">Answers use selected excerpts on this device. AI can make mistakes. Check the quotes below.</string>
+    <string name="brink_ask_fallback">On-device AI is unavailable. Search for a topic to see matching quotes, or explore highlights.</string>
+    <string name="brink_ask_highlights">Show highlights</string>
+    <string name="brink_ask_download">Download on-device AI</string>
+    <string name="brink_ask_downloading">Preparing on-device AI…</string>
+    <string name="brink_ask_empty">No matching passage found. Try a name or a phrase from the episode.</string>
+    <string name="brink_ask_failed">Brink couldn’t generate an answer. Here are the transcript excerpts.</string>
+    <string name="brink_ask_passages">Transcript excerpts</string>
+    <string name="brink_ask_so_far">Only passages up to your playback position are included.</string>
+    <string name="brink_ask_stop">Stop</string>
+    <string name="brink_ask_send">Send</string>
+    <string name="brink_ask_wait">Reading the transcript…</string>
+    <string name="brink_ask_retry">Retry</string>
+    <string name="brink_ask_close">Close</string>
+</resources>

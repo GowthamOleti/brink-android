@@ -8,7 +8,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -42,19 +43,16 @@ internal fun BrinkActionPill(onClick: () -> Unit, label: @Composable () -> Unit,
  */
 internal fun BrinkFilterPill(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
     modifier: Modifier = Modifier, leadingIcon: (@Composable () -> Unit)? = null, artwork: Boolean = false) {
-    val nativeShapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp)
-    // Constrained phones skip decorative morphs; the pill keeps the artwork colours either way.
-    val morph = rememberBrinkDeviceProfile().decorativeEffects
     BrinkSelectionChip(selected, onClick, label, modifier = modifier, leadingIcon = leadingIcon,
-        colorScheme = if (artwork) MaterialTheme.colorScheme else monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White),
-        shapes = if (morph) nativeShapes else BrinkPillToggleShapes)
+        colorScheme = if (artwork) MaterialTheme.colorScheme else monochromeColors(dark = MaterialTheme.colorScheme.onSurface == Color.White))
 }
 
 @Composable
 internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit,
     modifier: Modifier = Modifier, enabled: Boolean = true, leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
-    shapes: ToggleButtonShapes = BrinkPillToggleShapes, colorScheme: ColorScheme = MaterialTheme.colorScheme,
+    shapes: ToggleButtonShapes = if (rememberBrinkDeviceProfile().decorativeEffects)
+        FilledTonalToggleButtonDefaults.shapesFor(40.dp) else BrinkPillToggleShapes, colorScheme: ColorScheme = MaterialTheme.colorScheme,
     interactionSource: MutableInteractionSource? = null) {
     val feedback = LocalBrinkFeedback.current
     FilledTonalToggleButton(checked = selected,
@@ -76,13 +74,16 @@ internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @
 @Composable
 internal fun <T> BrinkSegmentedChoices(options: List<T>, selected: T, modifier: Modifier = Modifier,
     scrollable: Boolean = false, colorScheme: ColorScheme = MaterialTheme.colorScheme, label: @Composable (T) -> String, change: (T) -> Unit) {
-    BrinkConnectedRow(options.size, modifier.selectableGroup(), scrollable = scrollable) { index, segment ->
+    // At large font scales keep full labels reachable even on narrow screens.
+    val scroll = scrollable || LocalDensity.current.fontScale >= 1.3f
+    BrinkConnectedRow(options.size, modifier.selectableGroup(), scrollable = scroll) { index, segment ->
         val option = options[index]
         val chosen = option == selected
         BrinkSelectionChip(
             selected = chosen, onClick = { change(option) }, interactionSource = segment.source,
-            label = { Text(label(option), Modifier.wrapContentWidth(unbounded = scrollable),
-                maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            label = { Text(label(option), Modifier.wrapContentWidth(unbounded = scroll),
+                style = if (chosen) MaterialTheme.typography.labelLargeEmphasized else MaterialTheme.typography.labelLarge,
+                textAlign = TextAlign.Center) },
             modifier = segment.modifier.heightIn(min = 48.dp).semantics {
                 role = Role.RadioButton
                 this.selected = chosen

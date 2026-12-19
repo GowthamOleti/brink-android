@@ -153,9 +153,10 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                 }
             }
         }
-        LaunchedEffect(state, width) {
+        LaunchedEffect(state, width, dragging) {
+            if (!dragging || width <= 0f) return@LaunchedEffect
             snapshotFlow { state.offset }.collect { offset ->
-                if (dragging && width > 0f && !offset.isNaN()) {
+                if (!offset.isNaN()) {
                     draggedFull = kotlin.math.abs(offset) > width * BrinkSwipeTrayPolicy.FULL
                 }
             }

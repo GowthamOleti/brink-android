@@ -18,6 +18,52 @@ class BrinkArtworkTonesTest {
         BrinkArtworkTones.sample(IntArray(colors.size) { colors[it].toArgb() }, colors.size, 1, 1f),
     )
 
+    @Test fun miniPlayerButtonContrastsAgainstTheBarAndKeepsCoverColorWhenPossible() {
+        for (surface in covers + Color.Gray) for (cover in covers + pink) {
+            val fill = BrinkArtworkTones.miniPlayerFill(surface, cover, pink)
+            assertTrue(BrinkArtworkTones.contrast(surface, fill) >= 3f)
+            assertTrue(BrinkArtworkTones.readable(fill, BrinkArtworkTones.ink(fill)))
+        }
+        assertEquals(pink, BrinkArtworkTones.miniPlayerFill(Color.Black, pink, Color.Blue))
+        assertEquals(pink, BrinkArtworkTones.miniPlayerFill(Color.Black, Color.White, pink))
+    }
+
+    @Test fun darkEpisodeCardsFollowDominantHueAndKeepReadableInk() {
+        val base = monochromeColors(true)
+        assertEquals(base.surfaceContainerLow, brinkDarkEpisodeCardColors(null, base).background)
+        for (cover in covers + pink) {
+            val palette = brinkDarkEpisodeCardColors(sample(cover), base)
+            val surface = palette.background
+            if (cover == Color.Black || cover == Color.White) assertEquals(base.surfaceContainerLow, surface)
+            else assertEquals(BrinkArtworkTones.hue(cover), BrinkArtworkTones.hue(surface), 1f)
+            assertTrue(BrinkArtworkTones.contrast(surface, palette.onSurface) >= 4.5f)
+            assertTrue(BrinkArtworkTones.contrast(surface, palette.onSurfaceVariant) >= 4.5f)
+            assertTrue(BrinkArtworkTones.contrast(surface, palette.primary) >= 3f)
+            assertTrue(BrinkArtworkTones.readable(palette.primary, palette.onPrimary))
+            assertTrue(BrinkArtworkTones.readable(palette.secondaryContainer, palette.onSecondaryContainer))
+        }
+    }
+
+    @Test fun darkEpisodeCardsRecoverColorFromArtworkWithNeutralMargins() {
+        val base = monochromeColors(true)
+        for (margin in listOf(Color.Black, Color.White, Color.Gray)) {
+            val cover = sample(List(8) { margin } + listOf(pink, pink))
+            assertEquals(margin, cover.dominant)
+            val palette = brinkDarkEpisodeCardColors(cover, base)
+            assertEquals(BrinkArtworkTones.hue(pink), BrinkArtworkTones.hue(palette.background), 1.5f)
+            assertTrue(BrinkArtworkTones.contrast(palette.background, palette.onSurfaceVariant) >= 4.5f)
+            assertEquals(base.surfaceContainerLow, brinkDarkEpisodeCardColors(sample(margin), base).background)
+        }
+    }
+
+    @Test fun darkEpisodeCardsPreserveMutedDominantHueOverBrighterAccents() {
+        val lavender = Color(0xFFE1DBF0)
+        val cover = sample(List(7) { lavender } + List(3) { Color.Red })
+        val surface = brinkDarkEpisodeCardColors(cover, monochromeColors(true)).background
+        assertEquals(BrinkArtworkTones.hue(lavender), BrinkArtworkTones.hue(surface), 2f)
+        assertTrue(surface.blue - surface.green >= .08f)
+    }
+
     @Test fun artworkBecomesWhitenedPastelWithReadableInkAndIndependentStroke() {
         for (cover in covers) {
             val swatch = sample(cover)

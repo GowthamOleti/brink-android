@@ -29,8 +29,10 @@ import kotlinx.coroutines.delay
 internal object BrinkSettingsSearch {
     /** English synonyms per category; localized titles and summaries are matched as well. */
     val terms: Map<BrinkSettingsCategory, String> = mapOf(
-        BrinkSettingsCategory.General to "audio speed sound skip intervals forward back seconds voice boost trim silence",
-        BrinkSettingsCategory.Playback to "autoplay continue when up next ends keep playing speed playback rate rewind resume voice boost too quiet loud volume trim silence skip silence sleep timer bedtime chapters player mark as played",
+        BrinkSettingsCategory.AdSkipping to "ad skipping sponsors advertising promotion commercial skip fingerprint repeat",
+        BrinkSettingsCategory.Bookmarks to "bookmarks save clips moments notes review recall",
+        BrinkSettingsCategory.General to "audio speed rate sound too quiet louder volume skip intervals forward back seconds voice boost trim silence",
+        BrinkSettingsCategory.Playback to "autoplay continue when up next ends keep playing rewind resume flip pause sleep timer bedtime chapters player mark as played",
         BrinkSettingsCategory.Transcripts to "transcript transcripts transcription cloud captions lyrics read along spoilers explicit words profanity swearing censor wifi wi-fi mobile data prepare chapters delete saved suggest shows",
         BrinkSettingsCategory.UpNext to "up next queue shuffle always shuffle random order swipe tap to play keep played",
         BrinkSettingsCategory.HomeSections to "home startup start page launch open brink to continue listening recommendations update preferences interests topics carousel simple mode simplify layout standard cards up next starred expected releases schedule",
@@ -50,10 +52,13 @@ internal object BrinkSettingsSearch {
         BrinkSettingsCategory.About to "about version licenses open source",
     )
 
+    private val accents = Regex("\\p{M}+")
+    private val punctuation = Regex("[-‐’']")
+    private val separator = Regex("[^\\p{L}\\p{N}]+")
     fun fold(text: String): String = Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
-        .replace(Regex("\\p{M}+"), "").replace(Regex("[-‐'’]"), "")
+        .replace(accents, "").replace(punctuation, "")
 
-    private fun words(text: String): List<String> = fold(text).split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+    private fun words(text: String): List<String> = fold(text).split(separator).filter { it.isNotEmpty() }
 
     internal fun withinTypo(query: String, candidate: String): Boolean {
         if (query.length < 4 || candidate.length < 4) return false
@@ -141,18 +146,56 @@ internal object BrinkSettingsIndex {
         e(BrinkSettingsCategory.General, R.string.brink_ui_skip_back_2876c1, "jump back rewind seconds skip interval"),
         e(BrinkSettingsCategory.General, R.string.brink_ui_trim_silence_f521df, "skip silence remove pauses gaps"),
         e(BrinkSettingsCategory.General, R.string.brink_ui_voice_boost_331120, "too quiet louder volume dialogue clarity"),
-        e(BrinkSettingsCategory.General, R.string.brink_ui_skip_intro_5ee6bb, "skip beginning intro seconds start"),
-        e(BrinkSettingsCategory.General, R.string.brink_ui_skip_outro_dda00e, "skip ending outro seconds end credits"),
+        e(BrinkSettingsCategory.General, R.string.brink_ui_playback_speed_afec2b, "speed rate faster slower tempo"),
+        e(BrinkSettingsCategory.General, R.string.brink_p15_un_apply_all, "apply playback defaults all shows"),
+        e(BrinkSettingsCategory.General, R.string.brink_p15_un_reset, "reset all podcast overrides"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_ui_follow_shows_you_play_9e9079, "automatically follow shows play"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_alerts, "new releases alerts bell"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_badge, "launcher dot count"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_digest, "daily digest morning expected releases"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_system_notifications, "android system notifications permission"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_lock_scrub, "seek progress lock screen scrub"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_p15_au_legacy_bluetooth, "car older bluetooth metadata"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_ui_media_action_order_8d5fb9, "order notification buttons"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_ui_skip_buttons_28df8f, "media skip controls"),
+        e(BrinkSettingsCategory.Inbox, R.string.brink_p15_au_hide_played, "hide played archived"),
+        e(BrinkSettingsCategory.Inbox, R.string.brink_p15_au_open_browser, "links default web browser"),
+        e(BrinkSettingsCategory.Inbox, R.string.brink_ui_apply_to_existing_podcasts_2d6c96, "apply existing shows list display"),
+        e(BrinkSettingsCategory.Storage, R.string.brink_ui_manual_cleanup_6121ee, "cleanup free space downloaded files"),
+        e(BrinkSettingsCategory.Storage, R.string.brink_ui_add_imported_files_to_up_next_7c4b98, "imported audio files enqueue"),
+        e(BrinkSettingsCategory.Storage, R.string.brink_ui_delete_files_after_playing_08581d, "delete local files after playing"),
+        e(BrinkSettingsCategory.Storage, R.string.brink_ui_show_refresh_progress_f613ac, "refresh progress notification"),
+        e(BrinkSettingsCategory.Storage, R.string.brink_p15_dl_leftovers, "leftover files reclaim space"),
+        e(BrinkSettingsCategory.UpNext, R.string.brink_p15_un_keep_played, "keep played earlier group"),
+        e(BrinkSettingsCategory.UpNext, R.string.brink_p15_un_toolbar, "selection toolbar actions"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_ui_compact_player_widget_e7253b, "widget small player"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_ui_wide_player_widget_78fe71, "widget wide player"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_widget_record_label, "record vinyl turntable widget"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_ui_recently_played_71592f, "history widget recent"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_widget_actions_label, "quick actions widget"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_ui_resume_listening_shortcut_b66613, "launcher resume listening shortcut"),
+        e(BrinkSettingsCategory.Appearance, R.string.brink_ui_downloads_shortcut_2ad5eb, "launcher shortcut downloads"),
+        e(BrinkSettingsCategory.Transcripts, R.string.brink_p15_tr_suggest, "suggest show transcript request"),
+        e(BrinkSettingsCategory.About, R.string.brink_ui_brink_website_80e4fa, "brink website homepage"),
         // Playback
+        e(BrinkSettingsCategory.AdSkipping, R.string.brink_p15_au_ad_chime, "ad skipped sound tone chime"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_p15_au_bedtime_reminder, "sleep timer bedtime reminder night"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_p15_rewind_right_away, "immediate rewind resume"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_p15_rewind_after_30_minutes, "rewind after half hour"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_p15_rewind_more_than_a_day, "rewind next day"),
         e(BrinkSettingsCategory.Playback, R.string.brink_playback_autoplay, "continue when up next ends autoplay keep playing next episode"),
         e(BrinkSettingsCategory.Playback, R.string.brink_ui_open_player_when_playback_starts_ca2fcc, "open player full screen on play auto open"),
         e(BrinkSettingsCategory.Playback, R.string.brink_ui_keep_screen_awake_4a6be3, "screen on stay awake display sleep lock"),
         e(BrinkSettingsCategory.Playback, R.string.brink_ui_adjust_remaining_time_025558, "time left speed remaining duration"),
         e(BrinkSettingsCategory.Playback, R.string.brink_playback_notifications, "duck interruptions navigation directions other apps sounds volume"),
-        e(BrinkSettingsCategory.Playback, R.string.brink_publisher_ad_auto, "ads adverts sponsor skip ads"),
+        e(BrinkSettingsCategory.AdSkipping, R.string.brink_repeat_ads, "detect repeated ads fingerprint downloaded audio"),
+        e(BrinkSettingsCategory.AdSkipping, R.string.brink_publisher_ad_auto, "ads adverts sponsor skip ads"),
         e(BrinkSettingsCategory.Playback, R.string.brink_p15_rewind_on_resume, "rewind resume go back when resuming"),
-        e(BrinkSettingsCategory.Playback, R.string.brink_p15_one_tap_bookmark, "bookmark quick save moment clip"),
-        e(BrinkSettingsCategory.Playback, R.string.brink_p15_bookmark_chime, "bookmark sound tone chime"),
+        e(BrinkSettingsCategory.Playback, R.string.brink_fliptopause, "flip face down pause"),
+        e(BrinkSettingsCategory.Bookmarks, R.string.brink_autobookmarks, "automatic bookmark transcript highlights"),
+        e(BrinkSettingsCategory.Notifications, R.string.brink_livealerts, "live podcast stream alerts"),
+        e(BrinkSettingsCategory.Bookmarks, R.string.brink_p15_one_tap_bookmark, "bookmark quick save moment clip"),
+        e(BrinkSettingsCategory.Bookmarks, R.string.brink_p15_bookmark_chime, "bookmark sound tone chime"),
         e(BrinkSettingsCategory.Playback, R.string.brink_p15_mark_as_played, "finished complete played threshold"),
         // Transcripts
         e(BrinkSettingsCategory.Transcripts, R.string.brink_p15_tr_cloud, "cloud transcripts captions subtitles text"),
@@ -241,6 +284,7 @@ internal object BrinkSettingsIndex {
         e(BrinkSettingsCategory.AutoAdd, R.string.brink_ui_auto_add_limit_a89df5, "limit queue size"),
         e(BrinkSettingsCategory.AutoAdd, R.string.brink_p12_daily_queue_limit, "per day daily cap"),
         // Headphones
+        e(BrinkSettingsCategory.Headphones, R.string.brink_output_suggestions, "audio output switcher suggestions nearby bluetooth speakers headphones earbuds"),
         e(BrinkSettingsCategory.Headphones, R.string.brink_ui_previous_button_45460c, "back button earbuds remote previous"),
         e(BrinkSettingsCategory.Headphones, R.string.brink_ui_next_button_415c1d, "next button earbuds remote double tap"),
         e(BrinkSettingsCategory.Headphones, R.string.brink_ui_bookmark_confirmation_sound_5597fd, "tone bookmark headphones sound"),
@@ -262,7 +306,7 @@ internal object BrinkSettingsIndex {
         e(BrinkSettingsCategory.Help, R.string.brink_feedback_email, "email contact bug report diagnostics"),
         e(BrinkSettingsCategory.About, R.string.brink_ui_rate_brink_caf818, "rate review play store stars"),
         e(BrinkSettingsCategory.About, R.string.brink_ui_open_source_licenses_1a1b83, "licenses open source"),
-    ) }
+    ).filter { it.title != R.string.brink_output_suggestions || android.os.Build.VERSION.SDK_INT >= 37 } }
 
     /** Settings matching every word of [query], best first. [title] resolves a row title; [page] a category title. */
     fun matching(query: String, title: (Int) -> String, page: (BrinkSettingsCategory) -> String, limit: Int = 12): List<BrinkSettingsEntry> =
@@ -310,6 +354,7 @@ internal fun Modifier.brinkSettingsTarget(title: String): Modifier {
 internal fun BrinkSettingsSeek(list: LazyListState, highlight: BrinkSettingsHighlight?) {
     LaunchedEffect(list, highlight) {
         if (highlight == null) return@LaunchedEffect
+        if (!highlight.found) list.scrollToItem(0)
         for (step in 0 until 16) {
             withFrameNanos { }
             if (highlight.found || !list.canScrollForward) return@LaunchedEffect

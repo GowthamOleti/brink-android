@@ -48,7 +48,10 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
                 Text(stringResource(R.string.brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2))
                 TextButton(onClick = { attempt++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
-            is NotesDetailState.Ready -> EpisodeNotes(ready.episode, onSeek)
+            is NotesDetailState.Ready -> Column {
+                BrinkBooks(ready.episode, emptyList(), onSeek)
+                EpisodeNotes(ready.episode, onSeek)
+            }
         }
     }
 }

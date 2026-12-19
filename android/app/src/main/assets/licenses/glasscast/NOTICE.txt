@@ -1,0 +1,10 @@
+GlassCast for Android by anixitea and contributors
+https://github.com/anixitea/GlassCast-for-Android/tree/aeb3df232f49540e03478e8cd61dfcb3aef29336
+app/src/main/java/com/glasscast/app/data/AdPrintMath.kt and AdPrints.kt
+GNU General Public License version 3. See GPL-3.0.txt.
+Modified for Brink on 2026-12-17. Changed package, resource bounds, download
+identity, decoding input, storage limits, scheduling and playback integration.
+
+Also adapted from app/src/main/java/com/glasscast/app/data/HeardBefore.kt
+and ui/DiscoverScreen.kt at the same revision on 2026-12-17. Changed data
+models, title cache bounds, chart loading, filtering and presentation.

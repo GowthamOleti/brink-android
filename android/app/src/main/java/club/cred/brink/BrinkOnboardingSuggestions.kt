@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -60,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -170,8 +172,9 @@ internal fun OnboardingSuggestions(
     val chart = selectedTopics.firstOrNull { it.name == seeAll }
     val suggestionsScroll = rememberLazyListState()
     Box(Modifier.fillMaxSize()) {
+        val pageMotion = brinkPageMotion()
         AnimatedContent(chart, Modifier.fillMaxSize(), label = "See all", transitionSpec = {
-            brinkPageSlide(if (targetState != null) slide else -slide)
+            brinkPageSlide(pageMotion, if (targetState != null) slide else -slide)
         }) { topic ->
             if (topic != null) {
                 OnboardingTopicChart(model, language, choices.indexOf(topic), topic, shelves[topic.name].orEmpty(), followed, selected, enabled,
@@ -375,7 +378,13 @@ private fun OnboardingPodcastCard(show: Show, chosen: Boolean, enabled: Boolean,
                 Box(Modifier.matchParentSize().clip(cover).background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
                     if (show.artworkUrl.isBlank()) {
                         Image(painterResource(show.artwork), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                    } else AsyncImage(show.artworkUrl, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    } else {
+                        val context = LocalContext.current
+                        val model = remember(context, show.artworkUrl) {
+                            ImageRequest.Builder(context).data(show.artworkUrl).size(BrinkArtworkSizing.LIBRARY_BUCKET).build()
+                        }
+                        AsyncImage(model, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    }
                 }
                 Box(Modifier.align(Alignment.BottomEnd).padding(BrinkSpacing.space50).size(36.dp)
                     .background(if (chosen) brinkPastelAccent(pastel) else Color.White,
@@ -428,7 +437,12 @@ private fun OnboardingPickSlot(show: Show?, filled: Boolean, slot: Int) {
             }.background(brinkPastelAccent(slot)), contentAlignment = Alignment.Center) {
                 // Shows followed before onboarding (an import) may not be on any shelf, so they get a check instead.
                 if (show != null && show.artworkUrl.isNotBlank()) {
-                    AsyncImage(show.artworkUrl, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    val context = LocalContext.current
+                    val slotPx = with(LocalDensity.current) { 32.dp.roundToPx().coerceAtLeast(1) }
+                    val model = remember(context, show.artworkUrl, slotPx) {
+                        ImageRequest.Builder(context).data(show.artworkUrl).size(slotPx).build()
+                    }
+                    AsyncImage(model, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 } else Icon(BrinkSymbols.Check, null, Modifier.size(16.dp), tint = Color.Black)
             }
         }

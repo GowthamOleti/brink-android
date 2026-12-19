@@ -3,7 +3,6 @@ package club.cred.brink
 
 import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.updateTransition
@@ -36,7 +35,7 @@ internal val BrinkChromeInset = BrinkSpacing.space200
 // One interruptible spring drives the controls together, including a reversal mid-scroll.
 @Composable
 internal fun brinkChromeMotion(): FiniteAnimationSpec<Float> =
-    if (rememberBrinkDeviceProfile().reduceMotion) snap() else spring(dampingRatio = .92f, stiffness = 165f)
+    if (rememberBrinkDeviceProfile().calmMotion) snap() else MaterialTheme.motionScheme.slowSpatialSpec()
 
 @Stable
 internal class BrinkBottomChromeState(density: Float) {
@@ -122,16 +121,13 @@ internal fun BrinkBottomChrome(
     episode: Episode?,
     playing: Boolean,
     buffering: Boolean,
-    queueCount: Int,
     artwork: @Composable () -> Unit,
     playerColors: ColorScheme?,
     playerZoomAnchor: BrinkPlayerZoomAnchor,
+    pullGesture: Modifier,
     modifier: Modifier = Modifier,
-    skipForwardSeconds: Int = 30,
     onOpen: () -> Unit,
     onPlayPause: () -> Unit,
-    onSkipForward: () -> Unit,
-    onQueue: () -> Unit,
     onMore: (() -> Unit)? = null,
     onClose: (() -> Unit)? = null,
     showNavigation: Boolean = true,
@@ -169,8 +165,7 @@ internal fun BrinkBottomChrome(
                 // One artwork request, tap target and transport group throughout the spring. Keep
                 // the end edge pinned while making space for the navigation circle at the start.
                 PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
-                    queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = artwork,
-                    compact = !reserveExpanded, collapse = sideProgress, inset = false,
+                    artwork = artwork, inset = false,
                     modifier = Modifier.align(Alignment.BottomCenter)
                         .layout { measurable, constraints ->
                             val space = (BrinkChromeHeight + BrinkSpacing.space100).roundToPx()
@@ -185,8 +180,8 @@ internal fun BrinkBottomChrome(
                                 child.placeRelative(start, constraints.maxHeight - child.height - bottom.roundToInt())
                             }
                         },
-                    zoomAnchor = with(playerZoomAnchor) { Modifier.zoomAnchor(isCompact = compact) }.queueDropTarget(),
-                    onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue,
+                    zoomAnchor = with(playerZoomAnchor) { pullGesture.zoomAnchor(isCompact = compact) }.queueDropTarget(),
+                    onOpen = onOpen, onPlayPause = onPlayPause,
                     onLongPress = onMore, onClose = onClose)
             }
         }

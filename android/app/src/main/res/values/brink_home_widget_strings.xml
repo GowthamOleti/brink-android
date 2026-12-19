@@ -1,10 +1,10 @@
 <resources>
- <string name="brink_widget_inbox_label">Inbox</string>
- <string name="brink_widget_queue_label">Up Next</string>
- <string name="brink_widget_inbox_empty">No new episodes</string>
- <string name="brink_widget_queue_empty">Nothing queued yet</string>
  <string name="brink_widget_inbox_description">See the latest unplayed episodes from shows you follow.</string>
  <string name="brink_widget_queue_description">See what’s next in your playback queue.</string>
- <string name="brink_home_widget_open_inbox">Open Inbox</string>
- <string name="brink_home_widget_play_title">Play %1$s</string>
+ <string name="brink_widget_search_description">Search for podcasts in Brink.</string>
+ <string name="brink_widget_actions_description">Search, resume playback or open Inbox, Up Next and Downloads.</string>
+ <string name="brink_widget_recent_description">Tap a cover to play a recent episode.</string>
+ <string name="brink_widget_record_description">Play or pause from the record. Tap the cover to open the player.</string>
+ <string name="brink_widget_actions_label">Quick actions</string>
+ <string name="brink_widget_record_label">Turntable</string>
 </resources>

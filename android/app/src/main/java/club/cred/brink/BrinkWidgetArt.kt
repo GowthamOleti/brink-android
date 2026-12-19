@@ -16,9 +16,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import java.lang.ref.WeakReference
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /** Widget colours as ARGB ints, ready for RemoteViews tint calls. */
 internal data class BrinkWidgetPalette(
@@ -31,8 +28,6 @@ internal data class BrinkWidgetPalette(
  * costs one small sample and at most one extra bitmap the size of the widget artwork (160 px).
  */
 internal object BrinkWidgetArt {
-    const val ART_LOBES = 12
-    const val ART_DEPTH = .08f
     private const val SAMPLE = 24
 
     private var shapedFor: WeakReference<Bitmap>? = null
@@ -41,24 +36,17 @@ internal object BrinkWidgetArt {
     private var paletteNight = false
     private var palette: BrinkWidgetPalette? = null
 
-    /**
-     * Radius r(t) = c · (1 − depth · (1 − cos(lobes · t)) / 2), a lobe pointing up. The vector drawables
-     * brink_widget_art_cookie and brink_widget_play_cookie were generated from the same formula.
-     */
-    fun cookiePath(size: Float, lobes: Int, depth: Float): Path {
-        val path = Path()
-        val c = size / 2f
-        val steps = lobes * 12
-        for (i in 0 until steps) {
-            val a = 2.0 * PI * i / steps
-            val r = c * (1 - depth * (1 - cos(lobes * a)) / 2)
-            val t = a - PI / 2
-            val x = (c + r * cos(t)).toFloat()
-            val y = (c + r * sin(t)).toFloat()
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    // RemoteViews cannot host a Compose shape. Rasterize the same library polygon as the app.
+    @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+    private fun coverPath(size: Float) = Path().apply {
+        val curves = androidx.compose.material3.MaterialShapes.Cookie12Sided.cubics
+        moveTo(curves.first().anchor0X * size, curves.first().anchor0Y * size)
+        for (curve in curves) {
+            cubicTo(curve.control0X * size, curve.control0Y * size,
+                curve.control1X * size, curve.control1Y * size,
+                curve.anchor1X * size, curve.anchor1Y * size)
         }
-        path.close()
-        return path
+        close()
     }
 
     @Synchronized fun cookie(source: Bitmap): Bitmap? {
@@ -72,7 +60,7 @@ internal object BrinkWidgetArt {
                 setTranslate(-(source.width - size) / 2f, -(source.height - size) / 2f)
             })
         }
-        Canvas(out).drawPath(cookiePath(size.toFloat(), ART_LOBES, ART_DEPTH), Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
+        Canvas(out).drawPath(coverPath(size.toFloat()), Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
         shaped = out
         shapedFor = WeakReference(source)
         return out
@@ -123,6 +111,18 @@ internal object BrinkWidgetArt {
             container = lerp(surface, accent, if (night) .22f else .16f).toArgb(),
             accent = accent.toArgb(),
             onAccent = BrinkArtworkTones.ink(accent).toArgb(),
+        )
+    }
+
+    // Explicitly reset tints when a launcher reuses views after a cover or preference change.
+    fun colors(context: Context, art: Bitmap?): BrinkWidgetPalette? {
+        if (android.os.Build.VERSION.SDK_INT < 31) return null
+        val night = night(context)
+        if (BrinkWidgetColors.enabled(context)) return wallpaper(context, night)
+        return art?.let { palette(it, night) } ?: BrinkWidgetPalette(
+            context.getColor(R.color.brink_widget_surface), context.getColor(R.color.brink_widget_ink),
+            context.getColor(R.color.brink_widget_muted), context.getColor(R.color.brink_widget_button),
+            context.getColor(R.color.brink_widget_accent), context.getColor(R.color.brink_widget_accent_ink),
         )
     }
 

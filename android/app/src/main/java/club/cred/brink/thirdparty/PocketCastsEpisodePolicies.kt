@@ -72,11 +72,13 @@ internal class PocketCastsSpeakerCleanup {
 }
 
 internal object PocketCastsPassage {
-    fun window(cues: Iterable<TranscriptCue>, at: Long): String {
+    fun window(cues: Iterable<TranscriptCue>, at: Long, clipSeconds: Int = 0): String {
         val cleanup = PocketCastsSpeakerCleanup()
+        val start = if (clipSeconds > 0) at else at - 25_000
+        val end = if (clipSeconds > 0) at + clipSeconds * 1000L - 1 else at + 5_000
         return buildString {
             for (cue in cues) {
-                if (cue.startMs < 0 || cue.endMs <= cue.startMs || cue.endMs <= at - 25_000 || cue.startMs > at + 5_000) continue
+                if (cue.startMs < 0 || cue.endMs <= cue.startMs || cue.endMs <= start || cue.startMs > end) continue
                 val text = cleanup.line(cue.text.take(4000))
                 if (text.isBlank()) continue
                 if (isNotEmpty()) append(' ')

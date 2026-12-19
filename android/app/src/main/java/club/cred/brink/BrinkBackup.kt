@@ -262,11 +262,14 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("newEpisodeActions", org.json.JSONArray(value.newEpisodeActions.map { it.name }))
             .put("warnBeforeStreaming", value.warnBeforeStreaming).put("videoAsAudio", value.videoAsAudio)
             .put("skipPublisherAds", value.skipPublisherAds)
+            .put("skipRepeatedAds", value.skipRepeatedAds)
             .put("completionWindowSeconds", value.completionWindowSeconds)
             .put("resumeRewindShortSeconds", value.resumeRewindShortSeconds)
             .put("resumeRewindLongerSeconds", value.resumeRewindLongerSeconds)
             .put("resumeRewindDaySeconds", value.resumeRewindDaySeconds)
             .put("oneTapBookmark", value.oneTapBookmark)
+            .put("autoBookmarks", value.autoBookmarks).put("flipToPause", value.flipToPause)
+            .put("liveAlerts", value.liveAlerts)
             .put("swipeEdgeMarksPlayed", value.swipeEdgeMarksPlayed)
             .put("releaseAlerts", value.releaseAlerts).put("releaseBadge", value.releaseBadge)
             .put("releaseBadgeCount", value.releaseBadgeCount).put("releaseDigest", value.releaseDigest)
@@ -321,12 +324,15 @@ internal object BrinkPlaybackSettingsBackupCodec {
             newEpisodeActions = names("newEpisodeActions")?.let { BrinkOrderedChoices.strict<BrinkNewEpisodeAction>(it) } ?: BrinkNewEpisodeAction.defaultSelection,
             warnBeforeStreaming = flag("warnBeforeStreaming", false), videoAsAudio = flag("videoAsAudio", false),
             skipPublisherAds = flag("skipPublisherAds", false),
+            skipRepeatedAds = flag("skipRepeatedAds", false),
             // Newer choices fall back to their defaults when a backup carries a value this build does not offer.
             completionWindowSeconds = option("completionWindowSeconds", BrinkCompletionWindow.DEFAULT_SECONDS, BrinkCompletionWindow.OPTIONS),
             resumeRewindShortSeconds = option("resumeRewindShortSeconds", BrinkResumeRewind.DEFAULT_SHORT, BrinkResumeRewind.OPTIONS),
             resumeRewindLongerSeconds = option("resumeRewindLongerSeconds", BrinkResumeRewind.DEFAULT_LONGER, BrinkResumeRewind.OPTIONS),
             resumeRewindDaySeconds = option("resumeRewindDaySeconds", BrinkResumeRewind.DEFAULT_DAY, BrinkResumeRewind.OPTIONS),
             oneTapBookmark = flag("oneTapBookmark", false),
+            autoBookmarks = flag("autoBookmarks", false), flipToPause = flag("flipToPause", false),
+            liveAlerts = flag("liveAlerts", false),
             swipeEdgeMarksPlayed = flag("swipeEdgeMarksPlayed", false),
             releaseAlerts = flag("releaseAlerts", true), releaseBadge = flag("releaseBadge", false),
             releaseBadgeCount = flag("releaseBadgeCount", false), releaseDigest = flag("releaseDigest", false),

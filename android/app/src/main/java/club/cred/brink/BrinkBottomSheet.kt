@@ -65,6 +65,7 @@ internal fun BrinkSheetHeader(title: String, onClose: () -> Unit, subtitle: Stri
 @Composable
 internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevation.level1, closeOnFold: Boolean = false,
     allowPartialExpansion: Boolean = false,
+    canHide: () -> Boolean = { true },
     contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.modalWindowInsets },
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit) {
     val color = MaterialTheme.colorScheme.surfaceContainerLow
@@ -80,7 +81,9 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
             }
         }
     } else {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = !allowPartialExpansion)
+        val allowHide by rememberUpdatedState(canHide)
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = !allowPartialExpansion,
+            confirmValueChange = { it != SheetValue.Hidden || allowHide() })
         // Read here: the sheet's own window has no backdrop source, but the policy is the app's.
         val blurBehind = brinkWindowBlurBehindRadius()
         val scope = rememberCoroutineScope()
@@ -92,6 +95,7 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
             }
         }
         ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = color, tonalElevation = tonalElevation,
+            shape = MaterialTheme.shapes.extraLarge.copy(bottomStart = androidx.compose.foundation.shape.CornerSize(0.dp), bottomEnd = androidx.compose.foundation.shape.CornerSize(0.dp)),
             dragHandle = {
                 if (brinkWindowSizeDp().height >= 480 || !WindowInsets.isImeVisible) {
                     BottomSheetDefaults.DragHandle()

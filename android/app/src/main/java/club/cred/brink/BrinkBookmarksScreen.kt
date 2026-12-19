@@ -277,7 +277,7 @@ internal fun BrinkBookmarksScreen(
                     onClick = { menu = false; reviewOpen = true })
                 if (openSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_settings)) },
                     leadingIcon = { Icon(BrinkSymbols.Settings, null) },
-                    onClick = { menu = false; openSettings(BrinkSettingsCategory.Playback) })
+                    onClick = { menu = false; openSettings(BrinkSettingsCategory.Bookmarks) })
                 HorizontalDivider()
                 if (selectedFolder != null) {
                     BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
@@ -313,9 +313,8 @@ internal fun BrinkBookmarksScreen(
                         BrinkCollectionSearch(query, stringResource(R.string.brink_search_bookmarks), focusSearch,
                             { focusSearch = false }) { query = it.take(500) }
                     }
-                    // The same expressive header as Liked and Downloads, on the Bookmarks card's own cookie shape.
                     // It waits for its artwork so it arrives with the rows instead of jumping in after them.
-                    if (show == null && writable && query.isBlank() && heroArtwork.isNotEmpty()) {
+                    if (show == null && writable && query.isBlank() && firstPreviews != null && order != null && order.isNotEmpty()) {
                         val count = state.bookmarks.size
                         BrinkCollectionHero(
                             title = title,
@@ -327,10 +326,7 @@ internal fun BrinkBookmarksScreen(
                             enabled = false,
                             onPlay = null,
                             onPlayLater = null,
-                            backdrop = BrinkLibraryCollection.Bookmarks.shape,
-                            // The lavender of the Bookmarks card in Library, so the shape reads behind the covers.
-                            backdropColor = brinkPastelPair(BrinkLibraryCollection.Bookmarks.accent).first,
-                            coverSide = 116.dp,
+                            accent = brinkPastelPair(BrinkLibraryCollection.Bookmarks.accent),
                         )
                     }
                     if (show == null && writable) {
@@ -516,7 +512,7 @@ internal fun BrinkBookmarksScreen(
         BrinkBookmarkNoteSheet(bookmark, state.bookmarks, episode, writable,
             playbackAvailable = state.connected && writable && episode != null,
             onSave = { original, note, excerpt -> model.editBookmark(original, note, excerpt) },
-            onPlayClip = { if (episode != null) model.previewClip(episode, position, position + BRINK_BOOKMARK_CLIP_MS) },
+            onPlayClip = { if (episode != null) model.previewClip(episode, position, position + bookmark.clipSeconds * 1000L) },
             onPlayInEpisode = { latest ->
                 if (episode != null) {
                     activeBookmark = latest
@@ -528,7 +524,7 @@ internal fun BrinkBookmarksScreen(
             onMove = { latest -> moving = latest },
             onDelete = { latest -> deleting = latest },
             onDismiss = { editing = null },
-            extras = remember(episode?.id, position) { model.bookmarkNoteExtras(episode, position) })
+            extras = remember(episode?.id, position, bookmark.clipSeconds) { model.bookmarkNoteExtras(episode, position, bookmark.clipSeconds) })
     }
     exporting?.let { rows ->
         BrinkAlertDialog(onDismissRequest = { exporting = null },
