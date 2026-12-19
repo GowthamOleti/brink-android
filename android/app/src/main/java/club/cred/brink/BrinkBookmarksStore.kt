@@ -81,12 +81,16 @@ internal class BrinkBookmarksStore(context: Context) {
             save(kept)
         }
     }
-    internal fun applyLinked(bookmark: Bookmark, present: Boolean) = BrinkStorage.transaction(app) {
+    internal fun applyLinked(bookmark: Bookmark, present: Boolean, clipSeconds: Int?) = BrinkStorage.transaction(app) {
         require(bookmark.positionMs in 0..31_536_000_000L && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
         val old = snapshot()
         val index = old.indexOfFirst { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs }
-        // A linked copy from an older build carries no creation time; keep this phone's.
-        val bookmark = if (index >= 0 && bookmark.createdAt <= 0) bookmark.copy(createdAt = old[index].createdAt) else bookmark
+        // Older clients omit clip length. Preserve explicit local choices, including Off (0).
+        val previous = old.getOrNull(index)
+        val bookmark = bookmark.copy(
+            createdAt = previous?.createdAt ?: bookmark.createdAt,
+            clipSeconds = clipSeconds ?: previous?.clipSeconds ?: bookmark.clipSeconds,
+        )
         if (present && index < 0) save(old + bookmark)
         else if (index >= 0 && (!present || old[index] != bookmark)) {
             val updated = old.toMutableList().apply { if (present) set(index, bookmark) else removeAt(index) }

@@ -118,6 +118,7 @@ internal fun BrinkBookmarksScreen(
     var savedText by rememberSaveable(showId) { mutableStateOf(BrinkSavedTextFilter.All) }
     var selecting by rememberSaveable(showId) { mutableStateOf(false) }
     var selectedKeys by rememberSaveable(showId) { mutableStateOf(emptyList<String>()) }
+    val selectedSet = remember(selectedKeys) { selectedKeys.toHashSet() }
     var exporting by remember(showId) { mutableStateOf<List<Bookmark>?>(null) }
     var bulkDelete by remember(showId) { mutableStateOf(false) }
     var bulkPlaylist by remember(showId) { mutableStateOf(false) }
@@ -277,7 +278,7 @@ internal fun BrinkBookmarksScreen(
                     onClick = { menu = false; reviewOpen = true })
                 if (openSettings != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_p15_bm_settings)) },
                     leadingIcon = { Icon(BrinkSymbols.Settings, null) },
-                    onClick = { menu = false; openSettings(BrinkSettingsCategory.Playback) })
+                    onClick = { menu = false; openSettings(BrinkSettingsCategory.Bookmarks) })
                 HorizontalDivider()
                 if (selectedFolder != null) {
                     BrinkMoreItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
@@ -313,9 +314,8 @@ internal fun BrinkBookmarksScreen(
                         BrinkCollectionSearch(query, stringResource(R.string.brink_search_bookmarks), focusSearch,
                             { focusSearch = false }) { query = it.take(500) }
                     }
-                    // The same expressive header as Liked and Downloads, on the Bookmarks card's own cookie shape.
                     // It waits for its artwork so it arrives with the rows instead of jumping in after them.
-                    if (show == null && writable && query.isBlank() && heroArtwork.isNotEmpty()) {
+                    if (show == null && writable && query.isBlank() && firstPreviews != null && order != null && order.isNotEmpty()) {
                         val count = state.bookmarks.size
                         BrinkCollectionHero(
                             title = title,
@@ -327,10 +327,7 @@ internal fun BrinkBookmarksScreen(
                             enabled = false,
                             onPlay = null,
                             onPlayLater = null,
-                            backdrop = BrinkLibraryCollection.Bookmarks.shape,
-                            // The lavender of the Bookmarks card in Library, so the shape reads behind the covers.
-                            backdropColor = brinkPastelPair(BrinkLibraryCollection.Bookmarks.accent).first,
-                            coverSide = 116.dp,
+                            accent = brinkPastelPair(BrinkLibraryCollection.Bookmarks.accent),
                         )
                     }
                     if (show == null && writable) {
@@ -361,8 +358,10 @@ internal fun BrinkBookmarksScreen(
                 }
             }
             if (selecting && writable) stickyHeader(key = "bookmark-selection") {
-                val shown = order?.map { bookmarkKey(bookmarks[it]) }.orEmpty()
-                val all = shown.isNotEmpty() && selectedKeys.size >= shown.size && selectedKeys.toSet().containsAll(shown)
+                val shown = remember(order, bookmarks) { order?.map { bookmarkKey(bookmarks[it]) }.orEmpty() }
+                val all = remember(shown, selectedSet) {
+                    shown.isNotEmpty() && selectedSet.size >= shown.size && shown.all { it in selectedSet }
+                }
                 BrinkBookmarkSelectionBar(selectedKeys.size, all, working = state.bulkWorking, connected = state.connected,
                     onClose = { selecting = false; selectedKeys = emptyList() },
                     onToggleAll = { feedback(BrinkHaptic.Selection); selectedKeys = if (all) emptyList() else shown.take(BOOKMARK_SELECTION_LIMIT) },
@@ -439,10 +438,10 @@ internal fun BrinkBookmarksScreen(
                         val key = bookmarkKey(bookmark)
                         BrinkLibraryBookmarkRow(
                             bookmark, episode, state.connected && writable, writable, playing, stackActions,
-                            selection = if (selecting) (key in selectedKeys) else null,
+                            selection = if (selecting) (key in selectedSet) else null,
                             onToggle = {
                                 feedback(BrinkHaptic.Selection)
-                                selectedKeys = if (key in selectedKeys) selectedKeys - key
+                                selectedKeys = if (key in selectedSet) selectedKeys - key
                                     else if (selectedKeys.size < BOOKMARK_SELECTION_LIMIT) selectedKeys + key else selectedKeys
                             },
                             onPlay = { if (playing) model.togglePlayback() else playBookmark(bookmarkPlaybackTimeMs(bookmark.positionMs)) },
@@ -450,6 +449,7 @@ internal fun BrinkBookmarksScreen(
                             onDelete = { deleting = bookmark },
                             onMove = { moving = bookmark },
                             onShare = shareBookmark,
+                            playlistEntry = { id, close -> brinkPlaylistMenuEntry(id, state, model, close) },
                             onOpenEpisode = openDetails,
                             onOpenShow = openPodcast,
                             modifier = Modifier.brinkAnimateItem(this),
@@ -516,7 +516,7 @@ internal fun BrinkBookmarksScreen(
         BrinkBookmarkNoteSheet(bookmark, state.bookmarks, episode, writable,
             playbackAvailable = state.connected && writable && episode != null,
             onSave = { original, note, excerpt -> model.editBookmark(original, note, excerpt) },
-            onPlayClip = { if (episode != null) model.previewClip(episode, position, position + BRINK_BOOKMARK_CLIP_MS) },
+            onPlayClip = { if (episode != null) model.previewClip(episode, position, position + bookmark.clipSeconds * 1000L) },
             onPlayInEpisode = { latest ->
                 if (episode != null) {
                     activeBookmark = latest
@@ -528,7 +528,7 @@ internal fun BrinkBookmarksScreen(
             onMove = { latest -> moving = latest },
             onDelete = { latest -> deleting = latest },
             onDismiss = { editing = null },
-            extras = remember(episode?.id, position) { model.bookmarkNoteExtras(episode, position) })
+            extras = remember(episode?.id, position, bookmark.clipSeconds) { model.bookmarkNoteExtras(episode, position, bookmark.clipSeconds) })
     }
     exporting?.let { rows ->
         BrinkAlertDialog(onDismissRequest = { exporting = null },
@@ -594,6 +594,7 @@ private fun BrinkLibraryBookmarkRow(
     onDelete: () -> Unit,
     onMove: () -> Unit,
     onShare: () -> Unit,
+    playlistEntry: @Composable (String, () -> Unit) -> BrinkMenuEntry,
     onOpenEpisode: (() -> Unit)?,
     onOpenShow: (() -> Unit)?,
 ) {
@@ -687,6 +688,7 @@ private fun BrinkLibraryBookmarkRow(
             BrinkMoreItem(text = { Text(detailsLabel) }, onClick = { menu = false; onOpen() })
             if (onOpenEpisode != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) },
                 onClick = { menu = false; onOpenEpisode() })
+            if (episode != null) BrinkBookmarkPlaylistItem(playlistEntry(episode.id) { menu = false })
             if (onOpenShow != null) BrinkMoreItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) },
                 onClick = { menu = false; onOpenShow() })
             if (shareAvailable) BrinkMoreItem(text = { Text(shareLabel) }, onClick = { menu = false; onShare() })

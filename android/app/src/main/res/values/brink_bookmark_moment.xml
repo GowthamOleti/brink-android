@@ -1,0 +1,14 @@
+<resources>
+    <string name="brink_moment_new">New bookmark</string>
+    <string name="brink_moment_earlier">Ten seconds earlier</string>
+    <string name="brink_moment_later">Ten seconds later</string>
+    <string name="brink_moment_insert">Insert timestamp</string>
+    <string name="brink_moment_folder">Folder</string>
+    <string name="brink_moment_clip">Audio clip</string>
+    <string name="brink_moment_excerpt">Save transcript excerpt</string>
+    <string name="brink_moment_discard_title">Discard this bookmark?</string>
+    <string name="brink_moment_discard">Discard bookmark</string>
+    <string name="brink_moment_duplicate">A bookmark already exists here. Choose another time.</string>
+    <string name="brink_moment_failed">Couldn’t save this bookmark. Your note is still here. Try again.</string>
+    <string name="brink_moment_fallback">Moment at %1$s</string>
+</resources>

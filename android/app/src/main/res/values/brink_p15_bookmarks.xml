@@ -48,7 +48,7 @@
     <string name="brink_p15_review_locked">Weekly review requires Brink+. Your changes are kept in this editor.</string>
     <string name="brink_p15_review_unlock">Unlock with Brink+</string>
     <string name="brink_p15_review_intro">A quiet weekly check-in with what you saved. Recall, replay and decide how it applies to you. Review is optional and stays on this device.</string>
-    <string name="brink_p15_review_rules">Up to seven moments are offered, prioritizing your revisit marks and moments not reviewed in the last seven days. No notifications are enabled.</string>
+    <string name="brink_p15_review_rules">Review up to seven moments. Try again brings a moment back tomorrow. Remembered spaces reviews 3 to 60 days apart. No notifications are enabled.</string>
     <string name="brink_p15_review_browse_all">Browse all saved moments</string>
     <string name="brink_p15_review_empty">Nothing to review yet</string>
     <string name="brink_p15_review_empty_body">Save a listening moment and return whenever you want to reflect.</string>
