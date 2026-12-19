@@ -131,12 +131,10 @@ private fun BrinkIconActionSlot(action: BrinkIconAction, index: Int, count: Int,
                 containerColor = if (frosted) brinkFloatingContainerColor(container) else container,
                 contentColor = ink),
             shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape),
-            interactionSource = source, modifier = button) {
+            interactionSource = source, modifier = button.semantics { contentDescription = label }) {
             val iconContent = action.iconContent
-            if (iconContent == null) Icon(action.icon, label)
-            else Box(Modifier.semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
-                iconContent()
-            }
+            if (iconContent == null) Icon(action.icon, null)
+            else iconContent()
         }
     }
     if (index == menuAnchor) lastMenu()
