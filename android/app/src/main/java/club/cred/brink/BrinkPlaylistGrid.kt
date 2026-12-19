@@ -4,6 +4,8 @@ package club.cred.brink
 
 import android.content.ClipData
 import android.content.ClipDescription
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
@@ -20,6 +22,7 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Commute
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -93,6 +96,79 @@ private fun SmartSuggestionIcon(suggestion: SmartSuggestion) {
     BrinkShapedIcon(suggestion.icon, shape, brinkPastelAccent(suggestion.accent), Color.Black, size = 40.dp)
 }
 
+internal enum class PlaylistKind { Manual, Smart }
+
+@Composable
+private fun BoxScope.PlaylistCreateMenu(onCreate: (PlaylistKind) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val feedback = LocalBrinkFeedback.current
+    fun choose(kind: PlaylistKind) {
+        expanded = false
+        feedback(BrinkHaptic.Press)
+        onCreate(kind)
+    }
+
+    BackHandler(expanded) { expanded = false }
+    if (expanded) {
+        Spacer(Modifier.matchParentSize()
+            .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f))
+            .clickable(interactionSource = null, indication = null,
+                onClickLabel = stringResource(R.string.brink_ui_cancel_19766e)) { expanded = false })
+    }
+    FloatingActionButtonMenu(
+        expanded = expanded,
+        modifier = brinkCreateButtonPlacement(),
+        button = {
+            BrinkCreateFab(
+                label = stringResource(if (expanded) R.string.brink_ui_cancel_19766e else R.string.brink_playlist_create),
+                expanded = expanded,
+                onClick = { feedback(BrinkHaptic.Press); expanded = !expanded },
+            )
+        },
+    ) {
+        FloatingActionButtonMenuItem(
+            onClick = { choose(PlaylistKind.Manual) },
+            icon = { Icon(BrinkSymbols.PlaylistPlay, null) },
+            text = { Text(stringResource(R.string.brink_ui_playlist_cd95b4)) },
+        )
+        FloatingActionButtonMenuItem(
+            onClick = { choose(PlaylistKind.Smart) },
+            icon = { Icon(BrinkSymbols.AutoAwesome, null) },
+            text = { Text(stringResource(R.string.brink_playlist_smart)) },
+        )
+    }
+}
+
+@Composable
+private fun FirstPlaylistGuide(largeText: Boolean) {
+    Column(
+        Modifier.wrapContentWidth().widthIn(max = 640.dp).fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150),
+    ) {
+        Text(stringResource(R.string.brink_first_playlist), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge)
+        Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer) {
+            Column(Modifier.padding(BrinkSpacing.space200), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space250)) {
+                PlaylistTip(Icons.Default.DirectionsCar, R.string.brink_road_trip, R.string.brink_road_trip_tip, largeText)
+                PlaylistTip(Icons.Default.WbSunny, R.string.brink_morning_briefing, R.string.brink_morning_briefing_tip, largeText)
+                PlaylistTip(BrinkSymbols.Headphones, R.string.brink_weekend_catch_up, R.string.brink_weekend_catch_up_tip, largeText)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlaylistTip(icon: ImageVector, title: Int, detail: Int, largeText: Boolean) {
+    Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+        if (!largeText) Icon(icon, null)
+        Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space50)) {
+            if (largeText) Icon(icon, null)
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(detail), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
 /** Columns from the width: two on phones, up to six on tablets and desktop windows; one at the largest text sizes. */
 private class BrinkPlaylistColumns(private val minCell: androidx.compose.ui.unit.Dp, private val least: Int) : GridCells {
     override fun androidx.compose.ui.unit.Density.calculateCrossAxisCellSizes(availableSize: Int, spacing: Int): List<Int> {
@@ -110,7 +186,7 @@ internal fun BrinkPlaylistGrid(
     model: BrinkViewModel,
     writable: Boolean,
     onBack: (() -> Unit)?,
-    onCreate: () -> Unit,
+    onCreate: (PlaylistKind) -> Unit,
     onOpen: (String) -> Unit,
     onProfile: (() -> Unit)? = null,
     onEdit: (String) -> Unit = onOpen,
@@ -260,8 +336,6 @@ internal fun BrinkPlaylistGrid(
     var downloadRequest by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
     val feedback = LocalBrinkFeedback.current
     val constrained = rememberBrinkDeviceProfile().constrained
-    val motion = MaterialTheme.motionScheme
-    val fade = if (constrained) null else motion.defaultEffectsSpec<Float>()
     val coverScope = rememberCoroutineScope()
     val coverReader = remember(model, coverScope) { BrinkPlaylistCoverReader(model, coverScope) }
     val gridState = rememberLazyGridState()
@@ -391,10 +465,9 @@ internal fun BrinkPlaylistGrid(
                         onClick = { moreMenu = false; deletingAll = true })
                 }
                 // Anchor both menus to the connected group.
-                DropdownMenu(sortMenu, { sortMenu = false }) {
-                    PlaylistGridSort.entries.forEach { option ->
-                        DropdownMenuItem(text = { Text(stringResource(option.label)) },
-                            trailingIcon = if (option == sort) ({ Icon(BrinkSymbols.Check, null) }) else null,
+                BrinkMoreMenu(sortMenu, { sortMenu = false }) {
+                    PlaylistGridSort.entries.forEachIndexed { index, option ->
+                        BrinkMenuChoice(index, PlaylistGridSort.entries.size, option == sort, text = { Text(stringResource(option.label)) },
                             onClick = {
                                 feedback(BrinkHaptic.Selection)
                                 sortMenu = false
@@ -414,6 +487,7 @@ internal fun BrinkPlaylistGrid(
     }) { scroll, barHeight ->
         val largeText = LocalDensity.current.fontScale >= 1.5f
         val columns = remember(largeText) { if (largeText) BrinkPlaylistColumns(300.dp, 1) else BrinkPlaylistColumns(150.dp, 2) }
+        val showGuide = readable && empty && query.isEmpty()
         val showAdd = writable && !reordering && dragging == null
         val padding = brinkPageContentPadding(horizontal = BrinkSpacing.space200,
             additionalBottom = if (showAdd) BrinkCreateButtonClearance else BrinkSpacing.space0)
@@ -430,7 +504,7 @@ internal fun BrinkPlaylistGrid(
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space250),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
         ) {
-            item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
+            if (!showGuide) item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
                 BrinkPageSearchField(search, stringResource(R.string.brink_playlist_search)) { search = it.take(120) }
             }
             if (reordering && canReorder) item(key = "reorder", span = { GridItemSpan(maxLineSpan) }) {
@@ -464,9 +538,8 @@ internal fun BrinkPlaylistGrid(
                         BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
                     }
                 }
-                empty -> item(span = { GridItemSpan(maxLineSpan) }) {
-                    EmptyCollection(stringResource(R.string.brink_empty_playlists),
-                        stringResource(R.string.brink_playlist_empty_hint), icon = BrinkSymbols.Playlists, centerInList = true)
+                showGuide -> item(key = "first-playlist", span = { GridItemSpan(maxLineSpan) }) {
+                    FirstPlaylistGuide(largeText)
                 }
             }
             // Smart playlists are free, as on iPhone since 12-11: suggestions add one with a tap.
@@ -552,7 +625,7 @@ internal fun BrinkPlaylistGrid(
                             )
                         }
                     })
-                val tileModifier = Modifier.animateItem(fadeInSpec = fade, placementSpec = motion.fastSpatialSpec(), fadeOutSpec = fade)
+                val tileModifier = Modifier.brinkAnimateGridItem(this)
                     .onGloballyPositioned { cardBounds[folder.key] = it.boundsInRoot() }
                     .then(if (targeted == folder.key) Modifier.background(
                         MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge) else Modifier)
@@ -598,7 +671,7 @@ internal fun BrinkPlaylistGrid(
                 }
             }
         }
-        if (showAdd) BrinkCreateButton(stringResource(R.string.brink_playlist_create), onCreate)
+        if (showAdd) PlaylistCreateMenu(onCreate)
     }
     downloadRequest?.let { (title, ids) ->
         BrinkAlertDialog(onDismissRequest = { downloadRequest = null },

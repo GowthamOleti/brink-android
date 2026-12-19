@@ -117,7 +117,7 @@ internal object BrinkAutoQueueDailyBudget {
 }
 
 /**
- * Which waiting episodes Auto Add put in Up Next, for the "Auto-added" / "Manually queued" row notes (iPhone 12-12).
+ * Tracks which waiting episodes get the "Auto-added" label in Up Next.
  * Bounded and device-local; adding an episode by hand clears its mark.
  */
 internal object BrinkAutoQueueOwnership {
