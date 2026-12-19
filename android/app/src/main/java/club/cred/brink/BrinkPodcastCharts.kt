@@ -12,8 +12,9 @@ internal class BrinkHomeExclusions(shows: List<Show>, private val followed: Set<
         .mapNotNull { BrinkFeedIdentity.key(it.feedUrl) }.toHashSet()
 
     fun excludes(feed: String) = BrinkFeedIdentity.key(feed) in feeds
+    fun excludes(show: Show) = show.id in followed || excludes(show.feedUrl)
     fun recommendations(rows: List<BrinkRankedShow>) =
-        rows.filterNot { it.show.id in followed || excludes(it.show.feedUrl) }
+        rows.filterNot { excludes(it.show) }
 }
 
 internal object BrinkPodcastCharts {
@@ -71,6 +72,49 @@ internal object BrinkPodcastCharts {
 
     /** Pocket Casts' featured pills when the listener has picked no interests. */
     private val popularPills = listOf(1303, 1489, 1488, 1324, 1321, 1545, 1512, 1318, 1487, 1533)
+
+    // Start with the listener’s storefront and a consistent set of major charts.
+    const val MarketsPerPage = 6
+    fun globalMarkets(region: String) =
+        (listOf(region, "us", "gb", "in", "au", "ca", "de", "br", "jp", "mx", "fr", "za", "kr", "id") +
+            BrinkRegions.codes).distinct()
+
+    // Reciprocal rank fusion rewards sustained popularity across charts. A top-five
+    // appearance in two markets beats a single #1. Each market contributes at most once.
+    private class ChartCandidate(val show: Show, val batch: Int) {
+        var score = 0.0
+        var bestRank = Int.MAX_VALUE
+        var localRank = Int.MAX_VALUE
+        var lastMarket = -1
+    }
+
+    fun globalShows(charts: List<List<BrinkRankedShow>>, exclusions: BrinkHomeExclusions): List<BrinkRankedShow> {
+        val ids = hashMapOf<String, ChartCandidate>()
+        val feeds = hashMapOf<String, ChartCandidate>()
+        val result = mutableListOf<BrinkRankedShow>()
+        // Rank each newly fetched batch together without moving tiles under the listener's finger.
+        for ((batch, page) in charts.chunked(MarketsPerPage).withIndex()) {
+            val candidates = mutableListOf<ChartCandidate>()
+            page.forEachIndexed { market, chart ->
+                for ((rank, show) in chart.sortedBy { it.rank }) {
+                    if (exclusions.excludes(show)) continue
+                    val feed = BrinkFeedIdentity.key(show.feedUrl) ?: show.feedUrl
+                    val candidate = ids[show.id] ?: feeds[feed] ?: ChartCandidate(show, batch).also { candidates.add(it) }
+                    ids[show.id] = candidate
+                    feeds[feed] = candidate
+                    if (candidate.batch != batch || candidate.lastMarket == market) continue
+                    candidate.lastMarket = market
+                    candidate.score += 1.0 / (8 + rank)
+                    candidate.bestRank = minOf(candidate.bestRank, rank)
+                    if (market == 0 && batch == 0) candidate.localRank = rank
+                }
+            }
+            candidates.sortWith(compareByDescending<ChartCandidate> { it.score }
+                .thenBy { it.bestRank }.thenBy { it.localRank })
+            candidates.forEach { result.add(BrinkRankedShow(result.size + 1, it.show)) }
+        }
+        return result
+    }
 
     fun homeGenres(interests: Set<String>) = categories(interests).take(5)
 

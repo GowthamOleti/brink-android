@@ -52,7 +52,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Semaphore
@@ -304,6 +310,67 @@ internal fun BrinkShowsForYou(categories: List<BrinkChartCategory>, state: Brink
     }
 }
 
+private data class GlobalGenreGrid(
+    val rows: List<BrinkRankedShow>,
+    val loading: Boolean,
+    val hasMore: Boolean,
+    val failed: Boolean,
+    val next: () -> Unit,
+)
+
+@Composable
+private fun rememberGlobalGenreGrid(model: BrinkViewModel, region: String, genre: Int,
+    local: BrinkChartShelf?, exclusions: BrinkHomeExclusions, offline: Boolean, refresh: Int): GlobalGenreGrid {
+    val markets = remember(region) { BrinkPodcastCharts.globalMarkets(region) }
+    val step = BrinkPodcastCharts.MarketsPerPage
+    var count by rememberSaveable(region, genre) { mutableIntStateOf(minOf(step, markets.size)) }
+    val shelves = remember(model, region, genre) {
+        mutableStateMapOf<String, BrinkChartShelf>().apply {
+            markets.drop(1).forEach { market ->
+                model.cachedPodcastChart(market, genre)?.let { put(market, BrinkChartShelf(it)) }
+            }
+        }
+    }
+    val visible = markets.take(count)
+    val requests = remember(model) { Semaphore(2) }
+    // Revalidate cached previews once per visit. Only retry failed markets on refresh or reconnect.
+    val checked = remember(model, region, genre, offline, refresh) { mutableStateMapOf<String, Boolean>() }
+    LaunchedEffect(shelves, count, offline, refresh) {
+        if (offline) return@LaunchedEffect
+        for (page in visible.chunked(step)) {
+            val pending = page.filter { it != region && it !in checked }
+            if (pending.isEmpty()) continue
+            val results = coroutineScope {
+                pending.map { market ->
+                    async {
+                        val shelf = try {
+                            BrinkChartShelf(requests.withPermit { model.podcastChart(market, genre) })
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            BrinkChartShelf(shelves[market]?.rows.orEmpty(), failed = true)
+                        }
+                        market to shelf
+                    }
+                }.awaitAll()
+            }
+            shelves.putAll(results)
+            pending.forEach { checked[it] = true }
+        }
+    }
+    val sources = visible.map { if (it == region) local else shelves[it] }
+    val loading = !offline && (local == null || visible.any { it != region && it !in checked })
+    val failed = sources.any { it?.failed == true }
+    val merged by produceState<Pair<List<BrinkChartShelf?>, List<BrinkRankedShow>>?>(null, sources, exclusions) {
+        value = withContext(Dispatchers.Default) {
+            sources to BrinkPodcastCharts.globalShows(sources.map { it?.rows.orEmpty() }, exclusions)
+        }
+    }
+    return GlobalGenreGrid(merged?.second.orEmpty(), loading || merged?.first != sources, count < markets.size, failed) {
+        count = minOf(count + step, markets.size)
+    }
+}
+
 @Composable
 internal fun BrinkCategoryChartPage(category: BrinkChartCategory, region: String, model: BrinkViewModel,
     actions: BrinkDiscoverActions, back: () -> Unit, home: BrinkState? = null) {
@@ -313,10 +380,14 @@ internal fun BrinkCategoryChartPage(category: BrinkChartCategory, region: String
     var refresh by remember(region, category.genre) { mutableIntStateOf(0) }
     val shelf = rememberBrinkSearchCharts(model, region, listOf(category.genre), active = true,
         offline = offline, refresh = refresh)[category.genre]
-    val rows = remember(shelf, exclusions) {
+    val localRows = remember(shelf, exclusions) {
         val chart = shelf?.rows.orEmpty()
         brinkDistinctDiscoverRows(exclusions?.recommendations(chart) ?: chart)
     }
+    val global = exclusions?.let {
+        rememberGlobalGenreGrid(model, region, category.genre, shelf, it, offline, refresh)
+    }
+    val rows = global?.rows ?: localRows
     val title = if (fromHome) brinkUiLabel(category.name) else stringResource(R.string.brink_onboarding_top_chart, brinkUiLabel(category.name))
     BrinkPushedPage(title, back, showBar = !fromHome, pinTopInset = true, large = true) { modifier ->
         // Give the episode rail the whole viewport. Only the grid cells and text need gutters.
@@ -337,11 +408,11 @@ internal fun BrinkCategoryChartPage(category: BrinkChartCategory, region: String
                         style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 item(key = "trending", span = { GridItemSpan(maxLineSpan) }) {
-                    BrinkDiscoverTrendingEpisodes(region, category.genre, rows, offline, actions,
+                    BrinkDiscoverTrendingEpisodes(region, category.genre, localRows, offline, actions,
                         stringResource(R.string.brink_p15_trending_episodes), null, exclusions)
                 }
                 item(key = "shows", span = { GridItemSpan(maxLineSpan) }) {
-                    Text(stringResource(R.string.brink_p15_list_shows), Modifier.padding(horizontal = gutter).semantics { heading() },
+                    Text(stringResource(R.string.brink_global_genre_shows), Modifier.padding(horizontal = gutter).semantics { heading() },
                         style = MaterialTheme.typography.brinkEditorialChapter)
                 }
             }
@@ -349,7 +420,7 @@ internal fun BrinkCategoryChartPage(category: BrinkChartCategory, region: String
                 BrinkOfflineState(stringResource(if (rows.isEmpty()) R.string.brink_empty_offline_search
                     else R.string.brink_empty_offline_saved_results), hasContent = rows.isNotEmpty())
             }
-            if (!offline && shelf == null) items(6) {
+            if (!offline && global == null && shelf == null) items(6) {
                 BrinkSkeletonBlock(Modifier.padding(horizontal = gutter).fillMaxWidth().aspectRatio(1f), MaterialTheme.shapes.large, artwork = true)
             }
             items(rows, key = { it.show.id }, contentType = { "chart-show" }) { row ->
@@ -357,9 +428,17 @@ internal fun BrinkCategoryChartPage(category: BrinkChartCategory, region: String
                     BrinkDiscoverTile(row.show, actions, grid = true)
                 }
             }
-            if (!offline && shelf != null && (shelf.failed || rows.isEmpty())) {
+            val failed = global?.failed ?: (shelf?.failed == true)
+            if (!offline && global != null && (global.loading || global.hasMore && !(failed && rows.isEmpty()))) {
+                item(key = "more-markets", span = { GridItemSpan(maxLineSpan) }) {
+                    if (!global.loading) LaunchedEffect(global.rows.size, global.hasMore) { global.next() }
+                    Box(Modifier.fillMaxWidth().padding(BrinkSpacing.space200), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                }
+            } else if (!offline && (global != null || shelf != null) && (failed || rows.isEmpty())) {
                 item(key = "unavailable", span = { GridItemSpan(maxLineSpan) }) {
-                    BrinkChartStatus(if (shelf.failed) R.string.brink_ui_online_results_unavailable_d85aa9
+                    BrinkChartStatus(if (failed) R.string.brink_ui_online_results_unavailable_d85aa9
                         else R.string.brink_empty_discover) { refresh++ }
                 }
             }

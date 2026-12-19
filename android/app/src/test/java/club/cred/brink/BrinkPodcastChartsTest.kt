@@ -22,6 +22,40 @@ class BrinkPodcastChartsTest {
         assertEquals(false, filter.excludes(other.feedUrl))
     }
 
+    @Test fun worldwideChartsMixRanksAndKeepEarlierPagesStable() {
+        val markets = BrinkPodcastCharts.globalMarkets("in")
+        assertEquals("in", markets.first())
+        assertEquals(BrinkRegions.codes.toSet(), markets.toSet())
+        assertEquals(markets.distinct(), markets)
+        val followed = show("1", "saved")
+        val excluded = BrinkHomeExclusions(listOf(followed), setOf(followed.id))
+        val charts = markets.mapIndexed { i, _ ->
+            listOf(BrinkRankedShow(1, show("a$i", "a$i")), BrinkRankedShow(2, show("b$i", "b$i")),
+                BrinkRankedShow(3, show("c$i", "saved/")), BrinkRankedShow(4, show("d$i", "shared/")),
+                BrinkRankedShow(5, show("a0", "duplicate$i")))
+        }
+        val first = BrinkPodcastCharts.globalShows(charts.take(BrinkPodcastCharts.MarketsPerPage), excluded)
+        val all = BrinkPodcastCharts.globalShows(charts, excluded)
+        assertEquals(first, all.take(first.size))
+        assertEquals(listOf("Show d0", "Show a0", "Show a1"), all.take(3).map { it.show.title })
+        assertEquals(markets.size * 2 + 1, all.size)
+        assertEquals(emptyList<BrinkRankedShow>(), BrinkPodcastCharts.globalShows(listOf(emptyList()), excluded))
+    }
+
+    @Test fun widespreadHitsLeadRegionalNumberOnesAndDuplicatesOnlyVoteOnce() {
+        val local = show("local", "local")
+        val hit = show("hit", "hit")
+        val regional = show("regional", "regional")
+        val charts = listOf(
+            listOf(BrinkRankedShow(1, local), BrinkRankedShow(2, local)),
+            listOf(BrinkRankedShow(1, regional), BrinkRankedShow(4, hit)),
+            listOf(BrinkRankedShow(5, show("alias", "hit/"))),
+        )
+        val rows = BrinkPodcastCharts.globalShows(charts, BrinkHomeExclusions(emptyList(), emptySet()))
+        assertEquals(listOf(hit, local, regional), rows.map { it.show })
+        assertEquals(listOf(1, 2, 3), rows.map { it.rank })
+    }
+
     @Test fun rankingSurvivesUnorderedLookupMissingMetadataAndDuplicateFeeds() {
         val ranks = BrinkPodcastCharts.legacyRanks("""
             {"feed":{"entry":[
