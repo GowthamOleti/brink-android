@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -61,6 +62,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
@@ -210,6 +212,12 @@ private fun TopicCover(show: Show, polygon: RoundedPolygon, modifier: Modifier) 
     Box(modifier.clip(polygon.toShape()).background(Color.White)) {
         if (show.artworkUrl.isBlank()) {
             Image(painterResource(show.artwork), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        } else AsyncImage(show.artworkUrl, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        } else {
+            val context = LocalContext.current
+            val model = remember(context, show.artworkUrl) {
+                ImageRequest.Builder(context).data(show.artworkUrl).size(BrinkArtworkSizing.LIBRARY_BUCKET).build()
+            }
+            AsyncImage(model, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        }
     }
 }

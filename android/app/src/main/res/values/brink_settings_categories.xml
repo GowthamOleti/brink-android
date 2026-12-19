@@ -3,10 +3,10 @@
     <string name="brink_settings_category_general">Speed, sound &amp; skip</string>
     <string name="brink_settings_category_general_summary">Default listening speed, audio effects and skip buttons</string>
     <string name="brink_settings_category_playback">Playback &amp; bedtime</string>
-    <string name="brink_settings_category_playback_summary">Autoplay, resuming, timers and player display</string>
-    <string name="brink_settings_category_up_next_summary">Tap and swipe actions, shuffle and played episodes</string>
+    <string name="brink_settings_category_playback_summary">Autoplay, rewind, flip to pause and bedtime</string>
+    <string name="brink_settings_category_up_next_summary">Commute mix, swipe actions, shuffle and played episodes</string>
     <string name="brink_settings_category_home_sections_summary">Choose where Brink opens and what appears on Home</string>
-    <string name="brink_settings_category_notifications_summary">Media controls, lock screen and new episodes</string>
+    <string name="brink_settings_category_notifications_summary">New episodes, live alerts, lock screen and media controls</string>
     <string name="brink_settings_category_appearance">Appearance</string>
     <string name="brink_settings_category_appearance_summary">Theme, episode cards, player layout and widgets</string>
     <string name="brink_settings_category_inbox">Episode lists</string>

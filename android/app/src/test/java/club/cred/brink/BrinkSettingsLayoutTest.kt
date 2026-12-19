@@ -8,7 +8,7 @@ class BrinkSettingsLayoutTest {
         val groups = BrinkSettingsCategory.groups.map { group -> group.map { it.name } }
         assertEquals(listOf(
             listOf("Appearance", "HomeSections", "Notifications", "Language"),
-            listOf("Playback", "General", "Headphones", "Transcripts"),
+            listOf("Playback", "General", "AdSkipping", "Headphones", "Transcripts", "Bookmarks"),
             listOf("Inbox", "UpNext", "AutoAdd", "AutoArchive"),
             listOf("AutoDownload", "Storage", "ImportExport"),
             listOf("Privacy", "Advanced"),

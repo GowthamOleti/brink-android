@@ -1,0 +1,27 @@
+<resources>
+    <string name="brink_guide_title">Explore features</string>
+    <string name="brink_guide_hint">Commute mix, live radio, podcast alarms and more</string>
+    <string name="brink_guide_shows">Choose a show to set its alarm, playback, downloads and alerts.</string>
+    <string name="brink_guide_listen">Choose how to listen</string>
+    <string name="brink_guide_automate">Make playback easier</string>
+    <string name="brink_guide_learn">Find and revisit moments</string>
+    <string name="brink_guide_mix">Build a queue for the time you have. Also in Up Next.</string>
+    <string name="brink_guide_radio">Find radio stations and live podcasts.</string>
+    <string name="brink_guide_together">Invite a friend from Share in the player.</string>
+    <string name="brink_guide_play_first">Play a public episode first, then open Share and choose Listen together.</string>
+    <string name="brink_guide_review">Replay bookmarks and choose when to review them again with Brink+.</string>
+    <string name="brink_guide_books">Open an episode’s notes or transcript. Books mentioned appears when Brink spots a likely title in English. Tap a timestamp to hear the passage.</string>
+    <string name="brink_guide_rare">After five eligible releases, Inbox and Listening stats highlight shows or topics you start at least 80% of the time.</string>
+    <string name="brink_guide_rerun">In Inbox, Brink flags episodes that resemble one you finished. Open the episode to mark it played or dismiss the match.</string>
+    <string name="brink_guide_no_show">No matching podcasts. Try another name or follow a show first.</string>
+    <string name="brink_guide_more">Show more podcasts</string>
+    <string name="brink_guide_bookmarks">Automatic capture, one-tap saving and weekly review</string>
+    <string name="brink_guide_ads">Publisher chapters, repeated ads and skip sound</string>
+    <string name="brink_guide_boundaries">Skip intros and outros</string>
+    <string name="brink_guide_boundaries_help">Choose a podcast, then set how many seconds to skip at each end.</string>
+    <string name="brink_livealerts_disabled">Turn on new episode alerts above to receive live podcast alerts.</string>
+    <string name="brink_books_summary">Find titles mentioned in an episode</string>
+    <string name="brink_books_empty">No books found in the available notes or transcript.</string>
+    <string name="brink_rare_summary">See which shows and topics you return to</string>
+    <string name="brink_rerun_summary">Spot episodes you may have heard before</string>
+</resources>

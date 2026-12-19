@@ -14,6 +14,15 @@ class BrinkHistoryPolicyTest {
     private fun at(day: LocalDate, hour: Int = 12) = day.atStartOfDay(zone).plusHours(hour.toLong()).toInstant().toEpochMilli()
     private fun entry(id: String, day: LocalDate, hour: Int = 12, position: Long = 0) = ListeningEntry(id, position, position, at(day, hour))
 
+    @Test fun scrollProgressAccountsForPendingPagesAndPartialRows() {
+        assertEquals(0f, historyScrollProgress(0f, 0f, 0), 0f)
+        assertEquals(0f, historyScrollProgress(0f, 10f, 50), 0f)
+        assertEquals(.5f, historyScrollProgress(50f, 0f, 50), 0f)
+        assertEquals(.5f, historyScrollProgress(50f, 50f, 0), 0f)
+        assertEquals(.75f, historyScrollProgress(1.5f, .5f, 0), 0f)
+        assertEquals(1f, historyScrollProgress(100f, 0f, 0), 0f)
+    }
+
     @Test fun bucketsFollowTheIphoneSections() {
         assertEquals(BrinkHistoryBucket.Today, BrinkHistoryPolicy.bucket(at(today), today, zone))
         assertEquals(BrinkHistoryBucket.Yesterday, BrinkHistoryPolicy.bucket(at(today.minusDays(1)), today, zone))

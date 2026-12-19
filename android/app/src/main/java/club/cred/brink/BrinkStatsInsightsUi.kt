@@ -331,7 +331,7 @@ internal fun BrinkStatsHeatmapCard(stats: BrinkListeningStats, view: BrinkStatsI
                     }
                 }
         }
-        val cell = 13.dp; val gap = 3.dp; val header = 18.dp
+        val cell = 12.dp; val gap = BrinkSpacing.space50; val header = 18.dp
         val scroll = rememberScrollState()
         // Land on the newest week, as the iPhone grid does.
         LaunchedEffect(year, scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
@@ -509,7 +509,7 @@ internal fun BrinkStatsRecentActivityCard(days: List<Pair<java.time.LocalDate, L
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
             Canvas(Modifier.fillMaxWidth().height(96.dp)) {
                 val count = days.size.coerceAtLeast(1)
-                val gap = 8.dp.toPx()
+                val gap = BrinkSpacing.space100.toPx()
                 val width = ((size.width - gap * (count - 1)) / count).coerceAtLeast(1f)
                 val radius = CornerRadius(width / 2, width / 2)
                 days.forEachIndexed { index, (_, ms) ->

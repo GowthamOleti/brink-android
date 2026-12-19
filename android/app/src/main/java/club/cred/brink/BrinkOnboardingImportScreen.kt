@@ -40,13 +40,23 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun rememberBrinkScreenshotPicker(model: BrinkViewModel, language: BrinkOnboardingLanguage): () -> Unit {
-    val screenshotPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(BrinkOnboardingScreenshots.ImageLimit),
-    ) { images ->
+    var embedded by rememberSaveable { mutableStateOf(false) }
+    val scan: (List<android.net.Uri>) -> Unit = { images ->
+        embedded = false
         val selection = images.distinct().take(BrinkOnboardingScreenshots.ImageLimit)
         if (selection.isNotEmpty()) model.readOnboardingScreenshots(selection, language)
     }
-    return { screenshotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val screenshotPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickMultipleVisualMedia(BrinkOnboardingScreenshots.ImageLimit), scan,
+    )
+    val standard = {
+        embedded = false
+        screenshotPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+    if (android.os.Build.VERSION.SDK_INT >= 37 && embedded) {
+        BrinkScreenshotGallery(onClose = { embedded = false }, fallback = standard, scan = scan)
+    }
+    return { if (android.os.Build.VERSION.SDK_INT >= 37) embedded = true else standard() }
 }
 
 /** Reuse the scan and review without advancing onboarding or changing personalization. */
