@@ -9,6 +9,7 @@ import androidx.media3.datasource.TransferListener
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -33,13 +34,23 @@ class BrinkRedirectMemoTest {
     private lateinit var saved: File
 
     /** Follows the chain on every open of [original], like DefaultHttpDataSource, and records what was opened. */
-    private class Network(private val chains: Map<String, String>, val failing: MutableSet<String> = mutableSetOf()) : DataSource {
-        val opened = mutableListOf<String>()
+    private class Network(
+        private val chains: Map<String, String>,
+        val failing: MutableSet<String> = mutableSetOf(),
+        private val redirects: Map<String, String> = emptyMap(),
+    ) : DataSource {
+        val requests = mutableListOf<DataSpec>()
+        val opened get() = requests.map { it.uri.toString() }
         private var current: Uri? = null
         override fun addTransferListener(transferListener: TransferListener) {}
         override fun open(dataSpec: DataSpec): Long {
             val requested = dataSpec.uri.toString()
-            opened += requested
+            requests += dataSpec
+            redirects[requested]?.let {
+                throw HttpDataSource.InvalidResponseCodeException(
+                    302, "Found", null, mapOf("Location" to listOf(it)), dataSpec, ByteArray(0),
+                )
+            }
             if (requested in failing) throw HttpDataSource.InvalidResponseCodeException(403, "Forbidden", null, emptyMap(), dataSpec, ByteArray(0))
             current = Uri.parse(chains[requested] ?: requested)
             return 1_000
@@ -89,6 +100,52 @@ class BrinkRedirectMemoTest {
         source.open(spec(original, position = 5_000)); source.close()
         assertEquals(listOf(original, final, original), network.opened)
         assertEquals("the fresh walk is remembered again", final, BrinkRedirectMemo.target(original))
+    }
+
+    @Test fun retriesChartableSoundCloudStreamsOverHttpsAndKeepsTheByteRange() {
+        val tracker = "https://chtbl.com/track/example/episode"
+        val soundCloud = "feeds.soundcloud.com/stream/123-sample.mp3?source=feed%2Ftest"
+        val secure = "https://$soundCloud"
+        val cdn = "https://cdn.example/signed.mp3"
+        val network = Network(mapOf(secure to cdn), redirects = mapOf(tracker to "http://$soundCloud"))
+        val source = BrinkRedirectMemoDataSource(network)
+        val range = spec(tracker, position = 1_048_576).buildUpon().setLength(8192).build()
+
+        assertEquals(1_000L, source.open(range))
+        source.close()
+
+        assertEquals(listOf(tracker, secure), network.opened)
+        assertEquals(range.position, network.requests.last().position)
+        assertEquals(range.length, network.requests.last().length)
+        assertEquals(range.key, network.requests.last().key)
+        assertEquals(cdn, BrinkRedirectMemo.target(tracker))
+
+        source.open(spec(tracker, position = 2_097_152))
+        source.close()
+        assertEquals(listOf(tracker, secure, cdn), network.opened)
+    }
+
+    @Test fun leavesCredentialedAndUnrecognizedRedirectsUnchanged() {
+        val tracker = "https://chtbl.com/track/example/episode"
+        val target = "http://feeds.soundcloud.com/stream/123-sample.mp3"
+        val unrelated = "https://tracker.example/track/episode"
+        val cases = listOf(
+            spec(tracker).withAdditionalHeaders(mapOf("Authorization" to "test")) to target,
+            spec(unrelated) to target,
+            spec(tracker) to "http://feeds.soundcloud.com.evil.example/stream/sample.mp3",
+            spec(tracker) to "http://test@feeds.soundcloud.com/stream/sample.mp3",
+            spec(tracker) to "http://feeds.soundcloud.com:81/stream/sample.mp3",
+        )
+        for ((request, location) in cases) {
+            val canonical = request.uri.toString()
+            val network = Network(emptyMap(), redirects = mapOf(canonical to location))
+            val source = BrinkRedirectMemoDataSource(network)
+            val failure = assertThrows(HttpDataSource.InvalidResponseCodeException::class.java) { source.open(request) }
+            source.close()
+            assertEquals(302, failure.responseCode)
+            assertEquals(listOf(canonical), network.opened)
+            assertNull(BrinkRedirectMemo.target(canonical))
+        }
     }
 
     @Test fun localFilesAndUnredirectedStreamsPassStraightThrough() {

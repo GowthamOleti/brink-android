@@ -199,10 +199,33 @@ internal class BrinkRedirectMemoDataSource(private val upstream: DataSource, pri
                 runCatching { upstream.close() }
             }
         }
-        val length = upstream.open(dataSpec)
+        val length = try {
+            upstream.open(dataSpec)
+        } catch (response: HttpDataSource.InvalidResponseCodeException) {
+            val target = secureSoundCloudRedirect(dataSpec, response) ?: throw response
+            upstream.close()
+            upstream.open(dataSpec.withUri(target))
+        }
         upstream.uri?.toString()?.let { BrinkRedirectMemo.remember(original, it) }
         log("chain", started, dataSpec)
         return length
+    }
+
+    /** Chartable still emits HTTP SoundCloud stream URLs for some public RSS enclosures. */
+    private fun secureSoundCloudRedirect(dataSpec: DataSpec, response: HttpDataSource.InvalidResponseCodeException): Uri? {
+        if (response.responseCode != 302 || dataSpec.httpMethod != DataSpec.HTTP_METHOD_GET ||
+            dataSpec.httpRequestHeaders.isNotEmpty()) return null
+        val origin = BrinkDownloadRedirects.secureUri(dataSpec.uri.toString()) ?: return null
+        if (!origin.host.equals("chtbl.com", true) || origin.path?.startsWith("/track/") != true) return null
+        val location = response.headerFields.entries.singleOrNull { it.key.equals("location", true) }
+            ?.value?.singleOrNull() ?: return null
+        val target = runCatching { URI(location) }.getOrNull() ?: return null
+        if (!target.scheme.equals("http", true) || !target.host.equals("feeds.soundcloud.com", true) ||
+            target.port != -1 || target.userInfo != null || target.rawFragment != null ||
+            target.rawPath?.startsWith("/stream/") != true) return null
+
+        // Keep the original byte range and cache key. The new request still uses normal TLS validation.
+        return ("https:" + target.rawSchemeSpecificPart).toUri()
     }
 
     private fun log(route: String, started: Long, dataSpec: DataSpec) {
