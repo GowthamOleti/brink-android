@@ -30,7 +30,7 @@ class BrinkSearchPolicyTest {
         val second = show("second", "A semantic recommendation")
         val first = show("first", "Z semantic recommendation")
         val result = BrinkSearchPolicy.results("cafe", "All", listOf(local, followed), setOf("mine"), listOf(first, second))
-        assertEquals(listOf("mine", "first", "second", "local"), result.shows.map { it.id })
+        assertEquals(listOf("mine", "local", "first", "second"), result.shows.map { it.id })
     }
     @Test fun exactNameLiftsAboveFollowedAndProviderMatchesWithoutReorderingOtherResults() {
         val followed = show("mine", "The Daily Show Companion")

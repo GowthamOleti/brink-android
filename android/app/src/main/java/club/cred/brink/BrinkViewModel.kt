@@ -74,9 +74,9 @@ data class BrinkState(
     /** When a refresh last reached at least one publisher; the Inbox warns once this is 6 hours old. */
     val releasesRefreshedAt: Long = 0, val loadingShows: Set<String> = emptySet(),
     val showLoadErrors: Map<String, Int> = emptyMap(),
-    val searching: Boolean = false, val searchResults: List<String> = emptyList(),
+    val searching: Boolean = false, val searchingShows: Boolean = false, val searchResults: List<String> = emptyList(),
     val searchShows: List<Show> = emptyList(), val searchQuery: String = "", @androidx.annotation.StringRes val searchError: Int? = null,
-    val searchEpisodes: List<BrinkRemoteEpisode> = emptyList(),
+    val searchStorefront: String? = null, val searchEpisodes: List<BrinkRemoteEpisode> = emptyList(),
     /** The query the directory results were found for when the typed one was misspelled or padded. */
     val searchCorrection: String? = null,
     val discovering: Boolean = false, val discoveries: List<String> = emptyList(),
@@ -186,7 +186,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
 
     private var searchJob: Job? = null
     private val searchGate = BrinkSearchRequestGate()
-    private var activeSearchKey: String? = null
+    private var activeSearchKey: BrinkDirectorySearchKey? = null
     private var discoveryJob: Job? = null
     private val discoveryGate = BrinkSearchRequestGate()
     private var transcriptJob: Job? = null
@@ -3153,102 +3153,110 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         discoveryGate.advance()
         discoveryJob?.cancel()
         discoveryJob = null
-        mutableState.update { it.copy(searching = false, discovering = false) }
+        mutableState.update { it.copy(searching = false, searchingShows = false, discovering = false) }
     }
     fun searchRemote(query: String, immediate: Boolean = false) {
-        if (mutableState.value.restoring || mutableState.value.loadFailed || BrinkConnectivity.online.value == false) return
-        val key = BrinkSearchPolicy.requestKey(query)
-        if (!immediate && key == activeSearchKey && (searchJob?.isActive == true || mutableState.value.searchQuery == key)) return
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed || BrinkConnectivity.online.value == false) return
+        val request = BrinkDirectorySearchKey(BrinkSearchPolicy.requestKey(query), state.librarySettings.storefront())
+        if (!immediate && request == activeSearchKey && (searchJob?.isActive == true || request == state.directorySearchKey)) return
         val ticket = searchGate.advance()
         searchJob?.cancel()
-        activeSearchKey = key
-        if (key.length < 2) {
-            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = emptyList(), searchResults = emptyList(), searchEpisodes = emptyList(), searchError = null, searchCorrection = null) }
+        activeSearchKey = request
+        if (request.query.length < 2) {
+            mutableState.update {
+                it.copy(searching = false, searchingShows = false, searchQuery = request.query, searchStorefront = request.storefront,
+                    searchShows = emptyList(), searchResults = emptyList(), searchEpisodes = emptyList(), searchError = null, searchCorrection = null)
+            }
             return
         }
         discoveryGate.advance()
         discoveryJob?.cancel()
         discoveryJob = null
         mutableState.update { it.copy(discovering = false) }
-        val region = mutableState.value.librarySettings.storefront()
-        searchAnswers.get("$region|$key")?.let { cached ->
-            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = cached.shows, searchResults = cached.shows.map(Show::id),
-                searchEpisodes = cached.episodes, searchError = null, searchCorrection = cached.correction) }
+        searchAnswers.get(request.cacheKey)?.let { cached ->
+            mutableState.update {
+                it.copy(searching = false, searchingShows = false, searchQuery = request.query, searchStorefront = request.storefront,
+                    searchShows = cached.shows.rows, searchResults = cached.shows.rows.map(Show::id),
+                    searchEpisodes = cached.episodes, searchError = null, searchCorrection = cached.shows.correction)
+            }
             return
         }
-        mutableState.update { it.copy(searching = true, searchQuery = key, searchError = null,
-            searchShows = if (it.searchQuery == key) it.searchShows else emptyList(),
-            searchResults = if (it.searchQuery == key) it.searchResults else emptyList(),
-            searchEpisodes = if (it.searchQuery == key) it.searchEpisodes else emptyList(),
-            searchCorrection = if (it.searchQuery == key) it.searchCorrection else null) }
+        mutableState.update {
+            val sameRequest = it.directorySearchKey == request
+            it.copy(searching = true, searchingShows = true, searchQuery = request.query, searchStorefront = request.storefront, searchError = null,
+                searchShows = if (sameRequest) it.searchShows else emptyList(),
+                searchResults = if (sameRequest) it.searchResults else emptyList(),
+                searchEpisodes = if (sameRequest) it.searchEpisodes else emptyList(),
+                searchCorrection = if (sameRequest) it.searchCorrection else null)
+        }
+        fun current() = request.canPublish(searchGate, ticket, mutableState.value)
+        fun publishShows(result: BrinkDirectoryShows, settled: Boolean) {
+            if (current()) mutableState.update {
+                it.copy(searchingShows = !settled, searchShows = result.rows,
+                    searchResults = result.rows.map(Show::id), searchCorrection = result.correction)
+            }
+        }
         searchJob = viewModelScope.launch {
             try {
                 if (!immediate) delay(250)
-                val answer = understoodSearch(query, region)
+                val answer = brinkDirectorySearch(query,
+                    loadShows = { understoodShows(query, request.storefront) { publishShows(it, settled = false) } },
+                    loadEpisodes = { repository.searchEpisodes(it, request.storefront) },
+                    onShows = { publishShows(it, settled = true) })
                 ensureActive()
-                searchAnswers.put("$region|$key", answer)
-                if (searchGate.accepts(ticket)) mutableState.update {
-                    it.copy(searchQuery = key, searchShows = answer.shows, searchResults = answer.shows.map(Show::id),
-                        searchEpisodes = answer.episodes, searchError = null, searchCorrection = answer.correction)
+                if (current()) {
+                    searchAnswers.put(request.cacheKey, answer)
+                    mutableState.update { it.copy(searchEpisodes = answer.episodes) }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) {
-                if (searchGate.acceptsFailure(ticket, failure)) mutableState.update {
-                    it.copy(searchError = R.string.brink_ui2_search_failed)
-                }
+            catch (_: Exception) {
+                if (current()) mutableState.update { it.copy(searchError = R.string.brink_ui2_search_failed) }
             } finally {
-                if (searchGate.accepts(ticket)) mutableState.update { it.copy(searching = false) }
+                if (current()) mutableState.update { it.copy(searching = false, searchingShows = false) }
             }
         }
     }
-    private class SearchAnswer(val shows: List<Show>, val episodes: List<BrinkRemoteEpisode>, val correction: String?)
-    /** Final answers after any spelling retry, so returning to a query never repeats the retries. */
-    private val searchAnswers = BrinkDirectoryCache<SearchAnswer>(capacity = 24)
 
-    /**
-     * The directory's answer for what the listener meant. The typed query goes first; only when it comes back
-     * thin does Brink retry, at most twice, with the cleaned or corrected query, then shows' leading words.
-     */
-    private suspend fun understoodSearch(query: String, region: String): SearchAnswer = kotlinx.coroutines.coroutineScope {
-        suspend fun episodesFor(term: String) = runCatching { repository.searchEpisodes(term, region) }
-            .getOrElse { if (it is CancellationException) throw it; emptyList() }
-        // Shows and episodes load together; an episode-search failure never hides show results.
-        val typedEpisodes = async { episodesFor(query) }
-        val typedShows = repository.search(query, mutableState.value.shows, region)
-        if (BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title))) {
-            return@coroutineScope SearchAnswer(typedShows, typedEpisodes.await(), null)
-        }
-        val current = mutableState.value
-        val vocabulary = withContext(Dispatchers.Default) {
-            BrinkSearchUnderstanding.vocabulary((current.shows.asSequence() + current.discoveryShows.asSequence() +
-                repository.cachedPodcastChart(region, null).orEmpty().asSequence().map(BrinkRankedShow::show) + typedShows.asSequence())
-                .flatMap { sequenceOf(it.title, it.publisher) })
-        }
-        var shows = typedShows
-        var correction: String? = null
-        // Both retries go out together: one after the other added a whole directory round trip before any show
-        // appeared. They are still taken best first, and the other is dropped once one answers better.
-        val lookups = BrinkSearchUnderstanding.alternatives(query, vocabulary).take(2).map { term ->
-            term to async {
-                runCatching { repository.search(term, current.shows, region) }
-                    .getOrElse { if (it is CancellationException) throw it; emptyList() }
+    /** Final answers after any spelling retry, so returning to a query never repeats the retries. */
+    private val searchAnswers = BrinkDirectoryCache<BrinkDirectoryAnswer>(capacity = 24)
+
+    /** The typed results can display while the directory checks for a better spelling match. */
+    private suspend fun understoodShows(query: String, region: String, onTyped: (BrinkDirectoryShows) -> Unit): BrinkDirectoryShows =
+        kotlinx.coroutines.coroutineScope {
+            val typedShows = repository.search(query, mutableState.value.shows, region)
+            val typed = BrinkDirectoryShows(typedShows)
+            if (BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title))) return@coroutineScope typed
+            if (typedShows.isNotEmpty()) onTyped(typed)
+            val current = mutableState.value
+            val vocabulary = withContext(Dispatchers.Default) {
+                BrinkSearchUnderstanding.vocabulary((current.shows.asSequence() + current.discoveryShows.asSequence() +
+                    repository.cachedPodcastChart(region, null).orEmpty().asSequence().map(BrinkRankedShow::show) + typedShows.asSequence())
+                    .flatMap { sequenceOf(it.title, it.publisher) })
             }
-        }
-        for ((term, lookup) in lookups) {
-            val found = lookup.await()
-            val better = found.isNotEmpty() && (typedShows.isEmpty() ||
-                BrinkSearchUnderstanding.satisfied(term, found.map(Show::title)) && !BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title), 1))
-            if (better) {
-                shows = (found + typedShows).distinctBy { it.feedUrl.trim().ifBlank { it.id } }.take(40)
-                correction = term
-                break
+            var shows = typedShows
+            var correction: String? = null
+            // Both retries go out together: one after the other added a whole directory round trip before any show
+            // appeared. They are still taken best first, and the other is dropped once one answers better.
+            val lookups = BrinkSearchUnderstanding.alternatives(query, vocabulary).take(2).map { term ->
+                term to async {
+                    runCatching { repository.search(term, current.shows, region) }
+                        .getOrElse { if (it is CancellationException) throw it; emptyList() }
+                }
             }
+            for ((term, lookup) in lookups) {
+                val found = lookup.await()
+                val better = found.isNotEmpty() && (typedShows.isEmpty() ||
+                    BrinkSearchUnderstanding.satisfied(term, found.map(Show::title)) && !BrinkSearchUnderstanding.satisfied(query, typedShows.map(Show::title), 1))
+                if (better) {
+                    shows = (found + typedShows).distinctBy { it.feedUrl.trim().ifBlank { it.id } }.take(40)
+                    correction = term
+                    break
+                }
+            }
+            lookups.forEach { it.second.cancel() }
+            BrinkDirectoryShows(shows, correction)
         }
-        lookups.forEach { it.second.cancel() }
-        var episodes = typedEpisodes.await()
-        if (episodes.isEmpty() && correction != null) episodes = episodesFor(correction)
-        SearchAnswer(shows, episodes, correction)
-    }
 
     internal fun cachedPodcastChart(region: String, genre: Int?) = repository.cachedPodcastChart(region, genre)
 
@@ -4515,7 +4523,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             mutableState.update { it.copy(shows = shows, catalogVersion = catalogVersion, loaded = true, loadFailed = false, current = null,
                                 transcript = emptyList(), transcriptEpisodeId = null, chapters = emptyList(), chaptersEpisodeId = null,
                                 transcriptLoading = false, chaptersLoading = false, refreshing = false, loadingShows = emptySet(), showLoadErrors = emptyMap(), playbackError = null,
-                                searchResults = emptyList(), searchShows = emptyList(), searchQuery = "", searchError = null, discoveries = emptyList(), discoveryShows = emptyList(), discoveryError = null, searching = false, discovering = false,
+                                searchResults = emptyList(), searchShows = emptyList(), searchQuery = "", searchStorefront = null,
+                                searchEpisodes = emptyList(), searchCorrection = null, searchError = null, discoveries = emptyList(), discoveryShows = emptyList(),
+                                discoveryError = null, searching = false, searchingShows = false, discovering = false,
                                 hasRecovery = hasRecovery) }
                             readPreferences(force = true); lastProgressRevision = -1; pendingProgressWrites.clear(); ++progressIntentGeneration; readProgress(force = true); lastArchiveRevision = -1; pollDownloads()
                             controller?.setPlaybackSpeed(preferences.getFloat("speed", 1f))

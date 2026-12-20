@@ -1,5 +1,9 @@
 package club.cred.brink
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import java.text.Normalizer
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicReference
@@ -164,44 +168,20 @@ internal object BrinkSearchPolicy {
 
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
         remote: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null, correction: String? = null,
-        checkActive: () -> Unit = {}): BrinkSearchResults {
+        includeShows: Boolean = true, checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
         val alias = correction?.let(::normalizedText)?.takeIf { it.isNotBlank() && it != normalized }
         if (normalized.isBlank()) return BrinkSearchResults()
         val genre = normalizedText(category)
         fun accepts(value: String) = category == "All" || value.contains(genre)
-        fun identity(show: Show) = show.feedUrl.trim().ifBlank { show.id }
-        val savedByFeed = catalog.associateBy(::identity)
         val includeEpisodes = normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
         val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
         val aliasTokens = alias?.let(::normalizedTokens).orEmpty()
         // Squashed or split names ("hardfork", "pod save") still find the show and its episodes.
         val compact = compactQuery(normalized)
-        val aliasCompact = alias?.let(::compactQuery)
-        val ranked = local.shows.asSequence().filter { accepts(it.category) }
-            .map { checkActive(); it to maxOf(showScore(it, normalized, tokens, compact),
-                alias?.let { fixed -> showScore(it, fixed, normalizedTokens(fixed), aliasCompact) * 9 / 10 } ?: 0) }.filter { it.second > 0 }
-            .sortedWith(compareByDescending<Pair<ShowEntry, Int>> { it.second }.thenBy { it.first.title }).map { it.first.show }.toList()
-        val personal = ranked.filter { it.id in followed }.take(2)
-        // Preserve the provider's relevance order instead of the durable catalog's insertion order.
-        val provider = remote.map { savedByFeed[identity(it)] ?: it }.filter { accepts(normalizedText(it.category)) }
-        val fused = (personal + provider + ranked).distinctBy(::identity)
-        val exactName = withoutArticle(normalized)
-        val exactAlias = alias?.let(::withoutArticle)
-        // Exact names first, then titles the listener plainly meant despite typos; everything else keeps its order.
-        val tiers = fused.groupBy { show ->
-            checkActive()
-            val title = withoutArticle(normalizedText(show.title))
-            when {
-                title == exactName -> 0
-                title == exactAlias -> 1
-                BrinkSearchUnderstanding.namesTitle(normalized, title) -> 1
-                exactAlias != null && BrinkSearchUnderstanding.namesTitle(exactAlias, title) -> 1
-                else -> 2
-            }
-        }
-        val shows = (0..2).flatMap { tiers[it].orEmpty() }
+        val shows = if (includeShows) rankShows(normalized, alias, category, catalog, followed, remote, local, checkActive)
+            else emptyList()
         val episodeEntries = when {
             !includeEpisodes -> emptySequence()
             episodeSource == null -> local.episodes.asSequence()
@@ -239,6 +219,70 @@ internal object BrinkSearchPolicy {
         return BrinkSearchResults(shows, episodes, episodeMatches = maxOf(matches, episodes.size))
     }
 
+    fun showResults(query: String, category: String, catalog: List<Show>, followed: Set<String>, remote: List<Show>,
+        correction: String?, checkActive: () -> Unit): List<Show> {
+        val normalized = normalizedText(query)
+        if (normalized.isBlank()) return emptyList()
+        val alias = correction?.let(::normalizedText)?.takeIf { it.isNotBlank() && it != normalized }
+        return rankShows(normalized, alias, category, catalog, followed, remote, index(catalog, false, checkActive), checkActive)
+    }
+
+    private fun rankShows(normalized: String, alias: String?, category: String, catalog: List<Show>, followed: Set<String>,
+        remote: List<Show>, local: Index, checkActive: () -> Unit): List<Show> {
+        val genre = normalizedText(category)
+        fun accepts(value: String) = category == "All" || value.contains(genre)
+        fun identity(show: Show) = show.feedUrl.trim().ifBlank { show.id }
+        val savedByFeed = catalog.associateBy(::identity)
+        val tokens = normalizedTokens(normalized)
+        val compact = compactQuery(normalized)
+        val aliasCompact = alias?.let(::compactQuery)
+        val aliasTokens = alias?.let(::normalizedTokens).orEmpty()
+        val ranked = local.shows.asSequence().filter { accepts(it.category) }
+            .map { checkActive(); it to maxOf(showScore(it, normalized, tokens, compact),
+                alias?.let { fixed -> showScore(it, fixed, aliasTokens, aliasCompact) * 9 / 10 } ?: 0) }.filter { it.second > 0 }
+            .sortedWith(compareByDescending<Pair<ShowEntry, Int>> { it.second }.thenBy { it.first.title }).map { it.first.show }.toList()
+        val personal = ranked.filter { it.id in followed }.take(2)
+        // Preserve provider order and saved identity. The provider may have a newer or localized title.
+        val provider = remote.map { savedByFeed[identity(it)] ?: it }.filter { accepts(normalizedText(it.category)) }
+        val providerTitles = remote.groupBy(::identity) { withoutArticle(normalizedText(it.title)) }
+        val fused = (personal + provider + ranked).distinctBy(::identity)
+        val exactName = withoutArticle(normalized)
+        val exactAlias = alias?.let(::withoutArticle)
+        val tiers = fused.groupBy { show ->
+            checkActive()
+            val titles = listOf(withoutArticle(normalizedText(show.title))) + providerTitles[identity(show)].orEmpty()
+            val prefixes = titles.flatMap(::titleParts)
+            when {
+                exactName in titles -> 0
+                prefixes.any { it.startsWith(exactName) } -> 1
+                exactAlias in prefixes || titles.any { BrinkSearchUnderstanding.namesTitle(normalized, it) ||
+                    exactAlias != null && BrinkSearchUnderstanding.namesTitle(exactAlias, it) } -> 2
+                else -> 3
+            }
+        }
+        return (0..3).flatMap { tiers[it].orEmpty() }
+    }
+
+    /** Some provider titles list their Latin and Arabic names side by side. Use only the words present. */
+    private fun titleParts(title: String): List<String> {
+        val first = title.codePoints().filter(Character::isLetter).findFirst().orElse(-1)
+        if (first < 0) return listOf(title)
+        val initial = Character.UnicodeScript.of(first)
+        if (initial != Character.UnicodeScript.LATIN && initial != Character.UnicodeScript.ARABIC) return listOf(title)
+        val alternate = if (initial == Character.UnicodeScript.LATIN) Character.UnicodeScript.ARABIC else Character.UnicodeScript.LATIN
+        val words = title.split(' ')
+        var boundary = -1
+        for ((index, word) in words.withIndex()) {
+            val letters = word.codePoints().filter(Character::isLetter).toArray()
+            if (letters.isEmpty()) continue
+            val script = if (boundary >= 0 || Character.UnicodeScript.of(letters.first()) == alternate) alternate else initial
+            if (letters.any { Character.UnicodeScript.of(it) != script }) return listOf(title)
+            if (script == alternate && boundary < 0) boundary = index
+        }
+        if (boundary <= 0) return listOf(title)
+        return listOf(title, words.take(boundary).joinToString(" "), words.drop(boundary).joinToString(" "))
+    }
+
     private class RankedEpisode(val episode: Episode, val score: Int, val index: Int)
     internal const val EPISODE_RESULT_LIMIT = 200
     internal const val DESCRIPTION_MATCH_MIN_LENGTH = 3
@@ -250,6 +294,40 @@ internal object BrinkSearchPolicy {
 internal data class BrinkSearchResults(val shows: List<Show> = emptyList(), val episodes: List<Episode> = emptyList(),
     /** Every local match, including those beyond the bounded [episodes] list. */
     val episodeMatches: Int = episodes.size)
+
+internal data class BrinkDirectorySearchKey(val query: String, val storefront: String) {
+    val cacheKey get() = "$storefront|$query"
+
+    fun canPublish(gate: BrinkSearchRequestGate, ticket: Long, state: BrinkState): Boolean =
+        gate.accepts(ticket) && state.directorySearchKey == this && state.librarySettings.storefront() == storefront &&
+            !state.restoring && !state.loadFailed
+}
+
+internal val BrinkState.directorySearchKey: BrinkDirectorySearchKey?
+    get() = searchStorefront?.let { BrinkDirectorySearchKey(searchQuery, it) }
+
+internal data class BrinkDirectoryShows(val rows: List<Show>, val correction: String? = null)
+internal data class BrinkDirectoryAnswer(val shows: BrinkDirectoryShows, val episodes: List<BrinkRemoteEpisode>)
+
+internal suspend fun brinkDirectorySearch(
+    query: String,
+    loadShows: suspend () -> BrinkDirectoryShows,
+    loadEpisodes: suspend (String) -> List<BrinkRemoteEpisode>,
+    onShows: (BrinkDirectoryShows) -> Unit,
+): BrinkDirectoryAnswer = coroutineScope {
+    suspend fun episodesFor(term: String): List<BrinkRemoteEpisode> = try {
+        loadEpisodes(term)
+    } catch (cancelled: CancellationException) { throw cancelled }
+    catch (_: Exception) { emptyList() }
+
+    val pendingEpisodes = async { episodesFor(query) }
+    val shows = loadShows()
+    ensureActive()
+    onShows(shows)
+    val typedEpisodes = pendingEpisodes.await()
+    val episodes = if (typedEpisodes.isEmpty() && shows.correction != null) episodesFor(shows.correction) else typedEpisodes
+    BrinkDirectoryAnswer(shows, episodes)
+}
 
 /** Same-query retries cannot accept an old A→B→A response. Main-thread callers own this gate. */
 internal class BrinkSearchRequestGate {
