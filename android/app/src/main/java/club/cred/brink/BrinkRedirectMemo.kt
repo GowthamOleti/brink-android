@@ -213,10 +213,15 @@ internal class BrinkRedirectMemoDataSource(private val upstream: DataSource, pri
 
     /** Chartable still emits HTTP SoundCloud stream URLs for some public RSS enclosures. */
     private fun secureSoundCloudRedirect(dataSpec: DataSpec, response: HttpDataSource.InvalidResponseCodeException): Uri? {
-        if (response.responseCode != 302 || dataSpec.httpMethod != DataSpec.HTTP_METHOD_GET ||
-            dataSpec.httpRequestHeaders.isNotEmpty()) return null
+        if (response.responseCode != 302 || dataSpec.httpMethod != DataSpec.HTTP_METHOD_GET) return null
         val origin = BrinkDownloadRedirects.secureUri(dataSpec.uri.toString()) ?: return null
         if (!origin.host.equals("chtbl.com", true) || origin.path?.startsWith("/track/") != true) return null
+
+        // Media3 sends this opt-in on progressive opens. Do not replay any other headers across hosts.
+        val headers = dataSpec.httpRequestHeaders
+        if (headers.isNotEmpty() && headers.entries.singleOrNull()?.let {
+                it.key.equals("Icy-MetaData", ignoreCase = true) && it.value == "1"
+            } != true) return null
         val location = response.headerFields.entries.singleOrNull { it.key.equals("location", true) }
             ?.value?.singleOrNull() ?: return null
         val target = runCatching { URI(location) }.getOrNull() ?: return null

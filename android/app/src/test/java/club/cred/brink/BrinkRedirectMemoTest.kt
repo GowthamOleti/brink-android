@@ -102,14 +102,16 @@ class BrinkRedirectMemoTest {
         assertEquals("the fresh walk is remembered again", final, BrinkRedirectMemo.target(original))
     }
 
-    @Test fun retriesChartableSoundCloudStreamsOverHttpsAndKeepsTheByteRange() {
+    @Test fun retriesChartableSoundCloudStreamsWithMedia3IcyOptInAndKeepsTheByteRange() {
         val tracker = "https://chtbl.com/track/example/episode"
         val soundCloud = "feeds.soundcloud.com/stream/123-sample.mp3?source=feed%2Ftest"
         val secure = "https://$soundCloud"
         val cdn = "https://cdn.example/signed.mp3"
         val network = Network(mapOf(secure to cdn), redirects = mapOf(tracker to "http://$soundCloud"))
         val source = BrinkRedirectMemoDataSource(network)
-        val range = spec(tracker, position = 1_048_576).buildUpon().setLength(8192).build()
+        val icy = mapOf("Icy-MetaData" to "1")
+        val range = spec(tracker, position = 1_048_576).buildUpon()
+            .setLength(8192).setHttpRequestHeaders(icy).build()
 
         assertEquals(1_000L, source.open(range))
         source.close()
@@ -118,9 +120,10 @@ class BrinkRedirectMemoTest {
         assertEquals(range.position, network.requests.last().position)
         assertEquals(range.length, network.requests.last().length)
         assertEquals(range.key, network.requests.last().key)
+        assertEquals(icy, network.requests.last().httpRequestHeaders)
         assertEquals(cdn, BrinkRedirectMemo.target(tracker))
 
-        source.open(spec(tracker, position = 2_097_152))
+        source.open(spec(tracker, position = 2_097_152).withAdditionalHeaders(icy))
         source.close()
         assertEquals(listOf(tracker, secure, cdn), network.opened)
     }
@@ -130,7 +133,10 @@ class BrinkRedirectMemoTest {
         val target = "http://feeds.soundcloud.com/stream/123-sample.mp3"
         val unrelated = "https://tracker.example/track/episode"
         val cases = listOf(
-            spec(tracker).withAdditionalHeaders(mapOf("Authorization" to "test")) to target,
+            spec(tracker).withAdditionalHeaders(mapOf("Icy-MetaData" to "1", "Authorization" to "test")) to target,
+            spec(tracker).withAdditionalHeaders(mapOf("Icy-MetaData" to "1", "Cookie" to "test")) to target,
+            spec(tracker).withAdditionalHeaders(mapOf("Icy-MetaData" to "1", "If-Range" to "\"old-validator\"")) to target,
+            spec(tracker).withAdditionalHeaders(mapOf("Icy-MetaData" to "0")) to target,
             spec(unrelated) to target,
             spec(tracker) to "http://feeds.soundcloud.com.evil.example/stream/sample.mp3",
             spec(tracker) to "http://test@feeds.soundcloud.com/stream/sample.mp3",
@@ -146,6 +152,19 @@ class BrinkRedirectMemoTest {
             assertEquals(listOf(canonical), network.opened)
             assertNull(BrinkRedirectMemo.target(canonical))
         }
+    }
+
+    @Test fun preservesIcyOptInForAnUnrelatedStream() {
+        val live = "https://radio.example/live"
+        val icy = mapOf("Icy-MetaData" to "1")
+        val network = Network(emptyMap())
+        val source = BrinkRedirectMemoDataSource(network)
+
+        source.open(spec(live).withAdditionalHeaders(icy))
+        source.close()
+
+        assertEquals(listOf(live), network.opened)
+        assertEquals(icy, network.requests.single().httpRequestHeaders)
     }
 
     @Test fun localFilesAndUnredirectedStreamsPassStraightThrough() {
