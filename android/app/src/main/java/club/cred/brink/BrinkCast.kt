@@ -147,7 +147,11 @@ internal class BrinkCastItemConverter(private val delegate: MediaItemConverter =
 
 /** Use the same action row as Devices, retaining the native chooser and connected controls. */
 @Composable
-internal fun BrinkCastAction() {
+internal fun BrinkCastAction(
+    content: @Composable (label: String, open: () -> Unit) -> Unit = { label, open ->
+        BrinkSettingsAction(label, "", Icons.Default.Cast, onClick = open)
+    },
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val dark = LocalBrinkDarkTheme.current
     val themed = remember(context, dark) {
@@ -156,7 +160,7 @@ internal fun BrinkCastAction() {
     }
     var picker by remember { mutableStateOf<android.app.Dialog?>(null) }
     DisposableEffect(themed) { onDispose { picker?.dismiss() } }
-    BrinkSettingsAction(androidx.compose.ui.res.stringResource(R.string.brink_ui_cast_60745a), "", Icons.Default.Cast) {
+    content(androidx.compose.ui.res.stringResource(R.string.brink_ui_cast_60745a)) {
         if (picker?.isShowing != true) {
             val router = androidx.mediarouter.media.MediaRouter.getInstance(context)
             val dialog = if (!router.selectedRoute.isDefaultOrBluetooth) {

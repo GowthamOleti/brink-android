@@ -124,27 +124,39 @@ class BrinkPlayerButtonLayoutTest {
     }
 
     @Test fun artworkReservesTitleSpaceOnlyWhenTheTitleIsBesideIt() {
-        assertEquals(248f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
-        assertEquals(328f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = false))
-        assertEquals(220f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
+        assertEquals(240f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
+        assertEquals(344f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = false))
+        assertEquals(180f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
         assertEquals(72f, brinkStackedArtworkHeight(320f, 180f, 2f, titleInArtwork = true))
     }
 
-    @Test fun enlargedPlayFitsAlongsideAccessibleSkipTargets() {
+    @Test fun restoredToolbarAndPillsKeepTheirOriginalOrderAndAvailability() {
+        assertEquals(listOf("Close", "Notes", "Queue", "Output", "More"),
+            BrinkPlayerButtonLayout.top(castAvailable = true).map { it.name })
+        assertEquals(listOf("Close", "Notes", "Queue", "More"),
+            BrinkPlayerButtonLayout.top(castAvailable = false).map { it.name })
+        assertEquals(listOf("Like", "Speed", "Bookmark", "Sleep", "Share", "Transcript"),
+            BrinkPlayerButtonLayout.availableShortcuts(transcript = true, share = true).map { it.name })
+        assertEquals(listOf("Like", "Speed", "Bookmark", "Sleep"),
+            BrinkPlayerButtonLayout.availableShortcuts(transcript = false, share = false).map { it.name })
+    }
+
+    @Test fun connectedTransportHasHistoricalGeometryAndAccessibleNarrowTargets() {
         for (compact in listOf(true, false)) {
             val sizing = brinkTransportSizing(compact)
-            val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
-            for (width in 164..600) {
-                val play = sizing.playDiameter(width.dp, gap)
-                val skip = sizing.skipDiameter(width.dp, gap)
-                assertTrue(play >= 48.dp)
-                assertTrue(skip >= 48.dp)
-                assertTrue(play + skip * 2 + gap * 2 <= width.dp)
+            val gap = BrinkSpacing.space25
+            assertEquals(if (compact) 252 else 336, sizing.widthDp)
+            assertEquals(if (compact) 62 else 82, sizing.heightDp)
+            assertEquals(if (compact) 36 else 42, sizing.skipGlyphDp)
+            for (width in 148..600) {
+                val segments = sizing.segments(width.dp, gap)
+                assertTrue(segments.play >= 48.dp)
+                assertTrue(segments.skip >= 48.dp)
+                assertTrue(segments.play + segments.skip * 2 + gap * 2 <= (width + .01f).dp)
+                assertTrue(segments.skip - segments.compression >= 48.dp)
             }
-            val play = sizing.playDiameter(360.dp, gap)
-            assertEquals(if (compact) 76.dp else 120.dp, play)
-            assertEquals(if (compact) 44 else 60, sizing.skipGlyphDp)
-            assertTrue(play > sizing.skipDiameter(360.dp, gap))
+            val roomy = sizing.segments(360.dp, gap)
+            assertEquals(1.42f, roomy.play.value / roomy.skip.value, .01f)
         }
     }
 
@@ -156,9 +168,8 @@ class BrinkPlayerButtonLayoutTest {
     @Test fun portraitAudioReservesArtworkClearanceForControls() {
         val spacing = brinkPlayerVerticalSpacing(compact = false, video = false)
         assertEquals(8, spacing.artworkTrimDp)
-        assertEquals(2, spacing.titleGapDp)
+        assertEquals(8, spacing.titleGapDp)
         assertEquals(8, brinkPlayerVerticalSpacing(false, true).titleGapDp)
-        assertEquals(8, brinkPlayerVerticalSpacing(false, false, stacked = false).titleGapDp)
         assertEquals(0, brinkPlayerVerticalSpacing(compact = false, video = true).artworkTrimDp)
     }
 
