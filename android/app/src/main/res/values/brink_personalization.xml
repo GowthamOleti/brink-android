@@ -2,12 +2,6 @@
     <string name="brink_possible_rerun">Possible rerun</string>
     <string name="brink_rerun_explanation">This looks like an episode you already finished from this show.</string>
     <string name="brink_not_rerun">Not a rerun</string>
-    <string name="brink_made_for_you">Made for you</string>
-    <string name="brink_picks_why">Based on shows you follow and played recently</string>
-    <string name="brink_hide_pick">Not interested</string>
-    <string name="brink_more_picks">New picks</string>
-    <string name="brink_restore_picks">Show hidden picks again</string>
-    <string name="brink_no_picks">No new picks yet. Try another mix.</string>
     <string name="brink_main_queue">Main</string>
     <string name="brink_queues_retry">Couldn’t load queues. Retry</string>
     <string name="brink_switch_queue">Queue · %1$s</string>
@@ -16,12 +10,12 @@
     <string name="brink_queue_waiting_count">%1$d waiting</string>
     <string name="brink_queue_switch_failed">Couldn’t update your queues. Open the list and try again.</string>
     <string name="brink_queue_rename">Rename %1$s</string>
-    <string name="brink_queue_delete">Delete %1$s?</string>
-    <string name="brink_queue_delete_action">Delete</string>
+    <string name="brink_queue_delete" translatable="false">@string/brink_label_delete</string>
+    <string name="brink_queue_delete_action" translatable="false">@string/brink_ui_delete_e2d0a5</string>
     <string name="brink_queue_delete_help">This removes the queue and keeps your episodes and downloads.</string>
     <string name="brink_queue_new">New queue</string>
     <string name="brink_queue_name">Queue name</string>
     <string name="brink_queue_duplicate">Choose a different name</string>
-    <string name="brink_queue_save">Save</string>
+    <string name="brink_queue_save" translatable="false">@string/brink_ui_save_1509f5</string>
     <string name="brink_queue_create">Create and switch</string>
 </resources>

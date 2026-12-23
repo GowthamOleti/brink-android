@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS cs. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Pošli</string>
+    <string name="brink_ask_stop">Zastav</string>
+    <string name="brink_audio_output">Výstup zvuku</string>
+    <string name="brink_mix_offline">Jen stažené</string>
+    <string name="brink_moment_discard_title">Zahodit tuto záložku?</string>
+    <string name="brink_moment_earlier">O deset sekund dřív</string>
+    <string name="brink_moment_folder">Složka</string>
+    <string name="brink_moment_later">O deset sekund později</string>
+    <string name="brink_radio_stop">Zastav</string>
+</resources>

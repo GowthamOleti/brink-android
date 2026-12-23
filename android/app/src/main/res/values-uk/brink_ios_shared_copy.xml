@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS uk. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Надіслати</string>
+    <string name="brink_ask_stop">Зупинити</string>
+    <string name="brink_mix_offline">Лише завантажені</string>
+    <string name="brink_moment_discard_title">Відхилити цю закладку?</string>
+    <string name="brink_moment_earlier">На десять секунд раніше</string>
+    <string name="brink_moment_later">На десять секунд пізніше</string>
+    <string name="brink_radio_stop">Зупинити</string>
+</resources>

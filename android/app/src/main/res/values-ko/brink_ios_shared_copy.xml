@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS ko. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">보내기</string>
+    <string name="brink_ask_stop">정지</string>
+    <string name="brink_audio_output">오디오 출력</string>
+    <string name="brink_mix_offline">다운로드한 항목만</string>
+    <string name="brink_moment_discard_title">이 북마크를 폐기할까요?</string>
+    <string name="brink_moment_earlier">10초 앞당기기</string>
+    <string name="brink_moment_folder">폴더</string>
+    <string name="brink_moment_later">10초 늦추기</string>
+    <string name="brink_radio_stop">정지</string>
+</resources>

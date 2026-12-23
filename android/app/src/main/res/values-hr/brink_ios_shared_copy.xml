@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS hr. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Pošalji</string>
+    <string name="brink_ask_stop">Zaustavi</string>
+    <string name="brink_audio_output">Izlaz zvuka</string>
+    <string name="brink_mix_offline">Samo preuzeto</string>
+    <string name="brink_moment_discard_title">Odbaciti ovu oznaku?</string>
+    <string name="brink_moment_earlier">Deset sekundi ranije</string>
+    <string name="brink_moment_folder">Mapa</string>
+    <string name="brink_moment_later">Deset sekundi kasnije</string>
+    <string name="brink_radio_stop">Zaustavi</string>
+</resources>

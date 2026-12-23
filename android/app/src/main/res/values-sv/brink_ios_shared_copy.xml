@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS sv. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Skicka</string>
+    <string name="brink_ask_stop">Stoppa</string>
+    <string name="brink_mix_offline">Endast hämtade</string>
+    <string name="brink_moment_discard_title">Släng det här bokmärket?</string>
+    <string name="brink_moment_earlier">Tio sekunder tidigare</string>
+    <string name="brink_moment_later">Tio sekunder senare</string>
+    <string name="brink_radio_stop">Stoppa</string>
+</resources>

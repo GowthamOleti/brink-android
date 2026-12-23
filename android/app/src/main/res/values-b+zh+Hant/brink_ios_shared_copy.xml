@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS zh-Hant. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">傳送</string>
+    <string name="brink_ask_stop">停止</string>
+    <string name="brink_audio_output">音訊輸出</string>
+    <string name="brink_mix_offline">僅已下載</string>
+    <string name="brink_moment_discard_title">要捨棄這個書籤嗎？</string>
+    <string name="brink_moment_earlier">提前 10 秒</string>
+    <string name="brink_moment_folder">資料夾</string>
+    <string name="brink_moment_later">延後 10 秒</string>
+    <string name="brink_radio_stop">停止</string>
+</resources>

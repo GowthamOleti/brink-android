@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS ca. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Envia</string>
+    <string name="brink_ask_stop">Atura</string>
+    <string name="brink_audio_output">Sortida d\'àudio</string>
+    <string name="brink_mix_offline">Només els baixats</string>
+    <string name="brink_moment_discard_title">Vols descartar aquest marcador?</string>
+    <string name="brink_moment_earlier">Deu segons abans</string>
+    <string name="brink_moment_folder">Carpeta</string>
+    <string name="brink_moment_later">Deu segons després</string>
+    <string name="brink_radio_stop">Atura</string>
+</resources>

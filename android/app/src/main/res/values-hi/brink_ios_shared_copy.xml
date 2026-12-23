@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS hi. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">भेजें</string>
+    <string name="brink_ask_stop">बंद करें</string>
+    <string name="brink_audio_output">ऑडियो आउटपुट</string>
+    <string name="brink_mix_offline">सिर्फ़ डाउनलोड किए</string>
+    <string name="brink_moment_discard_title">यह बुकमार्क छोड़ दें?</string>
+    <string name="brink_moment_earlier">दस सेकंड पहले</string>
+    <string name="brink_moment_folder">फ़ोल्डर</string>
+    <string name="brink_moment_later">दस सेकंड बाद</string>
+    <string name="brink_radio_stop">बंद करें</string>
+</resources>

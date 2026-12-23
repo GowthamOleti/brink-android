@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS ja. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">送信</string>
+    <string name="brink_ask_stop">停止</string>
+    <string name="brink_audio_output">音声出力</string>
+    <string name="brink_mix_offline">ダウンロード済みのみ</string>
+    <string name="brink_moment_discard_title">このブックマークを破棄しますか？</string>
+    <string name="brink_moment_earlier">10秒前へ</string>
+    <string name="brink_moment_folder">フォルダ</string>
+    <string name="brink_moment_later">10秒後へ</string>
+    <string name="brink_radio_stop">停止</string>
+</resources>

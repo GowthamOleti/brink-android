@@ -2,8 +2,6 @@
     <string name="brink_never_skip">Rarely skipped</string>
     <string name="brink_never_skip_help">You listen to at least 8 in 10 releases from these shows or series. The newest week doesn’t count.</string>
     <string name="brink_recall_prompt">How well did you remember this moment?</string>
-    <string name="brink_recall_good">Remembered · %1$s</string>
-    <string name="brink_recall_again">Try again · %1$s</string>
     <string name="brink_recall_due">Next review on %1$s</string>
     <string name="brink_books">Books mentioned</string>
     <string name="brink_books_help">Tap a title to search Open Library or a time to hear the mention. Brink estimates titles from English notes and transcripts.</string>
@@ -28,11 +26,11 @@
     <string name="brink_room_trust">Use a trusted relay. It receives the episode and playback details.</string>
     <string name="brink_room_notice">Share public episodes only. Anyone with the link can see the title, audio URL and playback position. Keep this sheet open to host.</string>
     <string name="brink_room_relay">HTTPS relay address</string>
-    <string name="brink_room_permission">Allow local network access</string>
+    <string name="brink_room_permission" translatable="false">@string/brink_local_network_allow</string>
     <string name="brink_room_start">Start on Wi-Fi</string>
     <string name="brink_room_remote">Start on relay</string>
     <string name="brink_room_invite">Share invitation</string>
-    <string name="brink_room_pause">Pause</string>
+    <string name="brink_room_pause" translatable="false">@string/brink_ui_pause_858e4b</string>
     <string name="brink_room_end">End session</string>
     <string name="brink_room_error">Couldn’t connect. Check Wi-Fi or the HTTPS relay address and try again.</string>
     <string name="brink_room_private">Choose a public podcast with a direct HTTPS audio link.</string>
@@ -42,18 +40,18 @@
     <string name="brink_room_no_wifi">Connect to Wi-Fi with a private IPv4 address, then retry.</string>
     <string name="brink_room_bind">Couldn’t open a listening room on this Wi-Fi network. Check local network access and retry.</string>
     <string name="brink_room_changed">The episode changed. Start a new session.</string>
-    <string name="brink_alarm_latest">Latest episode</string>
+    <string name="brink_alarm_latest" translatable="false">@string/brink_p15_dl_latest_episode</string>
     <string name="brink_alarm_latest_help">Use the newest episode in your library when the alarm goes off.</string>
     <string name="brink_alarm_active">Alarm set</string>
     <string name="brink_alarm_blocked">Alarm access required</string>
     <string name="brink_alarm_episode">Episode to play</string>
     <string name="brink_alarm_empty">No episodes available. Refresh this show first.</string>
-    <string name="brink_alarm_prev">Previous</string>
-    <string name="brink_alarm_next">Next</string>
+    <string name="brink_alarm_prev" translatable="false">@string/brink_ui2_previous</string>
+    <string name="brink_alarm_next" translatable="false">@string/brink_p15_ex_walk_next</string>
     <string name="brink_alarm_conflict">Alarm already set</string>
     <string name="brink_alarm_conflict_detail">You already have an alarm for %1$s at %2$s. If both alarms go off together, one may interrupt the other.</string>
     <string name="brink_alarm_other_time">Choose another time</string>
     <string name="brink_alarm_anyway">Set anyway</string>
-    <string name="brink_grade_again">Try again</string>
+    <string name="brink_grade_again" translatable="false">@string/brink_onboarding_retry</string>
     <string name="brink_grade_good">Remembered</string>
 </resources>

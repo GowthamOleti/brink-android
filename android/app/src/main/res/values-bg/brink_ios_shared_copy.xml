@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS bg. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Изпрати</string>
+    <string name="brink_ask_stop">Спри</string>
+    <string name="brink_audio_output">Аудиоизход</string>
+    <string name="brink_mix_offline">Само изтеглени</string>
+    <string name="brink_moment_discard_title">Да се отхвърли ли тази отметка?</string>
+    <string name="brink_moment_earlier">Десет секунди по-рано</string>
+    <string name="brink_moment_folder">Папка</string>
+    <string name="brink_moment_later">Десет секунди по-късно</string>
+    <string name="brink_radio_stop">Спри</string>
+</resources>

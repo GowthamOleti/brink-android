@@ -7,7 +7,7 @@
     <string name="brink_livealerts_help">When a feed refresh finds a live broadcast, notify me for shows with new episode alerts enabled.</string>
     <string name="brink_commute">Commute mix</string>
     <string name="brink_commute_time">How much time do you have?</string>
-    <string name="brink_commute_minutes">%1$d min</string>
+    <string name="brink_commute_minutes" translatable="false">@string/brink_bedtime_preset</string>
     <string name="brink_mix_any">Anything</string>
     <string name="brink_mix_learn">Learn</string>
     <string name="brink_mix_laugh">Laugh</string>
@@ -32,7 +32,6 @@
     <string name="brink_live_now">%1$s is live</string>
     <string name="brink_live_heading">Live podcasts</string>
     <string name="brink_live_ended">No live podcasts available right now.</string>
-    <string name="brink_radio_entry">Browse stations and live podcasts</string>
     <string name="brink_radio_top">Popular stations</string>
     <string name="brink_radio_results">Stations matching “%1$s”</string>
 </resources>

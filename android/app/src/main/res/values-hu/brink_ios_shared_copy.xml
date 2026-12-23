@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS hu. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Küldés</string>
+    <string name="brink_ask_stop">Leállítás</string>
+    <string name="brink_audio_output">Hangkimenet</string>
+    <string name="brink_mix_offline">Csak letöltöttek</string>
+    <string name="brink_moment_discard_title">Elveted ezt a könyvjelzőt?</string>
+    <string name="brink_moment_earlier">Tíz másodperccel korábban</string>
+    <string name="brink_moment_folder">Mappa</string>
+    <string name="brink_moment_later">Tíz másodperccel később</string>
+    <string name="brink_radio_stop">Leállítás</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS tr. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Gönder</string>
+    <string name="brink_ask_stop">Durdur</string>
+    <string name="brink_audio_output">Ses çıkışı</string>
+    <string name="brink_mix_offline">Yalnızca indirilenler</string>
+    <string name="brink_moment_discard_title">Bu yer iminden vazgeçilsin mi?</string>
+    <string name="brink_moment_earlier">On saniye önce</string>
+    <string name="brink_moment_folder">Klasör</string>
+    <string name="brink_moment_later">On saniye sonra</string>
+    <string name="brink_radio_stop">Durdur</string>
+</resources>

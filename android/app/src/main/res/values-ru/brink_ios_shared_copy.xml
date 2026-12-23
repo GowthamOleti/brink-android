@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS ru. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Отправить</string>
+    <string name="brink_ask_stop">Остановить</string>
+    <string name="brink_audio_output">Вывод звука</string>
+    <string name="brink_mix_offline">Только загруженные</string>
+    <string name="brink_moment_discard_title">Не сохранять эту закладку?</string>
+    <string name="brink_moment_earlier">На десять секунд раньше</string>
+    <string name="brink_moment_folder">Папка</string>
+    <string name="brink_moment_later">На десять секунд позже</string>
+    <string name="brink_radio_stop">Остановить</string>
+</resources>

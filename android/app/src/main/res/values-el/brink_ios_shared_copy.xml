@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS el. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Αποστολή</string>
+    <string name="brink_ask_stop">Διακοπή</string>
+    <string name="brink_audio_output">Έξοδος ήχου</string>
+    <string name="brink_mix_offline">Μόνο ληφθέντα</string>
+    <string name="brink_moment_discard_title">Απόρριψη αυτού του σελιδοδείκτη;</string>
+    <string name="brink_moment_earlier">Δέκα δευτερόλεπτα νωρίτερα</string>
+    <string name="brink_moment_folder">Φάκελος</string>
+    <string name="brink_moment_later">Δέκα δευτερόλεπτα αργότερα</string>
+    <string name="brink_radio_stop">Διακοπή</string>
+</resources>

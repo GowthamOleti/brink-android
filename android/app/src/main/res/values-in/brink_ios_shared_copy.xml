@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS id. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Kirim</string>
+    <string name="brink_ask_stop">Berhenti</string>
+    <string name="brink_audio_output">Keluaran audio</string>
+    <string name="brink_mix_offline">Hanya yang diunduh</string>
+    <string name="brink_moment_discard_title">Buang markah ini?</string>
+    <string name="brink_moment_earlier">Sepuluh detik lebih awal</string>
+    <string name="brink_moment_later">Sepuluh detik lebih lambat</string>
+    <string name="brink_radio_stop">Berhenti</string>
+</resources>

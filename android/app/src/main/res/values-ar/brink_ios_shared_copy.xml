@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS ar. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">إرسال</string>
+    <string name="brink_ask_stop">إيقاف</string>
+    <string name="brink_audio_output">مخرج الصوت</string>
+    <string name="brink_mix_offline">المُنزَّلة فقط</string>
+    <string name="brink_moment_discard_title">تجاهل هذه العلامة؟</string>
+    <string name="brink_moment_earlier">قبل عشر ثوانٍ</string>
+    <string name="brink_moment_folder">مجلد</string>
+    <string name="brink_moment_later">بعد عشر ثوانٍ</string>
+    <string name="brink_radio_stop">إيقاف</string>
+</resources>

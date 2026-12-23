@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS pl. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Wyślij</string>
+    <string name="brink_ask_stop">Zatrzymaj</string>
+    <string name="brink_mix_offline">Tylko pobrane</string>
+    <string name="brink_moment_discard_title">Odrzucić tę zakładkę?</string>
+    <string name="brink_moment_earlier">Dziesięć sekund wcześniej</string>
+    <string name="brink_moment_later">Dziesięć sekund później</string>
+    <string name="brink_radio_stop">Zatrzymaj</string>
+</resources>

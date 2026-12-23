@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Exact English matches from Brink iOS pt-PT. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_ask_send">Enviar</string>
+    <string name="brink_mix_offline">Apenas descarregados</string>
+    <string name="brink_moment_discard_title">Descartar este marcador?</string>
+    <string name="brink_moment_earlier">Dez segundos antes</string>
+    <string name="brink_moment_later">Dez segundos depois</string>
+</resources>
