@@ -40,6 +40,7 @@ class BrinkPlusAccessTest {
             assertFalse(billing.state.value.canPurchase)
             assertTrue(billing.state.value.prices.isEmpty())
             assertFalse(store.unlocked.value)
+            assertFalse(BrinkBookmarksStore(context).add(Bookmark("production-guest", 1_000)))
         }
     }
 

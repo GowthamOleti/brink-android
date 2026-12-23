@@ -31,7 +31,7 @@ class BrinkBookmarksStoreTest {
     @Test fun membershipOnlyGatesAuthorshipAndKeepsExistingBookmarksAfterExpiry() {
         context.getSharedPreferences("brink-plus", Context.MODE_PRIVATE).edit().clear().commit()
         val access = BrinkPlusAccessStore(locks = true).apply { install(context) }
-        val store = BrinkBookmarksStore(context) { access.unlocked.value }
+        val store = BrinkBookmarksStore(context) { true } { access.unlocked.value }
         val first = Bookmark("episode", 10_000, "Saved")
         val second = Bookmark("episode", 20_000, "Later")
         assertFalse(store.add(first))
@@ -55,9 +55,9 @@ class BrinkBookmarksStoreTest {
         assertEquals("Restored access", store.snapshot().single().note)
     }
 
-    @Test fun noBillingBuildCanAuthorBookmarksWithoutAStorePurchase() {
+    @Test fun ungatedBetaCanAuthorBookmarksWithoutAStorePurchase() {
         val access = BrinkPlusAccessStore(locks = false).apply { install(context) }
-        val store = BrinkBookmarksStore(context) { access.unlocked.value }
+        val store = BrinkBookmarksStore(context) { true } { access.unlocked.value }
         val bookmark = Bookmark("episode", 1000)
         access.reportPlay(active = false, checked = true)
         assertTrue(store.add(bookmark))
@@ -66,7 +66,7 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun duplicateWindowIsPerEpisodeStrictAndDoesNotAdvanceRevision() {
-        val store = BrinkBookmarksStore(context)
+        val store = BrinkBookmarksStore(context) { true }
         assertEquals(0L, store.revision())
         assertTrue(store.add(Bookmark("episode", 10_000, "First")))
         assertFalse(store.add(Bookmark("episode", 10_999, "Duplicate")))
@@ -78,8 +78,8 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun uiEditMergesAgainstAHeadphoneAddThatArrivedAfterItsSnapshot() {
-        val ui = BrinkBookmarksStore(context)
-        val headphones = BrinkBookmarksStore(context)
+        val ui = BrinkBookmarksStore(context) { true }
+        val headphones = BrinkBookmarksStore(context) { true }
         val original = Bookmark("episode", 20_000, "Original note")
         val remote = Bookmark("another-episode", 40_000, "Headphone moment")
         ui.add(original)
@@ -96,7 +96,7 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun staleOrMissingTargetsNeverOverwriteANewerNoteOrAdvanceRevision() {
-        val store = BrinkBookmarksStore(context)
+        val store = BrinkBookmarksStore(context) { true }
         val original = Bookmark("episode", 1234, "Old")
         store.add(original)
         store.edit(original, "Latest")
@@ -112,7 +112,7 @@ class BrinkBookmarksStoreTest {
     @Test fun removalIsIdempotentAndPreservesOtherPositionsAndUnrelatedPreferences() {
         val prefs = BrinkStorage.preferences(context, "brink-native")
         prefs.edit().putString("queue", "[\"queued\"]").putFloat("speed", 1.7f).commit()
-        val store = BrinkBookmarksStore(context)
+        val store = BrinkBookmarksStore(context) { true }
         val first = Bookmark("episode", 0, "Start")
         val second = Bookmark("episode", 5_000, "Later")
         store.add(first); store.add(second)
@@ -126,7 +126,7 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun rejectedMutationsLeaveTheDurableBankAndRevisionUnchanged() {
-        val store = BrinkBookmarksStore(context)
+        val store = BrinkBookmarksStore(context) { true }
         val valid = Bookmark("episode", 2000, "Valid")
         store.add(valid)
         val revision = store.revision()
@@ -139,8 +139,8 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun separateWritersDoNotLoseConcurrentHeadphoneAndUiBookmarks() {
-        val ui = BrinkBookmarksStore(context)
-        val headphones = BrinkBookmarksStore(context)
+        val ui = BrinkBookmarksStore(context) { true }
+        val headphones = BrinkBookmarksStore(context) { true }
         val executor = Executors.newFixedThreadPool(2)
         try {
             val writes = (0 until 20).map { index -> CompletableFuture.supplyAsync({
@@ -155,7 +155,7 @@ class BrinkBookmarksStoreTest {
     }
 
     @Test fun movingBetweenFoldersPreservesNotesAndEmptyFoldersAndDoesNotRewriteTheBank() {
-        val bank = BrinkBookmarksStore(context)
+        val bank = BrinkBookmarksStore(context) { true }
         val folders = BrinkBookmarkFolderStore(context)
         val bookmark = Bookmark("episode/one", 4000L, note = "Original", excerpt = "Excerpt")
         bank.add(bookmark)
@@ -177,11 +177,11 @@ class BrinkBookmarksStoreTest {
         assertNull(folders.folderFor(saved.episodeId, saved.positionMs))
         BrinkStorage.closeForTests()
         assertEquals(listOf(first), BrinkBookmarkFolderStore(context).folders())
-        assertEquals(listOf(saved), BrinkBookmarksStore(context).snapshot())
+        assertEquals(listOf(saved), BrinkBookmarksStore(context) { true }.snapshot())
     }
 
     @Test fun deletingABookmarkClearsItsMembershipWithoutMovingOtherMoments() {
-        val bank = BrinkBookmarksStore(context)
+        val bank = BrinkBookmarksStore(context) { true }
         val folders = BrinkBookmarkFolderStore(context)
         val folder = folders.create("Ideas")
         val first = Bookmark("episode", 0)
@@ -199,9 +199,9 @@ class BrinkBookmarksStoreTest {
 
     @Test fun bookmarksAndRevisionSurviveReopeningTheDatabase() {
         val value = Bookmark("episode", 42_123, "A saved passage")
-        BrinkBookmarksStore(context).add(value)
+        BrinkBookmarksStore(context) { true }.add(value)
         BrinkStorage.closeForTests()
-        val reopened = BrinkBookmarksStore(context)
+        val reopened = BrinkBookmarksStore(context) { true }
         assertEquals(listOf(value), reopened.snapshot().unstamped())
         assertEquals(1L, reopened.revision())
     }
