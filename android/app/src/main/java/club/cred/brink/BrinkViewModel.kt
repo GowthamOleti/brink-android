@@ -2532,6 +2532,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         ?.takeIf { it.currentMediaItem?.mediaId == episodeId }?.currentPosition?.coerceAtLeast(0)
 
     internal fun saveBookmark(capture: Bookmark, folderId: String?, quick: Boolean = false, onSaved: (Bookmark?) -> Unit) {
+        if (!BrinkPlusAccess.unlocked.value) { onSaved(null); return }
         val state = mutableState.value
         if (!state.loaded || state.restoring || state.loadFailed) {
             onSaved(null)
@@ -2564,6 +2565,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun editBookmark(bookmark: Bookmark, note: String, excerpt: String = bookmark.excerpt, title: String = bookmark.title) {
+        if (!BrinkPlusAccess.unlocked.value) return
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         bookmarkChange { bookmarksStore.edit(bookmark, note, excerpt, title.take(Bookmark.TITLE_MAX)) }
     }
@@ -2604,6 +2606,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** Transcript passage → bookmark at the passage's start, with the passage saved as its excerpt. */
     fun bookmarkPassage(episodeId: String, startMs: Long, text: String) {
+        if (!BrinkPlusAccess.unlocked.value) return
         val state = mutableState.value
         if (!state.loaded || state.restoring || state.loadFailed) return
         val excerpt = BrinkShareLinks.excerpt(text)

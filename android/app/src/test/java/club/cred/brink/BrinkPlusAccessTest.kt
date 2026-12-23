@@ -37,6 +37,29 @@ class BrinkPlusAccessTest {
         assertFalse(store.unlocked.value)
     }
 
+    @Test fun playbackEffectsRespectEntitlementWithoutChangingSpeedOrSavedPreferences() {
+        val store = BrinkPlusAccessStore(locks = true).apply { install(context) }
+        val global = BrinkPlaybackSettings(speed = 1.5f, trimMode = BrinkTrimMode.Mild, volumeBoost = true)
+        val show = BrinkShowPreferences(customPlayback = true, speed = 2f, skipSilence = true,
+            volumeBoost = true, trimMode = BrinkTrimMode.Mild)
+        fun settings(show: BrinkShowPreferences) = BrinkPlaybackSettingsPolicy.effective(show, global, store.unlocked.value)
+
+        assertTrue(!settings(BrinkShowPreferences()).skipSilence && !settings(BrinkShowPreferences()).volumeBoost)
+        assertTrue(settings(BrinkShowPreferences()).speed == 1.5f)
+        store.reportPlay(active = true, checked = true)
+        assertTrue(settings(show).skipSilence && settings(show).volumeBoost)
+        store.reportPlay(active = false, checked = true)
+        assertTrue(!settings(show).skipSilence && !settings(show).volumeBoost)
+        assertTrue(settings(show).speed == 2f)
+        assertTrue(show.skipSilence && show.volumeBoost)
+        store.reportApple(true)
+        assertTrue(settings(show).skipSilence && settings(show).volumeBoost)
+
+        val noBilling = BrinkPlusAccessStore(locks = false).apply { install(context) }
+        assertTrue(BrinkPlaybackSettingsPolicy.effective(show, global, noBilling.unlocked.value).skipSilence)
+        assertTrue(BrinkPlaybackSettingsPolicy.effective(show, global, noBilling.unlocked.value).volumeBoost)
+    }
+
     @Test fun failedChecksKeepTheCachedAnswer() {
         val store = BrinkPlusAccessStore(locks = true).apply { install(context) }
         store.reportPlay(active = true, checked = true)

@@ -140,7 +140,9 @@ private fun BrinkBookmarkNoteSheetContent(
     // The saved row for this moment. It follows the library, so the sheet sees its own writes land.
     val persisted = remember(bookmarks, episodeId, positionMs) { bookmarks.firstOrNull { it.sameMoment(bookmark) } }
     val opened = remember(episodeId, positionMs) { persisted ?: bookmark }
-    val canWrite = writable && persisted != null
+    val canManage = writable && persisted != null
+    val canWrite = canManage && rememberBrinkPlusUnlocked()
+    val paywall = LocalBrinkPlusPaywall.current
     var stored by remember(episodeId, positionMs) { mutableStateOf(opened) }
     var note by rememberSaveable(episodeId, positionMs, stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(opened.note, TextRange(opened.note.length)))
@@ -244,7 +246,7 @@ private fun BrinkBookmarkNoteSheetContent(
         Column(Modifier.fillMaxWidth()
             .then(if (growing) Modifier.animateContentSize(motion.defaultSpatialSpec()) { _, _ -> growing = false } else Modifier)
             .then(if (tall) Modifier.fillMaxHeight() else Modifier)) {
-            BrinkBookmarkNoteTopBar(saved, canWrite, shareable = onShare != null, sharing = sharing,
+            BrinkBookmarkNoteTopBar(saved, canManage, shareable = onShare != null, sharing = sharing,
                 onClose = { save(); dismiss() },
                 onShare = { save(); sharing = true },
                 onShareClip = extras?.shareClip?.let { share -> { save(); share() } },
@@ -265,6 +267,11 @@ private fun BrinkBookmarkNoteSheetContent(
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space200),
             ) {
                 BrinkBookmarkNoteEpisode(episode)
+                if (canManage && !canWrite) {
+                    TextButton(onClick = { paywall(BrinkPlusFeature.Bookmarks) }, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.brink_plus_bookmark_edit))
+                    }
+                }
                 if (extras != null) {
                     // iPhone: the bookmark's title is the headline, with "Bookmark at m:ss" until one is written.
                     BrinkNoteField(title, stringResource(R.string.brink_p15_bm_title_placeholder, time), canWrite,

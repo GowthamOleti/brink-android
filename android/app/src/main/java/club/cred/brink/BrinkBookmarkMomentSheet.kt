@@ -100,6 +100,7 @@ internal fun BrinkBookmarkMomentSheet(
     val selectedFolder = state.bookmarkFolders.find { it.id == folder }
     val invalidFolder = folder != null && selectedFolder == null
     val writable = !saving && state.loaded && !state.restoring && !state.loadFailed
+    val paywall = LocalBrinkPlusPaywall.current
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
         BrinkSheet(onDismiss = { if (canClose()) onDismiss() }, canHide = ::canClose) {
             Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().align(Alignment.CenterHorizontally)
@@ -113,6 +114,7 @@ internal fun BrinkBookmarkMomentSheet(
                     Text(stringResource(R.string.brink_moment_new), Modifier.weight(1f), style = MaterialTheme.typography.titleLargeEmphasized)
                     Button(enabled = writable && passage != null && !duplicate && !invalidFolder,
                         shapes = ButtonDefaults.shapes(), onClick = {
+                            if (!brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)) return@Button
                             saving = true
                             failed = false
                             val capture = Bookmark(episode.id, moment, note.text.trim(), if (include) passage.orEmpty() else "",

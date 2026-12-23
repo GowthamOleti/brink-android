@@ -28,6 +28,43 @@ class BrinkBookmarksStoreTest {
     }
     @After fun teardown() { BrinkStorage.closeForTests() }
 
+    @Test fun membershipOnlyGatesAuthorshipAndKeepsExistingBookmarksAfterExpiry() {
+        context.getSharedPreferences("brink-plus", Context.MODE_PRIVATE).edit().clear().commit()
+        val access = BrinkPlusAccessStore(locks = true).apply { install(context) }
+        val store = BrinkBookmarksStore(context) { access.unlocked.value }
+        val first = Bookmark("episode", 10_000, "Saved")
+        val second = Bookmark("episode", 20_000, "Later")
+        assertFalse(store.add(first))
+        access.reportPlay(active = true, checked = true)
+        assertTrue(store.add(first))
+        assertTrue(store.add(second))
+        val existing = store.snapshot().first()
+        val revision = store.revision()
+
+        access.reportPlay(active = false, checked = true)
+        assertFalse(store.add(Bookmark("episode", 30_000)))
+        store.edit(existing, "Locked edit")
+        assertFalse(store.suggestTitle(existing.episodeId, existing.positionMs, "Locked title"))
+        assertEquals(revision, store.revision())
+        assertEquals(existing, store.snapshot().first())
+        store.remove(second)
+        assertEquals(listOf(existing), store.snapshot())
+
+        access.reportApple(true)
+        store.edit(existing, "Restored access")
+        assertEquals("Restored access", store.snapshot().single().note)
+    }
+
+    @Test fun noBillingBuildCanAuthorBookmarksWithoutAStorePurchase() {
+        val access = BrinkPlusAccessStore(locks = false).apply { install(context) }
+        val store = BrinkBookmarksStore(context) { access.unlocked.value }
+        val bookmark = Bookmark("episode", 1000)
+        access.reportPlay(active = false, checked = true)
+        assertTrue(store.add(bookmark))
+        store.edit(bookmark, "Available in beta")
+        assertEquals("Available in beta", store.snapshot().single().note)
+    }
+
     @Test fun duplicateWindowIsPerEpisodeStrictAndDoesNotAdvanceRevision() {
         val store = BrinkBookmarksStore(context)
         assertEquals(0L, store.revision())

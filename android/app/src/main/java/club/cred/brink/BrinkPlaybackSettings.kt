@@ -241,7 +241,8 @@ class BrinkPlaybackSettingsStore(private val context: Context) {
 
 object BrinkPlaybackSettingsPolicy {
     /** A show's own headphone buttons and Rewind on Resume (iPhone show settings) override the app-wide ones. */
-    fun effective(show: BrinkShowPreferences, global: BrinkPlaybackSettings): BrinkPlaybackSettings =
+    fun effective(show: BrinkShowPreferences, global: BrinkPlaybackSettings,
+        playbackEffectsAllowed: Boolean = true): BrinkPlaybackSettings =
         global.copy(
             headphonePrevious = show.headphonePrevious ?: global.headphonePrevious,
             headphoneNext = show.headphoneNext ?: global.headphoneNext,
@@ -251,8 +252,12 @@ object BrinkPlaybackSettingsPolicy {
                 BrinkShowOverride.Off -> false
             },
             speed = if (show.customPlayback) show.speed else global.speed,
-            trimMode = if (show.customPlayback) show.effectiveTrimMode else global.trimMode,
-            volumeBoost = if (show.customPlayback) show.volumeBoost else global.volumeBoost,
+            trimMode = when {
+                !playbackEffectsAllowed -> BrinkTrimMode.Off
+                show.customPlayback -> show.effectiveTrimMode
+                else -> global.trimMode
+            },
+            volumeBoost = playbackEffectsAllowed && (if (show.customPlayback) show.volumeBoost else global.volumeBoost),
             skipBackSeconds = if (show.hasCustomSkipIntervals) show.skipBackSeconds else global.skipBackSeconds,
             skipForwardSeconds = if (show.hasCustomSkipIntervals) show.skipForwardSeconds else global.skipForwardSeconds,
         )
@@ -300,6 +305,7 @@ internal class BrinkHeadphoneControls(
             BrinkHeadphoneControlPolicy.seekTarget(action, position, player.duration, back, forward)?.let(player::seekTo)
             return
         }
+        if (!BrinkPlusAccess.unlocked.value) return
         val epoch = BrinkStorage.restoreEpoch()
         val confirmation = global().bookmarkConfirmationSound && BrinkExperience.soundsOnCached()
         BrinkPersistenceExecutor.mutate(app, epoch) { bookmarks.add(Bookmark(id, position)) }.whenComplete { added, failure ->

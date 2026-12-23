@@ -38,6 +38,7 @@ internal fun BrinkPlayerBookmarkSheet(
         val writable = state.loaded && !state.restoring && !state.loadFailed
         val playbackAvailable = state.connected && writable
         val canAdd = playbackAvailable && state.current?.id == episode.id
+        val paywall = LocalBrinkPlusPaywall.current
         var draftPosition by androidx.compose.runtime.saveable.rememberSaveable(episode.id) { mutableStateOf<Long?>(null) }
         var editing by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
         var deleting by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
@@ -56,8 +57,10 @@ internal fun BrinkPlayerBookmarkSheet(
                     }
                     if (canAdd) item(key = "capture") {
                         BrinkBookmarkCaptureButton {
-                            feedback(BrinkHaptic.Press)
-                            draftPosition = model.bookmarkPosition(episode.id)
+                            if (brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)) {
+                                feedback(BrinkHaptic.Press)
+                                draftPosition = model.bookmarkPosition(episode.id)
+                            }
                         }
                     }
                     when {

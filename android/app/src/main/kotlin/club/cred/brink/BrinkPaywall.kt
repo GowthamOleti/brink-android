@@ -279,7 +279,7 @@ private fun BrinkPaywallHero(active: Boolean, feature: BrinkPlusFeature?) {
 private fun BrinkPaywallBenefits() {
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
         for (benefit in listOf(R.string.brink_plus_benefit_stats, R.string.brink_plus_benefit_library,
-            R.string.brink_plus_benefit_listening, R.string.brink_plus_benefit_icons)) {
+            R.string.brink_plus_benefit_listening, R.string.brink_plus_benefit_bookmarks, R.string.brink_plus_benefit_icons)) {
             Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(20.dp))
                 Text(stringResource(benefit), style = MaterialTheme.typography.bodyLarge)

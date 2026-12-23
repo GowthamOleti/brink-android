@@ -322,7 +322,11 @@ private fun BrinkShowHeadphoneSettings(
     val names = BrinkHeadphoneAction.entries.associateWith { brinkUiLabel(brinkHeadphoneActionLabel(it)) }
     fun label(action: BrinkHeadphoneAction?, fallback: BrinkHeadphoneAction): String =
         if (action == null) resources.getString(R.string.brink_p15_show_default_value, names.getValue(fallback)) else names.getValue(action)
-    fun allowed(action: BrinkHeadphoneAction?) = action == null || brinkPlusAllows(paywall, BrinkPlusFeature.PlaybackEffects)
+    fun allowed(action: BrinkHeadphoneAction?) = when (action) {
+        null -> true
+        BrinkHeadphoneAction.AddBookmark -> brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)
+        else -> brinkPlusAllows(paywall, BrinkPlusFeature.PlaybackEffects)
+    }
     BrinkSettingsSection(stringResource(R.string.brink_ui_headphone_controls_47293c),
         stringResource(R.string.brink_p15_show_headphones_help), bottomSpacing = 0.dp) {
         BrinkSettingsChoice(stringResource(R.string.brink_ui_previous_button_45460c), preferences.headphonePrevious, options,
@@ -392,6 +396,9 @@ internal fun BrinkHeadphoneSettings(
     update: ((BrinkPlaybackSettings) -> BrinkPlaybackSettings) -> Unit,
     bottomSpacing: Dp = 0.dp,
 ) {
+    val paywall = LocalBrinkPlusPaywall.current
+    fun allowed(action: BrinkHeadphoneAction) =
+        action != BrinkHeadphoneAction.AddBookmark || brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)
     BrinkSettingsSection(
         stringResource(R.string.brink_ui_headphone_controls_47293c),
         stringResource(R.string.brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da),
@@ -401,12 +408,12 @@ internal fun BrinkHeadphoneSettings(
             stringResource(R.string.brink_ui_previous_button_45460c),
             settings.headphonePrevious, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
             leading = { BrinkSettingsGlyph(Icons.Default.SkipPrevious, MaterialShapes.Cookie9Sided, 2) },
-        ) { action -> update { it.copy(headphonePrevious = action) } }
+        ) { action -> if (allowed(action)) update { it.copy(headphonePrevious = action) } }
         BrinkSettingsChoice(
             stringResource(R.string.brink_ui_next_button_415c1d),
             settings.headphoneNext, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
             leading = { BrinkSettingsGlyph(Icons.Default.SkipNext, MaterialShapes.Cookie9Sided, 3) },
-        ) { action -> update { it.copy(headphoneNext = action) } }
+        ) { action -> if (allowed(action)) update { it.copy(headphoneNext = action) } }
         BrinkSettingsSwitch(
             stringResource(R.string.brink_ui_bookmark_confirmation_sound_5597fd),
             stringResource(R.string.brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f),

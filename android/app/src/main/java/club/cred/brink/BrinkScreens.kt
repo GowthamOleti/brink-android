@@ -1446,11 +1446,12 @@ private fun BrinkSettingsContent(state: BrinkState, model: BrinkViewModel, onBac
             }
             BrinkSettingsCategory.Bookmarks -> {
                 item(key = "bookmark-settings") { BrinkSettingsSection(stringResource(R.string.brink_p15_bookmarks), icon = BrinkSymbols.BookmarkBorder) {
+                    val paywall = LocalBrinkPlusPaywall.current
                     BrinkSettingsSwitch(stringResource(R.string.brink_autobookmarks), stringResource(R.string.brink_autobookmarks_help),
-                        state.playbackSettings.autoBookmarks, enabled, leading = { BrinkSettingsGlyph(BrinkSymbols.BookmarkBorder, MaterialShapes.Cookie6Sided, 1) }) { value -> model.updatePlaybackSettings { it.copy(autoBookmarks = value) } }
+                        state.playbackSettings.autoBookmarks, enabled, leading = { BrinkSettingsGlyph(BrinkSymbols.BookmarkBorder, MaterialShapes.Cookie6Sided, 1) }) { value -> if (!value || brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)) model.updatePlaybackSettings { it.copy(autoBookmarks = value) } }
                     BrinkSettingsSwitch(stringResource(R.string.brink_p15_one_tap_bookmark), stringResource(R.string.brink_p15_one_tap_bookmark_help),
                         state.playbackSettings.oneTapBookmark, enabled,
-                        leading = { BrinkSettingsGlyph(BrinkSymbols.Add, MaterialShapes.Circle, 2) }) { value -> model.updatePlaybackSettings { it.copy(oneTapBookmark = value) } }
+                        leading = { BrinkSettingsGlyph(BrinkSymbols.Add, MaterialShapes.Circle, 2) }) { value -> if (!value || brinkPlusAllows(paywall, BrinkPlusFeature.Bookmarks)) model.updatePlaybackSettings { it.copy(oneTapBookmark = value) } }
                     BrinkSettingsSwitch(stringResource(R.string.brink_p15_bookmark_chime), stringResource(R.string.brink_p15_bookmark_chime_help),
                         state.playbackSettings.bookmarkConfirmationSound, enabled,
                         leading = { BrinkSettingsGlyph(BrinkSymbols.VolumeUp, MaterialShapes.Gem, 4) }) { value ->

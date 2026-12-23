@@ -392,7 +392,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         override fun run() {
             val playing = engine?.isPlaying == true
             val now = SystemClock.elapsedRealtime()
-            engine?.takeIf { playing && currentPlaybackSettings().autoBookmarks }?.let {
+            engine?.takeIf { playing && BrinkPlusAccess.unlocked.value && currentPlaybackSettings().autoBookmarks }?.let {
                 captures.tick(it.currentMediaItem?.mediaId, it.currentPosition)
             }
             checkOutro(); checkCompletionWindow()
@@ -407,7 +407,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         val settings = currentPlaybackSettings()
         flipPause.watch(settings.flipToPause && player?.isPlaying == true && player.deviceInfo.playbackType == androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL)
         when {
-            !settings.autoBookmarks || player?.currentMediaItem == null -> captures.prepare(null)
+            !BrinkPlusAccess.unlocked.value || !settings.autoBookmarks || player?.currentMediaItem == null -> captures.prepare(null)
             player.isPlaying -> captures.prepare(player.currentMediaItem?.mediaId)
             else -> captures.pause()
         }
@@ -1218,7 +1218,8 @@ class BrinkPlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun effectivePlaybackSettings(): BrinkPlaybackSettings = BrinkPlaybackSettingsPolicy.effective(currentShowSettings(), currentPlaybackSettings())
+    private fun effectivePlaybackSettings(): BrinkPlaybackSettings =
+        BrinkPlaybackSettingsPolicy.effective(currentShowSettings(), currentPlaybackSettings(), BrinkPlusAccess.unlocked.value)
     private fun applyEffects() {
         val player = engine ?: return
         val effective = effectivePlaybackSettings()
@@ -1235,15 +1236,19 @@ class BrinkPlaybackService : MediaLibraryService() {
                 BrinkAudioFocusPolicy.media3HandlesFocus(effective.playOverNotifications))
             alwaysFocus?.setEnabled(effective.playOverNotifications == BrinkPlayOverNotifications.Always)
         }
-        // Silence trimming and boost run in the phone's renderers; while casting the receiver plays the original audio.
+        applyPaidAudioEffects(effective)
+        player.setPlaybackSpeed(effective.speed)
+        refreshMediaButtons()
+    }
+
+    private fun applyPaidAudioEffects(effective: BrinkPlaybackSettings) {
+        // These processors run locally; the Cast receiver plays the original audio.
         val local = localEngine
         if (local != null && appliedTrimMode != effective.trimMode && local.skipSilenceEnabled) local.skipSilenceEnabled = false
         renderers.setTrimMode(effective.trimMode)
         if (local != null) local.skipSilenceEnabled = effective.skipSilence
         appliedTrimMode = effective.trimMode
-        player.setPlaybackSpeed(effective.speed)
         renderers.setBoostEnabled(effective.volumeBoost)
-        refreshMediaButtons()
     }
     /** Notification, lock screen and car buttons follow the listener's order; rebuilt only when inputs change. */
     private fun refreshMediaButtons() {
@@ -1502,6 +1507,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                         if (explicitStart) startSessionPlayback(player, explicitStart = true) else wrapper.play()
                     }
                     BrinkEpisodeCommand.Bookmark -> {
+                        brinkCheck(BrinkPlusAccess.unlocked.value, R.string.brink_plus_feature_bookmarks)
                         brinkCheck(player.currentMediaItem?.mediaId == id, R.string.brink_ui2_playback_changed)
                         headphone(BrinkHeadphoneAction.AddBookmark)
                     }
@@ -2179,6 +2185,12 @@ class BrinkPlaybackService : MediaLibraryService() {
         installAutoQueueSources()
         chapterSkipPreferences.registerOnSharedPreferenceChangeListener(chapterSkipListener)
         applyEffects(); handler.post(ticker)
+        serviceScope.launch {
+            BrinkPlusAccess.unlocked.collect {
+                applyPaidAudioEffects(effectivePlaybackSettings())
+                syncListeningTools()
+            }
+        }
     }
     private fun observe(future: CompletableFuture<*>) {
         future.whenComplete { _, failure -> if (failure != null) logFailure(failure) }

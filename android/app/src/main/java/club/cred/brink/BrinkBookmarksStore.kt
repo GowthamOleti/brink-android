@@ -5,7 +5,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Shared by UI and headphone commands: every edit merges against the latest durable bank. */
-internal class BrinkBookmarksStore(context: Context) {
+internal class BrinkBookmarksStore(
+    context: Context,
+    private val canAuthor: () -> Boolean = { BrinkPlusAccess.unlocked.value },
+) {
     private val app = context.applicationContext
     private val prefs by lazy { BrinkStorage.preferences(app, "brink-native") }
     fun revision(): Long = prefs.getLong("bookmarksRevision", 0)
@@ -32,6 +35,7 @@ internal class BrinkBookmarksStore(context: Context) {
         }
 
     fun add(bookmark: Bookmark): Boolean = BrinkStorage.transaction(app) {
+        if (!canAuthor()) return@transaction false
         require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000 &&
             bookmark.title.length <= Bookmark.TITLE_MAX)
         val rows = snapshot()
@@ -40,6 +44,7 @@ internal class BrinkBookmarksStore(context: Context) {
         true
     }
     fun edit(original: Bookmark, note: String, excerpt: String = original.excerpt, title: String = original.title) = BrinkStorage.transaction(app) {
+        if (!canAuthor()) return@transaction
         require(note.length <= 20_000 && excerpt.length <= 20_000 && title.length <= Bookmark.TITLE_MAX)
         val rows = snapshot()
         val at = rows.indexOfFirst { it.sameRow(original) }
@@ -47,6 +52,7 @@ internal class BrinkBookmarksStore(context: Context) {
     }
     /** Applies a Smart Bookmark title only while the row still has no title, so a rename made meanwhile wins. */
     fun suggestTitle(episodeId: String, positionMs: Long, title: String): Boolean = BrinkStorage.transaction(app) {
+        if (!canAuthor()) return@transaction false
         val clean = title.trim().take(Bookmark.TITLE_MAX)
         val rows = snapshot()
         val at = rows.indexOfFirst { it.episodeId == episodeId && it.positionMs == positionMs }

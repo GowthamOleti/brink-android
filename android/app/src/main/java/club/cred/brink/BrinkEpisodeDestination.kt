@@ -340,7 +340,7 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
     // Up Next actions (Play next/last, Move, Remove) sit in the More menu's own group: BrinkEpisodePageActions.
     val shortcuts = brinkEpisodeShortcuts(episode, onShare = { model.shareEpisode(episode, null) },
         onShareSheet = { shareSheet = true }, onBookmarks = {
-            draftPosition = model.bookmarkPosition(episode.id)
+            draftPosition = if (BrinkPlusAccess.unlocked.value) model.bookmarkPosition(episode.id) else null
             if (draftPosition == null) bookmarks = true
         })
     val credits = rememberBrinkEpisodeCredits(episode)

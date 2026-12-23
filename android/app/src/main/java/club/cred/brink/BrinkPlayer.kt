@@ -129,7 +129,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     var draftPosition by rememberSaveable { mutableStateOf<Long?>(null) }
     var bookmarksVisible by rememberSaveable { mutableStateOf(false) }
     fun openBookmarkDraft() {
-        draftPosition = model.bookmarkPosition(episode.id)
+        draftPosition = if (BrinkPlusAccess.unlocked.value) model.bookmarkPosition(episode.id) else null
         if (draftPosition == null) bookmarksVisible = true
     }
     val hasBookmarks = remember(episode.id, state.bookmarks) { state.bookmarks.any { it.episodeId == episode.id } }
@@ -224,7 +224,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     fun runShelf(shortcut: BrinkShelfItem) {
         when (shortcut) {
             BrinkShelfItem.Like -> model.like(episode.id)
-            BrinkShelfItem.Bookmark -> if (state.playbackSettings.oneTapBookmark && state.current?.id == episode.id) {
+            BrinkShelfItem.Bookmark -> if (BrinkPlusAccess.unlocked.value && state.playbackSettings.oneTapBookmark && state.current?.id == episode.id) {
                 // One-tap bookmark (iPhone): save at once; touching and holding the button opens the sheet instead.
                 model.bookmark(episode.id) { saved ->
                     if (saved == null) { bookmarksVisible = true; return@bookmark }

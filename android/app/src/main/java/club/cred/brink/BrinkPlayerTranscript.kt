@@ -344,7 +344,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 fun passageStart() = timedStart ?: livePosition.value
                                 BrinkIconActionGroup(listOf(
                                     BrinkIconAction(Icons.Default.BookmarkAdd, "Bookmark this passage", passageText.isNotBlank()) {
-                                        feedback(BrinkHaptic.Confirm); model.bookmarkPassage(episode.id, passageStart(), passageText)
+                                        if (brinkPlusAllows(plusPaywall, BrinkPlusFeature.Bookmarks)) {
+                                            feedback(BrinkHaptic.Confirm)
+                                            model.bookmarkPassage(episode.id, passageStart(), passageText)
+                                        }
                                     },
                                     BrinkIconAction(Icons.Default.Share, "Share this passage", passageText.isNotBlank()) {
                                         feedback(BrinkHaptic.Press); model.shareEpisode(episode, passageStart(), quote = passageText)

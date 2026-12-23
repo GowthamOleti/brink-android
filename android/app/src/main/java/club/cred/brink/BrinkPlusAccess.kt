@@ -19,6 +19,7 @@ internal enum class BrinkPlusFeature(@StringRes val title: Int) {
     SmartDownloads(R.string.brink_plus_feature_smart_downloads),
     SmartPlaylists(R.string.brink_plus_feature_smart_playlists),
     Transcripts(R.string.brink_plus_feature_transcripts),
+    Bookmarks(R.string.brink_plus_feature_bookmarks),
     PlaybackEffects(R.string.brink_plus_feature_effects),
     AdSkipping(R.string.brink_plus_feature_ads),
     Chapters(R.string.brink_plus_feature_chapters),
