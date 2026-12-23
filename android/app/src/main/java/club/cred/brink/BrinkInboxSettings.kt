@@ -41,7 +41,7 @@ data class BrinkInboxSettings(
     /** iPhone 12-13 "Episodes per show": no limit by default. Older settings keep the value they stored. */
     val dailyReleaseLimit: BrinkInboxDailyLimit = BrinkInboxDailyLimit.Unlimited,
     val carouselSource: BrinkCarouselSource = BrinkCarouselSource.NewEpisodes,
-    val carouselLimit: Int = 12,
+    val carouselLimit: Int = 6,
     /** Simple mode: Home opens on Continue listening and the Inbox, without the carousel or extra cards. */
     val simpleMode: Boolean = false,
     val showExpectedReleases: Boolean = true,
