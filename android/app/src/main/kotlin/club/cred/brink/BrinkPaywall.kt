@@ -128,7 +128,7 @@ private fun BrinkPaywall(feature: BrinkPlusFeature?, onClose: () -> Unit, openAp
     val selected = preferred.takeIf { it in play.prices } ?: play.prices.keys.firstOrNull()
     val price = play.prices[selected]
     val feedback = LocalBrinkFeedback.current
-    val showPlans = !active && !play.pending && !play.suspended
+    val showPlans = play.configured && !active && !play.pending && !play.suspended
     var visible by remember { mutableStateOf(true) }
     DisposableEffect(Unit) { onDispose { visible = false } }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -277,7 +277,7 @@ private fun BrinkPaywallHero(active: Boolean, feature: BrinkPlusFeature?) {
 @Composable
 private fun BrinkPaywallBenefits() {
     Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space75)) {
-        for (benefit in listOf(R.string.brink_plus_benefit_stats, R.string.brink_plus_benefit_library,
+        for (benefit in listOf(R.string.brink_plus_benefit_stats, R.string.brink_ui_automatic_downloads_349326,
             R.string.brink_plus_benefit_listening, R.string.brink_plus_benefit_bookmarks, R.string.brink_plus_benefit_icons)) {
             Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(20.dp))
