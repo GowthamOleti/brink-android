@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="240dp"
     android:layout_height="wrap_content"
     android:background="@drawable/brink_widget_card_bg"
@@ -13,12 +14,14 @@
         android:layout_height="56dp"
         android:background="@drawable/brink_widget_rounded_rect">
 
+        <!-- RemoteViews inflates framework ImageView, which reads android:tint. -->
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/brink_widget_circle"
+            tools:ignore="UseAppTint"
             android:tint="@color/brink_widget_accent" />
 
         <ImageView
@@ -27,6 +30,7 @@
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_launcher_monochrome"
+            tools:ignore="UseAppTint"
             android:tint="@color/brink_widget_accent_ink" />
     </FrameLayout>
 

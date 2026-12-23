@@ -46,6 +46,24 @@ class BrinkWidgetsTest {
         }
     }
 
+    @Test
+    @Config(sdk = [28, 36])
+    fun playerWidgetLogoUsesFrameworkTintInRemoteViews() {
+        val layouts = listOf(
+            Triple(R.layout.brink_widget_compact, R.id.widget_logo_bg, R.id.widget_logo_fg),
+            Triple(R.layout.brink_widget_wide, R.id.widget_logo_bg, R.id.widget_logo_fg),
+            Triple(R.layout.brink_widget_large, R.id.widget_art_logo_bg, R.id.widget_art_logo_fg),
+            Triple(R.layout.brink_widget_large_queue_row, R.id.queue_widget_logo_bg, R.id.queue_widget_logo_fg),
+        )
+        for ((layout, background, foreground) in layouts) {
+            val view = android.widget.RemoteViews(context.packageName, layout).apply(context, android.widget.FrameLayout(context))
+            val backgroundTint = view.findViewById<android.widget.ImageView>(background).imageTintList?.defaultColor
+            val foregroundTint = view.findViewById<android.widget.ImageView>(foreground).imageTintList?.defaultColor
+            assertEquals(context.getColor(R.color.brink_widget_accent), backgroundTint)
+            assertEquals(context.getColor(R.color.brink_widget_accent_ink), foregroundTint)
+        }
+    }
+
     @Test fun homeWidgetsAdaptToTallSizeAndLargeFonts() {
         assertEquals(1, BrinkHomeWidgets.visibleRows(110, 1f))
         assertEquals(2, BrinkHomeWidgets.visibleRows(150, 1f))

@@ -17,6 +17,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
+import androidx.mediarouter.media.MediaRouteSelector
+import androidx.mediarouter.media.MediaRouter
 import com.google.android.gms.cast.CastMediaControlIntent
 import com.google.android.gms.cast.MediaQueueItem
 import com.google.android.gms.cast.framework.CastOptions
@@ -69,6 +71,10 @@ internal object BrinkCast {
             CastPlayer.Builder(context).setLocalPlayer(local).setRemotePlayer(remote).build()
         }.getOrElse { local }
     }
+
+    /** System audio routes and routes for other receivers still need the Cast chooser. */
+    fun controlsSelectedReceiver(route: MediaRouter.RouteInfo, selector: MediaRouteSelector): Boolean =
+        !route.isSystemRoute && route.isEnabled && route.matchesSelector(selector)
 
     /** True while the remote device is the active player. */
     fun casting(player: Player?): Boolean = (player as? CastPlayer)?.isCastSessionAvailable == true
@@ -162,15 +168,14 @@ internal fun BrinkCastAction(
     DisposableEffect(themed) { onDispose { picker?.dismiss() } }
     content(androidx.compose.ui.res.stringResource(R.string.brink_ui_cast_60745a)) {
         if (picker?.isShowing != true) {
-            val router = androidx.mediarouter.media.MediaRouter.getInstance(context)
-            val dialog = if (!router.selectedRoute.isDefaultOrBluetooth) {
+            val router = MediaRouter.getInstance(context)
+            val receiver = BrinkCastOptionsProvider().getCastOptions(context).receiverApplicationId
+            val selector = MediaRouteSelector.Builder()
+                .addControlCategory(CastMediaControlIntent.categoryForCast(receiver)).build()
+            val dialog = if (BrinkCast.controlsSelectedReceiver(router.selectedRoute, selector)) {
                 androidx.mediarouter.app.MediaRouteControllerDialog(themed)
             } else {
-                val receiver = BrinkCastOptionsProvider().getCastOptions(context).receiverApplicationId
-                androidx.mediarouter.app.MediaRouteChooserDialog(themed).apply {
-                    routeSelector = androidx.mediarouter.media.MediaRouteSelector.Builder()
-                        .addControlCategory(CastMediaControlIntent.categoryForCast(receiver)).build()
-                }
+                androidx.mediarouter.app.MediaRouteChooserDialog(themed).apply { routeSelector = selector }
             }
             picker = dialog
             dialog.setOnDismissListener { picker = null }

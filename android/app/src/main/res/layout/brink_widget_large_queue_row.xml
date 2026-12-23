@@ -20,12 +20,14 @@
             android:layout_height="24dp"
             android:layout_gravity="center">
 
+            <!-- RemoteViews inflates framework ImageView, which reads android:tint. -->
             <ImageView
                 android:id="@+id/queue_widget_logo_bg"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
                 android:src="@drawable/brink_widget_circle"
+                tools:ignore="UseAppTint"
                 android:tint="@color/brink_widget_accent" />
 
             <ImageView
@@ -34,6 +36,7 @@
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_launcher_monochrome"
+                tools:ignore="UseAppTint"
                 android:tint="@color/brink_widget_accent_ink" />
         </FrameLayout>
 
