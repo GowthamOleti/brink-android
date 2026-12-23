@@ -441,7 +441,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     items(listOf(15, 30, 45, 60)) { limit ->
                         FilterChip(selected = minutes == limit, onClick = {
                             minutes = if (minutes == limit) 0 else limit
-                        }, label = { Text(stringResource(R.string.brink_queue_minutes, limit)) })
+                        }, label = { Text(stringResource(R.string.brink_bedtime_preset, limit)) })
                     }
                 }
             }

@@ -63,7 +63,6 @@
     <string name="brink_queue_search">Search Up Next</string>
     <string name="brink_queue_hide_search">Hide search</string>
     <string name="brink_queue_finish_in">Maximum listening time at your speed</string>
-    <string name="brink_queue_minutes" translatable="false">@string/brink_bedtime_preset</string>
     <string name="brink_queue_fit_empty">Try a longer time or clear the search. Episodes with unknown lengths are hidden.</string>
     <string name="brink_queue_search_hint">Search Up Next</string>
     <string name="brink_queue_searching">Searching Up Next…</string>

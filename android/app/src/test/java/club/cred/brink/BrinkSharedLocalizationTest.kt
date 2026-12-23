@@ -31,7 +31,6 @@ class BrinkSharedLocalizationTest {
             val queue = "Morning"
             assertEquals(localized.getString(R.string.brink_label_delete, queue), localized.getString(R.string.brink_queue_delete, queue))
             assertEquals(localized.getString(R.string.brink_bedtime_preset, 17), localized.getString(R.string.brink_commute_minutes, 17))
-            assertEquals(localized.getString(R.string.brink_bedtime_preset, 17), localized.getString(R.string.brink_queue_minutes, 17))
         }
     }
 
