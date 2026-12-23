@@ -31,7 +31,7 @@ class BrinkBookmarksStoreTest {
     @Test fun membershipOnlyGatesAuthorshipAndKeepsExistingBookmarksAfterExpiry() {
         context.getSharedPreferences("brink-plus", Context.MODE_PRIVATE).edit().clear().commit()
         val access = BrinkPlusAccessStore(locks = true).apply { install(context) }
-        val store = BrinkBookmarksStore(context) { true } { access.unlocked.value }
+        val store = BrinkBookmarksStore(context) { access.unlocked.value }
         val first = Bookmark("episode", 10_000, "Saved")
         val second = Bookmark("episode", 20_000, "Later")
         assertFalse(store.add(first))
@@ -57,7 +57,7 @@ class BrinkBookmarksStoreTest {
 
     @Test fun ungatedBetaCanAuthorBookmarksWithoutAStorePurchase() {
         val access = BrinkPlusAccessStore(locks = false).apply { install(context) }
-        val store = BrinkBookmarksStore(context) { true } { access.unlocked.value }
+        val store = BrinkBookmarksStore(context) { access.unlocked.value }
         val bookmark = Bookmark("episode", 1000)
         access.reportPlay(active = false, checked = true)
         assertTrue(store.add(bookmark))
