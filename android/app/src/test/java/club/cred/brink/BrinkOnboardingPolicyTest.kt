@@ -176,8 +176,9 @@ class BrinkOnboardingPolicyTest {
 
             val invalid = xml.replace("&amp;", "&")
             fixture.writeText(invalid)
-            assertTrue(runCatching { BrinkImportFiles.opml(fixture) }.isFailure)
-            assertTrue(runCatching { BrinkFeedParser.parseOpml(invalid) }.isFailure)
+            val notice = BrinkNotice.text(R.string.brink_ui2_opml_invalid_file)
+            assertEquals(notice, runCatching { BrinkImportFiles.opml(fixture) }.exceptionOrNull()?.brinkNotice())
+            assertEquals(notice, runCatching { BrinkFeedParser.parseOpml(invalid) }.exceptionOrNull()?.brinkNotice())
         } finally {
             fixture.delete()
         }

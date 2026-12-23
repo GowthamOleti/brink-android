@@ -7,6 +7,7 @@ import java.io.Reader
 import javax.xml.parsers.SAXParserFactory
 import org.xml.sax.Attributes
 import org.xml.sax.InputSource
+import org.xml.sax.SAXParseException
 import org.xml.sax.helpers.DefaultHandler
 
 internal data class BrinkOpmlSkips(val duplicates: Int = 0, val invalid: Int = 0) {
@@ -46,7 +47,7 @@ internal object BrinkImportFiles {
             // The lexical reader rejects declarations even on Android SAX implementations
             // without Xerces's nonstandard disallow-doctype feature.
         }
-        factory.newSAXParser().parse(InputSource(XmlTagGuard(source, checkActive)), object : DefaultHandler() {
+        val handler = object : DefaultHandler() {
             override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
                 val tag = localName?.takeIf { it.isNotBlank() } ?: qName.orEmpty()
                 if (!root) { brinkRequire(tag.equals("opml", true), R.string.brink_ui2_opml_invalid_file); root = true }
@@ -73,7 +74,12 @@ internal object BrinkImportFiles {
                     onSubscription(url, title)
                 }
             }
-        })
+        }
+        try {
+            factory.newSAXParser().parse(InputSource(XmlTagGuard(source, checkActive)), handler)
+        } catch (malformed: SAXParseException) {
+            throw BrinkUserArgumentFailure(R.string.brink_ui2_opml_invalid_file).apply { initCause(malformed) }
+        }
         brinkRequire(root, R.string.brink_ui2_opml_invalid_file)
         return BrinkOpmlRead(urls.toList(), BrinkOpmlSkips(duplicates, invalid))
     }
