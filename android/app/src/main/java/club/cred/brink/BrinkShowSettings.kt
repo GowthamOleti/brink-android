@@ -470,9 +470,10 @@ private fun BrinkShowSettingsSheet(
                                 matchesGenre && membership.included, enabled && matchesGenre && membership != BrinkSmartPlaylistMembership.Folder,
                                 literal = true,
                             ) { include ->
-                                if (brinkPlusAllows(paywall, BrinkPlusFeature.SmartPlaylists))
+                                if (brinkPlusAllows(paywall, BrinkPlusFeature.SmartPlaylists)) {
                                     model.saveSmartPlaylist(playlist.id, playlist.name,
-                                    BrinkSmartPlaylistMembership.toggle(playlist.rules, show.id, include, followedShows))
+                                        BrinkSmartPlaylistMembership.toggle(playlist.rules, show.id, include, followedShows))
+                                }
                             }
                         }
                     }

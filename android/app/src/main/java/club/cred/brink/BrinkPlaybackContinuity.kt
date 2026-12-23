@@ -195,24 +195,27 @@ internal class BrinkAutoPlaySelector(context: Context) {
             is BrinkAutoPlaySource.Smart -> {
                 val collections = BrinkCollectionsStore(app).snapshot()
                 val smart = collections.smartPlaylists.firstOrNull { it.id == source.id } ?: return null
-                if (!BrinkPlusAccess.unlocked.value) return BrinkAutoPlayPolicy.nextInOrder(
-                    BrinkSmartPlaylistMembershipStore(app).read(smart.id).orEmpty(), currentId, ::eligible)
-                // Treat the just-finished episode as unplayed so it keeps its place in the ordering. Its completion saved
-                // the end position, which also made it "in progress", so an Unplayed playlist dropped it and autoplay
-                // restarted from the top of the list.
-                val ctx = BrinkSmartPlaylistContext(native.getStringSet("followed", emptySet()).orEmpty(), collections.folders,
-                    completed - setOfNotNull(currentId), progress.resumes.filterValues { it.positionMs > 0 }.keys - setOfNotNull(currentId), downloadRows.keys,
-                    liked, System.currentTimeMillis(), archived, BrinkPlaylistGenres.fromCatalog(app))
-                val all = sequence {
-                    var offset = 0
-                    do {
-                        checkActive()
-                        val page = BrinkCatalogStore.previewPage(app, offset, 128)
-                        yieldAll(page.episodes); offset = page.nextOffset
-                    } while (offset < page.total && page.episodes.isNotEmpty())
+                if (!BrinkPlusAccess.unlocked.value) {
+                    BrinkAutoPlayPolicy.nextInOrder(
+                        BrinkSmartPlaylistMembershipStore(app).read(smart.id).orEmpty(), currentId, ::eligible)
+                } else {
+                    // Treat the just-finished episode as unplayed so it keeps its place in the ordering. Its completion saved
+                    // the end position, which also made it "in progress", so an Unplayed playlist dropped it and autoplay
+                    // restarted from the top of the list.
+                    val ctx = BrinkSmartPlaylistContext(native.getStringSet("followed", emptySet()).orEmpty(), collections.folders,
+                        completed - setOfNotNull(currentId), progress.resumes.filterValues { it.positionMs > 0 }.keys - setOfNotNull(currentId), downloadRows.keys,
+                        liked, System.currentTimeMillis(), archived, BrinkPlaylistGenres.fromCatalog(app))
+                    val all = sequence {
+                        var offset = 0
+                        do {
+                            checkActive()
+                            val page = BrinkCatalogStore.previewPage(app, offset, 128)
+                            yieldAll(page.episodes); offset = page.nextOffset
+                        } while (offset < page.total && page.episodes.isNotEmpty())
+                    }
+                    val ordered = BrinkSmartPlaylistEngine.evaluate(all, smart.rules, ctx, BrinkSmartPlaylistEngine.MAX_RESULTS, checkActive).ids
+                    BrinkAutoPlayPolicy.nextInOrder(ordered, currentId, ::eligible)
                 }
-                val ordered = BrinkSmartPlaylistEngine.evaluate(all, smart.rules, ctx, BrinkSmartPlaylistEngine.MAX_RESULTS, checkActive).ids
-                BrinkAutoPlayPolicy.nextInOrder(ordered, currentId, ::eligible)
             }
             BrinkAutoPlaySource.Downloads -> BrinkAutoPlayPolicy.nextInOrder(
                 downloadRows.values.sortedByDescending { it.downloadId }.map { it.episodeId }, currentId, ::eligible)
