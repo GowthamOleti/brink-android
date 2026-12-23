@@ -683,7 +683,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             ((if (compact) BrinkSpacing.space300 else BrinkSpacing.space400 + BrinkSpacing.space100) -
                 transportOffset + chapterControlsLift - scrubberOffset).coerceAtLeast(BrinkSpacing.space100)
         Scaffold(
-            modifier = Modifier.playerCollapse(onClose),
+            // Text-field focus and search repositioning share the reader's scroll chain. Only direct pulls
+            // can dismiss the player during search, so keyboard insets cannot leave a pending collapse.
+            modifier = Modifier.playerCollapse(onClose, allowScrollCollapse = reader?.searchOpen?.value != true),
             containerColor = playerBackground, contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 val chrome = brinkArtworkBlend(artworkChrome, playerBackground, notesProgress.coerceIn(0f, 1f))

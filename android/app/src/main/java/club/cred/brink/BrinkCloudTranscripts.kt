@@ -23,6 +23,10 @@ import kotlin.math.roundToLong
 /** A cloud transcript and whether its clock can drive this listener's highlight and tap-to-seek. */
 internal data class BrinkCloudTranscript(val cues: List<TranscriptCue>, val timed: Boolean)
 
+enum class BrinkTranscriptSource { Publisher, Cloud }
+
+internal data class BrinkLoadedTranscript(val cues: List<TranscriptCue>, val source: BrinkTranscriptSource)
+
 /**
  * Cloud transcripts, ported from the iPhone's `SkipAdsCloudTranscriptClient` read path: the transcript Brink's
  * summary worker has already prepared for a public episode, fetched by digest only.
@@ -317,11 +321,12 @@ internal object BrinkCloudTranscripts {
      * Source order, as iPhone `loadOrTranscribe`: a timed publisher transcript wins outright; a cloud transcript whose
      * clock follows this audio beats an untimed publisher copy; then the publisher's copy; then the cloud reading copy.
      */
-    fun choose(publisher: List<TranscriptCue>?, cloud: BrinkCloudTranscript?): List<TranscriptCue>? = when {
-        !publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher) -> publisher
-        cloud != null && cloud.timed && cloud.cues.isNotEmpty() -> cloud.cues
-        !publisher.isNullOrEmpty() -> publisher
-        cloud != null && cloud.cues.isNotEmpty() -> cloud.cues
+    fun choose(publisher: List<TranscriptCue>?, cloud: BrinkCloudTranscript?): BrinkLoadedTranscript? = when {
+        !publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher) ->
+            BrinkLoadedTranscript(publisher, BrinkTranscriptSource.Publisher)
+        cloud != null && cloud.timed && cloud.cues.isNotEmpty() -> BrinkLoadedTranscript(cloud.cues, BrinkTranscriptSource.Cloud)
+        !publisher.isNullOrEmpty() -> BrinkLoadedTranscript(publisher, BrinkTranscriptSource.Publisher)
+        cloud != null && cloud.cues.isNotEmpty() -> BrinkLoadedTranscript(cloud.cues, BrinkTranscriptSource.Cloud)
         else -> null
     }
 

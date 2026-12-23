@@ -87,6 +87,21 @@ class BrinkPlayerPullTest {
         assertFalse(pull.active)
     }
 
+    @Test fun transcriptSearchFocusScrollCannotLeaveAnUnreleasedPlayerPull() = runBlocking {
+        var searchOpen = true
+        val drag = PlayerCollapseDrag(null, this, 1f, 1776f, {}, { fail("Unexpected dismissal") },
+            allowScrollCollapse = { !searchOpen })
+        val focusScroll = Offset(0f, 1900f)
+        // Compose text-field bring-into-view can send a UserInput scroll without a concluding fling.
+        assertEquals(Offset.Zero, drag.onPostScroll(Offset.Zero, focusScroll, NestedScrollSource.UserInput))
+        assertEquals(0f, drag.translation, 0f)
+        assertEquals(48f, drag.dragBy(48f), 0f)
+        assertEquals(-48f, drag.dragBy(-48f), 0f)
+        searchOpen = false
+        assertEquals(Offset(0f, 48f), drag.onPostScroll(Offset.Zero, Offset(0f, 48f), NestedScrollSource.UserInput))
+        assertEquals(48f, drag.translation, 0f)
+    }
+
     @Test fun downwardFlickClosesOnceAndCancelledOrShortDragsReturnToFull() {
         val clock = object : MonotonicFrameClock {
             var time = 0L

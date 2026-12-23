@@ -86,6 +86,7 @@ data class BrinkState(
     val skipSilence: Boolean = false, val volumeBoost: Boolean = false,
     val transcript: List<TranscriptCue> = emptyList(), val transcriptLoading: Boolean = false,
     val transcriptEpisodeId: String? = null, @androidx.annotation.StringRes val transcriptError: Int? = null,
+    val transcriptSource: BrinkTranscriptSource = BrinkTranscriptSource.Publisher,
     val chapters: List<Chapter> = emptyList(), val chaptersEpisodeId: String? = null, val chaptersLoading: Boolean = false, @androidx.annotation.StringRes val chaptersError: Int? = null,
     /** Deselected chapter starts for [chaptersEpisodeId]; playback skips them. */
     val skippedChapters: Set<Long> = emptySet(),
@@ -3367,14 +3368,15 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun loadTranscript(episode: Episode) {
         val ticket = transcriptGate.advance()
         transcriptJob?.cancel()
-        mutableState.update { it.copy(transcriptEpisodeId = episode.id, transcript = emptyList(), transcriptLoading = true, transcriptError = null) }
+        mutableState.update { it.copy(transcriptEpisodeId = episode.id, transcript = emptyList(), transcriptLoading = true,
+            transcriptError = null, transcriptSource = BrinkTranscriptSource.Publisher) }
         transcriptJob = viewModelScope.launch {
             try {
                 var prepared: BrinkStudioCache.Entry? = null
-                val reading = repository.transcript(episode) { prepared = it }
-                fun publish(cues: List<TranscriptCue>) {
+                val reading = repository.readTranscript(episode) { prepared = it }
+                fun publish(result: BrinkLoadedTranscript) {
                     if (transcriptGate.accepts(ticket) && mutableState.value.transcriptEpisodeId == episode.id) {
-                        mutableState.update { it.copy(transcript = cues, transcriptLoading = false) }
+                        mutableState.update { it.copy(transcript = result.cues, transcriptLoading = false, transcriptSource = result.source) }
                     }
                 }
                 ensureActive()
@@ -3383,7 +3385,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 mutableState.map { it.current?.id == episode.id }.distinctUntilChanged().collectLatest { current ->
                     if (!current) publish(reading)
                     else BrinkTranscriptPlayback.follow(getApplication(), episode, entry).collect { verified ->
-                        publish(verified.ifEmpty { reading })
+                        publish(if (verified.isEmpty()) reading else BrinkLoadedTranscript(verified, BrinkTranscriptSource.Cloud))
                     }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -4524,7 +4526,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             val hasRecovery = withContext(Dispatchers.IO) { BrinkStorage.hasRecoveryPoint(getApplication()) }
                             librarySettingsEdits++; readLibrarySettings()
                             mutableState.update { it.copy(shows = shows, catalogVersion = catalogVersion, loaded = true, loadFailed = false, current = null,
-                                transcript = emptyList(), transcriptEpisodeId = null, chapters = emptyList(), chaptersEpisodeId = null,
+                                transcript = emptyList(), transcriptEpisodeId = null, transcriptSource = BrinkTranscriptSource.Publisher, chapters = emptyList(), chaptersEpisodeId = null,
                                 transcriptLoading = false, chaptersLoading = false, refreshing = false, loadingShows = emptySet(), showLoadErrors = emptyMap(), playbackError = null,
                                 searchResults = emptyList(), searchShows = emptyList(), searchQuery = "", searchStorefront = null,
                                 searchEpisodes = emptyList(), searchCorrection = null, searchError = null, discoveries = emptyList(), discoveryShows = emptyList(),

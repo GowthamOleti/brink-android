@@ -167,6 +167,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         BrinkDeviceTranscriber.start(context, episode.id, file)
     }
     val onDevice = needsDevice && cues.isNotEmpty()
+    val fromCloud = matching && state.transcriptSource == BrinkTranscriptSource.Cloud
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     // Settings › Transcripts: Brink+ settings, as on iPhone.
     val readingSettings by rememberBrinkTranscriptSettings()
@@ -373,7 +374,8 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
-                                        normalizedQuery.isEmpty() -> stringResource(if (onDevice) R.string.brink_ui2_transcript_search_this else R.string.brink_ui2_transcript_search_publisher)
+                                        normalizedQuery.isEmpty() -> stringResource(if (onDevice || fromCloud)
+                                            R.string.brink_ui2_transcript_search_this else R.string.brink_ui2_transcript_search_publisher)
                                         found == null -> stringResource(R.string.brink_ui2_searching)
                                         count == 0 -> stringResource(R.string.brink_library_no_matches)
                                         else -> stringResource(if (found.hasMore) R.string.brink_ui2_match_position_more else R.string.brink_ui2_match_position, matchIndex + 1, count)
@@ -394,6 +396,8 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                             // A timed publisher transcript needs no caption: the highlighted passage shows it follows playback.
                             when {
                                 onDevice -> stringResource(R.string.brink_ui_on_device_transcript_label)
+                                fromCloud -> stringResource(if (ready.timed) R.string.brink_ui2_transcript_cloud
+                                    else R.string.brink_ui2_transcript_cloud_untimed)
                                 ready.timed -> null
                                 else -> stringResource(R.string.brink_ui2_transcript_untimed)
                             }?.let { caption ->

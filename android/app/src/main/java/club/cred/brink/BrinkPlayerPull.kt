@@ -297,6 +297,7 @@ internal class PlayerCollapseDrag(
     val travel: Float,
     val feedback: () -> Unit,
     val dismiss: () -> Unit,
+    private val allowScrollCollapse: () -> Boolean = { true },
 ) : NestedScrollConnection {
     private var distance = 0f
     private var elastic = false
@@ -341,11 +342,11 @@ internal class PlayerCollapseDrag(
     }
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
-        if (source == NestedScrollSource.UserInput && distance > 0f && available.y < 0f)
+        if (allowScrollCollapse() && source == NestedScrollSource.UserInput && distance > 0f && available.y < 0f)
             Offset(0f, dragBy(available.y)) else Offset.Zero
 
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
-        if (source == NestedScrollSource.UserInput && available.y > 0f)
+        if (allowScrollCollapse() && source == NestedScrollSource.UserInput && available.y > 0f)
             Offset(0f, dragBy(available.y)) else Offset.Zero
 
     override suspend fun onPreFling(available: Velocity): Velocity {
@@ -356,16 +357,17 @@ internal class PlayerCollapseDrag(
 }
 
 @Composable
-internal fun Modifier.playerCollapse(onClose: () -> Unit): Modifier {
+internal fun Modifier.playerCollapse(onClose: () -> Unit, allowScrollCollapse: Boolean = true): Modifier {
     val pull = LocalPlayerPull.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current.density
     val height = LocalView.current.height
     val close by rememberUpdatedState(onClose)
     val feedback by rememberUpdatedState(LocalBrinkFeedback.current)
+    val canScrollCollapse by rememberUpdatedState(allowScrollCollapse)
     val drag = remember(pull, density, height) {
         PlayerCollapseDrag(pull, scope, density, brinkPullTravel(height, density),
-            { feedback(BrinkHaptic.Selection) }, { close() })
+            { feedback(BrinkHaptic.Selection) }, { close() }, { canScrollCollapse })
     }
     DisposableEffect(drag) {
         onDispose { if (pull?.collapsing == true) pull.reset() }

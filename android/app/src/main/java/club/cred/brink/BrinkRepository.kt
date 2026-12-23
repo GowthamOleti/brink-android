@@ -559,14 +559,16 @@ class BrinkRepository(context: Context) {
         catch (failure: Exception) { fallback().takeIf { it.isNotEmpty() } ?: throw failure }
     }
 
-    suspend fun transcript(episode: Episode): List<TranscriptCue> = transcript(episode, null)
+    suspend fun transcript(episode: Episode): List<TranscriptCue> = readTranscript(episode, null).cues
 
-    internal suspend fun transcript(episode: Episode, onProof: ((BrinkStudioCache.Entry) -> Unit)?): List<TranscriptCue> {
+    internal suspend fun readTranscript(episode: Episode, onProof: ((BrinkStudioCache.Entry) -> Unit)?): BrinkLoadedTranscript {
         var failure: Exception? = null
         val publisher = try { publisherTranscript(episode) }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (error: Exception) { failure = error; null }
-        if (!publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher)) return publisher
+        if (!publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher)) {
+            return BrinkLoadedTranscript(publisher, BrinkTranscriptSource.Publisher)
+        }
         val cloud = try { BrinkCloudTranscripts.transcript(app, episode) }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (error: Exception) { failure = failure ?: error; null }
@@ -578,7 +580,7 @@ class BrinkRepository(context: Context) {
         } else null
         BrinkCloudTranscripts.choose(publisher, reading)?.let { return it }
         failure?.let { throw it }
-        return publisher.orEmpty()
+        return BrinkLoadedTranscript(emptyList(), BrinkTranscriptSource.Publisher)
     }
 
     internal suspend fun publisherTranscript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->

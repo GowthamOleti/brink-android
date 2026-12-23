@@ -143,6 +143,8 @@
     <string name="brink_ui2_match_position">%1$d of %2$d</string>
     <string name="brink_ui2_match_position_more">%1$d of %2$d+</string>
     <string name="brink_ui2_transcript_untimed">Publisher text · This transcript has no timing information</string>
+    <string name="brink_ui2_transcript_cloud">Cloud transcript</string>
+    <string name="brink_ui2_transcript_cloud_untimed">Cloud transcript · Timing unavailable for this audio</string>
     <string name="brink_ui2_repair_read_failed">The last check could not be read. Start a new check to try again.</string>
     <string name="brink_ui2_repair_start_failed">The file check could not start. Your downloads were kept.</string>
     <string name="brink_ui2_repair_stop_failed">The check could not stop yet. Try again.</string>

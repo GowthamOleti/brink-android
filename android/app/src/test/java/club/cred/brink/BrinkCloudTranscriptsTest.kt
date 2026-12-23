@@ -130,11 +130,16 @@ class BrinkCloudTranscriptsTest {
         val untimedPublisher = listOf(TranscriptCue(0, 0, "publisher text"))
         val timedCloud = BrinkCloudTranscript(listOf(TranscriptCue(0, 500, "cloud")), timed = true)
         val readingCloud = BrinkCloudTranscript(listOf(TranscriptCue(0, 0, "cloud text")), timed = false)
-        assertSame(timedPublisher, BrinkCloudTranscripts.choose(timedPublisher, timedCloud))
-        assertSame(timedCloud.cues, BrinkCloudTranscripts.choose(untimedPublisher, timedCloud))
-        assertSame(untimedPublisher, BrinkCloudTranscripts.choose(untimedPublisher, readingCloud))
-        assertSame(readingCloud.cues, BrinkCloudTranscripts.choose(emptyList(), readingCloud))
-        assertSame(timedCloud.cues, BrinkCloudTranscripts.choose(null, timedCloud))
+        assertEquals(BrinkLoadedTranscript(timedPublisher, BrinkTranscriptSource.Publisher),
+            BrinkCloudTranscripts.choose(timedPublisher, timedCloud))
+        assertEquals(BrinkLoadedTranscript(timedCloud.cues, BrinkTranscriptSource.Cloud),
+            BrinkCloudTranscripts.choose(untimedPublisher, timedCloud))
+        assertEquals(BrinkLoadedTranscript(untimedPublisher, BrinkTranscriptSource.Publisher),
+            BrinkCloudTranscripts.choose(untimedPublisher, readingCloud))
+        assertEquals(BrinkLoadedTranscript(readingCloud.cues, BrinkTranscriptSource.Cloud),
+            BrinkCloudTranscripts.choose(emptyList(), readingCloud))
+        assertEquals(BrinkLoadedTranscript(timedCloud.cues, BrinkTranscriptSource.Cloud),
+            BrinkCloudTranscripts.choose(null, timedCloud))
         assertNull(BrinkCloudTranscripts.choose(null, null))
     }
 
@@ -165,7 +170,11 @@ class BrinkCloudTranscriptsTest {
         assertEquals(listOf("/api/transcript/policy", "/api/transcript/prepared"), calls)
         calls.clear()
         network = false
-        assertEquals(fetched, reader().transcript(app, episode))
+        val offline = checkNotNull(reader().transcript(app, episode))
+        assertEquals(fetched, offline)
+        val reading = checkNotNull(BrinkCloudTranscripts.choose(null, BrinkCloudTranscripts.present(offline.words, emptyList())))
+        assertEquals(BrinkTranscriptSource.Cloud, reading.source)
+        assertTrue(BrinkTranscriptSources.untimed(reading.cues))
         assertNull(reader().transcript(app, readEpisode("uncached")))
         assertTrue(calls.isEmpty())
     }
