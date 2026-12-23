@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for de. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">Audioclip</string>
+    <string name="brink_moment_discard">Lesezeichen verwerfen</string>
+    <string name="brink_moment_excerpt">Transkriptauszug speichern</string>
+    <string name="brink_moment_new">Neues Lesezeichen</string>
+    <string name="brink_morning_briefing">Morgen-Briefing</string>
+    <string name="brink_queue_new">neue warteliste</string>
+    <string name="brink_room_end">Session beenden</string>
+    <string name="brink_together">Gemeinsam hören</string>
+</resources>

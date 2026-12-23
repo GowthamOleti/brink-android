@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for ja. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">オーディオクリップ</string>
+    <string name="brink_moment_discard">ブックマークを破棄</string>
+    <string name="brink_moment_excerpt">文字起こしの抜粋を保存</string>
+    <string name="brink_moment_new">新規ブックマーク</string>
+    <string name="brink_morning_briefing">朝のブリーフィング</string>
+    <string name="brink_queue_new">新しいキュー</string>
+    <string name="brink_room_end">セッションを終了</string>
+    <string name="brink_together">一緒に聴く</string>
+</resources>

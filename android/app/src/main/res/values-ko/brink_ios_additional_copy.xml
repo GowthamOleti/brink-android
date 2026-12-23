@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for ko. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">오디오 클립</string>
+    <string name="brink_moment_discard">북마크 폐기</string>
+    <string name="brink_moment_excerpt">대본 발췌 저장</string>
+    <string name="brink_moment_new">새 북마크</string>
+    <string name="brink_morning_briefing">아침 브리핑</string>
+    <string name="brink_queue_new">새 대기열</string>
+    <string name="brink_room_end">세션 종료</string>
+    <string name="brink_together">함께 듣기</string>
+</resources>

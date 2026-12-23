@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,6 +31,17 @@ class BrinkSharedLocalizationTest {
             val queue = "Morning"
             assertEquals(localized.getString(R.string.brink_label_delete, queue), localized.getString(R.string.brink_queue_delete, queue))
             assertEquals(localized.getString(R.string.brink_bedtime_preset, 17), localized.getString(R.string.brink_commute_minutes, 17))
+            assertEquals(localized.getString(R.string.brink_bedtime_preset, 17), localized.getString(R.string.brink_queue_minutes, 17))
+        }
+    }
+
+    @Test fun localizedAlarmConflictFormatsBothArguments() {
+        val english = locale("en").getString(R.string.brink_alarm_conflict_detail, "QA show", "21:40")
+        for (tag in listOf("es", "es-MX", "es-419", "fr", "fr-CA")) {
+            val text = locale(tag).getString(R.string.brink_alarm_conflict_detail, "QA show", "21:40")
+            assertNotEquals(english, text)
+            assertTrue(text.contains("QA show"))
+            assertTrue(text.contains("21:40"))
         }
     }
 

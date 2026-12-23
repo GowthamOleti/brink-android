@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for pt-PT. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_discard">Descartar marcador</string>
+    <string name="brink_moment_excerpt">Guardar excerto da transcrição</string>
+    <string name="brink_moment_new">Novo marcador</string>
+</resources>

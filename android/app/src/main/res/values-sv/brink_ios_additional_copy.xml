@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for sv. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_discard">Släng bokmärke</string>
+    <string name="brink_moment_excerpt">Spara utdrag ur transkription</string>
+    <string name="brink_moment_new">Nytt bokmärke</string>
+    <string name="brink_together">Lyssna tillsammans</string>
+</resources>

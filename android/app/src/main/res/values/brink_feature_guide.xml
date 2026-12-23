@@ -11,7 +11,7 @@
     <string name="brink_guide_play_first">Play a public episode first, then open Share and choose Listen together.</string>
     <string name="brink_guide_review">Replay bookmarks and choose when to review them again with Brink+.</string>
     <string name="brink_guide_books">Open an episode’s notes or transcript. Books mentioned appears when Brink spots a likely title in English. Tap a timestamp to hear the passage.</string>
-    <string name="brink_guide_rare">After five eligible releases, Inbox and Listening stats highlight shows or topics you start at least 80% of the time.</string>
+    <string name="brink_guide_rare" formatted="false">After five eligible releases, Inbox and Listening stats highlight shows or topics you start at least 80% of the time.</string>
     <string name="brink_guide_rerun">In Inbox, Brink flags episodes that resemble one you finished. Open the episode to mark it played or dismiss the match.</string>
     <string name="brink_guide_no_show">No matching podcasts. Try another name or follow a show first.</string>
     <string name="brink_guide_more" translatable="false">@string/brink_ui_show_more_podcasts_ee5d0b</string>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for hi. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">ऑडियो क्लिप</string>
+    <string name="brink_moment_discard">बुकमार्क छोड़ दें</string>
+    <string name="brink_moment_excerpt">ट्रांसक्रिप्ट अंश सहेजें</string>
+    <string name="brink_moment_new">नया बुकमार्क</string>
+    <string name="brink_morning_briefing">सुबह की ब्रीफ़िंग</string>
+    <string name="brink_queue_new">नया क्यू</string>
+    <string name="brink_room_end">सेशन ख़त्म करें</string>
+    <string name="brink_together">साथ में सुनें</string>
+</resources>

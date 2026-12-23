@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for ar. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">مقطع صوتي</string>
+    <string name="brink_moment_discard">تجاهل العلامة</string>
+    <string name="brink_moment_excerpt">حفظ مقتطف النص</string>
+    <string name="brink_moment_new">علامة جديدة</string>
+    <string name="brink_morning_briefing">موجز الصباح</string>
+    <string name="brink_queue_new">قائمة جديدة</string>
+    <string name="brink_room_end">إنهاء الجلسة</string>
+    <string name="brink_together">الاستماع معًا</string>
+</resources>

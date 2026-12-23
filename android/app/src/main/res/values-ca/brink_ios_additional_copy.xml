@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for ca. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">Clip d\'àudio</string>
+    <string name="brink_moment_discard">Descarta el marcador</string>
+    <string name="brink_moment_excerpt">Desa el fragment de la transcripció</string>
+    <string name="brink_moment_new">Marcador nou</string>
+    <string name="brink_morning_briefing">Resum del matí</string>
+    <string name="brink_queue_new">cua nova</string>
+    <string name="brink_room_end">Finalitza la sessió</string>
+    <string name="brink_together">Escoltar junts</string>
+</resources>

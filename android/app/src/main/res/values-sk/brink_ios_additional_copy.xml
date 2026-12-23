@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for sk. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">Zvukový klip</string>
+    <string name="brink_moment_discard">Zahoď záložku</string>
+    <string name="brink_moment_excerpt">Ulož úryvok z prepisu</string>
+    <string name="brink_moment_new">Nová záložka</string>
+    <string name="brink_morning_briefing">Ranný prehľad dňa</string>
+    <string name="brink_queue_new">nové poradie</string>
+    <string name="brink_room_end">Ukonči prechádzku</string>
+    <string name="brink_together">Spoločné počúvanie</string>
+</resources>

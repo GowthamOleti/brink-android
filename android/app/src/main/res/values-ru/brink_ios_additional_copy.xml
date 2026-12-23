@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for ru. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">Аудиофрагмент</string>
+    <string name="brink_moment_discard">Не сохранять закладку</string>
+    <string name="brink_moment_excerpt">Сохранять отрывок расшифровки</string>
+    <string name="brink_moment_new">Новая закладка</string>
+    <string name="brink_morning_briefing">Утренняя сводка</string>
+    <string name="brink_queue_new">новая очередь</string>
+    <string name="brink_room_end">Завершить сеанс</string>
+    <string name="brink_together">Слушать вместе</string>
+</resources>

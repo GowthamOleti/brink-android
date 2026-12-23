@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Existing Brink iOS terminology for zh-Hant. Catalog SHA-256 0d958312701183beb089596653e046dcd282f53d32bb08586a0b19875d60a648. -->
+    <string name="brink_moment_clip">音訊片段</string>
+    <string name="brink_moment_discard">捨棄書籤</string>
+    <string name="brink_moment_excerpt">儲存逐字稿摘錄</string>
+    <string name="brink_moment_new">新增書籤</string>
+    <string name="brink_morning_briefing">早間簡報</string>
+    <string name="brink_queue_new">新待播清單</string>
+    <string name="brink_room_end">結束會話</string>
+    <string name="brink_together">一起聽</string>
+</resources>
