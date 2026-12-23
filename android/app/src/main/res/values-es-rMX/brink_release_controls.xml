@@ -69,7 +69,7 @@
     <string name="brink_guide_no_show">No se encontraron podcasts que coincidan. Prueba con otro nombre o sigue un podcast primero.</string>
     <string name="brink_guide_play_first">Reproduce primero un episodio público. Luego abre Compartir y elige Escuchar juntos.</string>
     <string name="brink_guide_radio">Encuentra emisoras de radio y podcasts en directo.</string>
-    <string name="brink_guide_rare">Tras cinco publicaciones que cumplan los requisitos, la bandeja de entrada y Estadísticas de escucha destacan los podcasts o temas que empiezas a escuchar al menos el 80 % de las veces.</string>
+    <string name="brink_guide_rare" formatted="false">Tras cinco publicaciones que cumplan los requisitos, la bandeja de entrada y Estadísticas de escucha destacan los podcasts o temas que empiezas a escuchar al menos el 80 % de las veces.</string>
     <string name="brink_guide_rerun">En la bandeja de entrada, Brink señala episodios parecidos a uno que ya terminaste. Abre el episodio para marcarlo como reproducido o descartar la coincidencia.</string>
     <string name="brink_guide_review">Vuelve a escuchar tus marcadores y elige cuándo repasarlos con Brink+.</string>
     <string name="brink_guide_shows">Elige un podcast para configurar su alarma, reproducción, descargas y alertas.</string>

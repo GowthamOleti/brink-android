@@ -69,7 +69,7 @@
     <string name="brink_guide_no_show">Aucun balado correspondant. Essayez un autre nom ou commencez par suivre un balado.</string>
     <string name="brink_guide_play_first">Lisez d’abord un épisode public, puis ouvrez Partager et choisissez Écouter ensemble.</string>
     <string name="brink_guide_radio">Trouvez des stations de radio et des balados en direct.</string>
-    <string name="brink_guide_rare">Après cinq publications admissibles, la boîte de réception et les statistiques d’écoute mettent en avant les balados ou les sujets que vous commencez à écouter au moins 80 % du temps.</string>
+    <string name="brink_guide_rare" formatted="false">Après cinq publications admissibles, la boîte de réception et les statistiques d’écoute mettent en avant les balados ou les sujets que vous commencez à écouter au moins 80 % du temps.</string>
     <string name="brink_guide_rerun">Dans la boîte de réception, Brink signale les épisodes qui ressemblent à un épisode que vous avez terminé. Ouvrez l’épisode pour le marquer comme lu ou écarter la correspondance.</string>
     <string name="brink_guide_review">Réécoutez vos signets et choisissez quand les revoir avec Brink+.</string>
     <string name="brink_guide_shows">Choisissez un balado pour configurer son alarme, sa lecture, ses téléchargements et ses alertes.</string>
