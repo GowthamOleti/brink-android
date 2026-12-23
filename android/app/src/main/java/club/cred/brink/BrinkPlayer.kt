@@ -130,14 +130,20 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
         if (draftPosition == null) bookmarksVisible = true
     }
     val hasBookmarks = remember(episode.id, state.bookmarks) { state.bookmarks.any { it.episodeId == episode.id } }
-    val transcriptShortcutAvailable = BrinkPlayerFeatureAvailability.transcript(episode, state)
+    val transcriptAvailable = BrinkPlayerFeatureAvailability.transcript(episode, state)
     // Settings › Transcripts › Show Transcript by Default (Brink+): opens once per episode, as soon as one exists.
     val transcriptSettings by rememberBrinkTranscriptSettings()
     val transcriptPlus = rememberBrinkPlusUnlocked()
+    // A paused or restored player may have no RSS link and no preparation attempt yet.
+    // Offer a manual lookup without auto-opening an empty reader or fetching on restore.
+    val studioCandidate = remember(episode.audio, episode.guid, episode.feedUrl, transcriptPlus, transcriptSettings.cloud) {
+        BrinkPlayerFeatureAvailability.canRequestStudio(episode, transcriptPlus, transcriptSettings.cloud)
+    }
+    val transcriptShortcutAvailable = transcriptAvailable || studioCandidate
     val showTranscriptByDefault = transcriptSettings.showByDefault && transcriptPlus
     var transcriptAutoOpened by rememberSaveable(episode.id) { mutableStateOf(false) }
-    LaunchedEffect(episode.id, transcriptShortcutAvailable, showTranscriptByDefault) {
-        if (showTranscriptByDefault && transcriptShortcutAvailable && !transcriptAutoOpened && state.current?.id == episode.id) {
+    LaunchedEffect(episode.id, transcriptAvailable, showTranscriptByDefault) {
+        if (showTranscriptByDefault && transcriptAvailable && !transcriptAutoOpened && state.current?.id == episode.id) {
             transcriptAutoOpened = true
             notesRequested = false
             transcriptVisible = true
@@ -706,8 +712,15 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                         stringResource(if (inlineNotes) R.string.brink_ui_close_show_notes_127683 else R.string.brink_ui_close_player_df6a15),
                                         Modifier.size(28.dp), tint = ink)
                                 }
-                                IconButton(onClick = { haptic(false); shelfSheet = true }) {
-                                    Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_more_d47d7c), tint = ink)
+                                Row {
+                                    if (transcriptShortcutAvailable) {
+                                        IconButton(onClick = { haptic(false); runShelf(BrinkShelfItem.Transcript) }) {
+                                            Icon(Icons.Default.Subtitles, stringResource(R.string.brink_ui_transcript_721164), tint = ink)
+                                        }
+                                    }
+                                    IconButton(onClick = { haptic(false); shelfSheet = true }) {
+                                        Icon(BrinkSymbols.MoreHoriz, stringResource(R.string.brink_ui_more_d47d7c), tint = ink)
+                                    }
                                 }
                             }
                         }

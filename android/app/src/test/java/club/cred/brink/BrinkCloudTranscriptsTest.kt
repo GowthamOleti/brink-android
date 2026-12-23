@@ -150,4 +150,24 @@ class BrinkCloudTranscriptsTest {
         assertEquals(text.length, masked.length)
         assertEquals("M•••••••••••", BrinkTranscriptExplicitWords.mask("Motherfucker"))
     }
+
+    @Test fun studioPlaybackKeyMatchesPublishedVergecastRecording() {
+        val audio = "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP4811902886.mp3"
+        assertEquals("c7c990d4df23327cec7d6b6646b210c56e5e4eb218267df4dc676e9e8e0cb4ac",
+            BrinkCloudTranscripts.scope(audio, "693e31d0-fb26-11f1-a8b9-2331ca311f74"))
+    }
+
+    @Test fun pausedTodayExplainedCanOpenStudioBeforePlaybackWithoutAnRssTranscript() {
+        val e = Episode("today", "vox", "How to make a Christmas classic", "Today, Explained", "",
+            "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP3310061239.mp3",
+            1783, "", 0, feedUrl = "https://feeds.megaphone.fm/VMP5705694065", guid = "7dcd9938-d05c-11f0-a63b-ab7e3e8a442a")
+        val preview = BrinkCatalogCodec.episode(BrinkCatalogCodec.preview(BrinkCatalogCodec.episode(e)), false)
+        assertEquals("ff83d92ccc48661dcaad642a5df7f5c04b916390f130c6f3c0d559d10dc099ed",
+            BrinkCloudTranscripts.scope(preview.audio, preview.guid))
+        assertFalse(BrinkPlayerFeatureAvailability.transcript(preview, BrinkState(current = preview)))
+        assertTrue(BrinkPlayerFeatureAvailability.canRequestStudio(preview, true, true))
+        assertFalse(BrinkPlayerFeatureAvailability.canRequestStudio(preview, false, true))
+        assertFalse(BrinkPlayerFeatureAvailability.canRequestStudio(preview, true, false))
+        assertFalse(BrinkPlayerFeatureAvailability.canRequestStudio(preview.copy(feedUrl = "https://example.org/rss?token=x"), true, true))
+    }
 }

@@ -75,4 +75,31 @@ class BrinkEpisodeFeaturePolicyTest {
         assertFalse(BrinkPlayerFeatureAvailability.chapters(current,
             BrinkState(current = current, durationMs = 1000, chaptersEpisodeId = current.id, chapters = listOf(Chapter(1000, "At end")))))
     }
+
+    @Test fun latePlusAccessPreparesThePlayingEpisodeOnce() {
+        val gate = BrinkTranscriptPreparationGate()
+        val settings = BrinkTranscriptSettings()
+        val locked = BrinkTranscriptPreparation.resolve(false, settings, true, false)
+        val unlocked = BrinkTranscriptPreparation.resolve(true, settings, true, false)
+        assertFalse(gate.begin("a", locked))
+        assertTrue(gate.begin("a", unlocked))
+        assertFalse(gate.begin(null, unlocked))
+        assertFalse(gate.begin("a", unlocked))
+        assertTrue(gate.begin("b", unlocked))
+        assertFalse(gate.begin("c", BrinkTranscriptPreparation.resolve(true, settings.copy(prepareDuringPlayback = false), true, false)))
+    }
+
+    @Test fun cachedLookupCanRetryWhenTheAllowedNetworkReturns() {
+        val gate = BrinkTranscriptPreparationGate()
+        val settings = BrinkTranscriptSettings(wifiOnly = true)
+        fun access(online: Boolean, metered: Boolean) = BrinkTranscriptPreparation.resolve(true, settings, online, metered)
+        assertTrue(gate.begin("a", access(false, false)))
+        assertFalse(gate.begin("a", access(true, true)))
+        assertTrue(gate.begin("a", access(true, false)))
+        assertFalse(gate.begin("a", access(true, false)))
+        assertFalse(gate.begin("a", access(false, false)))
+        assertTrue(gate.begin("a", access(true, false)))
+        assertFalse(gate.begin("a", BrinkTranscriptPreparation.resolve(true, settings.copy(cloud = false), true, false)))
+        assertTrue(gate.begin("a", access(true, false)))
+    }
 }

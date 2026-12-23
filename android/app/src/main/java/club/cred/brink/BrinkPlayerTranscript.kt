@@ -111,8 +111,11 @@ internal fun rememberTranscriptReaderState(episode: Episode, state: BrinkState, 
         }
     }
     val cues = publisherCues.ifEmpty { if (needsDevice) deviceCues else emptyList() }
-    LaunchedEffect(episode.id, episode.transcriptUrls) {
-        if (!matching || cues.isEmpty()) model.loadTranscript(episode)
+    val settings by rememberBrinkTranscriptSettings()
+    val access = BrinkTranscriptPreparation.resolve(rememberBrinkPlusUnlocked(), settings,
+        BrinkConnectivity.online.collectAsStateWithLifecycle().value, BrinkConnectivity.metered.collectAsStateWithLifecycle().value)
+    LaunchedEffect(episode.id, episode.transcriptUrls, episode.guid, episode.audio, access.cloudReachable) {
+        if (!matching || (cues.isEmpty() && !state.transcriptLoading)) model.loadTranscript(episode)
     }
     val document by produceState<BrinkTranscriptDocument?>(null, cues) {
         value = withContext(Dispatchers.Default) {
@@ -308,12 +311,13 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                     val failure = (deviceJob?.phase as? BrinkDeviceTranscriptPhase.Failed)?.message?.let { stringResource(it) }
                     EmptyCollection(
                         stringResource(if (hasPublisherLink) R.string.brink_ui_no_readable_transcript_7a8815 else R.string.brink_ui_no_publisher_transcript_652bd2),
-                        failure ?: if (hasPublisherLink) stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8)
+                        failure ?: if (!hasPublisherLink && !plusUnlocked) stringResource(R.string.brink_p15_tr_plus_footer)
+                            else if (hasPublisherLink) stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8)
                             else if (deviceAvailable) stringResource(R.string.brink_ui_transcribe_on_device_message) else "",
                         icon = Icons.Default.Subtitles, compact = true,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space100)) {
-                            if (hasPublisherLink) {
+                            if (hasPublisherLink || (plusUnlocked && readingSettings.cloud)) {
                                 BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
                             }
                             if (deviceAvailable) {

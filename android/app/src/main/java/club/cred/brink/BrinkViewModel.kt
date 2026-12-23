@@ -277,6 +277,19 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     init {
         viewModelScope.launch {
+            val gate = BrinkTranscriptPreparationGate()
+            val settings = withContext(Dispatchers.IO) { BrinkTranscriptSettingsStore.flow(application) }
+            val preparation = combine(BrinkPlusAccess.unlocked, settings,
+                BrinkConnectivity.online, BrinkConnectivity.metered, BrinkTranscriptPreparation.Companion::resolve)
+                .distinctUntilChanged()
+            val playback = mutableState.map { state ->
+                state.current?.takeIf { state.playing && state.loaded && !state.restoring && !state.loadFailed }
+            }.distinctUntilChanged()
+            combine(playback, preparation) { episode, access -> episode to access }.collect { (episode, access) ->
+                if (gate.begin(episode?.id, access) && episode != null) prepareTranscriptDuringPlayback(episode)
+            }
+        }
+        viewModelScope.launch {
             try {
                 coroutineScope {
                     // DownloadManager queries run independently of the catalog read. Publish
@@ -1354,7 +1367,6 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             skipBackSeconds = effective.skipBackSeconds,
             skipForwardSeconds = effective.skipForwardSeconds,
             playbackError = player.playerError?.let { failure -> playbackErrorText(failure.errorCode) }) }
-        prepareTranscriptDuringPlayback(current, player.isPlaying)
     }
     private fun updatePlaybackPosition() {
         controller?.let { mutablePosition.value = it.currentPosition.coerceAtLeast(0) }
@@ -3396,16 +3408,11 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         readBackgroundCatalogUpdates()
         if (!mutableState.value.restoring) onOpened(show.id)
     } }
-    private var preparedTranscriptFor: String? = null
-    private fun prepareTranscriptDuringPlayback(current: Episode?, playing: Boolean) {
-        current ?: return
+    private fun prepareTranscriptDuringPlayback(current: Episode) {
         val s = mutableState.value
-        if (!playing || preparedTranscriptFor == current.id) return
-        val previous = preparedTranscriptFor
-        preparedTranscriptFor = current.id
-        if (!BrinkTranscriptSettingsStore.effective(getApplication()).prepareDuringPlayback) return
+        if (!s.playing || s.current?.id != current.id || s.restoring) return
         if (current.chaptersUrl.isNotBlank() && s.chaptersEpisodeId != current.id && !s.chaptersLoading) loadChapters(current)
-        if (s.transcriptEpisodeId == null || s.transcriptEpisodeId == previous) loadTranscript(current)
+        if (s.transcriptEpisodeId != current.id || (s.transcript.isEmpty() && !s.transcriptLoading)) loadTranscript(current)
     }
     fun loadTranscript(episode: Episode) {
         val ticket = transcriptGate.advance()
