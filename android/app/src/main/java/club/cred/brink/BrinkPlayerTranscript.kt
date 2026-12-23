@@ -58,6 +58,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextDecoration
@@ -374,7 +375,6 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                         stringResource(if (searchOpen) R.string.brink_ui2_transcript_search_close else R.string.brink_ui2_transcript_search))
                                 }
                             }
-                            if (!searchOpen && !deviceRunning) BrinkBooks(episode, cues, model::seek)
                             if (searchOpen) {
                                 OutlinedTextField(value = searchQuery,
                                     onValueChange = { matchIndex = 0; searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
@@ -504,9 +504,9 @@ internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatc
     searchMatches.forEach { match ->
         addStyle(SpanStyle(background = matchBackground), match.start, match.endExclusive)
     }
-    // Changing weight as each word is spoken can rewrap the entire paragraph.
     if (activeRange != null && activeRange.first >= 0 && activeRange.last < length) {
-        addStyle(SpanStyle(color = activeColor, background = activeBackground), activeRange.first, activeRange.last + 1)
+        addStyle(SpanStyle(color = activeColor, background = activeBackground, fontWeight = FontWeight.Bold),
+            activeRange.first, activeRange.last + 1)
     }
 }
 

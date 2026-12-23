@@ -97,7 +97,7 @@ internal fun BrinkToolHost(tool: BrinkTool, state: BrinkState, model: BrinkViewM
                     Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                         Column {
                             BrinkListeningEpisode(episode)
-                            BrinkBooks(full, if (state.transcriptEpisodeId == episode.id) state.transcript else emptyList(), model::seek,
+                            BrinkBooks(full, emptyList(), model::seek,
                                 showStatus = true)
                         }
                     }
