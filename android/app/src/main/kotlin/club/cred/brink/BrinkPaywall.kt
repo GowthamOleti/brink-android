@@ -39,9 +39,8 @@ internal val brinkPlayPaywall: BrinkPaywallContent? = if (BrinkClosedBeta.enable
     { feature, onClose, openAppleAccess -> BrinkPaywall(feature, onClose, openAppleAccess) }
 }
 
-/** Brink+ features lock only in builds that can sell it, or when `-Pbrink.previewPlusLocks=true` previews the locks. */
-internal val brinkPlusLocksFeatures: Boolean =
-    BuildConfig.PLAY_BILLING_PUBLIC_KEY.isNotEmpty() || BuildConfig.PLUS_PREVIEW_LOCKS
+/** Checkout configuration is independent of whether this build requires Brink+ entitlement. */
+internal val brinkPlusLocksFeatures: Boolean = BuildConfig.PLUS_ENTITLEMENTS_REQUIRED
 
 /**
  * Keeps app-wide Brink+ access current while the app is open: Play ownership on every resume (it notices expiry,

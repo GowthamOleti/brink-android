@@ -27,8 +27,10 @@ internal object BrinkChapterSkipStore {
         }.getOrDefault(emptySet())
     }
 
-    fun write(context: Context, episodeId: String, skipped: Set<Long>, nowMs: Long = System.currentTimeMillis()) {
+    fun write(context: Context, episodeId: String, skipped: Set<Long>, nowMs: Long = System.currentTimeMillis(),
+        canAuthor: () -> Boolean = { BrinkPlusAccess.unlocked.value }) {
         require(episodeId.isNotBlank() && episodeId.length <= 4096 && skipped.size <= MAX_CHAPTERS && skipped.all { it >= 0 })
+        check(canAuthor() || read(context, episodeId).containsAll(skipped)) { "New chapter skips require Brink+" }
         val prefs = BrinkStorage.preferences(context, FAMILY)
         check(prefs.commitChanges {
             if (skipped.isEmpty()) remove(key(episodeId)) else {

@@ -34,16 +34,16 @@ internal enum class BrinkPlusFeature(@StringRes val title: Int) {
  * a result; a failed check keeps what was known. The file is excluded from Android backups, so a new device starts
  * locked until its own stores confirm access.
  *
- * Builds that cannot sell Brink+ (TV, Automotive, XR, and phone builds without Brink's Play Billing key) lock
- * nothing: there would be no way to unlock it.
+ * Closed-betas and developer builds can allow features without entitlement. The non-beta Play phone build
+ * enforces the entitlement independently of checkout availability.
  */
 internal object BrinkPlusAccess {
     private val store = BrinkPlusAccessStore(brinkPlusLocksFeatures)
 
-    /** True when the listener can use Brink+ features (always true in builds that cannot sell it). */
+    /** True when the listener can use Brink+ features under the current build policy. */
     val unlocked: StateFlow<Boolean> get() = store.unlocked
 
-    /** Whether this build sells Brink+ and therefore locks its features. */
+    /** Whether this build requires entitlement for Brink+ features. */
     val locksFeatures: Boolean get() = brinkPlusLocksFeatures
 
     fun install(context: Context) = store.install(context)

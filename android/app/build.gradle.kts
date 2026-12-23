@@ -95,9 +95,11 @@ android {
             require(playBillingKey.isNotEmpty()) { "RevenueCat reporting needs Brink's Play Billing licensing public key." }
         }
         buildConfigField("String", "REVENUECAT_GOOGLE_PUBLIC_SDK_KEY", "\"${revenueCatKey.takeIf { playPackage }.orEmpty()}\"")
-        // Lock Brink+ features in a build without Brink's Play Billing key, to check the locks and paywall entry points.
-        buildConfigField("boolean", "PLUS_PREVIEW_LOCKS",
-            (providers.gradleProperty("brink.previewPlusLocks").orNull == "true").toString())
+        // The non-beta Play app enforces entitlements even when checkout is unavailable.
+        // Developer builds can opt into the same locks without changing their package.
+        buildConfigField("boolean", "PLUS_ENTITLEMENTS_REQUIRED",
+            ((playPackage && closedBetaUntil == 0L) ||
+                providers.gradleProperty("brink.previewPlusLocks").orNull == "true").toString())
     }
 
     buildTypes {

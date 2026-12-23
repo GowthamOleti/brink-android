@@ -149,6 +149,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private val chapterSkipTick = object : Runnable {
         override fun run() {
             val player = engine ?: return
+            if (!BrinkPlusAccess.unlocked.value) return
             var timeline = chapterSkipTimeline ?: return
             // Duration is often unknown at transition time; rebuild once it is, so a final chapter can be skipped.
             if (timeline.durationMs == null && player.duration > 0) {
@@ -175,7 +176,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         handler.removeCallbacks(chapterSkipTick)
         chapterSkipJob?.cancel()
         chapterSkipId = id; chapterSkips = emptySet(); chapterSkipTimeline = null
-        if (id == null || closing) return
+        if (id == null || closing || !BrinkPlusAccess.unlocked.value) return
         chapterSkipJob = serviceScope.launch {
             try {
                 val app = this@BrinkPlaybackService
@@ -211,7 +212,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     }
 
     private fun observeRepeatedAds() {
-        val copy = resolvedDownloads[publisherAdId]?.takeIf { currentPlaybackSettings().skipRepeatedAds }
+        val copy = resolvedDownloads[publisherAdId]?.takeIf { effectivePlaybackSettings().skipRepeatedAds }
         if (copy == repeatCopy) return
         repeatJob?.cancel()
         repeatCopy = copy
@@ -248,7 +249,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         if (id != publisherAdId) skippedBreaks.clear()
         publisherAdId = id; publisherAdSource = null; publisherAdAuto = null
         observeRepeatedAds()
-        val settings = currentPlaybackSettings()
+        val settings = effectivePlaybackSettings()
         if (id == null || closing || (!settings.skipPublisherAds && !settings.skipRepeatedAds)) return
         publisherAdJob = serviceScope.launch {
             try {
@@ -274,7 +275,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         val player = engine ?: return
         val source = publisherAdSource ?: return
         val item = player.currentMediaItem
-        if (closing || !player.isPlaying || item?.mediaId != source.id) return
+        if (closing || !BrinkPlusAccess.unlocked.value || !player.isPlaying || item?.mediaId != source.id) return
         // A publisher video or another alternate transport has its own timing; local files are not feed audio.
         val uri = item.localConfiguration?.uri?.toString()
             ?.takeIf { it == source.audio && (it.startsWith("https://") || it.startsWith("http://")) } ?: return
@@ -619,6 +620,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             player.seekTo(target)
             return immediate(androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS))
         }
+        if (!BrinkPlusAccess.unlocked.value) return immediate(invalid())
         val expected = args.getLong("start", -1)
         if (expected < 0 || !(uri.startsWith("https://") || uri.startsWith("http://"))) return immediate(invalid())
         val result = com.google.common.util.concurrent.SettableFuture.create<androidx.media3.session.SessionResult>()
@@ -630,7 +632,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                     BrinkCatalogStore.episode(this@BrinkPlaybackService, id)
                 }.awaitResult()
                 ensureActive()
-                if (episode == null || episode.audio != uri || !current()) {
+                if (!BrinkPlusAccess.unlocked.value || episode == null || episode.audio != uri || !current()) {
                     result.set(invalid()); return@launch
                 }
                 val position = player.currentPosition
@@ -2188,6 +2190,8 @@ class BrinkPlaybackService : MediaLibraryService() {
         serviceScope.launch {
             BrinkPlusAccess.unlocked.collect {
                 applyPaidAudioEffects(effectivePlaybackSettings())
+                loadPublisherAds(force = true)
+                loadChapterSkips(force = true)
                 syncListeningTools()
             }
         }

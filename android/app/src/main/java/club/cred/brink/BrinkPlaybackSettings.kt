@@ -258,6 +258,8 @@ object BrinkPlaybackSettingsPolicy {
                 else -> global.trimMode
             },
             volumeBoost = playbackEffectsAllowed && (if (show.customPlayback) show.volumeBoost else global.volumeBoost),
+            skipPublisherAds = playbackEffectsAllowed && global.skipPublisherAds,
+            skipRepeatedAds = playbackEffectsAllowed && global.skipRepeatedAds,
             skipBackSeconds = if (show.hasCustomSkipIntervals) show.skipBackSeconds else global.skipBackSeconds,
             skipForwardSeconds = if (show.hasCustomSkipIntervals) show.skipForwardSeconds else global.skipForwardSeconds,
         )

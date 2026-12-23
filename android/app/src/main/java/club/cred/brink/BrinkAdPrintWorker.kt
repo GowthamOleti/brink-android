@@ -64,8 +64,8 @@ class BrinkAdPrintWorker(context: Context, params: WorkerParameters) : Coroutine
 
     companion object {
         private const val NAME = "brink-audio-prints"
-        fun enabled(context: Context) = BrinkStorage.preferences(context.applicationContext, "brink-native")
-            .getBoolean("skipRepeatedAds", false)
+        fun enabled(context: Context) = BrinkPlusAccess.unlocked.value &&
+            BrinkStorage.preferences(context.applicationContext, "brink-native").getBoolean("skipRepeatedAds", false)
 
         fun schedule(context: Context, first: String? = null) {
             runCatching {
