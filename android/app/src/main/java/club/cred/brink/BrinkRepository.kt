@@ -569,7 +569,7 @@ class BrinkRepository(context: Context) {
         if (!publisher.isNullOrEmpty() && !BrinkTranscriptSources.untimed(publisher)) return publisher
         val cloud = try { BrinkCloudTranscripts.transcript(app, episode) }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-            catch (_: Exception) { null }
+            catch (error: Exception) { failure = failure ?: error; null }
         if (cloud?.proof != null) onProof?.invoke(cloud)
         val reading = if (publisher.isNullOrEmpty() && cloud != null) {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {

@@ -5,8 +5,14 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.SocketTimeoutException
+import java.net.URL
+import kotlinx.coroutines.runBlocking
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], application = Application::class, manifest = Config.NONE)
@@ -142,6 +148,80 @@ class BrinkCloudTranscriptsTest {
         assertFalse(BrinkCloudTranscripts.requestable(episode.copy(audio = "https://cdn.example.com/a.mp3?auth_token=x"), privateFeed = false))
         assertFalse(BrinkCloudTranscripts.requestable(episode.copy(audio = "https://c10.patreonusercontent.com/a.mp3"), privateFeed = false))
     }
+
+    @Test fun cachedPreparedTranscriptIsReadableOfflineWithoutRequestingPolicy() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val episode = readEpisode("offline")
+        val key = BrinkCloudTranscripts.scope(episode.audio, episode.guid)
+        val calls = mutableListOf<String>()
+        var network = true
+        fun reader() = BrinkCloudTranscripts.Reader(connect = { url, _ ->
+            calls += URL(url).path
+            if (url.endsWith("/policy")) connection(url, policy())
+            else connection(url, ready("""{"start":0,"duration":1,"text":"Cached"}""", key = key))
+        }, canUseNetwork = { network })
+        val fetched = reader().transcript(app, episode)
+        assertEquals("Cached", fetched!!.words.single().text)
+        assertEquals(listOf("/api/transcript/policy", "/api/transcript/prepared"), calls)
+        calls.clear()
+        network = false
+        assertEquals(fetched, reader().transcript(app, episode))
+        assertNull(reader().transcript(app, readEpisode("uncached")))
+        assertTrue(calls.isEmpty())
+    }
+
+    @Test fun aDroppedReadRetriesOnlyOnceAndReturnsThePreparedWords() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val episode = readEpisode("timeout")
+        val key = BrinkCloudTranscripts.scope(episode.audio, episode.guid)
+        var reads = 0
+        val reader = BrinkCloudTranscripts.Reader(connect = { url, _ ->
+            if (url.endsWith("/policy")) connection(url, policy())
+            else {
+                reads++
+                if (reads == 1) connection(url, "", failure = SocketTimeoutException())
+                else connection(url, ready("""{"start":0,"duration":1,"text":"Recovered"}""", key = key))
+            }
+        }, canUseNetwork = { true })
+        assertEquals("Recovered", reader.transcript(app, episode)!!.words.single().text)
+        assertEquals(2, reads)
+    }
+
+    @Test fun denialsAndCatalogMissesDontRetryAndLaterLookupsCanSucceed() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val episode = readEpisode("retry")
+        val key = BrinkCloudTranscripts.scope(episode.audio, episode.guid)
+        var reads = 0
+        val reader = BrinkCloudTranscripts.Reader(connect = { url, _ ->
+            if (url.endsWith("/policy")) connection(url, policy())
+            else when (++reads) {
+                1 -> connection(url, "", status = 403)
+                2 -> connection(url, "", status = 204)
+                else -> connection(url, ready("""{"start":0,"duration":1,"text":"Now ready"}""", key = key))
+            }
+        }, canUseNetwork = { true })
+        assertTrue(runCatching { reader.transcript(app, episode) }.exceptionOrNull() is IOException)
+        assertEquals(1, reads)
+        assertNull(reader.transcript(app, episode))
+        assertEquals(2, reads)
+        assertEquals("Now ready", reader.transcript(app, episode)!!.words.single().text)
+        assertEquals(3, reads)
+    }
+
+    private fun policy() =
+        """{"schema":1,"mode":"active","smartSkip":true,"liveOpening":false,"firstTextSeconds":12,"revision":0,"adRevision":0,"episodes":{}}"""
+
+    private fun readEpisode(id: String) = Episode(id = "test-$id", showId = "s", title = "t", showTitle = "s",
+        description = "", audio = "https://cdn.example.com/$id.mp3", durationSeconds = 60, date = "", artwork = 0, guid = id)
+
+    private fun connection(url: String, body: String, status: Int = 200, failure: IOException? = null) =
+        object : HttpURLConnection(URL(url)) {
+            override fun connect() = Unit
+            override fun disconnect() = Unit
+            override fun usingProxy() = false
+            override fun getResponseCode(): Int { failure?.let { throw it }; return status }
+            override fun getInputStream() = ByteArrayInputStream(body.toByteArray())
+        }
 
     @Test fun explicitWordsAreMaskedWithoutChangingLength() {
         val text = "What the fuck, this is shitty. Classic pass."

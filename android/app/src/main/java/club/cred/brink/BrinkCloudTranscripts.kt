@@ -10,7 +10,10 @@ import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
 import java.io.InputStreamReader
+import java.io.IOException
 import java.net.HttpURLConnection
+import java.net.SocketException
+import java.net.SocketTimeoutException
 import java.net.URI
 import java.net.URL
 import java.security.MessageDigest
@@ -128,9 +131,9 @@ internal object BrinkCloudTranscripts {
             requestable(episode, privateFeed(context, episode))
 
     private fun networkAllowed(context: Context): Boolean {
-        if (!BrinkTranscriptSettingsStore.current(context).wifiOnly) return true
         val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false
-        return !manager.isActiveNetworkMetered
+        if (manager.activeNetwork == null) return false
+        return !BrinkTranscriptSettingsStore.current(context).wifiOnly || !manager.isActiveNetworkMetered
     }
 
     /** One catalog read, validated as iPhone `validCatalog`; [words] keep the server clock. */
@@ -322,29 +325,6 @@ internal object BrinkCloudTranscripts {
         else -> null
     }
 
-    // Policy: kept in memory and in a tiny preferences file so a cold start doesn't wait on it.
-    @Volatile private var policy: Policy? = null
-    @Volatile private var policyCheckedAt = 0L
-    @Volatile private var policyFresh = false
-
-    private fun policy(context: Context, register: (HttpURLConnection) -> Unit): Policy {
-        val now = System.currentTimeMillis()
-        val known = policy ?: BrinkStorage.preferences(context, PREFS).getString(POLICY_KEY, null)?.let(::parsePolicy)
-        if (known != null && now - policyCheckedAt < if (policyFresh) POLICY_FRESH_MS else POLICY_RETRY_MS) return known
-        policyCheckedAt = now
-        val fetched = runCatching {
-            val connection = open("$ENDPOINT/api/transcript/policy", POLICY_TIMEOUT_MS)
-            register(connection)
-            try {
-                if (connection.responseCode != 200) null
-                else connection.inputStream.use { BrinkBoundedFeedInputStream(it, MAX_POLICY_BYTES.toLong()).reader().readText() }
-                    .let { raw -> parsePolicy(raw)?.also { BrinkStorage.preferences(context, PREFS).edit { putString(POLICY_KEY, raw) } } }
-            } finally { connection.disconnect() }
-        }.getOrNull()
-        policyFresh = fetched != null
-        return (fetched ?: known ?: Policy.standard).also { policy = it }
-    }
-
     private fun open(url: String, timeout: Int): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
         connectTimeout = minOf(timeout, CONNECT_TIMEOUT_MS)
         readTimeout = timeout
@@ -390,36 +370,88 @@ internal object BrinkCloudTranscripts {
         }.getOrNull()
     }
 
+    private val reader = Reader()
+
     suspend fun transcript(context: Context, episode: Episode): BrinkStudioCache.Entry? {
         val app = context.applicationContext
         if (!eligible(app, episode)) return null
-        return cancellablePublisherRequest { register ->
+        return reader.transcript(app, episode)
+    }
+
+    /** The prepared read only. Both policy and catalog requests obey the same network preference. */
+    internal class Reader(
+        private val connect: (String, Int) -> HttpURLConnection = ::open,
+        private val canUseNetwork: (Context) -> Boolean = ::networkAllowed,
+    ) {
+        @Volatile private var knownPolicy: Policy? = null
+        @Volatile private var policyCheckedAt = 0L
+        @Volatile private var policyFresh = false
+
+        private fun policy(context: Context, register: (HttpURLConnection) -> Unit): Policy {
+            val known = knownPolicy ?: BrinkStorage.preferences(context, PREFS).getString(POLICY_KEY, null)?.let(::parsePolicy)
+            if (!canUseNetwork(context)) return known ?: Policy.standard
+            val now = System.currentTimeMillis()
+            if (known != null && now - policyCheckedAt < if (policyFresh) POLICY_FRESH_MS else POLICY_RETRY_MS) return known
+            policyCheckedAt = now
+            val fetched = try {
+                val connection = connect("$ENDPOINT/api/transcript/policy", POLICY_TIMEOUT_MS)
+                register(connection)
+                try {
+                    if (connection.responseCode != 200) null
+                    else connection.inputStream.use { BrinkBoundedFeedInputStream(it, MAX_POLICY_BYTES.toLong()).reader().readText() }
+                        .let { raw -> parsePolicy(raw)?.also { BrinkStorage.preferences(context, PREFS).edit { putString(POLICY_KEY, raw) } } }
+                } finally { connection.disconnect() }
+            } catch (_: IOException) {
+                null
+            }
+            policyFresh = fetched != null
+            return (fetched ?: known ?: Policy.standard).also { knownPolicy = it }
+        }
+
+        suspend fun transcript(app: Context, episode: Episode): BrinkStudioCache.Entry? = cancellablePublisherRequest { register ->
             val scope = scope(episode.audio, episode.guid)
             val policy = policy(app, register)
             if (!policy.permitsPreparedRead(scope)) return@cancellablePublisherRequest null
             val version = policy.version(scope)
             val file = cacheFile(app, episode)
             BrinkStudioCache.read(file, scope, version)?.let { return@cancellablePublisherRequest it }
+
             fun fallback() = legacy(app, episode, scope, version)
-            if (!networkAllowed(app)) return@cancellablePublisherRequest fallback()
-            val connection = open(preparedUrl(scope, policy), READ_TIMEOUT_MS)
-            register(connection)
-            try {
-                if (connection.responseCode != 200) return@cancellablePublisherRequest fallback()
-                val localTiming = connection.getHeaderField("X-Brink-Timing") == "local"
-                val catalog = connection.inputStream.use { parseCatalog(it) } ?: return@cancellablePublisherRequest null
-                if (!catalog.valid(scope)) return@cancellablePublisherRequest null
-                val entry = BrinkStudioCache.Entry(catalog.words, catalog.proof.takeUnless { localTiming })
+            if (!canUseNetwork(app)) return@cancellablePublisherRequest fallback()
+            fun read(): BrinkStudioCache.Entry? {
+                val connection = connect(preparedUrl(scope, policy), READ_TIMEOUT_MS)
+                register(connection)
                 try {
-                    BrinkStudioCache.write(file, scope, version, entry)
-                    val base = "transcript-cloud-${identity(episode)}"
-                    File(app.cacheDir, "$base.meta").delete()
-                    File(app.cacheDir, "$base.json").delete()
-                } catch (_: java.io.IOException) { /* Cache is optional. */ }
-                entry
-            } catch (_: java.io.IOException) {
-                fallback()
-            } finally { connection.disconnect() }
+                    when (val status = connection.responseCode) {
+                        204 -> return null
+                        200 -> Unit
+                        else -> throw IOException("Prepared transcript unavailable (HTTP $status)")
+                    }
+                    val localTiming = connection.getHeaderField("X-Brink-Timing") == "local"
+                    val catalog = connection.inputStream.use { parseCatalog(it) }
+                        ?: throw IOException("Invalid prepared transcript")
+                    if (!catalog.valid(scope)) throw IOException("Invalid prepared transcript")
+                    return BrinkStudioCache.Entry(catalog.words, catalog.proof.takeUnless { localTiming })
+                } finally { connection.disconnect() }
+            }
+            val entry = try {
+                try { read() }
+                catch (failure: IOException) {
+                    // Match iOS's bounded retry for a dropped read. Misses, denials and bad catalogs never retry here.
+                    if ((failure !is SocketTimeoutException && failure !is SocketException) || !canUseNetwork(app)) throw failure
+                    read()
+                }
+            } catch (failure: IOException) {
+                return@cancellablePublisherRequest fallback() ?: throw failure
+            } ?: return@cancellablePublisherRequest fallback()
+
+            try {
+                BrinkStudioCache.write(file, scope, version, entry)
+                val base = "transcript-cloud-${identity(episode)}"
+                File(app.cacheDir, "$base.meta").delete()
+                File(app.cacheDir, "$base.json").delete()
+            } catch (_: IOException) { /* Cache is optional. */ }
+            entry
         }
     }
 
