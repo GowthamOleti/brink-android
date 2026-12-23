@@ -35,7 +35,7 @@ internal object BrinkDownloadPlaylistCandidates {
             }
             return Page(ids.asSequence().filter { it !in downloads && !BrinkArchiveStore(context).isArchived(it) }.mapNotNull { BrinkCatalogStore.preview(context, it) }.toList(), if (offset + ids.size >= total) 0 else offset + ids.size)
         }
-        if (!key.startsWith("smart:")) return Page(emptyList(), 0)
+        if (!key.startsWith("smart:") || !BrinkPlusAccess.unlocked.value) return Page(emptyList(), 0)
         val collections = BrinkCollectionsStore(context).snapshot()
         val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return Page(emptyList(), 0)
         playlist.rules.resultLimit?.let { limit ->
@@ -60,7 +60,7 @@ internal object BrinkDownloadPlaylistCandidates {
             val first = page(context, key, 0, emptyMap()).episodes.take(count)
             return first.filter { it.id !in downloads && !archive.isArchived(it.id) }
         }
-        if (!key.startsWith("smart:")) return emptyList()
+        if (!key.startsWith("smart:") || !BrinkPlusAccess.unlocked.value) return emptyList()
         val collections = BrinkCollectionsStore(context).snapshot()
         val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return emptyList()
         val all = sequence {
@@ -95,7 +95,7 @@ internal object BrinkDownloadPlaylistCandidates {
             }
             return false
         }
-        if (!key.startsWith("smart:")) return false
+        if (!key.startsWith("smart:") || !BrinkPlusAccess.unlocked.value) return false
         val collections = BrinkCollectionsStore(context).snapshot()
         val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return false
         val episode = BrinkCatalogStore.preview(context, episodeId) ?: return false

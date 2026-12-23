@@ -191,6 +191,8 @@ internal fun BrinkPlaylistGrid(
     onProfile: (() -> Unit)? = null,
     onEdit: (String) -> Unit = onOpen,
 ) {
+    val paywall = LocalBrinkPlusPaywall.current
+    val smartAllowed = rememberBrinkPlusUnlocked()
     var search by rememberSaveable { mutableStateOf("") }
     val playlistLayout by model.playlistLayout.collectAsStateWithLifecycle()
     val sort = playlistLayout.sort
@@ -263,9 +265,21 @@ internal fun BrinkPlaylistGrid(
     val smartTop by produceState(
         BrinkPageMemory.get<Pair<Pair<Long, Map<String, BrinkSmartRules>>, Map<String, List<Episode>>>>(smartCoverMemory)
             ?.takeIf { it.first == (smartVersion to smartRules) }?.second ?: emptyMap(),
-        smartRules, state.catalogVersion, state.followed, state.folders, state.completed, state.liked, state.archived, constrainedDevice,
+        smartRules, state.catalogVersion, state.followed, state.folders, state.completed, state.liked, state.archived, constrainedDevice, smartAllowed,
     ) {
         if (smartRules.isEmpty()) { value = emptyMap(); return@produceState }
+        if (!smartAllowed) {
+            try {
+                value = model.readCatalog { app, check ->
+                    val stored = BrinkSmartPlaylistMembershipStore(app)
+                    smartRules.keys.associateWith { id ->
+                        batchedPreviews(app, stored.read(id).orEmpty().take(if (constrainedDevice) 1 else 8), check).toList()
+                    }
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { value = emptyMap() }
+            return@produceState
+        }
         val key = smartVersion to smartRules
         BrinkPageMemory.get<Pair<Pair<Long, Map<String, BrinkSmartRules>>, Map<String, List<Episode>>>>(smartCoverMemory)
             ?.takeIf { it.first == key }?.let { value = it.second; return@produceState }
@@ -375,6 +389,7 @@ internal fun BrinkPlaylistGrid(
             state.downloads.asSequence().filter { it.value.status == android.app.DownloadManager.STATUS_SUCCESSFUL }.map { it.key }.toSet(),
             state.liked, System.currentTimeMillis(), state.archived, BrinkPlaylistGenres.fromShows(state.shows))
         return model.readCatalog { app, check ->
+            if (!BrinkPlusAccess.unlocked.value) return@readCatalog BrinkSmartPlaylistMembershipStore(app).read(folder.key.removePrefix("smart:")).orEmpty().take(100)
             BrinkSmartPlaylistEngine.evaluate(smartPlaylistCandidates(app, rules, context.liked, check), rules, context,
                 rules.resultLimit ?: BrinkSmartPlaylistEngine.MAX_RESULTS, check).ids.take(100)
         }
@@ -542,7 +557,6 @@ internal fun BrinkPlaylistGrid(
                     FirstPlaylistGuide(largeText)
                 }
             }
-            // Smart playlists are free, as on iPhone since 12-11: suggestions add one with a tap.
             if (readable && query.isEmpty() && !reordering && suggestions.isNotEmpty()) item(key = "smart-suggestions", span = { GridItemSpan(maxLineSpan) }) {
                 Column(
                     modifier = Modifier.padding(top = BrinkSpacing.space100, bottom = BrinkSpacing.space150),
@@ -554,7 +568,7 @@ internal fun BrinkPlaylistGrid(
                         BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
                             suggestions.forEach { suggestion ->
                                 ListItem(
-                                    onClick = { if (writable) { feedback(BrinkHaptic.Confirm); suggestion.add() } },
+                                    onClick = { if (writable && brinkPlusAllows(paywall, BrinkPlusFeature.SmartPlaylists)) { feedback(BrinkHaptic.Confirm); suggestion.add() } },
                                     leadingContent = { SmartSuggestionIcon(suggestion) }, enabled = writable,
                                     trailingContent = { Icon(BrinkSymbols.Add, null) },
                                     supportingContent = { Text(suggestion.caption) },
@@ -576,7 +590,7 @@ internal fun BrinkPlaylistGrid(
                             items(suggestions.size, key = { suggestions[it].key }) { index ->
                                 val suggestion = suggestions[index]
                                 val (fill, ink) = brinkPastelPair(suggestion.accent)
-                                Surface(onClick = { feedback(BrinkHaptic.Confirm); suggestion.add() }, enabled = writable,
+                                Surface(onClick = { if (brinkPlusAllows(paywall, BrinkPlusFeature.SmartPlaylists)) { feedback(BrinkHaptic.Confirm); suggestion.add() } }, enabled = writable,
                                     shape = MaterialTheme.shapes.extraLarge, color = fill, contentColor = ink,
                                     modifier = Modifier.widthIn(max = 240.dp)) {
                                     Row(Modifier.padding(start = BrinkSpacing.space150, end = BrinkSpacing.space200,

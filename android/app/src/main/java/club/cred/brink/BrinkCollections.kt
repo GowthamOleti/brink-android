@@ -48,7 +48,10 @@ internal class BrinkCollectionsStore(private val context: Context) {
         val remainingFolders = value.folders.mapTo(HashSet()) { it.id }
         val remainingSmart = value.smartPlaylists.mapTo(HashSet()) { it.id }
         old.folders.filterNot { it.id in remainingFolders }.forEach { BrinkStorage.removeCollectionRecord(context, key("folder", it.id)) }
-        old.smartPlaylists.filterNot { it.id in remainingSmart }.forEach { BrinkStorage.removeCollectionRecord(context, key("smart", it.id)) }
+        old.smartPlaylists.filterNot { it.id in remainingSmart }.forEach {
+            BrinkStorage.removeCollectionRecord(context, key("smart", it.id))
+            BrinkStorage.removeCollectionRecord(context, smartMembershipKey(it.id))
+        }
         val manifest = JSONObject().put("version", 1).put("generation", java.util.UUID.randomUUID().toString())
             .put("folders", JSONArray(value.folders.map { it.id })).put("smartPlaylists", JSONArray(value.smartPlaylists.map { it.id })).toString()
         BrinkStorage.write(context, MANIFEST, manifest)
@@ -61,6 +64,7 @@ internal class BrinkCollectionsStore(private val context: Context) {
         private const val MAX_COLLECTIONS = 500
         private const val MAX_MEMBERS = 10_000
         private const val MAX_CHARS = 1024 * 1024
+        internal fun smartMembershipKey(id: String) = key("smart-membership", id)
         private fun key(kind: String, id: String): String = PREFIX + kind + "/" + MessageDigest.getInstance("SHA-256")
             .digest(id.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
         private fun identifier(raw: Any?): String = (raw as? String)?.also {

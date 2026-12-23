@@ -195,6 +195,8 @@ internal class BrinkAutoPlaySelector(context: Context) {
             is BrinkAutoPlaySource.Smart -> {
                 val collections = BrinkCollectionsStore(app).snapshot()
                 val smart = collections.smartPlaylists.firstOrNull { it.id == source.id } ?: return null
+                if (!BrinkPlusAccess.unlocked.value) return BrinkAutoPlayPolicy.nextInOrder(
+                    BrinkSmartPlaylistMembershipStore(app).read(smart.id).orEmpty(), currentId, ::eligible)
                 // Treat the just-finished episode as unplayed so it keeps its place in the ordering. Its completion saved
                 // the end position, which also made it "in progress", so an Unplayed playlist dropped it and autoplay
                 // restarted from the top of the list.

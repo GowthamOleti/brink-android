@@ -431,6 +431,14 @@ internal class BrinkAutoBrowseRepository(context: Context) {
             }
             "smart" -> {
                 val smart = saved.smartPlaylists.firstOrNull { it.id == n.id } ?: return emptyList()
+                if (!BrinkPlusAccess.unlocked.value) {
+                    val frozen = BrinkSmartPlaylistMembershipStore(app).read(smart.id).orEmpty()
+                    val episodes = BrinkCatalogStore.previews(app, frozen.drop(n.offset).take(49)).filterNotNull()
+                    val result = fits(episodes.map { playable(it, progress) }).toMutableList()
+                    if (result.isNotEmpty() && n.offset + result.size < frozen.size)
+                        result.add(folder(node(n.kind, n.id, n.offset + result.size), app.getString(R.string.brink_ui2_auto_more_episodes_in_window)))
+                    return result
+                }
                 val ctx = BrinkSmartPlaylistContext(followed, saved.folders, progress.completed,
                     progress.resumes.filterValues { it.positionMs > 0 }.keys, BrinkDownloads(app).snapshot().filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys,
                     native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(), archived, BrinkPlaylistGenres.fromCatalog(app))

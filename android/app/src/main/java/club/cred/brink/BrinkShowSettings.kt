@@ -455,6 +455,7 @@ private fun BrinkShowSettingsSheet(
                     }
                     PodcastSettingsPage.Playlists -> items(smartPlaylists, key = { it.id }) { playlist ->
                         val membership = BrinkSmartPlaylistMembership.of(playlist.rules, show.id)
+                        val paywall = LocalBrinkPlusPaywall.current
                         val matchesGenre = BrinkPlaylistGenres.matches(show, playlist.rules.genres)
                         Surface(shape = MaterialTheme.shapes.large) {
                             BrinkSettingsSwitch(
@@ -469,7 +470,8 @@ private fun BrinkShowSettingsSheet(
                                 matchesGenre && membership.included, enabled && matchesGenre && membership != BrinkSmartPlaylistMembership.Folder,
                                 literal = true,
                             ) { include ->
-                                model.saveSmartPlaylist(playlist.id, playlist.name,
+                                if (brinkPlusAllows(paywall, BrinkPlusFeature.SmartPlaylists))
+                                    model.saveSmartPlaylist(playlist.id, playlist.name,
                                     BrinkSmartPlaylistMembership.toggle(playlist.rules, show.id, include, followedShows))
                             }
                         }

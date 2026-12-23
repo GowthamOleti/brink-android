@@ -109,9 +109,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     var creating by rememberSaveable { mutableStateOf<PlaylistKind?>(null) }
     var editingSmart by rememberSaveable { mutableStateOf(false) }
     val plusPaywall = LocalBrinkPlusPaywall.current
-    // Smart playlists are free, as on iPhone since 12-11 (creating, editing and suggestions). Automatic downloads
-    // of a playlist stay Brink+.
-    val editSmart = { editingSmart = true }
+    val smartAllowed = rememberBrinkPlusUnlocked()
+    val editSmart: () -> Unit = { if (brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists)) editingSmart = true }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     // A fresh open from Library or Profile ([opening]) shows the playlists, not the one left open on an
     // earlier visit; coming back from a show or episode page keeps it.
@@ -162,7 +161,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     val archivedInManual = remember(manual?.episodeIds, state.archived) {
         manual?.episodeIds?.filter { it in state.archived }.orEmpty()
     }
-    if (!hasSelection && !state.librarySettings.playlistStartersInitialized) {
+    if (smartAllowed && !hasSelection && !state.librarySettings.playlistStartersInitialized) {
         val recovery by BrinkGoogleSync.signInRecovery.collectAsStateWithLifecycle()
         val sync by BrinkGoogleSync.status.collectAsStateWithLifecycle()
         val newReleases = stringResource(R.string.brink_collection_new_releases)
@@ -188,8 +187,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }
     }
     var minute by remember { mutableLongStateOf(System.currentTimeMillis() / 60_000) }
-    LaunchedEffect(smart?.rules?.releasedWithinDays) {
-        if (smart?.rules?.releasedWithinDays != null) while (true) {
+    LaunchedEffect(smartAllowed, smart?.rules?.releasedWithinDays) {
+        if (smartAllowed && smart?.rules?.releasedWithinDays != null) while (true) {
             minute = System.currentTimeMillis() / 60_000
             delay(60_000)
         }
@@ -205,7 +204,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     // The last result per kind seeds the next visit (tagged with its playlist, so another playlist still starts empty).
     val smartMemory = BrinkPageMemory.key("playlist:smart")
     val manualMemory = BrinkPageMemory.key("playlist:manual")
-    val smartRead by produceState<Pair<PlaylistPageKey, BrinkSmartPlaylistResult>?>(BrinkPageMemory.get(smartMemory), smart?.id, smart?.rules, state.catalogVersion, smartContext, visibleCount, membership == null, detailQuery, view, showFilter) {
+    val smartRead by produceState<Pair<PlaylistPageKey, BrinkSmartPlaylistResult>?>(BrinkPageMemory.get(smartMemory), smart?.id, smart?.rules, state.catalogVersion, smartContext, visibleCount, membership == null, detailQuery, view, showFilter, smartAllowed) {
         val playlist = smart
         val rules = playlist?.rules
         if (playlist == null || rules == null) { value = null; return@produceState }
@@ -214,21 +213,33 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         if (detailQuery.isNotEmpty()) delay(200)
         try {
             value = BrinkPageMemory.remember(smartMemory, PlaylistPageKey(playlist.id, detailQuery, view, showFilter) to model.readCatalog { app, check ->
+                val membershipStore = BrinkSmartPlaylistMembershipStore(app)
+                val epoch = BrinkStorage.restoreEpoch()
+                val entitled = BrinkPlusAccess.unlocked.value
+                val saved = if (entitled) null else membershipStore.read(playlist.id)
                 val previews = smartPlaylistCandidates(app, rules, smartContext.liked, check)
                 val pageSize = maxOf(visibleCount, 100)
+                val ranked = if (saved == null) {
+                    val result = BrinkSmartPlaylistEngine.evaluate(previews, rules, smartContext,
+                        rules.resultLimit ?: BrinkSmartPlaylistEngine.MAX_RESULTS, check)
+                    check()
+                    val ids = membershipStore.record(playlist, result.ids, epoch, legacyRead = !entitled)
+                    if (ids == result.ids && entitled && BrinkPlusAccess.unlocked.value) result
+                    else BrinkSmartPlaylistResult(batchedPreviews(app, ids, check).toList(), ids.size)
+                } else BrinkSmartPlaylistResult(batchedPreviews(app, saved, check).toList(), saved.size)
                 // Caps that depend on the other matches (limit, length, show limits) and any view order rank the
                 // playlist first, then search, filter and sort what it holds, so membership never changes.
                 val capped = rules.resultLimit != null || rules.playlistMinutes != null || rules.showLimits.isNotEmpty()
-                if (reordered || detailQuery.isNotEmpty() && capped) {
-                    val ranked = BrinkSmartPlaylistEngine.evaluate(previews, rules, smartContext,
-                        rules.resultLimit ?: BrinkSmartPlaylistEngine.MAX_RESULTS, check)
+                if (!entitled || !BrinkPlusAccess.unlocked.value || reordered || detailQuery.isNotEmpty() && capped) {
                     val matched = ranked.episodes.filter { (detailQuery.isEmpty() || it.matchesCollectionQuery(detailQuery)) &&
                         (showFilter == null || it.showId == showFilter) }
                     val ordered = BrinkPlaylistViewOrder.sorted(matched, view.sort, collator)
                     BrinkSmartPlaylistResult(ordered.take(pageSize), ordered.size)
                 } else {
-                    val candidates = if (detailQuery.isEmpty()) previews else previews.filter { check(); it.matchesCollectionQuery(detailQuery) }
-                    BrinkSmartPlaylistEngine.evaluate(candidates, rules, smartContext, pageSize, check)
+                    if (detailQuery.isEmpty()) ranked.copy(episodes = ranked.episodes.take(pageSize))
+                    else BrinkSmartPlaylistEngine.evaluate(
+                        smartPlaylistCandidates(app, rules, smartContext.liked, check).filter { check(); it.matchesCollectionQuery(detailQuery) },
+                        rules, smartContext, pageSize, check)
                 }
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
@@ -290,9 +301,13 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     val arrival = Modifier.fillMaxSize().brinkPageArrival(selected, back = !hasSelection)
     if (!hasSelection) collectionState.SaveableStateProvider("playlist-grid") {
         Box(arrival) {
-            BrinkPlaylistGrid(state, model, writable, onBack, onCreate = { creating = it },
-                onOpen = { selected = it }, onProfile = onProfile,
-                onEdit = { key -> selected = key; if (key.startsWith("smart:")) editingSmart = true else renaming = true })
+            BrinkPlaylistGrid(state, model, writable, onBack, onCreate = {
+                if (it == PlaylistKind.Manual || brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists)) creating = it
+            }, onOpen = { selected = it }, onProfile = onProfile, onEdit = { key ->
+                if (key.startsWith("smart:")) {
+                    if (brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists)) { selected = key; editingSmart = true }
+                } else { selected = key; renaming = true }
+            })
         }
     } else BrinkFloatingTopBarPage(rememberBrinkScrollEdge(detailList), arrival.imePadding(), bar = {
         val name = smart?.name ?: manual?.name.orEmpty()
@@ -388,8 +403,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 .collect { armed -> if (armed) feedback(BrinkHaptic.Reorder) }
         }
         // iPhone pulls to refresh a smart playlist: its matches come from the shows' feeds.
-        PullToRefreshBox(isRefreshing = smart != null && state.refreshing, onRefresh = { model.refreshLibrary() },
-            enabled = smart != null && writable && state.connected && state.followed.isNotEmpty(), modifier = Modifier.fillMaxSize(),
+        PullToRefreshBox(isRefreshing = smartAllowed && smart != null && state.refreshing,
+            onRefresh = { if (brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists)) model.refreshLibrary() },
+            enabled = smartAllowed && smart != null && writable && state.connected && state.followed.isNotEmpty(), modifier = Modifier.fillMaxSize(),
             state = pullState, indicator = {
                 Box(Modifier.align(Alignment.TopCenter).padding(top = barHeight)) {
                     if (expressivePull) PullToRefreshDefaults.LoadingIndicator(
@@ -410,7 +426,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     // Autoplay continues the playlist past the first 100, as a row tap does.
                     if (manual != null) requestPlayback(PlaylistPlaybackRequest(manualIds.take(100), name, total,
                         BrinkAutoPlaySource.Playlist(manual.id)))
-                    else if (smart != null) {
+                    else if (smart != null && !BrinkPlusAccess.unlocked.value) {
+                        requestPlayback(PlaylistPlaybackRequest(queueIds, name, total, BrinkAutoPlaySource.Smart(smart.id)))
+                    } else if (smart != null) {
                         val target = selected
                         val epoch = BrinkStorage.restoreEpoch()
                         preparingPlayback = true
@@ -420,7 +438,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                                     BrinkSmartPlaylistEngine.evaluate(smartPlaylistCandidates(app, smart.rules, smartContext.liked, check),
                                         smart.rules, smartContext, 100, check)
                                 }
-                                if (target == selected && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring)
+                                if (target == selected && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring &&
+                                    BrinkPlusAccess.unlocked.value)
                                     requestPlayback(PlaylistPlaybackRequest(result.ids, name, result.totalCount,
                                         BrinkAutoPlaySource.Smart(smart.id)))
                             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
@@ -532,7 +551,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         kind = creating ?: PlaylistKind.Smart,
         onSave = { original, name, rules, color ->
             if (rules == null) model.createComposedPlaylist(name, color)
-            else model.saveComposedSmartPlaylist(original, name, rules, color)
+            else brinkPlusAllows(plusPaywall, BrinkPlusFeature.SmartPlaylists) &&
+                model.saveComposedSmartPlaylist(original, name, rules, color)
         }, onDismiss = { creating = null; editingSmart = false })
     if (renaming && manual != null) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_playlist_b89f2c)) },
         text = { OutlinedTextField(value = rename, onValueChange = { rename = it.take(80) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }, shape = brinkInputShape()) },
@@ -558,10 +578,12 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }
     }
     if (showPicker && hasSelection) {
-        val shows by produceState<List<Pair<String, String>>?>(null, manualIds, smart?.rules, state.catalogVersion, smartContext) {
+        val shows by produceState<List<Pair<String, String>>?>(null, manualIds, smart?.rules, state.catalogVersion, smartContext, smartAllowed) {
             value = try {
                 model.readCatalog { app, check ->
                     val episodes = if (manual != null) batchedPreviews(app, manualIds, check).toList()
+                        else if (!BrinkPlusAccess.unlocked.value && smart != null)
+                            batchedPreviews(app, BrinkSmartPlaylistMembershipStore(app).read(smart.id).orEmpty(), check).toList()
                         else smart?.rules?.let { rules -> BrinkSmartPlaylistEngine.evaluate(smartPlaylistCandidates(app, rules, smartContext.liked, check),
                             rules, smartContext, rules.resultLimit ?: BrinkSmartPlaylistEngine.MAX_RESULTS, check).episodes }.orEmpty()
                     episodes.groupingBy { it.showId to it.showTitle }.eachCount().entries

@@ -3455,8 +3455,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    private fun saveCollections(value: BrinkCollections, automatic: Boolean = false,
+    private fun saveCollections(value: BrinkCollections, automatic: Boolean = false, smartAuthoring: Boolean = false,
         updateSettings: ((BrinkLibrarySettings) -> BrinkLibrarySettings)? = null): Boolean {
+        if (smartAuthoring && !BrinkPlusAccess.unlocked.value) return false
         val state = mutableState.value
         if (state.restoring || state.loadFailed || !state.loaded) return false
         val known = state.shows.mapTo(HashSet()) { it.id }
@@ -3473,6 +3474,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (updateSettings != null) librarySettingsEdits++
         mutableState.update { it.copy(folders = value.folders, smartPlaylists = value.smartPlaylists, librarySettings = settings) }
         val write = enqueueMutation {
+            check(!smartAuthoring || BrinkPlusAccess.unlocked.value) { "Smart playlist editing requires Brink+" }
             // A cleanup the app runs on its own keeps the fields' edit times; see BrinkStorage.keepSyncEditTimes.
             if (automatic) BrinkStorage.keepSyncEditTimes(getApplication())
             if (updateSettings != null) librarySettingsStore.save(updateSettings(librarySettingsStore.snapshot()))
@@ -3542,6 +3544,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         return saveComposedSmartPlaylist(original, name, rules, state.librarySettings.playlistFolderColors["smart:$id"])
     }
     internal fun saveComposedSmartPlaylist(original: BrinkSmartPlaylist?, name: String, rules: BrinkSmartRules, color: Int?): Boolean {
+        if (!BrinkPlusAccess.unlocked.value) return false
         val state = mutableState.value
         if (original != null && state.smartPlaylists.firstOrNull { it.id == original.id } != original) {
             message(R.string.brink_ui2_library_changed_loading)
@@ -3554,7 +3557,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val updateColor: ((BrinkLibrarySettings) -> BrinkLibrarySettings)? =
             if (state.librarySettings.playlistFolderColors[key] == color) null
             else { settings -> settings.withPlaylistFolderColor(key, color) }
-        return saveCollections(BrinkCollections(state.folders, values), updateSettings = updateColor)
+        return saveCollections(BrinkCollections(state.folders, values), updateSettings = updateColor, smartAuthoring = true)
     }
 
     internal suspend fun seedPlaylistStarters(newReleases: String, underAnHour: String) {
@@ -3576,7 +3579,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val shows = state.shows.filter { it.id in state.followed && it.id != "local-files" }
         if (!existing && shows.isEmpty()) return
         val updated = if (existing) state.smartPlaylists else BrinkSmartPlaylistDefaults.starters(shows, newReleases, underAnHour).asReversed()
-        saveCollections(BrinkCollections(state.folders, updated)) { it.copy(playlistStartersInitialized = true) }
+        saveCollections(BrinkCollections(state.folders, updated), smartAuthoring = updated != state.smartPlaylists) {
+            it.copy(playlistStartersInitialized = true)
+        }
     }
     /**
      * Folds a feed followed under more than one show ID into one follow (see [BrinkFeedIdentity] and
@@ -3718,15 +3723,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** A suggested smart playlist, saved under its fixed ID; a second tap or an existing copy adds nothing. */
     internal fun addSmartPlaylistTemplate(template: BrinkSmartPlaylistDefaults.Template, name: String) {
+        if (!BrinkPlusAccess.unlocked.value) return
         val state = mutableState.value
         val values = BrinkSmartPlaylistDefaults.withTemplate(state.smartPlaylists, template, name) ?: return
-        saveCollections(BrinkCollections(state.folders, values))
+        saveCollections(BrinkCollections(state.folders, values), smartAuthoring = true)
     }
     /** iPhone's genre suggestion ("From shows you follow"). */
     internal fun addSmartPlaylistGenre(genre: String) {
+        if (!BrinkPlusAccess.unlocked.value) return
         val state = mutableState.value
         val values = BrinkSmartPlaylistDefaults.withGenre(state.smartPlaylists, genre) ?: return
-        saveCollections(BrinkCollections(state.folders, values))
+        saveCollections(BrinkCollections(state.folders, values), smartAuthoring = true)
     }
     /**
      * iPhone "Delete All Playlists": every manual and smart playlist, their colours and their automatic downloads.

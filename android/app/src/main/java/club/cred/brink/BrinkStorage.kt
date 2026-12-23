@@ -550,7 +550,8 @@ internal object BrinkStorage {
     private fun googleSyncChanges(): Boolean = writtenRecords.any { key ->
         key in googleSyncRecords && !(key == "brink-download-automation" &&
             changes[key].orEmpty().let { keys -> keys.isNotEmpty() && keys.all(::localOnlyDownloadAutomationKey) }) ||
-            key.startsWith("collections-v1/") || key.startsWith("archive-v1/") || key.startsWith(BrinkBookmarkFolderStore.PREFIX) ||
+            (key.startsWith("collections-v1/") && !key.startsWith("collections-v1/smart-membership/")) ||
+            key.startsWith("archive-v1/") || key.startsWith(BrinkBookmarkFolderStore.PREFIX) ||
             key == BrinkCatalogStore.localFilesRecord
     } || changes["brink-native"].orEmpty().any { it !in localOnlyNativeKeys } ||
         "metered" in changes["brink-downloads"].orEmpty()
