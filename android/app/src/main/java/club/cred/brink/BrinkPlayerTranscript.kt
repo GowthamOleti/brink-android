@@ -83,6 +83,11 @@ private data class TranscriptSearchBounds(val match: BrinkTranscriptMatch, val t
 private const val TRANSCRIPT_LEAD_MS = 80L
 private fun transcriptTime(positionMs: Long) = if (positionMs < 0) -1L else positionMs + TRANSCRIPT_LEAD_MS
 
+/** Retry an interrupted read while its reader is open. Successful cache reads and real catalog misses stay settled. */
+internal fun brinkTranscriptNeedsReconnect(state: BrinkState, episodeId: String, online: Boolean?): Boolean =
+    online == true && state.transcriptEpisodeId == episodeId && state.transcriptOfflineMiss &&
+        !state.transcriptLoading && state.transcript.isEmpty()
+
 /** Keep the reader's position and search when it moves between artwork and a separate pane. */
 internal class BrinkTranscriptReaderState(
     val deviceJob: BrinkDeviceTranscriptJob?,
@@ -113,6 +118,11 @@ internal fun rememberTranscriptReaderState(episode: Episode, state: BrinkState, 
     val cues = publisherCues.ifEmpty { if (needsDevice) deviceCues else emptyList() }
     LaunchedEffect(episode.id, episode.transcriptUrls) {
         if (!matching || cues.isEmpty()) model.loadTranscript(episode)
+    }
+    val online by BrinkConnectivity.online.collectAsStateWithLifecycle()
+    val reconnect = cues.isEmpty() && brinkTranscriptNeedsReconnect(state, episode.id, online)
+    LaunchedEffect(episode.id, reconnect) {
+        if (reconnect) model.retryTranscriptAfterReconnect(episode)
     }
     val document by produceState<BrinkTranscriptDocument?>(null, cues) {
         value = withContext(Dispatchers.Default) {

@@ -87,6 +87,7 @@ data class BrinkState(
     val transcript: List<TranscriptCue> = emptyList(), val transcriptLoading: Boolean = false,
     val transcriptEpisodeId: String? = null, @androidx.annotation.StringRes val transcriptError: Int? = null,
     val transcriptSource: BrinkTranscriptSource = BrinkTranscriptSource.Publisher,
+    val transcriptOfflineMiss: Boolean = false,
     val chapters: List<Chapter> = emptyList(), val chaptersEpisodeId: String? = null, val chaptersLoading: Boolean = false, @androidx.annotation.StringRes val chaptersError: Int? = null,
     /** Deselected chapter starts for [chaptersEpisodeId]; playback skips them. */
     val skippedChapters: Set<Long> = emptySet(),
@@ -3365,18 +3366,25 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (current.chaptersUrl.isNotBlank() && s.chaptersEpisodeId != current.id && !s.chaptersLoading) loadChapters(current)
         if (s.transcriptEpisodeId == null || s.transcriptEpisodeId == previous) loadTranscript(current)
     }
+    internal fun retryTranscriptAfterReconnect(episode: Episode) {
+        if (brinkTranscriptNeedsReconnect(mutableState.value, episode.id, BrinkConnectivity.online.value)) loadTranscript(episode)
+    }
+
     fun loadTranscript(episode: Episode) {
+        val startedOffline = BrinkConnectivity.online.value == false
         val ticket = transcriptGate.advance()
         transcriptJob?.cancel()
         mutableState.update { it.copy(transcriptEpisodeId = episode.id, transcript = emptyList(), transcriptLoading = true,
-            transcriptError = null, transcriptSource = BrinkTranscriptSource.Publisher) }
+            transcriptError = null, transcriptSource = BrinkTranscriptSource.Publisher, transcriptOfflineMiss = false) }
         transcriptJob = viewModelScope.launch {
             try {
                 var prepared: BrinkStudioCache.Entry? = null
                 val reading = repository.readTranscript(episode) { prepared = it }
                 fun publish(result: BrinkLoadedTranscript) {
                     if (transcriptGate.accepts(ticket) && mutableState.value.transcriptEpisodeId == episode.id) {
-                        mutableState.update { it.copy(transcript = result.cues, transcriptLoading = false, transcriptSource = result.source) }
+                        val offlineMiss = result.cues.isEmpty() && (startedOffline || BrinkConnectivity.online.value == false)
+                        mutableState.update { it.copy(transcript = result.cues, transcriptLoading = false,
+                            transcriptSource = result.source, transcriptOfflineMiss = offlineMiss) }
                     }
                 }
                 ensureActive()
@@ -3391,7 +3399,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) {
                 if (transcriptGate.acceptsFailure(ticket, failure) && mutableState.value.transcriptEpisodeId == episode.id) mutableState.update {
-                    it.copy(transcriptError = R.string.brink_ui2_transcript_failed)
+                    it.copy(transcriptError = R.string.brink_ui2_transcript_failed,
+                        transcriptOfflineMiss = startedOffline || BrinkConnectivity.online.value == false)
                 }
             } finally {
                 if (transcriptGate.accepts(ticket) && mutableState.value.transcriptEpisodeId == episode.id) mutableState.update { it.copy(transcriptLoading = false) }
@@ -4527,7 +4536,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             librarySettingsEdits++; readLibrarySettings()
                             mutableState.update { it.copy(shows = shows, catalogVersion = catalogVersion, loaded = true, loadFailed = false, current = null,
                                 transcript = emptyList(), transcriptEpisodeId = null, transcriptSource = BrinkTranscriptSource.Publisher, chapters = emptyList(), chaptersEpisodeId = null,
-                                transcriptLoading = false, chaptersLoading = false, refreshing = false, loadingShows = emptySet(), showLoadErrors = emptyMap(), playbackError = null,
+                                transcriptLoading = false, transcriptOfflineMiss = false, chaptersLoading = false, refreshing = false, loadingShows = emptySet(), showLoadErrors = emptyMap(), playbackError = null,
                                 searchResults = emptyList(), searchShows = emptyList(), searchQuery = "", searchStorefront = null,
                                 searchEpisodes = emptyList(), searchCorrection = null, searchError = null, discoveries = emptyList(), discoveryShows = emptyList(),
                                 discoveryError = null, searching = false, searchingShows = false, discovering = false,
