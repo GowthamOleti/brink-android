@@ -48,6 +48,17 @@ class BrinkAppLanguagesTest {
         assertSame(context, BrinkAppLanguages.wrap(context))
     }
 
+    @Test fun germanPlayerWidgetAndAlarmResourcesResolveAndFormatThroughAppLocale() {
+        BrinkAppLanguages.apply(context, "de")
+        val german = BrinkAppLanguages.wrap(context)
+        assertEquals("Cloud-Transkript", german.getString(R.string.brink_ui2_transcript_cloud))
+        assertEquals("Großer Player", german.getString(R.string.brink_widget_large_label))
+        assertEquals("7 in der Warteschlange", german.getString(R.string.brink_queue_waiting_count, 7))
+        assertTrue(german.getString(R.string.brink_alarm_conflict_detail, "Testpodcast", "07:30")
+            .contains("Für Testpodcast ist bereits ein Wecker um 07:30 gestellt."))
+        assertTrue(german.getString(R.string.brink_guide_rare).contains("80 %"))
+    }
+
     @Test fun knownApplicationLabelsResolveButArbitraryPublisherTextIsPreserved() {
         val french = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocales(LocaleList.forLanguageTags("fr")) })
         assertEquals(french.getString(R.string.brink_ui_downloads_d5fdc1), brinkUiLabel(french, "Downloads"))
