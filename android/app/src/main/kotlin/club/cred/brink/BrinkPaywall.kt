@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -56,6 +57,8 @@ internal val brinkPlusAccessMonitor: (@Composable () -> Unit)? = if (!brinkPlusL
 /** Optional preview. This screen never creates a billing ViewModel or locks a feature. */
 @Composable
 private fun BrinkClosedBetaPlusScreen(onClose: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val expiry = remember(locale) { BrinkClosedBeta.expiryInIndia(locale) }
     val (hero, ink) = brinkPastelPair(1)
     val rows = listOf(
         Triple(R.string.brink_plus_feature_transcripts, R.string.brink_beta_transcripts, 0),
@@ -88,7 +91,7 @@ private fun BrinkClosedBetaPlusScreen(onClose: () -> Unit) {
                     Text(stringResource(R.string.brink_beta_included), style = MaterialTheme.typography.labelLarge)
                     Text(stringResource(R.string.brink_plus), style = MaterialTheme.typography.displayMedium,
                         modifier = Modifier.semantics { heading() })
-                    Text(stringResource(R.string.brink_beta_window), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.brink_beta_window, expiry), style = MaterialTheme.typography.bodyLarge)
                 }
             }
             rows.forEach { (title, detail, accent) ->

@@ -5,7 +5,7 @@
     <string name="brink_closed_beta_open_play" translatable="false">Open Google Play</string>
     <string name="brink_closed_beta_export" translatable="false">Export library backup</string>
     <string name="brink_beta_included" translatable="false">Included in this beta</string>
-    <string name="brink_beta_window" translatable="false">Try every feature through December 31 (IST).</string>
+    <string name="brink_beta_window" translatable="false">Try every feature until %1$s IST.</string>
     <string name="brink_beta_transcripts" translatable="false">Find a phrase and jump to the moment it was said.</string>
     <string name="brink_beta_smart_playlists" translatable="false">Build playlists that update as new episodes arrive.</string>
     <string name="brink_beta_audio" translatable="false">Trim pauses and make voices easier to hear.</string>
