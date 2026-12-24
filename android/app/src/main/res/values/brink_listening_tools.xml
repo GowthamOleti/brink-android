@@ -4,7 +4,7 @@
     <string name="brink_recall_prompt">How well did you remember this moment?</string>
     <string name="brink_recall_due">Next review on %1$s</string>
     <string name="brink_books">Books mentioned</string>
-    <string name="brink_books_help">Tap a title to search Open Library or a time to hear the mention. Brink estimates titles from English notes and transcripts.</string>
+    <string name="brink_books_help">Tap a title to search Open Library. Brink finds possible titles in English episode notes.</string>
     <string name="brink_books_retry">Couldn’t find books. Retry</string>
     <string name="brink_books_open">Search Open Library</string>
     <string name="brink_books_error">Couldn’t open the book search.</string>

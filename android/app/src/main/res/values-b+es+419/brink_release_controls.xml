@@ -41,9 +41,9 @@
     <string name="brink_autobookmarks">Marcadores automáticos</string>
     <string name="brink_autobookmarks_help">Carga las transcripciones del editor y guarda hasta seis ideas clave en inglés mientras escuchas. Brink busca frases como «my advice» en este dispositivo.</string>
     <string name="brink_books">Libros mencionados</string>
-    <string name="brink_books_empty">No se encontraron libros en las notas o la transcripción disponibles.</string>
+    <string name="brink_books_empty">No se encontraron libros en las notas disponibles del episodio.</string>
     <string name="brink_books_error">No se pudo abrir la búsqueda de libros.</string>
-    <string name="brink_books_help">Toca un título para buscarlo en Open Library o una marca de tiempo para escuchar la mención. Brink identifica posibles títulos a partir de notas y transcripciones en inglés.</string>
+    <string name="brink_books_help">Toca un título para buscarlo en Open Library. Brink identifica posibles títulos en las notas de episodios en inglés.</string>
     <string name="brink_books_open">Buscar en Open Library</string>
     <string name="brink_books_popular">Más citados · Episodios abiertos de este podcast</string>
     <string name="brink_books_retry">No se encontraron libros. Inténtalo de nuevo</string>
@@ -58,7 +58,7 @@
     <string name="brink_guide_ads">Capítulos del editor, anuncios repetidos y sonido al saltar</string>
     <string name="brink_guide_automate">Simplifica la reproducción</string>
     <string name="brink_guide_bookmarks">Captura automática, guardado con un toque y repaso semanal</string>
-    <string name="brink_guide_books">Abre las notas o la transcripción de un episodio. Si Brink detecta un posible título en inglés, aparece Libros mencionados. Toca una marca de tiempo para escuchar el pasaje.</string>
+    <string name="brink_guide_books">Abre las notas del episodio. Si Brink detecta un posible título en las notas en inglés, aparece la sección Libros mencionados.</string>
     <string name="brink_guide_boundaries">Saltar la introducción y el cierre</string>
     <string name="brink_guide_boundaries_help">Elige un podcast y define cuántos segundos saltar al principio y al final.</string>
     <string name="brink_guide_hint">Mezcla para el trayecto, radio en directo, alarmas con podcasts y más</string>

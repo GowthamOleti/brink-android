@@ -39,9 +39,9 @@
     <string name="brink_autobookmarks">Signets automatiques</string>
     <string name="brink_autobookmarks_help">Chargez les transcriptions de l’éditeur et enregistrez jusqu’à six idées clés en anglais pendant l’écoute. Brink recherche des expressions comme « my advice » sur cet appareil.</string>
     <string name="brink_books">Livres mentionnés</string>
-    <string name="brink_books_empty">Aucun livre n’a été trouvé dans les notes ou transcriptions disponibles.</string>
+    <string name="brink_books_empty">Aucun livre n’a été trouvé dans les notes disponibles de l’épisode.</string>
     <string name="brink_books_error">Impossible d’ouvrir la recherche de livres.</string>
-    <string name="brink_books_help">Touchez un titre pour le rechercher dans Open Library ou un horodatage pour écouter la mention. Brink repère les titres probables à partir des notes et transcriptions en anglais.</string>
+    <string name="brink_books_help">Touchez un titre pour le rechercher dans Open Library. Brink repère les titres possibles dans les notes d’épisodes en anglais.</string>
     <string name="brink_books_open">Rechercher dans Open Library</string>
     <string name="brink_books_popular">Les plus cités · Épisodes ouverts de ce podcast</string>
     <string name="brink_books_retry">Impossible de trouver des livres. Réessayer</string>
@@ -56,7 +56,7 @@
     <string name="brink_guide_ads">Chapitres de l’éditeur, publicités répétées et son au moment du saut</string>
     <string name="brink_guide_automate">Simplifier la lecture</string>
     <string name="brink_guide_bookmarks">Capture automatique, enregistrement d’un geste et révision hebdomadaire</string>
-    <string name="brink_guide_books">Ouvrez les notes ou la transcription de l’épisode. La rubrique Livres mentionnés apparaît quand Brink repère un titre probable en anglais. Touchez un horodatage pour écouter le passage.</string>
+    <string name="brink_guide_books">Ouvrez les notes de l’épisode. La rubrique Livres mentionnés apparaît quand Brink repère un titre possible dans les notes en anglais.</string>
     <string name="brink_guide_boundaries">Passer les introductions et les conclusions</string>
     <string name="brink_guide_boundaries_help">Choisissez un podcast, puis indiquez le nombre de secondes à passer au début et à la fin.</string>
     <string name="brink_guide_hint">Sélection pour les trajets, radio en direct, alarmes de podcast et autres outils</string>
