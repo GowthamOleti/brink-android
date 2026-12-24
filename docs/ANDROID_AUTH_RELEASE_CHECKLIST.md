@@ -15,3 +15,14 @@ Google sign-in verifies identity with the Brink Worker before storing it on the 
 Use an internal-track Play-signed phone and a release-equivalent tablet/Chromebook. Test Google sign-in followed by declined Drive permission, separate Drive connect, cancel/retry, sign-out/switch, same-provider return after process death, no Play services, no network, and existing backup/link ownership. For Apple, test normal and Hide My Email, cancel and browser handoff/process death, expiry/retry, sign-out, and native iOS account continuity. Verify no provider flow silently switches, links, restores, or overwrites a library. Confirm guest playback and Android Auto/TV/Wear companion handoff independently; those apps are not required to present both provider dialogs while driving or on a watch.
 
 Do not describe unsigned build or fixture results as production sign-in validation.
+
+## Build 20 acceptance record
+
+The USB build is 0.1.1 (20), package com.brinkpod.app, source ad2c109f. Its verified release configuration requires Brink+ entitlement, has no beta cutoff, has Google Web OAuth configured and library cloud automation enabled, and has Apple sign-in and checkout disabled. It uses the Android upload certificate. The earlier Closed Alpha 17 result is baseline evidence for that build. Internal App Sharing uses its own signing certificate.
+
+| Gate | Required evidence on a separately authorized test profile | Build 20 status |
+| --- | --- | --- |
+| Play delivery and OAuth identity | Record the delivered version, installer, OS/API and Play app-signing fingerprint against the registered Android OAuth client. If Play App Integrity lists different app-signing cohorts by API, record the fingerprints and test the applicable deliveries. | USB APK identity verified previously. Play-delivered build and signing cohorts unverified. |
+| First-time Google profile sign-in | Use an ordinary first-time account. Complete basic profile sign-in and relaunch with only openid, email and profile authorization. | Unverified on a Play-delivered build. |
+| Worker-authenticated library and queue sync | With library cloud automation enabled, create a disposable queue and verify persistence and sync without Drive consent. Confirm that the Worker accepted the identity and that the queue survives relaunch. | Configuration verified. Ordinary-account persistence and sync unverified. |
+| Optional Google Drive backup | Decline Drive access and check that Profile and library sync continue. Then deliberately grant drive.appdata on the QA profile, back up a tiny synthetic library and restore it on the test profile. Verify the restored episode and queue without modifying the user's library. | Decline, grant and restore unverified. |
