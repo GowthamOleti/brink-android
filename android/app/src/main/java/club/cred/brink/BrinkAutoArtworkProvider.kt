@@ -4,10 +4,16 @@ import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.ColorSpace
 import android.net.Uri
 import android.os.Binder
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.util.Base64
+import androidx.media3.common.MediaMetadata
+import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -66,12 +72,7 @@ class BrinkAutoArtworkProvider : ContentProvider() {
                             val bytes = encodedCache.get(cacheKey) ?: run {
                                 val image = if (target.show) BrinkSurfaceArtwork.loadShow(app, target.id, 256)
                                     else BrinkSurfaceArtwork.loadEpisode(app, target.id, 256)
-                                image?.let {
-                                    val buffer = java.io.ByteArrayOutputStream(16 * 1024)
-                                    if (it.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, buffer)) {
-                                        buffer.toByteArray().also { encoded -> encodedCache.put(cacheKey, encoded) }
-                                    } else null
-                                }
+                                image?.let(::brinkSrgbArtworkPng)?.also { encodedCache.put(cacheKey, it) }
                             }
                             if (bytes != null) output.write(bytes)
                         }
@@ -83,5 +84,33 @@ class BrinkAutoArtworkProvider : ContentProvider() {
             throw FileNotFoundException("Artwork renderer is busy")
         }
         return pipe[0]
+    }
+}
+
+/** SystemUI can re-decode the artwork URI independently of Media3's bitmap. */
+internal fun brinkSessionArtwork(context: Context, metadata: MediaMetadata, episodeId: String?,
+    showArtwork: Boolean, sdk: Int = Build.VERSION.SDK_INT): MediaMetadata {
+    if (!showArtwork) return metadata.buildUpon().setArtworkUri(null).setArtworkData(null, null).build()
+    if (sdk < 37 || metadata.artworkUri == null && metadata.artworkData == null) return metadata
+    // Bundled resource images are controlled by Brink. External/embedded art is served only as our own sRGB PNG.
+    if (metadata.artworkUri?.scheme == "android.resource" && metadata.artworkUri?.authority == context.packageName &&
+        metadata.artworkData == null) return metadata
+    val safeUri = episodeId?.takeIf { it.isNotBlank() && it.length <= 4096 && it.none(Char::isISOControl) }
+        ?.let { BrinkAutoArtworkProvider.episodeUri(context, it) }
+    return metadata.buildUpon().setArtworkUri(safeUri).setArtworkData(null, null).build()
+}
+
+internal fun brinkSrgbArtworkPng(bitmap: Bitmap): ByteArray? {
+    val srgb = ColorSpace.get(ColorSpace.Named.SRGB)
+    val converted = if (bitmap.colorSpace == srgb) bitmap else
+        Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888, true, srgb).also {
+            it.density = bitmap.density
+            Canvas(it).drawBitmap(bitmap, 0f, 0f, null)
+        }
+    return try {
+        val output = ByteArrayOutputStream(16 * 1024)
+        if (converted.compress(Bitmap.CompressFormat.PNG, 100, output)) output.toByteArray() else null
+    } finally {
+        if (converted !== bitmap) converted.recycle()
     }
 }

@@ -1970,7 +1970,8 @@ class BrinkPlaybackService : MediaLibraryService() {
             override fun isCommandAvailable(command: Int): Boolean = command in availableCommands
             // Lock screen, notification and car artwork follow the listener's choice; the app UI is unaffected.
             override fun getMediaMetadata(): androidx.media3.common.MediaMetadata = super.getMediaMetadata().let { metadata ->
-                val shown = if (showLockScreenArtwork) metadata else metadata.buildUpon().setArtworkUri(null).setArtworkData(null, null).build()
+                val shown = brinkSessionArtwork(this@BrinkPlaybackService, metadata, player.currentMediaItem?.mediaId,
+                    showLockScreenArtwork)
                 // iPhone Legacy Bluetooth: older car stereos get title, show and artwork only, no extra text.
                 if (!legacyBluetoothDetails) shown else shown.buildUpon().setSubtitle(null).setDescription(null)
                     .setExtras(null).build()
