@@ -11,6 +11,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -49,6 +51,25 @@ class BrinkSessionArtworkTest {
         val hidden = brinkSessionArtwork(app, withBytes, "episode", false, sdk = 37)
         assertNull(hidden.artworkUri)
         assertNull(hidden.artworkData)
+    }
+
+    @Test fun unavailablePublisherCoverUsesBoundedSrgbFallbackOrNoArtwork() {
+        val unavailable = "https://example.invalid/session-artwork-cache-miss"
+        val fallback = CompletableFuture.supplyAsync {
+            BrinkSurfaceArtwork.load(app, unavailable, R.drawable.ic_launcher_foreground, 128)
+                ?.let(::brinkSrgbArtworkPng)
+        }.get(5, TimeUnit.SECONDS)
+        val bytes = requireNotNull(fallback)
+        val decoded = requireNotNull(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+        assertEquals(ColorSpace.get(ColorSpace.Named.SRGB), decoded.colorSpace)
+        assertEquals(128, decoded.width)
+        assertEquals(128, decoded.height)
+
+        val noFallback = CompletableFuture.supplyAsync {
+            BrinkSurfaceArtwork.load(app, unavailable, Int.MAX_VALUE, 128)
+                ?.let(::brinkSrgbArtworkPng)
+        }.get(5, TimeUnit.SECONDS)
+        assertNull(noFallback)
     }
 
     @Test fun wideGamutCoverIsEncodedWithSrgbWithoutChangingItsVisiblePixels() {
