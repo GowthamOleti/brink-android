@@ -2,6 +2,7 @@
 package club.cred.brink
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Animatable
 import androidx.graphics.shapes.Morph
@@ -122,29 +123,24 @@ internal fun brinkPlayerControlColors(surface: Color, accent: Color): BrinkPlaye
     return BrinkPlayerControlColors(secondary, progress, track)
 }
 
-internal data class BrinkTransportSizing(val playSizeDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
-    fun playDiameter(availableWidth: Dp, gap: Dp): Dp =
-        (availableWidth - gap * 2 - 48.dp * 2).coerceIn(48.dp, playSizeDp.dp)
-
-    fun skipDiameter(availableWidth: Dp, gap: Dp): Dp =
-        ((availableWidth - gap * 2 - playDiameter(availableWidth, gap)) / 2).coerceIn(48.dp, (skipGlyphDp + 12).dp)
+internal data class BrinkTransportSizing(val height: Dp, val playWidth: Dp) {
+    val skipGlyph get() = height * .52f
+    val playGlyph get() = height * .66f
 }
 
-internal fun brinkTransportSizing(compact: Boolean) = when {
-    compact -> BrinkTransportSizing(76, 44, 42)
-    else -> BrinkTransportSizing(120, 60, 60)
+internal fun brinkTransportSizing(compact: Boolean, width: Dp): BrinkTransportSizing {
+    val available = width - ButtonGroupDefaults.ConnectedSpaceBetween * 2
+    val height = (available / 4).coerceIn(48.dp, if (compact) 60.dp else 88.dp)
+    return BrinkTransportSizing(height, (available - height * 2).coerceIn(48.dp, height * 2))
 }
 
 internal data class BrinkPlayerVerticalSpacing(val artworkTrimDp: Int, val titleGapDp: Int)
 
-internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean, stacked: Boolean = !compact): BrinkPlayerVerticalSpacing =
-    BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8,
-        titleGapDp = if (stacked && !video) 2 else 8)
+internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean): BrinkPlayerVerticalSpacing =
+    BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8, titleGapDp = 8)
 
 internal fun brinkStackedArtworkHeight(widthDp: Float, bodyHeightDp: Float, fontScale: Float, titleInArtwork: Boolean): Float {
-    // Reserve the cover extension and trailing inset, accounting for the shorter show row below.
-    val clearance = BrinkSpacing.space200.value * 2 +
-        if (titleInArtwork) 56f * fontScale.coerceAtLeast(1f) + 24f else 0f
+    val clearance = if (titleInArtwork) 120f * fontScale.coerceAtLeast(1f) else BrinkSpacing.space200.value
     val artworkSpace = (bodyHeightDp - clearance).coerceAtLeast(72f)
     return minOf(widthDp, 500f, artworkSpace)
 }
@@ -242,11 +238,11 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, playC
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
     var effectsShowTitle by rememberSaveable { mutableStateOf<String?>(null) }
-    val skipColors = IconButtonDefaults.iconButtonColors(
-        contentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.background))
+    val secondary = brinkPlayerButtonPalette(MaterialTheme.colorScheme.background)
+    val skipColors = IconButtonDefaults.filledTonalIconButtonColors(
+        containerColor = secondary.fill, contentColor = secondary.ink)
     val playFill = playColor
     val playInk = brinkPlayerPlayInk(playFill)
-    val sizing = brinkTransportSizing(compact)
     val backLabel = stringResource(R.string.brink_strip_skip_back, state.skipBackSeconds)
     val forwardLabel = stringResource(R.string.brink_strip_skip_forward, state.skipForwardSeconds)
     val loadingLabel = stringResource(R.string.brink_strip_loading)
@@ -275,22 +271,29 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, playC
     scrubber()
     BoxWithConstraints(Modifier.fillMaxWidth().padding(start = BrinkSpacing.space200, end = BrinkSpacing.space200,
         top = (if (compact) BrinkSpacing.space50 else BrinkSpacing.space100) + transportOffset), contentAlignment = Alignment.Center) {
-        val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
-        val playDiameter = sizing.playDiameter(maxWidth, gap)
-        val skipDiameter = sizing.skipDiameter(maxWidth, gap)
-        Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
-            transport.forEach { button ->
-                val label = labelFor(button)
-                val playingButton = button == BrinkPlayerButton.Play
-                val buttonModifier = Modifier.size(if (playingButton) playDiameter else skipDiameter).semantics {
-                    contentDescription = label
-                    if (playingButton && state.buffering) stateDescription = loadingLabel
-                }
+        val sizing = brinkTransportSizing(compact, maxWidth)
+        BrinkConnectedRow(
+            count = transport.size,
+            modifier = Modifier.width(sizing.height * 2 + sizing.playWidth + ButtonGroupDefaults.ConnectedSpaceBetween * 2),
+            weight = { if (transport[it] == BrinkPlayerButton.Play) sizing.playWidth / sizing.height else 1f },
+        ) { index, segment ->
+            val button = transport[index]
+            val label = labelFor(button)
+            val playingButton = button == BrinkPlayerButton.Play
+            val face = if (playingButton) MaterialTheme.shapes.extraLarge else CircleShape
+            val buttonShapes = IconButtonDefaults.shapes(shape = face, pressedShape = segment.shapes.pressedShape)
+            // Keep the group weight on the direct child, even when a tooltip wraps the skip button.
+            Box(segment.modifier) {
+                val buttonModifier = Modifier.fillMaxWidth().height(sizing.height)
+                    .semantics {
+                        contentDescription = label
+                        if (playingButton && state.buffering) stateDescription = loadingLabel
+                    }
                 if (playingButton) {
-                    BrinkTransportButton(state.playing, state.buffering, state.connected, buttonModifier,
-                        IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk),
-                        onClick = { perform(button) }) {
-                        BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
+                    FilledIconButton(onClick = { perform(button) }, enabled = state.connected, modifier = buttonModifier,
+                        interactionSource = segment.source, shapes = buttonShapes,
+                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
+                        BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyph,
                             loadingSize = if (compact) 24.dp else 30.dp)
                     }
                 } else {
@@ -298,12 +301,12 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, playC
                     val seconds = if (forward) state.skipForwardSeconds else state.skipBackSeconds
                     var spins by remember { mutableIntStateOf(0) }
                     val skip: @Composable (Modifier) -> Unit = { anchor ->
-                        IconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
-                            modifier = buttonModifier.then(anchor), colors = skipColors) {
-                            BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp, spins)
+                        FilledTonalIconButton(onClick = { if (animate) spins++; perform(button) }, enabled = state.connected,
+                            modifier = buttonModifier.then(anchor), colors = skipColors,
+                            interactionSource = segment.source, shapes = buttonShapes) {
+                            BrinkSkipGlyph(seconds, forward, sizing.skipGlyph, spins)
                         }
                     }
-                    // The long-press actions menu is page content, so it keeps the page's direction.
                     if (forward) CompositionLocalProvider(LocalLayoutDirection provides pageDirection) {
                         BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed) { anchor ->
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { skip(anchor) }

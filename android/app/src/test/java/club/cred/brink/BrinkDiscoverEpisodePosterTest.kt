@@ -4,17 +4,16 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkDiscoverEpisodePosterTest {
-    @Test fun homePostersAreLargerWithRoomForTheNextCard() {
-        for (width in listOf(320f, 360f, 392f, 432f)) {
-            for (accessible in listOf(false, true)) {
-                val card = brinkHomePosterGeometry(width, accessible)
-                assertTrue(card.width > brinkChartPosterGeometry(width - 32f, accessible).width)
-                assertEquals(40f, width - 16f - card.width - 8f, .01f)
-                assertEquals(width - 32f, brinkHomePosterGeometry(width, accessible, single = true).width, .01f)
-            }
+    @Test fun fullWidthHomePagerStartsOnFirstEpisodeWithNeighborsInBothDirections() {
+        assertEquals(0, brinkHeroCenterPage(0))
+        assertEquals(0, brinkHeroCenterPage(1))
+        for (count in 2..20) {
+            val page = brinkHeroCenterPage(count)
+            assertTrue(page >= count)
+            assertEquals(0, page % count)
+            assertEquals(count - 1, (page - 1) % count)
+            assertEquals(1, (page + 1) % count)
         }
-        assertEquals(400f, brinkHomePosterGeometry(900f, false).width, .01f)
-        assertEquals(480f, brinkHomePosterGeometry(900f, true).width, .01f)
     }
 
     @Test fun wholePosterAndDoubleDigitFitInsidePhoneMargins() {

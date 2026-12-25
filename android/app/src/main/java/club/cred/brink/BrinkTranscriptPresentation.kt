@@ -23,21 +23,17 @@ internal data class BrinkTranscriptParagraph(val index: Int, val phrases: List<B
     }
 }
 
-/**
- * Word-timed publisher cues grouped into sentence-sized lines. The reading view follows a line and lights its
- * current word as it is spoken. A line only
- * groups cues that already carry their own publisher clock; nothing here invents a word time.
- */
+/** Group timed cues into short reading lines without changing each word's seek time. */
 internal class BrinkTranscriptLines(
     private val paragraphs: IntArray, private val firstWords: IntArray, private val endsMs: LongArray,
     private val holdsMs: LongArray, private val order: IntArray, private val orderedStarts: LongArray,
-    private val wordStarts: LongArray, private val wordEnds: LongArray,
+    val allTimedCuesGrouped: Boolean,
     private val wordOffsets: IntArray, private val wordLengths: IntArray, private val cueLines: IntArray,
 ) {
     val size: Int get() = paragraphs.size
     fun paragraph(line: Int): Int = paragraphs.getOrNull(line) ?: -1
     fun lineForCue(cue: Int): Int = cueLines.getOrNull(cue) ?: -1
-    private fun lastWord(line: Int): Int = (firstWords.getOrNull(line + 1) ?: wordStarts.size) - 1
+    private fun lastWord(line: Int): Int = (firstWords.getOrNull(line + 1) ?: wordOffsets.size) - 1
     /** Character range of [line] in its paragraph's text. */
     fun range(line: Int): IntRange {
         val first = firstWords[line]; val last = lastWord(line)
@@ -48,44 +44,29 @@ internal class BrinkTranscriptLines(
     /** The line being spoken. It stays lit through the pause after it, until the next line starts. */
     fun activeAt(positionMs: Long): Int {
         if (positionMs < 0 || order.isEmpty()) return -1
+        val line = order.getOrNull(upperBound(positionMs) - 1) ?: return -1
+        return if (positionMs < holdsMs[line]) line else -1
+    }
+
+    private fun upperBound(positionMs: Long): Int {
         var low = 0; var high = orderedStarts.size
         while (low < high) {
             val middle = (low + high) ushr 1
             if (orderedStarts[middle] <= positionMs) low = middle + 1 else high = middle
         }
-        val line = order.getOrNull(low - 1) ?: return -1
-        return if (positionMs < holdsMs[line]) line else -1
+        return low
     }
-    fun holdEndMs(line: Int): Long = holdsMs[line]
 
-    /** The latest word of [line] that has started by [positionMs], or -1 before the line begins. */
-    fun spokenWord(line: Int, positionMs: Long): Int {
-        val first = firstWords[line]
-        var low = first; var high = lastWord(line) + 1
-        while (low < high) {
-            val middle = (low + high) ushr 1
-            if (wordStarts[middle] <= positionMs) low = middle + 1 else high = middle
-        }
-        return if (low > first) low - 1 else -1
-    }
-    fun spokenRange(line: Int, positionMs: Long): IntRange? =
-        spokenWord(line, positionMs).takeIf { it >= 0 }?.let { word ->
-            wordOffsets[word] until wordOffsets[word] + wordLengths[word]
-        }
-
-    fun wordOffset(word: Int): Int = wordOffsets[word]
-    fun wordLength(word: Int): Int = wordLengths[word]
-
-    /** How far through its own publisher clock [word] is. A long trailing pause doesn't slow the sweep. */
-    fun wordProgress(word: Int, positionMs: Long): Float {
-        val span = (wordEnds[word] - wordStarts[word]).coerceIn(1, WORD_SWEEP_MAX_MS)
-        return ((positionMs - wordStarts[word]).toFloat() / span).coerceIn(0f, 1f)
+    fun nextChangeAfter(positionMs: Long): Long? {
+        val next = upperBound(positionMs)
+        val hold = order.getOrNull(next - 1)?.let { holdsMs[it] }?.takeIf { it > positionMs }
+        val start = orderedStarts.getOrNull(next)
+        return if (hold == null) start else if (start == null) hold else minOf(hold, start)
     }
 
     companion object {
-        const val WORD_SWEEP_MAX_MS = 700L
         val NONE = BrinkTranscriptLines(IntArray(0), IntArray(0), LongArray(0), LongArray(0), IntArray(0), LongArray(0),
-            LongArray(0), LongArray(0), IntArray(0), IntArray(0), IntArray(0))
+            false, IntArray(0), IntArray(0), IntArray(0))
     }
 }
 
@@ -101,14 +82,15 @@ internal class BrinkTranscriptDocument(
         return priorEnd ?: starts.getOrNull(next)
     }
 
-    /** Next time the reading view's highlight can change: a cue edge, a word start, or a line's hold ending. */
+    /** Fully grouped transcripts only wake the reader at line boundaries. */
     fun nextHighlightChangeAfter(positionMs: Long): Long? {
+        val line = lines.nextChangeAfter(positionMs)
+        if (lines.allTimedCuesGrouped) return line
         val cue = nextCueChangeAfter(positionMs)
-        val hold = lines.activeAt(positionMs).takeIf { it >= 0 }?.let(lines::holdEndMs)?.takeIf { it > positionMs }
-        return if (cue == null) hold else if (hold == null) cue else minOf(cue, hold)
+        return if (cue == null) line else if (line == null) cue else minOf(cue, line)
     }
 
-    /** The cue lit as a whole. Cues grouped into a line are lit word by word through [lines] instead. */
+    /** The cue lit as a whole. Grouped cues use their full reading line. */
     fun highlightedCueAt(positionMs: Long): Int = activeCueAt(positionMs).takeIf { it < 0 || lines.lineForCue(it) < 0 } ?: -1
 
     /** End-exclusive timing; overlapping cues prefer the most recently started publisher cue. */
@@ -138,8 +120,8 @@ internal object BrinkTranscriptPresentation {
     // and at a hard cap, so short interjections don't become ragged one-word lines.
     private const val LINE_MIN_WORDS = 6
     private const val LINE_MIN_MS = 3_500L
-    private const val LINE_SOFT_MAX_WORDS = 24
-    private const val LINE_MAX_WORDS = 40
+    private const val LINE_SOFT_MAX_WORDS = 8
+    private const val LINE_MAX_WORDS = 12
     private const val LINE_PAUSE_MS = 1_000L
     private const val LINE_HOLD_MS = 2_500L
     private const val CLOSERS = "\"'”’»›)]}"
@@ -277,7 +259,7 @@ internal object BrinkTranscriptPresentation {
             }
         }
         return BrinkTranscriptLines(lineParagraphs.toIntArray(), firstWords.toIntArray(), ends, holds, order, orderedStarts,
-            wordStarts, wordEnds, wordOffsets, wordLengths, cueLines)
+            wordCount == timedCount, wordOffsets, wordLengths, cueLines)
     }
 
     private fun lastMark(text: String): Char? = text.trimEnd { it in CLOSERS }.lastOrNull()

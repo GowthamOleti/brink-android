@@ -107,20 +107,17 @@ class BrinkTranscriptPresentationTest {
         assertEquals(-1, lines.activeAt(lastEnd + 2_500))
         assertEquals(-1, lines.activeAt(-1))
     }
-    @Test fun spokenWordsSweepWithinTheirOwnClockAndStayLitInGaps() {
-        val doc = BrinkTranscriptPresentation.build(words(0, "Alpha beta gamma delta epsilon zeta."))
-        val lines = doc.lines
-        assertEquals(-1, lines.spokenWord(0, -1))
-        assertEquals(2, lines.spokenWord(0, 850))
-        assertEquals(.5f, lines.wordProgress(2, 850), .01f)
-        assertEquals(2, lines.spokenWord(0, 1_020)) // gap after "gamma"
-        assertEquals(1f, lines.wordProgress(2, 1_020), 0f)
-        assertEquals(11, lines.wordOffset(2))
-        assertEquals(5, lines.wordLength(2))
+    @Test fun longSpeechWrapsIntoShortLinesWithoutChangingWordSeekTimes() {
+        val doc = BrinkTranscriptPresentation.build(words(0, (1..25).joinToString(" ")))
+        assertEquals(3, doc.lines.size)
+        assertEquals(12 * 350L, doc.nextHighlightChangeAfter(250L))
+        assertEquals(12 * 350L, doc.nextHighlightChangeAfter(3900L))
+        assertEquals(1, doc.lines.activeAt(12 * 350L))
+        assertEquals(13 * 350L, doc.paragraphs.first().phrases[13].startMs)
     }
-    @Test fun longPublisherWordClocksDoNotSlowTheSweep() {
+    @Test fun longWordDoesNotAdvanceTheHighlightUntilTheNextLine() {
         val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(0, 5_000, "Well…"), TranscriptCue(5_000, 5_300, "okay.")))
-        assertEquals(1f, doc.lines.wordProgress(0, BrinkTranscriptLines.WORD_SWEEP_MAX_MS), 0f)
+        assertEquals(5000L, doc.nextHighlightChangeAfter(700L))
     }
     @Test fun aRealPauseStartsANewLineEvenMidSentence() {
         val cues = words(0, "We were talking about") + words(2_600, "the weather today and then more words follow.")
@@ -135,11 +132,11 @@ class BrinkTranscriptPresentationTest {
         assertEquals(1, doc.highlightedCueAt(1500))
         assertEquals(-1, doc.lines.activeAt(1500))
     }
-    @Test fun highlightTimerWakesForWordsAndForTheEndOfALinesHold() {
+    @Test fun highlightTimerSkipsWordBoundariesAndWakesAtEndOfLineHold() {
         val doc = BrinkTranscriptPresentation.build(words(0, "One two three four five six."))
-        assertEquals(300L, doc.nextHighlightChangeAfter(0))
-        assertEquals(350L, doc.nextHighlightChangeAfter(300))
         val lastEnd = 5 * 350L + 300
+        assertEquals(lastEnd + 2_500, doc.nextHighlightChangeAfter(0))
+        assertEquals(lastEnd + 2_500, doc.nextHighlightChangeAfter(300))
         assertEquals(lastEnd + 2_500, doc.nextHighlightChangeAfter(lastEnd))
         assertNull(doc.nextHighlightChangeAfter(lastEnd + 2_500))
     }

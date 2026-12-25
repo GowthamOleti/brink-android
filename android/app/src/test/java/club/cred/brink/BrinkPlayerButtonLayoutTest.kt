@@ -124,41 +124,34 @@ class BrinkPlayerButtonLayoutTest {
     }
 
     @Test fun artworkReservesTitleSpaceOnlyWhenTheTitleIsBesideIt() {
-        assertEquals(248f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
-        assertEquals(328f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = false))
-        assertEquals(220f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
+        assertEquals(240f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = true))
+        assertEquals(344f, brinkStackedArtworkHeight(400f, 360f, 1f, titleInArtwork = false))
+        assertEquals(180f, brinkStackedArtworkHeight(400f, 360f, 1.5f, titleInArtwork = true))
         assertEquals(72f, brinkStackedArtworkHeight(320f, 180f, 2f, titleInArtwork = true))
     }
 
-    @Test fun enlargedPlayFitsAlongsideAccessibleSkipTargets() {
+    @Test fun transportUsesConnectedEndsAndAWideMiddleSegment() {
+        val buttons = BrinkPlayerButtonLayout.transport
+        assertEquals(listOf(BrinkPlayerGroupPosition.Leading, BrinkPlayerGroupPosition.Middle, BrinkPlayerGroupPosition.Trailing),
+            buttons.indices.map { brinkPlayerGroupPosition(it, buttons.size) })
         for (compact in listOf(true, false)) {
-            val sizing = brinkTransportSizing(compact)
-            val gap = if (compact) BrinkSpacing.space100 else BrinkSpacing.space125
-            for (width in 164..600) {
-                val play = sizing.playDiameter(width.dp, gap)
-                val skip = sizing.skipDiameter(width.dp, gap)
-                assertTrue(play >= 48.dp)
-                assertTrue(skip >= 48.dp)
-                assertTrue(play + skip * 2 + gap * 2 <= width.dp)
+            for (width in 148..600) {
+                val sizing = brinkTransportSizing(compact, width.dp)
+                assertTrue(sizing.height >= 48.dp)
+                assertTrue(sizing.playWidth >= sizing.height)
+                assertTrue(sizing.playWidth + sizing.height * 2 + BrinkSpacing.space25 * 2 <= width.dp)
             }
-            val play = sizing.playDiameter(360.dp, gap)
-            assertEquals(if (compact) 76.dp else 120.dp, play)
-            assertEquals(if (compact) 44 else 60, sizing.skipGlyphDp)
-            assertTrue(play > sizing.skipDiameter(360.dp, gap))
+            val normal = brinkTransportSizing(compact, 360.dp)
+            assertEquals(if (compact) 60.dp else 88.dp, normal.height)
+            assertEquals(normal.height * 2, normal.playWidth)
         }
-    }
-
-    @Test fun artworkExtensionStartsAtTheBottomOfTheDisplayedCrop() {
-        assertEquals(599, brinkArtworkBottomRow(600, 600))
-        assertEquals(499, brinkArtworkBottomRow(600, 400))
     }
 
     @Test fun portraitAudioReservesArtworkClearanceForControls() {
         val spacing = brinkPlayerVerticalSpacing(compact = false, video = false)
         assertEquals(8, spacing.artworkTrimDp)
-        assertEquals(2, spacing.titleGapDp)
+        assertEquals(8, spacing.titleGapDp)
         assertEquals(8, brinkPlayerVerticalSpacing(false, true).titleGapDp)
-        assertEquals(8, brinkPlayerVerticalSpacing(false, false, stacked = false).titleGapDp)
         assertEquals(0, brinkPlayerVerticalSpacing(compact = false, video = true).artworkTrimDp)
     }
 

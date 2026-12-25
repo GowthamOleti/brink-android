@@ -15,7 +15,7 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -61,6 +61,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
@@ -256,9 +257,11 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             } else if (bounds != null) {
                 val top = visible.offset + bounds.top
                 val bottom = visible.offset + minOf(bounds.bottom, bounds.top + height / 2f)
-                if (top < readingTop || bottom > layout.viewportEndOffset - marginPx) {
-                    val delta = top - anchor
-                    if (calm) list.scrollBy(delta) else list.animateScrollBy(delta)
+                val delta = top - anchor
+                // Advance by one line at a time instead of waiting for a full screen to pass.
+                val outside = top < readingTop || bottom > layout.viewportEndOffset - marginPx
+                if (outside || (!calm && kotlin.math.abs(delta) > marginPx)) {
+                    if (calm) list.scrollBy(delta) else list.animateScrollBy(delta, tween(380))
                 }
             }
         } finally { autoScrolls-- }
@@ -479,10 +482,15 @@ private val transcriptSeekStyle = TextLinkStyles(style = SpanStyle(textDecoratio
 
 /** Link annotations keep accessibility and tap-to-seek while the glyphs use the reading foreground. */
 internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatches: List<BrinkTranscriptMatch>,
-    matchBackground: Color, activeRange: IntRange? = null, activeColor: Color = Color.Unspecified, activeBackground: Color = Color.Unspecified,
+    matchBackground: Color, lines: BrinkTranscriptLines = BrinkTranscriptLines.NONE,
     hideExplicit: Boolean = false, seek: (Long) -> Unit): AnnotatedString = buildAnnotatedString {
     paragraph.phrases.forEachIndexed { index, phrase ->
-        if (index > 0) append(' ')
+        // Replace a separator with a line break so search and link offsets stay identical.
+        if (index > 0) {
+            val previous = lines.lineForCue(paragraph.phrases[index - 1].cueIndex)
+            val next = lines.lineForCue(phrase.cueIndex)
+            append(if (previous != next && (previous >= 0 || next >= 0)) '\n' else ' ')
+        }
         // Masking keeps each word's length, so highlight and search offsets still line up.
         val shown = if (hideExplicit) BrinkTranscriptExplicitWords.mask(phrase.text) else phrase.text
         val start = phrase.startMs
@@ -493,18 +501,14 @@ internal fun brinkTranscriptText(paragraph: BrinkTranscriptParagraph, searchMatc
     searchMatches.forEach { match ->
         addStyle(SpanStyle(background = matchBackground), match.start, match.endExclusive)
     }
-    // Changing weight as each word is spoken can rewrap the entire paragraph.
-    if (activeRange != null && activeRange.first >= 0 && activeRange.last < length) {
-        addStyle(SpanStyle(color = activeColor, background = activeBackground), activeRange.first, activeRange.last + 1)
-    }
 }
 
 internal fun brinkTranscriptForegrounds(background: Color, contrast: BrinkContrastLevel = BrinkContrastLevel.Standard): Pair<Color, Color> {
     val current = if (BrinkArtworkTones.contrast(background, Color.White) >=
         BrinkArtworkTones.contrast(background, Color.Black)) Color.White else Color.Black
-    // At high contrast the highlight background distinguishes the spoken word.
+    if (contrast == BrinkContrastLevel.Standard) return current.copy(alpha = .20f) to current
     if (contrast == BrinkContrastLevel.High) return current to current
-    val minimum = if (contrast == BrinkContrastLevel.Medium) 7f else 4.5f
+    val minimum = 7f
     for (percent in 60..95 step 5) {
         val muted = current.copy(alpha = percent / 100f)
         if (BrinkArtworkTones.contrast(background, muted.compositeOver(background)) >= minimum) return muted to current
@@ -527,14 +531,10 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val cueRange = remember(paragraph, activeCue) { paragraph.phraseRange(activeCue) }
     val lines = document.lines
-    val spokenRange by remember(lines, activeLine, playhead) {
-        derivedStateOf { if (activeLine < 0) null else lines.spokenRange(activeLine, transcriptTime(playhead.longValue)) }
-    }
-    val activeRange = spokenRange ?: cueRange
-    val text = remember(paragraph, searchMatches, activeRange, current, hideExplicit) {
-        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f), activeRange,
-            activeColor = if (current == Color.White) Color.Black else Color.White,
-            activeBackground = current, hideExplicit = hideExplicit) { seekNow(it) }
+    val activeRange = if (activeLine >= 0) lines.range(activeLine) else cueRange
+    val text = remember(paragraph, lines, searchMatches, current, hideExplicit) {
+        brinkTranscriptText(paragraph, searchMatches, current.copy(alpha = .16f),
+            lines = lines, hideExplicit = hideExplicit) { seekNow(it) }
     }
     // Avoid spoilers: a passage playback hasn't reached yet is scattered (blurred where the device can afford it,
     // nearly transparent elsewhere) and settles into text as it is reached. Only the boolean recomposes.
@@ -571,7 +571,7 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
     }
     LaunchedEffect(layout, activeLine, activeCue) {
         val measured = layout ?: return@LaunchedEffect
-        val range = if (activeLine >= 0) lines.range(activeLine) else cueRange ?: return@LaunchedEffect
+        val range = activeRange ?: return@LaunchedEffect
         if (range.last >= measured.layoutInput.text.length) return@LaunchedEffect
         focusNow(TranscriptFocusBounds(paragraph.index, activeLine, activeCue,
             measured.getLineTop(measured.getLineForOffset(range.first)), measured.getLineBottom(measured.getLineForOffset(range.last))))
@@ -582,11 +582,49 @@ private fun TranscriptParagraph(document: BrinkTranscriptDocument, paragraph: Br
         searchNow(TranscriptSearchBounds(match, measured.getLineTop(measured.getLineForOffset(match.start)),
             measured.getLineBottom(measured.getLineForOffset(match.endExclusive - 1))))
     }
-    if (hidden) Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
+    // Keep one layout for selection, links and playback. Only the clipped ink changes as a line fades.
+    val readingStyle = if (document.timed) MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+        else MaterialTheme.typography.bodyLarge
+    val readingColor = if (document.timed && searchMatches.isEmpty()) inactive else current
+    val fade = remember(text) { Animatable(1f) }
+    var lit by remember(text) { mutableStateOf(activeRange) }
+    var leaving by remember(text) { mutableStateOf<IntRange?>(null) }
+    LaunchedEffect(text, activeRange, device.calmMotion) {
+        if (lit != activeRange) {
+            leaving = lit
+            lit = activeRange
+            if (!device.calmMotion) {
+                fade.snapTo(0f)
+                fade.animateTo(1f, tween(260))
+            } else fade.snapTo(1f)
+        } else fade.snapTo(1f)
+        leaving = null
+    }
+    val highlight = Modifier.drawWithCache {
+        val measured = layout
+        fun path(range: IntRange?) = if (measured != null && range != null && !range.isEmpty() &&
+            range.first >= 0 && range.last < measured.layoutInput.text.length)
+            measured.getPathForRange(range.first, range.last + 1) else null
+        val previous = path(leaving)
+        val next = path(lit)
+        val decoration = if (contrast == BrinkContrastLevel.High) TextDecoration.Underline else null
+        onDrawWithContent {
+            drawContent()
+            if (measured != null) {
+                if (previous != null) clipPath(previous) {
+                    drawText(measured, color = current.copy(alpha = 1f - fade.value), textDecoration = decoration)
+                }
+                if (next != null) clipPath(next) {
+                    drawText(measured, color = current.copy(alpha = fade.value), textDecoration = decoration)
+                }
+            }
+        }
+    }
+    if (hidden) Text(text, color = readingColor, style = readingStyle,
         modifier = Modifier.fillMaxWidth().then(veiled).clearAndSetSemantics {}, onTextLayout = { layout = it })
     else SelectionContainer {
-        Text(text, color = inactive, style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.fillMaxWidth().then(veiled),
+        Text(text, color = readingColor, style = readingStyle,
+            modifier = Modifier.fillMaxWidth().then(veiled).then(highlight),
             onTextLayout = { layout = it })
     }
 }

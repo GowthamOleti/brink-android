@@ -3,7 +3,6 @@ package club.cred.brink
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.style.TextDecoration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -17,13 +16,12 @@ class BrinkTranscriptReadingStyleTest {
             BrinkTranscriptPhrase(1, null, "untimed words"),
         ))
         var sought: Long? = null
-        val rendered = brinkTranscriptText(paragraph, emptyList(), Color.Transparent, activeRange = 0..5, activeColor = Color.White, activeBackground = Color.Black) { sought = it }
+        val rendered = brinkTranscriptText(paragraph, emptyList(), Color.Transparent) { sought = it }
         assertEquals("Spoken words untimed words", rendered.text)
         val link = rendered.getLinkAnnotations(0, rendered.length).single().item as LinkAnnotation.Clickable
         assertEquals(TextDecoration.None, link.styles?.style?.textDecoration)
         assertEquals(Color.Unspecified, link.styles?.style?.color)
-        val highlight = rendered.spanStyles.single { it.start == 0 && it.end == 6 }
-        assertEquals(SpanStyle(color = Color.White, background = Color.Black), highlight.item)
+        assertTrue(rendered.spanStyles.none { it.item.fontWeight != null })
         link.linkInteractionListener?.onClick(link)
         assertEquals(725L, sought)
         val untimed = brinkTranscriptText(paragraph.copy(phrases = listOf(paragraph.phrases.last())), emptyList(),
@@ -32,15 +30,25 @@ class BrinkTranscriptReadingStyleTest {
         assertTrue(untimed.getLinkAnnotations(0, untimed.length).isEmpty())
     }
 
-    @Test fun currentWordRangeAdvancesWithoutLightingEarlierWords() {
-        val document = BrinkTranscriptPresentation.build(listOf(
-            TranscriptCue(100L, 400L, "First"), TranscriptCue(420L, 740L, "second"), TranscriptCue(760L, 1000L, "third."),
-        ))
-        val line = document.lines.activeAt(200L)
-        val text = document.paragraphs.single().phrases.joinToString(" ") { it.text }
-        assertEquals("First", text.substring(checkNotNull(document.lines.spokenRange(line, 200L))))
-        assertEquals("second", text.substring(checkNotNull(document.lines.spokenRange(line, 520L))))
-        assertEquals("third.", text.substring(checkNotNull(document.lines.spokenRange(line, 820L))))
+    @Test fun wholeLineStaysBrightAcrossWordsAndBreaksPreserveSeekOffsets() {
+        val words = "First second third fourth fifth sixth. Next line.".split(' ')
+        val document = BrinkTranscriptPresentation.build(words.mapIndexed { i, word ->
+            TranscriptCue(i * 400L, i * 400L + 300, word)
+        })
+        val paragraph = document.paragraphs.single()
+        val lines = document.lines
+        var sought = -1L
+        val text = brinkTranscriptText(paragraph, emptyList(), Color.Transparent, lines) { sought = it }
+        assertEquals("First second third fourth fifth sixth.\nNext line.", text.text)
+        assertTrue(text.spanStyles.none { it.item.fontWeight != null || it.item.background != Color.Unspecified })
+        for (time in listOf(0L, 420L, 1800L, 2399L, 2400L)) {
+            val active = lines.range(lines.activeAt(time))
+            assertEquals(if (time < 2400) "First second third fourth fifth sixth." else "Next line.",
+                text.text.substring(active))
+        }
+        val link = text.getLinkAnnotations(0, text.length)[6].item as LinkAnnotation.Clickable
+        link.linkInteractionListener?.onClick(link)
+        assertEquals(2400L, sought)
     }
 
     @Test fun mutedReadingToneUsesReducedOpacityOnDarkAndLightSurfaces() {
@@ -48,7 +56,7 @@ class BrinkTranscriptReadingStyleTest {
             val (muted, current) = brinkTranscriptForegrounds(background)
             assertEquals(expected, current)
             assertNotEquals(muted, current)
-            assertTrue(BrinkArtworkTones.contrast(background, muted.compositeOver(background)) >= 4.5f)
+            assertEquals(.20f, muted.alpha, .005f)
             val (medium, _) = brinkTranscriptForegrounds(background, BrinkContrastLevel.Medium)
             assertTrue(BrinkArtworkTones.contrast(background, medium.compositeOver(background)) >= 7f)
             assertEquals(expected to expected, brinkTranscriptForegrounds(background, BrinkContrastLevel.High))
