@@ -2141,17 +2141,25 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun enqueueAccepted(episode: Episode, next: Boolean, announce: Boolean = true) {
         val player = controller ?: return
         val s = mutableState.value
-        if (episode.id == player.currentMediaItem?.mediaId || episode.id == s.current?.id) return
+        val audioKey = BrinkQueueIdentity.normalizedAudioKey(episode.audio)
+        val currentUriKey = BrinkQueueIdentity.normalizedAudioKey(player.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty())
+        if (episode.id == player.currentMediaItem?.mediaId ||
+            episode.id == s.current?.id ||
+            (s.current != null && BrinkQueueIdentity.sameRelease(episode, s.current)) ||
+            (audioKey.isNotEmpty() && audioKey == currentUriKey)) return
         if (!s.loaded || s.restoring || s.loadFailed || s.bulkWorking) return
         val active = player.currentMediaItem != null
         if (active) {
             val firstPending = player.currentMediaItemIndex + 1
-            val existing = (firstPending until player.mediaItemCount).firstOrNull {
-                player.getMediaItemAt(it).mediaId == episode.id
+            val existingIndex = (firstPending until player.mediaItemCount).firstOrNull { index ->
+                val item = player.getMediaItemAt(index)
+                item.mediaId == episode.id ||
+                    (audioKey.isNotEmpty() && BrinkQueueIdentity.normalizedAudioKey(item.localConfiguration?.uri?.toString().orEmpty()) == audioKey)
             }
-            if (existing != null) {
-                // Re-queuing an existing episode is one move. The service never observes it as removed.
-                moveQueuedTo(episode.id, if (next) 0 else player.mediaItemCount - firstPending - 1)
+            if (existingIndex != null) {
+                val matchedId = player.getMediaItemAt(existingIndex).mediaId
+                // Re-queuing an existing episode (even via an alternate audio link) is one move.
+                moveQueuedTo(matchedId, if (next) 0 else player.mediaItemCount - firstPending - 1)
                 if (announce) message(if (next) R.string.brink_msg_playing_next_b23445 else R.string.brink_msg_moved_to_the_end_of_up_next_f23155)
                 return
             }

@@ -159,13 +159,14 @@ internal fun BrinkCastAction() {
     BrinkSettingsAction(androidx.compose.ui.res.stringResource(R.string.brink_ui_cast_60745a), "", Icons.Default.Cast) {
         if (picker?.isShowing != true) {
             val router = androidx.mediarouter.media.MediaRouter.getInstance(context)
-            val dialog = if (!router.selectedRoute.isDefaultOrBluetooth) {
+            val receiver = BrinkCastOptionsProvider().getCastOptions(context).receiverApplicationId
+            val selector = androidx.mediarouter.media.MediaRouteSelector.Builder()
+                .addControlCategory(CastMediaControlIntent.categoryForCast(receiver)).build()
+            val dialog = if (!router.selectedRoute.isDefault && router.selectedRoute.matchesSelector(selector)) {
                 androidx.mediarouter.app.MediaRouteControllerDialog(themed)
             } else {
-                val receiver = BrinkCastOptionsProvider().getCastOptions(context).receiverApplicationId
                 androidx.mediarouter.app.MediaRouteChooserDialog(themed).apply {
-                    routeSelector = androidx.mediarouter.media.MediaRouteSelector.Builder()
-                        .addControlCategory(CastMediaControlIntent.categoryForCast(receiver)).build()
+                    routeSelector = selector
                 }
             }
             picker = dialog

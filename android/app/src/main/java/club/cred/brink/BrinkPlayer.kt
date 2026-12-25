@@ -155,10 +155,11 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     }
     val chapterSource = if (state.chaptersEpisodeId == episode.id) state.chapters else episode.chapters
     val timeline = remember(chapterSource, state.durationMs) { BrinkChapterTimeline(chapterSource, state.durationMs) }
-    // Publisher-marked ad breaks show on the timeline (iPhone 12-12), as fractions of the real length.
-    val adBreaks = remember(chapterSource, state.durationMs, episode.durationSeconds) {
+    // Publisher-marked ad breaks show on the timeline (iPhone 12-12) for Brink+ listeners only.
+    val plusUnlocked = rememberBrinkPlusUnlocked()
+    val adBreaks = remember(plusUnlocked, chapterSource, state.durationMs, episode.durationSeconds) {
         val duration = state.durationMs
-        if (duration <= 0) emptyList() else BrinkPublisherAdPolicy.spans(chapterSource, duration, episode.durationSeconds * 1000L)
+        if (!plusUnlocked || duration <= 0) emptyList() else BrinkPublisherAdPolicy.spans(chapterSource, duration, episode.durationSeconds * 1000L)
             .map { (it.start.toFloat() / duration).coerceIn(0f, 1f) to (it.end.toFloat() / duration).coerceIn(0f, 1f) }
     }
     val adBreakColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .45f)
@@ -248,11 +249,16 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             BrinkShelfItem.Website -> openBrinkLink(context, episode.link)
         }
     }
-    // Monochrome like Episode info below: the artwork scheme flattened the groups into the sheet and gave the
-    // switches and Reset the saturated accent, which belongs to play/pause and progress.
+    // Match the player artwork surface while keeping neutral controls, segmented card contrast, and monochrome in Simple Mode.
     var devicesOpen by remember { mutableStateOf(false) }
     if (devicesOpen) BrinkDevicesSheet { devicesOpen = false }
-    if (shelfSheet) MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
+    val playerScheme = MaterialTheme.colorScheme
+    val darkTheme = LocalBrinkDarkTheme.current
+    val simpleMode = state.librarySettings.inbox.simpleMode
+    val moreSheetColors = remember(playerScheme, darkTheme, simpleMode) {
+        brinkPlayerMoreSheetColors(playerScheme, darkTheme, simpleMode)
+    }
+    if (shelfSheet) MaterialTheme(colorScheme = moreSheetColors) {
     BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_more_d47d7c), {
         shelfSheet = false
         if (queuedEpisodeActions) {
@@ -923,4 +929,27 @@ private fun PlayerTimeLabels(seekPositionMs: Long?, durationMs: Long, speed: Flo
         Text(labels.first, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular())
         Text(labels.second, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall.brinkTabular(), textAlign = TextAlign.End)
     }
+}
+
+internal fun brinkPlayerMoreSheetColors(playerScheme: ColorScheme, dark: Boolean, simpleMode: Boolean): ColorScheme {
+    val base = monochromeColors(dark)
+    if (simpleMode) return base
+    val sheetBg = playerScheme.background
+    val ink = BrinkArtworkTones.ink(sheetBg)
+    val rowBg = if (ink == Color.White) androidx.compose.ui.graphics.lerp(sheetBg, Color.White, 0.10f)
+    else androidx.compose.ui.graphics.lerp(sheetBg, Color.Black, 0.06f)
+    val onVariant = ink.copy(alpha = 0.72f)
+    return base.copy(
+        background = sheetBg,
+        surface = sheetBg,
+        surfaceContainerLow = sheetBg,
+        surfaceContainer = rowBg,
+        surfaceContainerHigh = rowBg,
+        surfaceContainerHighest = rowBg,
+        onBackground = ink,
+        onSurface = ink,
+        onSurfaceVariant = onVariant,
+        primary = ink,
+        onPrimary = sheetBg,
+    )
 }

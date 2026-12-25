@@ -200,7 +200,8 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
             val start = progress.current?.takeIf { BrinkPublisherAdPolicy.marked(it.title) && it.startMs !in cleared &&
                 progress.next?.let { next -> !BrinkPublisherAdPolicy.marked(next.title) && next.startMs !in cleared } == true }?.startMs
             val plusPaywall = LocalBrinkPlusPaywall.current
-            val adAction = state.connected && state.current?.id == episode.id && (adUndo != null || (!loading && start != null))
+            val plusUnlocked = rememberBrinkPlusUnlocked()
+            val adAction = state.connected && state.current?.id == episode.id && (adUndo != null || (plusUnlocked && !loading && start != null))
             val hasAds = remember(timeline) { timeline.chapters.any { BrinkPublisherAdPolicy.marked(it.title) } }
             // Rows like Settings, with their own container and ink: the lone tonal button showed as a blank white pill.
             if (adAction || hasAds) BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh,

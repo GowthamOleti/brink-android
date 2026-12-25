@@ -96,6 +96,8 @@ android {
         // Shared phone sources are linted by :app. Here, focus on car manifest/quality checks.
         checkDependencies = false
         lintConfig = file("lint.xml")
+        // Localization completeness is tracked separately by android/localization/check.py.
+        warning += "MissingTranslation"
     }
 }
 

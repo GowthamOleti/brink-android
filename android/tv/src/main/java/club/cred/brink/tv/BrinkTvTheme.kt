@@ -67,17 +67,17 @@ internal fun tvColors(phone: PhoneColorScheme) = darkColorScheme(
     border = phone.outline, borderVariant = phone.outlineVariant, scrim = phone.scrim,
 )
 
-private fun tvTypography(): Typography {
+private fun tvTypography(fontFamily: androidx.compose.ui.text.font.FontFamily): Typography {
     val base = Typography()
     return Typography(
-        displayLarge = base.displayLarge.copy(fontFamily = BrinkGoogleSans), displayMedium = base.displayMedium.copy(fontFamily = BrinkGoogleSans),
-        displaySmall = base.displaySmall.copy(fontFamily = BrinkGoogleSans), headlineLarge = base.headlineLarge.copy(fontFamily = BrinkGoogleSans),
-        headlineMedium = base.headlineMedium.copy(fontFamily = BrinkGoogleSans), headlineSmall = base.headlineSmall.copy(fontFamily = BrinkGoogleSans),
-        titleLarge = base.titleLarge.copy(fontFamily = BrinkGoogleSans), titleMedium = base.titleMedium.copy(fontFamily = BrinkGoogleSans),
-        titleSmall = base.titleSmall.copy(fontFamily = BrinkGoogleSans), bodyLarge = base.bodyLarge.copy(fontFamily = BrinkGoogleSans),
-        bodyMedium = base.bodyMedium.copy(fontFamily = BrinkGoogleSans), bodySmall = base.bodySmall.copy(fontFamily = BrinkGoogleSans),
-        labelLarge = base.labelLarge.copy(fontFamily = BrinkGoogleSans), labelMedium = base.labelMedium.copy(fontFamily = BrinkGoogleSans),
-        labelSmall = base.labelSmall.copy(fontFamily = BrinkGoogleSans),
+        displayLarge = base.displayLarge.copy(fontFamily = fontFamily), displayMedium = base.displayMedium.copy(fontFamily = fontFamily),
+        displaySmall = base.displaySmall.copy(fontFamily = fontFamily), headlineLarge = base.headlineLarge.copy(fontFamily = fontFamily),
+        headlineMedium = base.headlineMedium.copy(fontFamily = fontFamily), headlineSmall = base.headlineSmall.copy(fontFamily = fontFamily),
+        titleLarge = base.titleLarge.copy(fontFamily = fontFamily), titleMedium = base.titleMedium.copy(fontFamily = fontFamily),
+        titleSmall = base.titleSmall.copy(fontFamily = fontFamily), bodyLarge = base.bodyLarge.copy(fontFamily = fontFamily),
+        bodyMedium = base.bodyMedium.copy(fontFamily = fontFamily), bodySmall = base.bodySmall.copy(fontFamily = fontFamily),
+        labelLarge = base.labelLarge.copy(fontFamily = fontFamily), labelMedium = base.labelMedium.copy(fontFamily = fontFamily),
+        labelSmall = base.labelSmall.copy(fontFamily = fontFamily),
     )
 }
 
@@ -89,7 +89,8 @@ private fun tvTypography(): Typography {
 internal fun BrinkTvTheme(state: BrinkState, content: @Composable () -> Unit) {
     val phone = remember { monochromeColors(dark = true) }
     val tv = remember(phone) { tvColors(phone) }
-    val typography = remember { tvTypography() }
+    val fontFamily = BrinkGoogleSans
+    val typography = remember(fontFamily) { tvTypography(fontFamily) }
     CompositionLocalProvider(LocalBrinkFeedback provides {}) {
         PhoneMaterialTheme(colorScheme = phone, typography = brinkTypography()) {
             MaterialTheme(colorScheme = tv, typography = typography) {

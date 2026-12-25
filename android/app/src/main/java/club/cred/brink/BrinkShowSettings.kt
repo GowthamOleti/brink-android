@@ -296,6 +296,7 @@ private fun BrinkShowSettingsSheet(
                 itemSpacing = if (selected == PodcastSettingsPage.Playlists) BrinkSpacing.space50 else BrinkSpacing.space200,
                 listState = listState,
                 onBack = back.takeIf { selected != null },
+                fullHeight = selected != null,
                 floatingActions = if (selected == null) ({ dismiss ->
                     Button(
                         onClick = { feedback(BrinkHaptic.Press); dismiss() },
@@ -435,6 +436,21 @@ private fun BrinkShowSettingsSheet(
                                 listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
                                 { it?.let(::brinkInactiveRetentionLabel) ?: resources.getString(R.string.brink_ui_use_app_default_b42026) }, enabled,
                             ) { inactive -> model.updateShowRetention(show.id) { it.copy(inactive = inactive) } }
+                            val unfinishedLabel: (Boolean?) -> String = { value ->
+                                when (value) {
+                                    null -> resources.getString(R.string.brink_ui_use_app_default_b42026)
+                                    true -> resources.getString(R.string.brink_archive_option_on)
+                                    false -> resources.getString(R.string.brink_archive_option_off)
+                                }
+                            }
+                            BrinkSettingsChoice(
+                                stringResource(R.string.brink_archive_unfinished_on_switch_title), retention.unfinishedOnSwitch,
+                                listOf<Boolean?>(null, true, false), unfinishedLabel, enabled,
+                            ) { value -> model.updateShowRetention(show.id) { it.copy(unfinishedOnSwitch = value) } }
+                            BrinkSettingsChoice(
+                                stringResource(R.string.brink_archive_unfinished_24h_title), retention.unfinishedAfter24Hours,
+                                listOf<Boolean?>(null, true, false), unfinishedLabel, enabled,
+                            ) { value -> model.updateShowRetention(show.id) { it.copy(unfinishedAfter24Hours = value) } }
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_keep_latest_episodes_b7ae15), retention.episodeLimit,
                                 listOf(0, 1, 2, 5, 10),

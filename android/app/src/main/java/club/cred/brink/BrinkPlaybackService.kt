@@ -112,6 +112,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var pausedId: String? = null
     private var pauseSeekSerial = -1L
     private var outroAppliedId: String? = null
+    private var lastUnfinishedSwitchId: String? = null
     // Mark as Played window: listening heard inside it, per episode. Seeks never count, so the
     // interval that contains a seek is dropped.
     private var completionWindowSeconds: Int? = null
@@ -212,7 +213,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     }
 
     private fun observeRepeatedAds() {
-        val copy = resolvedDownloads[publisherAdId]?.takeIf { currentPlaybackSettings().skipRepeatedAds }
+        val copy = resolvedDownloads[publisherAdId]?.takeIf { BrinkPlusAccess.unlocked.value && currentPlaybackSettings().skipRepeatedAds }
         if (copy == repeatCopy) return
         repeatJob?.cancel()
         repeatCopy = copy
@@ -250,7 +251,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         publisherAdId = id; publisherAdSource = null; publisherAdAuto = null
         observeRepeatedAds()
         val settings = currentPlaybackSettings()
-        if (id == null || closing || (!settings.skipPublisherAds && !settings.skipRepeatedAds)) return
+        if (id == null || closing || !BrinkPlusAccess.unlocked.value || (!settings.skipPublisherAds && !settings.skipRepeatedAds)) return
         publisherAdJob = serviceScope.launch {
             try {
                 val app = this@BrinkPlaybackService
@@ -272,6 +273,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     }
     /** Sleeps until the next eligible publisher or fingerprint match is near. */
     private fun checkPublisherAd() {
+        if (!BrinkPlusAccess.unlocked.value) return
         val player = engine ?: return
         val source = publisherAdSource ?: return
         val item = player.currentMediaItem
@@ -1880,6 +1882,13 @@ class BrinkPlaybackService : MediaLibraryService() {
             stopSelf()
             return
         }
+        serviceScope.launch {
+            var seen = false
+            BrinkPlusAccess.unlocked.collect {
+                if (seen) handler.post { loadPublisherAds(force = true) }
+                seen = true
+            }
+        }
         if (BrinkClosedBeta.enabled) serviceScope.launch {
             BrinkClosedBeta.awaitExpiry()
             engine?.pause()
@@ -2101,6 +2110,14 @@ class BrinkPlaybackService : MediaLibraryService() {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 syncListeningTools()
                 if (isPlaying && player.currentPosition > 0) resumeClampId = null
+                if (isPlaying && !closing && !BrinkStorage.restoring) {
+                    val id = player.currentMediaItem?.mediaId
+                    if (id != null && id != lastUnfinishedSwitchId) {
+                        lastUnfinishedSwitchId = id
+                        val app = applicationContext
+                        BrinkPersistenceExecutor.submit { BrinkRetentionMaintenance.archiveUnfinishedOnSameShowSwitch(app, id) }
+                    }
+                }
             }
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                 syncListeningTools()

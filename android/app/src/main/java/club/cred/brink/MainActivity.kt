@@ -48,7 +48,8 @@ class MainActivity : ComponentActivity() {
         packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
     }
     private data class VideoWindow(val eligible: Boolean, val width: Int, val height: Int)
-    private fun videoWindow() = model.state.value.let { VideoWindow(it.videoVisible && it.playing && !it.playbackSettings.videoAsAudio &&
+    private fun videoWindow() = model.state.value.let { VideoWindow(it.youtubePlayback == null &&
+        it.videoVisible && it.playing && !it.playbackSettings.videoAsAudio &&
         it.videoWidth > 0 && it.videoHeight > 0, it.videoWidth, it.videoHeight) }
     private fun pipParams(window: VideoWindow): PictureInPictureParams = PictureInPictureParams.Builder().apply {
         if (window.width > 0 && window.height > 0) {

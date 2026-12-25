@@ -12,7 +12,12 @@
     <exclude domain="sharedpref" path="brink-audio-outputs.xml" />
     <exclude domain="sharedpref" path="brink-downloads.xml" />
     <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
-        <exclude domain="sharedpref" path="brink-drive.xml" />
-        <exclude domain="sharedpref" path="brink-account.xml" />
-        <exclude domain="sharedpref" path="brink-plus.xml" />
+    <exclude domain="sharedpref" path="brink-drive.xml" />
+    <exclude domain="sharedpref" path="brink-account.xml" />
+    <exclude domain="sharedpref" path="brink-plus.xml" />
+    <exclude domain="sharedpref" path="brink-feed-credentials.xml" />
+    <exclude domain="sharedpref" path="brink-playback-push.xml" />
+    <exclude domain="sharedpref" path="brink-live-alerts.xml" />
+    <exclude domain="sharedpref" path="brink-feed-validators.xml" />
+    <exclude domain="sharedpref" path="brink-cloud-transcripts.xml" />
 </full-backup-content>

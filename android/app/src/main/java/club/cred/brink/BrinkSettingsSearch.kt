@@ -270,6 +270,8 @@ internal object BrinkSettingsIndex {
         // Auto archive
         e(BrinkSettingsCategory.AutoArchive, R.string.brink_ui_archive_played_episodes_1f3ea4, "cleanup finished archive"),
         e(BrinkSettingsCategory.AutoArchive, R.string.brink_ui_archive_inactive_episodes_0140ff, "old unplayed cleanup"),
+        e(BrinkSettingsCategory.AutoArchive, R.string.brink_archive_unfinished_on_switch_title, "unfinished same show play switch archive"),
+        e(BrinkSettingsCategory.AutoArchive, R.string.brink_archive_unfinished_24h_title, "unfinished 24 hours timer archive"),
         e(BrinkSettingsCategory.AutoArchive, R.string.brink_ui_include_liked_episodes_b4c1bc, "liked favourites archive"),
         // Downloads
         e(BrinkSettingsCategory.AutoDownload, R.string.brink_ui_automatic_downloads_349326, "auto download new episodes offline"),

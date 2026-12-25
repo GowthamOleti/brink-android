@@ -6,7 +6,9 @@
     android:baselineAligned="false"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="@dimen/brink_space_150">
+    android:padding="@dimen/brink_space_150"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UseAppTint">
 
     <FrameLayout
         android:layout_width="56dp"

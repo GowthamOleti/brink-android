@@ -12,6 +12,8 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
+internal const val UNFINISHED_AFTER_24H_MS = 86_400_000L
+
 /** Offline maintenance: at most 128 preview rows and 32 new archives per pass. */
 internal object BrinkRetentionMaintenance {
     private val running = AtomicBoolean(false)
@@ -44,13 +46,28 @@ internal object BrinkRetentionMaintenance {
         }
         BrinkPersistenceExecutor.submit { reconcile(app) }
     }
-    private fun enabled(context: Context): Boolean {
+    internal fun unfinishedEligible(
+        archived: Boolean,
+        hardProtected: Boolean,
+        liked: Boolean,
+        includeLiked: Boolean,
+        completed: Boolean,
+        positionMs: Long,
+        lastPlayedAt: Long,
+        interaction: Long,
+        now: Long,
+    ): Boolean = !archived && !hardProtected && (!liked || includeLiked) && !completed &&
+        positionMs > 0L && lastPlayedAt > 0L && lastPlayedAt <= now && interaction < lastPlayedAt
+
+    internal fun enabled(context: Context): Boolean {
         val store = BrinkArchiveStore(context)
         val settings = store.settings()
         return BrinkLibrarySettingsStore(context).snapshot().deleteFileAfterPlaying ||
             settings.played != BrinkArchivePlayed.Never || settings.inactive != BrinkArchiveInactive.Never ||
+            settings.unfinishedAfter24Hours ||
             store.showSettings().values.any { (it.played != null && it.played != BrinkArchivePlayed.Never) ||
-                (it.inactive != null && it.inactive != BrinkArchiveInactive.Never) || it.episodeLimit > 0 }
+                (it.inactive != null && it.inactive != BrinkArchiveInactive.Never) || it.episodeLimit > 0 ||
+                it.unfinishedAfter24Hours == true }
     }
     private fun reconcile(context: Context) {
         val manager = WorkManager.getInstance(context)
@@ -120,18 +137,76 @@ internal object BrinkRetentionMaintenance {
             }
         }
     }
+    private fun hardProtectedIds(context: Context): Set<String> {
+        val playback = BrinkPlaybackStore(context).snapshot()
+        return buildSet {
+            playback.currentId?.let(::add)
+            addAll(BrinkDownloadPlaybackProtection.snapshot())
+            addAll(BrinkBookmarksStore(context).snapshot().map { it.episodeId })
+        }
+    }
     private fun protectedIds(context: Context): Set<String> {
         val playback = BrinkPlaybackStore(context).snapshot()
         return buildSet {
-            playback.currentId?.let(::add); addAll(playback.queue)
-            addAll(BrinkDownloadPlaybackProtection.snapshot())
-            addAll(BrinkBookmarksStore(context).snapshot().map { it.episodeId })
+            addAll(hardProtectedIds(context)); addAll(playback.queue)
+        }
+    }
+    private fun removeFromPendingQueue(context: Context, archivedIds: Set<String>) {
+        if (archivedIds.isEmpty()) return
+        val store = BrinkPlaybackStore(context)
+        val snapshot = store.snapshot()
+        val updatedQueue = snapshot.queue.filterNot { it in archivedIds || it == snapshot.currentId }
+        if (updatedQueue.size != snapshot.queue.size) {
+            store.save(snapshot.copy(queue = updatedQueue))
+        }
+    }
+    /** Archive unfinished episodes from the same show when real playback starts on another episode. */
+    internal fun archiveUnfinishedOnSameShowSwitch(context: Context, startedEpisodeId: String,
+        now: Long = System.currentTimeMillis()): Int {
+        if (BrinkStorage.restoring) return 0
+        val app = context.applicationContext
+        return BrinkStorage.transaction(app) {
+            val startedEpisode = BrinkCatalogStore.preview(app, startedEpisodeId) ?: return@transaction 0
+            val store = BrinkArchiveStore(app)
+            val settings = store.settings()
+            val showOverride = store.showSettings()[startedEpisode.showId]
+            if (!settings.effectiveUnfinishedOnSwitch(showOverride)) return@transaction 0
+            val progress = BrinkProgress(app).snapshot()
+            val liked = BrinkStorage.preferences(app, "brink-native").getStringSet("liked", emptySet()).orEmpty()
+            val hardProtected = hardProtectedIds(app)
+            val eligibleIds = progress.resumes.entries.asSequence()
+                .filter { (id, _) -> id != startedEpisodeId && id !in progress.completed }
+                .mapNotNull { (id, resume) ->
+                    val episode = BrinkCatalogStore.preview(app, id) ?: return@mapNotNull null
+                    if (episode.showId != startedEpisode.showId) return@mapNotNull null
+                    val entry = store.observe(id, now, false, resume.lastPlayedAt)
+                    val ok = unfinishedEligible(
+                        archived = entry.archived,
+                        hardProtected = id in hardProtected || id in BrinkDownloadPlaybackProtection.snapshot(),
+                        liked = id in liked,
+                        includeLiked = settings.includeLiked,
+                        completed = id in progress.completed,
+                        positionMs = resume.positionMs,
+                        lastPlayedAt = resume.lastPlayedAt,
+                        interaction = entry.interaction,
+                        now = now,
+                    )
+                    if (ok) id else null
+                }.toList()
+            if (eligibleIds.isEmpty()) return@transaction 0
+            val archivedCount = store.archiveForMaintenance(eligibleIds, now)
+            if (archivedCount > 0) {
+                val archivedNow = eligibleIds.filter { store.isArchived(it) }.toSet()
+                removeFromPendingQueue(app, archivedNow)
+                BrinkStorage.onCommit { requestRun(app) }
+            }
+            archivedCount
         }
     }
     /** Work left after a pass: [urgent] needs a prompt follow-up; [sweeping] means only the catalogue scan is unfinished. */
     internal data class Pass(val urgent: Boolean, val sweeping: Boolean)
     internal fun runOnce(context: Context): Boolean = runPass(context).let { it.urgent || it.sweeping }
-    internal fun runPass(context: Context): Pass {
+    internal fun runPass(context: Context, now: Long = System.currentTimeMillis()): Pass {
         val store = BrinkArchiveStore(context)
         val prefs = BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY)
         val native = BrinkStorage.preferences(context, "brink-native")
@@ -141,12 +216,41 @@ internal object BrinkRetentionMaintenance {
         val liked = native.getStringSet("liked", emptySet()).orEmpty()
         val rulesEnabled = enabled(context)
         val progress = if (rulesEnabled) BrinkProgress(context).snapshot() else ListeningSnapshot(emptyList(), emptySet(), 0)
+        val playback = BrinkPlaybackStore(context).snapshot()
+        val hardProtected = hardProtectedIds(context)
+        val queued = playback.queue.asSequence().filter { it != playback.currentId }.toSet()
         val protected = protectedIds(context)
-        val now = System.currentTimeMillis()
         var archivedCount = 0
+        val retiredFromQueue = mutableSetOf<String>()
+        val anyUnfinished24h = settings.unfinishedAfter24Hours || overrides.values.any { it.unfinishedAfter24Hours == true }
+        fun tryArchiveUnfinished24h(episode: Episode, show: BrinkRetentionOverrides): Boolean {
+            if (archivedCount >= 32 || !settings.effectiveUnfinishedAfter24Hours(show)) return false
+            val resume = progress.resumes[episode.id] ?: return false
+            if (resume.lastPlayedAt <= 0L || now - resume.lastPlayedAt < UNFINISHED_AFTER_24H_MS) return false
+            val entry = store.observe(episode.id, now, episode.id in progress.completed, resume.lastPlayedAt)
+            if (!unfinishedEligible(
+                    archived = entry.archived,
+                    hardProtected = episode.id in hardProtected || episode.id in BrinkDownloadPlaybackProtection.snapshot(),
+                    liked = episode.id in liked,
+                    includeLiked = settings.includeLiked,
+                    completed = episode.id in progress.completed,
+                    positionMs = resume.positionMs,
+                    lastPlayedAt = resume.lastPlayedAt,
+                    interaction = entry.interaction,
+                    now = now,
+                )) return false
+            val count = store.archiveForMaintenance(listOf(episode.id), now)
+            if (count > 0) {
+                archivedCount += count
+                if (episode.id in queued && store.isArchived(episode.id)) retiredFromQueue.add(episode.id)
+                return true
+            }
+            return false
+        }
         fun process(episode: Episode, overLimit: Boolean) {
             if (episode.showId !in followed) return
             val show = overrides[episode.showId] ?: BrinkRetentionOverrides()
+            if (!overLimit && tryArchiveUnfinished24h(episode, show)) return
             if (!overLimit && (show.played ?: settings.played) == BrinkArchivePlayed.Never &&
                 (show.inactive ?: settings.inactive) == BrinkArchiveInactive.Never) return
             val entry = store.observe(episode.id, now, episode.id in progress.completed,
@@ -160,6 +264,19 @@ internal object BrinkRetentionMaintenance {
                 archivedCount += store.archiveForMaintenance(listOf(episode.id), now)
             }
         }
+        // Scan recent in-progress resumes directly so 24-hour unfinished rules do not wait behind large catalogues.
+        if (anyUnfinished24h) {
+            progress.resumes.entries.asSequence()
+                .filter { (id, resume) -> id !in progress.completed && resume.positionMs > 0L && now - resume.lastPlayedAt >= UNFINISHED_AFTER_24H_MS }
+                .take(64)
+                .mapNotNull { (id, _) -> BrinkCatalogStore.preview(context, id) }
+                .forEach { episode ->
+                    if (episode.showId in followed) {
+                        val show = overrides[episode.showId] ?: BrinkRetentionOverrides()
+                        tryArchiveUnfinished24h(episode, show)
+                    }
+                }
+        }
         // The global cursor always advances even when the archive budget is exhausted.
         // Recent playback completions do not wait behind a huge catalogue's fair scan cursor.
         if (rulesEnabled) progress.history.asSequence().filter { it.episodeId in progress.completed }
@@ -167,6 +284,7 @@ internal object BrinkRetentionMaintenance {
         val page = if (rulesEnabled) BrinkCatalogStore.previewPage(context, prefs.getInt("scanCursor", 0), 48)
             else BrinkEpisodePreviewPage(emptyList(), 0, 0, 0)
         page.episodes.forEach { process(it, false) }
+        if (retiredFromQueue.isNotEmpty()) removeFromPendingQueue(context, retiredFromQueue)
         check(prefs.commitChanges { putInt("scanCursor", if (page.nextOffset >= page.total) 0 else page.nextOffset) })
 
         // Limits require an exact newest-N set. Build it incrementally, then enforce it in a

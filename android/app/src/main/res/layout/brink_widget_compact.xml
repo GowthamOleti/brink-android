@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/brink_widget_card_bg"
-    android:clipToOutline="true">
+    android:clipToOutline="true"
+    tools:ignore="UseAppTint">
 
     <FrameLayout
         android:id="@+id/widget_art_placeholder"

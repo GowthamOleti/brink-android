@@ -8,12 +8,24 @@ import java.security.MessageDigest
 /** Delay values match Pocket Casts, but Brink starts conservatively with Never. */
 enum class BrinkArchivePlayed(val delayMs: Long) { Never(-1), AfterPlaying(0), Hours24(86_400_000), Days2(172_800_000), Week1(604_800_000) }
 enum class BrinkArchiveInactive(val delayMs: Long) { Never(-1), Hours24(86_400_000), Days2(172_800_000), Week1(604_800_000), Weeks2(1_209_600_000), Days30(2_592_000_000), Days90(7_776_000_000) }
-data class BrinkRetentionSettings(val played: BrinkArchivePlayed = BrinkArchivePlayed.Never,
-    val inactive: BrinkArchiveInactive = BrinkArchiveInactive.Never, val includeLiked: Boolean = false) {
+data class BrinkRetentionSettings(
+    val played: BrinkArchivePlayed = BrinkArchivePlayed.Never,
+    val inactive: BrinkArchiveInactive = BrinkArchiveInactive.Never,
+    val includeLiked: Boolean = false,
+    val unfinishedOnSwitch: Boolean = false,
+    val unfinishedAfter24Hours: Boolean = false,
+) {
     fun validated(): BrinkRetentionSettings = this
+    fun effectiveUnfinishedOnSwitch(show: BrinkRetentionOverrides?): Boolean = show?.unfinishedOnSwitch ?: unfinishedOnSwitch
+    fun effectiveUnfinishedAfter24Hours(show: BrinkRetentionOverrides?): Boolean = show?.unfinishedAfter24Hours ?: unfinishedAfter24Hours
 }
-data class BrinkRetentionOverrides(val played: BrinkArchivePlayed? = null,
-    val inactive: BrinkArchiveInactive? = null, val episodeLimit: Int = 0) {
+data class BrinkRetentionOverrides(
+    val played: BrinkArchivePlayed? = null,
+    val inactive: BrinkArchiveInactive? = null,
+    val episodeLimit: Int = 0,
+    val unfinishedOnSwitch: Boolean? = null,
+    val unfinishedAfter24Hours: Boolean? = null,
+) {
     fun validated(): BrinkRetentionOverrides = apply { require(episodeLimit in setOf(0, 1, 2, 5, 10)) { "Invalid episode retention limit" } }
 }
 internal data class BrinkArchiveEntry(val id: String, val archived: Boolean = false, val seen: Long,
@@ -246,19 +258,41 @@ internal class BrinkArchiveStore(context: Context) {
         internal const val FAMILY = "brink-retention"
         private const val PREFIX = "archive-v1/"
         private const val PAGE = 128
-        internal fun settingsJson(value: BrinkRetentionSettings) = JSONObject().put("played", value.played.name).put("inactive", value.inactive.name).put("includeLiked", value.includeLiked)
+        internal fun settingsJson(value: BrinkRetentionSettings) = JSONObject()
+            .put("played", value.played.name)
+            .put("inactive", value.inactive.name)
+            .put("includeLiked", value.includeLiked)
+            .put("unfinishedOnSwitch", value.unfinishedOnSwitch)
+            .put("unfinishedAfter24Hours", value.unfinishedAfter24Hours)
         internal fun overridesJson(value: BrinkRetentionOverrides) = JSONObject().put("episodeLimit", value.episodeLimit).apply {
-            value.played?.let { put("played", it.name) }; value.inactive?.let { put("inactive", it.name) }
+            value.played?.let { put("played", it.name) }
+            value.inactive?.let { put("inactive", it.name) }
+            value.unfinishedOnSwitch?.let { put("unfinishedOnSwitch", it) }
+            value.unfinishedAfter24Hours?.let { put("unfinishedAfter24Hours", it) }
         }
         internal fun decodeSettings(json: JSONObject): BrinkRetentionSettings {
             require(!json.has("includeLiked") || json.get("includeLiked") is Boolean)
-            return BrinkRetentionSettings(if (json.has("played")) BrinkArchivePlayed.valueOf(json.getString("played")) else BrinkArchivePlayed.Never,
-                if (json.has("inactive")) BrinkArchiveInactive.valueOf(json.getString("inactive")) else BrinkArchiveInactive.Never, json.optBoolean("includeLiked", false))
+            require(!json.has("unfinishedOnSwitch") || json.get("unfinishedOnSwitch") is Boolean)
+            require(!json.has("unfinishedAfter24Hours") || json.get("unfinishedAfter24Hours") is Boolean)
+            return BrinkRetentionSettings(
+                played = if (json.has("played")) BrinkArchivePlayed.valueOf(json.getString("played")) else BrinkArchivePlayed.Never,
+                inactive = if (json.has("inactive")) BrinkArchiveInactive.valueOf(json.getString("inactive")) else BrinkArchiveInactive.Never,
+                includeLiked = json.optBoolean("includeLiked", false),
+                unfinishedOnSwitch = json.optBoolean("unfinishedOnSwitch", false),
+                unfinishedAfter24Hours = json.optBoolean("unfinishedAfter24Hours", false),
+            )
         }
         internal fun decodeOverrides(json: JSONObject): BrinkRetentionOverrides {
             if (json.has("episodeLimit")) require(json.get("episodeLimit") is Number && json.getDouble("episodeLimit") == json.getInt("episodeLimit").toDouble())
-            return BrinkRetentionOverrides(json.optString("played").takeIf { it.isNotEmpty() }?.let(BrinkArchivePlayed::valueOf),
-                json.optString("inactive").takeIf { it.isNotEmpty() }?.let(BrinkArchiveInactive::valueOf), json.optInt("episodeLimit", 0)).validated()
+            require(!json.has("unfinishedOnSwitch") || json.get("unfinishedOnSwitch") is Boolean)
+            require(!json.has("unfinishedAfter24Hours") || json.get("unfinishedAfter24Hours") is Boolean)
+            return BrinkRetentionOverrides(
+                played = json.optString("played").takeIf { it.isNotEmpty() }?.let(BrinkArchivePlayed::valueOf),
+                inactive = json.optString("inactive").takeIf { it.isNotEmpty() }?.let(BrinkArchiveInactive::valueOf),
+                episodeLimit = json.optInt("episodeLimit", 0),
+                unfinishedOnSwitch = if (json.has("unfinishedOnSwitch")) json.getBoolean("unfinishedOnSwitch") else null,
+                unfinishedAfter24Hours = if (json.has("unfinishedAfter24Hours")) json.getBoolean("unfinishedAfter24Hours") else null,
+            ).validated()
         }
         private fun entryJson(value: BrinkArchiveEntry) = JSONObject().put("id", value.id).put("archived", value.archived).put("seen", value.seen)
             .put("completed", value.completed).put("played", value.played).put("downloaded", value.downloaded)

@@ -113,6 +113,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
         }
         // Everyday on-device build: debug code and signing, but not debuggable, so ART can compile it
         // ahead of time from the baseline profile (it refuses to for debuggable apps). Pixel 7,
@@ -148,6 +151,10 @@ android {
     }
 
     buildFeatures { compose = true; buildConfig = true; resValues = true }
+    lint {
+        // Localization completeness is tracked separately by android/localization/check.py.
+        warning += "MissingTranslation"
+    }
     // The in-app picker switches languages immediately, including on Android 12 and offline.
     bundle { language { enableSplit = false } }
     // KSP emits the AppFunctions index as a Java resource. Play needs it in the bundle's assets.

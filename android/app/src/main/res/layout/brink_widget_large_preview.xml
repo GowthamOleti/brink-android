@@ -4,7 +4,9 @@
     android:layout_height="wrap_content"
     android:background="@drawable/brink_widget_card_bg"
     android:orientation="vertical"
-    android:padding="@dimen/brink_space_125">
+    android:padding="@dimen/brink_space_125"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UseAppTint">
 
     <FrameLayout
         android:layout_width="match_parent"

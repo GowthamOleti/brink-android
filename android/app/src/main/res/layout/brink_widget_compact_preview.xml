@@ -2,7 +2,9 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="60dp"
     android:layout_height="60dp"
-    android:background="@drawable/brink_widget_card_bg">
+    android:background="@drawable/brink_widget_card_bg"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UseAppTint">
 
     <ImageView
         android:layout_width="30dp"

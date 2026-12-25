@@ -557,7 +557,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             val blurEnabled = LocalBrinkBackdropBlur.current.enabled && rememberBrinkDeviceProfile().decorativeEffects
             Box(Modifier.fillMaxWidth()) {
                 Box(Modifier.fillMaxWidth().then(if (blurEnabled) Modifier.hazeSource(heroHaze) else Modifier)) {
-                    InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play)
+                    InboxHeroRail(hero, state, model, listState, carouselState, openEpisode, show, play, carouselSource)
                 }
                 Box(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
                     inboxHeader(heroHaze.takeIf { blurEnabled })
@@ -753,7 +753,8 @@ internal fun brinkCarouselTitle(title: String): String {
 
 @Composable
 private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
-    carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
+    carouselState: PagerState, openEpisode: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit,
+    carouselSource: BrinkCarouselSource) {
     val detailsHeight = rememberInboxHeroDetailsHeight()
     // Blend the status bar into the top edge of the square artwork.
     val topExtension = LocalBrinkPageTopInset.current
@@ -763,11 +764,14 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
             val episode = hero.single()
             val backdrop = LocalBrinkHomeBackdrop.current
             LaunchedEffect(backdrop, episode.id) { backdrop?.selectHero(episode.id) }
+            val heroTapOpensPlay = carouselSource == BrinkCarouselSource.UpNext &&
+                state.playbackSettings.upNextTapToPlay && state.current?.id == episode.id && !state.playing
             InboxHero(episode, state, model, Modifier.fillMaxWidth(), heroWidth, topExtension, detailsHeight,
                 showArtworkUrl = state.shows.firstOrNull { it.id == episode.showId }?.artworkUrl.orEmpty(),
-                openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
+                openEpisode = { if (heroTapOpensPlay) play(episode) else openEpisode(episode.id) },
+                openShow = { show(episode.showId) }, play = { play(episode) },
                 listState = listState)
-        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, detailsHeight, openEpisode, show, play)
+        } else InboxHeroCarousel(hero, state, model, listState, carouselState, heroWidth, topExtension, detailsHeight, openEpisode, show, play, carouselSource)
     }
 }
 
@@ -829,7 +833,7 @@ private fun rememberInboxHeroDetailsHeight(): Dp {
 @Composable
 private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: BrinkViewModel, listState: LazyListState,
     carouselState: PagerState, heroWidth: Dp, topExtension: Dp, detailsHeight: Dp, openEpisode: (String) -> Unit,
-    show: (String) -> Unit, play: (Episode) -> Unit) {
+    show: (String) -> Unit, play: (Episode) -> Unit, carouselSource: BrinkCarouselSource) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val showArtworkById = remember(state.shows) {
         HashMap<String, String>(state.shows.size).apply {
@@ -897,9 +901,12 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                     this.shape = shape
                     clip = true
                 }
+                val heroTapOpensPlay = carouselSource == BrinkCarouselSource.UpNext &&
+                    state.playbackSettings.upNextTapToPlay && state.current?.id == episode.id && !state.playing
                 InboxHero(episode, state, model, Modifier.fillMaxWidth().then(carouselEffect), heroWidth, topExtension, detailsHeight,
                     showArtworkUrl = showArtworkById[episode.showId].orEmpty(),
-                    openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
+                    openEpisode = { if (heroTapOpensPlay) play(episode) else openEpisode(episode.id) },
+                    openShow = { show(episode.showId) }, play = { play(episode) },
                     front = carouselState.currentPage == page, expansion = focus, pageOffset = offset,
                     bringToFront = { scope.launch { carouselState.animateScrollToPage(page) } },
                     listState = listState)

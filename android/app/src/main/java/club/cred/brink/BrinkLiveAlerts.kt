@@ -27,7 +27,7 @@ internal object BrinkLiveAlerts {
             manager.cancel("live:$key", 0)
             return
         }
-        val old = store.getString(key, null)?.let { JSONObject(it) }
+        val old = store.getString(key, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
         val sent = old?.optString("id") == item.key && old.optBoolean("sent")
         val post = !sent && BrinkShowUpdates.alertsAllowed(app)
         val expires = minOf(item.end.takeIf { it > 0 } ?: Long.MAX_VALUE, now + 6 * 3600_000L)
@@ -43,7 +43,7 @@ internal object BrinkLiveAlerts {
             manager.notify("live:$key", 0, alert)
         }
         val edit = store.edit()
-        store.all.forEach { (k,v) -> if (v is String && JSONObject(v).optLong("expires") <= now) edit.remove(k) }
+        store.all.forEach { (k,v) -> if (v is String && runCatching { JSONObject(v).optLong("expires") }.getOrDefault(0L) <= now) edit.remove(k) }
         edit.putString(key, row.toString()).apply()
     }
 

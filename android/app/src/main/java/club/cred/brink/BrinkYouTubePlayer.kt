@@ -35,10 +35,13 @@ import org.json.JSONObject
 
 /** Listening progress is saved this often while a video plays, and whenever it pauses, ends or closes. */
 private const val YOUTUBE_SAVE_INTERVAL_MS = 15_000L
-private const val YOUTUBE_STATE_UNSTARTED = -1
-private const val YOUTUBE_STATE_ENDED = 0
-private const val YOUTUBE_STATE_PLAYING = 1
-private const val YOUTUBE_STATE_BUFFERING = 3
+internal const val YOUTUBE_LOAD_RETRY_MS = 10_000L
+internal const val YOUTUBE_FIRST_BUFFER_RETRY_MS = 5_000L
+private const val YOUTUBE_PROGRESS_THRESHOLD_MS = 500L
+internal const val YOUTUBE_STATE_UNSTARTED = -1
+internal const val YOUTUBE_STATE_ENDED = 0
+internal const val YOUTUBE_STATE_PLAYING = 1
+internal const val YOUTUBE_STATE_BUFFERING = 3
 
 /**
  * The open YouTube episode's transport, read by the regular player screen in place of the audio player's state. The
@@ -53,17 +56,38 @@ internal class BrinkYouTubeSession(val playback: BrinkYouTubePlayback) {
     var durationMs by mutableLongStateOf((playback.episode.durationSeconds * 1000L).coerceAtLeast(0)); private set
     var speed by mutableFloatStateOf(playback.speed.coerceIn(.25f, 2f)); private set
     var failed by mutableStateOf(false)
+    var pageGeneration by mutableLongStateOf(1L); private set
+    var ready by mutableStateOf(false); private set
+    var hasPlayedOnPage by mutableStateOf(false); private set
+    var wantsPlayback by mutableStateOf(true); private set
+    var startupProgressSeen by mutableStateOf(false); private set
+    internal var automaticRetryUsed: Boolean = false; private set
+    private var startCheckPositionMs: Long = playback.startMs
+    private var furthestStartupPositionMs: Long = playback.startMs
     /** Provided as [LocalBrinkPlaybackPosition] so only the leaves that draw time recompose on ticks. */
     val position = mutableLongStateOf(playback.startMs)
     /** Runs JavaScript in the embed; set while its WebView exists. */
     internal var script: ((String) -> Unit)? = null
+    /** Reloads the embed page for a new generation; set while its WebView exists. */
+    internal var onReload: ((generation: Long, startMs: Long, speed: Float, autoplay: Boolean) -> Unit)? = null
 
-    fun toggle() { if (playing || buffering && !ended) pause() else play() }
-    fun play() { script?.invoke("window.brinkPlay && window.brinkPlay()") }
-    fun pause() { script?.invoke("window.brinkPause && window.brinkPause()") }
+    fun toggle() { if (playing || (buffering && wantsPlayback && !ended)) pause() else play() }
+    fun play() {
+        wantsPlayback = true
+        if (failed) { retry(); return }
+        script?.invoke("window.brinkPlay && window.brinkPlay()")
+    }
+    fun pause() {
+        wantsPlayback = false
+        script?.invoke("window.brinkPause && window.brinkPause()")
+    }
     fun seek(positionMs: Long) {
         val target = positionMs.coerceIn(0, durationMs.takeIf { it > 0 } ?: Long.MAX_VALUE)
         position.longValue = target
+        if (!hasPlayedOnPage) {
+            startCheckPositionMs = target
+            furthestStartupPositionMs = target
+        }
         script?.invoke("window.brinkSeek && window.brinkSeek(${target / 1000.0})")
     }
     fun setRate(rate: Float) {
@@ -73,14 +97,94 @@ internal class BrinkYouTubeSession(val playback: BrinkYouTubePlayback) {
         script?.invoke("window.brinkRate && window.brinkRate($clamped)")
     }
 
-    internal fun report(timeSeconds: Double, durationSeconds: Double, state: Int?) {
-        if (!timeSeconds.isNaN() && timeSeconds >= 0) position.longValue = (timeSeconds * 1000).toLong()
+    /** Manual user retry: resets the automatic retry budget and reloads from the current position. */
+    fun retry() {
+        failed = false
+        automaticRetryUsed = false
+        ready = false
+        hasPlayedOnPage = false
+        startupProgressSeen = false
+        buffering = true
+        playing = false
+        ended = false
+        wantsPlayback = true
+        pageGeneration += 1L
+        startCheckPositionMs = position.longValue
+        furthestStartupPositionMs = position.longValue
+        onReload?.invoke(pageGeneration, position.longValue, speed, true)
+    }
+
+    internal fun noteStartupProgress(generation: Long) {
+        if (generation != pageGeneration) return
+        startupProgressSeen = true
+    }
+
+    internal fun noteReady(generation: Long) {
+        if (generation != pageGeneration) return
+        ready = true
+        startCheckPositionMs = position.longValue
+        furthestStartupPositionMs = position.longValue
+        if (!wantsPlayback) script?.invoke("window.brinkPause && window.brinkPause()")
+    }
+
+    internal fun report(timeSeconds: Double, durationSeconds: Double, state: Int?, generation: Long = pageGeneration) {
+        if (generation != pageGeneration) return
+        if (!timeSeconds.isNaN() && timeSeconds >= 0) {
+            val pos = (timeSeconds * 1000).toLong()
+            position.longValue = pos
+            if (!hasPlayedOnPage && pos > furthestStartupPositionMs) furthestStartupPositionMs = pos
+        }
         if (!durationSeconds.isNaN() && durationSeconds > 0) durationMs = (durationSeconds * 1000).toLong()
+        if (state == YOUTUBE_STATE_PLAYING) {
+            hasPlayedOnPage = true
+            ready = true
+            automaticRetryUsed = false
+            failed = false
+        }
         if (state != null) {
             playing = state == YOUTUBE_STATE_PLAYING
             buffering = state == YOUTUBE_STATE_BUFFERING || state == YOUTUBE_STATE_UNSTARTED
             ended = state == YOUTUBE_STATE_ENDED
         }
+    }
+
+    internal fun reportError(generation: Long = pageGeneration) {
+        if (generation != pageGeneration) return
+        failed = true
+        playing = false
+        buffering = false
+    }
+
+    internal fun onLoadTimeout(generation: Long, visible: Boolean): Boolean {
+        if (generation != pageGeneration || !visible || ready || failed || !wantsPlayback) return false
+        return attemptAutomaticRetry()
+    }
+
+    internal fun onFirstBufferTimeout(generation: Long, visible: Boolean): Boolean {
+        if (generation != pageGeneration || !visible || !ready || !buffering || hasPlayedOnPage || playing ||
+            !wantsPlayback || ended || failed) return false
+        if (furthestStartupPositionMs > startCheckPositionMs + YOUTUBE_PROGRESS_THRESHOLD_MS) return false
+        return attemptAutomaticRetry()
+    }
+
+    private fun attemptAutomaticRetry(): Boolean {
+        if (!automaticRetryUsed) {
+            automaticRetryUsed = true
+            pageGeneration += 1L
+            ready = false
+            hasPlayedOnPage = false
+            startupProgressSeen = false
+            buffering = true
+            playing = false
+            startCheckPositionMs = position.longValue
+            furthestStartupPositionMs = position.longValue
+            onReload?.invoke(pageGeneration, position.longValue, speed, wantsPlayback)
+            return true
+        }
+        failed = true
+        buffering = false
+        playing = false
+        return false
     }
 }
 
@@ -97,20 +201,42 @@ internal fun BrinkYouTubePlayerHost(session: BrinkYouTubeSession, model: BrinkVi
     val episode = playback.episode
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var visible by remember(session) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     val tracker = remember(session) { BrinkYouTubeProgressTracker(playback.startMs) { position, elapsed, completed ->
         model.recordYouTubeProgress(episode.id, position, elapsed, completed)
     } }
     val webView = remember(session) {
-        createYouTubeWebView(context, playback, onReport = { time, duration, state ->
-            session.report(time, duration, state); tracker.report(time, duration, state)
-        }, onError = { session.failed = true })
+        createYouTubeWebView(context, session) { time, duration, state, gen ->
+            if (gen == session.pageGeneration) tracker.report(time, duration, state)
+        }
+    }
+    LaunchedEffect(session, session.pageGeneration, visible, session.ready, session.wantsPlayback, session.failed) {
+        if (visible && !session.ready && !session.failed && session.wantsPlayback) {
+            val gen = session.pageGeneration
+            kotlinx.coroutines.delay(YOUTUBE_LOAD_RETRY_MS)
+            session.onLoadTimeout(gen, visible)
+        }
+    }
+    LaunchedEffect(session, session.pageGeneration, visible, session.ready, session.buffering,
+        session.hasPlayedOnPage, session.wantsPlayback, session.failed) {
+        if (visible && session.ready && session.buffering && !session.hasPlayedOnPage &&
+            session.wantsPlayback && !session.failed) {
+            val gen = session.pageGeneration
+            kotlinx.coroutines.delay(YOUTUBE_FIRST_BUFFER_RETRY_MS)
+            session.onFirstBufferTimeout(gen, visible)
+        }
     }
     DisposableEffect(session, lifecycle) {
         session.script = { js -> webView.evaluateJavascript(js, null) }
+        session.onReload = { gen, startMs, rate, autoplay ->
+            webView.stopLoading()
+            webView.loadDataWithBaseURL("https://${context.packageName}/",
+                youTubeEmbedHtml(playback, gen, startMs, rate, autoplay), "text/html", "utf-8", null)
+        }
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_PAUSE -> { session.pause(); webView.onPause(); tracker.flush() }
-                Lifecycle.Event.ON_RESUME -> webView.onResume()
+                Lifecycle.Event.ON_PAUSE -> { visible = false; session.pause(); webView.onPause(); tracker.flush() }
+                Lifecycle.Event.ON_RESUME -> { visible = true; webView.onResume() }
                 else -> Unit
             }
         }
@@ -119,6 +245,7 @@ internal fun BrinkYouTubePlayerHost(session: BrinkYouTubeSession, model: BrinkVi
             lifecycle.removeObserver(observer)
             tracker.flush()
             session.script = null
+            session.onReload = null
             webView.apply { stopLoading(); loadUrl("about:blank"); removeJavascriptInterface(BRIDGE); destroy() }
         }
     }
@@ -135,11 +262,18 @@ private fun BrinkYouTubeEmbed(session: BrinkYouTubeSession, webView: WebView, mo
         if (session.failed) Column(horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.space150), modifier = Modifier.padding(BrinkSpacing.space300)) {
             Text(stringResource(R.string.brink_youtube_player_error), color = Color.White, style = MaterialTheme.typography.bodyLarge)
-            FilledTonalButton(onClick = { openBrinkLink(context, BrinkYouTubeFeedUrl.watchUrl(session.playback.videoId)) },
-                shapes = ButtonDefaults.shapes()) {
-                Icon(BrinkSymbols.OpenInNew, null)
-                Spacer(Modifier.width(BrinkSpacing.space100))
-                Text(stringResource(R.string.brink_youtube_player_open_app))
+            Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space150)) {
+                FilledTonalButton(onClick = session::retry, shapes = ButtonDefaults.shapes()) {
+                    Icon(BrinkSymbols.Refresh, null)
+                    Spacer(Modifier.width(BrinkSpacing.space100))
+                    Text(stringResource(R.string.brink_ui_retry_942087))
+                }
+                OutlinedButton(onClick = { openBrinkLink(context, BrinkYouTubeFeedUrl.watchUrl(session.playback.videoId)) },
+                    shapes = ButtonDefaults.shapes()) {
+                    Icon(BrinkSymbols.OpenInNew, null, tint = Color.White)
+                    Spacer(Modifier.width(BrinkSpacing.space100))
+                    Text(stringResource(R.string.brink_youtube_player_open_app), color = Color.White)
+                }
             }
         // The slot can compose twice for a moment (a relayout, a transition), so each copy owns a container and the
         // newest takes the WebView. Releasing an older copy must not pull the WebView out of the newer one.
@@ -160,8 +294,8 @@ private fun BrinkYouTubeEmbed(session: BrinkYouTubeSession, webView: WebView, mo
 private const val BRIDGE = "BrinkYouTube"
 
 @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
-private fun createYouTubeWebView(context: android.content.Context, playback: BrinkYouTubePlayback,
-    onReport: (time: Double, duration: Double, state: Int?) -> Unit, onError: () -> Unit): WebView {
+private fun createYouTubeWebView(context: android.content.Context, session: BrinkYouTubeSession,
+    onReport: (time: Double, duration: Double, state: Int?, gen: Long) -> Unit): WebView {
     val main = Handler(Looper.getMainLooper())
     return WebView(context).apply {
         setBackgroundColor(AndroidColor.BLACK)
@@ -174,7 +308,8 @@ private fun createYouTubeWebView(context: android.content.Context, playback: Bri
         // channel name) opens in the YouTube app or browser instead of replacing the player.
         webChromeClient = object : android.webkit.WebChromeClient() {
             override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
-                android.util.Log.d("BrinkYouTube", "${message.message()} (${message.sourceId()}:${message.lineNumber()})"); return true
+                if (BuildConfig.DEBUG) android.util.Log.d("BrinkYouTube", "${message.message()} (${message.sourceId()}:${message.lineNumber()})")
+                return true
             }
         }
         webViewClient = object : WebViewClient() {
@@ -187,22 +322,38 @@ private fun createYouTubeWebView(context: android.content.Context, playback: Bri
         addJavascriptInterface(object {
             @JavascriptInterface fun post(message: String) {
                 val json = runCatching { JSONObject(message) }.getOrNull() ?: return
+                val gen = json.optLong("gen", -1L)
                 main.post {
-                    if (json.has("error")) onError()
-                    onReport(json.optDouble("time", Double.NaN), json.optDouble("duration", Double.NaN),
-                        if (json.has("state")) json.optInt("state") else null)
+                    if (gen != session.pageGeneration) return@post
+                    if (json.optBoolean("startupProgress")) {
+                        session.noteStartupProgress(gen)
+                        return@post
+                    }
+                    if (json.optBoolean("ready")) {
+                        session.noteReady(gen)
+                        return@post
+                    }
+                    if (json.has("error")) session.reportError(gen)
+                    val time = json.optDouble("time", Double.NaN)
+                    val duration = json.optDouble("duration", Double.NaN)
+                    val state = if (json.has("state")) json.optInt("state") else null
+                    session.report(time, duration, state, gen)
+                    onReport(time, duration, state, gen)
                 }
             }
         }, BRIDGE)
         // An https base gives the embed a referrer, which YouTube requires (error 152/153 without one), as on iOS.
-        loadDataWithBaseURL("https://${context.packageName}/", youTubeEmbedHtml(playback), "text/html", "utf-8", null)
+        loadDataWithBaseURL("https://${context.packageName}/",
+            youTubeEmbedHtml(session.playback, session.pageGeneration, session.position.longValue, session.speed, session.wantsPlayback),
+            "text/html", "utf-8", null)
     }
 }
 
-internal fun youTubeEmbedHtml(playback: BrinkYouTubePlayback): String {
+internal fun youTubeEmbedHtml(playback: BrinkYouTubePlayback, generation: Long = 1L,
+    startMs: Long = playback.startMs, speed: Float = playback.speed, autoplay: Boolean = true): String {
     val videoId = JSONObject.quote(playback.videoId)
-    val start = playback.startMs / 1000.0
-    val rate = playback.speed.coerceIn(.25f, 2f)
+    val start = startMs / 1000.0
+    val rate = speed.coerceIn(.25f, 2f)
     return """
         <!doctype html>
         <html><head>
@@ -214,13 +365,21 @@ internal fun youTubeEmbedHtml(playback: BrinkYouTubePlayback): String {
           <div id="player"></div>
           <script>
             var brinkPlayer = null;
+            var brinkGeneration = $generation;
+            var brinkDidReportReady = false;
+            var brinkReportedProgress = false;
             function brinkPost(extra) {
-              var payload = Object.assign({}, extra || {});
+              var payload = Object.assign({ gen: brinkGeneration }, extra || {});
               if (brinkPlayer && typeof brinkPlayer.getCurrentTime === 'function') {
                 payload.time = brinkPlayer.getCurrentTime() || 0;
                 payload.duration = brinkPlayer.getDuration() || 0;
               }
               $BRIDGE.post(JSON.stringify(payload));
+            }
+            function brinkNoteStartupProgress() {
+              if (brinkReportedProgress || brinkDidReportReady) return;
+              brinkReportedProgress = true;
+              brinkPost({ startupProgress: true });
             }
             function onYouTubeIframeAPIReady() {
               brinkPlayer = new YT.Player('player', {
@@ -229,9 +388,11 @@ internal fun youTubeEmbedHtml(playback: BrinkYouTubePlayback): String {
                 playerVars: { controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0 },
                 events: {
                   onReady: function(event) {
+                    brinkDidReportReady = true;
+                    brinkPost({ ready: true });
                     if ($start > 1) event.target.seekTo($start, true);
                     try { event.target.setPlaybackRate($rate); } catch (e) {}
-                    event.target.playVideo();
+                    if ($autoplay) event.target.playVideo();
                     var last = null;
                     setInterval(function() {
                       var moving = typeof brinkPlayer.getPlayerState === 'function'
@@ -256,7 +417,7 @@ internal fun youTubeEmbedHtml(playback: BrinkYouTubePlayback): String {
               if (brinkPlayer && brinkPlayer.setPlaybackRate) { try { brinkPlayer.setPlaybackRate(rate); } catch (e) {} }
             };
           </script>
-          <script async src="https://www.youtube.com/iframe_api"></script>
+          <script async src="https://www.youtube.com/iframe_api" onload="brinkNoteStartupProgress()"></script>
         </body></html>
     """.trimIndent()
 }

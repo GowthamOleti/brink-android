@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_archive_unfinished_on_switch_title">Archive unfinished on same-show play</string>
+    <string name="brink_archive_unfinished_on_switch_summary">Archive an unfinished episode from the same show when you start playing another one.</string>
+    <string name="brink_archive_unfinished_24h_title">Archive unfinished after 24 hours</string>
+    <string name="brink_archive_unfinished_24h_summary">Archive unfinished episodes 24 hours after you last listened.</string>
+    <string name="brink_archive_option_on">On</string>
+    <string name="brink_archive_option_off">Off</string>
+</resources>

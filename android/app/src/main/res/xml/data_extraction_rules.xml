@@ -15,6 +15,11 @@
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
         <exclude domain="sharedpref" path="brink-plus.xml" />
+        <exclude domain="sharedpref" path="brink-feed-credentials.xml" />
+        <exclude domain="sharedpref" path="brink-playback-push.xml" />
+        <exclude domain="sharedpref" path="brink-live-alerts.xml" />
+        <exclude domain="sharedpref" path="brink-feed-validators.xml" />
+        <exclude domain="sharedpref" path="brink-cloud-transcripts.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />
         <exclude domain="database" path="exoplayer_internal.db-wal" />
         <exclude domain="database" path="exoplayer_internal.db-shm" />
@@ -26,6 +31,9 @@
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
         <exclude domain="sharedpref" path="brink-plus.xml" />
+        <exclude domain="sharedpref" path="brink-feed-credentials.xml" />
+        <exclude domain="sharedpref" path="brink-playback-push.xml" />
+        <exclude domain="sharedpref" path="brink-live-alerts.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />
         <exclude domain="database" path="exoplayer_internal.db-wal" />
         <exclude domain="database" path="exoplayer_internal.db-shm" />
