@@ -18,6 +18,22 @@ class BrinkAppLanguagesTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     @Before fun clearLanguage() { context.getSharedPreferences("brink-language", Context.MODE_PRIVATE).edit().clear().commit() }
 
+    @Test fun onboardingFollowsDeviceLanguageWithoutSavingAnOverride() {
+        fun device(tag: String) = context.createConfigurationContext(
+            Configuration(context.resources.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }
+        )
+        val english = device("en-US")
+        for (tag in listOf("te-IN", "hi-IN")) {
+            val system = device(tag)
+            val launch = BrinkAppLanguages.wrap(system)
+            assertEquals("", BrinkAppLanguages.current(launch))
+            for (label in listOf(R.string.brink_design_welcome_detail, R.string.brink_onboarding_topics)) {
+                assertEquals(system.getString(label), launch.getString(label))
+                assertNotEquals(english.getString(label), launch.getString(label))
+            }
+        }
+    }
+
     @Test fun localeChangesSharedLabelsAndShortcutAndWidgetAliases() {
         val french = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocales(LocaleList.forLanguageTags("fr")) })
         assertNotEquals(context.getString(R.string.brink_ui_downloads_d5fdc1), french.getString(R.string.brink_ui_downloads_d5fdc1))

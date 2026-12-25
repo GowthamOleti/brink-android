@@ -512,7 +512,6 @@ private fun OnboardingWelcome(
                     Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
-                BrinkLanguageSettings(enabled = canSwitch)
                 account.account?.let { google ->
                     Text(google.name.ifBlank { google.email }, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     if (google.name.isNotBlank()) {

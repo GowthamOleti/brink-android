@@ -115,9 +115,6 @@ internal fun OnboardingTopics(
                     OnboardingHeading(stringResource(R.string.brink_onboarding_topics), stringResource(R.string.brink_onboarding_topics_detail),
                         Modifier.padding(bottom = BrinkSpacing.space50))
                 }
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    BrinkLanguageSettings(enabled = true)
-                }
                 itemsIndexed(choices, key = { _, topic -> "${language.code}:${topic.name}" }) { index, topic ->
                     val covers by produceState(emptyList<Show>(), topic, decorative) {
                         if (decorative) value = permits.withPermit { model.onboardingTopicShows(topic, language, preview = true) }
