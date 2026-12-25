@@ -181,6 +181,22 @@ class BrinkBottomChromePolicyTest {
         assertEquals(before, after, 0f)
     }
 
+    @Test fun stripUsesPhysicalPixelsAndKeepsAsymmetricAndSquareCorners() {
+        val corners = BrinkStripCorners(48, 149).fit(1080)
+        assertEquals(48, corners.left)
+        assertEquals(149, corners.right)
+        assertEquals(149, corners.overdraw)
+        assertEquals(BrinkStripCorners(0, 74), BrinkStripCorners(0, 74).fit(1080))
+        assertEquals(0, BrinkStripCorners(0, 0).fit(1080).overdraw)
+    }
+
+    @Test fun stripAnimationClearsTheLargerDrawnCornerAfterResize() {
+        val corners = BrinkStripCorners(149, 48).fit(200)
+        assertEquals(BrinkStripCorners(100, 48), corners)
+        assertEquals(-100, brinkStripPlacement(96, 24, corners.overdraw, 0f).stripRise)
+        assertEquals(96, brinkStripPlacement(96, 24, corners.overdraw, 1f).stripRise)
+    }
+
     @Test fun firstStripFrameStartsBelowTheWindowAndStartsLiftingTheExistingNavigation() {
         val hidden = brinkStripPlacement(stripHeight = 96, navigationInset = 24, cornerOverdraw = 36, progress = 0f)
         assertEquals(0, hidden.navigationLift)

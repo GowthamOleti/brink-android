@@ -5,6 +5,7 @@ package club.cred.brink
 import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
+import android.view.ViewTreeObserver
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.combinedClickable
@@ -22,6 +23,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -57,34 +59,70 @@ internal fun brinkUsesPlayerStrip(style: BrinkBottomPlayerStyle, navigation: Bri
     gestureNavigation && style == BrinkBottomPlayerStyle.Strip && navigation == BrinkNavigation.Bottom && !folded &&
         widthDp in 1 until 600 && heightDp >= 480 && heightDp >= widthDp
 
-private fun View.brinkBottomCornerRadius(left: Boolean, fallback: Float): Float =
-    if (Build.VERSION.SDK_INT >= 31) rootWindowInsets?.getRoundedCorner(if (left) RoundedCorner.POSITION_BOTTOM_LEFT else RoundedCorner.POSITION_BOTTOM_RIGHT)?.radius?.toFloat() ?: fallback
-    else fallback
-
 private val StripFallbackCornerRadius = 39.dp
+private val StripPlateColor = Color.Black
+
+internal data class BrinkStripCorners(val left: Int, val right: Int) {
+    val overdraw: Int get() = maxOf(left, right)
+
+    fun fit(width: Int): BrinkStripCorners {
+        val limit = width / 2
+        return if (overdraw <= limit) this else BrinkStripCorners(minOf(left, limit), minOf(right, limit))
+    }
+}
+
+private fun View.brinkStripCorners(fallback: BrinkStripCorners): BrinkStripCorners {
+    if (Build.VERSION.SDK_INT < 31) return fallback
+    val insets = rootWindowInsets ?: return fallback
+    // A missing corner on an attached window is square, including a split-screen edge.
+    return BrinkStripCorners(
+        insets.getRoundedCorner(RoundedCorner.POSITION_BOTTOM_LEFT)?.radius ?: 0,
+        insets.getRoundedCorner(RoundedCorner.POSITION_BOTTOM_RIGHT)?.radius ?: 0,
+    )
+}
+
+@Composable
+private fun rememberStripCorners(): BrinkStripCorners {
+    val view = LocalView.current
+    val radius = with(LocalDensity.current) { StripFallbackCornerRadius.roundToPx() }
+    val fallback = remember(radius) { BrinkStripCorners(radius, radius) }
+    if (Build.VERSION.SDK_INT < 31) return fallback
+    val corners = remember(view, LocalConfiguration.current, fallback) {
+        mutableStateOf(view.brinkStripCorners(fallback))
+    }
+    // Root insets aren't Compose state. Observe window relayouts without replacing Compose's inset listener.
+    DisposableEffect(view, corners) {
+        val observer = view.viewTreeObserver
+        val listener = ViewTreeObserver.OnGlobalLayoutListener { corners.value = view.brinkStripCorners(fallback) }
+        observer.addOnGlobalLayoutListener(listener)
+        onDispose { if (observer.isAlive) observer.removeOnGlobalLayoutListener(listener) }
+    }
+    return corners.value
+}
+
 /** The play button's ring is at most 40 dp across, about 350 px of arc: 500 steps are each under a pixel. */
 private const val BrinkRingProgressSteps = 500
 
 /** Paint the cutouts of the page's bottom corners above the plate without changing its measured height. */
-@Composable
-private fun Modifier.brinkStripPlateCorners(color: Color): Modifier {
-    val view = LocalView.current
-    return drawWithCache {
-        val fallbackRadius = StripFallbackCornerRadius.toPx()
-        val left = view.brinkBottomCornerRadius(left = true, fallback = fallbackRadius).coerceAtMost(size.width / 2f)
-        val right = view.brinkBottomCornerRadius(left = false, fallback = fallbackRadius).coerceAtMost(size.width / 2f)
-        val corners = Path().apply {
+private fun Modifier.brinkStripPlateCorners(radii: BrinkStripCorners): Modifier = drawWithCache {
+    val fitted = radii.fit(size.width.roundToInt())
+    val left = fitted.left.toFloat()
+    val right = fitted.right.toFloat()
+    val corners = Path().apply {
+        if (left > 0f) {
             moveTo(0f, -left)
             arcTo(Rect(0f, -2f * left, 2f * left, 0f), 180f, -90f, forceMoveTo = false)
             lineTo(0f, 0f)
             close()
+        }
+        if (right > 0f) {
             moveTo(size.width, -right)
             arcTo(Rect(size.width - 2f * right, -2f * right, size.width, 0f), 0f, 90f, forceMoveTo = false)
             lineTo(size.width, 0f)
             close()
         }
-        onDrawBehind { drawPath(corners, color) }
     }
+    onDrawBehind { drawPath(corners, StripPlateColor) }
 }
 
 internal data class BrinkStripPlacement(val navigationLift: Int, val stripRise: Int)
@@ -106,7 +144,7 @@ internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigat
     // Keep the outgoing surface measured until it slides below the system inset.
     var outgoing by remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
     if (strip != null) SideEffect { outgoing = strip }
-    val view = LocalView.current
+    val corners = if (hasStrip || outgoing != null) rememberStripCorners() else null
     val motion = brinkChromeMotion()
     LaunchedEffect(hasStrip, motion) {
         reveal.animateTo(if (hasStrip) 1f else 0f, motion)
@@ -117,19 +155,18 @@ internal fun BrinkBottomPlayerLayout(strip: (@Composable () -> Unit)?, onNavigat
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
         Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
             contentAlignment = Alignment.Center) { chrome() }
-        if (strip != null) Box { strip() }
-        else outgoing?.let { previous -> Box(Modifier.clearAndSetSemantics { }.blockChromeInput()) { previous() } }
+        if (corners != null) {
+            val plate = Modifier.brinkStripPlateCorners(corners)
+            if (strip != null) Box(plate) { strip() }
+            else outgoing?.let { previous -> Box(plate.clearAndSetSemantics { }.blockChromeInput()) { previous() } }
+        }
     }) { measurables, constraints ->
         val childConstraints = constraints.copy(minHeight = 0)
         val inset = measurables[0].measure(childConstraints).height
         val navigation = measurables[1].measure(childConstraints)
         val plate = measurables.getOrNull(2)?.measure(childConstraints)
         val height = constraints.constrainHeight(navigation.height + (plate?.height ?: inset))
-        val cornerOverdraw = if (plate != null) {
-            val fallback = StripFallbackCornerRadius.toPx()
-            maxOf(view.brinkBottomCornerRadius(left = true, fallback = fallback),
-                view.brinkBottomCornerRadius(left = false, fallback = fallback)).roundToInt()
-        } else 0
+        val cornerOverdraw = corners?.fit(plate?.width ?: 0)?.overdraw ?: 0
         layout(navigation.width, height) {
             val placement = brinkStripPlacement(plate?.height ?: 0, inset, cornerOverdraw, reveal.value)
             plate?.placeRelative(0, height - placement.stripRise)
@@ -154,9 +191,8 @@ internal fun BrinkPlayerStrip(episode: Episode, state: BrinkState, model: BrinkV
     val motion = rememberBrinkPlayerStripMotion(BrinkStripArtwork(episode.id, episode.artwork, artworkUrl, fallbackArtworkUrl),
         state.playbackRequested || state.playing, revealedEpisodeId, onRevealed)
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
-    val plateColor = Color.Black
-    Surface(modifier.fillMaxWidth().brinkStripPlateCorners(plateColor),
-        color = plateColor, contentColor = Color.White) {
+    Surface(modifier.fillMaxWidth(),
+        color = StripPlateColor, contentColor = Color.White) {
         Box {
             if (glowColor != null && !bedtime) {
                 BrinkStripVoiceGlow(Modifier.matchParentSize(), episode.id, rememberArtworkTransitionColor(glowColor), state.playing && !state.buffering)
