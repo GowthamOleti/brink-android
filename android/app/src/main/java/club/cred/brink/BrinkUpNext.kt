@@ -120,6 +120,19 @@ private fun BrinkQueueTimeSummary(state: BrinkState, pending: BrinkQueueListenin
     Text(summary, style = MaterialTheme.typography.bodySmall)
 }
 
+/** Only composed rows with missing text need a detail lookup. Keep rich notes out of list state. */
+@Composable
+private fun queuePreview(row: Episode, model: BrinkViewModel, epoch: Long, readable: Boolean,
+    online: Boolean, version: Long): Episode {
+    if (!readable || row.description.isNotBlank()) return row
+    return key(epoch, row.id) {
+        val text by produceState("", online, version) {
+            value = model.recoverQueueDescription(row, epoch, online)
+        }
+        if (text.isBlank()) row else row.copy(description = text)
+    }
+}
+
 /** Drag previews are local; dropping commits exactly one pending-timeline move. */
 @Composable
 internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit,
@@ -463,7 +476,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     brinkDuration(BrinkPlaybackTimeDisplay.remaining(livePosition.value, duration, speed, settings))
                 } }
                 CompositionLocalProvider(LocalBrinkGroupedMenuTitleBottom provides menuTitleBottom.takeIf { it > 0 }) {
-                    EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
+                    EpisodeRow(queuePreview(current, model, epoch, readable, online, state.catalogVersion), state, { play(current) }, { show(current.showId) }, {},
                         { model.like(current.id) }, onPlaylist = { model.requestPlaylist(current.id) }, model = model,
                         durationLabel = if (duration > 0) stringResource(R.string.brink_queue_row_time_left, time) else null)
                 }
@@ -506,7 +519,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 else -> "queue-episode"
             }
         }) { id ->
-            val episode = episodes[id]
+            val episode = episodes[id]?.let { queuePreview(it, model, epoch, readable, online, state.catalogVersion) }
             if (episode == null) {
                 val loading = readyMetadata == null || id !in readyMetadata.requested
                 if (loading) {
@@ -701,7 +714,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         }
         if (showEarlier && earlierOpen) {
             items(earlier, key = { "earlier:$it" }, contentType = { "earlier-episode" }) { id ->
-                val episode = earlierEpisodes[id] ?: return@items
+                val episode = queuePreview(earlierEpisodes[id] ?: return@items, model, epoch, readable, online, state.catalogVersion)
                 BrinkEpisodeSwipe(enabled = readable && !state.bulkWorking, episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(),
                     leading = emptyList(),
                     trailing = listOf(BrinkSwipeAction("Remove", BrinkSymbols.RemoveCircleOutline, dismisses = true) { model.removeKeptPlayed(listOf(episode.id)) }),

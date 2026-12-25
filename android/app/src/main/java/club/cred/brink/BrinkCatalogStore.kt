@@ -888,10 +888,20 @@ internal object BrinkCatalogStore {
         // A later refresh of an RSS feed without durations must not erase a recovered length.
         // Read only the preview for this slot and never inherit across changed enclosures or restores.
         fun feedEpisode(json: JSONObject) {
-            if (json.optLong("duration") <= 0) {
-                val prior = BrinkStorage.read(context, previewKey(slot, json.getString("id")))?.let(::JSONObject)
-                if (prior != null && prior.optString("audio") == json.optString("audio") && prior.optLong("duration") > 0)
-                    json.put("duration", prior.optLong("duration"))
+            val missingText = json.optString("description").isBlank()
+            if (json.optLong("duration") <= 0 || missingText) {
+                val id = json.getString("id")
+                val prior = BrinkStorage.read(context, previewKey(slot, id))?.let(::JSONObject)
+                if (prior != null && prior.optString("audio") == json.optString("audio")) {
+                    if (json.optLong("duration") <= 0 && prior.optLong("duration") > 0)
+                        json.put("duration", prior.optLong("duration"))
+                    // A sparse feed refresh should not erase a saved summary or truncate it to preview length.
+                    if (missingText && prior.optString("description").isNotBlank()) {
+                        val saved = BrinkStorage.read(context, episodeKey(slot, id))?.let(::JSONObject)
+                        json.put("description", saved?.optString("description").orEmpty().ifBlank { prior.optString("description") })
+                        if (json.optString("notesHtml").isBlank()) json.put("notesHtml", saved?.optString("notesHtml").orEmpty())
+                    }
+                }
             }
             episode(json)
         }

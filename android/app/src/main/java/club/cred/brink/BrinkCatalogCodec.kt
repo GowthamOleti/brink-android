@@ -56,7 +56,7 @@ internal object BrinkCatalogCodec {
         val chapters = if (detailsLoaded) row.optJSONArray("chapters") else null
         val description = row.optString("description")
         return Episode(row.getString("id"), row.getString("showId"), row.getString("title"), row.optString("showTitle"),
-            if (detailsLoaded) description else previewText(description), row.getString("audio"), row.optLong("duration"), row.optString("date"),
+            if (detailsLoaded) description else previewText(description, row.optString("notesHtml")), row.getString("audio"), row.optLong("duration"), row.optString("date"),
             BrinkArtworkFallback.forShow(row.getString("showId")), BrinkArtworkLinks.secure(row.optString("artworkUrl")), row.optString("feedUrl"),
             row.optString("guid"), row.optLong("publishedAt"), transcripts?.let { list -> List(list.length(), list::getString) }.orEmpty(),
             chapters?.let { list -> List(list.length()) { index -> list.getJSONObject(index).let {
@@ -81,7 +81,7 @@ internal object BrinkCatalogCodec {
             "episodeNumber", "episodeType")) {
             if (raw.has(key)) put(key, raw.get(key))
         }
-        put("description", previewText(raw.optString("description")))
+        put("description", previewText(raw.optString("description"), raw.optString("notesHtml")))
         put("notesHtml", "")
         put("chapters", JSONArray())
     }
@@ -94,13 +94,14 @@ internal object BrinkCatalogCodec {
     internal fun headerDescription(value: String): String =
         if ('&' !in value) value else BrinkFeedParser.decodeEntities(value).replace(collapsedSpace, " ").trim()
     private val collapsedSpace = Regex("[ \\t]{2,}")
-    private fun previewText(value: String): String {
+    private fun previewText(description: String, notes: String): String {
+        val value = description.ifBlank { BrinkFeedParser.clean(notes.take(8192)) }
         if (value.length <= 500) return value
         val end = if (Character.isHighSurrogate(value[499]) && Character.isLowSurrogate(value[500])) 499 else 500
         return value.substring(0, end)
     }
     fun uiEpisode(episode: Episode): Episode = if (!episode.detailsLoaded) episode else
-        episode.copy(description = previewText(episode.description), notesHtml = "", chapters = emptyList(), detailsLoaded = false,
+        episode.copy(description = previewText(episode.description, episode.notesHtml), notesHtml = "", chapters = emptyList(), detailsLoaded = false,
             persons = emptyList(), location = "")
     internal fun episodeNumber(row: JSONObject): Int? = (row.opt("episodeNumber") as? Number)?.let { value ->
         value.toInt().takeIf { it > 0 && value.toDouble() == it.toDouble() }

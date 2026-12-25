@@ -2998,6 +2998,43 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (version == BrinkStorage.playbackRevision().library) lastCatalogRevision = version
     }
 
+    // A single feed can repair several synced queue entries. Serialize requests and
+    // throttle even failed lookups without marking a show fresh for manual refresh.
+    private val queueRepair = Mutex()
+    private val queueChecks = linkedMapOf<String, Long>()
+
+    internal suspend fun recoverQueueDescription(row: Episode, epoch: Long, online: Boolean): String {
+        val app = getApplication<Application>()
+        suspend fun savedText() = withContext(Dispatchers.IO) {
+            BrinkCatalogStore.episode(app, row.id)?.takeIf { it.showId == row.showId }
+                ?.let { BrinkCatalogCodec.uiEpisode(it).description }.orEmpty()
+        }
+        try {
+            val local = savedText()
+            if (local.isNotBlank() || !online) return local
+            delay(350)
+            return queueRepair.withLock {
+                val state = mutableState.value
+                if (epoch != BrinkStorage.restoreEpoch() || state.restoring || state.loadFailed || !state.loaded ||
+                    BrinkConnectivity.online.value == false) return@withLock ""
+                val id = row.showId
+                val feed = state.shows.firstOrNull { it.id == id }?.feedUrl.orEmpty()
+                val now = android.os.SystemClock.elapsedRealtime()
+                val key = "$epoch:$id"
+                if (id !in state.loadingShows && BrinkShowLoadingPolicy.shouldFetch(feed, queueChecks[key], now)) {
+                    try {
+                        if (repository.refreshCatalogShow(id) != null) readBackgroundCatalogUpdates()
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) { /* Keep the saved queue usable when a publisher is unavailable. */ }
+                    queueChecks[key] = android.os.SystemClock.elapsedRealtime()
+                    if (queueChecks.size > 128) queueChecks.remove(queueChecks.keys.first())
+                }
+                savedText()
+            }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { return "" }
+    }
+
     private val refreshedShows = mutableMapOf<String, Long>()
     private val homeChecks = BrinkHomeReleaseChecks()
 

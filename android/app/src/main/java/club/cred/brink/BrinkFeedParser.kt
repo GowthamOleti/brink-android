@@ -516,11 +516,21 @@ object BrinkFeedParser {
             val existing = listOfNotNull(audioIndex[rawAudio], audioIndex[audio], guidIndex[guid]).minByOrNull { it.index }?.episode
             val rawDate = item.values["pubdate"].orEmpty().ifBlank { item.values["published"].orEmpty().ifBlank { item.values["updated"].orEmpty() } }
             val published = date(rawDate)
-            val body = item.values["encoded"].orEmpty().ifBlank { item.values["description"].orEmpty().ifBlank { item.values["summary"].orEmpty().ifBlank { item.values["content"].orEmpty() } } }
+            var body = ""
+            var description = ""
+            for (tag in listOf("encoded", "description", "summary", "content", "subtitle")) {
+                val candidate = item.values[tag] ?: continue
+                if (body.isBlank()) body = candidate
+                description = clean(candidate)
+                if (description.isNotBlank()) {
+                    body = candidate
+                    break
+                }
+            }
             val ownArtwork = BrinkChapterArtworkPolicy.resolveUrl(item.image.ifBlank { item.values["logo"].orEmpty().ifBlank { item.values["icon"].orEmpty() } }, original.feedUrl).orEmpty()
             val existingId = existingIdLookup?.invoke(rawAudio, audio, guid) ?: existing?.id
             val episode = Episode(existingId ?: stableId(original.feedUrl + "|" + guid.ifBlank { rawAudio }), original.id,
-                clean(item.values["title"].orEmpty()).ifBlank { "Untitled episode" }, original.title, clean(body).take(500_000), audio,
+                clean(item.values["title"].orEmpty()).ifBlank { "Untitled episode" }, original.title, description.take(500_000), audio,
                 timeMs(item.values["duration"].orEmpty()) / 1000,
                 if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, BrinkArtworkFallback.forShow(original.id),
                 artworkUrl = ownArtwork, feedUrl = original.feedUrl, guid = guid, publishedAt = published,

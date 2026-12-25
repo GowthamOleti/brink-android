@@ -66,6 +66,36 @@ class BrinkFeedValidatorsTest {
         assertFalse(BrinkFeedValidators.sameEntity("unquoted", "unquoted"))
     }
 
+    @Test fun syncedQueueRowRecoversPublisherSummaryUnderSavedId() = runBlocking {
+        BrinkCatalogStore.save(context, listOf(show()))
+        val body = xml().replace("</item>", """<description><![CDATA[<p></p>]]></description>
+            <itunes:summary>Saved &amp; restored</itunes:summary></item>""")
+        BrinkRepository(context).refreshCatalogShow("show") { Connection(it, 200, body) }
+        val preview = requireNotNull(BrinkCatalogStore.preview(context, "saved"))
+        assertEquals("Saved & restored", preview.description)
+        assertEquals("", preview.notesHtml)
+    }
+
+    @Test fun notesOnlyQueueRowsGetBoundedPlainTextOffline() {
+        val row = show().episodes.single().copy(notesHtml = "<p>Notes &amp; more " + "x".repeat(700) + "</p>")
+        BrinkCatalogStore.save(context, listOf(show().copy(episodes = listOf(row))))
+        val preview = requireNotNull(BrinkCatalogStore.preview(context, "saved"))
+        assertTrue(preview.description.startsWith("Notes & more"))
+        assertEquals(500, preview.description.length)
+        assertEquals("", preview.notesHtml)
+        assertEquals(preview.description, BrinkCatalogCodec.uiEpisode(row).description)
+    }
+
+    @Test fun sparseFeedRefreshKeepsFullSavedDescription() = runBlocking {
+        val text = "Saved description ".repeat(60)
+        val row = show().episodes.single().copy(description = text, notesHtml = "<p>$text</p>")
+        BrinkCatalogStore.save(context, listOf(show().copy(episodes = listOf(row))))
+        BrinkRepository(context).refreshCatalogShow("show") { Connection(it, 200, xml()) }
+        assertEquals(text, BrinkCatalogStore.episode(context, "saved")?.description)
+        assertEquals(row.notesHtml, BrinkCatalogStore.episode(context, "saved")?.notesHtml)
+        assertEquals(text.take(500), BrinkCatalogStore.preview(context, "saved")?.description)
+    }
+
     /** Mirrors BrinkViewModel.refreshLibrary, which calls refreshCatalogShow once per followed show. */
     @Test fun secondLibraryRefreshOfAnUnchangedFeedSendsValidatorsAndAccepts304() = runBlocking {
         for (category in listOf("", "Technology")) {
