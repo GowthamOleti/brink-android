@@ -51,9 +51,9 @@ internal fun HomeScreen(state: BrinkState, model: BrinkViewModel, play: (Episode
     discover: () -> Unit, openEpisode: (String) -> Unit, snackbar: SnackbarHostState,
     playerEpisodeId: String?, openProfile: (() -> Unit)?, releaseSchedule: BrinkExpectedReleaseState,
     openSchedule: () -> Unit, openContinueListening: () -> Unit,
-    interests: Set<String>, openGenre: (Int) -> Unit) {
+    interests: Set<String>, openGenre: (Int) -> Unit, displayName: String = "") {
     BrinkInboxHome(state, model, play, show, discover, openEpisode, snackbar, playerEpisodeId, openProfile,
-        releaseSchedule, openSchedule, openContinueListening, interests, openGenre)
+        releaseSchedule, openSchedule, openContinueListening, interests, openGenre, displayName)
 }
 
 @Composable

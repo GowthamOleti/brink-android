@@ -156,7 +156,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     show: (String) -> Unit, discover: () -> Unit, openEpisode: (String) -> Unit, snackbar: SnackbarHostState,
     playerEpisodeId: String?, openProfile: (() -> Unit)?, releaseSchedule: BrinkExpectedReleaseState,
     openSchedule: () -> Unit, openContinueListening: () -> Unit,
-    interests: Set<String>, openGenre: (Int) -> Unit) {
+    interests: Set<String>, openGenre: (Int) -> Unit, displayName: String = "") {
     val smallLibrary = BrinkLibraryPolicy.hasFewFollowedShows(state.followed)
     val settings = state.librarySettings.inbox
     val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
@@ -529,7 +529,22 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val basePadding = brinkPageContentPadding(additionalBottom = selection.toolbarInset())
     val listPadding = if (fullBleedHero) PaddingValues(top = BrinkSpacing.space0, bottom = basePadding.calculateBottomPadding()) else basePadding
     val homeGenres = remember(interests) { BrinkPodcastCharts.homeGenres(interests) }
-    val hasShelves = hero.isNotEmpty() || heroLoading || unfinished.isNotEmpty() || homeGenres.isNotEmpty()
+    val hasShelves = settings.simpleMode || hero.isNotEmpty() || heroLoading || unfinished.isNotEmpty() || homeGenres.isNotEmpty()
+    val simpleModeSummary = remember(settings.simpleMode, window?.available, settings.windowDays, unfinished, currentId, state.shows) {
+        if (!settings.simpleMode) null
+        else {
+            val showArtworkById = HashMap<String, String>(state.shows.size).apply {
+                for (s in state.shows) if (s.artworkUrl.isNotEmpty()) put(s.id, s.artworkUrl)
+            }
+            BrinkSimpleModeHeaderPolicy.compute(
+                windowEpisodes = window?.available.orEmpty(),
+                days = settings.windowDays,
+                inProgressIds = unfinished.mapTo(HashSet()) { it.id },
+                currentId = currentId,
+                showArtworkById = showArtworkById,
+            )
+        }
+    }
     val inboxHeader: @Composable (HazeState?) -> Unit = { heroHaze ->
         val tint = if (fullBleedHero) null else brinkChromeControlColor(MaterialTheme.colorScheme)
         Row(Modifier.fillMaxWidth().padding(
@@ -539,7 +554,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             BrinkIconActionGroup(listOf(BrinkIconAction(Icons.Default.Tune, stringResource(R.string.brink_label_customize_inbox)) {
                 haptic(false); customize = true
             }), frosted = fullBleedHero, blurSource = heroHaze, containerColor = tint)
-            if (fullBleedHero) Spacer(Modifier.weight(1f))
+            if (fullBleedHero || settings.simpleMode) Spacer(Modifier.weight(1f))
             else BrinkPageHeader(stringResource(R.string.brink_nav_inbox), Modifier.weight(1f))
             if (openProfile != null) BrinkIconActionGroup(listOf(BrinkIconAction(BrinkSymbols.Person, brinkUiLabel("Profile")) {
                 haptic(false); openProfile()
@@ -551,6 +566,9 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             val ink = if (smallLibrary || backdrop == null) MaterialTheme.colorScheme.onBackground
                 else if (backdrop.darkHeaderInk) Color.Black else Color.White
             CompositionLocalProvider(LocalContentColor provides ink) { inboxHeader(null) }
+        }
+        if (settings.simpleMode) item(key = "simple-mode-summary", contentType = "simple-mode-summary") {
+            BrinkSimpleModeHeader(displayName, now, simpleModeSummary)
         }
         if (hero.isNotEmpty()) item(key = "hero", contentType = "hero") {
             val heroHaze = remember { HazeState() }
@@ -716,7 +734,8 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                         episodeItems(position + 1)
                         val day = overflow.day
                         item(key = "daily-overflow:${day.date}:${day.showId}", contentType = "daily-overflow") {
-                            BrinkInboxDailyOverflowRow(overflow, releaseDateFormat?.format(day.date), !selection.active, Modifier.brinkAnimateItem(this)) {
+                            val showArt = state.shows.firstOrNull { it.id == day.showId }?.artworkUrl.orEmpty()
+                            BrinkInboxDailyOverflowRow(overflow, releaseDateFormat?.format(day.date), !selection.active, Modifier.brinkAnimateItem(this), showArtworkUrl = showArt) {
                                 expandedDailyBuckets = if (day in expandedDailyBuckets) expandedDailyBuckets - day else expandedDailyBuckets + day
                             }
                         }

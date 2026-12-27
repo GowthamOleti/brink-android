@@ -11,6 +11,7 @@ internal data class BrinkInboxDailyOverflow(
     val showTitle: String,
     val extraCount: Int,
     val expanded: Boolean,
+    val previewArtworkUrls: List<String> = emptyList(),
 )
 
 internal class BrinkInboxDailyReleases private constructor(
@@ -67,6 +68,7 @@ internal class BrinkInboxDailyReleases private constructor(
 
     private class Bucket(val title: String, val limit: Int, val expanded: Boolean) {
         var count = 0
+        val previewArtwork = mutableListOf<String>()
     }
 
     companion object {
@@ -91,7 +93,7 @@ internal class BrinkInboxDailyReleases private constructor(
                     val extraCount = bucket.count - bucket.limit
                     if (extraCount > 0) {
                         val key = BrinkInboxReleaseDay(showId, day)
-                        overflow[key] = BrinkInboxDailyOverflow(key, bucket.title, extraCount, bucket.expanded)
+                        overflow[key] = BrinkInboxDailyOverflow(key, bucket.title, extraCount, bucket.expanded, bucket.previewArtwork.toList())
                     }
                 }
                 buckets.clear()
@@ -114,6 +116,9 @@ internal class BrinkInboxDailyReleases private constructor(
                     Bucket(episode.showTitle, limit, BrinkInboxReleaseDay(episode.showId, day) in expanded)
                 }
                 bucket.count++
+                if (!bucket.expanded && bucket.count > limit && bucket.previewArtwork.size < 3) {
+                    bucket.previewArtwork.add(episode.artworkUrl)
+                }
                 if (bucket.count <= limit || bucket.expanded) visible?.add(episode)
                 else if (visible == null) visible = episodes.subList(0, index).toMutableList()
             }

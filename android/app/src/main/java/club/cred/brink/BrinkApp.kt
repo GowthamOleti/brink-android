@@ -776,15 +776,22 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         onDesktopSearchFocused = { request ->
                             if (desktopSearchRequest === request) desktopSearchRequest = null
                         }, openEpisode = ::openEpisode)
-                    else -> HomeScreen(state, model, play, ::openShow, { onSelectTab(3) }, ::openEpisode, snackbar,
+                    else -> {
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        val googleName = remember(ctx) {
+                            BrinkGoogleAccounts.read(BrinkGoogleAccounts.prefs(ctx))?.name.orEmpty()
+                        }
+                        HomeScreen(state, model, play, ::openShow, { onSelectTab(3) }, ::openEpisode, snackbar,
                         playerEpisodeId = state.current?.id?.takeIf { playerCovering && !leaving && episodeId == null },
                         openProfile = openProfile, releaseSchedule = releaseSchedule,
                         interests = extraState.topics, openGenre = { model.cancelEpisodeResolution(); haptic(false); chartGenre = it },
+                        displayName = extraState.displayName.ifBlank { googleName },
                         openSchedule = { haptic(false); openSchedule("tab:0") },
                         openContinueListening = {
                             model.cancelEpisodeResolution(); haptic(false)
                             collectionFromProfile = false; enterCollection("Continue Listening")
                         })
+                    }
                 }
                 } }
                 }

@@ -74,4 +74,24 @@ class BrinkInboxDailyReleasesTest {
         assertEquals(listOf("episode-2"), capped.episodes.map { it.id })
         assertEquals(1, arrange(capped).overflowByAnchor.getValue("episode-2").extraCount)
     }
+
+    @Test fun overflowCapturesUpToThreePreviewArtworkUrlsInOrder() {
+        val rows = listOf(
+            release("e1", "a", 20).copy(artworkUrl = "https://art.test/1.jpg"),
+            release("e2", "a", 19).copy(artworkUrl = "https://art.test/2.jpg"),
+            release("e3", "a", 18).copy(artworkUrl = ""),
+            release("e4", "a", 17).copy(artworkUrl = "https://art.test/4.jpg"),
+            release("e5", "a", 16).copy(artworkUrl = "https://art.test/5.jpg"),
+        )
+        val capped = BrinkInboxDailyReleases.cap(rows, BrinkInboxDailyLimit.One, emptyMap(), emptySet(), zone)
+        val overflow = arrange(capped).overflowByAnchor.getValue("e1")
+        assertEquals(4, overflow.extraCount)
+        assertEquals(
+            listOf("https://art.test/2.jpg", "", "https://art.test/4.jpg"),
+            overflow.previewArtworkUrls,
+        )
+
+        val underLimit = BrinkInboxDailyReleases.cap(rows.take(1), BrinkInboxDailyLimit.One, emptyMap(), emptySet(), zone)
+        assertTrue(arrange(underLimit).overflowByAnchor.isEmpty())
+    }
 }

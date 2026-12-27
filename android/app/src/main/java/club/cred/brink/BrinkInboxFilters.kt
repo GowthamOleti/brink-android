@@ -1,10 +1,29 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.zIndex
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import kotlinx.coroutines.delay
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -412,14 +431,24 @@ internal fun BrinkInboxDailyLimitChoice(
 
 @Composable
 internal fun BrinkInboxDailyOverflowRow(
-    overflow: BrinkInboxDailyOverflow, date: String?, enabled: Boolean, modifier: Modifier = Modifier, toggle: () -> Unit,
+    overflow: BrinkInboxDailyOverflow, date: String?, enabled: Boolean, modifier: Modifier = Modifier,
+    showArtworkUrl: String = "", toggle: () -> Unit,
 ) {
     val feedback = LocalBrinkFeedback.current
+    val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val showTitle = overflow.showTitle.ifBlank { stringResource(R.string.brink_ui_this_show_f6a43d) }
     val label = if (overflow.expanded) stringResource(R.string.brink_youtube_show_less)
         else stringResource(R.string.brink_inbox_more_daily_releases, overflow.extraCount, showTitle)
     val action = if (overflow.expanded) stringResource(R.string.brink_inbox_fewer_daily_releases, showTitle) else label
     val description = if (date == null) action else stringResource(R.string.brink_collection_count_and_detail, action, date)
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (overflow.expanded) 180f else 0f,
+        animationSpec = if (decorative) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
+        label = "overflowChevron",
+    )
+    val stackUrls = remember(overflow.previewArtworkUrls, showArtworkUrl) {
+        overflow.previewArtworkUrls.take(3).map { it.ifBlank { showArtworkUrl } }
+    }
     TextButton(
         onClick = { feedback(BrinkHaptic.Selection); toggle() }, enabled = enabled,
         modifier = modifier.fillMaxWidth().padding(start = BrinkSpacing.space300, end = BrinkSpacing.space200,
@@ -428,10 +457,98 @@ internal fun BrinkInboxDailyOverflowRow(
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.space100),
             verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (overflow.expanded) BrinkSymbols.ExpandLess else BrinkSymbols.ExpandMore, contentDescription = null,
-                modifier = Modifier.size(20.dp))
+            Icon(BrinkSymbols.ExpandMore, contentDescription = null,
+                modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = chevronRotation })
+            AnimatedVisibility(
+                visible = !overflow.expanded && stackUrls.isNotEmpty(),
+                enter = if (decorative) {
+                    fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                        expandHorizontally(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Start) +
+                        scaleIn(MaterialTheme.motionScheme.defaultSpatialSpec(), initialScale = 0.72f)
+                } else EnterTransition.None,
+                exit = if (decorative) {
+                    fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                        shrinkHorizontally(MaterialTheme.motionScheme.fastSpatialSpec(), shrinkTowards = Alignment.Start) +
+                        scaleOut(MaterialTheme.motionScheme.fastSpatialSpec(), targetScale = 0.72f)
+                } else ExitTransition.None,
+            ) {
+                OverflowArtworkStack(stackUrls, decorative)
+            }
             Text(label, Modifier.clearAndSetSemantics { contentDescription = description },
                 maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLargeEmphasized)
+        }
+    }
+}
+
+@Composable
+private fun OverflowArtworkStack(urls: List<String>, decorative: Boolean) {
+    val context = LocalContext.current
+    val bg = MaterialTheme.colorScheme.background
+    val placeholder = MaterialTheme.colorScheme.surfaceContainerHigh
+    val iconTint = MaterialTheme.colorScheme.onSurfaceVariant
+    val polygons = remember {
+        listOf(MaterialShapes.Cookie9Sided, MaterialShapes.Clover4Leaf, MaterialShapes.Cookie4Sided)
+    }
+    Row(
+        horizontalArrangement = Arrangement.spacedBy((-7).dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        urls.forEachIndexed { index, url ->
+            var settled by remember(urls, index, decorative) { mutableStateOf(!decorative) }
+            LaunchedEffect(urls, index, decorative) {
+                if (decorative) {
+                    delay(index * 35L)
+                    settled = true
+                }
+            }
+            val scale by animateFloatAsState(
+                targetValue = if (settled) 1f else 0.75f,
+                animationSpec = if (decorative) MaterialTheme.motionScheme.defaultSpatialSpec() else snap(),
+                label = "overflowSlotScale",
+            )
+            val offsetX by animateDpAsState(
+                targetValue = if (settled) 0.dp else (-6).dp,
+                animationSpec = if (decorative) MaterialTheme.motionScheme.defaultSpatialSpec() else snap(),
+                label = "overflowSlotOffset",
+            )
+            val shape = polygons[index % polygons.size].toShape()
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .zIndex((urls.size - index).toFloat())
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = offsetX.toPx()
+                    }
+                    .clip(shape)
+                    .background(placeholder)
+                    .border(width = 1.5.dp, color = bg, shape = shape),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (url.isNotBlank()) {
+                    val request = remember(context, url) {
+                        ImageRequest.Builder(context)
+                            .data(url)
+                            .size(96)
+                            .crossfade(false)
+                            .build()
+                    }
+                    AsyncImage(
+                        model = request,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Icon(
+                        BrinkSymbols.Podcasts,
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(13.dp),
+                    )
+                }
+            }
         }
     }
 }
